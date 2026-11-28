@@ -1,0 +1,1092 @@
+{
+  "slug": "release-channels",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "Release channels for model-driven apps: when do users get new features?",
+  "status": "held",
+  "date": "2026-11-28",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-28",
+    "reasons": [
+      "4 blocking findings (claims 24, 67, 69, 75)"
+    ]
+  },
+  "counts": {
+    "claims": 81,
+    "confirmed": 76,
+    "unconfirmed": 0,
+    "contradicted": 5,
+    "blocker": 4,
+    "major": 0,
+    "minor": 4
+  },
+  "summary": "Hold: the environment control is described as governing every app on Auto, although Microsoft documents an exception for Power Platform environments. The page also incorrectly reports app-setting automation as undocumented and describes the Microsoft 365 exception limit as users or groups rather than counting the users in those groups.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary",
+      "type": "behaviour",
+      "claim": "Release channels determine how often user-facing features reach model-driven app users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "You can control how often the users in your organization get these new features by specifying the release channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What it is: definition",
+      "type": "behaviour",
+      "claim": "Model-driven apps are Dataverse-based apps built in Power Apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/model-driven-app-overview",
+      "quote": "without a data model housed within Microsoft Dataverse, you can't create a model-driven app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What it is: definition",
+      "type": "applicability",
+      "claim": "The model-driven app release-channel mechanism includes Dynamics 365 apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "The following Dynamics 365 apps use the Monthly app release channel:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What it is: cadence table",
+      "type": "behaviour",
+      "claim": "The Monthly channel delivers new user-facing features each month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "The monthly channel option turns on GA-ready features each month",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What it is: cadence table",
+      "type": "date",
+      "claim": "The Semi-annual channel delivers new features twice yearly, starting early April and early October.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "Twice a year, starting early April and early October and following the gradual weekly rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What it is: first paragraph",
+      "type": "behaviour",
+      "claim": "Both channels deliver generally available features rather than being preview or early access programmes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "Both channels deliver GA features; neither channel is a preview or early access program.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What it is: cadence table",
+      "type": "date",
+      "claim": "Monthly features have a one-week advance notification period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "with a one-week advance notification period so admins can validate new features against their customizations before they're enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What it is: cadence table",
+      "type": "behaviour",
+      "claim": "The monthly release is the first weekly release of each month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "The monthly release is the first weekly release of each month.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What it is: cadence table",
+      "type": "behaviour",
+      "claim": "The April Semi-annual production build is YY03.3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "April release | Early April | `YY03.3` (for example, `2603.3`)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What it is: cadence table",
+      "type": "behaviour",
+      "claim": "The October Semi-annual production build is YY09.3, for example 2609.3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "October release | Early October | `YY09.3` (for example, `2609.3`)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What it is: rollout paragraph",
+      "type": "behaviour",
+      "claim": "Releases reach regional groups on successive weekends.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "each semi-annual release follows the gradual weekly rollout across the same region groups, starting with the first release region and reaching each subsequent region group on the following weekend.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What it is: rollout paragraph",
+      "type": "date",
+      "claim": "A release reaches all regions over roughly five weeks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "Because each region group updates on the following weekend, the release reaches all regions over roughly five weeks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What it is: rollout paragraph",
+      "type": "behaviour",
+      "claim": "Monthly is cumulative, including the latest Semi-annual release and subsequent monthly features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "The monthly channel is cumulative. It includes everything from the most recent semi-annual release, plus the generally available features that each month turns on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What it is: rollout paragraph",
+      "type": "behaviour",
+      "claim": "A monthly feature can miss the next Semi-annual release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "A feature in the monthly channel might not be included in the next semi-annual release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What it is: rollout paragraph",
+      "type": "behaviour",
+      "claim": "Security changes continue arriving in weekly releases on either channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "Security and non-end user impacting changes continue to be delivered with the weekly releases",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What it is: rollout paragraph",
+      "type": "behaviour",
+      "claim": "Non-end-user-impacting changes continue arriving in weekly releases on either channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "Security and non-end user impacting changes continue to be delivered with the weekly releases",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What it is: rollout paragraph",
+      "type": "behaviour",
+      "claim": "A release channel changes feature availability, not the environment's database version.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "The release channel controls feature availability. It doesn't change the environment's database version",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What it is: rollout paragraph",
+      "type": "behaviour",
+      "claim": "A release channel does not change the deployed platform version.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "It doesn't change the environment's database version or the platform and application versions deployed to the environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What it is: rollout paragraph",
+      "type": "behaviour",
+      "claim": "A release channel does not change deployed application versions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "It doesn't change the environment's database version or the platform and application versions deployed to the environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "summary",
+      "type": "behaviour",
+      "claim": "Release channels can be configured at environment, app or user level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "Release channel can be configured on the environment, app, or user level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What it is: Where it is set, precedence item 1",
+      "type": "behaviour",
+      "claim": "The browser-tab URL channel parameter has highest precedence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/user-channel-override",
+      "quote": "Only the browser session URL overrides the user channel override.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What it is: Where it is set, precedence item 2",
+      "type": "behaviour",
+      "claim": "The user channel override takes precedence over app and environment settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/user-channel-override",
+      "quote": "User channel override takes precedence over the environment channel and app channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What it is: Where it is set, precedence item 3",
+      "type": "behaviour",
+      "claim": "An explicit app channel takes precedence over the environment channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "A maker can use the app designer to explicitly set the release channel for an app, which overrides the environment channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].governs; What it is: precedence item 4; Governance controls: Order",
+      "type": "applicability",
+      "claim": "The environment channel governs every model-driven app on Auto, below user and URL overrides.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "Model-driven apps in Power Platform environments use Monthly when the app release channel is Auto regardless of the environment release channel. All model-driven apps in Power Platform environments need to set the app release channel explicitly.",
+      "severity": "blocker",
+      "fix": "Change controls[0].governs to 'Environment release channel for apps on Auto in Dynamics 365 environments'. Add this qualification to both precedence descriptions: 'In Power Platform environments, an app on Auto uses Monthly regardless of the environment setting; set the app channel explicitly to use Semi-annual.' Keep the existing qualification in Why it matters. Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change#keep-semi-annual-release-channel."
+    },
+    {
+      "n": 25,
+      "where": "What it is: Where it is set, precedence item 5",
+      "type": "default",
+      "claim": "When both app and environment channels are Auto, Monthly is used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "App release channel and environment release channel are both Auto. In this case, Power Apps and Dynamics 365 environments use the monthly channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What it is: Settings > About; What to check",
+      "type": "admin-path",
+      "claim": "The current model-driven app build can be viewed under Settings > About in the running app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "To see the current build for a model-driven app, open the Settings menu and select About.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Governance controls: Watching; What to check",
+      "type": "behaviour",
+      "claim": "Settings > About shows the effective channel for the running app session.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/user/about-dialog",
+      "quote": "The Channel attribute indicates the feature set being used. This attribute can be set by environment, app, user, or URL parameter so that a suffix indicates the release name of the current session.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What it is: Where it is set",
+      "type": "applicability",
+      "claim": "Dynamics 365 Contact Center has separate release and update processes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "Dynamics 365 Contact Center and Microsoft Copilot Studio have separate release and update processes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What it is: Where it is set",
+      "type": "applicability",
+      "claim": "Microsoft Copilot Studio has separate release and update processes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "Dynamics 365 Contact Center and Microsoft Copilot Studio have separate release and update processes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What it is: Where it is set",
+      "type": "behaviour",
+      "claim": "Early access is an overlay on the configured channel, not a separate release channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "Early access is an overlay on the configured release channel; it doesn't require changing an environment from Semi-annual to Monthly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What it is: Other uses of the term",
+      "type": "behaviour",
+      "claim": "Microsoft attributes the multiple-release-channel concept to Microsoft 365 channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "The concept of multiple release channels originated from Microsoft 365 channels",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What it is: Other uses of the term",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Apps has three primary update channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/updates/overview-update-channels",
+      "quote": "There are three primary update channels: Current Channel; Monthly Enterprise Channel; Semi-Annual Enterprise Channel",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What it is: Other uses of the term",
+      "type": "date",
+      "claim": "Monthly Enterprise Channel updates are released on the second Tuesday of each month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/updates/overview-update-channels",
+      "quote": "Once a month, on the second Tuesday of the month",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What it is: Other uses of the term",
+      "type": "behaviour",
+      "claim": "Standard release delivers Microsoft 365 service features as soon as they are generally available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+      "quote": "With Standard release, your organization receives new features as soon as they're generally available (GA).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What it is: Other uses of the term",
+      "type": "default",
+      "claim": "Standard release is the default Microsoft 365 general-availability release preference.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+      "quote": "For general availability updates, the default release preference for your organization is Standard release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What it is: Other uses of the term",
+      "type": "behaviour",
+      "claim": "Deferred release is an alternative for organisations needing additional validation and change-management time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+      "quote": "You can update this setting to Deferred release if you need additional time for validation and change management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What it is: Other uses of the term",
+      "type": "behaviour",
+      "claim": "Frontier provides pre-general-availability access to Microsoft 365 features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+      "quote": "Frontier provides preview access to innovative and emerging AI and now non-AI capabilities in Microsoft 365 before those features reach general availability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters: first paragraph; Risks and limits: Auto means Monthly",
+      "type": "default",
+      "claim": "Unconfigured environments use Auto, which selects Monthly in Power Platform and Dynamics 365 environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/settings-behavior",
+      "quote": "Default value: Auto. Note: The Auto option uses the Monthly channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters: first paragraph",
+      "type": "default",
+      "claim": "Newly created model-driven apps default to Monthly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "Newly created model-driven apps also default to Monthly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Why it matters: second paragraph; Risks and limits: App channel",
+      "type": "default",
+      "claim": "Microsoft lists Sales Hub, Customer Service workspace and Field Service among Dynamics 365 apps using Monthly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "The following Dynamics 365 apps use the Monthly app release channel: ... Customer Service workspace ... Field Service ... Sales Hub",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters: second paragraph",
+      "type": "behaviour",
+      "claim": "Apps on Auto in Power Platform environments use Monthly regardless of the environment channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "Model-driven apps in Power Platform environments use Monthly when the app release channel is Auto regardless of the environment release channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters: second paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft recommends explicitly changing applicable apps to Semi-annual and deploying their solution to all environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "Model-driven apps with the app release channel set to a value other than Auto need to be changed to Semi-annual. These apps can be deployed to all environments as a managed solution.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: first paragraph",
+      "type": "absence",
+      "claim": "Microsoft's release-channel pages publish no licence, meter or charge for the channel setting itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: model-driven apps release channel license pricing audit event Power Platform API PowerShell. Opened channel-overview, channel-change, settings-behavior, user-channel-override and powerapps-licensing-faq; no separate channel-setting licence, meter or charge was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: first paragraph",
+      "type": "licensing",
+      "claim": "Every user running a model-driven app needs a licence providing Power Apps premium use rights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
+      "quote": "Every user who runs a model-driven app needs a license that provides Power Apps premium use rights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: second paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft says each Monthly release should be validated before automatic enablement for users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "Validation should be done for each monthly channel release before it is automatically enabled for users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].note; Risks and limits: New apps default",
+      "type": "default",
+      "claim": "Allow new app channel default defaults to Yes, setting newly created apps to Monthly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "The app setting Allow new app channel default defaults to Yes, which means a newly created app is set to Monthly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risks and limits: New apps default",
+      "type": "behaviour",
+      "claim": "Setting Allow new app channel default to No creates new apps with Auto.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "The new app default can be prevented by switching Allow new app channel default to No. This change causes the new app to be created with release channel Auto value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "The new-app channel default override can be distributed to multiple environments in a solution.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "change the app setting to No in the environment or apply to multiple environments by including in a solution that is imported into the environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risks and limits: Moving back to Semi-annual",
+      "type": "behaviour",
+      "claim": "Moving from Monthly to Semi-annual can hide monthly-only features until they reach Semi-annual.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "features that are available only through the monthly channel might no longer be visible. Those features become available again when they're included in the semi-annual channel or when the app or environment returns to the monthly channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risks and limits: Solution imports",
+      "type": "behaviour",
+      "claim": "Imported solution app-channel settings can change the effective channel in the destination environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "a solution can include app channel settings that change the effective release channel for apps in the destination environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risks and limits: Solution imports; controls[1].note",
+      "type": "behaviour",
+      "claim": "Affected apps must be published after channel changes, including imported app-channel settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "Save and publish the app. ... Review the imported settings and republish the affected apps after import.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What it is: precedence item 1; Risks and limits: Any user can switch a tab",
+      "type": "command",
+      "claim": "Users can temporarily switch a browser tab using &channel=semiannual or &channel=monthly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "A single browser session can be changed by adding the URL parameter `&channel=<channelname>` as a temporary override. ... Semi-annual | `&channel=semiannual` | Monthly | `&channel=monthly`",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risks and limits: Changes are not instant",
+      "type": "behaviour",
+      "claim": "A user must refresh the browser tab twice after an environment-level channel change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "When you change the release channel at the environment level, a user must refresh the browser tab twice to update the release channel information.",
+      "severity": "minor",
+      "fix": "Replace the sentence with 'The change-channel guide says to refresh the browser tab twice after an environment change; the Behavior settings reference describes the switch as taking one to two browser refreshes.' Both cited sources state these differing timings: https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change and https://learn.microsoft.com/power-platform/admin/settings-behavior."
+    },
+    {
+      "n": 54,
+      "where": "Risks and limits: Not every value is for production",
+      "type": "behaviour",
+      "claim": "App release value 2 is for internal testing and is unsupported for production usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "App release value `2` is used for internal testing and receives updates faster than monthly channel so isn't supported for production usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risks and limits: Not every value is for production",
+      "type": "behaviour",
+      "claim": "Organization releasechannel value 2 is labelled Microsoft Inner channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+      "quote": "2 | Microsoft Inner channel",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Changing the environment's Behavior setting requires System Administrator or equivalent permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/settings-behavior",
+      "quote": "Make sure you have the System Administrator security role or equivalent permissions to update the settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[3].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Only admins can change a user's release-channel override.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/user-channel-override",
+      "quote": "Only admins can change the release channel for a user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "The app channel values are 0 Auto, 1 Monthly and 3 Semi-annual.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "Auto | 0 | App default value is Monthly. ... Monthly | 1 | App explicitly set to Monthly Channel. ... Semi-annual | 3 | App explicitly set to Semi-Annual Channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[0].note; Governance controls: Values differ by table",
+      "type": "command",
+      "claim": "Organization releasechannel accepts 0 Auto, 1 Monthly channel and 3 Semi-annual channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+      "quote": "LogicalName | `releasechannel` ... 0 | Auto ... 1 | Monthly channel ... 3 | Semi-annual channel",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[3].note; Governance controls: Values differ by table",
+      "type": "command",
+      "claim": "UserSettings releasechannel accepts 0 None, 1 Semi-annual override and 2 Monthly override.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/usersettings",
+      "quote": "LogicalName | `releasechannel` ... 0 | None ... 1 | Semi-annual channel override ... 2 | Monthly channel override",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: Watching",
+      "type": "behaviour",
+      "claim": "The admin user details show Model apps channel from the environment and user override, excluding the app channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/user-channel-override",
+      "quote": "The release channel for a user is based on the environment channel and the user channel override. The release channel for a user isn't based on the app channel",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls: Watching",
+      "type": "absence",
+      "claim": "Microsoft's release-channel pages describe no audit event for a channel change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"release channel\" \"audit\" model-driven; model-driven apps release channel license pricing audit event Power Platform API PowerShell. Read channel-overview, channel-change, settings-behavior and user-channel-override; none describes a channel-change audit event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "What to check: monthly validation",
+      "type": "command",
+      "claim": "Appending &channelrelease=next lets users test the next monthly release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "The easiest way to validate is by appending `&channelrelease=next` that automatically sets the release channel to the next upcoming monthly release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The environment control is at Power Platform admin center > Manage > Environments > environment > Settings > Product > Behavior > Model-driven app release channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/settings-behavior",
+      "quote": "select Manage ... select Environments ... select an environment ... select Settings ... Expand Product, and then select Behavior. ... Model-driven app release channel",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "PATCH /organizations(<organizationid>) updates the environment channel through releasechannel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+      "quote": "`Update`Event: True | `PATCH` /organizations(*organizationid*) ... Writable columns/attributes ... ReleaseChannel ... LogicalName | `releasechannel`",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The app control is at Power Apps maker > Solutions > solution > app > Settings > General > Advanced settings > App release channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "Under Solutions open an existing solution containing a model-driven app. ... Open the app in the app designer. ... Open Settings dialog. ... Under the General tab, expand Advanced settings. ... Use App release channel",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[1].api; Open questions: app channel API",
+      "type": "absence",
+      "claim": "An API for setting an app's release channel is not yet documented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-apps/developer/model-driven-apps/clientapi/get-update-setting-value-using-code",
+      "quote": "Adds or updates the setting app value for the current app or the setting environment value for the current environment. ... You can also use the following Web APIs to get or update a setting value ... SaveSettingValue action",
+      "severity": "blocker",
+      "fix": "Replace controls[1].api with kind 'rest', call 'POST /api/data/v9.2/SaveSettingValue', docs 'https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue'. Add to its note: 'For the App channel solution setting, the request body sets SettingName to its setting definition unique name, Value to the channel value as a string, and AppUniqueName to the target model-driven app unique name.' Replace the app-API open question with 'Which setting definition unique name identifies App channel in this environment?' The channel-change page identifies App channel as a solution setting; the client API guide documents setting app updates and the SaveSettingValue action. HTTP POST and the v9.2 action route are documented at https://learn.microsoft.com/power-apps/developer/data-platform/webapi/use-web-api-actions."
+    },
+    {
+      "n": 68,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The new-app default is configured through Solutions > solution > Add existing > More > Setting > Allow new app channel default > New environment value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "Select Add existing > More > Setting. ... Select the item Allow new app channel default. ... Select Add. ... Select Allow new app channel default. ... Select New environment value. ... Change the environment value to No.",
+      "severity": "minor",
+      "fix": "Keep the path, which reaches the correct setting, and add to controls[2].note: 'After adding the setting to the solution, reopen Allow new app channel default, select New environment value and set the environment value to No to create new apps with Auto.' Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change#prevent-new-app-default-to-monthly-channel."
+    },
+    {
+      "n": 69,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "Automation for the Allow new app channel default environment setting is not yet documented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue",
+      "quote": "Creates or updates app/organization level override. ... SettingName ... Setting definition unique name (Required). ... Value ... Overridden value that needs to be set (Required).",
+      "severity": "blocker",
+      "fix": "Replace controls[2].api with kind 'rest', call 'POST /api/data/v9.2/SaveSettingValue', docs 'https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue'. Add to its note: 'The request body sets SettingName to the unique name of the Allow new app channel default setting definition and Value to the override as a string; omit AppUniqueName for an environment override.' The channel-change page identifies this as a setting environment override; https://learn.microsoft.com/power-apps/developer/model-driven-apps/clientapi/get-update-setting-value-using-code documents updating setting environment values through SaveSettingValue. HTTP POST and the v9.2 action route are documented at https://learn.microsoft.com/power-apps/developer/data-platform/webapi/use-web-api-actions."
+    },
+    {
+      "n": 70,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "The user override is at Power Platform admin center > Manage > Environments > environment > Users > See all > user > Model apps channel > Change channel > User channel override.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/user-channel-override",
+      "quote": "select Manage ... select Environments ... choose the environment ... Select Users > See all. ... Select the user's name. ... Under the Model apps channel field, select Change channel. ... Select a channel from User channel override dropdown menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "PATCH /usersettingscollection(<systemuserid>) updates the user override through releasechannel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/usersettings",
+      "quote": "`Update`Event: True | `PATCH` /usersettingscollection(*systemuserid*) ... Writable columns/attributes ... ReleaseChannel ... LogicalName | `releasechannel`",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "The separate Microsoft 365 services preference is at Settings > Org settings > Organization profile > Release preferences > Standard release or Deferred release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+      "quote": "go to Settings > Org settings. ... Under the Organization profile tab, select Release preferences. ... From the Release preferences panel, choose either Standard release or Deferred release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[4].api",
+      "type": "absence",
+      "claim": "Automation for the Microsoft 365 Standard or Deferred services release preference is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Standard Deferred release preferences Microsoft Graph API PowerShell; \"release preferences\" \"Graph\" \"beta\". Read configure-release-options and Learn results including modern release options FAQ; no operation setting Standard or Deferred preference was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "controls[4].note",
+      "type": "date",
+      "claim": "The unified Microsoft 365 release-preferences experience is rolling out from mid-November 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+      "quote": "The unified release preferences experience is rolling out gradually in mid-November 2026, so it might not be available in your organization yet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[4].note",
+      "type": "behaviour",
+      "claim": "Microsoft 365 release preferences allow up to 10,000 user or group exceptions.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+      "quote": "You can add up to 10,000 exceptions to Standard release or Deferred release. Each user in a security group and each user added individually count toward the 10,000-user limit.",
+      "severity": "blocker",
+      "fix": "Replace 'up to 10,000 user or group exceptions' with 'a 10,000-user exception limit, counting each user added individually and each user in a security group'. Source: https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options."
+    },
+    {
+      "n": 76,
+      "where": "What to check: Settings > About and monthly validation",
+      "type": "consistency",
+      "claim": "What to check names app-session inspection and the next-release URL control without corresponding controls-table rows.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Open Settings > About in each business-critical app ... using `&channelrelease=next` to test the next release. The controls table has environment, app, new-app default, user override and Microsoft 365 preference rows, but neither of these session controls.",
+      "severity": "minor",
+      "fix": "Note that the What to check steps 'Open Settings > About' and 'using &channelrelease=next' have no corresponding controls-table row. No additional row is requested by this correction."
+    },
+    {
+      "n": 77,
+      "where": "What it is: definition; Governance controls: Watching",
+      "type": "behaviour",
+      "claim": "The Dataverse definition and effective-session Channel explanation are supported by Microsoft pages missing from sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/user/about-dialog",
+      "quote": "The Channel attribute indicates the feature set being used. This attribute can be set by environment, app, user, or URL parameter so that a suffix indicates the release name of the current session.",
+      "severity": "minor",
+      "fix": "Add these sources together: 'What are model-driven apps in Power Apps?' at https://learn.microsoft.com/power-apps/maker/model-driven-apps/model-driven-app-overview and 'About dialog for model-driven apps' at https://learn.microsoft.com/power-apps/user/about-dialog."
+    },
+    {
+      "n": 78,
+      "where": "Risks and limits: Mismatched environments; What to check",
+      "type": "behaviour",
+      "claim": "Microsoft advises keeping development, test and production environments on the same release channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "Keep development, test, and production environments on the same release channel so that validation follows the same feature cadence as production.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "controls[4].note; What it is: Other uses of the term",
+      "type": "applicability",
+      "claim": "Microsoft 365 services release preferences are separate from model-driven app release-channel settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+      "quote": "apply to New Outlook for Windows, Outlook on the web, OneDrive, SharePoint Online, Office for the web, Microsoft Teams, and the Microsoft 365 admin center. They don't currently apply to services other than those listed previously.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "controls[1].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Makers set app channels through the app designer or solutions area.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+      "quote": "Makers use app designer or the solutions area to select the channel for one or more apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "controls[2].ui",
+      "type": "role",
+      "claim": "The default channel for new apps can be configured by admins or makers through an app setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+      "quote": "Admins or makers can control the release channel default for new apps using an app setting.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-28T20:12:13.498Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 2,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/settings-behavior",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/user-channel-override",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/usersettings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/updates/overview-update-channels",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/opt-in-early-access-updates",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Release channel for every model-driven app on Auto in the environment",
+        "docs": "https://learn.microsoft.com/power-platform/admin/settings-behavior",
+        "reachable": true,
+        "segments": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Product",
+          "Behavior",
+          "Model-driven app release channel"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Release channel for every model-driven app on Auto in the environment",
+        "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+        "reachable": true,
+        "token": "PATCH /organizations(<organizationid>)",
+        "found": false
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Release channel of one model-driven app, overriding the environment",
+        "docs": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+        "reachable": true,
+        "segments": [
+          "Solutions",
+          "solution",
+          "Settings",
+          "General",
+          "Advanced settings",
+          "App release channel"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether newly created apps default to Monthly or Auto",
+        "docs": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change",
+        "reachable": true,
+        "segments": [
+          "Solutions",
+          "solution",
+          "Add existing",
+          "More",
+          "Allow new app channel default",
+          "New environment value"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Release channel for one user, overriding app and environment",
+        "docs": "https://learn.microsoft.com/power-platform/admin/user-channel-override",
+        "reachable": true,
+        "segments": [
+          "Manage",
+          "Environments",
+          "Users",
+          "See all",
+          "Model apps channel",
+          "Change channel",
+          "User channel override"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Release channel for one user, overriding app and environment",
+        "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/usersettings",
+        "reachable": true,
+        "token": "PATCH /usersettingscollection(<systemuserid>)",
+        "found": false
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Standard or Deferred release for Microsoft 365 services (separate mechanism)",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Org settings",
+          "Organization profile",
+          "Release preferences",
+          "Standard release or Deferred release"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

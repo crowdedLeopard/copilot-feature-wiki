@@ -1,0 +1,935 @@
+{
+  "slug": "microsoft-purview-endpoint-data-loss-prevention-endpoint-dlp-device-status-api-542792",
+  "roadmapId": 542792,
+  "title": "Microsoft Purview Endpoint DLP: device status data by query instead of export (Worldwide)",
+  "status": "held",
+  "date": "2026-11-28",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-28",
+    "reasons": [
+      "2 blocking findings (claims 67, 68)"
+    ]
+  },
+  "counts": {
+    "claims": 69,
+    "confirmed": 66,
+    "unconfirmed": 0,
+    "contradicted": 3,
+    "blocker": 2,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "The query routes, roadmap details and product-level licensing are supported. Hold the briefing because its assurance that nothing else needs configuring overlooks documented prerequisites, and its assurance that users and devices see no change conflicts with its correctly unstated arrival behaviour.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What's changing; title; summary",
+      "type": "record",
+      "claim": "The roadmap plans access to exported Endpoint DLP device health details through a device status API for BI tools, dashboards and workflows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With the new device status API, customers can pull device-level information directly into their own BI tools, dashboards, and workflows, eliminating manual exports and making it easier to automate reporting at scale.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "Roadmap item 542792 is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing; Open questions",
+      "type": "record",
+      "claim": "The record lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Item 542792 lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The target date is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The preview date is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-04-28T22:45:03.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-28T22:45:03\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "Roadmap item 559027 describes the same device status API for GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 559027; \"title\": \"Microsoft Purview: Endpoint Data Loss Prevention - Endpoint DLP Device Status API\"; \"clouds\": [ \"GCC\", \"GCC High\", \"DoD\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Roadmap item 559027 is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Item 559027: \"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Roadmap item 559027 has an April CY2026 target.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Item 559027: \"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Why it matters; changes",
+      "type": "behaviour",
+      "claim": "Endpoint DLP device health data is accessible through DeviceInfo in Advanced hunting rather than only through manual exports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "In addition to viewing device attributes in the Microsoft Purview portal, you can access the same Endpoint DLP device data through the DeviceInfo table in Advanced hunting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Previously administrators could obtain device attribute data manually through Export on Device onboarding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "Previously, you could get device attribute data manually through the Export functionality on the Device onboarding page in the Microsoft Purview portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "DlpInfo contains Endpoint DLP device information in JSON format.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "The DlpInfo column contains Endpoint Data Loss Prevention device information in JSON format.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The documented DlpInfo object has eight listed properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "IsDlpConfigurationValid; DlpPolicyLastModifiedTimeUTC; IsDlpEnabled; IsDefenderRealTimeProtectionEnabled; IsDefenderBehaviorMonitoringEnabled; HasDlpACBandwidthExceeded; HasDlpValidUpn; DlpUpn",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "DlpInfo includes IsDlpConfigurationValid.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "IsDlpConfigurationValid | boolean | Indicates whether the device configuration health is valid.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "DlpInfo includes DlpPolicyLastModifiedTimeUTC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "DlpPolicyLastModifiedTimeUTC | datetime | Timestamp of the most recent DLP policy modification associated with the device, in Coordinated Universal Time (UTC).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "DlpInfo includes IsDlpEnabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "IsDlpEnabled | boolean | Indicates whether Endpoint DLP is enabled on the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "DlpInfo includes IsDefenderRealTimeProtectionEnabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "IsDefenderRealTimeProtectionEnabled | boolean | Indicates whether Microsoft Defender Real-time Protection is enabled on the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "DlpInfo includes IsDefenderBehaviorMonitoringEnabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "IsDefenderBehaviorMonitoringEnabled | boolean | Indicates whether Microsoft Defender Behavior Monitoring is enabled on the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "DlpInfo includes HasDlpACBandwidthExceeded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "HasDlpACBandwidthExceeded | boolean | Indicates whether the device has exceeded the DLP Advanced Classification bandwidth threshold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "DlpInfo includes HasDlpValidUpn.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "HasDlpValidUpn | boolean | Indicates whether the device is associated with a valid user principal name (UPN).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "DlpUpn exposes the user principal name associated with a device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "DlpUpn | string | User principal name (UPN) associated with the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; controls[1].note",
+      "type": "behaviour",
+      "claim": "DlpInfo values correspond to device configuration and policy sync information on the DLP device onboarding page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "The JSON object can be used to query and report on device configuration status, policy synchronization status, Endpoint DLP enablement, and other configuration details for onboarded devices. These values correspond to the device information available in the DLP device onboarding page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Graph runHuntingQuery executes Kusto Query Language queries against the advanced hunting schema, not only DlpInfo.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-security-runhuntingquery",
+      "quote": "This method includes a query in Kusto Query Language (KQL). It specifies a data table in the advanced hunting schema and a piped sequence of operators to filter or search that data, and format the query output in specific ways.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The DeviceInfo reference carries a prerelease warning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-deviceinfo-table",
+      "quote": "Some information relates to prereleased product which may be substantially modified before it's commercially released.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Learn does not identify the documented DlpInfo capability by the roadmap name device status API.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"DlpInfo\" \"device status API\"'. Read dlp-edlp-tshoot-sync, advanced-hunting-deviceinfo-table and the Purview what's-new June 2026 excerpt; they describe Advanced Hunting device attributes, not an endpoint named device status API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated the capability's arrival default; defaultState is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"DlpInfo\" \"enable\" \"default\" Advanced hunting Endpoint DLP device status API'. Read roadmap 542792, dlp-edlp-tshoot-sync, DeviceInfo and hunting overview; no feature-specific arrival default is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source reviewed states that this reporting capability changes existing user or device behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"DlpInfo\" \"enable\" \"default\" Advanced hunting Endpoint DLP device status API' and '\"Endpoint DLP device status\" \"nothing\" \"configure\" Advanced hunting'. Read roadmap, Purview troubleshooting, DeviceInfo and hunting API; no such change is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Defender portal route to querying DlpInfo is Investigation & response > Hunting > Advanced hunting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "Go to the Microsoft Defender portal. Navigate to Investigation & response > Hunting > Advanced hunting. Query the DeviceInfo table. Expand the DlpInfo column to view Endpoint DLP device details.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].api; Governance controls table; summary",
+      "type": "command",
+      "claim": "POST /v1.0/security/runHuntingQuery is the Graph operation for querying Advanced hunting data including DeviceInfo.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-security-runhuntingquery",
+      "quote": "POST https://graph.microsoft.com/v1.0/security/runHuntingQuery",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Purview route to the device status list is Settings > Device onboarding > Devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "Sign in to the Microsoft Purview portal > Settings (gear icon in the upper right corner) > Device onboarding > Devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/security/runHuntingQuery is the same query route for reading the DlpInfo device status values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-security-runhuntingquery",
+      "quote": "This method is for advanced hunting in Microsoft 365 Defender. This method includes a query in Kusto Query Language (KQL). POST https://graph.microsoft.com/v1.0/security/runHuntingQuery",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Permissions > Microsoft Defender XDR > Roles > Create custom role > Choose permissions > Security operations leads to configuring a custom Defender role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles",
+      "quote": "On the Permissions page, under Microsoft Defender XDR, select Roles > Create custom role. On the Choose permissions page, select each of the following as needed to configure permissions for that area: Security operations.",
+      "severity": "minor",
+      "fix": "The printed path stops at permission selection, before choosing which analysts hold the role. Append ' > Assign users and data sources > Add assignment > Employees' to controls[2].ui.path and the rendered route; the cited page documents those remaining wizard steps."
+    },
+    {
+      "n": 35,
+      "where": "controls[2].api; controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/roleManagement/defender/roleAssignments assigns an existing Defender role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta",
+      "quote": "To create role assignment for a Defender provider: POST /roleManagement/defender/roleAssignments",
+      "severity": "minor",
+      "fix": "Add to controls[2].note: 'The request body identifies the existing role with roleDefinitionId and the assigned users or groups with principalIds.' Cite https://learn.microsoft.com/graph/api/resources/unifiedroleassignmentmultiple?view=graph-rest-beta for those properties. That resource page lists only Cloud PC and Intune providers, whereas the cited create-operation page explicitly also lists Defender; note this documentation discrepancy."
+    },
+    {
+      "n": 36,
+      "where": "controls[0].note; Risk assessment: Security & identity",
+      "type": "command",
+      "claim": "The hunting API's Query request-body property carries the KQL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-security-runhuntingquery",
+      "quote": "Query | String | Required. The hunting query in Kusto Query Language (KQL).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "ThreatHunting.Read.All is the least-privileged delegated work-or-school permission for runHuntingQuery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-security-runhuntingquery",
+      "quote": "Delegated (work or school account) | ThreatHunting.Read.All | ThreatHunting.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].note; Why it matters; Risk assessment; Scope; Governance guidance",
+      "type": "role",
+      "claim": "ThreatHunting.Read.All is the least-privileged application permission for reporting through runHuntingQuery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-security-runhuntingquery",
+      "quote": "Application | ThreatHunting.Read.All | ThreatHunting.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Global Administrator grants full read access to advanced hunting data, subject to the separately described endpoint scoping.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview",
+      "quote": "Membership in one of the following Microsoft Entra roles grants full read access to all advanced hunting data: Global Administrator. Your access to endpoint data is determined by role-based access control (RBAC) settings in Microsoft Defender for Endpoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Security Administrator grants full read access to advanced hunting data, subject to the separately described endpoint scoping.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview",
+      "quote": "Membership in one of the following Microsoft Entra roles grants full read access to all advanced hunting data: Global Administrator; Security Administrator; Security Reader; Global Reader.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure; Why it matters; Scope; rationale: risk",
+      "type": "applicability",
+      "claim": "An account scoped to devices through Defender for Endpoint RBAC sees only data about those devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/m365d-permissions",
+      "quote": "Access to Microsoft Defender XDR data can be controlled using the scope assigned to user groups in Microsoft Defender for Endpoint role-based access control (RBAC). However, once your account is scoped, you'll only see data about the devices in your scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].note; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Security data basics (read) permits viewing advanced hunting and devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/custom-permissions-details",
+      "quote": "Security data basics | Read | View info about incidents, alerts, investigations, advanced hunting, devices, submissions, evaluation lab, and reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "A custom Defender role assignment can be limited to the Microsoft Defender for Endpoint data source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles",
+      "quote": "If you assigned read-only permissions for a single data source, such as Microsoft Defender for Endpoint, the assigned users can't read alerts in the other services, such as Microsoft Defender for Office 365 or Microsoft Defender for Identity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The documented hunting operation queries existing data rather than modifying devices, DLP policies or onboarding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-security-runhuntingquery",
+      "quote": "Queries a specified set of event, activity, or entity data supported by Microsoft 365 Defender to proactively look for specific threats in your environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "DeviceInfo queries will not work or return results if the organization has not deployed the service in Defender.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-deviceinfo-table",
+      "quote": "If your organization hasn't deployed the service in Microsoft Defender, queries that use the table aren't going to work or return any results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "DeviceInfo is continuously updated with each device's full current data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-deviceinfo-table",
+      "quote": "The DeviceInfo table is updated continuously, and all updates contain the full current device data for that device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance guidance: At rollout",
+      "type": "command",
+      "claim": "The DeviceInfo sample uses arg_max by DeviceId to retrieve the latest device state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-deviceinfo-table",
+      "quote": "You can use the following sample query to get the latest state of a device: | extend IngestionTime = ingestion_time() | summarize arg_max(IngestionTime, *) by DeviceId",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.model; licensing.notes; rationale: cost",
+      "type": "licensing",
+      "claim": "Advanced hunting is an included Defender portal capability under the product-level licenses listed by Microsoft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/prerequisites",
+      "quote": "Any of these licenses give you access to Microsoft Defender features via the Microsoft Defender portal without any additional cost:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: Licence; front matter: licensing.notes",
+      "type": "licensing",
+      "claim": "The Defender prerequisites list includes Microsoft 365 E5 or A5, E3 with the Microsoft Defender Suite add-on, Business Premium and Microsoft Defender for Endpoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/prerequisites",
+      "quote": "Microsoft 365 E5 or A5; Microsoft 365 E3 with the Microsoft Defender Suite add-on; Microsoft Defender for Endpoint; Microsoft 365 Business Premium",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Endpoint DLP getting-started page directs licensing research to Microsoft 365 Enterprise Plans and Service Descriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-getting-started",
+      "quote": "SKU/subscriptions licensing. For information on licensing, see Microsoft 365 Enterprise Plans; Microsoft 365 Service Descriptions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: Meter; front matter: licensing.notes; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate license for DlpInfo or this reporting use.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"DlpInfo\" \"licensing\" \"price\" \"meter\" Endpoint DLP device status API'. Read Defender prerequisites, Endpoint DLP getting-started, Purview troubleshooting and DeviceInfo; no separate DlpInfo license was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price for DlpInfo or this reporting use.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"DlpInfo\" \"licensing\" \"price\" \"meter\" Endpoint DLP device status API'. Read Defender prerequisites, Endpoint DLP getting-started, Purview troubleshooting, DeviceInfo and runHuntingQuery; no DlpInfo-specific price was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing: Meter; front matter: licensing.notes; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate meter for DlpInfo or this reporting use.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"DlpInfo\" \"licensing\" \"price\" \"meter\" Endpoint DLP device status API'. Read Defender prerequisites, Endpoint DLP getting-started, Purview troubleshooting, DeviceInfo and runHuntingQuery; no DlpInfo-specific reporting meter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Devices",
+      "type": "availability",
+      "claim": "The cited Purview troubleshooting guidance covers Windows and macOS devices successfully onboarded to Endpoint DLP.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "Determining the device configuration and policy sync status values for Windows devices and macOS devices that are successfully onboarded into Microsoft Purview Data Loss Prevention (DLP).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Scope: Query window",
+      "type": "behaviour",
+      "claim": "runHuntingQuery defaults to looking back 30 days unless a Timespan is provided.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-security-runhuntingquery",
+      "quote": "Timespan | String | Optional. The interval of time over which to query data, in ISO 8601 format. The default value is 30 days, meaning if no startTime is specified, the query looks back 30 days from now.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "DeviceInfo | where DlpInfo != \"\" | project DlpInfo is Microsoft's sample query for DlpInfo.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "Sample query: DeviceInfo | where DlpInfo != \"\" | project DlpInfo",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A false IsDlpConfigurationValid flag indicates invalid device configuration health.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "IsDlpConfigurationValid | boolean | Indicates whether the device configuration health is valid.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A false IsDlpEnabled flag indicates Endpoint DLP is not enabled on the device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "IsDlpEnabled | boolean | Indicates whether Endpoint DLP is enabled on the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "HasDlpACBandwidthExceeded being true indicates the Advanced Classification bandwidth threshold was exceeded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "HasDlpACBandwidthExceeded | boolean | Indicates whether the device has exceeded the DLP Advanced Classification bandwidth threshold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "An invalid-user indicator can point to a user outside a Devices-targeted policy's scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "Valid user | This indicates if the currently logged on user has a corresponding Entra ID account and is in scope of a DLP policy that's targeted at Devices. The fields in the DlpInfo column correspond directly to the device attributes described earlier.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "At least Security Administrator in Entra ID is one permitted prerequisite for creating Defender unified RBAC custom roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles",
+      "quote": "To create custom roles in Microsoft Defender unified RBAC, you must be assigned one of the following roles or permissions: At leastSecurity Administrator in Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "All Authorization permissions in Defender unified RBAC are the alternative prerequisite for creating custom roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles",
+      "quote": "All Authorization permissions assigned in Microsoft Defender Unified RBAC.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "New or imported custom role permissions and assignments are enforced only after activating unified RBAC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles",
+      "quote": "For the Microsoft Defender portal to start enforcing the permissions and assignments configured in your new or imported roles, you need to activate the new Microsoft Defender unified RBAC model.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Defender for Endpoint device groups continue to govern per-device visibility alongside unified RBAC, including scoped access to DeviceInfo data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles",
+      "quote": "Microsoft Defender for Endpoint device groups continue to govern per-device visibility and actions alongside unified RBAC. When you create or import URBAC roles, device group assignments determine which devices assigned users can see and act on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The Defender role-assignment operation shown is beta and unsupported for production applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta",
+      "quote": "APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The Defender role-assignment API requires RoleManagement.ReadWrite.Defender.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta",
+      "quote": "For Defender provider: Delegated (work or school account) | RoleManagement.ReadWrite.Defender; Application | RoleManagement.ReadWrite.Defender.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "summary",
+      "type": "applicability",
+      "claim": "After deciding who may read the data, nothing else needs configuring.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview",
+      "quote": "To use advanced hunting, turn on Microsoft Defender.",
+      "severity": "blocker",
+      "fix": "Remove '; nothing else needs configuring' from the summary. The blanket assurance does not carry the documented prerequisite to turn on Defender, and the briefing itself correctly says custom role enforcement also requires unified RBAC activation."
+    },
+    {
+      "n": 68,
+      "where": "rationale: impact; What's changing; Why it matters",
+      "type": "consistency",
+      "claim": "The impact rationale assures readers that users and devices see nothing new while the body says Microsoft has not stated what happens on arrival.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Microsoft has not stated what happens on arrival for this capability. / users and devices see nothing new.",
+      "severity": "blocker",
+      "fix": "Replace the impact rationale's final clause 'users and devices see nothing new' with 'no source reviewed states that existing user or device behaviour changes'. Keep defaultState as unknown and the low impact judgement."
+    },
+    {
+      "n": 69,
+      "where": "Governance guidance: At rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist tells administrators to grant a reporting app ThreatHunting.Read.All, but no table row shows where application permission grants are configured.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Grant a reporting app ThreatHunting.Read.All only, and record who holds its credential. / Table rows cover querying, Purview device status, and analyst Defender role assignments.",
+      "severity": "minor",
+      "fix": "The At rollout instruction to grant a reporting app ThreatHunting.Read.All has no corresponding controls-table row for configuring the application permission grant. Remove that grant instruction from the checklist; retain the documented permission requirement in the API note and Risk assessment."
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-28T20:12:23.032Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=542792",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-xdr/advanced-hunting-deviceinfo-table",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/security-security-runhuntingquery",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-xdr/prerequisites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/endpoint-dlp-getting-started",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-xdr/m365d-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-xdr/custom-permissions-details",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Querying Endpoint DLP device status (the DlpInfo column)",
+        "docs": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+        "reachable": true,
+        "segments": [
+          "Investigation & response",
+          "Hunting",
+          "Advanced hunting"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Querying Endpoint DLP device status (the DlpInfo column)",
+        "docs": "https://learn.microsoft.com/graph/api/security-security-runhuntingquery",
+        "reachable": true,
+        "token": "/v1.0/security/runHuntingQuery",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Per-device configuration status and policy sync status in Purview",
+        "docs": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Device onboarding",
+          "Devices"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Per-device configuration status and policy sync status in Purview",
+        "docs": "https://learn.microsoft.com/graph/api/security-security-runhuntingquery",
+        "reachable": true,
+        "token": "/v1.0/security/runHuntingQuery",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which analysts hold a Defender role that can read Advanced hunting data",
+        "docs": "https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles",
+        "reachable": true,
+        "segments": [
+          "Permissions",
+          "Microsoft Defender XDR",
+          "Roles",
+          "Create custom role",
+          "Choose permissions",
+          "Security operations"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which analysts hold a Defender role that can read Advanced hunting data",
+        "docs": "https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/roleManagement/defender",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

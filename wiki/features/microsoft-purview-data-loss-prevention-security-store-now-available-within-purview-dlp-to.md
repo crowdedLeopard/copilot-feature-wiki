@@ -4,7 +4,7 @@ slug: "microsoft-purview-data-loss-prevention-security-store-now-available-withi
 roadmapId: 557977
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "Microsoft Security Store now appears inside Purview data loss prevention, listing partner integrations such as network DLP. Nothing is bought or connected until an admin purchases; decide who may buy and on which Azure subscription."
+summary: "Microsoft Security Store now appears inside Purview data loss prevention, listing partner integrations such as network DLP. Purchasing requires a deliberate checkout; decide who may buy and on which Azure subscription."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -22,11 +22,14 @@ licensing:
 audiences: ["security","compliance","finops"]
 tags: ["purview","dlp","network-data-security","pay-as-you-go","global-secure-access","security-store"]
 sources:
-  - title: "Microsoft 365 Roadmap item 557977"
+  - title: "Microsoft 365 Roadmap 557977"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=557977"
     kind: "roadmap"
   - title: "Learn about Microsoft Purview Network Data Security"
     url: "https://learn.microsoft.com/purview/dlp-network-data-security-learn"
+    kind: "learn"
+  - title: "Use Network Data Security to help prevent sharing sensitive information with unmanaged AI"
+    url: "https://learn.microsoft.com/purview/dlp-create-policy-ai-network-data-security"
     kind: "learn"
   - title: "Learn about Microsoft Purview billing models"
     url: "https://learn.microsoft.com/purview/purview-billing-models"
@@ -46,6 +49,9 @@ sources:
   - title: "How to purchase SaaS solutions (private offers)"
     url: "https://learn.microsoft.com/security/store/customers/how-to-purchase-saas-solutions-private-offers"
     kind: "learn"
+  - title: "Step 1 - Prepare your account for private offers"
+    url: "https://learn.microsoft.com/marketplace/private-offers-pre-check"
+    kind: "learn"
   - title: "Strengthening your Security Posture with Microsoft Security Store Innovations at RSAC 2026"
     url: "https://techcommunity.microsoft.com/blog/microsoft-security-blog/strengthening-your-security-posture-with-microsoft-security-store-innovations-at/4504026"
     kind: "blog"
@@ -64,7 +70,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Settings > Account details"
+      path: "Settings > Account details > Azure subscription > resource group"
       docs: "https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement"
     api: null
     note: "Global Administrator only; in preview. Select the Azure subscription and resource group to bill there."
@@ -96,19 +102,23 @@ changes:
     note: "New briefing: Security Store embedded in Purview DLP, with the licence, pay-as-you-go meter and purchase roles for partner network integrations."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 74 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-28"
+    note: "Corrected: removed the claim that nothing is inspected until a purchase, stated the Marketplace purchase checks for private offers, fixed the My solutions and pay-as-you-go paths, and dropped an untabled checklist step."
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-28"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 71
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "79c0a17b3812863fe15768420262a561"
+  claims: 77
+  confirmed: 77
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "26f0cb2e6c937182f0a349fcd199a65e"
 ---
 
 ## What's changing
@@ -125,12 +135,12 @@ The record lists the item as Launched, General Availability, with a target of Ma
 
 This shortens the route from a DLP gap to a signed partner subscription. The documented prerequisite for completing a purchase is Owner or Contributor on the Azure subscription being billed, and the charge lands on that subscription rather than going through a Microsoft 365 licence order. Once an integration is configured, the partner receives Purview policy configuration including user identifiers, under its own terms, and the non-Microsoft network integrations turn on a per-request Purview meter that the Usage center lists as not pausable.
 
-If nobody acts, nothing is purchased and no traffic is inspected: the store adds a catalogue to the DLP console, and the roadmap describes no change for end users. The work is to decide, before a team member clicks Get solution, who may buy, which subscription pays, and which partners may receive policy and identity data.
+If nobody acts, the store adds a catalogue to the DLP console, and the roadmap describes no change for end users. Network discovery and protection require a configured integration and collection or DLP policy. The work is to decide, before a team member clicks Get solution, who may buy, which subscription pays, and which partners may receive policy and identity data.
 
 ## Risk assessment
 
 **Data exposure**
-- Once an integration is configured, Purview shares DLP and collection policy configuration with the partner solution, which sends matching network traffic to Purview for classification. Microsoft warns that non-Microsoft partners can access and possibly store some policy configuration, including user identifiers, under their own terms and privacy policy. The decision to buy is the control.
+- Once an integration is configured, Purview shares DLP and collection policy configuration with the partner solution, which sends matching network traffic to Purview for classification. Microsoft warns that non-Microsoft partners can access and possibly store some policy configuration, including user identifiers, under their own terms and privacy policy. Review the integration and policy configuration before sharing data.
 - If a collection policy turns on content capture, the full conversation between the user and the AI app is sent to Purview.
 
 **Security & identity**
@@ -138,7 +148,7 @@ If nobody acts, nothing is purchased and no traffic is inspected: the store adds
 - Network data security policies don't apply to B2B guest users, so guest traffic stays outside these protections.
 
 **Autonomy & actions**
-- Network DLP policies support **Audit only** and **Block**. A Block rule lets the partner's inline service stop user uploads and prompts to cloud and AI apps; supported activities and actions differ by integration.
+- Network DLP policies support **Audit only** and **Block**. A Block rule lets the partner's inline service stop user uploads and prompts to cloud and AI apps ([network data security DLP scenario](https://learn.microsoft.com/purview/dlp-create-policy-ai-network-data-security)); supported activities and actions differ by integration.
 
 **Change & support**
 - Allow up to 24 hours for policies to reach the partner service and for the first data to appear, then up to 30 minutes per event in the audit log and activity explorer.
@@ -170,7 +180,6 @@ If nobody acts, nothing is purchased and no traffic is inspected: the store adds
 - Compare Microsoft Entra Global Secure Access, which needs no pay-as-you-go setup, with partner options before committing.
 
 ### At rollout
-- Start network DLP rules on **Audit only** for a pilot group before switching any to **Block**.
 - Confirm with the partner which activities and actions its integration supports before writing rules that rely on them.
 - Allow 24 hours after configuring the integration before judging whether policies are working.
 
@@ -186,35 +195,28 @@ If nobody acts, nothing is purchased and no traffic is inspected: the store adds
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant-wide switch to show or hide the Security Store in Purview DLP</strong><br><small>Tenant</small><br><small class="controls__note">Purchases still need Owner or Contributor on the Azure subscription that is billed.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Purview pay-as-you-go billing, needed for non-Microsoft network integrations, is turned on</strong><br><small>Tenant</small><br><small class="controls__note">Global Administrator only; in preview. Select the Azure subscription and resource group to bill there.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Account details <a href="https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Purview pay-as-you-go billing, needed for non-Microsoft network integrations, is turned on</strong><br><small>Tenant</small><br><small class="controls__note">Global Administrator only; in preview. Select the Azure subscription and resource group to bill there.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Account details › Azure subscription › resource group <a href="https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Pay-as-you-go usage for In-transit protection of data at the network layer</strong><br><small>Tenant</small><br><small class="controls__note">Preview. Listed as not pausable. Needs Global Reader, Security Reader or Global Admin.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Usage center › Pay-as-you-go <a href="https://learn.microsoft.com/purview/purview-billing-usage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Searching audit records of network data security activity</strong><br><small>Tenant</small><br><small class="controls__note">Network data security events can take up to 30 minutes to appear.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog</code> <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no setting that hides or turns off the Security Store inside Purview DLP at the time of writing (November 2026); the practical gate on purchases is who holds Owner or Contributor on an Azure subscription. Purchased solutions can be viewed, moved to another billing subscription or resource group, or cancelled in Security Store under **Management > My solutions**. The Usage center is in preview and needs Global Reader, Security Reader or Global Admin. Whether Azure Marketplace purchase policies apply to Security Store purchases is not stated (see Open questions).
+Microsoft Learn documents no setting that hides or turns off the Security Store inside Purview DLP at the time of writing (November 2026); the practical gate on purchases is who holds Owner or Contributor on an Azure subscription. View purchased solutions in Security Store > Management > My solutions. To change the billing subscription or resource group, or cancel a purchase, select the solution > View details > resource name; this opens the SaaS tool in the Azure portal. The Usage center is in preview and needs Global Reader, Security Reader or Global Admin. Security Store private-offer purchases must follow Microsoft Marketplace eligibility checks: the billing account must allow Marketplace purchases, and an enabled private Marketplace must approve the offer plans ([Prepare your account for private offers](https://learn.microsoft.com/marketplace/private-offers-pre-check)).
 
 ## Open questions
 
-- Do Private Microsoft Marketplace rules and Enterprise Agreement Marketplace purchase settings stop purchases started from the Security Store in Purview DLP? Watch the Security Store documentation.
 - Which Purview role is needed to open the Security Store page in DLP, and will Microsoft add a setting to hide it? Watch the Purview DLP permissions page.
 - Will Microsoft add a pause or cap for In-transit protection of data at the network layer in the Usage center?
 - Which of the listed partner integrations are generally available and which are in preview, and who supports each? Watch the network data security page.
 
 <!-- rationale
-risk: Low. The store is a catalogue and purchase route: nothing reaches users, data or spend until someone with Owner or Contributor on an Azure subscription buys and then configures an integration.
+risk: Low. The store is a catalogue and purchase route: network discovery and protection require a configured integration and collection or DLP policy.
 cost: Variable. Partner solutions are billed to an Azure subscription at the partner's price, and non-Microsoft network integrations also need Purview E5 and the Purview pay-as-you-go meter, charged per outbound request.
-impact: Low. The store is aimed at Purview DLP administrators; end users are affected only after an integration is bought and a network DLP policy is applied to them.
+impact: Low. The store is aimed at Purview DLP administrators; network discovery and protection require a configured integration and collection or DLP policy.
 -->
 
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary; Why it matters; Risk assessment: Data exposure; rationales: risk and impact / applicability: Nothing can be connected, inspect traffic or affect users and data until someone buys a solution through the store; buying is the data-exposure control. | Found: Searched: Microsoft Security Store Purview DLP no traffic inspected until purchase integration existing subscription trial. Opened Security Store overview, SaaS purchase instructions, network-data-security-learn and dlp-create-policy-ai-network-data-security; none states a universal purchase gate. | Fix: Replace the summary's second sentence with 'Purchasing requires a deliberate checkout; decide who may buy and on which Azure subscription.' Replace the no-traffic-until-purchase assertion and the rationales' purchase prerequisite with 'Network discovery and protection require a configured integration and collection or DLP policy.' Replace 'The decision to buy is the control' with 'Review the integration and policy configuration before sharing data.' Cite https://learn.microsoft.com/purview/dlp-network-data-security-learn.
-- [contradicted, blocker] Governance controls; Open questions / absence: Whether Marketplace purchase policies, including private Marketplace and EA settings, apply to Security Store purchases is not stated. | Found: Your billing account policy must be enabled for Microsoft Marketplace purchases ... If the private Marketplace is enabled for the tenant associated with your private offer's billing account, ensure that the private offer's plans are added to the collection and approved for purchase. | Fix: Replace the final Governance controls sentence with 'Security Store private-offer purchases must follow Microsoft Marketplace eligibility checks: the billing account must allow Marketplace purchases, and an enabled private Marketplace must approve the offer plans.' Remove the first Open questions bullet. Cite https://learn.microsoft.com/marketplace/private-offers-pre-check alongside the already-cited https://learn.microsoft.com/security/store/customers/how-to-purchase-saas-solutions-private-offers, which explicitly directs buyers to those checks. | Source: https://learn.microsoft.com/marketplace/private-offers-pre-check
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / applicability: A network Block rule can restrict uploaded files and text prompts sent to cloud and AI apps. | Found: Select + Add an action and choose Restrict browser and network activities. Select Text sent to or shared with cloud or AI apps and File uploaded to or shared with cloud or AI apps. Select Block for both. | Fix: Add https://learn.microsoft.com/purview/dlp-create-policy-ai-network-data-security to sources and cite it for the sentence about blocking uploads and prompts. | Source: https://learn.microsoft.com/purview/dlp-create-policy-ai-network-data-security
-- [supported, minor] controls[1].ui; Governance guidance: Before rollout / admin-path: Purview portal > Settings > Account details is the route to pay-as-you-go enablement. | Found: This can also be done from Settings > Account details. Select your active Azure subscription from the list. ... Select the resource group. | Fix: The path correctly reaches the enablement page. Set controls[1].ui.path to 'Settings > Account details > Azure subscription > resource group' to carry the documented route through the billing selections, retaining the existing preview and role note. | Source: https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement
-- [supported, minor] Governance controls / admin-path: Security Store > Management > My solutions is where purchased solutions can be viewed, moved or cancelled. | Found: Find your purchased SaaS solution and select View details. Select the resource name. This redirects you to the SaaS tool in the Azure portal | Fix: Replace the sentence with 'View purchased solutions in Security Store > Management > My solutions. To change the billing subscription or resource group, or cancel a purchase, select the solution > View details > resource name; this opens the SaaS tool in the Azure portal.' Keep the existing private-offer source. | Source: https://learn.microsoft.com/security/store/customers/how-to-purchase-saas-solutions-private-offers
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist tells readers to set network DLP rules to Audit only and then Block, but that control has no table row. | Found: Start network DLP rules on Audit only for a pilot group before switching any to Block. | Table rows: store visibility; pay-as-you-go enablement; pay-as-you-go usage; audit search. | Fix: Remove the checklist bullet 'Start network DLP rules on Audit only for a pilot group before switching any to Block.' It directs readers to set a control missing from the table; do not add a row as part of this correction.
+- [supported, minor] controls[0].note; Why it matters; Scope: Who can buy; Governance controls / role: A purchaser needs Azure Subscription Owner or Contributor on the subscription being billed. | Found: Either the Azure Subscription Contributor or Azure Subscription Owner role in the subscription where you want to bill the SaaS solution. | Fix: Qualify the purchase-role statement: 'The Security Store purchase guide lists Azure Subscription Owner or Contributor. Microsoft's Marketplace private-offer pre-check lists Account administrator for Microsoft Online Services Program accounts.' The differing guidance is at https://learn.microsoft.com/marketplace/private-offers-pre-check. | Source: https://learn.microsoft.com/security/store/customers/how-to-purchase-a-saas-solution-and-deploy-a-linked-solution
 -->

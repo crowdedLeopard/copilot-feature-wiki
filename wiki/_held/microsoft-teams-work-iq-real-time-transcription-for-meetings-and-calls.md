@@ -25,6 +25,12 @@ sources:
   - title: "Microsoft 365 Roadmap 572674"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=572674"
     kind: "roadmap"
+  - title: "Work IQ real-time transcripts developer guide (preview)"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts"
+    kind: "learn"
+  - title: "Work IQ MCP overview"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview"
+    kind: "learn"
   - title: "Manage transcript API access for Teams meetings"
     url: "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access"
     kind: "learn"
@@ -59,7 +65,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMeetingConfiguration -EnableWorkIQTranscriptAccess $true -Identity Global"
       docs: "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access"
-    note: "Off by default. Needs the latest Teams PowerShell module. Learn does not name this roadmap item or MCP."
+    note: "Off by default. Needs the latest Teams PowerShell module."
   - governs: "Whether transcription can run in meetings (existing control, not specific to Work IQ)"
     scope: "user"
     ui:
@@ -73,7 +79,7 @@ controls:
     note: "Decides whether transcription can run; it does not decide whether apps receive the transcript."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-17"
+updated: "2026-11-28"
 roadmapModified: "2026-11-17T18:36:41"
 changes:
   - date: "2026-11-17"
@@ -90,19 +96,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 83 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-28"
+    note: "Corrected: Learn now documents real-time transcripts through the Work IQ MCP server (public preview), with the WorkIQ access and MCP policy requirements for that route; added the service principal note and removed two answered open questions."
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 91 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-11-28"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 80
+  claims: 91
+  confirmed: 90
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "8ddd900f8f89bddccb117eefbfba1693"
+  contradicted: 1
+  attempts: 2
+  hash: "39b03949b82ccb1328e272a5194e9ea0"
 ---
 
 ## What's changing
@@ -111,7 +121,7 @@ The roadmap item says Work IQ will let authorised apps and AI agents read transc
 
 The roadmap record lists the item as In development, with a preview targeted for December CY2026 and general availability targeted for January CY2027, for Worldwide (Standard Multi-Tenant) on desktop and web. These are Microsoft's targets.
 
-Microsoft Learn does not mention this roadmap item or an MCP transcript tool at the time of writing (November 2026). It does document the setting that governs the same capability: Work IQ lets agents and apps, including ones an organisation builds, receive the transcript of a Teams meeting or call while it is in progress, and the **WorkIQ access** setting controls whether they can. Learn states that Work IQ access takes effect on 14 November 2026, which is earlier than the roadmap's preview and general availability targets. Both are reported here as written.
+Microsoft Learn now documents Work IQ real-time transcripts through the Work IQ MCP server in a public-preview [developer guide](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts); features, schemas and payload fields can change before general availability. Learn also documents the setting that governs the same capability: Work IQ lets agents and apps, including ones an organisation builds, receive the transcript of a Teams meeting or call while it is in progress, and the **WorkIQ access** setting controls whether they can. Learn states that Work IQ access takes effect on 14 November 2026, which is earlier than the roadmap's preview and general availability targets. Both are reported here as written.
 
 The same capability has its own briefing from an earlier roadmap item: [Work IQ: real-time Teams meeting transcripts for apps and agents](/features/work-iq-real-time-transcripts/).
 
@@ -149,7 +159,7 @@ Microsoft has not published a Copilot Credit rate for live transcript access at 
 
 The roadmap lists Worldwide (Standard Multi-Tenant) only, on desktop and web, for Microsoft Teams and Work IQ. It does not list the US Government clouds; that is a record fact and not a statement that the feature is unavailable there.
 
-Learn lists conditions for an app to receive a real-time transcript: AI is allowed in the meeting, transcription is running (Work IQ does not start transcription), the app acts on behalf of a signed-in user with the permissions it needs in Microsoft Entra ID, and Work IQ is enabled for that user's organisation. Enabling Work IQ in an organisation is a one-time step by a Global Administrator.
+Learn lists conditions for an app to receive a real-time transcript: AI is allowed in the meeting, transcription is running (Work IQ does not start transcription), the app acts on behalf of a signed-in user with the permissions it needs in Microsoft Entra ID, and Work IQ is enabled for that user's organisation. The Work IQ setup guide describes a one-time Global Administrator setup; the [Work IQ MCP overview](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview#authentication) says the Work IQ service principal is created automatically in the tenant when Work IQ is first used, and that in some corner cases it might not exist yet and tenant administrators can provision it.
 
 The Teams setting is a tenant-level setting in meeting settings. Learn does not describe a per-user or per-meeting switch for Work IQ access.
 
@@ -175,7 +185,7 @@ The Teams setting is a tenant-level setting in meeting settings. Learn does not 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Work IQ can deliver real-time transcripts to apps and agents</strong><br><small>Tenant</small><br><small class="controls__note">Off by default. Needs the latest Teams PowerShell module. Learn does not name this roadmap item or MCP.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting settings › Transcript API access › WorkIQ access <a href="https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingConfiguration -EnableWorkIQTranscriptAccess $true -Identity Global</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Work IQ can deliver real-time transcripts to apps and agents</strong><br><small>Tenant</small><br><small class="controls__note">Off by default. Needs the latest Teams PowerShell module.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting settings › Transcript API access › WorkIQ access <a href="https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingConfiguration -EnableWorkIQTranscriptAccess $true -Identity Global</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether transcription can run in meetings (existing control, not specific to Work IQ)</strong><br><small>User</small><br><small class="controls__note">Decides whether transcription can run; it does not decide whether apps receive the transcript.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Transcription <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowTranscription $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -184,14 +194,12 @@ The **WorkIQ access** setting is the control Learn documents for this capability
 
 The meeting policy **Transcription** setting is an existing control that decides whether transcription can run. It does not control whether apps receive the transcript, and Learn's table says that when Allow AI in all meetings is off, no transcript is available whether Work IQ access is on or off.
 
-Per-app permissions in Microsoft Entra ID are a condition Learn gives for receiving a transcript, but that Learn page gives no path for them, so no row is listed. Learn does not say whether the setting applies to an MCP route specifically; the roadmap says transcripts arrive through MCP, and Learn lists a remote MCP server among the Work IQ API endpoints. Microsoft Learn documents tenant-level Work IQ MCP policy controls separately; it does not explicitly map those controls to this planned live-transcript capability. See [Policy governance for Work IQ MCP](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp).
+Per-app permissions in Microsoft Entra ID are a condition Learn gives for receiving a transcript, but that Learn page gives no path for them, so no row is listed. The public-preview [real-time transcripts developer guide](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts) confirms that WorkIQ access must be on for live transcripts through the Work IQ MCP server. Microsoft Learn documents tenant-level Work IQ MCP policy controls separately; the real-time transcripts developer guide requires that policy to allow subscription operations using create_entity, do_action and delete_entity. See [Policy governance for Work IQ MCP](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp) and the [real-time transcripts developer guide](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts).
 
 ## Open questions
 
-- Does the **WorkIQ access** setting that Learn documents also govern the MCP route the roadmap describes? Watch the Learn page Manage transcript API access for Teams meetings and the Work IQ MCP documentation.
 - How does the 14 November 2026 effective date on Learn relate to the roadmap's December CY2026 preview and January CY2027 general availability? Watch the roadmap item and Message center.
 - What does a transcript-reading call cost in Copilot Credits? No rate is published at the time of writing (November 2026).
-- Which permissions and consent will an app need to read live transcripts through MCP, and where will admins grant them? The roadmap says applicable permissions and consent are required but names none.
 
 <!-- rationale
 risk: Medium. Live speech and speaker names can reach apps and agents, but Learn documents Work IQ access to real-time transcripts as off by default, with a Teams admin center switch.
@@ -202,11 +210,5 @@ impact: Low. New use requires an administrator to enable access, but existing Wo
 <!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: third paragraph / absence: Microsoft Learn does not document an MCP transcript tool at the time of writing in November 2026. | Found: Your app subscribes to the meeting transcript by calling the create_entity tool. Work IQ returns a subscription ID and a stream URL. | Fix: Replace the first sentence of What's changing's third paragraph with: "Microsoft Learn now documents Work IQ real-time transcripts through the Work IQ MCP server in a public-preview developer guide." Add https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts to sources. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts
-- [contradicted, blocker] Governance controls: third paragraph after table; Open questions: first bullet / absence: Learn does not say whether WorkIQ access applies to the MCP live-transcript route. | Found: You subscribe to a live meeting through the Work IQ MCP server ... Work IQ access to real-time transcripts is on ... turn on WorkIQ access, or run Set-CsTeamsMeetingConfiguration -EnableWorkIQTranscriptAccess $true -Identity Global. | Fix: Replace the sentence beginning "Learn does not say whether the setting applies" with: "The public-preview real-time transcripts developer guide confirms that WorkIQ access must be on for live transcripts through the Work IQ MCP server." Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts. Remove the first Open questions bullet because that guide answers it. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts
-- [contradicted, blocker] Governance controls: third paragraph after table / absence: Microsoft does not explicitly map Work IQ MCP policy controls to live-transcript access. | Found: Work IQ MCP policy allows the subscription operations ... Subscribing, retrieving segments, and unsubscribing use the create_entity, do_action, and delete_entity tools. | Fix: Replace "Microsoft Learn documents tenant-level Work IQ MCP policy controls separately; it does not explicitly map those controls to this planned live-transcript capability" with: "Microsoft Learn documents tenant-level Work IQ MCP policy controls separately; the real-time transcripts developer guide requires that policy to allow subscription operations using create_entity, do_action and delete_entity." Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts alongside the existing policy-governance link. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: previewDate; What's changing; Open questions / record: The roadmap preview target is December CY2026. | Found: "previewDate": "December CY2026" | Fix: Keep the roadmap preview target. Add to What's changing: "Microsoft Learn now describes Work IQ real-time transcripts through MCP as available in public preview; features, schemas and payload fields can change before general availability." Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts and retain the separately attributed roadmap targets.
-- [supported, minor] Cost and licensing: setup-guide prerequisites; Scope: second paragraph / role: Enabling Work IQ is described as a setup performed by a Global Administrator. | Found: A user with Global Administrator role for the one-time Work IQ setup | Fix: Keep the prerequisites attributed to the setup guide. Replace Scope's final sentence in its second paragraph with: "The Work IQ setup guide describes a one-time Global Administrator setup; the MCP overview says the service principal is created automatically on first use, with manual provisioning potentially needed before first use." Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview#authentication, which states: "The Work IQ service principal is created automatically in the tenant when you use Work IQ for the first time." | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq
-- [supported, minor] Open questions: fourth bullet / record: The roadmap requires applicable permissions and consent but names none. | Found: requires applicable permissions and consent | Fix: Replace the fourth Open questions bullet with: "The public-preview developer guide specifies the Work IQ delegated permission WorkIQAgent.Ask and requires admin consent for live-transcript access through MCP." Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts#prerequisites, which says "Add the Work IQ delegated permission WorkIQAgent.Ask" and "Grant admin consent for the permission." The roadmap's omission is accurate, but presenting the permission as an unanswered question is misleading now.
+- [contradicted, blocker] Cost and licensing; Open questions / absence: Microsoft has not published a Copilot Credit rate for live transcript access. | Found: Work IQ API consumption consists of two parts: variable charge for query-style consumption (grounding, retrieval, and reasoning) and a static usage component for actions and tools invoked through Work IQ. Static | Work IQ Tool API | 0.1 Copilot Credits per API call | Fix: Replace the first sentence of the third Cost and licensing paragraph with: 'Microsoft publishes a general Work IQ Tool API rate of 0.1 Copilot Credits per API call, but has not published a rate specific to live transcript streaming at the time of writing (November 2026).' Cite https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability. This removes the inference that no estimate can use published figures: subscription and retrieval use Work IQ MCP tools. Replace the second Open questions bullet with: 'What is the billing treatment for live transcript streaming beyond Work IQ tool calls? A transcript-specific streaming rate is not yet published at the time of writing (November 2026).' | Source: https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability
 -->

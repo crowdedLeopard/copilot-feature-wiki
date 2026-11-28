@@ -1,0 +1,858 @@
+{
+  "slug": "microsoft-purview-ediscovery-add-sample-to-review-set",
+  "roadmapId": 516578,
+  "title": "Microsoft Purview eDiscovery: add a statistical or percentage sample of search results to a review set",
+  "status": "held",
+  "date": "2026-11-28",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-28",
+    "reasons": [
+      "4 blocking findings (claims 28, 29, 59, 60)"
+    ]
+  },
+  "counts": {
+    "claims": 62,
+    "confirmed": 56,
+    "unconfirmed": 4,
+    "contradicted": 2,
+    "blocker": 4,
+    "major": 2,
+    "minor": 5
+  },
+  "summary": "Hold: the no-cost rating overlooks documented Azure storage billing when non-Microsoft 365 AI data is added to a review set. Microsoft already documents sampling mode and parameters in the process report, so that question should not remain open. The sampling defaults, prerequisites, roadmap details and principal controls are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists this feature as Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap publishes no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "Users adding search results to a review set can add a statistical or percentage sample instead of the full result set.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+      "quote": "You can add all search results or configure sampling to add a statistically representative subset based on confidence or percentage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing: opening paragraph; rationale: impact",
+      "type": "behaviour",
+      "claim": "Configure sampling is a section in the Microsoft Purview portal's Add items to review set flyout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+      "quote": "On the Add items to review set flyout, select Add to a new review set or Add to an existing review set. ... In the Configure sampling section, choose one of the following options",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing: Add all search results; summary; Why it matters",
+      "type": "default",
+      "claim": "Add all search results to review set is the default and commits every matching item.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+      "quote": "Add all search results to review set (default): Commits every item that matches the search query to the review set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing: confidence-based option",
+      "type": "behaviour",
+      "claim": "Add samples to review set based on confidence uses Confidence level and Confidence interval.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+      "quote": "Add samples to review set based on confidence: Commits a statistically derived sample based on a Confidence level and Confidence interval.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: confidence-based option; Governance guidance",
+      "type": "default",
+      "claim": "Confidence level defaults to 95%.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+      "quote": "The confidence level (default: 95%) is the probability that your sample reflects the characteristics of the entire search result population.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: confidence-based option; Governance guidance",
+      "type": "default",
+      "claim": "Confidence interval defaults to 5%.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+      "quote": "The confidence interval (default: 5%) is the range within which the true value is expected to fall.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: confidence-based option",
+      "type": "behaviour",
+      "claim": "Higher confidence and tighter intervals produce larger samples.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+      "quote": "Higher confidence and tighter intervals produce larger samples.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: percentage-based option",
+      "type": "behaviour",
+      "claim": "Add samples to review set based on percentage commits a specified percentage of total estimated items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+      "quote": "Add samples to review set based on percentage: Commits a specified percentage of the total estimated items.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: percentage-based option",
+      "type": "behaviour",
+      "claim": "The Sample size field accepts values between 1 and 99 per cent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+      "quote": "Enter a value between 1 and 99 in the Sample size field (default: 50%).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: percentage-based option; Governance guidance",
+      "type": "default",
+      "claim": "Percentage Sample size defaults to 50%.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+      "quote": "Enter a value between 1 and 99 in the Sample size field (default: 50%).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: prerequisites; controls[0].note; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Sampling requires a completed Generate statistics process on the search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+      "quote": "Sampling options are only available after you complete the Generate statistics process on the search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: prerequisites; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Sampling is disabled when statistics are missing, outdated or no longer match the query or data sources, leaving only adding all results available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+      "quote": "If statistics haven't been generated, are outdated, or the query or data sources changed since statistics were last run, sampling options are disabled and only the Add all search results option is available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Search statistics expire after 14 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-results",
+      "quote": "Search statistics expire after 14 days. Re-run search statistics for any searches older than 14 days to view current statistics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Expansion and extraction can cause actual review set item counts to differ slightly from the calculated sample size.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+      "quote": "During the add-to-review-set process, items undergo expansion and extraction, which can result in minor variances between the expected and actual item counts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters: opening paragraph",
+      "type": "behaviour",
+      "claim": "Adding results copies items from original mailboxes and sites into review set storage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+      "quote": "Adding data to a review set is a long-running process that includes gathering items from the original data sources in Microsoft 365 (for example, from mailboxes and sites), copying them to the Azure Storage location",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters: opening paragraph",
+      "type": "behaviour",
+      "claim": "Items added to a review set are reindexed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+      "quote": "All items (including the content and metadata) are reindexed so that all data in the review set is fully searchable during the review of the case data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: defaultState; summary; Why it matters; controls[0].note; rationale: risk",
+      "type": "default",
+      "claim": "Sampling is user-opt-in, selected per add-to-review-set process rather than requiring an administrator to enable it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+      "quote": "In the Configure sampling section, choose one of the following options to control how many items are added to the review set. ... Add all search results to review set (default)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters: second paragraph; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Review set tagging, analytics and exports operate on the content added to that review set, not on omitted search results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc",
+      "quote": "Review sets provide a static, known set of content that you can search, filter, tag, analyze, and predict relevancy using predictive coding models.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A sampled review set looks like any other review set.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: eDiscovery sampled review set display indicator report sampling parameters permissions roles. Opened add-to-review-set, permissions and process-report pages; none states that sampled and unsampled review sets look identical.",
+      "severity": "major",
+      "fix": "Remove 'A sampled review set looks like any other review set.' Keep the naming-convention advice as the wiki's advice, not a statement about the interface."
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Sampling selects a smaller subset of the search results rather than introducing a new data source.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature allows users to add only a sampled subset of search results to a review set, rather than adding the entire query output.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Case membership and existing eDiscovery permissions govern access to review set content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "This role lets users access review sets in eDiscovery. Users who are assigned this role can see and open the list of cases that they're members of.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The feature adds no role.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Purview eDiscovery add sample review set new role permission identity sampling account. Opened edisc-permissions and edisc-search-add-to-review-set; these describe existing roles but do not explicitly state that the feature adds no role.",
+      "severity": "blocker",
+      "fix": "Remove 'No change: the feature adds no role, permission or identity.' Retain the next sentence describing the existing role group and case membership."
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The feature adds no permission.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Purview eDiscovery add sample review set new role permission identity sampling account. Opened edisc-permissions and edisc-search-add-to-review-set; neither states that sampling introduces no permission.",
+      "severity": "blocker",
+      "fix": "Remove 'No change: the feature adds no role, permission or identity.' Retain the documented existing permissions and case-membership explanation."
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The feature adds no identity.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Purview eDiscovery add sample review set new role permission identity sampling account. Opened edisc-permissions and edisc-search-add-to-review-set; neither explicitly describes the feature's identity changes or their absence.",
+      "severity": "major",
+      "fix": "Remove 'No change: the feature adds no role, permission or identity.' Do not replace it with an inferred statement about the processing identity."
+    },
+    {
+      "n": 31,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Microsoft Purview portal > eDiscovery > Cases > case > Searches > search > Add to review set > Configure sampling reaches the sampling section.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+      "quote": "Select a search on the Searches tab, and then select Add to review set. ... On the Add items to review set flyout, select Add to a new review set or Add to an existing review set. ... In the Configure sampling section, choose one of the following options",
+      "severity": "minor",
+      "fix": "The cited edisc-settings-review-sets page supplies eDiscovery > Cases > case. Extend the row to end at an option: 'eDiscovery > Cases > case > Searches > search > Add to review set > Configure sampling > Add samples to review set based on confidence'. The current path correctly reaches the flyout but stops at its section rather than a sampling option; the target review set is selected on that flyout."
+    },
+    {
+      "n": 32,
+      "where": "controls[0].api; controls[0].note; Scope: Automation; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no sampling API or PowerShell parameter, including in Graph addToReviewSet.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph add sample review set; site:learn.microsoft.com/powershell eDiscovery review set sampling confidence SampleSize. Read addToReviewSet v1.0 and beta request-body tables: additionalDataOptions, cloudAttachmentVersion, documentVersion, itemsToInclude, search; no sampling parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].ui and controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No tenant or case sampling switch, enforced default or fixed-parameter setting is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: eDiscovery sampling review set tenant case disable default settings PowerShell sampling confidence percentage. Opened edisc-settings-general, edisc-settings-review-sets and Graph ediscoveryCaseSettings beta; none documents a sampling switch, default or fixed parameters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "General eDiscovery settings control the default licence level for new cases.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-settings-general",
+      "quote": "General settings in eDiscovery let you set the default license level for all cases you create in eDiscovery. ... Enabling premium eDiscovery features only affects new cases",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "The cited case review set settings page describes grouping rather than sampling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-settings-review-sets",
+      "quote": "You can configure grouping settings for each Microsoft Purview eDiscovery case to control how the data in a review set is grouped and displayed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The printed Settings > Role groups > Role groups for Microsoft Purview solutions > eDiscovery Manager > Edit > Manage eDiscovery Manager > Choose users path is documented.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "Go to Settings > Role groups. ... On Role groups for Microsoft Purview solutions, select eDiscovery Manager. ... Select Edit. ... On Manage eDiscovery Manager, select Choose users or Choose groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Add-RoleGroupMember \"eDiscoveryManager\" -Member <name of security group> is a documented command for this membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "Add-RoleGroupMember \"eDiscoveryManager\" -Member <name of security group>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "The command runs in Security & Compliance PowerShell and adds a mail-enabled security group to the Managers subgroup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "You can add a mail-enabled security group as a member of the eDiscovery Managers subgroup in the eDiscovery Manager role group by using the Add-RoleGroupMember cmdlet in Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The eDiscovery Manager role group contains eDiscovery Manager and eDiscovery Administrator subgroups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "The primary eDiscovery-related role group in Microsoft Purview portal is called eDiscovery Manager. This role group contains two subgroups: ... eDiscovery Manager ... eDiscovery Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].governs; Scope: Roles; Governance guidance; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "eDiscovery Managers can create and manage cases, run their searches and access case data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "Members can also create and manage cases, add, and remove users for a case, create case holds, run searches associated with a case, and access case data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].note; Scope: Roles",
+      "type": "role",
+      "claim": "eDiscovery Managers can access only cases they create.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "eDiscovery Managers can only access and manage the cases they create. They can't access or manage cases created by other eDiscovery Managers.",
+      "severity": "minor",
+      "fix": "Replace the unqualified sentence with: 'The permissions page says eDiscovery Managers access only cases they create, but its RBAC note says non-administrator case visibility is limited to cases where the user is a member; the Microsoft Purview service description likewise describes access by case membership.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-ediscovery, which states 'eDiscovery managers can only access the cases of which they're members.'"
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "Sampling is included as an option inside licensed premium review sets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc",
+      "quote": "If your organization has an Office 365 E5 or Microsoft 365 E5 subscription (or related E5 add-on subscriptions), you can further manage cases and analyze content by using premium eDiscovery features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Review sets are supported under premium eDiscovery features, not standard eDiscovery features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc",
+      "quote": "| Capability | eDiscovery feature support | Premium eDiscovery feature support | ... | Review sets |  | Supported. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description includes premium eDiscovery in the E5/A5/F5/G5, Purview Suite, eDiscovery and Audit add-on, and Office 365 E5/A5/G5 plans named in the briefing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "E5/A5/F5/G5, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft 365 E5/A5/F5/G5 eDiscovery and Audit, Office 365 E5/A5/G5 ... | eDiscovery (premium) | Included | Not included | Included | Included | Not included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 E3 and Microsoft 365 E3 do not include premium eDiscovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft Office 365 E3/A3/G3/F3, Microsoft 365 E3 ... | eDiscovery (premium) | Included | Not included | Included | Included | Not included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "A user whose data is analysed with premium features must have Office 365 E5 or Microsoft 365 E5, or a qualifying add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "To analyze a user's data when premium eDiscovery features are enabled, the user must be assigned an Office 365 E5 or Microsoft 365 E5 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Eligible E1/E3 users may obtain premium entitlement through Purview Suite or an eDiscovery and Audit add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "Alternatively, users with an Office 365 E1 or an Office 365 or Microsoft 365 E3 license can be assigned a Microsoft Purview Suite (formerly known as Microsoft 365 E5 Compliance) or Microsoft 365 eDiscovery and Audit add-on license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Case members using premium features to collect, view and analyse data do not need an E5 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "Administrators, compliance officers, or legal personnel who are assigned to cases as members and use premium eDiscovery features to collect, view, and analyze data don't need an E5 license.",
+      "severity": "minor",
+      "fix": "Add: 'The Microsoft Purview service description instead says that both the user whose data is analysed and the administrator performing the analysis must have the appropriate licence or add-on.' The already-cited service description gives that text in its Microsoft Purview eDiscovery section; report both rather than presenting the case-member exemption as uncontested."
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Data exposure; Cost and licensing: Meter and storage",
+      "type": "behaviour",
+      "claim": "Review set content is copied to Microsoft-owned, Microsoft-managed Azure Storage dedicated to the case.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+      "quote": "When you add content to a review set, the items and their metadata are copied to a Microsoft-managed Azure Storage location dedicated to the case. ... The storage is Microsoft-owned and Microsoft-managed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: Meter and storage; rationale: cost",
+      "type": "cost",
+      "claim": "Microsoft says customers do not see, manage or pay for review set storage resources directly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+      "quote": "Customers don't see, manage, or pay for these storage resources directly.",
+      "severity": "minor",
+      "fix": "Add: 'The eDiscovery billing page qualifies the storage entitlement: Microsoft 365 data and Microsoft 365 AI data storage are included, but adding non-Microsoft 365 AI data to review sets incurs pay-as-you-go storage charges in Azure.' Cite https://learn.microsoft.com/purview/edisc-billing#billing-details-for-non-microsoft-365-enterprise-and-cloud-ai-application-data."
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter and storage",
+      "type": "absence",
+      "claim": "No separate licence, price or meter specific to sampling is published as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: eDiscovery add sample review set licensing price meter sampling. Opened edisc, Purview service description, add-to-review-set and edisc-billing. These license review sets and meter non-Microsoft 365 AI storage, but name no separate sampling licence, price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Microsoft Purview portal > Audit > Search reaches audit search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Sign in to the Microsoft Purview portal. ... Select the Audit solution card. ... On the Search page, configure the following search criteria as applicable:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog is the documented PowerShell command for searching the audit log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "The underlying cmdlet used to search the audit log is an Exchange Online cmdlet, which is Search-UnifiedAuditLog. That means you can use this cmdlet to search the audit log",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[3].note; Governance controls",
+      "type": "role",
+      "claim": "Searching the audit log requires Audit Logs or View-Only Audit Logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log. ... To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center.",
+      "severity": "minor",
+      "fix": "Replace the role sentence with: 'Portal searches require the Audit Logs or View-Only Audit Logs role in Microsoft Purview; access to audit cmdlets requires one of those roles in the Exchange admin center.' Keep the existing Exchange Online PowerShell module statement."
+    },
+    {
+      "n": 55,
+      "where": "controls[3].note; Governance controls",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog must run in Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "You have to run this cmdlet in Exchange Online PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[3].note; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "PurviewSearchAddToReviewSetJobSubmitted records a user starting an add-to-review-set process from a search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities#ediscovery-activities",
+      "quote": "Submitted purview search add to review set job | PurviewSearchAddToReviewSetJobSubmitted | User triggered an “add to review set” process from a search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The add-to-review-set audit event includes relevant process settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities#ediscovery-activities",
+      "quote": "This audit activity includes the search name, ID, and the specific data sources and query values that were associated to the search. It also includes relevant add to review set process settings used.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls; Open questions: audit sampling fields",
+      "type": "absence",
+      "claim": "Microsoft does not spell out whether the audit event contains the sampling option and parameters.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: eDiscovery sampling audit PurviewSearchAddToReviewSetJobSubmitted confidence interval percentage parameters. Read Audit log activities excerpts and process-report documentation. Sampling fields are stated for Settings.csv, not explicitly for this audit operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Open questions: review set or process report sampling marker",
+      "type": "absence",
+      "claim": "Whether the process report identifies a sampled review set remains undocumented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/edisc-process-report-use#download-report",
+      "quote": "Sampling mode: Indicates the sampling method used for the Add to review set process. Values include All items, Percentage, or Confidence. ... Sample percentage ... Confidence level ... Confidence interval",
+      "severity": "blocker",
+      "fix": "Replace the final open question with: 'Does the review set interface itself mark a review set as sampled? The Settings CSV process report already records Sampling mode (All items, Percentage or Confidence), Sample percentage for Percentage mode, and Confidence level and Confidence interval for Confidence mode.' Cite https://learn.microsoft.com/purview/edisc-process-report-use#download-report. Do not leave the report's sampling marker as an open question."
+    },
+    {
+      "n": 60,
+      "where": "front matter: cost; rationale: cost",
+      "type": "consistency",
+      "claim": "The cost rating is none because review sets and their storage are included.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/edisc-billing",
+      "quote": "Non-Microsoft 365 AI data ... This data storage isn't included in your enterprise subscription and is subject to pay-as-you-go billing. ... The following eDiscovery processes use pay-as-you-go billing for non-Microsoft 365 AI data: ... Adding this data to a review set",
+      "severity": "blocker",
+      "fix": "Set cost to 'variable' and replace its rationale with: 'Variable. Microsoft 365 data and Microsoft 365 AI data storage are included in the enterprise subscription, but non-Microsoft 365 AI data added to a review set uses the Azure pay-as-you-go data storage meter.' Cite https://learn.microsoft.com/purview/edisc-billing. Keep the narrower statement that no separate sampling-specific price or meter is published."
+    },
+    {
+      "n": 61,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "The eDiscovery overview still says adding a sample of a collection into a review set was removed, unlike the add-to-review-set documentation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc",
+      "quote": "Adding only a sample of the collection into review set and deleting a search is removed in eDiscovery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-04-28T22:45:03.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-28T22:45:03\"",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-28T20:12:20.698Z",
+    "summary": {
+      "links": 12,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=516578",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/edisc",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/edisc-search-results",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/edisc-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/security-ediscoveryreviewset-addtoreviewset?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/edisc-settings-general",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/edisc-settings-review-sets",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-log-activities",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-search",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-ediscovery",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a search is added to a review set in full or as a confidence-based or percentage-based sample",
+        "docs": "https://learn.microsoft.com/purview/edisc-search-add-to-review-set",
+        "reachable": true,
+        "segments": [
+          "eDiscovery",
+          "Cases",
+          "case",
+          "Searches",
+          "search",
+          "Add to review set",
+          "Configure sampling"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Who can create and manage eDiscovery cases, run their searches and access case data",
+        "docs": "https://learn.microsoft.com/purview/edisc-permissions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Role groups",
+          "Role groups for Microsoft Purview solutions",
+          "eDiscovery Manager",
+          "Edit",
+          "Manage eDiscovery Manager",
+          "Choose users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Who can create and manage eDiscovery cases, run their searches and access case data",
+        "docs": "https://learn.microsoft.com/purview/edisc-permissions",
+        "reachable": true,
+        "token": "Add-RoleGroupMember",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Searching audit records of add-to-review-set processes",
+        "docs": "https://learn.microsoft.com/purview/audit-search",
+        "reachable": true,
+        "segments": [
+          "Audit",
+          "Search"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Searching audit records of add-to-review-set processes",
+        "docs": "https://learn.microsoft.com/purview/audit-search",
+        "reachable": true,
+        "token": "Search-UnifiedAuditLog",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

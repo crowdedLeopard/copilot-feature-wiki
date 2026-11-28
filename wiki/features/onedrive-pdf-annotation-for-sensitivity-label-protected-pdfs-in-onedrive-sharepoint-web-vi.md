@@ -71,12 +71,12 @@ controls:
       docs: "https://learn.microsoft.com/purview/create-sensitivity-labels"
     api:
       kind: "powershell"
-      call: "Set-Label -Identity <MasterIdParameter> -EncryptionRightsDefinitions <EncryptionRightsDefinitionsParameter>"
+      call: "Set-Label -Identity <ComplianceRuleIdParameter> -EncryptionEnabled $true -EncryptionProtectionType Template -EncryptionRightsDefinitions <EncryptionRightsDefinitionsParameter>"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-label"
     note: "Existing control. Encryption settings are on the label's Access control page (Assign permissions now). The label encryption settings restrict access to the content; the rights required specifically for annotation are not yet documented."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-21"
+updated: "2026-11-28"
 roadmapModified: "2026-10-15T22:47:30"
 changes:
   - date: "2026-11-20"
@@ -93,19 +93,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 47 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-11-28"
+    note: "Corrected the Set-Label call in row 2: EncryptionRightsDefinitions takes effect only with EncryptionEnabled and EncryptionProtectionType Template, so the call now sets both."
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-28"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "454c4863a3edbfafc17a6b7335b087cf"
+  contradicted: 0
+  attempts: 0
+  hash: "abaa5a60b65c74cdfc3122e5be4e72a6"
 ---
 
 ## What's changing
@@ -174,7 +178,7 @@ Prerequisites are not documented for this feature. Learn documents PDF support f
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether SharePoint and OneDrive support sensitivity labels on PDFs (existing tenant setting)</strong><br><small>Tenant</small><br><small class="controls__note">Existing control; Learn does not say this feature depends on it. In the portal, the Protect PDFs with Auto-labeling banner turns it on. The cmdlet needs the SharePoint Online administrator role.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Sensitivity labels › Policies › Auto-labeling policies › Protect PDFs with Auto-labeling <a href="https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -EnableSensitivityLabelforPDF $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users hold which usage rights on files a label encrypts</strong><br><small class="controls__note">Existing control. Encryption settings are on the label's Access control page (Assign permissions now). The label encryption settings restrict access to the content; the rights required specifically for annotation are not yet documented.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Sensitivity labels <a href="https://learn.microsoft.com/purview/create-sensitivity-labels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;MasterIdParameter&gt; -EncryptionRightsDefinitions &lt;EncryptionRightsDefinitionsParameter&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-label" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users hold which usage rights on files a label encrypts</strong><br><small class="controls__note">Existing control. Encryption settings are on the label's Access control page (Assign permissions now). The label encryption settings restrict access to the content; the rights required specifically for annotation are not yet documented.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Sensitivity labels <a href="https://learn.microsoft.com/purview/create-sensitivity-labels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;ComplianceRuleIdParameter&gt; -EncryptionEnabled $true -EncryptionProtectionType Template -EncryptionRightsDefinitions &lt;EncryptionRightsDefinitionsParameter&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-label" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -194,10 +198,8 @@ cost: Low. The only cost the sources show is admin time to test it; a licence or
 impact: Low. Only users who open label-protected PDFs in the OneDrive or SharePoint web viewer, and hold usage rights on them, would notice.
 -->
 
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].api; Governance controls / command: Set-Label -Identity <MasterIdParameter> -EncryptionRightsDefinitions <EncryptionRightsDefinitionsParameter> is the call that changes users' encryption usage rights. | Found: This parameter is meaningful only when the EncryptionEnabled parameter value is either $true or $false and the EncryptionProtectionType parameter value is Template. | Fix: Replace controls[1].api.call and the matching rendered call with 'Set-Label -Identity <MasterIdParameter> -EncryptionEnabled $true -EncryptionProtectionType Template -EncryptionRightsDefinitions <EncryptionRightsDefinitionsParameter>'. The reference explicitly conditions EncryptionRightsDefinitions on these encryption parameters; the replacement keeps encryption enabled while setting template-based rights. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-label
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls / admin-path: Solutions > Information Protection > Sensitivity labels in the Microsoft Purview portal is the route given for managing label encryption permissions. | Found: Sign in to the Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels ... To edit an existing label, select it, and then select the Edit label icon. | Fix: Extend controls[1].ui.path and the matching rendered path to 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now > Assign permissions > Choose permissions'. Set controls[1].ui.docs and its rendered Learn link to https://learn.microsoft.com/purview/encryption-sensitivity-labels, which documents the permission settings; retain create-sensitivity-labels in sources for the editing route. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [supported, minor] controls[1].ui / admin-path: Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels is the route given for managing labels' encryption permissions. | Found: Sign in to the Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels ... To edit an existing label, select it, and then select the Edit label icon. | Fix: Extend controls[1].ui.path to 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Files & other data assets > Choose protection settings for the types of items you selected > Control access > Access control > Configure access control settings > Assign permissions now'. The remaining encryption steps are documented at the already-cited https://learn.microsoft.com/purview/encryption-sensitivity-labels; keep the existing creation/editing citation. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
 -->

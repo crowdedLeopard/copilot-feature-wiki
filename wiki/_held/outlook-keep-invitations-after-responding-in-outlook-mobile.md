@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "none"
 impact: "low"
-defaultState: "user-opt-in"
+defaultState: "unknown"
 action: "none"
 licensing:
   model: "included"
@@ -35,7 +35,7 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration"
     kind: "learn"
 videos: []
-related: ["outlook-duplicate-events-in-outlook-mobile-apps","outlook-purview-data-loss-prevention-support-for-calendar-events-in-outlook-mobile-apps","outlook-copilot-chat-sheet-ux-update-for-mobile"]
+related: ["outlook-duplicate-events-in-outlook-mobile-apps","outlook-copilot-chat-sheet-ux-update-for-mobile"]
 controls:
   - governs: "Admin default or lock for the Delete Invite After RSVP toggle in Outlook for iOS and Android"
     scope: "user"
@@ -59,19 +59,23 @@ changes:
     note: "New briefing: Outlook mobile Delete Invite After RSVP toggle, its licensing and the absence of an admin control."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 39 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-28"
+    note: "Corrected after the independent check: default state now Not stated, meter statement narrowed to what Microsoft publishes, data exposure and rationales reworded, and an unsupported checklist step removed."
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 47 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-11-28"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 34
-  unconfirmed: 3
-  contradicted: 2
-  attempts: 1
-  hash: "5a4ab71064f1efb9fe37011f1ec013df"
+  claims: 47
+  confirmed: 46
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 2
+  hash: "1d05353c225c01988a5157d3045f321b"
 ---
 
 ## What's changing
@@ -91,7 +95,7 @@ Microsoft has not stated what the toggle is set to on arrival. No source says ex
 ## Risk assessment
 
 **Data exposure**
-- No change: the setting decides whether the user's own invitation emails stay in their inbox and reaches no new data.
+- The roadmap describes a control over invitation emails in the user's inbox.
 
 **Security & identity**
 - No change: no new sign-in, permission or connection is described.
@@ -106,7 +110,7 @@ Microsoft has not stated what the toggle is set to on arrival. No source says ex
 
 The licence is the one Outlook for iOS and Android already needs. The Outlook for iOS and Android FAQ on Microsoft Learn states that commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications (Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3 or E5, or their Government and Education versions). Users with Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, or only an Exchange Online licence may use the app on devices with integrated screens of 10.1 inches diagonally or less.
 
-No meter applies, and Microsoft publishes nothing about this setting that is licensed or charged separately. The only indirect cost is helpdesk time answering questions about the toggle.
+Microsoft publishes no meter specific to this setting at the time of writing (November 2026), and Microsoft publishes nothing about this setting that is licensed or charged separately. The only indirect cost is helpdesk time answering questions about the toggle.
 
 ## Scope
 
@@ -122,7 +126,6 @@ No meter applies, and Microsoft publishes nothing about this setting that is lic
 - Add a short helpdesk note explaining the Delete Invite After RSVP toggle under Settings > Calendar in Outlook for iOS and Android.
 
 ### At rollout
-- Check on a test device whether the toggle starts on or off, so helpdesk guidance matches what users see.
 - Tell users who keep invitation emails as a record of meetings where the toggle is.
 
 ### After rollout
@@ -153,18 +156,13 @@ The Exchange Online parameter DeleteMeetingRequestOnRespond is listed on the Set
 - When the toggle is on, is the invitation moved to Deleted Items or removed another way?
 
 <!-- rationale
-risk: Low. The setting only decides whether a user's own invitation emails stay in their inbox after they respond; it reaches no new data and acts on nothing beyond the user's mailbox.
+risk: Low. The documented change is a personal control over whether invitation emails stay in the inbox after a response.
 cost: None. It is a setting inside Outlook for iOS and Android, which commercial users already need a qualifying Microsoft 365 or Office 365 subscription to use; nothing separate is published for it.
-impact: Low. Only mobile users who open Settings and change the toggle notice anything; Microsoft has not stated the toggle's starting value.
+impact: Low. This is a personal invitation-handling control in Outlook mobile; Microsoft has not stated its starting value or whether existing behaviour changes for users who leave it alone.
 -->
 
 <!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState / consistency: The defaultState value user-opt-in accurately describes this new control's state on arrival. | Found: defaultState: "user-opt-in"; "Microsoft has not stated whether the toggle starts on or off, so it is not known whether existing mobile users will see a change ... before they touch it." | Fix: Set defaultState to "unknown". For a feature that is itself a new control, the standard requires unknown when its initial state is not stated; the existence of a personal choice and absence of an admin switch do not establish its initial behaviour.
-- [unsupported, blocker] Cost and licensing / cost: No meter applies. | Found: Searched: Outlook mobile Delete Invite After RSVP licensing pricing meter charge. Opened Outlook mobile FAQ and app configuration; neither says the feature is unmetered. Absence of a published feature meter does not establish that none applies. | Fix: Replace "No meter applies" with "Microsoft publishes no meter specific to this setting at the time of writing (November 2026)".
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The feature reaches no new data and acts on nothing beyond the user's mailbox. | Found: Searched: "Delete Invite After RSVP" "Outlook". Opened Outlook mobile FAQ, app configuration and cmdlet reference. The roadmap describes inbox invitation handling but does not establish exhaustive data access or processing boundaries for this feature. | Fix: Replace the Data exposure bullet with "The roadmap describes a control over invitation emails in the user's inbox." Replace the risk rationale with "Low. The documented change is a personal control over whether invitation emails stay in the inbox after a response."
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / default: Only mobile users who open Settings and change the toggle notice anything. | Found: Searched: Outlook mobile "Delete Invite After RSVP" default on off Deleted Items; "Delete Invite After RSVP" "Outlook". Opened Outlook mobile FAQ, app configuration and cmdlet reference; no source establishes unchanged behaviour for users who do nothing. | Fix: Replace the impact rationale with: "Low. This is a personal invitation-handling control in Outlook mobile; Microsoft has not stated its starting value or whether existing behaviour changes for users who leave it alone."
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: Every control the checklist tells readers to check appears in the controls table. | Found: "Check on a test device whether the toggle starts on or off"; the table contains "Admin default or lock" and "Mailbox calendar parameter DeleteMeetingRequestOnRespond", not the personal Delete Invite After RSVP control. | Fix: Remove the checklist bullet "Check on a test device whether the toggle starts on or off, so helpdesk guidance matches what users see." It asks readers to check a personal control not represented in the table; do not add a control row as part of this correction.
+- [unsupported, blocker] Scope: Users / availability: Anyone signed in to Outlook for iOS or Android with a work account, within the described app licensing, is in scope for the toggle. | Found: Searched: Outlook mobile Keep Invitations After Responding Delete Invite After RSVP work account eligibility supported accounts Exchange. Read roadmap and mobile FAQ; the record lists clouds and platforms, and the FAQ licenses the app, but neither establishes every work account's toggle eligibility. | Fix: Remove the Scope section's Users bullet: neither the roadmap nor the cited FAQ establishes that every licensed work account supports this toggle.
 -->

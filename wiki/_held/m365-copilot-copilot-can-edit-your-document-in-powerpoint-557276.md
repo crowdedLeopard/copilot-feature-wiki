@@ -14,7 +14,7 @@ previewDate: null
 risk: "medium"
 cost: "low"
 impact: "medium"
-defaultState: "user-opt-in"
+defaultState: "on"
 action: "act-now"
 licensing:
   model: "mixed"
@@ -28,6 +28,9 @@ sources:
   - title: "Microsoft 365 Roadmap item 557177"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=557177"
     kind: "roadmap"
+  - title: "Edit with Copilot in PowerPoint"
+    url: "https://support.microsoft.com/en-us/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7"
+    kind: "docs"
   - title: "Microsoft Copilot overview"
     url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
     kind: "learn"
@@ -90,7 +93,7 @@ controls:
       kind: "powershell"
       call: "Set-Label -Identity \"<label GUID>\" -AdvancedSettings @{BlockContentAnalysisServices=\"True\"}"
       docs: "https://learn.microsoft.com/purview/sensitivity-labels-office-apps"
-    note: "Security & Compliance PowerShell only; not available in the Microsoft Purview portal. Labelled content stays available to Copilot in Teams and Copilot Chat."
+    note: "Security & Compliance PowerShell only; not available in the Microsoft Purview portal. Labelled content stays available to Copilot in Teams and Copilot Chat. Requires an Office client version that supports this setting."
   - governs: "Which users can use Anthropic (Claude) models in Copilot experiences, PowerPoint included"
     scope: "tenant"
     ui:
@@ -123,26 +126,28 @@ changes:
     note: "Corrected the Cloud Policy admin path, noted that roadmap item 557177 has a different description, removed an unsupported claim about the Anthropic change widening PowerPoint's models, and reworded the editing description to the roadmap's terms."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-28"
+    note: "Corrected the default state to on, citing Microsoft's Edit with Copilot in PowerPoint page, and qualified the sensitivity-label exclusion to Office clients that support the setting."
+version: 3
 verification:
   status: "held"
   date: "2026-11-28"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 72
   confirmed: 71
   unconfirmed: 0
   contradicted: 1
-  attempts: 2
-  hash: "72c031a372ec5c124360feeac2585435"
+  attempts: 3
+  hash: "b50dbdc6bf43640087fe688f5cb0a333"
 ---
 
 ## What's changing
 
 Copilot in PowerPoint for Mac can now create and change the presentation a user has open, through a chat conversation. The roadmap item says users can start a new presentation or build on an existing one, asking Copilot to generate slides, update content, improve layouts and polish design while preserving formatting, structure and branding, and that it is available to Copilot Chat users without a Microsoft 365 Copilot licence.
 
-Microsoft Learn has no page for this Mac item, so its behaviour here is the roadmap's description. Microsoft's [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) lists, among the in-app features for Microsoft 365 Copilot (Basic) users (users without the Copilot add-on who can use Copilot inside the apps), "PowerPoint: Create presentations from prompts or existing content, summarize presentations or edit presentations (add images, apply deck-wide formatting changes)". Neither source describes a step an administrator must take before users can use it; each user chooses to ask Copilot for an edit.
+Microsoft Learn has no page for this Mac item, so its behaviour here is the roadmap's description. Microsoft's [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) lists, among the in-app features for Microsoft 365 Copilot (Basic) users (users without the Copilot add-on who can use Copilot inside the apps), "PowerPoint: Create presentations from prompts or existing content, summarize presentations or edit presentations (add images, apply deck-wide formatting changes)". Microsoft's [Edit with Copilot in PowerPoint](https://support.microsoft.com/en-us/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7) page says it is on by default in the prompt box; users ask for changes through Copilot Chat.
 
 The sources disagree on who gets it. The [Copilot service description](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot) lists "Edit with Copilot in Word, Excel, PowerPoint, and OneNote" as a Microsoft 365 Copilot (Premium) feature, for which a Microsoft 365 Copilot licence is required, available in Commercial/Worldwide and not currently in GCC, GCC High or DoD.
 
@@ -157,7 +162,7 @@ The licence conflict is a support question as much as a cost one: some unlicense
 ## Risk assessment
 
 **Data exposure**
-- Copilot works on the presentation open in PowerPoint. A sensitivity label with the advanced setting *BlockContentAnalysisServices* excludes labelled content from Microsoft 365 Copilot in Word, Excel, PowerPoint and Outlook; Microsoft's page says the content stays available to Copilot in other scenarios, such as Teams and Copilot Chat.
+- Copilot works on the presentation open in PowerPoint. On Office clients that support the setting, a sensitivity label with the advanced setting BlockContentAnalysisServices excludes labelled content from Microsoft 365 Copilot in Word, Excel, PowerPoint and Outlook; Microsoft's page says the content stays available to Copilot in other scenarios, such as Teams and Copilot Chat.
 
 **Security & identity**
 - No new sign-in, permission or connector is described for this feature. Where the Anthropic subprocessor is enabled, Claude models are among the models available to Copilot experiences in PowerPoint; the Microsoft 365 admin center setting decides which users can use them.
@@ -209,7 +214,7 @@ The licence conflict is a support question as much as a cost one: some unlicense
 <tbody>
 <tr><td data-label="Control"><strong>Whether Copilot features, editing included, are available in PowerPoint and other Office apps on Mac</strong><br><small>User</small><br><small class="controls__note">Turning it off removes Copilot features from Excel, OneNote, Outlook, PowerPoint and Word, not editing alone. Unset, these experiences stay available.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Start with the basics › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Preference OfficeExperiencesAnalyzingContentPreference set to FALSE in domain com.microsoft.office, through a Configuration Profile or MDM</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Admin setting that turns off Copilot editing in PowerPoint for Mac alone</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether content with a given sensitivity label is excluded from Copilot in PowerPoint</strong><br><small class="controls__note">Security &amp; Compliance PowerShell only; not available in the Microsoft Purview portal. Labelled content stays available to Copilot in Teams and Copilot Chat.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &quot;&lt;label GUID&gt;&quot; -AdvancedSettings @{BlockContentAnalysisServices=&quot;True&quot;}</code> <a href="https://learn.microsoft.com/purview/sensitivity-labels-office-apps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether content with a given sensitivity label is excluded from Copilot in PowerPoint</strong><br><small class="controls__note">Security &amp; Compliance PowerShell only; not available in the Microsoft Purview portal. Labelled content stays available to Copilot in Teams and Copilot Chat. Requires an Office client version that supports this setting.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &quot;&lt;label GUID&gt;&quot; -AdvancedSettings @{BlockContentAnalysisServices=&quot;True&quot;}</code> <a href="https://learn.microsoft.com/purview/sensitivity-labels-office-apps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users can use Anthropic (Claude) models in Copilot experiences, PowerPoint included</strong><br><small>Tenant</small><br><small class="controls__note">AI Administrator or Global Administrator. For EU, EFTA and UK tenants, setting changes take effect on December 9, 2026.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › AI providers operating as Microsoft subprocessors › Available subprocessors for your organization › Anthropic › Choose who can access Anthropic models for Copilot and generative AI experiences <a href="https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#opt-in-to-use-claude-models" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users hold the Microsoft 365 Copilot licence the service description ties Edit with Copilot to</strong><br><small>User</small><br><small class="controls__note">Governs this feature only if the service description is right; the roadmap item says users without this licence get it.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -236,7 +241,5 @@ impact: Medium. PowerPoint users on Mac notice it, including those without a Mic
 <!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState; What's changing: each user chooses to ask Copilot for an edit / default: The feature's default state is user-opt-in. | Found: Copilot is an AI-powered assistant available in PowerPoint for Windows, Mac, and the web. It can be accessed by opening Copilot Chat using the Copilot icon at the bottom-right corner of the screen. It is on by default in the prompt box. | Fix: Set defaultState to "on". Replace "Neither source describes a step an administrator must take before users can use it; each user chooses to ask Copilot for an edit" with "Microsoft's Edit with Copilot in PowerPoint page says it is on by default in the prompt box; users ask for changes through Copilot Chat." Cite and add https://support.microsoft.com/en-us/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7 to sources. | Source: https://support.microsoft.com/en-us/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].governs; Risk assessment: Data exposure; Governance guidance; Governance controls / applicability: BlockContentAnalysisServices excludes labelled content from Copilot in Word, Excel, PowerPoint and Outlook. | Found: Support for this setting differs for clients and apps. Identify the minimum versions of Office that support this setting by using the capabilities tables ... content with the configured sensitivity label will be excluded from Microsoft 365 Copilot in the named Office apps | Fix: Qualify the Risk assessment sentence as: "On Office clients that support the setting, a sensitivity label with the advanced setting BlockContentAnalysisServices excludes labelled content from Microsoft 365 Copilot in Word, Excel, PowerPoint and Outlook." Add "Requires an Office client version that supports this setting" to controls[2].note; the existing cited page links to the supported-version tables. | Source: https://learn.microsoft.com/purview/sensitivity-labels-office-apps
+- [contradicted, blocker] What's changing / absence: Microsoft Learn has no page describing this Mac item, so its behaviour is known here only from the roadmap. | Found: Edit your document with Copilot in PowerPoint: Copilot in PowerPoint helps you create, edit, and refine presentations through natural language—right inside your deck. ... This experience is available with Microsoft 365 Copilot (Basic). | Fix: Replace 'Microsoft Learn has no page for this Mac item, so its behaviour here is the roadmap's description.' with 'The Office for Mac release notes for May 12, 2026 describe this presentation-editing experience and say it is available with Microsoft 365 Copilot (Basic).' Cite https://learn.microsoft.com/officeupdates/release-notes-office-for-mac#may-12,-2026. Retain the existing statement that the service description instead requires a Microsoft 365 Copilot licence. | Source: https://learn.microsoft.com/officeupdates/release-notes-office-for-mac#may-12,-2026
 -->

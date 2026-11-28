@@ -161,15 +161,17 @@ changes:
     note: "Correction: default state is now on, per Learn's connectors-in-Work-IQ page; removed the both-empty Work IQ-specific control row and the write-tools review step; Work IQ MCP policy now noted as able to enable or disable connector participation."
   - date: "2026-11-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 version: 7
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-21"
+  date: "2026-11-28"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 64
+  claims: 74
+  confirmed: 73
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -255,8 +257,8 @@ cost: Variable. Work IQ API usage consumes Copilot Credits; connector-backed Mic
 impact: Medium. Affects users of Work IQ-enabled agents and admins who approve connectors.
 -->
 
-<!-- verifier-findings (2026-11-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: The review action rating fits this change. | Found: action: "review"; defaultState: "on"; targetDate: "November CY2026"; risk: "medium"; Copilot Connectors configured in Microsoft 365 Copilot automatically participate in Work IQ APIs. | Fix: Set action to act-now. On the 21 November 2026 run, the November target is within about 60 days, connector access is enabled by default for existing eligible connected sources, risk is medium, and documented connector and tenant-policy controls allow an administrator to decide access before it lands.
+- [contradicted, minor] front matter: action / consistency: The review action rating fits the verified default behavior and current roadmap target. | Found: action: "review"; defaultState: "on"; targetDate: "November CY2026"; risk: "medium"; Copilot Connectors configured in Microsoft 365 Copilot automatically participate in Work IQ APIs. | Fix: Set action to "act-now". On the 28 November 2026 run, the November target is current, eligible configured and user-connected sources participate automatically, and the documented connector and tenant-policy controls allow administrators to decide access.
 -->

@@ -116,14 +116,16 @@ changes:
     note: "Corrected the open question on virtual connector migration to Microsoft's documented ACP guidance, added the ACP-only mode qualification, and added the three-dots step to the connector block and endpoint paths."
   - date: "2026-11-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 98 statements confirmed"
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
 verification:
-  status: "verified"
-  date: "2026-11-21"
+  status: "verified-with-gaps"
+  date: "2026-11-28"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 98
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -218,3 +220,10 @@ The tenant-wide error message with a contact email and a "Learn more" link is se
 - Microsoft's ACP migration guidance tells administrators to configure dedicated agent settings for channels, authentication and skills to match their current Copilot Studio virtual connector settings. See [Advanced connector policies](https://learn.microsoft.com/power-platform/admin/advanced-connector-policies#migrate-from-data-policies-to-acp).
 - Is there an API for **Maker guidance**? Not yet documented.
 - Is any licence or charge specific to data policies planned? Not yet published.
+
+<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui / admin-path: The printed Power Platform admin center route reaches the connector Block control. | Found: To add an environment to your data policy, select the environment in the Available tab, and then select Add to policy. | Fix: Expand the environment-selection portion in the front matter and rendered table to give: Security > Data and privacy > Data policy > New Policy > Next > Add an environment > Available > environment > Add to policy > Next > Assign connectors > connector > three dots > Block. | Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention
+- [supported, minor] controls[1].ui / admin-path: The printed Power Platform admin center route reaches Configure connector > Connector endpoints. | Found: To allow or deny specific endpoints for SharePoint or public websites configured as knowledge sources, or for HTTP request: Select Configure connector > Connector endpoints. | Fix: Expand the environment-selection portion in the front matter and rendered table to give: Security > Data and privacy > Data policy > New Policy > Next > Add an environment > Available > environment > Add to policy > Next > Assign connectors > connector > three dots > Configure connector > Connector endpoints. | Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention
+-->

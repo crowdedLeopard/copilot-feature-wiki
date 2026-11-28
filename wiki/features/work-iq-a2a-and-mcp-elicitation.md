@@ -132,15 +132,17 @@ changes:
     note: "Corrected after verification: the one-day usage-report rule now applies only to the serviceUsageRecords request, and existing controls are no longer said to be undocumented for elicitation; the Foundry billing path was added."
   - date: "2026-11-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-21"
+  date: "2026-11-28"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 97
+  claims: 99
+  confirmed: 99
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -251,9 +253,10 @@ cost: Variable. Work IQ API usage consumes Copilot Credits under usage-based bil
 impact: Low. The roadmap item is aimed at A2A and MCP callers, so those who notice are developers, agent owners and the users their agents prompt; administrators see nothing unless they govern Work IQ access.
 -->
 
-<!-- verifier-findings (2026-11-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; rendered controls table / admin-path: Microsoft 365 admin center > Agents > Tools > Work IQ MCP > Policy reaches Work IQ MCP policy settings. | Found: select Agents > Tools. ... select Work IQ MCP. ... select the Policy tab when it's available. ... turn policy on or off for the tenant as needed. | Fix: Keep the documented route and append the final control description: 'Agents > Tools > Work IQ MCP > Policy > turn policy on or off'. The cited page names this last action without a distinct toggle label. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
-- [supported, minor] controls[1].ui; rendered controls table / admin-path: Copilot > Cost Management > Configuration > + Add spending policy reaches the spending-policy creation workflow. | Found: go to Copilot > Cost Management. ... Select the Configuration tab and then select + Add spending policy. ... Define the policy scope ... Select agents and services ... Set limits and alerts ... Select a billing method | Fix: Replace the path with 'Copilot > Cost Management > Configuration > + Add spending policy > Identity > Select agents and services > Set limits and alerts > Select billing method'. The cited workflow documents those remaining choices and pages for the group-based policy in this row. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [supported, minor] controls[0].ui; rendered Governance controls table / admin-path: Microsoft 365 admin center > Agents > Tools > Work IQ MCP > Policy reaches the MCP policy settings. | Found: select Agents > Tools. ... select Work IQ MCP. ... select the Policy tab when it's available. ... turn policy on or off for the tenant as needed. | Fix: Extend the front-matter and rendered path to 'Agents > Tools > Work IQ MCP > Policy > turn policy on or off'. The cited page names the final action without a distinct toggle label. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
+- [supported, minor] controls[1].ui; rendered Governance controls table / admin-path: Copilot > Cost Management > Configuration > + Add spending policy reaches the spending-policy creation workflow. | Found: go to Copilot > Cost Management. ... Select the Configuration tab and then select + Add spending policy. ... choose Identity as the scope. | Fix: Extend the front-matter and rendered path to 'Copilot > Cost Management > Configuration > + Add spending policy > Identity > Select agents and services > Set limits and alerts > Select billing method'. This supplies the identity-policy choice and remaining pages for the control described. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [supported, minor] Cost and licensing / licensing: Work IQ API has no separate per-user licence and is metered instead. | Found: There's no separate Work IQ API subscription, SKU, or per-user license. | Fix: Add https://learn.microsoft.com/partner-center/announcements/2026-june#work-iq-api-and-consumptive-pricing-update to sources for the sentence 'Work IQ API usage is metered, not licensed per user'. Keep the existing, separately attributed Foundry quickstart requirement. | Source: https://learn.microsoft.com/partner-center/announcements/2026-june#work-iq-api-and-consumptive-pricing-update
 -->

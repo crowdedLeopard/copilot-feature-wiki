@@ -75,14 +75,16 @@ changes:
     note: "Corrected: Not configured default now notes the OneDrive-disabled exception; app restart is generally, not always, required; removed 'no effect' line for Apps for business; Graph row note states applyOnce mode and string values; dropped audit-search checklist item."
   - date: "2026-11-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
 verification:
-  status: "verified"
-  date: "2026-11-21"
+  status: "verified-with-gaps"
+  date: "2026-11-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 94
+  confirmed: 94
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -157,3 +159,10 @@ The overview page publishes no separate price or meter for Cloud Policy. A featu
 - Does Microsoft document automation for group-level Cloud Policy configurations? At the time of writing (November 2026) the Graph route found covers tenant-level policies only, and in preview.
 - When will the advanced health reporting for Cloud Policy that Microsoft says it plans arrive? No date is published.
 - How should an administrator script the code previews setting? The TCM Copilot resources page lists no resource for it.
+
+<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].governs; Governance controls table / applicability: The Pages and Notebooks control governs whether users can create and view Copilot Pages and Copilot Notebooks. | Found: Controls whether users can create and view Copilot Pages and Copilot Notebooks through Microsoft 365 Copilot Chat and Copilot Actions. | Fix: Change controls[2].governs and the matching table label to 'Whether Copilot Pages and Copilot Notebooks creation and integration are available'. The cited cpcn-admin-configuration page says existing items remain viewable and editable with permission; the TCM reference scopes its viewing restriction to Copilot Chat and Copilot Actions. | Source: https://learn.microsoft.com/graph/utcm-copilot-resources
+- [supported, minor] Governance controls: Access / admin-path: The Cloud Policy overview gives Microsoft Intune admin center > Apps > Policy > Policies for Office apps as an access route. | Found: or directly in the Microsoft Intune admin center, under Apps > Policy > Policies for Office apps. | Fix: After the Intune access sentence add: 'The Cloud Policy overview gives Apps > Policy > Policies for Office apps; the Intune policy documentation instead gives Apps > Policies for Microsoft 365.' Cite https://learn.microsoft.com/intune/app-management/configuration/microsoft-365-policies and add it to sources. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+-->

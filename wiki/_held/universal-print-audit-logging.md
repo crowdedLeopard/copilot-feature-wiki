@@ -108,18 +108,20 @@ changes:
     note: "Correction: Universal Print audit records are now stated to fall outside the one-year workload defaults and keep the 180-day default unless a custom retention policy changes it; the retention-policy coverage question is removed."
   - date: "2026-11-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 89 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-21"
+  status: "held"
+  date: "2026-11-28"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 89
+  confirmed: 88
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "11172435709dc938de46eee0c4cadcd4"
 ---
 
@@ -219,4 +221,10 @@ Searching through the portal needs the Audit Logs or View-Only Audit Logs role; 
 risk: Low. The roadmap item describes audit records of existing Universal Print activity and states no change to how printing works; the open points are what each record contains and how long records are kept.
 cost: Low. The only cost the sources show is admin time and any audit licensing already held; Universal Print's licensing page says all features are included with every eligible licence and publishes no separate audit charge.
 impact: Low. Compliance and security administrators who search the audit log notice it; the roadmap item describes no change to what users see when they print.
+-->
+
+<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance guidance: At rollout, first bullet / behaviour: A test printer setting change can be validated by searching TenantPrintSettingsModified. | Found: | Modified printer settings | PrinterSettingsModified | Printer configuration settings are updated in Universal Print. | | Modified tenant print settings | TenantPrintSettingsModified | Tenant-level print settings are updated in Universal Print. | | Fix: In the first At rollout bullet, replace the operation pair (`TenantPrintSettingsModified`, `PrintJobCreated`) with (`PrinterSettingsModified`, `PrintJobCreated`), keeping the instruction to make a test printer setting change. Learn maps printer settings changes to PrinterSettingsModified and tenant-level settings changes to TenantPrintSettingsModified: https://learn.microsoft.com/purview/audit-log-activities. | Source: https://learn.microsoft.com/purview/audit-log-activities
 -->

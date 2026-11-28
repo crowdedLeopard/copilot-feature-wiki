@@ -2,39 +2,44 @@
   "slug": "outlook-work-week-view-for-outlook-ios-and-ipad",
   "roadmapId": 559795,
   "title": "Outlook for iOS and iPad: work week calendar view",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-11-28",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-11-28",
-    "reasons": [
-      "3 major findings"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 33,
-    "confirmed": 30,
-    "unconfirmed": 3,
+    "claims": 46,
+    "confirmed": 45,
+    "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
-    "major": 3,
+    "major": 1,
     "minor": 0
   },
-  "summary": "Hold: the briefing makes unsupported assurances that the view introduces no new data access, permissions or sharing paths. The roadmap details, release build, app licensing and absence of a documented view-specific admin switch are supported, but Microsoft does not establish those broader assurances.",
+  "summary": "The briefing passes: the roadmap and Microsoft release notes support the availability, device-specific selection and release date, and the FAQ supports the app licensing. The security section should remove its unqualified 'No change' assertion: Microsoft not describing a change does not establish that there is none.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; title; summary; rationale: risk",
+      "where": "title; summary; What's changing; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Outlook for iOS and iPad has a Work week calendar view.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "You can now use a work week calendar view on iOS and iPad.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "Outlook has a work week calendar view on iOS and iPad to focus on the days the user works.",
+      "claim": "The Work week calendar view focuses on the days a person works.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "You can now use a work week calendar view on iOS and iPad to focus on the days you work.",
@@ -42,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "What's changing; Scope; Governance guidance",
+      "n": 3,
+      "where": "summary; What's changing; Scope; Governance guidance",
       "type": "record",
-      "claim": "On iPad, users select work week directly from the view picker.",
+      "claim": "On iPad users select Work week directly from the view picker.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "On iPad, you can select \"work week\" directly from the view picker.",
@@ -53,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "What's changing; summary; Why it matters; Risk assessment; Scope; Governance guidance",
+      "n": 4,
+      "where": "summary; What's changing; Why it matters; Risk assessment: Change & support; Scope",
       "type": "record",
-      "claim": "On iPhone, users select work week from the view picker in landscape orientation.",
+      "claim": "On iPhone users select Work week from the view picker in landscape rather than portrait orientation.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "On iOS, you can select work week from the view picker when you rotate your device to landscape.",
@@ -64,29 +69,29 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "What's changing; Governance guidance; Open questions",
+      "n": 5,
+      "where": "What's changing; Governance guidance: At rollout; Open questions",
       "type": "record",
       "claim": "Users can choose their work week days by syncing from their default account.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "You can choose which days are included in your work week by syncing from your default account or by customizing the days just for your device.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
-      "type": "record",
-      "claim": "Users can customise their work week days just for their device.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "You can choose which days are included in your work week by syncing from your default account or by customizing the days just for your device.",
+      "quote": "You can choose which days are included in your work week by syncing from your default account",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support; Governance guidance",
+      "type": "record",
+      "claim": "Users can customise the work week days for their device only.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "or by customizing the days just for your device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -97,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -108,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target date is May CY2026.",
+      "claim": "The roadmap target is May CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"May CY2026\"",
@@ -119,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -130,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
@@ -141,7 +146,29 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "front matter: platforms; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists iOS as its only platform.",
@@ -152,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Scope; front matter: changes",
+      "n": 15,
+      "where": "What's changing; Scope; changes[0]",
       "type": "behaviour",
-      "claim": "The iOS release notes list the work week view in build 5.2620.0.",
+      "claim": "The release notes list the iOS Work week view in build 5.2620.0.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
       "quote": "Build 5.2620.0\nFeature updates\niOS\nYou can now use a work week calendar view on iOS and iPad.",
@@ -163,8 +190,8 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Scope; front matter: changes",
+      "n": 16,
+      "where": "What's changing; Scope; changes[0]",
       "type": "date",
       "claim": "The release notes date build 5.2620.0 to May 28, 2026.",
       "status": "supported",
@@ -174,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 17,
       "where": "Scope: Other platforms",
-      "type": "behaviour",
-      "claim": "For that build, the release notes put work week under iOS and list only general fixes under Android.",
+      "type": "availability",
+      "claim": "The same build's release notes put the Work week view under iOS, while the Android entry lists various fixes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
       "quote": "iOS\nYou can now use a work week calendar view on iOS and iPad. Select \"Work Week\" directly from the view picker on iPad or rotate your device to landscape to select on phone.\nAndroid\nVarious fixes to functionality and performance.",
@@ -185,21 +212,98 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: defaultState; summary; Why it matters; Risk assessment: Autonomy; rationale: impact",
+      "n": 18,
+      "where": "front matter: defaultState; summary; Why it matters; Autonomy & actions; rationales",
       "type": "default",
-      "claim": "The default state is user-opt-in: users choose to use the view, with no documented admin enablement requirement.",
+      "claim": "The view is user-opt-in: users choose it from the picker rather than an administrator enabling it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
-      "quote": "Select \"Work Week\" directly from the view picker on iPad or rotate your device to landscape to select on phone. Searched: \"Outlook\" \"work week\" \"iOS\" \"configuration\"; read app configuration settings and Exchange/Graph mailbox references; no view enablement switch found.",
+      "quote": "Select \"Work Week\" directly from the view picker on iPad or rotate your device to landscape to select on phone.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "n": 19,
+      "where": "controls[0].ui and api; note; summary; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "At November 2026 Microsoft documents no admin UI setting, app configuration key or automation for selecting or restricting this calendar view.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS work week admin Intune PowerShell Graph; Exchange Online Set-CASMailbox work week; Graph Intune iOS WorkWeek. Read Outlook app configuration keys and Set-CASMailbox, Intune iOS configuration and Graph calendar overview excerpts; no view control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not explain how the view reads synced work week days from the default account.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS work week default account sync days; Outlook work week iOS sync default account days. Read release notes, Outlook app configuration and returned Intune configuration excerpts; none explains this view's account-days source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not explain what happens when synced work week days and device-specific days differ.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS work week default account sync days; Outlook work week iOS sync default account days. Read release notes and Outlook app configuration; returned sync-policy excerpts concern native calendar sync, not work week day precedence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; rationale: impact",
+      "type": "absence",
+      "claim": "The roadmap and release notes describe no change to existing calendar views.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS work week default account sync days permissions sign in existing calendar view. Read roadmap description and release notes' Work Week entry: both describe selecting the new view, not replacing an existing view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "The view's release notes do not describe additional data access.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS work week default account sync days permissions sign in existing calendar view. Read the complete Work Week release note: it describes the view and selection on iPad or phone, with no additional data access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft describes no new sign-in, permission or identity for this view.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS work week default account sync days permissions sign in existing calendar view. Read roadmap description, Work Week release note and Outlook app configuration; no view-specific sign-in, permission or identity is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "There is no security or identity change.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook iOS work week default account sync days permissions sign in existing calendar view. Read roadmap description, Work Week release note and Outlook app configuration; none states security and identity are unchanged.",
+      "severity": "major",
+      "fix": "Remove 'No change: ' from this bullet, leaving: 'Microsoft describes no new sign-in, permission or identity for the view.'"
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "The licensing model is included: this new view takes the Outlook mobile app's published licensing requirements.",
+      "claim": "The view is included within the Outlook for iOS app's licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
       "quote": "commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
@@ -207,43 +311,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 27,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Commercial Outlook mobile users generally require an Office 365 or Microsoft 365 subscription including the Office desktop applications, subject to the stated small-screen exception.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
-      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "Cost and licensing: commercial plan list",
-      "type": "licensing",
-      "claim": "The FAQ's qualifying plans include Microsoft 365 Apps for Business, Business Standard, Apps for enterprise, Office 365 Enterprise E3 and E5, and corresponding Government or Education plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
-      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5, or the corresponding versions of those plans for Government or Education.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "Cost and licensing: small-screen exception; front matter: licensing.notes",
-      "type": "licensing",
-      "claim": "E1, F1, A1, Business Basic and Exchange Online-only subscriptions allow Outlook mobile on integrated screens 10.1 inches diagonally or less.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
-      "quote": "devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Cost and licensing: consumer usage",
-      "type": "licensing",
-      "claim": "Outlook mobile is free for consumer usage.",
+      "claim": "The Outlook mobile app is free for consumer usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
       "quote": "Outlook for iOS and Android is free for consumer usage from the iOS App store and from Google Play.",
@@ -251,120 +322,197 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "Cost and licensing: Meter; front matter: licensing.notes; rationale: cost",
-      "type": "absence",
-      "claim": "The FAQ and release notes publish no separate licence, meter or charge specific to work week.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Outlook\" \"work week\" \"iOS\" \"license\"; \"work week\" \"iOS\" \"price\" \"meter\". Opened Outlook mobile FAQ and release notes; searched both for work week, license, meter and charge; no feature-specific licence or meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[0] (both null sides); summary; Governance controls; Risk assessment",
-      "type": "absence",
-      "claim": "No admin UI setting, app configuration key or automation to govern selection of the iOS work week view is documented as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook iOS work week view enable disable admin Microsoft Graph mailboxSettings workingHours Set-MailboxCalendarConfiguration. Read Outlook mobile app configuration tables, Set-MailboxCalendarConfiguration and Graph mailbox settings excerpts; no view-selection control found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing: synced days; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn does not explain which default-account setting supplies the mobile work week days or precedence between synced and device-specific days.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"work week\" \"iOS\" \"default account\"; Outlook iOS work week view default account sync working days data access sharing permissions. Read release notes, FAQ, app configuration and Graph workingHours excerpts; none connects mobile work week to a setting or states precedence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Why it matters; rationale: impact",
-      "type": "absence",
-      "claim": "The roadmap and release notes describe no change to users' existing calendar views.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Outlook\" \"work week\" \"iOS\" \"permissions\" \"default\". Read roadmap description and release notes work week entry; both describe choosing the view, neither states that existing selected views are changed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "The view reads nothing new and reaches only the user's existing calendar data.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Outlook iOS work week view default account sync working days data access sharing permissions. Opened release notes, Outlook mobile FAQ and app configuration reference; the view entry does not specify its data-access boundary.",
-      "severity": "major",
-      "fix": "Remove 'It shows the user's own calendar over fewer days, so it opens no new data, permission or sharing path.' Replace the Data exposure bullet with 'Microsoft describes a calendar view focused on work days; its release notes do not describe additional data access.' Replace 'it shows the same calendar data and reaches nothing new' in the risk rationale with 'Microsoft describes it as a calendar view focused on work days'."
-    },
-    {
-      "n": 26,
-      "where": "Why it matters: permission path",
-      "type": "behaviour",
-      "claim": "The work week view opens no new permission path.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"Outlook\" \"work week\" \"iOS\" \"permissions\" \"default\"; Outlook iOS work week view default account sync working days data access sharing permissions. Read release notes, FAQ and app configuration; no passage guarantees an unchanged permission path.",
-      "severity": "major",
-      "fix": "Remove 'It shows the user's own calendar over fewer days, so it opens no new data, permission or sharing path.' Retain the narrower Security & identity statement that Microsoft describes no new permission for the view."
-    },
-    {
-      "n": 27,
-      "where": "Why it matters: sharing path",
-      "type": "behaviour",
-      "claim": "The work week view opens no new sharing path.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Outlook iOS work week view default account sync working days data access sharing permissions. Read release notes, FAQ and app configuration; none states that the work week view introduces no sharing path.",
-      "severity": "major",
-      "fix": "Remove 'It shows the user's own calendar over fewer days, so it opens no new data, permission or sharing path.'"
-    },
-    {
       "n": 28,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft describes no new sign-in, permission or identity specific to the work week view.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Commercial users generally require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Outlook\" \"work week\" \"iOS\" \"permissions\" \"default\"; searched release notes for permission and sign-in. Read the work week release entry, FAQ and app configuration; no new feature-specific sign-in, permission or identity is described.",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications:",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Governance controls: app configuration reference",
-      "type": "behaviour",
-      "claim": "Outlook mobile supports app settings customised by UEM administrators using tools such as Microsoft Intune.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Apps for Business is a qualifying subscription.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
-      "quote": "Outlook for iOS and Android supports app settings that allow unified endpoint management (UEM) administrators (using tools such as Microsoft Intune) and Microsoft 365 or Office 365 administrators to customize the behavior of the app.",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Governance controls: Sync Calendars example",
-      "type": "behaviour",
-      "claim": "The Outlook mobile app configuration reference lists a Sync Calendars setting.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Business Standard is a qualifying subscription.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
-      "quote": "Sync Calendars | Off | Outlook for Android provides users the ability to synchronize Outlook calendar data with the native Calendar app.",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Governance controls: Calendar Notifications example",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Apps for enterprise is a qualifying subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 Enterprise E3 is a qualifying subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Office 365 Enterprise E3, Office 365 Enterprise E5, or the corresponding versions of those plans for Government or Education.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 Enterprise E5 is a qualifying subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Office 365 Enterprise E3, Office 365 Enterprise E5, or the corresponding versions of those plans for Government or Education.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The corresponding Government or Education versions of those plans qualify.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "or the corresponding versions of those plans for Government or Education.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 Enterprise E1 permits mobile app use on devices with integrated screens 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Commercial users with the following subscriptions are allowed to use the Outlook mobile app on devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 F1 permits mobile app use on devices with integrated screens 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Commercial users with the following subscriptions are allowed to use the Outlook mobile app on devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 A1 permits mobile app use on devices with integrated screens 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Commercial users with the following subscriptions are allowed to use the Outlook mobile app on devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Business Basic permits mobile app use on devices with integrated screens 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Commercial users with the following subscriptions are allowed to use the Outlook mobile app on devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "An Exchange Online-only licence permits mobile app use on devices with integrated screens 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "on devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No licensing requirement specific to Work week view is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS work week license pricing subscription. Read the Outlook mobile FAQ licensing passage and release notes; returned hybrid Modern Authentication licensing excerpt repeats the app requirement and adds no Work week-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "The FAQ and release notes publish no separate meter for Work week view.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS work week license pricing subscription. Read the FAQ licensing section and Work Week release note; searched the FAQ for work week, meter, charge and price. No feature meter is published.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The FAQ and release notes publish no separate charge for Work week view.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS work week license pricing subscription. Read the FAQ licensing section and Work Week release note; searched the FAQ for work week, meter, charge and price. No feature-specific charge is published.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The app configuration reference includes Calendar Notifications.",
+      "claim": "Administrators can pre-set supported Outlook in-app settings through Microsoft Intune or another unified endpoint management tool.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "Outlook for iOS and Android offers administrators the ability to customize the default configuration for several in-app settings. This capability is offered for both enrolled devices via any UEM provider",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Outlook app configuration reference includes a Sync Calendars setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "For Sync Calendars, choose from the available options: Not configured (default), On (app default), and Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Outlook app configuration reference includes a Calendar Notifications setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
       "quote": "Outlook for iOS and Android has a data protection App Configuration Policy setting, Calendar Notifications that provides additional flexibility with calendar notifications",
@@ -372,30 +520,19 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 46,
       "where": "front matter: cost; rationale: cost",
       "type": "cost",
-      "claim": "The cost rating is none because the view belongs to Outlook mobile under the app's existing licensing requirements.",
+      "claim": "The cost rating is none because this new app view falls within the existing Outlook mobile licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
       "quote": "commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 33,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-09-30T23:31:03.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-09-30T23:31:03\"",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-28T14:11:58.278Z",
+    "at": "2026-11-28T20:12:23.462Z",
     "summary": {
       "links": 4,
       "unreachable": 0,
@@ -430,5 +567,12 @@
     "controlChecks": [],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-11-28",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

@@ -128,17 +128,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 107 statements not yet confirmed"
   - date: "2026-11-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 111 statements contradicted, 1 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-21"
+  status: "held"
+  date: "2026-11-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 103
-  confirmed: 103
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 111
+  confirmed: 109
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 1
   hash: "dd385ae4e64c25918ce25a753394c92c"
 ---
 
@@ -225,9 +227,13 @@ To see what exists, `Get-AdminPowerAppConnection` returns connections from all e
 - When will individual triggers be configurable in the Power Platform admin center? Microsoft says support is planned; today it is PowerShell only.
 - Which maker portals already enforce advanced connector policies at design time, and when does ACP reach general availability for each?
 
-<!-- verifier-findings (2026-11-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].note / role: Environment policies need Environment Admin. | Found: To follow the steps for environment-level policies, you need to have Power Apps Environment Admin permissions. For environments with a Dataverse database, you need to be assigned the System Administrator role instead. | Fix: Replace 'environment policies need Environment Admin' in controls[0].note and its rendered note with 'environment policies need Environment Admin, or System Administrator instead for environments with a Dataverse database'. The Governance controls prose already gives this exception. | Source: https://learn.microsoft.com/power-platform/admin/create-dlp-policy
+- [unsupported, major] Risks and limits: Custom connectors / behaviour: Data policy evaluation happens before Set Host URL. | Found: Searched: 'Power Platform data policy evaluation before Set Host URL custom connector', '"DLP" "Set Host URL"'; opened Data policies, Data policies for custom connectors, Set Host URL, and Configure host URL and routing. None states the evaluation order. | Fix: Replace 'Data policy evaluation happens before Set Host URL, which can repoint a custom connector at another REST API, so review who builds them' with 'Set Host URL can repoint a custom connector at another REST API, so review who builds them.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].api / command: POST https://api.powerplatform.com/governance/ruleBasedPolicies?api-version=2024-10-01 creates an ACP with connector and action allowlist settings. | Found: $apiBaseUrl = "https://api.powerplatform.com" ... $apiVersion = "2024-10-01" ... Invoke-RestMethod -Method Post ... "$apiBaseUrl/governance/ruleBasedPolicies?api-version=$apiVersion" | Fix: Keep the call. Add to controls[3].note and its rendered note: 'The request body sets ruleSets[].inputs.AllowedConnectorList in the ConnectorManagement rule set; entries use AllowedConnector, AllowedActionsMode and AllowedActions to select connectors and actions.' | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies
-- [supported, minor] Risks and limits: Custom connectors / behaviour: Set Host URL can dynamically replace a custom connector's host with another REST API. | Found: the host url defined in the connector will no longer be relevant for the correspinding operations since it will always be replaced by the value evaluated by this template. | Fix: Add https://learn.microsoft.com/connectors/custom-connectors/policy-templates/dynamichosturl/dynamichosturl to sources for the Set Host URL explanation. | Source: https://learn.microsoft.com/connectors/custom-connectors/policy-templates/dynamichosturl/dynamichosturl
+- [supported, minor] controls[3].api / command: POST https://api.powerplatform.com/governance/ruleBasedPolicies?api-version=2024-10-01 creates an ACP connector and action allowlist. | Found: All examples in the article use API version 2024-10-01. ... $apiBaseUrl = "https://api.powerplatform.com" ... $policy = Invoke-RestMethod -Method Post ... "$apiBaseUrl/governance/ruleBasedPolicies?api-version=$apiVersion" | Fix: Keep the call. Add to controls[3].note and its rendered note: 'The request body sets ruleSets[].inputs.AllowedConnectorList in the ConnectorManagement rule set; entries use AllowedConnector, AllowedActionsMode and AllowedActions to select connectors and actions.' | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies
+- [supported, minor] Risks and limits: Custom connectors / behaviour: Set Host URL can repoint custom connector operations at another API host. | Found: the host url defined in the connector will no longer be relevant for the correspinding operations since it will always be replaced by the value evaluated by this template. | Fix: Add https://learn.microsoft.com/connectors/custom-connectors/policy-templates/dynamichosturl/dynamichosturl to sources for the Set Host URL explanation. | Source: https://learn.microsoft.com/connectors/custom-connectors/policy-templates/dynamichosturl/dynamichosturl
+- [supported, minor] Governance controls / applicability: Action control remains a classic data policy feature. | Found: This approach allows you to complement configurations so that data policies can achieve action control and endpoint filtering until such time as those features are native to ACP. | Fix: Replace the sentence with 'Classic data policies retain action control and endpoint filtering; ACP also governs certified connector actions and triggers, but does not support endpoint filtering.' The same cited page's 'Which control to use' table documents this distinction. | Source: https://learn.microsoft.com/power-platform/admin/advanced-connector-policies
 -->

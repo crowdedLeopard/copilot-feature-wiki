@@ -106,15 +106,17 @@ changes:
     note: "Corrected the Work IQ MCP policy caveat for creating Listen subscriptions and the spending-limit statement; added the Policy tab and billingInstrument notes and three sources."
   - date: "2026-11-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 116 statements not yet confirmed"
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 125 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-21"
+  date: "2026-11-28"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 116
-  confirmed: 115
+  claims: 125
+  confirmed: 124
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -238,8 +240,9 @@ cost: Variable. The meter is Copilot Credits: Listen uses existing Work IQ rates
 impact: Low. In the documented preview, the people who notice are developers and admins setting it up; each subscription covers one user's own events.
 -->
 
-<!-- verifier-findings (2026-11-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, third bullet / consistency: The checklist tells administrators to confirm the usage-based billing plan and Azure subscription, but no controls row gives the prerequisite plan's control. | Found: Confirm the usage-based billing plan and Azure subscription that Work IQ needs ... Controls rows cover MCP availability, MCP tenant policy, Copilot Credit spending and consumption, and the absent Listen switch. | Fix: Replace the third Before rollout bullet with: 'Agree who watches Copilot Credit consumption in Cost management.' Keep the billing-plan prerequisite in Cost and licensing; do not add a controls row.
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Not yet published; Open questions / absence: The Listen and Work IQ overview pages give no numerical Work IQ Tool API credit rate. | Found: Searched: Work IQ Tool API Copilot Credits licensing credit consumption rate Listen. Read Listen and Work IQ overview: no figure there. Read Microsoft Work IQ GA licensing announcement: Work IQ Tool API is 0.1 Copilot Credits per API call. | Fix: The narrow omission claim is true, but the 'Not yet published' heading and open question obscure a published rate. Remove the first sentence of the Not yet published paragraph, including its overview-link clause, while preserving the sentence about notification pricing after preview. After the subscription-rate sentence in Meter, add 'Microsoft publishes the Work IQ Tool API rate as 0.1 Copilot Credits per API call.' Cite https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability in sources. Replace the second Open questions bullet with 'Will notifications stay uncharged after the preview? Watch the Listen page.' Keep the preview-pricing caveat.
+- [contradicted, minor] Governance guidance: Before rollout, third bullet / consistency: The checklist asks administrators to confirm the prerequisite billing plan and Azure subscription, but no controls row represents that prerequisite plan's control. | Found: Confirm the usage-based billing plan and Azure subscription that Work IQ needs ... Controls rows cover MCP availability, MCP tenant policy, Copilot Credit spending and consumption, and the absent Listen tenant switch. | Fix: Replace the third Before rollout bullet with 'Agree who watches Copilot Credit consumption in Cost management.' Keep the billing-plan prerequisite in Cost and licensing; do not add a controls row.
 -->

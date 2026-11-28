@@ -123,18 +123,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
   - date: "2026-11-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 104 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-21"
+  status: "held"
+  date: "2026-11-28"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 90
+  claims: 104
+  confirmed: 103
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "749c34f36587b7936eb45590684163bf"
 ---
 
@@ -238,8 +240,12 @@ cost: Variable. Work IQ API use consumes Copilot Credits shared with other servi
 impact: Low. The roadmap lists the Developer platform; Microsoft has not stated what happens on arrival.
 -->
 
-<!-- verifier-findings (2026-11-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Data exposure; rationale: risk / absence: Learn does not confirm that a Work IQ task finishing later keeps the user's resource-permission limit. | Found: Actions are user scoped, meaning every request runs in the context of a specific user and only accesses what that user is allowed to see or do. | Fix: Remove 'Learn does not confirm that a task finishing later keeps that limit.' The cited overview states the user-permission boundary for Work IQ actions and every request, without a timing exception. Keep the separate token-lifetime question. Narrow rationale: risk to 'Medium. Tasks that run beyond a single request extend how long an agent acts on Microsoft 365 data; token lifetime, task-result storage and task-specific audit events are not documented.' The API overview at https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview also states that Microsoft 365 permissions are enforced automatically. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls / command: POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies creates a spending policy specifying credit limits and selected services. | Found: POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies Required properties are displayName, periodLimit, perUserLimit, and serviceSettings. | Fix: Append to controls[1].note and its rendered table note: "The request body sets periodLimit, perUserLimit and serviceSettings." These properties are documented at https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create
+- [supported, minor] controls[0].note; Governance controls table / applicability: The row describes the correctly documented general MCP policy as not confirmed for long-running tasks. | Found: Policy layer | Applies tenant governance rules to each MCP tool request | Fix: Replace 'Applies to Work IQ MCP; not confirmed for A2A or for long-running tasks' in controls[0].note and its rendered note with 'Applies to each Work IQ MCP tool request; A2A coverage and policy reevaluation on task resume are not documented.' The cited policy-governance-mcp page states the general request scope. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
+- [supported, minor] controls[1].ui; Governance controls; Governance guidance: Before rollout / admin-path: Spending-policy setup is reached through Microsoft 365 admin center > Copilot > Cost Management > Configuration > + Add spending policy. | Found: In the Microsoft 365 admin center, go to Copilot > Cost Management. Select the Configuration tab and then select + Add spending policy. | Fix: The path correctly opens setup but ends before service selection and limits. Extend controls[1].ui.path and its rendered path to 'Copilot > Cost Management > Configuration > + Add spending policy > Policy scope > Identity > Specific groups > Select agents and services > Set limits and alerts', following the cited workflow. | Source: https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-manage-copilot-credits
+- [supported, minor] controls[1].api; Governance controls / command: POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies creates a spending policy carrying credit limits and selected services. | Found: POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies. Required properties are displayName, periodLimit, perUserLimit, and serviceSettings. | Fix: Append 'The request body sets periodLimit, perUserLimit and serviceSettings.' to controls[1].note and its rendered note. These deciding properties are documented in the cited spendingpolicy-create reference. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create
 -->

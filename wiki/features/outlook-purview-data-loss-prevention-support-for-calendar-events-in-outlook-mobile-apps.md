@@ -4,7 +4,7 @@ slug: "outlook-purview-data-loss-prevention-support-for-calendar-events-in-outlo
 roadmapId: 569716
 topic: "modern-work"
 products: ["Outlook"]
-summary: "Microsoft plans Purview DLP support for calendar events in Outlook for iOS and Android. Compliance and Exchange admins should check how existing DLP policies would reach meeting invites. Default and licence are not yet stated."
+summary: "Microsoft plans Purview DLP support for calendar events in Outlook for iOS and Android. Compliance and Exchange admins should check how existing DLP policies would reach meeting invites. Default and calendar-specific licensing are not yet stated."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Not yet published for calendar events. The Learn page for Outlook for Microsoft 365 DLP policy tips points to Microsoft 365 Enterprise Plans and the Microsoft 365 service descriptions for licensing and names no calendar-specific licence."
+  model: "included"
+  notes: "Microsoft's Purview service description lists Microsoft 365 E3 among the licences providing rights to DLP for Exchange Online. A requirement specific to calendar-event DLP on Outlook mobile is not yet published."
 audiences: ["compliance","security","m365-admin"]
 tags: ["outlook","mobile","dlp","purview","exchange","microsoft-365-apps","gcc","gcc-high","dod"]
 sources:
@@ -31,14 +31,20 @@ sources:
   - title: "Data loss prevention policy tip reference for Outlook for Microsoft 365"
     url: "https://learn.microsoft.com/purview/dlp-ol365-win32-policy-tips"
     kind: "learn"
+  - title: "Data loss prevention policy tips reference"
+    url: "https://learn.microsoft.com/purview/dlp-policy-tips-reference"
+    kind: "learn"
   - title: "Overview of Cloud Policy service for Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
     kind: "learn"
-  - title: "Use Microsoft Purview data loss prevention policies for non-Microsoft connected apps (preview)"
-    url: "https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications"
+  - title: "Help prevent sharing credit card numbers through email"
+    url: "https://learn.microsoft.com/purview/dlp-create-policy-cc-email"
     kind: "learn"
   - title: "New-DlpCompliancePolicy"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy"
+    kind: "learn"
+  - title: "Microsoft Purview service description"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description"
     kind: "learn"
 videos: []
 related: ["outlook-purview-data-loss-prevention-support-for-calendar-events-in-outlook-for-mac","outlook-purview-dlp-wait-on-send-support-for-outlook-mobile-apps","outlook-purview-label-inheritance-from-email-attachment-for-ios-and-android"]
@@ -47,7 +53,7 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management > Enable Purview Data Loss Prevention (DLP) policy tips in Outlook"
+      path: "Customization > Policy Management > policy configuration > Policies > Enable Purview Data Loss Prevention (DLP) policy tips in Outlook"
       docs: "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref"
     api: null
     note: "General control for email; Microsoft has not confirmed it applies to calendar events. Default is Disabled. Can be targeted to individuals or groups."
@@ -56,15 +62,15 @@ controls:
     ui:
       surface: "Microsoft Purview portal"
       path: "Solutions > Data Loss Prevention > Policies > + Create policy"
-      docs: "https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications"
+      docs: "https://learn.microsoft.com/purview/dlp-create-policy-cc-email"
     api:
       kind: "powershell"
       call: "New-DlpCompliancePolicy -Name <policy name> -ExchangeLocation All -Mode <PolicyMode>"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy"
-    note: "General control; the UI page documents non-Microsoft connected app policies (preview). The cmdlet runs in Security & Compliance PowerShell; -ExchangeLocation accepts only All. Not confirmed for calendar events."
+    note: "Starts policy creation; select Exchange email for the location and choose the policy mode later in the wizard. Cmdlet: Security & Compliance PowerShell; -ExchangeLocation accepts only All. Calendar-specific behaviour not yet documented."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
+updated: "2026-11-28"
 roadmapModified: "2026-08-24T22:41:12"
 changes:
   - date: "2026-11-21"
@@ -73,19 +79,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-28"
+    note: "Corrected the Purview portal row to cite the Exchange email DLP policy page; added the policy configuration steps to the Cloud Policy path; licensing now cites the Purview service description (DLP for Exchange Online), with calendar-specific licensing still unpublished."
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-28"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 56
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "dd19e4b4af8b72c993f3d57221222b19"
+  contradicted: 0
+  attempts: 0
+  hash: "8d18746f634a4fbac54589a690c4b7bd"
 ---
 
 ## What's changing
@@ -100,7 +110,7 @@ The roadmap item is In development, with a target of September CY2026 for Genera
 
 ## Why it matters
 
-Meeting subjects and invite text are free text that people write quickly, often on a phone, and send to many recipients, some outside the organisation. Learn describes the mobile DLP experience in terms of email: "All actions and information types for email communications are supported." This change is meant to extend DLP checking to calendar events on mobile.
+Meeting subjects and invite text are free text that people write quickly, often on a phone, and send to many recipients, some outside the organisation. Learn describes the mobile DLP experience in terms of email: "All actions and information types for email communications are supported." The [support matrix](https://learn.microsoft.com/purview/dlp-policy-tips-reference) instead describes Outlook Mobile conditions and actions as a subset, and sensitive information types as varying by version and licence. This change is meant to extend DLP checking to calendar events on mobile.
 
 Microsoft has not stated what happens on arrival: whether existing Exchange-scoped DLP policies begin to evaluate mobile calendar events automatically, or whether an admin must switch something on. Plan on no source saying existing behaviour changes, but treat the point as something to confirm. Any rule that blocks or asks for a justification could affect mobile users' invites, so test in simulation mode and tell mobile users what to expect before the feature reaches your tenant.
 
@@ -122,7 +132,7 @@ Microsoft has not stated what happens on arrival: whether existing Exchange-scop
 
 ## Cost and licensing
 
-Microsoft has not published a licence requirement, price or meter for DLP on calendar events in Outlook for iOS and Android, and the roadmap item names none.
+Microsoft's [Purview service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description) lists Microsoft 365 E3 among the licences providing rights to DLP for Exchange Online. A licence requirement, price or meter specific to DLP on calendar events in Outlook for iOS and Android is not yet published, and the roadmap item names none.
 
 The Learn page for Outlook for Microsoft 365 DLP policy tips says "For information on licensing, see" Microsoft 365 Enterprise Plans and the Microsoft 365 service descriptions. The mobile policy tip reference says the oversharing dialog for email is available "when used with the necessary licenses and configuration". Neither page names a calendar-specific licence, and the second does not say which licences are necessary.
 
@@ -156,8 +166,8 @@ The existing policy-tip switch is a Cloud Policy setting in the Microsoft 365 Ap
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Outlook for Android, iOS and macOS shows Purview DLP policy tips (documented for email)</strong><br><small>Group</small><br><small class="controls__note">General control for email; Microsoft has not confirmed it applies to calendar events. Default is Disabled. Can be targeted to individuals or groups.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Enable Purview Data Loss Prevention (DLP) policy tips in Outlook <a href="https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which mailboxes a DLP policy covers, and whether it simulates or enforces</strong><br><small>Tenant</small><br><small class="controls__note">General control; the UI page documents non-Microsoft connected app policies (preview). The cmdlet runs in Security &amp; Compliance PowerShell; -ExchangeLocation accepts only All. Not confirmed for calendar events.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Loss Prevention › Policies › + Create policy <a href="https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpCompliancePolicy -Name &lt;policy name&gt; -ExchangeLocation All -Mode &lt;PolicyMode&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Outlook for Android, iOS and macOS shows Purview DLP policy tips (documented for email)</strong><br><small>Group</small><br><small class="controls__note">General control for email; Microsoft has not confirmed it applies to calendar events. Default is Disabled. Can be targeted to individuals or groups.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Policies › Enable Purview Data Loss Prevention (DLP) policy tips in Outlook <a href="https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which mailboxes a DLP policy covers, and whether it simulates or enforces</strong><br><small>Tenant</small><br><small class="controls__note">Starts policy creation; select Exchange email for the location and choose the policy mode later in the wizard. Cmdlet: Security &amp; Compliance PowerShell; -ExchangeLocation accepts only All. Calendar-specific behaviour not yet documented.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Loss Prevention › Policies › + Create policy <a href="https://learn.microsoft.com/purview/dlp-create-policy-cc-email" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpCompliancePolicy -Name &lt;policy name&gt; -ExchangeLocation All -Mode &lt;PolicyMode&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -177,16 +187,12 @@ The DLP policy row covers which locations a policy includes and its mode: Enable
 
 <!-- rationale
 risk: Medium. Existing DLP policies could start to warn or block mobile users who write meeting subjects and invites, and Microsoft has not stated whether that happens by default, so rated on today's behaviour continuing.
-cost: Low. The only cost the sources show is admin and communication time; Microsoft has not published a licence or meter for calendar-event DLP on mobile.
+cost: Low. The only cost the sources show is admin and communication time; Microsoft has not published a calendar-specific licence or meter for calendar-event DLP on mobile.
 impact: Medium. Outlook for iOS and Android users who write meeting invites within a DLP policy's scope would notice policy tips and any enforcement; the roadmap item names no other audience.
 -->
 
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui; controls[1].governs and note; Governance controls table / admin-path: The cited non-Microsoft connected-app instructions document the UI control for a DLP policy's mailbox scope and simulation or enforcement. | Found: Non-Microsoft app locations can be selected together, but they can't be combined with other locations like SharePoint, OneDrive, Exchange, Fabric, or Devices in the same policy. ... Simulation mode isn't supported for non-Microsoft connected app policies. | Fix: Keep the printed entry path 'Solutions > Data Loss Prevention > Policies > + Create policy', which is documented, but replace controls[1].ui.docs and its table link with https://learn.microsoft.com/purview/dlp-create-policy-cc-email and cite that page. Replace the row note with: 'Starts policy creation; select Exchange email for the location and choose the policy mode later in the wizard. The cmdlet runs in Security & Compliance PowerShell; -ExchangeLocation accepts only All. Calendar-specific behavior is not yet documented.' The replacement reference documents Exchange email and Run the policy in simulation mode. | Source: https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: The mobile policy-tip reference states that all actions and information types for email communications are supported. | Found: All actions and information types for email communications are supported. | Fix: After the existing quotation add: 'The support matrix at https://learn.microsoft.com/purview/dlp-policy-tips-reference instead describes Outlook Mobile conditions and actions as a subset, and sensitive information types as varying by version and license.' Cite that matrix; retain the quotation as the mobile reference's statement. | Source: https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The policy-tip setting is under Microsoft 365 Apps admin center > Customization > Policy Management. | Found: Under Customization, select Policy Management. ... Open the configuration details of the policy configuration you want to change by selecting it. ... navigate to the Policies section | Fix: Replace controls[0].ui.path and its rendered table path with 'Customization > Policy Management > policy configuration > Policies > Enable Purview Data Loss Prevention (DLP) policy tips in Outlook'. The omitted steps select the configuration and its policy list. Keep the mobile policy-tip reference as docs; the already-cited Cloud Policy overview supplies these intermediate steps. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [supported, minor] front matter: licensing.model and notes; summary; Cost and licensing; rationale: cost / licensing: The licensing model is unknown because no calendar-specific licence requirement is published. | Found: Which licenses provide the rights for a user to benefit from the service? ... Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2 | Fix: Set licensing.model to 'included'. Replace the licensing notes with: 'Microsoft's Purview service description lists Microsoft 365 E3 among the licences providing rights to DLP for Exchange Online. A requirement specific to calendar-event DLP on Outlook mobile is not yet published.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description. In the summary replace 'Default and licence are not yet stated' with 'Default and calendar-specific licensing are not yet stated'. Keep the narrower calendar-specific gap in the body and rationale. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Solutions > Data Loss Prevention > Policies > + Create policy in the Purview portal starts configuration of DLP scope and mode. | Found: Open the Data loss prevention solution and go to Policies > + Create policy. ... Select only the Exchange email location. ... Select Next, then select Run the policy in simulation mode. | Fix: The entry point is correct but stops before scope and mode. For the cited simulation procedure, use 'Solutions > Data Loss Prevention > Policies > + Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom > Assign admin units > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > Run the policy in simulation mode'; explain in the note that rule fields are completed between Create rule and policy mode. Add https://learn.microsoft.com/purview/purview-portal to sources for the Solutions navigation; keep the existing DLP procedure as ui.docs. | Source: https://learn.microsoft.com/purview/dlp-create-policy-cc-email
 -->

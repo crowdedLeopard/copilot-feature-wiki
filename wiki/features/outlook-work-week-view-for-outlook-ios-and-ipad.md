@@ -51,19 +51,23 @@ changes:
     note: "New briefing: Work week calendar view in Outlook for iOS and iPad, launched in build 5.2620.0 (May 28, 2026), with no documented admin setting."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 33 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-28"
+    note: "Corrected the data-exposure statements: removed the claim that the view opens no new data, permission or sharing path, and narrowed the risk wording to what the release notes describe."
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-28"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 33
-  confirmed: 30
-  unconfirmed: 3
+  claims: 46
+  confirmed: 45
+  unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "9dba12740f41d3ef90f8ce8ee8296b2b"
+  attempts: 0
+  hash: "8b9be74b9bb72b9d782a45525dcdefdd"
 ---
 
 ## What's changing
@@ -76,14 +80,14 @@ The Outlook mobile release notes list the view for iOS in build 5.2620.0, dated 
 
 ## Why it matters
 
-For most tenants this is a convenience that needs no decision. The view is a new choice in the calendar's view picker: users who want it select it, and the roadmap and release notes describe no change to anyone's existing view. It shows the user's own calendar over fewer days, so it opens no new data, permission or sharing path.
+For most tenants this is a convenience that needs no decision. The view is a new choice in the calendar's view picker: users who want it select it, and the roadmap and release notes describe no change to anyone's existing view.
 
 The likely service desk question is why the option is missing on an iPhone held upright, since the roadmap item places it behind landscape orientation on phones. A second is why the work week differs between a phone and a desktop client, because the days can be customised per device.
 
 ## Risk assessment
 
 **Data exposure**
-- No change: the view displays the user's existing calendar over the days they choose and reads nothing new.
+- Microsoft describes a calendar view focused on work days; its release notes do not describe additional data access.
 
 **Security & identity**
 - No change: Microsoft describes no new sign-in, permission or identity for the view.
@@ -142,15 +146,13 @@ Microsoft Learn documents no admin setting for the Work week view at the time of
 - Will the view come to Outlook for Android? The roadmap item lists iOS only.
 
 <!-- rationale
-risk: Low. A display option the user picks from the calendar's view picker; it shows the same calendar data and reaches nothing new.
+risk: Low. A display option the user picks from the calendar's view picker; Microsoft describes it as a calendar view focused on work days.
 cost: None. The view is part of Outlook for iOS, which commercial users are licensed for through the subscriptions the Outlook mobile FAQ lists; no separate licence or meter is published for it.
 impact: Low. Only Outlook for iOS users who choose Work week in the view picker notice it; the roadmap and release notes describe no change to existing views.
 -->
 
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: The view reads nothing new and reaches only the user's existing calendar data. | Found: Searched: Outlook iOS work week view default account sync working days data access sharing permissions. Opened release notes, Outlook mobile FAQ and app configuration reference; the view entry does not specify its data-access boundary. | Fix: Remove 'It shows the user's own calendar over fewer days, so it opens no new data, permission or sharing path.' Replace the Data exposure bullet with 'Microsoft describes a calendar view focused on work days; its release notes do not describe additional data access.' Replace 'it shows the same calendar data and reaches nothing new' in the risk rationale with 'Microsoft describes it as a calendar view focused on work days'.
-- [unsupported, major] Why it matters: permission path / behaviour: The work week view opens no new permission path. | Found: Searched: "Outlook" "work week" "iOS" "permissions" "default"; Outlook iOS work week view default account sync working days data access sharing permissions. Read release notes, FAQ and app configuration; no passage guarantees an unchanged permission path. | Fix: Remove 'It shows the user's own calendar over fewer days, so it opens no new data, permission or sharing path.' Retain the narrower Security & identity statement that Microsoft describes no new permission for the view.
-- [unsupported, major] Why it matters: sharing path / behaviour: The work week view opens no new sharing path. | Found: Searched: Outlook iOS work week view default account sync working days data access sharing permissions. Read release notes, FAQ and app configuration; none states that the work week view introduces no sharing path. | Fix: Remove 'It shows the user's own calendar over fewer days, so it opens no new data, permission or sharing path.'
+- [unsupported, major] Risk assessment: Security & identity / behaviour: There is no security or identity change. | Found: Searched: Outlook iOS work week default account sync days permissions sign in existing calendar view. Read roadmap description, Work Week release note and Outlook app configuration; none states security and identity are unchanged. | Fix: Remove 'No change: ' from this bullet, leaving: 'Microsoft describes no new sign-in, permission or identity for the view.'
 -->

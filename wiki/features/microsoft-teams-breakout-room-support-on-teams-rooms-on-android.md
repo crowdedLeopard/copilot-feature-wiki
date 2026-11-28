@@ -82,19 +82,23 @@ changes:
     note: "Corrected: the AllowBreakoutRooms note and Governance controls now give Learn's description of the parameter without the Android applicability caveat, and that open question is removed."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 50 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-11-28"
+    note: "Corrected: Risk assessment now says Teams Rooms devices require a Teams Rooms licence and that Basic versus Pro entitlement for this feature is not yet published; the cost rationale no longer says the existing licence still applies."
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-28"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 50
-  confirmed: 49
-  unconfirmed: 1
+  confirmed: 50
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "4160c3e23e4fe1fb1e3cde60906c1c83"
+  attempts: 0
+  hash: "2d3c7e0d2b9c8bec2f43dcdde3764079"
 ---
 
 ## What's changing
@@ -117,7 +121,7 @@ The wiki's view: the change is low risk and low cost, but it changes what a room
 - No new data source is named in the roadmap item or MC1488847. A room device in a breakout room joins that session rather than the main meeting, so confirm in a pilot what the room's microphones, cameras and shared content reach after an organiser moves it.
 
 **Security & identity**
-- No change to sign-in or licensing is announced. The device keeps the Teams Rooms Basic or Pro licence it already has; see the controls table for the meeting policy parameter that governs breakout rooms in general.
+- No change to sign-in or licensing is announced. Teams Rooms devices require a Teams Rooms licence; entitlement to Android breakout-room participation under Basic versus Pro is not yet published. See the controls table for the meeting policy parameter that governs breakout rooms in general.
 
 **Autonomy & actions**
 - Organisers move the device, as MC1488847 describes: 'moved between breakout rooms and the main meeting room by meeting organizers'. The notice does not describe any automatic action by the device itself.
@@ -174,12 +178,6 @@ The documented control is the AllowBreakoutRooms parameter of the Teams meeting 
 
 <!-- rationale
 risk: Low. The change extends an existing Teams meeting feature to Teams Rooms on Android; the existing AllowBreakoutRooms meeting policy parameter is the documented control for breakout rooms in general.
-cost: Low. Microsoft's notice and Learn name no new licence or meter for this feature; the known cost is admin time and organiser communication. The Teams Rooms Basic or Pro licence each device already needs still applies.
+cost: Low. Microsoft's notice and Learn name no new licence or meter for this feature; the known cost is admin time and organiser communication.
 impact: Medium. Meeting organisers who use breakout rooms and the people in rooms with Teams Rooms on Android devices notice it; Microsoft says the feature is on by default when rollout completes.
--->
-
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Security & identity; rationale: cost / licensing: The device keeps its existing Basic or Pro licence and that licence still applies to the new capability. | Found: Searched: Teams Rooms breakout rooms Basic additional license. Opened rooms/rooms-licensing and rooms/rooms-release-note; read roadmap and MC1488847. General device licences are stated, but no passage confirms this capability needs no Basic-to-Pro upgrade. | Fix: Replace 'The device keeps the Teams Rooms Basic or Pro licence it already has' with 'Teams Rooms devices require a Teams Rooms licence; entitlement to Android breakout-room participation under Basic versus Pro is not yet published.' Remove 'The Teams Rooms Basic or Pro licence each device already needs still applies' from the cost rationale. Keep licensing.model included for the documented product-level requirement, as described at https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing.
 -->

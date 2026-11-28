@@ -40,6 +40,9 @@ sources:
   - title: "Set-CsTeamsMeetingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
     kind: "learn"
+  - title: "Data, Privacy, and Security for Microsoft Copilot"
+    url: "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy"
+    kind: "learn"
   - title: "Which users hold the Microsoft Copilot licence that video recap requires (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
@@ -49,7 +52,7 @@ sources:
   - title: "Whether users can record meetings, without which no video recap is made (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/meeting-recording"
     kind: "learn"
-  - title: "Whether users can transcribe meetings, which intelligent recap depends on (Teams admin center)"
+  - title: "Whether users can transcribe meetings, which video recap depends on (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions"
     kind: "learn"
 videos: []
@@ -77,7 +80,7 @@ controls:
       call: "Set-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowCloudRecording $true"
       docs: "https://learn.microsoft.com/microsoftteams/meeting-recording"
     note: "Learn says video recap isn't available for meetings that are transcribed but not recorded."
-  - governs: "Whether users can transcribe meetings, which intelligent recap depends on"
+  - governs: "Whether users can transcribe meetings, which video recap depends on"
     scope: "user"
     ui:
       surface: "Teams admin center"
@@ -95,7 +98,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policyname> -AllowIntelligentRecap $false"
       docs: "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts"
-    note: "Turns off intelligent recap for all meetings. Learn lists video recap as an intelligent meeting recap feature in Teams; its effect on Copilot Chat is not stated."
+    note: "The intelligent recap guidance documents this switch, but the Set-CsTeamsMeetingPolicy reference says the feature is not fully released and the setting has no effect; test enforcement first. Effect on Copilot Chat not stated."
   - governs: "Setting that turns off video recap alone, in Teams or Copilot Chat"
     scope: "tenant"
     ui: null
@@ -110,19 +113,23 @@ changes:
     note: "New briefing: video recap in Copilot Chat, its Microsoft Copilot licence requirement and the Teams recording, transcription and intelligent recap policies that govern it."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 47 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-28"
+    note: "Corrected: the transcription control now says video recap, not intelligent recap, depends on it; added the guest and external attendee limit on recording access; noted that the reference says -AllowIntelligentRecap has no effect yet."
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-28"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 45
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "eaea09344677e592a8208dd3f3af00bc"
+  contradicted: 0
+  attempts: 0
+  hash: "d27b3302f616c303e3a04c049f3526bf"
 ---
 
 ## What's changing
@@ -142,7 +149,7 @@ Microsoft has not stated what happens on arrival in Copilot Chat. No source says
 ## Risk assessment
 
 **Data exposure**
-- Clips are cut from the meeting recording, and video recap data is stored as part of that recording file in OneDrive or SharePoint. Microsoft's Teams Rooms page says people invited to a meeting have permissions to its recording; confirm in a test tenant that Copilot Chat shows a video recap only to people who can open the recording.
+- Clips are cut from the meeting recording, and video recap data is stored as part of that recording file in OneDrive or SharePoint. Microsoft's Teams Rooms page says people invited to a meeting have permissions to its recording; guests and external attendees can view it only if the recording is explicitly shared with them. Confirm in a test tenant that Copilot Chat shows a video recap only to people who can open the recording.
 - Highlights add data to the recording file (up to 100 per recording). Confirm that the retention and eDiscovery settings you apply to recordings cover this highlight data.
 
 **Security & identity**
@@ -165,7 +172,7 @@ Microsoft has not stated what happens on arrival in Copilot Chat. No source says
 ## Scope
 
 - **Users:** people with a Microsoft Copilot licence, per the Meeting Recaps app page.
-- **Meetings:** recorded and transcribed meetings of at least 10 minutes. Transcription must be on for intelligent recap; recording is needed for the full recap experience.
+- **Meetings:** recorded and transcribed meetings of at least 10 minutes. Video recap requires a recorded and transcribed meeting; recording is needed for the full recap experience.
 - **Clouds:** the roadmap item lists Worldwide (Standard Multi-Tenant) only.
 - **Platforms:** the roadmap item lists Desktop and Web. Learn documents video recap on Teams desktop and mobile clients.
 - **Rollout:** the roadmap status is Launched, General Availability, target December CY2025.
@@ -175,7 +182,7 @@ Microsoft has not stated what happens on arrival in Copilot Chat. No source says
 ### Before rollout
 - Check in the Microsoft 365 admin center which users hold a Microsoft Copilot licence, since that is the group Microsoft says video recap requires.
 - Review the Teams meeting policies assigned to sensitive groups (board, HR, legal) for **Meeting recording** and **Transcription**; a meeting with either off gets no video recap.
-- Decide with the compliance owner whether recordings of those groups should carry AI-generated highlights, and if not, set `-AllowIntelligentRecap $false` in their meeting policy, accepting that it removes all intelligent recap and that Microsoft has not stated its effect on Copilot Chat.
+- Decide with the compliance owner whether recordings of those groups should carry AI-generated highlights, and if not, set `-AllowIntelligentRecap $false` in their meeting policy, accepting that it removes all intelligent recap and that Microsoft has not stated its effect on Copilot Chat. Test enforcement before relying on it: the Set-CsTeamsMeetingPolicy reference says the feature is not fully released and the setting has no effect.
 
 ### At rollout
 - Tell Copilot-licensed users that video recaps use AI narration and short clips, and that the full recording and transcript remain the record.
@@ -194,13 +201,13 @@ Microsoft has not stated what happens on arrival in Copilot Chat. No source says
 <tbody>
 <tr><td data-label="Control"><strong>Which users hold the Microsoft Copilot licence that video recap requires</strong><br><small>User</small><br><small class="controls__note">The Meeting Recaps app page states video recap requires a Microsoft Copilot license.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can record meetings, without which no video recap is made</strong><br><small>User</small><br><small class="controls__note">Learn says video recap isn't available for meetings that are transcribed but not recorded.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Meeting recording <a href="https://learn.microsoft.com/microsoftteams/meeting-recording" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &quot;Your Policy Name&quot; -AllowCloudRecording $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-recording" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether users can transcribe meetings, which intelligent recap depends on</strong><br><small>User</small><br><small class="controls__note">On by default for new policies, per the Learn page.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Transcription <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &quot;Your Policy Name&quot; -AllowTranscription $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether intelligent recap, which includes video recap in Teams, is available</strong><br><small>User</small><br><small class="controls__note">Turns off intelligent recap for all meetings. Learn lists video recap as an intelligent meeting recap feature in Teams; its effect on Copilot Chat is not stated.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policyname&gt; -AllowIntelligentRecap $false</code> <a href="https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can transcribe meetings, which video recap depends on</strong><br><small>User</small><br><small class="controls__note">On by default for new policies, per the Learn page.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Transcription <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &quot;Your Policy Name&quot; -AllowTranscription $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether intelligent recap, which includes video recap in Teams, is available</strong><br><small>User</small><br><small class="controls__note">The intelligent recap guidance documents this switch, but the Set-CsTeamsMeetingPolicy reference says the feature is not fully released and the setting has no effect; test enforcement first. Effect on Copilot Chat not stated.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policyname&gt; -AllowIntelligentRecap $false</code> <a href="https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Setting that turns off video recap alone, in Teams or Copilot Chat</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-None of these controls is specific to video recap or to Copilot Chat: Microsoft Learn documents no setting that turns off video recap alone at the time of writing (November 2026). Recording and transcription are per-user meeting policy settings; the organiser and the person starting the recording both need them on. `-AllowIntelligentRecap $false` turns off intelligent recap for all meetings with that policy, including recaps without saved transcripts. Assign meeting policies to users or groups after changing them.
+None of these controls is specific to video recap or to Copilot Chat: Microsoft Learn documents no setting that turns off video recap alone at the time of writing (November 2026). Recording and transcription are per-user meeting policy settings; the organiser and the person starting the recording both need them on. `-AllowIntelligentRecap $false` turns off intelligent recap for all meetings with that policy, including recaps without saved transcripts. The intelligent recap guidance documents this switch, but the Set-CsTeamsMeetingPolicy reference says the feature is not fully released and the setting has no effect; test enforcement before relying on it. Assign meeting policies to users or groups after changing them.
 
 ## Open questions
 
@@ -213,14 +220,4 @@ None of these controls is specific to video recap or to Copilot Chat: Microsoft 
 risk: Medium. It replays clips of recorded meetings with AI-written narration, and Microsoft documents no switch for video recap itself; the levers are recording, transcription, intelligent recap and the Copilot licence.
 cost: Low. Microsoft states video recap requires a Microsoft Copilot licence, which tenants using it already hold; no separate meter is published, and the extra cost is a small amount of OneDrive or SharePoint storage per recording.
 impact: Medium. Copilot-licensed users who attend recorded and transcribed meetings notice it; meeting organisers and presenters appear in the clips others watch.
--->
-
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].governs; Scope / applicability: Intelligent recap depends on transcription being enabled. | Found: With this feature, an AI summary is generated even when recording and transcription aren't enabled. | Fix: Change controls[2].governs to 'Whether users can transcribe meetings, which video recap depends on'. Replace 'Transcription must be on for intelligent recap' in Scope with 'Video recap requires a recorded and transcribed meeting', as stated at https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings. Apply the same control label in the rendered table. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts
-- [contradicted, blocker] Risk assessment: Data exposure / availability: People invited to a meeting have permissions to its recording. | Found: People invited to the meeting have permissions to the recording (guests and external attendees can view the recording only if the recording is explicitly shared with them). | Fix: Add the source's qualification: 'People invited to a meeting have permissions to its recording; guests and external attendees can view it only if the recording is explicitly shared with them.' Keep the following Copilot Chat test recommendation. | Source: https://learn.microsoft.com/microsoftteams/rooms/copilot-admin-mtr
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].api and note; Governance guidance; Governance controls / command: Set-CsTeamsMeetingPolicy -Identity <policyname> -AllowIntelligentRecap $false disables intelligent recap for all meetings covered by the policy, including meetings without saved transcripts. | Found: Turning off intelligent recap disables intelligent recap for all meetings, regardless of whether transcripts are saved. Set-CsTeamsMeetingPolicy -Identity <policyname> -AllowIntelligentRecap $false | Fix: Keep the call and add to controls[3].note and the advice relying on it: 'The intelligent recap guidance documents this switch, but the Set-CsTeamsMeetingPolicy reference says the feature is not fully released and the setting has no effect; test enforcement before relying on it.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy, whose -AllowIntelligentRecap section says 'This feature has not been fully released yet, so the setting will have no effect.' | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts
-- [supported, minor] Governance guidance: At rollout / applicability: People who can access the recording may see clips of it through Copilot Chat. | Found: Microsoft Copilot only surfaces organizational data to which individual users have at least view permissions. | Fix: Cite https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy for the general permission boundary. Keep the explicit test recommendation and the open question about the exact Copilot Chat video recap access experience. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
 -->

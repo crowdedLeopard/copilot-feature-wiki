@@ -46,7 +46,7 @@ sources:
   - title: "Microsoft Purview service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description"
     kind: "learn"
-  - title: "Whether a DLP rule's alerts reach Insider Risk Management (High report severity) (Microsoft Purview portal)"
+  - title: "Create policy to detect and alert on U.S. PII data exposure"
     url: "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-detect-pii-data-exposure"
     kind: "learn"
   - title: "Whether a DLP rule's alerts reach Insider Risk Management (High report severity) (PowerShell)"
@@ -65,7 +65,7 @@ controls:
     scope: "other"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Insider Risk Management > Policies > Create policy > Policy template > category > Data leaks > Triggers for this policy > User matches a data loss prevention (DLP) policy triggering event"
+      path: "Insider Risk Management > Policies > Create policy > Policy template > category > Data leaks > Triggers for this policy > User matches a data loss prevention (DLP) policy triggering event > DLP policy dropdown list"
       docs: "https://learn.microsoft.com/purview/insider-risk-management-configure"
     api: null
     note: "Up to 20 DLP policies per Data leaks policy (policy templates page). Requires Insider Risk Management or Insider Risk Management Admins role group."
@@ -74,7 +74,7 @@ controls:
     ui:
       surface: "Microsoft Purview portal"
       path: "Data loss prevention > Policies > policy > Edit policy > Customize advanced DLP rules > rule > Incident reports > Use this severity level in admin alerts and reports"
-      docs: "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-detect-pii-data-exposure"
+      docs: "https://learn.microsoft.com/purview/dlp-create-policy-cc-email"
     api:
       kind: "powershell"
       call: "Set-DlpComplianceRule -Identity \"<rule name>\" -ReportSeverityLevel High"
@@ -100,19 +100,23 @@ changes:
     note: "New briefing: Data leaks insider risk policies can take up to 20 DLP policies as triggering events; covers the High severity requirement and supported DLP workloads."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 53 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-28"
+    note: "Corrected: the DLP severity row now links the page that documents the High severity setting; narrowed the data exposure statement; removed the policy health monitoring step and an unsupported line about users."
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-11-28"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 49
-  unconfirmed: 2
+  claims: 58
+  confirmed: 56
+  unconfirmed: 0
   contradicted: 2
-  attempts: 1
-  hash: "1b49ea562fb398265196e84d571e9e97"
+  attempts: 2
+  hash: "2cb90c97bf752b7fe6ba59f4a0099a12"
 ---
 
 ## What's changing
@@ -134,7 +138,7 @@ No source says existing policies change on arrival: the DLP triggering event is 
 ## Risk assessment
 
 **Data exposure**
-- No change: the option selects which existing DLP alerts start scoring; it does not give Insider Risk Management new content sources.
+- The option selects which existing DLP alerts start scoring.
 
 **Security & identity**
 - Among the Insider Risk Management role groups, *Insider Risk Management* and *Insider Risk Management Admins* have **Configure policies and settings**; members of Global Administrator, Compliance Administrator and Organization Management have the same solution permissions as *Insider Risk Management Admins*. Whoever holds these can change which DLP policies bring users into scoring.
@@ -177,7 +181,6 @@ No source says existing policies change on arrival: the DLP triggering event is 
 - Raise **Incident reports** severity to *High* only on the DLP rules that represent exfiltration, following Microsoft's guidance to be selective.
 
 ### After rollout
-- Watch each policy's health card for **DLP policy doesn't meet requirements**, **DLP policy used in this policy is turned off** and the over-15%-of-users triggering warning.
 - Agree a change process so that disabling or deleting a DLP policy is checked against the insider risk policies that use it.
 
 ## Governance controls
@@ -187,8 +190,8 @@ No source says existing policies change on arrival: the DLP triggering event is 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which DLP policies act as the triggering event for a Data leaks insider risk policy</strong><br><small class="controls__note">Up to 20 DLP policies per Data leaks policy (policy templates page). Requires Insider Risk Management or Insider Risk Management Admins role group.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Policies › Create policy › Policy template › category › Data leaks › Triggers for this policy › User matches a data loss prevention (DLP) policy triggering event <a href="https://learn.microsoft.com/purview/insider-risk-management-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether a DLP rule's alerts reach Insider Risk Management (High report severity)</strong><br><small class="controls__note">Insider Risk Management alerts aren't generated from rules set at Low or Medium. Low is the default. Security &amp; Compliance PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Policies › policy › Edit policy › Customize advanced DLP rules › rule › Incident reports › Use this severity level in admin alerts and reports <a href="https://learn.microsoft.com/purview/endpoint-dlp-create-policy-detect-pii-data-exposure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-DlpComplianceRule -Identity &quot;&lt;rule name&gt;&quot; -ReportSeverityLevel High</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which DLP policies act as the triggering event for a Data leaks insider risk policy</strong><br><small class="controls__note">Up to 20 DLP policies per Data leaks policy (policy templates page). Requires Insider Risk Management or Insider Risk Management Admins role group.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Policies › Create policy › Policy template › category › Data leaks › Triggers for this policy › User matches a data loss prevention (DLP) policy triggering event › DLP policy dropdown list <a href="https://learn.microsoft.com/purview/insider-risk-management-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether a DLP rule's alerts reach Insider Risk Management (High report severity)</strong><br><small class="controls__note">Insider Risk Management alerts aren't generated from rules set at Low or Medium. Low is the default. Security &amp; Compliance PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Policies › policy › Edit policy › Customize advanced DLP rules › rule › Incident reports › Use this severity level in admin alerts and reports <a href="https://learn.microsoft.com/purview/dlp-create-policy-cc-email" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-DlpComplianceRule -Identity &quot;&lt;rule name&gt;&quot; -ReportSeverityLevel High</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who can configure Insider Risk Management policies and settings</strong><br><small>Tenant</small><br><small class="controls__note">Insider Risk Management Admins role group also has Configure policies and settings. Permissions can take up to 30 minutes to apply.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and groups › Roles groups › Insider Risk Management › Edit › Choose users <a href="https://learn.microsoft.com/purview/insider-risk-management-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;Insider Risk Management&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -203,18 +206,15 @@ Microsoft Learn documents no Security & Compliance PowerShell cmdlet or Microsof
 - The roadmap item lists only GCC, GCC High and DoD: is the worldwide equivalent tracked under a separate roadmap item?
 
 <!-- rationale
-risk: Low. The DLP triggering event is an optional choice an admin makes in the policy workflow, and it widens which high-severity DLP alerts bring users into risk scoring rather than exposing data.
+risk: Low. The DLP triggering event is an optional choice an admin makes in the policy workflow, and it widens which high-severity DLP alerts bring users into risk scoring.
 cost: Low. Insider Risk Management is listed as included in Microsoft 365 E5/A5/G5 and the Purview suites; Microsoft publishes no separate licence or meter for this option. The cost is admin time tuning DLP rule severity.
-impact: Low. Insider Risk Management admins and analysts notice it; users see nothing new, though more of them may be scored once more DLP policies feed a policy.
+impact: Low. Insider Risk Management admins and analysts notice it; more users may be scored once more DLP policies feed a policy.
 -->
 
 <!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The option does not give Insider Risk Management new content sources or expose data. | Found: Searched: '"Insider Risk Management" "multiple DLP policies" "data sources"'; read policy templates, policy indicators and roadmap description. They describe trigger selection and supported alerts, not an explicit guarantee of unchanged content access. | Fix: Replace the Data exposure bullet with 'The option selects which existing DLP alerts start scoring.' Remove 'rather than exposing data' from the risk rationale.
-- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: The linked endpoint DLP tutorial documents the path through Incident reports to Use this severity level in admin alerts and reports. | Found: Scroll down to the **Incident reports** section and toggle **Send an alert to admins when a rule match occurs** to **On**. | Fix: Change controls[1].ui.docs and the corresponding table link to 'https://learn.microsoft.com/purview/dlp-create-policy-cc-email'. That already-cited page states: 'Under Incident reports, set Use this severity level in admin alerts and reports to High.' The existing endpoint tutorial supports the editing route but does not document the severity control itself; retain the path. | Source: https://learn.microsoft.com/purview/endpoint-dlp-create-policy-detect-pii-data-exposure
+- [contradicted, blocker] controls[0].ui / admin-path: The printed creation route leads from the Data leaks template directly to Triggers for this policy and the DLP policy dropdown. | Found: On the Content to prioritize page ... I don't want to specify priority content right now. Select this option to skip the priority content detail pages in the workflow. ... If you select I want to prioritize content in the previous step, you see the detail pages | Fix: Insert the documented wizard branch before Triggers for this policy. Set the path to 'Insider Risk Management > Policies > Create policy > Policy template > category > Data leaks > Content to prioritize > I don't want to specify priority content right now > Triggers for this policy > User matches a data loss prevention (DLP) policy triggering event > DLP policy dropdown list', as documented at https://learn.microsoft.com/purview/insider-risk-management-configure. The omitted naming fields and user-scope selections are permitted omissions, but this content-prioritisation choice determines the subsequent wizard pages. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Purview policy-creation path reaches the Data leaks DLP triggering-event option. | Found: If you select the **User matches a data loss prevention (DLP) policy triggering event** option, you must select a DLP policy from the DLP policy dropdown list to enable triggering indicators for the DLP Policy for this Insider Risk Management policy. | Fix: Extend the path to 'Insider Risk Management > Policies > Create policy > Policy template > category > Data leaks > Triggers for this policy > User matches a data loss prevention (DLP) policy triggering event > DLP policy dropdown list'. The guide documents the trigger label; the pre-check's missing-word result is not a wrong label. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
-- [unsupported, minor] rationale: impact / behaviour: Users see nothing new as a result of this change. | Found: Searched: '"Insider Risk Management" "multiple DLP policies" "users" "experience"'. Read roadmap description, policy templates and policy workflow. They describe administrator selection and scoring, not an explicit assurance of unchanged end-user experience. | Fix: Remove 'users see nothing new, though' and write the impact rationale as 'Low. Insider Risk Management admins and analysts notice it; more users may be scored once more DLP policies feed a policy.'
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The policy-health monitoring instruction has a corresponding controls-table row. | Found: Watch each policy's health card for **DLP policy doesn't meet requirements**, **DLP policy used in this policy is turned off** and the over-15%-of-users triggering warning. The table contains only trigger selection, rule severity and role membership. | Fix: The first After rollout bullet asks readers to monitor policy health, which has no controls-table row. Remove that bullet; retain the already-supported health facts in Risk assessment and Why it matters. Do not add a new control row.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The user-scope overlap check in the checklist has a corresponding control row. | Found: Check that the users in each candidate DLP rule overlap with the users in the insider risk policy ... Table rows cover DLP trigger selection, report severity and role-group membership, not policy user scopes. | Fix: Remove the Before rollout checklist bullet beginning 'Check that the users in each candidate DLP rule overlap'. Keep the verified explanation of the intersection requirement in Why it matters; this correction does not require adding a control row.
 -->

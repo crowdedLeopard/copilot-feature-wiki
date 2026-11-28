@@ -1,0 +1,896 @@
+{
+  "slug": "microsoft-edge-v-153-changes-to-local-ip-address-detection-for-proxy-auto-config-pac-scrip",
+  "roadmapId": 568787,
+  "title": "Microsoft Edge: new default probe addresses for PAC script local IP detection, with two override policies",
+  "status": "held",
+  "date": "2026-11-28",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 70: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-28",
+    "reasons": [
+      "2 blocking findings (claims 38, 48)",
+      "3 major findings"
+    ]
+  },
+  "counts": {
+    "claims": 70,
+    "confirmed": 64,
+    "unconfirmed": 6,
+    "contradicted": 0,
+    "blocker": 2,
+    "major": 3,
+    "minor": 2
+  },
+  "summary": "Hold: Microsoft documents the changed probe destinations and both policy paths, but does not support the categorical claim that there is no meter. The policy references say the settings are not per profile, not that they are machine-wide; the assurances about unchanged identity, autonomous actions and data access also go beyond the published text.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; front matter: products; What's changing",
+      "type": "record",
+      "claim": "The change concerns Microsoft Edge.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Edge\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is September CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing; front matter: changes",
+      "type": "record",
+      "claim": "Edge changes local address selection for PAC scripts and adds two override policies.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Edge is changing how it selects the local network address reported to proxy auto-config (PAC) scripts and is adding administrator control over it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The default probe destinations now match Chromium's defaults.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The default IPv4 and IPv6 probe destinations now match Chromium’s defaults.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "PAC scripts obtain a local network address through myIpAddress().",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Microsoft Edge reports a local network address to proxy auto-config (PAC) scripts through the `myIpAddress()` and `myIpAddressEx()` functions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "PAC scripts obtain local network addresses through myIpAddressEx().",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Microsoft Edge reports a local network address to proxy auto-config (PAC) scripts through the `myIpAddress()` and `myIpAddressEx()` functions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Edge connects a UDP socket to a fixed destination to choose the address.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "To choose that address, Microsoft Edge connects a UDP socket to a fixed destination address and reports the source address that the operating system selects for that route.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Edge reports the source address selected by the operating system for the destination's route.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "To choose that address, Microsoft Edge connects a UDP socket to a fixed destination address and reports the source address that the operating system selects for that route.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "In version 153 the default IPv4 probe destination changes from 20.76.201.171 to 8.8.8.8.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "the default IPv4 destination changes from `20.76.201.171` to `8.8.8.8`",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "In version 153 the default IPv6 probe destination changes from 2603:1020:201:10::10f to 2001:4860:4860::8888.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "the default IPv6 destination changes from `2603:1020:201:10::10f` to `2001:4860:4860::8888`",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The new destinations are the Google Public DNS addresses used by Chromium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "The new values are the Google Public DNS addresses that Chromium uses by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Edge sends no packets to the probe destinations and uses them only as routing sentinels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Microsoft Edge sends no packets to these addresses and uses them only so that the operating system selects a route and a source address",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The release notes say no firewall change is needed for the new probe destinations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Microsoft Edge sends no packets to these addresses and uses them only so that the operating system selects a route and a source address, so no firewall change is needed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].governs; What's changing; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "PacMyIpAddressIPv4ProbeAddress sets the IPv4 destination used for PAC local address detection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+      "quote": "This policy sets the IPv4 destination that Microsoft Edge uses to determine the local network address or addresses returned to PAC scripts by the myIpAddress() and myIpAddressEx() helper functions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].governs; What's changing; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "PacMyIpAddressIPv6ProbeAddress sets the IPv6 destination used for PAC local address detection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress",
+      "quote": "This policy sets the IPv6 destination that Microsoft Edge uses to determine the local network address or addresses returned to PAC scripts by the myIpAddress() and myIpAddressEx() helper functions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The version 153 destination change is on by default without administrator configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Microsoft Edge now uses Chromium's default destinations for this lookup instead of Edge-specific ones: the default IPv4 destination changes from `20.76.201.171` to `8.8.8.8`",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Governance controls",
+      "type": "default",
+      "claim": "An unconfigured IPv4 policy or an empty string uses Edge's built-in IPv4 destination.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+      "quote": "If you don't configure this policy or configure it with an empty string, Microsoft Edge uses its built-in default IPv4 destination.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Governance controls",
+      "type": "default",
+      "claim": "An unconfigured IPv6 policy or an empty string uses Edge's built-in IPv6 destination.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress",
+      "quote": "If you don't configure this policy or configure it with an empty string, Microsoft Edge uses its built-in default IPv6 destination.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "The built-in destinations can change between Edge versions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+      "quote": "The built-in destination can change between versions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].note; What's changing; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "The IPv4 policy applies only to Edge's built-in PAC resolver, not a native or system resolver.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+      "quote": "This policy applies only when Microsoft Edge uses its built-in proxy resolver to evaluate PAC scripts. It doesn't apply when a native or system resolver is used.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].note; What's changing; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "The IPv6 policy applies only to Edge's built-in PAC resolver, not a native or system resolver.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress",
+      "quote": "This policy applies only when Microsoft Edge uses its built-in proxy resolver to evaluate PAC scripts. It doesn't apply when a native or system resolver is used.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Why it matters",
+      "type": "date",
+      "claim": "The change shipped in Stable version 153.0.4234.32 on September 10, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Version 153.0.4234.32: September 10, 2026 (Stable) - Main Release",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The change appeared in Beta version 153.0.4234.6 on August 27, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+      "quote": "Version 153.0.4234.6: August 27, 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "A matching host route, policy-based route or null route determines the interface observed by the lookup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Because the destination is only a routing sentinel, any host route, policy-based route, or null route that matches it determines which network interface the lookup observes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Risk assessment: Change & support; rationale: risk",
+      "type": "behaviour",
+      "claim": "On a device with multiple active connections, a covering route can make PAC scripts receive an address from an unintended network.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "On a device with more than one active connection, such as a VPN and Wi-Fi at the same time, a route covering the destination can cause a PAC script to receive an address from an unintended network.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "An unreachable probe destination causes fallback to other address-detection methods.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "a route that leaves the destination unreachable causes Microsoft Edge to fall back to its other address-detection methods.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft advises reviewing routes for both the previous and new probe destinations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Organizations should review routes for both the previous and the new destinations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Administrators can set a probe destination that routes over their intended network using the two policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Administrators who need the lookup to follow a particular network can set a destination that routes over it, using the new",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The change makes no change to identity or sign-in.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge PAC myIpAddress probe changes identity sign-in actions new data'; read both policy pages, Stable and Beta 153 notes, and the User data and privacy in Microsoft Edge sign-in excerpt. None states this assurance for the change.",
+      "severity": "major",
+      "fix": "Remove 'No change to identity or sign-in.' Keep the following documented statement that Edge sends no packets to the probe addresses."
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature takes no actions.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge PAC myIpAddress probe changes identity sign-in actions new data'; read both policy pages and Stable and Beta 153 notes. They describe a UDP route lookup, not an assurance that the feature takes no actions.",
+      "severity": "major",
+      "fix": "Replace the Autonomy & actions bullet with 'The route probe sends no application data.', as stated at https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress."
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature reads no new data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge PAC myIpAddress probe changes identity sign-in actions new data'; read both policy pages and Stable and Beta 153 notes. 'The route probe sends no application data' does not establish that no new data is read.",
+      "severity": "major",
+      "fix": "Replace the Autonomy & actions bullet with 'The route probe sends no application data.', as stated at https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress."
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Licensing specific to the change is not published, and the cited policies and version 153 notes name no licence, plan or charge for it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'PacMyIpAddressIPv4ProbeAddress PacMyIpAddressIPv6ProbeAddress pricing license consumption meter'; 'Microsoft Edge for Business free download no additional cost licensing Microsoft Edge browser'; read both policies, 153 Stable/Beta notes and Microsoft Edge for Business.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "There is no meter.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'PacMyIpAddressIPv4ProbeAddress PacMyIpAddressIPv6ProbeAddress pricing license consumption meter'; read both policy pages, 153 Stable/Beta notes and Microsoft Edge for Business. None states that there is no meter.",
+      "severity": "blocker",
+      "fix": "Replace 'There is no meter.' with 'Microsoft documents no meter for this change at the time of writing (November 2026).'"
+    },
+    {
+      "n": 39,
+      "where": "controls[0].note; controls[1].note; Scope",
+      "type": "availability",
+      "claim": "Both policies support Windows from version 153.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+      "quote": "Windows: ≥ 153",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].note; controls[1].note; Scope",
+      "type": "availability",
+      "claim": "Both policies support macOS from version 153.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress",
+      "quote": "macOS: ≥ 153",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "Neither policy supports Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+      "quote": "Android: Not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "Neither policy supports iOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress",
+      "quote": "iOS: Not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].note; controls[1].note; Scope; Governance controls",
+      "type": "behaviour",
+      "claim": "Both policies can be mandatory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+      "quote": "Can be mandatory: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].note; controls[1].note; Scope; Governance controls",
+      "type": "behaviour",
+      "claim": "Neither policy can be recommended.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress",
+      "quote": "Can be recommended: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Policy type; Governance controls",
+      "type": "applicability",
+      "claim": "Neither policy is per profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+      "quote": "Per Profile: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].note; controls[1].note; Risk assessment; Scope; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Both policies require a browser restart and do not refresh dynamically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress",
+      "quote": "Dynamic Policy Refresh: No - Requires browser restart",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: Policy type",
+      "type": "applicability",
+      "claim": "Both policies apply to a profile signed in with a Microsoft account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].note; controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Both policies are machine-wide.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge policies Per Profile No machine wide user level policies HKCU HKLM'; '\"PacMyIpAddressIPv4ProbeAddress\" \"machine\"'; read both policy pages and Edge policy overview excerpts. They state 'Per Profile: No', not machine-wide enforcement.",
+      "severity": "blocker",
+      "fix": "Replace 'machine-wide' with 'not per profile' in both control notes and the rendered table. Change the opening Governance controls sentence to 'Both policies are mandatory-only, not per profile and need a browser restart.'"
+    },
+    {
+      "n": 49,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The IPv4 setting is at Group Policy > Administrative Templates > Microsoft Edge > Proxy server > Set the IPv4 route-probe address for PAC scripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+      "quote": "GP name: Set the IPv4 route-probe address for PAC scripts\nGP path (Mandatory): Administrative Templates/Microsoft Edge/Proxy server",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "The IPv4 policy is represented by registry value PacMyIpAddressIPv4ProbeAddress of type REG_SZ under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nPath (Recommended): N/A\nValue name: PacMyIpAddressIPv4ProbeAddress\nValue type: REG\\_SZ",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The IPv6 setting is at Group Policy > Administrative Templates > Microsoft Edge > Proxy server > Set the IPv6 route-probe address for PAC scripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress",
+      "quote": "GP name: Set the IPv6 route-probe address for PAC scripts\nGP path (Mandatory): Administrative Templates/Microsoft Edge/Proxy server",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "The IPv6 policy is represented by registry value PacMyIpAddressIPv6ProbeAddress of type REG_SZ under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nPath (Recommended): N/A\nValue name: PacMyIpAddressIPv6ProbeAddress\nValue type: REG\\_SZ",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The IPv4 policy takes a valid IPv4 address literal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+      "quote": "If you configure this policy, set it to a valid IPv4 address literal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The IPv6 policy takes a valid IPv6 address literal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress",
+      "quote": "If you configure this policy, set it to a valid IPv6 address literal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Both policies reject host names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+      "quote": "Host names, malformed values, IPv6 addresses, loopback addresses, link-local addresses, and multicast addresses are rejected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The IPv4 policy rejects IPv6 addresses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+      "quote": "Host names, malformed values, IPv6 addresses, loopback addresses, link-local addresses, and multicast addresses are rejected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The IPv6 policy rejects IPv4 addresses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress",
+      "quote": "Host names, malformed values, IPv4 addresses, loopback addresses, link-local addresses, and multicast addresses are rejected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Both policies reject loopback addresses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+      "quote": "Host names, malformed values, IPv6 addresses, loopback addresses, link-local addresses, and multicast addresses are rejected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Both policies reject link-local addresses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress",
+      "quote": "Host names, malformed values, IPv4 addresses, loopback addresses, link-local addresses, and multicast addresses are rejected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Both policies reject multicast addresses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+      "quote": "Host names, malformed values, IPv6 addresses, loopback addresses, link-local addresses, and multicast addresses are rejected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The IPv4 policy rejects addresses in 0.0.0.0/8.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+      "quote": "Addresses in 0.0.0.0/8, the reserved 240.0.0.0/4 range, and the limited broadcast address are also rejected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The IPv4 policy rejects addresses in 240.0.0.0/4.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+      "quote": "Addresses in 0.0.0.0/8, the reserved 240.0.0.0/4 range, and the limited broadcast address are also rejected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The IPv4 policy rejects the limited broadcast address.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+      "quote": "Addresses in 0.0.0.0/8, the reserved 240.0.0.0/4 range, and the limited broadcast address are also rejected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The IPv6 policy rejects IPv4-mapped IPv6 addresses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress",
+      "quote": "IPv4-mapped IPv6 addresses and the unspecified address are also rejected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The IPv6 policy rejects the unspecified address.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress",
+      "quote": "IPv4-mapped IPv6 addresses and the unspecified address are also rejected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Both policies support private addresses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress",
+      "quote": "Private addresses are supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance guidance: At rollout; Governance controls",
+      "type": "command",
+      "claim": "On macOS the IPv4 policy uses preference key PacMyIpAddressIPv4ProbeAddress.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+      "quote": "Preference Key name: PacMyIpAddressIPv4ProbeAddress",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance guidance: At rollout; Governance controls",
+      "type": "command",
+      "claim": "On macOS the IPv6 policy uses preference key PacMyIpAddressIPv6ProbeAddress.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress",
+      "quote": "Preference Key name: PacMyIpAddressIPv6ProbeAddress",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A PAC script determines whether a URL request uses a proxy or connects directly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge-proxy-support",
+      "quote": "This can be either a proxy server, or the target host. [...] PAC script - proxy resolution is defined using a JavaScript program, that is invoked whenever fetching a URL to get the list of proxy server identifiers to use.",
+      "severity": "minor",
+      "fix": "Add 'Proxy Support in Microsoft Edge' at https://learn.microsoft.com/deployedge/configure-microsoft-edge-proxy-support to sources for the PAC proxy-versus-direct premise."
+    },
+    {
+      "n": 70,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Only users whose PAC scripts use the IP helper functions on devices with competing routes would notice different proxy behaviour.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge proxy auto config PAC script DIRECT proxy myIpAddress routing'; read Stable/Beta 153 notes and both policies. They describe unintended-interface and unreachable-destination cases, but do not limit all effects to devices with competing routes.",
+      "severity": "minor",
+      "fix": "Replace the impact rationale with 'Medium. The change is on by default from version 153, but users whose PAC scripts depend on local IP detection may notice different proxy behaviour when routing changes the address returned.'"
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-28T20:12:13.085Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=568787",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "IPv4 destination Edge uses to choose the local address reported to PAC scripts",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Proxy server",
+          "Set the IPv4 route-probe address for PAC scripts"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "IPv4 destination Edge uses to choose the local address reported to PAC scripts",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "IPv6 destination Edge uses to choose the local address reported to PAC scripts",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Proxy server",
+          "Set the IPv6 route-probe address for PAC scripts"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "IPv6 destination Edge uses to choose the local address reported to PAC scripts",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}
