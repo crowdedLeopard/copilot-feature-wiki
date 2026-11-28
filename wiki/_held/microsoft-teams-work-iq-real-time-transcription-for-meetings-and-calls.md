@@ -52,6 +52,9 @@ sources:
   - title: "June 2026 announcements (Partner Center)"
     url: "https://learn.microsoft.com/partner-center/announcements/2026-june#work-iq-api-and-consumptive-pricing-update"
     kind: "docs"
+  - title: "Microsoft Work IQ general availability: elease details and features (June 16, 2026)"
+    url: "https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability"
+    kind: "docs"
 videos: []
 related: ["work-iq-real-time-transcripts","work-iq","mcp","microsoft-teams-tenant-policy-controls-who-can-record-and-transcribe","copilot-credits"]
 controls:
@@ -100,19 +103,23 @@ changes:
     note: "Corrected: Learn now documents real-time transcripts through the Work IQ MCP server (public preview), with the WorkIQ access and MCP policy requirements for that route; added the service principal note and removed two answered open questions."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 91 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-11-28"
+    note: "Corrected the transcript cost statement: Microsoft publishes a Work IQ Tool API rate of 0.1 Copilot Credits per call; only a rate specific to live transcript streaming is unpublished."
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 80 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 4
 verification:
   status: "held"
   date: "2026-11-28"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 90
+  claims: 80
+  confirmed: 79
   unconfirmed: 0
   contradicted: 1
-  attempts: 2
-  hash: "39b03949b82ccb1328e272a5194e9ea0"
+  attempts: 3
+  hash: "d2c315bcc3fdc28a041d7296b0535d97"
 ---
 
 ## What's changing
@@ -153,7 +160,7 @@ Learn's Work IQ overview says Work IQ API access is independent of Microsoft 365
 
 The Learn page for enabling Work IQ lists these prerequisites: a usage-based billing plan set up in Copilot Studio with an Azure subscription and resource group assigned, the user assigned to the billing plan, and a user with the Global Administrator role for the one-time Work IQ setup.
 
-Microsoft has not published a Copilot Credit rate for live transcript access at the time of writing (November 2026), so the cost of a transcript-reading agent cannot be estimated from published figures. Learn's overview says Work IQ cost can be managed in the Microsoft 365 admin center; it gives no path, so no control row is listed for it. Indirect costs are admin time and the developer time to build and review apps.
+[Microsoft publishes](https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability) a general Work IQ Tool API rate of 0.1 Copilot Credits per API call, but has not published a rate specific to live transcript streaming at the time of writing (November 2026). Learn's overview says Work IQ cost can be managed in the Microsoft 365 admin center; it gives no path, so no control row is listed for it. Indirect costs are admin time and the developer time to build and review apps.
 
 ## Scope
 
@@ -199,7 +206,7 @@ Per-app permissions in Microsoft Entra ID are a condition Learn gives for receiv
 ## Open questions
 
 - How does the 14 November 2026 effective date on Learn relate to the roadmap's December CY2026 preview and January CY2027 general availability? Watch the roadmap item and Message center.
-- What does a transcript-reading call cost in Copilot Credits? No rate is published at the time of writing (November 2026).
+- What is the billing treatment for live transcript streaming beyond Work IQ tool calls? A transcript-specific streaming rate is not yet published at the time of writing (November 2026).
 
 <!-- rationale
 risk: Medium. Live speech and speaker names can reach apps and agents, but Learn documents Work IQ access to real-time transcripts as off by default, with a Teams admin center switch.
@@ -210,5 +217,5 @@ impact: Low. New use requires an administrator to enable access, but existing Wo
 <!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing; Open questions / absence: Microsoft has not published a Copilot Credit rate for live transcript access. | Found: Work IQ API consumption consists of two parts: variable charge for query-style consumption (grounding, retrieval, and reasoning) and a static usage component for actions and tools invoked through Work IQ. Static | Work IQ Tool API | 0.1 Copilot Credits per API call | Fix: Replace the first sentence of the third Cost and licensing paragraph with: 'Microsoft publishes a general Work IQ Tool API rate of 0.1 Copilot Credits per API call, but has not published a rate specific to live transcript streaming at the time of writing (November 2026).' Cite https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability. This removes the inference that no estimate can use published figures: subscription and retrieval use Work IQ MCP tools. Replace the second Open questions bullet with: 'What is the billing treatment for live transcript streaming beyond Work IQ tool calls? A transcript-specific streaming rate is not yet published at the time of writing (November 2026).' | Source: https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability
+- [contradicted, blocker] Risk assessment: Security & identity; Scope / applicability: The app receives real-time transcripts acting on behalf of a signed-in user with the permissions it needs in Microsoft Entra ID. | Found: The app acts on behalf of a signed-in user who has joined the meeting. Being invited isn't enough; the user must be in the meeting or call while your app receives the transcript. | Fix: In Risk assessment: Security & identity and Scope, replace 'acts on behalf of a signed-in user' with 'acts on behalf of a signed-in user who has joined the meeting or call and remains in it while the app receives the transcript'. Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts for this qualification. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts
 -->

@@ -93,7 +93,7 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
+updated: "2026-11-28"
 roadmapModified: "2026-08-28T21:59:29"
 changes:
   - date: "2026-11-21"
@@ -110,19 +110,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 89 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-11-28"
+    note: "Correction: the At rollout test search now uses PrinterSettingsModified for a test printer setting change, the operation Learn lists for printer settings changes, in place of TenantPrintSettingsModified."
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-28"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 88
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "11172435709dc938de46eee0c4cadcd4"
+  contradicted: 0
+  attempts: 0
+  hash: "4ec48ad4c031ad1036988cfb76f6ab5d"
 ---
 
 ## What's changing
@@ -185,7 +189,7 @@ Microsoft has not stated what happens on arrival, and no source says existing pr
 
 ### At rollout
 
-- Make a test printer setting change and a test print job, wait for the records to be ingested, then search Microsoft Purview portal > Audit > Search by operation name (`TenantPrintSettingsModified`, `PrintJobCreated`) and note the fields each record carries.
+- Make a test printer setting change and a test print job, wait for the records to be ingested, then search Microsoft Purview portal > Audit > Search by operation name (`PrinterSettingsModified`, `PrintJobCreated`) and note the fields each record carries.
 - Compare the roadmap status with the Learn Audit log activities page, and note the date records first appear in your tenant.
 
 ### After rollout
@@ -221,10 +225,4 @@ Searching through the portal needs the Audit Logs or View-Only Audit Logs role; 
 risk: Low. The roadmap item describes audit records of existing Universal Print activity and states no change to how printing works; the open points are what each record contains and how long records are kept.
 cost: Low. The only cost the sources show is admin time and any audit licensing already held; Universal Print's licensing page says all features are included with every eligible licence and publishes no separate audit charge.
 impact: Low. Compliance and security administrators who search the audit log notice it; the roadmap item describes no change to what users see when they print.
--->
-
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: At rollout, first bullet / behaviour: A test printer setting change can be validated by searching TenantPrintSettingsModified. | Found: | Modified printer settings | PrinterSettingsModified | Printer configuration settings are updated in Universal Print. | | Modified tenant print settings | TenantPrintSettingsModified | Tenant-level print settings are updated in Universal Print. | | Fix: In the first At rollout bullet, replace the operation pair (`TenantPrintSettingsModified`, `PrintJobCreated`) with (`PrinterSettingsModified`, `PrintJobCreated`), keeping the instruction to make a test printer setting change. Learn maps printer settings changes to PrinterSettingsModified and tenant-level settings changes to TenantPrintSettingsModified: https://learn.microsoft.com/purview/audit-log-activities. | Source: https://learn.microsoft.com/purview/audit-log-activities
 -->

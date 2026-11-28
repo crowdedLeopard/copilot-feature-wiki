@@ -4,7 +4,7 @@ slug: "microsoft-purview-endpoint-data-loss-prevention-endpoint-dlp-device-statu
 roadmapId: 542792
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "In the Worldwide cloud, Endpoint DLP device health details from the Purview device onboarding page can be queried in Advanced hunting or through Microsoft Graph. Decide who may read the data; nothing else needs configuring."
+summary: "In the Worldwide cloud, Endpoint DLP device health details from the Purview device onboarding page can be queried in Advanced hunting or through Microsoft Graph. Decide who may read the data."
 status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -55,6 +55,9 @@ sources:
   - title: "Create unifiedRoleAssignmentMultiple"
     url: "https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta"
     kind: "docs"
+  - title: "unifiedRoleAssignmentMultiple resource type"
+    url: "https://learn.microsoft.com/graph/api/resources/unifiedroleassignmentmultiple?view=graph-rest-beta"
+    kind: "docs"
 videos: []
 related: ["microsoft-purview-endpoint-data-loss-prevention-endpoint-dlp-device-status-api","endpoint-dlp","microsoft-purview-endpoint-data-loss-prevention-device-health-reporting-dashboard-559267","microsoft-purview-endpoint-data-loss-prevention-logged-in-user-details-on-the-purview-devi","microsoft-purview-data-loss-prevention-reduce-policy-sync-status-sla-on-the-purview-ui-fro"]
 controls:
@@ -84,13 +87,13 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft Defender portal"
-      path: "Permissions > Microsoft Defender XDR > Roles > Create custom role > Choose permissions > Security operations"
+      path: "Permissions > Microsoft Defender XDR > Roles > Create custom role > Choose permissions > Security operations > Assign users and data sources > Add assignment > Employees"
       docs: "https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles"
     api:
       kind: "graph"
       call: "POST /beta/roleManagement/defender/roleAssignments"
       docs: "https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta"
-    note: "Security data basics (read) covers viewing advanced hunting and devices. The Graph side assigns an existing role; beta."
+    note: "Security data basics (read) covers viewing advanced hunting and devices. The Graph side assigns an existing role; beta. The request body identifies the existing role with roleDefinitionId and the assigned users or groups with principalIds."
 confidence: "medium"
 created: "2026-11-28"
 updated: "2026-11-28"
@@ -100,19 +103,23 @@ changes:
     note: "New briefing: Endpoint DLP device status in the Advanced hunting DeviceInfo table and through Graph runHuntingQuery, for the Worldwide cloud."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-28"
+    note: "Corrected: the summary no longer says nothing else needs configuring, the impact rationale matches the unstated default, the custom role path now reaches the assignment step, and the checklist no longer tells admins to grant an app permission."
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-28"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 66
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "8854b2e69a6c8eafc2754d7ad66c1b18"
+  contradicted: 0
+  attempts: 0
+  hash: "dacbf846112710048b32469256411236"
 ---
 
 ## What's changing
@@ -168,7 +175,6 @@ Microsoft has not stated a default for this capability, and no source says it ch
 ### At rollout
 - Build reports on the latest row per device, as the `DeviceInfo` sample query does with `arg_max` by `DeviceId`.
 - Flag devices where `IsDlpConfigurationValid` or `IsDlpEnabled` is false and route them to the remediation steps on the Purview troubleshooting page.
-- Grant a reporting app `ThreatHunting.Read.All` only, and record who holds its credential.
 
 ### After rollout
 - Stop scheduled manual exports from the Device onboarding page once the query results match them.
@@ -184,7 +190,7 @@ Microsoft has not stated a default for this capability, and no source says it ch
 <tbody>
 <tr><td data-label="Control"><strong>Querying Endpoint DLP device status (the DlpInfo column)</strong><br><small>Tenant</small><br><small class="controls__note">The request body property Query carries the KQL, for example on the DeviceInfo table. Least-privileged permission: ThreatHunting.Read.All.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Investigation &amp; response › Hunting › Advanced hunting <a href="https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/security/runHuntingQuery</code> <a href="https://learn.microsoft.com/graph/api/security-security-runhuntingquery" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Per-device configuration status and policy sync status in Purview</strong><br><small>Tenant</small><br><small class="controls__note">The DlpInfo values correspond to the device information on this page; the API side is the same query route as row 1.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Device onboarding › Devices <a href="https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/security/runHuntingQuery</code> <a href="https://learn.microsoft.com/graph/api/security-security-runhuntingquery" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which analysts hold a Defender role that can read Advanced hunting data</strong><br><small>Group</small><br><small class="controls__note">Security data basics (read) covers viewing advanced hunting and devices. The Graph side assigns an existing role; beta.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Permissions › Microsoft Defender XDR › Roles › Create custom role › Choose permissions › Security operations <a href="https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/roleManagement/defender/roleAssignments</code> <a href="https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which analysts hold a Defender role that can read Advanced hunting data</strong><br><small>Group</small><br><small class="controls__note">Security data basics (read) covers viewing advanced hunting and devices. The Graph side assigns an existing role; beta. The request body identifies the existing role with roleDefinitionId and the assigned users or groups with principalIds.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Permissions › Microsoft Defender XDR › Roles › Create custom role › Choose permissions › Security operations › Assign users and data sources › Add assignment › Employees <a href="https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/roleManagement/defender/roleAssignments</code> <a href="https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -202,16 +208,11 @@ Microsoft has not stated a default for this capability, and no source says it ch
 <!-- rationale
 risk: Low. The documented route is a read-only query of device data that already exists; the exposure is who can read each device's DLP status and user principal name, which Defender roles govern.
 cost: Low. Advanced hunting comes with the Defender licences on Microsoft's prerequisites list; Microsoft publishes no separate licence or meter for this data, so the cost is analyst time to build reports.
-impact: Low. Only compliance and security administrators who report on Endpoint DLP device health notice the change; users and devices see nothing new.
+impact: Low. Only compliance and security administrators who report on Endpoint DLP device health notice the change; no source reviewed states that existing user or device behaviour changes.
 -->
 
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary / applicability: After deciding who may read the data, nothing else needs configuring. | Found: To use advanced hunting, turn on Microsoft Defender. | Fix: Remove '; nothing else needs configuring' from the summary. The blanket assurance does not carry the documented prerequisite to turn on Defender, and the briefing itself correctly says custom role enforcement also requires unified RBAC activation. | Source: https://learn.microsoft.com/defender-xdr/advanced-hunting-overview
-- [contradicted, blocker] rationale: impact; What's changing; Why it matters / consistency: The impact rationale assures readers that users and devices see nothing new while the body says Microsoft has not stated what happens on arrival. | Found: Microsoft has not stated what happens on arrival for this capability. / users and devices see nothing new. | Fix: Replace the impact rationale's final clause 'users and devices see nothing new' with 'no source reviewed states that existing user or device behaviour changes'. Keep defaultState as unknown and the low impact judgement.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Permissions > Microsoft Defender XDR > Roles > Create custom role > Choose permissions > Security operations leads to configuring a custom Defender role. | Found: On the Permissions page, under Microsoft Defender XDR, select Roles > Create custom role. On the Choose permissions page, select each of the following as needed to configure permissions for that area: Security operations. | Fix: The printed path stops at permission selection, before choosing which analysts hold the role. Append ' > Assign users and data sources > Add assignment > Employees' to controls[2].ui.path and the rendered route; the cited page documents those remaining wizard steps. | Source: https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles
-- [supported, minor] controls[2].api; controls[2].note; Governance controls table / command: POST /beta/roleManagement/defender/roleAssignments assigns an existing Defender role. | Found: To create role assignment for a Defender provider: POST /roleManagement/defender/roleAssignments | Fix: Add to controls[2].note: 'The request body identifies the existing role with roleDefinitionId and the assigned users or groups with principalIds.' Cite https://learn.microsoft.com/graph/api/resources/unifiedroleassignmentmultiple?view=graph-rest-beta for those properties. That resource page lists only Cloud PC and Intune providers, whereas the cited create-operation page explicitly also lists Defender; note this documentation discrepancy. | Source: https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist tells administrators to grant a reporting app ThreatHunting.Read.All, but no table row shows where application permission grants are configured. | Found: Grant a reporting app ThreatHunting.Read.All only, and record who holds its credential. / Table rows cover querying, Purview device status, and analyst Defender role assignments. | Fix: The At rollout instruction to grant a reporting app ThreatHunting.Read.All has no corresponding controls-table row for configuring the application permission grant. Remove that grant instruction from the checklist; retain the documented permission requirement in the API note and Risk assessment.
+- [supported, minor] controls[1].ui; Governance guidance: Before rollout / admin-path: Per-device configuration and policy sync status is reached through Microsoft Purview portal > Settings > Device onboarding > Devices. | Found: Sign in to the Microsoft Purview portal > Settings (gear icon in the upper right corner) > Device onboarding > Devices. Select a device to open the details pane for more information on the configuration status. | Fix: Extend controls[1].ui.path to 'Settings > Device onboarding > Devices > device'. The cited page opens an individual device's details pane for its configuration and policy sync status: https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync. | Source: https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync
 -->

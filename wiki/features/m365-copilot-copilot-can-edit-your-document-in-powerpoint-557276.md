@@ -28,6 +28,9 @@ sources:
   - title: "Microsoft 365 Roadmap item 557177"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=557177"
     kind: "roadmap"
+  - title: "Release notes for Office for Mac"
+    url: "https://learn.microsoft.com/officeupdates/release-notes-office-for-mac#may-12,-2026"
+    kind: "learn"
   - title: "Edit with Copilot in PowerPoint"
     url: "https://support.microsoft.com/en-us/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7"
     kind: "docs"
@@ -128,26 +131,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
   - date: "2026-11-28"
     note: "Corrected the default state to on, citing Microsoft's Edit with Copilot in PowerPoint page, and qualified the sensitivity-label exclusion to Office clients that support the setting."
-version: 3
+  - date: "2026-11-28"
+    note: "Replaced the statement that Microsoft Learn has no page for this Mac item with the Office for Mac release notes for May 12, 2026, which describe the editing experience and say it is available with Microsoft 365 Copilot (Basic)."
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-28"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 71
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 1
-  attempts: 3
-  hash: "b50dbdc6bf43640087fe688f5cb0a333"
+  contradicted: 0
+  attempts: 0
+  hash: "e43de46bc678e5e8f5206404394875b0"
 ---
 
 ## What's changing
 
 Copilot in PowerPoint for Mac can now create and change the presentation a user has open, through a chat conversation. The roadmap item says users can start a new presentation or build on an existing one, asking Copilot to generate slides, update content, improve layouts and polish design while preserving formatting, structure and branding, and that it is available to Copilot Chat users without a Microsoft 365 Copilot licence.
 
-Microsoft Learn has no page for this Mac item, so its behaviour here is the roadmap's description. Microsoft's [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) lists, among the in-app features for Microsoft 365 Copilot (Basic) users (users without the Copilot add-on who can use Copilot inside the apps), "PowerPoint: Create presentations from prompts or existing content, summarize presentations or edit presentations (add images, apply deck-wide formatting changes)". Microsoft's [Edit with Copilot in PowerPoint](https://support.microsoft.com/en-us/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7) page says it is on by default in the prompt box; users ask for changes through Copilot Chat.
+The [Office for Mac release notes for May 12, 2026](https://learn.microsoft.com/officeupdates/release-notes-office-for-mac#may-12,-2026) describe this presentation-editing experience and say it is available with Microsoft 365 Copilot (Basic). Microsoft's [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) lists, among the in-app features for Microsoft 365 Copilot (Basic) users (users without the Copilot add-on who can use Copilot inside the apps), "PowerPoint: Create presentations from prompts or existing content, summarize presentations or edit presentations (add images, apply deck-wide formatting changes)". Microsoft's [Edit with Copilot in PowerPoint](https://support.microsoft.com/en-us/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7) page says it is on by default in the prompt box; users ask for changes through Copilot Chat.
 
 The sources disagree on who gets it. The [Copilot service description](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot) lists "Edit with Copilot in Word, Excel, PowerPoint, and OneNote" as a Microsoft 365 Copilot (Premium) feature, for which a Microsoft 365 Copilot licence is required, available in Commercial/Worldwide and not currently in GCC, GCC High or DoD.
 
@@ -238,8 +245,9 @@ cost: Low. The roadmap says no Microsoft 365 Copilot licence is needed, so the k
 impact: Medium. PowerPoint users on Mac notice it, including those without a Microsoft 365 Copilot licence if the roadmap item is right.
 -->
 
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing / absence: Microsoft Learn has no page describing this Mac item, so its behaviour is known here only from the roadmap. | Found: Edit your document with Copilot in PowerPoint: Copilot in PowerPoint helps you create, edit, and refine presentations through natural language—right inside your deck. ... This experience is available with Microsoft 365 Copilot (Basic). | Fix: Replace 'Microsoft Learn has no page for this Mac item, so its behaviour here is the roadmap's description.' with 'The Office for Mac release notes for May 12, 2026 describe this presentation-editing experience and say it is available with Microsoft 365 Copilot (Basic).' Cite https://learn.microsoft.com/officeupdates/release-notes-office-for-mac#may-12,-2026. Retain the existing statement that the service description instead requires a Microsoft 365 Copilot licence. | Source: https://learn.microsoft.com/officeupdates/release-notes-office-for-mac#may-12,-2026
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Scope / record: Separate roadmap items cover presentation editing on desktop. | Found: 557277: "title": "Microsoft Copilot (Microsoft 365): Copilot can edit your document in PowerPoint"; "platforms": ["Desktop"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=557277 to sources for the statement that desktop has a separate roadmap item.
+- [supported, minor] What's changing; Scope / record: Separate roadmap items cover presentation editing on the web. | Found: 548646: "title": "Microsoft Copilot (Microsoft 365): Copilot can edit your document in PowerPoint"; "platforms": ["Web"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=548646 to sources for the statement that web has a separate roadmap item.
 -->

@@ -52,11 +52,14 @@ sources:
   - title: "Microsoft 365 Copilot release notes"
     url: "https://learn.microsoft.com/microsoft-365/copilot/release-notes"
     kind: "learn"
-  - title: "Create configurationMonitor"
-    url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
-    kind: "learn"
   - title: "Which users or groups can access agents and plugins (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access"
+    kind: "learn"
+  - title: "Which users or groups can access agents and plugins (Microsoft Graph)"
+    url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    kind: "learn"
+  - title: "Whether Copilot and Copilot Chat can use web search (Microsoft 365 Apps admin center)"
+    url: "https://learn.microsoft.com/copilot/plan/manage-public-web-access#controls-available-to-manage-web-search"
     kind: "learn"
 videos: []
 related: ["m365-copilot-copilot-chat-tools-control","m365-copilot-add-agents-and-skills-from-the-plus-menu","web-search","plugins","cloud-policy"]
@@ -81,8 +84,8 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow web search in Copilot"
-      docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+      path: "Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot"
+      docs: "https://learn.microsoft.com/copilot/plan/manage-public-web-access#controls-available-to-manage-web-search"
     api:
       kind: "graph"
       call: "POST /beta/admin/configurationManagement/configurationMonitors"
@@ -97,19 +100,23 @@ changes:
     note: "New briefing: the unified Plus menu in Copilot Chat, with the agent access and web search controls that govern what sits behind it."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-28"
+    note: "Corrected the web search policy row: its admin path now includes Start with the basics and links to the web search page; narrowed wording that called every Plus menu action an existing one or said Copilot Chat's reach is unchanged."
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-28"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 57
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "9e0d83b79944ce3668e31c20817fdae5"
+  claims: 64
+  confirmed: 63
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "7f5338f08e59690d4e1479b93a8de7e0"
 ---
 
 ## What's changing
@@ -122,14 +129,14 @@ The roadmap lists the item as Launched, for general availability, with a target 
 
 ## Why it matters
 
-This is a change to where things are, not to what Copilot Chat can reach. The roadmap says the menu continues the existing actions, so the settings that already govern those actions decide what users find behind the (+): who can use agents and plugins, whether web search is allowed, and whether files can be uploaded. Putting tools, agents and grounding sources one click from the prompt is likely to make them more visible, so this is a good moment to confirm those settings say what you intend.
+The roadmap describes bringing user actions together under one Plus menu (+). The roadmap says the menu continues to allow adding content and also provides access to tools, agents and grounding sources, so the settings that already govern those actions decide what users find behind the (+): who can use agents and plugins, whether web search is allowed, and whether files can be uploaded. Putting tools, agents and grounding sources one click from the prompt is likely to make them more visible, so this is a good moment to confirm those settings say what you intend.
 
 Microsoft has not stated what happens on arrival or whether users can keep the earlier layout. No source says that the agent, web search or upload settings change with the menu. The visible cost is support: training material, screenshots and helpdesk scripts that point to the old buttons go out of date.
 
 ## Risk assessment
 
 **Data exposure**
-- The roadmap describes the menu as a new home for existing actions: adding content to prompts, reaching tools and agents, and managing grounding sources. Microsoft documents no new data access for it.
+- The roadmap describes the menu as a new home for actions: adding content to prompts, reaching tools and agents, and managing grounding sources. Microsoft documents no new data access for it.
 - Web search sends generated search queries to the Bing search service. The **Allow web search in Copilot** policy decides whether it is available (row 3); when an admin turns web search off, the user's **Web content** toggle is turned off and dimmed.
 
 **Security & identity**
@@ -179,7 +186,7 @@ Microsoft has not stated what happens on arrival or whether users can keep the e
 <tbody>
 <tr><td data-label="Control"><strong>Admin switch for the Plus menu (+) layout in Copilot Chat</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no control over the prompt box layout at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users or groups can access agents and plugins</strong><br><small>Tenant</small><br><small class="controls__note">Default All users. Graph: TCM preview; mode applyOnce, resourceType microsoft.agent.useraccess, userAssignmentCategory everyone or noOne. AI Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › User access <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot and Copilot Chat can use web search</strong><br><small>Group</small><br><small class="controls__note">Policy name from the web search page. Graph: TCM preview, tenant-level policies only; mode applyOnce, resourceType microsoft.copilot.allowwebsearch, value 0, 1 or 2.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Create › Choose the scope › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot and Copilot Chat can use web search</strong><br><small>Group</small><br><small class="controls__note">Policy name from the web search page. Graph: TCM preview, tenant-level policies only; mode applyOnce, resourceType microsoft.copilot.allowwebsearch, value 0, 1 or 2.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Create › Start with the basics › Choose the scope › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/copilot/plan/manage-public-web-access#controls-available-to-manage-web-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -197,15 +204,15 @@ Microsoft has not stated what happens on arrival or whether users can keep the e
 - Does the menu list only the agents that the **User access** setting allows for that user, or show others as unavailable?
 
 <!-- rationale
-risk: Low. The roadmap describes a new place for existing actions, not new data access; agents and web search behind the menu stay under their existing admin settings.
+risk: Low. The roadmap describes a new place for actions, and Microsoft documents no new data access specifically for the menu; agents and web search behind the menu stay under their existing admin settings.
 cost: Low. The menu is part of Copilot Chat, which Learn says is available with an eligible Microsoft 365 subscription; Microsoft publishes no separate charge. The cost is updating guides and support scripts.
 impact: High. The roadmap describes a change to the Copilot Chat input box itself, where every Copilot Chat user on desktop and web types prompts.
 -->
 
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].ui; Governance controls table / admin-path: The linked Cloud Policy overview documents the route through Configure Settings to Allow web search in Copilot. | Found: On the Configure Settings page, select the policies that you want to include in the policy configuration. You can search for the policy by name, or you can create a custom filter. | Fix: The route is supported by the overview together with the already-cited web search page, but the overview does not document the named control. Set controls[2].ui.docs and the matching table link to https://learn.microsoft.com/copilot/plan/manage-public-web-access#controls-available-to-manage-web-search, which names Allow web search in Copilot and its Cloud Policy location. For the full route, use 'Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot'. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [unsupported, major] Why it matters; rationale: risk / behaviour: The menu changes only where things are, not what Copilot Chat can reach. | Found: Searched: 'Copilot Chat unified Plus menu web search agent access file upload controls change permissions'; read roadmap, release notes, Copilot settings and web search controls. These describe consolidation and general controls, not an assurance that data reach is unchanged. | Fix: Replace 'This is a change to where things are, not to what Copilot Chat can reach' with 'The roadmap describes bringing user actions together under one Plus menu (+).' In the risk rationale, replace 'not new data access' with 'Microsoft documents no new data access specifically for the menu'.
-- [unsupported, major] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: All the menu actions, including tool access, agent access and grounding-source management, are existing actions. | Found: Searched: 'Copilot Chat unified Plus menu web search agent access file upload controls change permissions' and '"Copilot Chat" "Plus menu"'; read roadmap and release notes. The roadmap says content addition continues, but does not establish the history of every other action. | Fix: In Why it matters, replace 'The roadmap says the menu continues the existing actions' with 'The roadmap says the menu continues to allow adding content and also provides access to tools, agents and grounding sources'. In Risk assessment and the risk rationale, remove 'existing' when it qualifies all the actions together.
+- [unsupported, major] Why it matters / behaviour: The existing agent, web search and upload settings decide what users find behind the Plus menu. | Found: Searched: Microsoft Copilot Chat unified Plus menu 552596 prompt box grounding sources web search agent access visibility; read agent settings, web search guidance and TCM resources; they govern use, not documented menu-item rendering. | Fix: Replace the clause beginning 'so the settings' with: 'Microsoft documents existing controls over who can use agents and plugins, whether web search is allowed, and whether files can be uploaded.' These controls are supported by the cited agent settings, web search and TCM Copilot resource pages; do not assert which items they show or hide.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].ui / admin-path: The web search policy is reached through Microsoft 365 Apps admin center > Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Start with the basics page, enter a name (required) and a description (optional), then select Next. | Fix: Include the omitted page heading: 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot'. Keep the web search docs link; the cited Cloud Policy source supplies the wizard route. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

@@ -63,19 +63,23 @@ changes:
     note: "Corrected after the independent check: default state now Not stated, meter statement narrowed to what Microsoft publishes, data exposure and rationales reworded, and an unsupported checklist step removed."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 47 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-28"
+    note: "Corrected after the independent check: removed the Scope statement that every licensed work account gets the toggle, which no source establishes."
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-28"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
-  unconfirmed: 1
+  claims: 43
+  confirmed: 43
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "1d05353c225c01988a5157d3045f321b"
+  attempts: 0
+  hash: "68b27dbfe47f658a7972986dd2169c60"
 ---
 
 ## What's changing
@@ -114,7 +118,6 @@ Microsoft publishes no meter specific to this setting at the time of writing (No
 
 ## Scope
 
-- **Users:** anyone signed in to Outlook for iOS or Android with a work account, within the app licensing described above.
 - **Platforms:** Android and iOS, as the roadmap record lists them.
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC and GCC High, as the roadmap record lists them. DoD is not listed on the roadmap item.
 - **Roles:** the setting is changed by each user in the app. Administrators in the Organization Management or Recipient Management role groups can set mailbox calendar settings with Set-MailboxCalendarConfiguration, but whether that reaches this toggle is not documented.
@@ -159,10 +162,4 @@ The Exchange Online parameter DeleteMeetingRequestOnRespond is listed on the Set
 risk: Low. The documented change is a personal control over whether invitation emails stay in the inbox after a response.
 cost: None. It is a setting inside Outlook for iOS and Android, which commercial users already need a qualifying Microsoft 365 or Office 365 subscription to use; nothing separate is published for it.
 impact: Low. This is a personal invitation-handling control in Outlook mobile; Microsoft has not stated its starting value or whether existing behaviour changes for users who leave it alone.
--->
-
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Scope: Users / availability: Anyone signed in to Outlook for iOS or Android with a work account, within the described app licensing, is in scope for the toggle. | Found: Searched: Outlook mobile Keep Invitations After Responding Delete Invite After RSVP work account eligibility supported accounts Exchange. Read roadmap and mobile FAQ; the record lists clouds and platforms, and the FAQ licenses the app, but neither establishes every work account's toggle eligibility. | Fix: Remove the Scope section's Users bullet: neither the roadmap nor the cited FAQ establishes that every licensed work account supports this toggle.
 -->

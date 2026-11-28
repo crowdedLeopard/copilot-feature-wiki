@@ -1,0 +1,908 @@
+{
+  "slug": "onedrive-exclude-specific-folders-from-syncing",
+  "roadmapId": 567470,
+  "title": "OneDrive sync app: exclude specific folders from syncing on Windows and Mac",
+  "status": "held",
+  "date": "2026-11-28",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-28",
+    "reasons": [
+      "3 blocking findings (claims 58, 59, 60)"
+    ]
+  },
+  "counts": {
+    "claims": 65,
+    "confirmed": 60,
+    "unconfirmed": 2,
+    "contradicted": 3,
+    "blocker": 3,
+    "major": 2,
+    "minor": 0
+  },
+  "summary": "Hold: the briefing overstates the effect of exclusions on existing cloud content. Microsoft says existing synced content is not removed, so an excluded folder can still have cloud copies, version history and retention protection.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is August CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "title; front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The item concerns OneDrive for Windows and Mac, with roadmap platforms Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "OneDrive for Windows and Mac will let users exclude specific folders from syncing ... \"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap describes users excluding specific folders so they stay local instead of uploading.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "OneDrive for Windows and Mac will let users exclude specific folders from syncing, so folders that do not belong in the cloud",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap names PowerShell modules, Visual Studio configuration and node modules as examples.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "such as developer tooling folders like PowerShell modules, Visual Studio configuration, and node modules",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Administrators can define folder exclusion rules for their organisation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Administrators can define folder exclusion rules for their organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The Windows folder exclusion policy is under Computer Configuration > Policies > Administrative Templates > OneDrive in Group Policy Management Editor.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Under Computer Configuration\\Policies\\Administrative Templates\\OneDrive, navigate to **Computer Configuration &gt; Policies**. ... Exclude specific kinds of folders from being uploaded",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Windows folder exclusions use a list of strings under HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive\\EnableODIgnoreFolderListFromGPO.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Enabling this policy creates a list of strings under the following path: `HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive\\EnableODIgnoreFolderListFromGPO`",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The general Intune macOS preference-file route reaches Configuration settings > Property list file through the printed Devices, Configuration, New policy, macOS and Templates > Preference file selections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
+      "quote": "Select **Devices** &gt; **Manage devices** &gt; **Configuration** &gt; **Create** &gt; **New policy**. ... **Platform**: Select **macOS** ... **Profile type**: Select **Templates** &gt; **Preference file**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "The Mac folder exclusion preference is EnableODIgnoreFolders with an array of folder-name strings in the standalone app's preference file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
+      "quote": "<key>EnableODIgnoreFolders</key>\n<array>\n<string>(Folder name such as PowerShell)</string>\n</array>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The Windows exclusion lock policy is Computer Configuration > Policies > Administrative Templates > OneDrive > Prevent users at your organization from changing the default ignored extension and folder lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Under Computer Configuration\\Policies\\Administrative Templates\\OneDrive ... Prevent users at your organization from changing the default ignored extension and folder lists",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "The Windows exclusion lock sets DisableChangesToODIgnoreList to DWORD 1 under HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Enabling this policy sets the following registry key value to 1: `[HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive]\"DisableChangesToODIgnoreList\"=dword:00000001`",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "The Mac exclusion lock can be deployed through the printed general Intune macOS Preference file route to Configuration settings > Property list file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
+      "quote": "In **Configuration settings**, configure your settings: ... **Property list file**: Select the property list file associated with your app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "The Mac exclusion lock uses DisableChangesToODIgnoreList set to true in the standalone app's preference file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
+      "quote": "If you set this setting's value to True, users can't add or remove exclusions in OneDrive settings. ... <key>DisableChangesToODIgnoreList</key>\n<true/>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "User-created exclusions are user-opt-in unless an administrator locks them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "If you disable or don't configure this setting, users can add and remove exclusions in OneDrive settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Folder exclusion is an included sync option within licensed OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description lists Sync features as available across stand-alone, small business, enterprise, education, government and nonprofit plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "| Feature | Stand-alone plans | Small business | Enterprise | Education | Government | Nonprofits | ... | Sync features | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "IT admin, security, and compliance features are listed as available across the same six plan categories.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "| IT admin, security, and compliance features | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No separate licence for folder exclusion is published in the cited references.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive folder exclusion licensing price meter EnableODIgnoreFolders. Read the service description, Windows and Mac policy references and search results; no separate folder-exclusion licence stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No separate folder-exclusion meter is published in the cited references.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive folder exclusion licensing price meter EnableODIgnoreFolders. Read the service description, Windows and Mac policy references and search results; no folder-exclusion meter stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No separate charge for folder exclusion is published in the cited references.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive folder exclusion licensing price meter EnableODIgnoreFolders. Read the service description, Windows and Mac policy references and search results; no separate folder-exclusion charge stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; controls[0].note",
+      "type": "behaviour",
+      "claim": "Windows folder exclusions take complete folder names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "This setting lets you enter complete folder names to prevent the OneDrive sync app (OneDrive.exe) from uploading matching folders to OneDrive or SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Mac folder exclusions take complete folder names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
+      "quote": "This setting lets you enter complete folder names to prevent the OneDrive sync app from uploading matching folders to OneDrive or SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; controls[0].note",
+      "type": "behaviour",
+      "claim": "Folder-name matching is not case-sensitive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Folder-name matching isn't case-sensitive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; controls[0].note",
+      "type": "behaviour",
+      "claim": "Folder exclusions do not support wildcards.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
+      "quote": "Wildcards aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The configured folder rule prevents uploading new matching folders to OneDrive or SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "If you enable this setting, the sync app doesn't upload new folders that match the names you specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "New files created in an existing matching folder are not uploaded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
+      "quote": "New files created in an existing matching folder also aren't uploaded.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Skipped folders produce no errors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "No errors appear for the skipped folders",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Skipped folders remain in the local OneDrive folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
+      "quote": "the folders remain in the local OneDrive folder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Folder exclusion does not retroactively remove existing cloud content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "This setting doesn't retroactively remove a folder or its existing content from OneDrive or SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Moving already-syncing files into an excluded folder is unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
+      "quote": "Moving files that are already syncing into an excluded folder isn't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; controls[0].note; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "The folder exclusion setting requires restarting the sync app after enabling or changing it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "The OneDrive sync app must be restarted after this setting is enabled or changed for the setting to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "An unconfigured administrator folder rule does not exclude folders by that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "If you disable or don't configure this setting, the sync app uploads all supported folders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Removing an exclusion can cause matching local content to begin uploading.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Removing an exclusion can cause matching local content to begin uploading. Review the local content before removing a rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; controls[2]; Governance controls",
+      "type": "behaviour",
+      "claim": "The Windows lock prevents users adding or removing exclusions in OneDrive settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Users can't add or remove exclusions in OneDrive settings. The default list and the exclusions that you configure by policy are shown, but users can't change them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; controls[3]; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "The Mac lock prevents users changing file and folder exclusions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
+      "quote": "This setting prevents users from changing which files and folders are excluded from upload.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Windows users cannot change administrator folder exclusions even when the lock is not enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Users can't change exclusions that you configure with [Exclude specific kinds of files from being uploaded] ... or [Exclude specific kinds of folders from being uploaded]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Enabling the Windows lock stops applying exclusions users added earlier.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Exclusions that users added earlier aren't applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].note; Scope",
+      "type": "availability",
+      "claim": "The Windows exclusion lock applies only to work or school accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "This setting applies only to work or school accounts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[3].note; Scope",
+      "type": "availability",
+      "claim": "The Mac exclusion lock applies only to work or school accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
+      "quote": "This setting applies only to work or school accounts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].note; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "The Windows exclusion lock requires restarting the sync app after enabling it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "The OneDrive sync app must be restarted after this setting is enabled for the setting to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[3].note; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "The Mac exclusion lock requires restarting the sync app after changing it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
+      "quote": "The OneDrive sync app must be restarted after this setting is changed for the setting to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].note",
+      "type": "applicability",
+      "claim": "The Windows folder policy applies to devices within the GPO's scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "By default, a setting is applied to all user and computer objects within the container to which it's linked, but you can use security filtering to narrow the scope",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Returning a configured GPO setting to Not configured leaves its registry key unchanged, so administrators should use Enabled or Disabled thereafter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "If you later change the setting back to **Not configured**, the corresponding registry key isn't modified, and the change doesn't take effect. After you configure a setting, set it to **Enabled** or **Disabled**, going forward.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].note; controls[1].api; controls[3].api; Scope",
+      "type": "behaviour",
+      "claim": "The standalone Mac app uses domain com.microsoft.OneDrive and /Library/Preferences/com.microsoft.OneDrive.plist.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
+      "quote": "| **.plist location** | `/Library/Preferences/com.microsoft.OneDrive.plist` | ... | **Domain** | `com.microsoft.OneDrive` | `com.microsoft.OneDrive-mac` |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].note; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Mac App Store edition uses preference domain com.microsoft.OneDrive-mac.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
+      "quote": "| - | Standalone | Mac App Store | ... | **Domain** | `com.microsoft.OneDrive` | `com.microsoft.OneDrive-mac` |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].note; Scope",
+      "type": "role",
+      "claim": "The Intune preference-file instructions require the Policy and Profile Manager built-in role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
+      "quote": "Sign in to the [Microsoft Intune admin center] ... with an account that has the **[Policy and Profile Manager] ...** built-in role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing",
+      "type": "applicability",
+      "claim": "Deploying the Mac preference through Intune requires enrolled, Intune MDM-managed devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
+      "quote": "The device must be enrolled and MDM managed by Intune.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Intune does not validate property-list settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
+      "quote": "Test your changes before assigning the profile to your devices. Intune doesn't validate the settings in the property list file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "What's changing; Scope",
+      "type": "date",
+      "claim": "Windows production-ring release notes list folder exclusion as gradually rolling out in build 26.134.0713.0007 dated July 31, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-release-notes",
+      "quote": "26.134.0713.0007 (July 31, 2026) ... New features gradually rolling out: ... **Exclude specific folders from syncing:** Administrators can use a new Group Policy setting",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "What's changing; Scope",
+      "type": "date",
+      "claim": "Mac production-ring release notes list folder exclusion as gradually rolling out in build 26.134.0713.0007 dated July 31, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-release-notes",
+      "quote": "26.134.0713.0007 (July 31, 2026) ... New features gradually rolling out: ... **Exclude specific folders from syncing:** Administrators can use the EnableODIgnoreFolders managed preference",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Self-service file exclusions are announced in build 26.139.0720.0007 dated August 7, 2026 on both production rings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-release-notes",
+      "quote": "26.139.0720.0007 (August 7, 2026) ... New features gradually rolling out: ... **Self-service file exclusions:**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Release notes announce self-service file exclusions for work or school accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-release-notes",
+      "quote": "Users with work or school accounts can now exclude specific files from syncing to OneDrive or SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Learn does not document the user steps for excluding a local folder from upload at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive exclude folders user settings exclude specific folders steps default ignored folders. Read Windows and Mac policies and release notes; results give policy behaviour or Choose folders for cloud-to-device sync, not user local-folder upload-exclusion steps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Anything in an excluded folder has no copy in OneDrive or SharePoint.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "This setting doesn't retroactively remove a folder or its existing content from OneDrive or SharePoint.",
+      "severity": "blocker",
+      "fix": "Replace the blanket no-copy statements in Why it matters and Risk assessment with 'New folders and new files skipped by the exclusion rule are not uploaded by the sync app; existing cloud content is not removed.'"
+    },
+    {
+      "n": 59,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Anything in an excluded folder is outside OneDrive version history.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "This setting doesn't retroactively remove a folder or its existing content from OneDrive or SharePoint.",
+      "severity": "blocker",
+      "fix": "Remove 'outside OneDrive version history' from the blanket description of excluded-folder content; existing cloud content is unaffected."
+    },
+    {
+      "n": 60,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Anything in an excluded folder is outside Microsoft Purview policies that act on OneDrive and SharePoint content.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/retention-policies-sharepoint",
+      "quote": "All files stored in SharePoint (and SharePoint Embedded) or OneDrive sites can be retained by applying a retention policy or retention label.",
+      "severity": "blocker",
+      "fix": "Remove 'and outside Microsoft Purview policies that act on OneDrive and SharePoint content' from the blanket statement: exclusion does not remove previously synced files from cloud retention scope."
+    },
+    {
+      "n": 61,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Developer folders such as node modules hold many small files.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: OneDrive developer node modules folders many small files regenerated sync performance. Read roadmap and returned sync troubleshooting material; no Microsoft product passage states this characteristic of node modules.",
+      "severity": "major",
+      "fix": "Replace the opening sentence with 'The roadmap identifies node modules and other developer tooling folders as examples of folders intended to stay local.'"
+    },
+    {
+      "n": 62,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The files in those developer folders are regenerable.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: OneDrive developer node modules folders many small files regenerated sync performance. Read roadmap and returned sync troubleshooting material; no Microsoft product passage establishes that these files are regenerable.",
+      "severity": "major",
+      "fix": "Remove 'regenerable' from the developer-folder description, or use the replacement opening sentence given for the small-file claim."
+    },
+    {
+      "n": 63,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Folder-name exclusion is documented as a device setting rather than a Microsoft 365 or SharePoint admin-centre setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive folder name exclusion SharePoint Microsoft 365 admin center setting. Read Windows and Mac policies, plan-file-sync and returned admin-centre material; no portal folder-name exclusion control documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No change to sign-in or permissions is described for folder exclusion.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive exclude folder policy EnableODIgnoreFolders sign in permissions autonomous actions. Read the folder-exclusion sections of Windows and Mac policies and release notes; no sign-in or permission change described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "The Windows reference explicitly describes users adding file extensions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "By default, users can add file extensions to exclude from upload in OneDrive settings, and remove entries from Microsoft's default list.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-28T21:44:25.114Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 3,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/sharepoint/use-group-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/sync-release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/plan-file-sync",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=567470",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which folder names the Windows OneDrive sync app does not upload",
+        "docs": "https://learn.microsoft.com/sharepoint/use-group-policy",
+        "reachable": true,
+        "segments": [
+          "Computer Configuration",
+          "Policies",
+          "Administrative Templates",
+          "OneDrive",
+          "Exclude specific kinds of folders from being uploaded"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which folder names the Windows OneDrive sync app does not upload",
+        "docs": "https://learn.microsoft.com/sharepoint/use-group-policy",
+        "reachable": true,
+        "token": "HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive\\EnableODIgnoreFolderListFromGPO (list",
+        "found": false
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which folder names the Mac OneDrive sync app does not upload",
+        "docs": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Manage devices",
+          "Configuration",
+          "Create",
+          "New policy",
+          "macOS",
+          "Templates",
+          "Preference file",
+          "Configuration settings",
+          "Property list file"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which folder names the Mac OneDrive sync app does not upload",
+        "docs": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
+        "reachable": true,
+        "token": "EnableODIgnoreFolders key",
+        "found": false
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether Windows users can add or remove their own sync exclusions",
+        "docs": "https://learn.microsoft.com/sharepoint/use-group-policy",
+        "reachable": true,
+        "segments": [
+          "Computer Configuration",
+          "Policies",
+          "Administrative Templates",
+          "OneDrive",
+          "Prevent users at your organization from changing the default ignored extension and folder lists"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether Windows users can add or remove their own sync exclusions",
+        "docs": "https://learn.microsoft.com/sharepoint/use-group-policy",
+        "reachable": true,
+        "token": "[HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive]\"DisableChangesToODIgnoreList\"=dword:00000001",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether Mac users can change which files and folders are excluded",
+        "docs": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Manage devices",
+          "Configuration",
+          "Create",
+          "New policy",
+          "macOS",
+          "Templates",
+          "Preference file",
+          "Configuration settings",
+          "Property list file"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether Mac users can change which files and folders are excluded",
+        "docs": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
+        "reachable": true,
+        "token": "DisableChangesToODIgnoreList key",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

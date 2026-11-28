@@ -1,0 +1,1040 @@
+{
+  "slug": "microsoft-purview-data-security-posture-management-for-ai-fabric-integration-in-data-risk",
+  "roadmapId": 553217,
+  "title": "Microsoft Purview DSPM: data risk assessments scan Microsoft Fabric workspaces for oversharing",
+  "status": "held",
+  "date": "2026-11-28",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 73: severity blocker on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-28",
+    "reasons": [
+      "1 blocking finding (claim 72)"
+    ]
+  },
+  "counts": {
+    "claims": 75,
+    "confirmed": 69,
+    "unconfirmed": 3,
+    "contradicted": 3,
+    "blocker": 1,
+    "major": 2,
+    "minor": 3
+  },
+  "summary": "The setup paths, automation calls and roadmap facts are supported. However, the briefing promises that disabling either Fabric tenant setting closes DSPM's access without documentation establishing that shutdown behaviour, and understates who can view assessments. Its claims about first-time visibility and connection failures also need narrowing.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap description calls DSPM a preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Within Purview's Data Security Posture Management (preview), Data Risk Assessment now supports scanning all Fabric workspaces",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "Data risk assessments have a Fabric tab alongside Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "For oversharing insights in SharePoint and OneDrive, use the Microsoft 365 tab, and the Fabric tab for items in Fabric workspaces.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Fabric assessments look for potentially overshared Fabric items.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Data Risk Assessment now supports scanning all Fabric workspaces for potentially overshared Fabric data (dashboards, reports, etc.).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[0].ui; What's changing; Governance guidance",
+      "type": "admin-path",
+      "claim": "The connection setup is at Microsoft Purview portal > DSPM > Discover > Data risk assessments > Fabric > Set config.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Microsoft Purview portal > DSPM > Discover > Data risk assessments ... the Fabric tab for items in Fabric workspaces. ... select Set config for Fabric data risk assessments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Fabric assessments are admin-opt-in: no results or scans begin until the one-time setup is completed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Before you can see data risk assessments for Fabric, there's a one-time setup process ... Select Test connection, and if successful, select Save. The default assessment starts scanning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[0].note; What's changing",
+      "type": "behaviour",
+      "claim": "Setup requires the registered app's Application (client) ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+      "quote": "copy and store the Application (client) ID, which is always required to setup data risk assessments for Fabric.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "applicability",
+      "claim": "The registered Entra app must belong to a security group allowed in both Fabric admin API tenant settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+      "quote": "enable the options Service principals can access read-only admin APIs and Service principals can access admin APIs used for updates. For both of these ... select Specific security groups and specify the security group that you configured in the previous step.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].note; What's changing",
+      "type": "behaviour",
+      "claim": "Configure Fabric Settings accepts Federated Credentials or a Client Secret.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "In the Configure Fabric Settings box, enter the authentication values using Federated Credentials (recommended, more secure) or Client Secret.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Test connection followed by a successful Save starts the default assessment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Select Test connection, and if successful, select Save. The default assessment starts scanning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment; Scope; controls[0]",
+      "type": "behaviour",
+      "claim": "The configured default assessment runs automatically every week.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Once set up, the default data risk assessment automatically runs weekly",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Default coverage is the top 100 Fabric workspaces by usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "the top 100 Fabric workspaces based on usage in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Custom assessments can target selected users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "select Create custom assessment to identify potential oversharing issues for all or selected users, the data sources to scan, and run the assessment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Custom Fabric assessments can target specific workspaces.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "run custom assessments when you want to check for different users or specific workspaces.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Readers should wait at least 48 hours for assessment results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "After a data risk assessment has run, wait at least 48 hours to see the results that don't update again.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Scanning supports Dashboard, Report, DataExploration, DataPipeline, KQLQuerySet, Lakehouse, Notebook, SQLAnalyticsEndpoint and Warehouse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Supported Fabric item types for scanning: Dashboard, Report, DataExploration, DataPipeline, KQLQuerySet, Lakehouse, Notebook, SQLAnalyticsEndpoint, and Warehouse",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Fabric assessment results show sensitive information types found.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "a quick summary that includes the sensitive information types found",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Fabric results show items with and without sensitivity labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "the total number of items that have and don't have sensitivity labels to protect them",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Results distinguish access by specific people, the organisation, external users and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Accessible to specific people, accessible externally, accessible to everybody in your organization, and accessible to a group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "Selecting a workspace opens a pane containing Protect and Monitor tabs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "from the list, select each workspace to access the flyout pane that has tabs for Overview, Protect, and Monitor.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Cost and licensing",
+      "type": "applicability",
+      "claim": "The Fabric Protect tab recommends creating a DLP policy to address oversharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Use the Protect tab to see recommended actions you can take to prevent oversharing by creating a data loss prevention (DLP) policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "applicability",
+      "claim": "The Fabric Protect tab recommends applying a default sensitivity label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "apply a default sensitivity label to new and edited items.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "applicability",
+      "claim": "The Fabric Monitor tab offers a Microsoft Entra access review.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Use the Monitor tab ... Choose the option to run an access review in Microsoft Entra.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Scope; Open questions",
+      "type": "applicability",
+      "claim": "Item-level scanning and remediation are restricted to Microsoft 365 SharePoint sites, not Fabric.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Item-level scanning and remediation for items that are potentially overshared is applicable to Microsoft 365 only, and currently restricted to SharePoint sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "This gives Purview teams their first view inside Fabric for oversharing.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Purview Fabric data risk assessments first oversharing visibility history'; read the oversharing page and classic DSPM for AI excerpts. They describe Fabric assessments, not an absence of all earlier Fabric oversharing visibility.",
+      "severity": "major",
+      "fix": "Replace 'This gives Purview teams their first view inside Fabric for oversharing' with 'This gives Purview teams a view of potential oversharing in Fabric workspaces'."
+    },
+    {
+      "n": 30,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Fabric uses the same default and custom assessment model described for SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "A default data risk assessment automatically runs weekly for the top 100 SharePoint sites ... Once set up, the default data risk assessment automatically runs weekly for the top 100 Fabric workspaces",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "An allowed service principal receives read-only access to all current and future admin API information, including user names and emails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/service-admin-portal-admin-api-settings",
+      "quote": "you're giving the service principal read-only access to all the information available through admin APIs (current and future). For example, user names and emails, semantic model, and report detailed metadata.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "The updates setting gives allowed service principals full access to admin API information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/tenant-settings-index",
+      "quote": "Service principals in allowed security groups have full access to the information available through admin APIs, including users' names and emails, and detailed metadata about items.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Default and custom assessment results can be exported to Excel, CSV, JSON or TSV.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Both the default and custom data risk assessments provide an Export option that let you save and customize the data into a choice of file formats (Excel, CSV, JSON, TSV).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Viewing assessment file details needs Content Explorer Content Viewer or Content Explorer List Viewer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-permissions",
+      "quote": "View file details for data risk assessments | ✕ | ✕ | ✕ | ✕ | ✕ | Content Explorer Content Viewer Content Explorer List Viewer",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure; Governance guidance",
+      "type": "applicability",
+      "claim": "Admin API access extends to the service principals in the allowed security groups, not just the DSPM app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/tenant-settings-index",
+      "quote": "Service principals included in allowed security groups will have read-only access to all the information available through admin APIs ... Service principals in allowed security groups have full access to the information available through admin APIs",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The client secret is displayed once and should immediately be saved securely.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+      "quote": "Copy and securely save the value immediately. It will only be shown once.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft recommends federated credentials as the more secure authentication option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Federated Credentials (recommended, more secure) or Client Secret.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].note; Risk assessment; Open questions",
+      "type": "applicability",
+      "claim": "Service principals can access admin APIs used for updates is required for Fabric data risk assessments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/service-admin-portal-admin-api-settings",
+      "quote": "Service principals can access admin APIs used for updates ... This setting is also required to run Fabric data risk assessments in Microsoft Purview DSPM for AI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented which update operations DSPM calls.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Fabric DSPM data risk assessment disable updates tenant setting expired secret notification alert automatic remediation'; read DSPM considerations, oversharing and Admin API tenant settings. They require updates access but name no DSPM update calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft does not document Fabric remediation applied by DSPM on its own.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Fabric DSPM data risk assessment disable updates tenant setting expired secret notification alert automatic remediation'; read Fabric oversharing steps and DSPM overview excerpts. Fabric steps describe administrator-selected policies, not unchosen Fabric remediation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A credential that expires or a group membership that changes will break the connection.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Fabric DSPM data risk assessment disable updates tenant setting expired secret notification alert automatic remediation'; read prerequisites and oversharing. Neither specifies connection-failure behaviour, and not every membership change removes the app's access.",
+      "severity": "major",
+      "fix": "Replace the sentence with 'Plan to maintain the app credential and its membership in the allowed security group.' Keep the question about expiry and removal in Open questions."
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented a notice for this Fabric assessment connection failing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Fabric DSPM data risk assessment disable updates tenant setting expired secret notification alert automatic remediation'; read DSPM considerations and oversharing. Neither describes notices for expired credentials or removal from the allowed group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Current DSPM prerequisites require a supporting licence and refer to the Purview service description.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-considerations",
+      "quote": "You have a supporting license for this Microsoft Purview solution, and your region is supported. For more information, see the Microsoft Purview service description.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The service description names no DSPM licence and its DSPM for AI link leads to considerations without a Fabric-assessment licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched the service description for 'Posture', 'DSPM', 'risk assessment' and 'Fabric'; followed ai-microsoft-purview-considerations. The DSPM for AI entry links to considerations; neither names a licence for Fabric data risk assessments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Licensing is unknown because no specific entitlement for current Fabric data risk assessments is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview DSPM Fabric data risk assessments license pricing billing Microsoft 365 E5'; read current prerequisites, service description, linked AI considerations, classic getting-started and billing models. No current Fabric-assessment entitlement is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "DSPM classic requires Microsoft 365 E5 or Microsoft Purview Suite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
+      "quote": "This article is for the classic version ... To access and use DSPM, you need a Microsoft 365 E5 or Microsoft Purview Suite (formerly known as Microsoft 365 E5 Compliance) license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft does not expressly carry that classic licensing requirement over to current Fabric assessments.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview DSPM Fabric data risk assessments license pricing billing Microsoft 365 E5'; read current considerations, service description and classic getting-started. E5/Suite requirement is on the classic page; current prerequisites name only a supporting licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No pay-as-you-go meter for data risk assessments is listed at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview Fabric data risk assessment billing pricing meter licensing current DSPM'; read all billing-model tables and assessment documentation. Meters cover other capabilities, including investigations and Fabric protection assets, but not data risk assessments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "cost",
+      "claim": "Fabric and Power BI DLP evaluation workloads affect capacity consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-powerbi-get-started",
+      "quote": "DLP evaluation workloads impact capacity consumption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing; Governance guidance; rationale: cost",
+      "type": "cost",
+      "claim": "Fabric items in scope of DLP policies are counted as billable assets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Azure | Fabric | Supported item types | Microsoft Purview Data Loss Prevention ... Assets are counted based on the number of items that are in the scope of a policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "cost",
+      "claim": "An asset is charged for each day a policy covers it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "You're charged for each day that a policy covers an asset.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "cost",
+      "claim": "The billing example counts five covered workspaces with 50 assets each as 250 assets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Data Loss Prevention policy: A tenant has 10 Fabric workspaces, each with 50 assets. The policy only applies to five of these Fabric workspaces. The asset count for this policy is 250.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Custom results expire after 30 days and duplicating the assessment recreates its selections for another run.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "To rerun a custom data risk assessment, and to see results after the 30-day expiration, use the duplicate option to create a new assessment with the same selections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Roles; Risk assessment: Change & support",
+      "type": "role",
+      "claim": "Cloud Application Administrator, Application Administrator or Privileged Role Administrator can perform the app and group prerequisite steps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+      "quote": "For steps 1 and 2, use one of the following Entra roles for the required permissions: Cloud Application Administrator; Application Administrator; Privileged Role Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Scope: Roles; controls[1].note; controls[2].note",
+      "type": "role",
+      "claim": "A Fabric administrator configures the tenant settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+      "quote": "For step 3, you must be a Fabric administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope: Roles; controls[3].note; Governance guidance",
+      "type": "role",
+      "claim": "Microsoft Entra Compliance Administrator, Global Administrator and the Microsoft Purview Compliance Administrator role group can create assessments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-permissions",
+      "quote": "Create data risk assessments | ✓ | ✓ | ✓ | ✕ | ✕ | Not applicable",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Scope: Roles; controls[3].note; Governance guidance",
+      "type": "role",
+      "claim": "View-only roles such as Data Security Viewers can view assessments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-permissions",
+      "quote": "Roles and role groups that can view-only ... Data Security Viewers role group and Data Security Viewer role ... View data risk assessments | ✓ | ✓ | ✓ | ✓ | ✓",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[1].ui; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The read-only control is at Fabric admin portal > Tenant settings > Admin API settings > Service principals can access read-only admin APIs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+      "quote": "In the Fabric admin portal, navigate to Tenant settings > Admin API settings and enable the options Service principals can access read-only admin APIs and Service principals can access admin APIs used for updates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[1].api; controls[1].note",
+      "type": "command",
+      "claim": "POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update changes the read-only tenant setting using enabled and enabledSecurityGroups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
+      "quote": "Update a given tenant setting. POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update ... enabled ... False - Disabled, True - Enabled. ... enabledSecurityGroups ... A list of enabled security groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[2].ui; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The updates control is at Fabric admin portal > Tenant settings > Admin API settings > Service principals can access admin APIs used for updates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+      "quote": "In the Fabric admin portal, navigate to Tenant settings > Admin API settings and enable the options Service principals can access read-only admin APIs and Service principals can access admin APIs used for updates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[2].api; controls[2].note",
+      "type": "command",
+      "claim": "POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update changes the updates tenant setting using enabled and enabledSecurityGroups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
+      "quote": "Update a given tenant setting. POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update ... enabled ... False - Disabled, True - Enabled. ... enabledSecurityGroups ... A list of enabled security groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Purview role-group membership is edited through Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Go to Settings > Roles and scopes ... Select Role groups. ... On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit ... On Edit members of the role group, select Choose users or Choose groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds the user to the role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... User ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[3].note",
+      "type": "role",
+      "claim": "The documented procedure for editing Purview role-group members uses an account assigned Role Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Sign in to the Microsoft Purview portal by using credentials for an admin account assigned the Role management role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls: second bullet",
+      "type": "admin-path",
+      "claim": "Fabric documents tenant settings under OneLake catalog > Govern > Configurations > Tenant settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/about-tenant-settings",
+      "quote": "Select OneLake catalog, and then select the Govern tab. Select Configurations > Tenant settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls: second bullet",
+      "type": "admin-path",
+      "claim": "During regional rollout, Settings (gear) > Admin portal > Tenant settings is the documented fallback.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/about-tenant-settings",
+      "quote": "OneLake catalog and Govern are rolling out by region. If they're not available in your region, select the Settings (gear) icon > Admin portal > Tenant settings during the regional rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Fabric tenant setting changes can take up to 15 minutes to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/about-tenant-settings",
+      "quote": "It can take up to 15 minutes for a setting change to take effect for everyone in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls: third bullet",
+      "type": "role",
+      "claim": "Update Tenant Setting requires a Fabric administrator or service-principal authentication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
+      "quote": "The caller must be a Fabric administrator or authenticate using a service principal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls: third bullet",
+      "type": "behaviour",
+      "claim": "Update Tenant Setting is limited to 25 requests per minute.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
+      "quote": "Maximum 25 requests per minute.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[0].api; Governance controls: fourth bullet",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API or PowerShell operation for the Set config Fabric connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview Fabric data risk assessments Set config create assessment API PowerShell Security Compliance' and 'Microsoft Graph Purview data risk assessment Fabric Set config connection create API PowerShell New assessment'; read oversharing, prerequisites and returned reference excerpts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance controls: fourth bullet",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API or PowerShell operation for creating DSPM data risk assessments.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Graph Purview data risk assessment Fabric Set config connection create API PowerShell New assessment'; read oversharing and returned reference excerpts. New-MgInformationProtectionThreatAssessmentRequest describes malware/phishing assessments, not DSPM data risk assessments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls: first bullet",
+      "type": "applicability",
+      "claim": "Turning either Fabric tenant setting off closes DSPM's access.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Fabric DSPM data risk assessment disable updates tenant setting expired secret notification alert automatic remediation'; read Admin API tenant settings, prerequisites and oversharing. These state prerequisites, not complete access revocation by either setting.",
+      "severity": "blocker",
+      "fix": "Replace 'Without them, Set config cannot connect, and turning either off closes DSPM's access' with 'Microsoft documents both settings as prerequisites for Fabric data risk assessments'. Do not promise that disabling one revokes access granted through the other."
+    },
+    {
+      "n": 73,
+      "where": "rationale: impact",
+      "type": "role",
+      "claim": "Only compliance, security and Fabric administrators see the Fabric tab.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-permissions",
+      "quote": "Roles and role groups that can view-only in Data Security Posture Management: ... Data Security Viewers role group and Data Security Viewer role ... AI Administrator role from Entra ... View data risk assessments | ✓ | ✓ | ✓ | ✓ | ✓",
+      "severity": "minor",
+      "fix": "Replace 'Only compliance, security and Fabric administrators see the Fabric tab' with 'The impact is concentrated on staff who create or view assessments'. The documented viewers include view-only roles, not just administrators."
+    },
+    {
+      "n": 74,
+      "where": "Governance guidance: Before rollout and After rollout",
+      "type": "consistency",
+      "claim": "The security-group membership control named in the checklist is represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Create a dedicated security group that contains only the DSPM app ... Check the membership of the security group ... The table has Fabric tenant-setting scope rows, but no Entra group-membership row.",
+      "severity": "minor",
+      "fix": "The Before rollout group-creation bullet and After rollout group-membership check have no Entra membership row. Remove the group-creation checklist bullet and narrow the After rollout bullet to 'Check the scope of both tenant settings on a schedule, so they remain restricted to the dedicated DSPM group'. Keep the group prerequisite in What's changing."
+    },
+    {
+      "n": 75,
+      "where": "Governance guidance: After rollout",
+      "type": "consistency",
+      "claim": "The Fabric DLP policy scoping control named in the checklist is represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Estimate pay-as-you-go asset counts before you scope a DLP policy to Fabric workspaces from the Protect tab. ... The table has no DLP policy row.",
+      "severity": "minor",
+      "fix": "Narrow the checklist bullet to 'Estimate potential remediation costs using the Fabric asset-counting example in Cost and licensing'. Do not add a control row without independently verified paths and automation."
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-28T21:44:24.283Z",
+    "summary": {
+      "links": 15,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=553217",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/data-security-posture-management-considerations",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/data-security-posture-management-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/fabric/admin/service-admin-portal-admin-api-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/fabric/admin/tenant-settings-index",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/fabric/admin/about-tenant-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/purview-billing-models",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-powerbi-get-started",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/purview-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether DSPM connects to Fabric and runs the weekly default assessment",
+        "docs": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+        "reachable": true,
+        "segments": [
+          "DSPM",
+          "Discover",
+          "Data risk assessments",
+          "Fabric",
+          "Set config"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which service principals can call Fabric read-only admin APIs",
+        "docs": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+        "reachable": true,
+        "segments": [
+          "Tenant settings",
+          "Admin API settings",
+          "Service principals can access read-only admin APIs"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which service principals can call Fabric read-only admin APIs",
+        "docs": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
+        "reachable": true,
+        "token": "api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which service principals can call Fabric admin APIs used for updates",
+        "docs": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+        "reachable": true,
+        "segments": [
+          "Tenant settings",
+          "Admin API settings",
+          "Service principals can access admin APIs used for updates"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which service principals can call Fabric admin APIs used for updates",
+        "docs": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
+        "reachable": true,
+        "token": "api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Who can create and view data risk assessments (Purview role-group membership)",
+        "docs": "https://learn.microsoft.com/purview/purview-permissions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Roles and scopes",
+          "Role groups",
+          "Role groups for Microsoft Purview solutions",
+          "role group",
+          "Edit",
+          "Edit members of the role group",
+          "Choose users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Who can create and view data risk assessments (Purview role-group membership)",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "reachable": true,
+        "token": "Add-RoleGroupMember",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

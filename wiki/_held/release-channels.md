@@ -5,7 +5,7 @@ slug: "release-channels"
 summary: "Release channels (Monthly or Semi-annual) decide when generally available, user-facing features reach model-driven apps. Administrators set them per environment, app or user to pace change and testing."
 created: "2026-11-28"
 updated: "2026-11-28"
-version: 1
+version: 2
 tags: ["release-channels","model-driven-apps","power-apps","dynamics-365","power-platform-admin-center","dataverse","user-experience","adoption"]
 covers: []
 sources:
@@ -36,9 +36,24 @@ sources:
   - title: "Overview of update channels for Microsoft 365 Apps"
     url: "https://learn.microsoft.com/microsoft-365-apps/updates/overview-update-channels"
     kind: "learn"
+  - title: "SaveSettingValue Action"
+    url: "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue"
+    kind: "learn"
+  - title: "Get or update a setting value using client API"
+    url: "https://learn.microsoft.com/power-apps/developer/model-driven-apps/clientapi/get-update-setting-value-using-code"
+    kind: "learn"
+  - title: "Use Web API actions"
+    url: "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/use-web-api-actions"
+    kind: "learn"
+  - title: "What are model-driven apps in Power Apps?"
+    url: "https://learn.microsoft.com/power-apps/maker/model-driven-apps/model-driven-app-overview"
+    kind: "learn"
+  - title: "About dialog for model-driven apps"
+    url: "https://learn.microsoft.com/power-apps/user/about-dialog"
+    kind: "learn"
 related: ["power-apps-modern-refreshed-look-for-embedded-model-driven-apps","power-apps-modern-refreshed-look-for-the-mail-app","m365-apps-cloud-update-enhanced-rollout-waves","sharepoint-lists-refreshed-user-experience","frontier-program","licensing","managed-environments"]
 controls:
-  - governs: "Release channel for every model-driven app on Auto in the environment"
+  - governs: "Environment release channel for apps on Auto in Dynamics 365 environments"
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
@@ -55,16 +70,22 @@ controls:
       surface: "Power Apps (maker)"
       path: "Solutions > solution > app > Settings > General > Advanced settings > App release channel"
       docs: "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change"
-    api: null
-    note: "Maker-side; save and publish the app. Values: 0 Auto, 1 Monthly, 3 Semi-annual."
+    api:
+      kind: "rest"
+      call: "POST /api/data/v9.2/SaveSettingValue"
+      docs: "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue"
+    note: "Maker-side; save and publish. Values 0 Auto, 1 Monthly, 3 Semi-annual. API body: SettingName is the App channel definition unique name, Value the channel as a string, AppUniqueName the target app unique name."
   - governs: "Whether newly created apps default to Monthly or Auto"
     scope: "environment"
     ui:
       surface: "Power Apps (maker)"
       path: "Solutions > solution > Add existing > More > Setting > Allow new app channel default > New environment value"
       docs: "https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change"
-    api: null
-    note: "Defaults to Yes (new apps set to Monthly). Can be shipped in a solution to several environments."
+    api:
+      kind: "rest"
+      call: "POST /api/data/v9.2/SaveSettingValue"
+      docs: "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue"
+    note: "Defaults to Yes (new apps Monthly). API body: SettingName is the Allow new app channel default definition unique name, Value the override as a string; omit AppUniqueName for an environment override."
   - governs: "Release channel for one user, overriding app and environment"
     scope: "user"
     ui:
@@ -83,7 +104,7 @@ controls:
       path: "Settings > Org settings > Organization profile > Release preferences > Standard release or Deferred release"
       docs: "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options"
     api: null
-    note: "Not a model-driven app setting. Unified release preferences rolling out from mid-November 2026; up to 10,000 user or group exceptions."
+    note: "Not a model-driven app setting. Unified release preferences rolling out from mid-November 2026; a 10,000-user exception limit, counting each user added individually and each user in a security group."
 confidence: "high"
 dependents: 7
 changes:
@@ -91,18 +112,22 @@ changes:
     note: "New concept page: Monthly and Semi-annual release channels for model-driven apps, their order of precedence and the controls at each level."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 81 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-11-28"
+    note: "Corrected: environment channel row limited to apps on Auto in Dynamics 365 environments; SaveSettingValue added for app channel and new-app default; 10,000-user exception limit restated; refresh timing clarified; two sources added."
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 98 statements contradicted, 1 unconfirmed; taken offline until corrected"
 verification:
   status: "held"
   date: "2026-11-28"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 76
-  unconfirmed: 0
-  contradicted: 5
-  attempts: 1
-  hash: "efbc4c89421fcb02548b9f5e1806ba4a"
+  claims: 98
+  confirmed: 95
+  unconfirmed: 1
+  contradicted: 2
+  attempts: 2
+  hash: "a3d48a0eb677540cc6bba802e9089135"
 ---
 
 ## What it is
@@ -123,7 +148,7 @@ Release channel can be set for an environment, an app or a user, and for one bro
 1. the URL parameter on the browser tab (`&channel=semiannual` or `&channel=monthly`);
 2. the user channel override, set by an admin;
 3. the app release channel, if not **Auto**, set by a maker;
-4. the environment release channel, if not **Auto**, set in the Power Platform admin center;
+4. the environment release channel, if not **Auto**, set in the Power Platform admin center (in Power Platform environments, an app on **Auto** uses Monthly regardless of the environment setting; set the app channel explicitly to use Semi-annual);
 5. if app and environment are both **Auto**, the Monthly channel.
 
 Users see the build in the app under **Settings** > **About**. The setting applies to model-driven apps; Dynamics 365 Contact Center and Microsoft Copilot Studio have separate release and update processes. [Early access](https://learn.microsoft.com/power-platform/admin/opt-in-early-access-updates) is an overlay on the configured channel, not a channel of its own.
@@ -150,7 +175,7 @@ The cost to plan for is staff time. On the Monthly channel, Microsoft says each 
 - **Moving back to Semi-annual can remove features.** Features available only through the monthly channel might no longer be visible until they reach a semi-annual release.
 - **Solution imports can change the channel.** A solution can carry app channel settings that change the effective channel in the destination environment; affected apps must be republished.
 - **Any user can switch a tab.** The `&channel=` URL parameter outranks every other setting, including the user override, so the channel sets what users get by default rather than restricting what a user can open.
-- **Changes are not instant.** After an environment change a user must refresh the browser tab twice to pick up the new channel.
+- **Changes are not instant.** The change-channel guide says to refresh the browser tab twice after an environment change; the Behavior settings reference describes the switch as taking one to two browser refreshes.
 - **Not every value is for production.** App release value `2` is for internal testing and isn't supported for production usage; in the Organization table, value `2` is labelled **Microsoft Inner channel**.
 - **Mismatched environments mislead testing.** Microsoft advises keeping development, test and production environments on the same release channel; a test environment on another channel validates a different feature set.
 
@@ -161,16 +186,16 @@ The cost to plan for is staff time. On the Monthly channel, Microsoft says each 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Release channel for every model-driven app on Auto in the environment</strong><br><small>Environment</small><br><small class="controls__note">System Administrator role or equivalent. Dataverse Web API; the request body sets releasechannel (0 Auto, 1 Monthly, 3 Semi-annual).</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Behavior › Model-driven app release channel <a href="https://learn.microsoft.com/power-platform/admin/settings-behavior" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH /organizations(&lt;organizationid&gt;)</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Release channel of one model-driven app, overriding the environment</strong><br><small>App</small><br><small class="controls__note">Maker-side; save and publish the app. Values: 0 Auto, 1 Monthly, 3 Semi-annual.</small></td><td data-label="Admin UI"><strong>Power Apps (maker)</strong><br>Solutions › solution › app › Settings › General › Advanced settings › App release channel <a href="https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether newly created apps default to Monthly or Auto</strong><br><small>Environment</small><br><small class="controls__note">Defaults to Yes (new apps set to Monthly). Can be shipped in a solution to several environments.</small></td><td data-label="Admin UI"><strong>Power Apps (maker)</strong><br>Solutions › solution › Add existing › More › Setting › Allow new app channel default › New environment value <a href="https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Environment release channel for apps on Auto in Dynamics 365 environments</strong><br><small>Environment</small><br><small class="controls__note">System Administrator role or equivalent. Dataverse Web API; the request body sets releasechannel (0 Auto, 1 Monthly, 3 Semi-annual).</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Behavior › Model-driven app release channel <a href="https://learn.microsoft.com/power-platform/admin/settings-behavior" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH /organizations(&lt;organizationid&gt;)</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Release channel of one model-driven app, overriding the environment</strong><br><small>App</small><br><small class="controls__note">Maker-side; save and publish. Values 0 Auto, 1 Monthly, 3 Semi-annual. API body: SettingName is the App channel definition unique name, Value the channel as a string, AppUniqueName the target app unique name.</small></td><td data-label="Admin UI"><strong>Power Apps (maker)</strong><br>Solutions › solution › app › Settings › General › Advanced settings › App release channel <a href="https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST /api/data/v9.2/SaveSettingValue</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether newly created apps default to Monthly or Auto</strong><br><small>Environment</small><br><small class="controls__note">Defaults to Yes (new apps Monthly). API body: SettingName is the Allow new app channel default definition unique name, Value the override as a string; omit AppUniqueName for an environment override.</small></td><td data-label="Admin UI"><strong>Power Apps (maker)</strong><br>Solutions › solution › Add existing › More › Setting › Allow new app channel default › New environment value <a href="https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST /api/data/v9.2/SaveSettingValue</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Release channel for one user, overriding app and environment</strong><br><small>User</small><br><small class="controls__note">Admins only. Dataverse Web API; the request body sets releasechannel (0 None, 1 Semi-annual, 2 Monthly override).</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Users › See all › user › Model apps channel › Change channel › User channel override <a href="https://learn.microsoft.com/power-platform/admin/user-channel-override" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH /usersettingscollection(&lt;systemuserid&gt;)</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/usersettings" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Standard or Deferred release for Microsoft 365 services (separate mechanism)</strong><br><small>Tenant</small><br><small class="controls__note">Not a model-driven app setting. Unified release preferences rolling out from mid-November 2026; up to 10,000 user or group exceptions.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › Organization profile › Release preferences › Standard release or Deferred release <a href="https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Standard or Deferred release for Microsoft 365 services (separate mechanism)</strong><br><small>Tenant</small><br><small class="controls__note">Not a model-driven app setting. Unified release preferences rolling out from mid-November 2026; a 10,000-user exception limit, counting each user added individually and each user in a security group.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › Organization profile › Release preferences › Standard release or Deferred release <a href="https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 - **Roles.** The environment setting needs the System Administrator security role or equivalent permissions. Only admins can set a user channel override. Makers set app channels in the app designer or through solution settings.
-- **Order.** URL parameter, then user override, then app channel (if not **Auto**), then environment channel (if not **Auto**), then Monthly.
+- **Order.** URL parameter, then user override, then app channel (if not **Auto**), then environment channel (if not **Auto**), then Monthly. In Power Platform environments, an app on Auto uses Monthly regardless of the environment setting; set the app channel explicitly to use Semi-annual.
 - **Values differ by table.** In the Organization table, `releasechannel` takes 0 **Auto**, 1 **Monthly channel**, 3 **Semi-annual channel**. In the UserSettings table it takes 0 **None**, 1 **Semi-annual channel override**, 2 **Monthly channel override**.
 - **Watching.** The environment's user list in the Power Platform admin center shows each user's **Model apps channel**, based on the environment channel and the user override but not the app channel, which is checked in the app under **Settings** > **About**. Microsoft's release-channel pages describe no audit event for a channel change.
 
@@ -188,19 +213,14 @@ The cost to plan for is staff time. On the Monthly channel, Microsoft says each 
 
 - Does Dataverse auditing of the Organization or UserSettings table record who changed a release channel, and where would that appear?
 - Will Microsoft publish a Power Platform API or PowerShell cmdlet for the environment release channel, alongside the Dataverse Web API update?
-- Is there a documented API for setting an app's release channel outside the app designer and solution settings?
+- Which setting definition unique name identifies App channel in this environment?
 - Why do the Organization and UserSettings tables number the channels differently, and which values does each update accept?
 
 <!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].governs; What it is: precedence item 4; Governance controls: Order / applicability: The environment channel governs every model-driven app on Auto, below user and URL overrides. | Found: Model-driven apps in Power Platform environments use Monthly when the app release channel is Auto regardless of the environment release channel. All model-driven apps in Power Platform environments need to set the app release channel explicitly. | Fix: Change controls[0].governs to 'Environment release channel for apps on Auto in Dynamics 365 environments'. Add this qualification to both precedence descriptions: 'In Power Platform environments, an app on Auto uses Monthly regardless of the environment setting; set the app channel explicitly to use Semi-annual.' Keep the existing qualification in Why it matters. Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change#keep-semi-annual-release-channel. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change
-- [contradicted, blocker] controls[1].api; Open questions: app channel API / absence: An API for setting an app's release channel is not yet documented. | Found: Adds or updates the setting app value for the current app or the setting environment value for the current environment. ... You can also use the following Web APIs to get or update a setting value ... SaveSettingValue action | Fix: Replace controls[1].api with kind 'rest', call 'POST /api/data/v9.2/SaveSettingValue', docs 'https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue'. Add to its note: 'For the App channel solution setting, the request body sets SettingName to its setting definition unique name, Value to the channel value as a string, and AppUniqueName to the target model-driven app unique name.' Replace the app-API open question with 'Which setting definition unique name identifies App channel in this environment?' The channel-change page identifies App channel as a solution setting; the client API guide documents setting app updates and the SaveSettingValue action. HTTP POST and the v9.2 action route are documented at https://learn.microsoft.com/power-apps/developer/data-platform/webapi/use-web-api-actions. | Source: https://learn.microsoft.com/power-apps/developer/model-driven-apps/clientapi/get-update-setting-value-using-code
-- [contradicted, blocker] controls[2].api / absence: Automation for the Allow new app channel default environment setting is not yet documented. | Found: Creates or updates app/organization level override. ... SettingName ... Setting definition unique name (Required). ... Value ... Overridden value that needs to be set (Required). | Fix: Replace controls[2].api with kind 'rest', call 'POST /api/data/v9.2/SaveSettingValue', docs 'https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue'. Add to its note: 'The request body sets SettingName to the unique name of the Allow new app channel default setting definition and Value to the override as a string; omit AppUniqueName for an environment override.' The channel-change page identifies this as a setting environment override; https://learn.microsoft.com/power-apps/developer/model-driven-apps/clientapi/get-update-setting-value-using-code documents updating setting environment values through SaveSettingValue. HTTP POST and the v9.2 action route are documented at https://learn.microsoft.com/power-apps/developer/data-platform/webapi/use-web-api-actions. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue
-- [contradicted, blocker] controls[4].note / behaviour: Microsoft 365 release preferences allow up to 10,000 user or group exceptions. | Found: You can add up to 10,000 exceptions to Standard release or Deferred release. Each user in a security group and each user added individually count toward the 10,000-user limit. | Fix: Replace 'up to 10,000 user or group exceptions' with 'a 10,000-user exception limit, counting each user added individually and each user in a security group'. Source: https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options
+- [contradicted, blocker] controls[2].ui / admin-path: Solutions > solution > Add existing > More > Setting > Allow new app channel default > New environment value reaches the new-app default control. | Found: Select the item **Allow new app channel default**. 4. Select **Add**. 3. Edit the setting **Allow new app channel default**: 1. Select **Allow new app channel default**. 2. Select **New environment value**. | Fix: Replace controls[2].ui.path and the corresponding rendered route with 'Solutions > solution > Add existing > More > Setting > Allow new app channel default > Add > Allow new app channel default > New environment value'. The second selection opens the added setting for editing, as documented at https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change
+- [unsupported, blocker] controls[2].note / command: AppUniqueName is omitted when saving an environment-level setting override. | Found: Searched: "SaveSettingValue" "AppUniqueName" "environment"; "SaveSettingValue" "AppUniqueName" "organization" null. Opened SaveSettingValue and get-update-setting-value-using-code. AppUniqueName is optional, but neither explicitly states that omitting it selects an environment override. | Fix: Remove '; omit AppUniqueName for an environment override' from controls[2].note and its rendered note. Keep the documented SaveSettingValue endpoint and its SettingName and Value parameter descriptions.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risks and limits: Changes are not instant / behaviour: A user must refresh the browser tab twice after an environment-level channel change. | Found: When you change the release channel at the environment level, a user must refresh the browser tab twice to update the release channel information. | Fix: Replace the sentence with 'The change-channel guide says to refresh the browser tab twice after an environment change; the Behavior settings reference describes the switch as taking one to two browser refreshes.' Both cited sources state these differing timings: https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change and https://learn.microsoft.com/power-platform/admin/settings-behavior. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change
-- [supported, minor] controls[2].ui / admin-path: The new-app default is configured through Solutions > solution > Add existing > More > Setting > Allow new app channel default > New environment value. | Found: Select Add existing > More > Setting. ... Select the item Allow new app channel default. ... Select Add. ... Select Allow new app channel default. ... Select New environment value. ... Change the environment value to No. | Fix: Keep the path, which reaches the correct setting, and add to controls[2].note: 'After adding the setting to the solution, reopen Allow new app channel default, select New environment value and set the environment value to No to create new apps with Auto.' Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change#prevent-new-app-default-to-monthly-channel. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/channel-change
-- [contradicted, minor] What to check: Settings > About and monthly validation / consistency: What to check names app-session inspection and the next-release URL control without corresponding controls-table rows. | Found: Open Settings > About in each business-critical app ... using `&channelrelease=next` to test the next release. The controls table has environment, app, new-app default, user override and Microsoft 365 preference rows, but neither of these session controls. | Fix: Note that the What to check steps 'Open Settings > About' and 'using &channelrelease=next' have no corresponding controls-table row. No additional row is requested by this correction.
-- [supported, minor] What it is: definition; Governance controls: Watching / behaviour: The Dataverse definition and effective-session Channel explanation are supported by Microsoft pages missing from sources. | Found: The Channel attribute indicates the feature set being used. This attribute can be set by environment, app, user, or URL parameter so that a suffix indicates the release name of the current session. | Fix: Add these sources together: 'What are model-driven apps in Power Apps?' at https://learn.microsoft.com/power-apps/maker/model-driven-apps/model-driven-app-overview and 'About dialog for model-driven apps' at https://learn.microsoft.com/power-apps/user/about-dialog. | Source: https://learn.microsoft.com/power-apps/user/about-dialog
+- [contradicted, minor] What to check; Governance controls table / consistency: The checklist includes the app About monitoring control and the next-release browser override, neither of which has a controls-table row. | Found: Open **Settings** > **About** in each business-critical app to see which channel and build users actually get. Book a monthly validation slot for environments on **Monthly**, using `&channelrelease=next` to test the next release. | Fix: The Settings > About checklist step and the &channelrelease=next instruction lack table rows. Remove the Settings > About checklist bullet and change the final bullet to 'Book a monthly validation slot for environments on **Monthly**.' Keep the already supported monitoring explanation in Governance controls; do not add rows during correction.
 -->

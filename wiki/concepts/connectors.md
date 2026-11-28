@@ -4,8 +4,8 @@ title: "Connectors: how Power Platform apps, flows and agents reach other servic
 slug: "connectors"
 summary: "A connector is a prebuilt link from Power Apps, Power Automate and Copilot Studio to a service such as SharePoint or SQL Server. Administrators use licence tiers and data policies to decide which connectors are usable and which can be combined."
 created: "2026-11-19"
-updated: "2026-11-19"
-version: 2
+updated: "2026-11-28"
+version: 3
 tags: ["connectors","power-platform","data-policies","power-platform-admin-center","licensing","copilot-studio","power-apps","power-automate","governance"]
 covers: []
 sources:
@@ -69,6 +69,9 @@ sources:
   - title: "Conversational language understanding integration overview"
     url: "https://learn.microsoft.com/microsoft-copilot-studio/advanced-clu-integration"
     kind: "learn"
+  - title: "Set Host URL"
+    url: "https://learn.microsoft.com/connectors/custom-connectors/policy-templates/dynamichosturl/dynamichosturl"
+    kind: "learn"
 related: ["data-policies","managed-environments","mcp","agent-identity","copilot-credits","microsoft-copilot-studio-sql-server-support-in-microsoft-copilot-studio","m365-copilot-copilot-extensibility-admins-can-govern-and-manage-federated-copilot-connecto"]
 controls:
   - governs: "Which group (Business, Non-Business or Blocked) each prebuilt connector is in"
@@ -81,7 +84,7 @@ controls:
       kind: "powershell"
       call: "Add-ConnectorsToPolicy -PolicyName <policy GUID> -Classification <General|Confidential|Blocked> -Connectors <connector objects>"
       docs: "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy"
-    note: "Tenant policies need Power Platform admin; environment policies need Environment Admin. Move to Business is one of the group actions. General, Confidential and Blocked map to Non-business, Business and Blocked."
+    note: "Tenant policies need Power Platform admin; environment policies need Environment Admin, or System Administrator instead for environments with a Dataverse database. General, Confidential and Blocked map to Non-business, Business and Blocked."
   - governs: "How custom connectors are classified, by host URL pattern"
     scope: "tenant"
     ui:
@@ -116,7 +119,7 @@ controls:
       docs: "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies"
     note: "Publish rules after saving. A single environment: Security > Data and privacy > Advanced connector policies. A second POST assigns the policy to a group; certified connectors only."
 confidence: "medium"
-dependents: 13
+dependents: 19
 changes:
   - date: "2026-11-19"
     note: "New concept page: Power Platform connectors, their licence tiers, custom connectors and the controls that govern them."
@@ -130,18 +133,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 111 statements contradicted, 1 unconfirmed; taken offline until corrected"
+  - date: "2026-11-28"
+    note: "Corrected the environment-policy role (System Administrator for Dataverse environments) and removed an unsupported claim about when data policies are evaluated relative to Set Host URL."
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 111 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-28"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 111
-  confirmed: 109
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "dd385ae4e64c25918ce25a753394c92c"
+  confirmed: 111
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "f2e28b834d22aa32bb045121f608e872"
 ---
 
 ## What it is
@@ -187,7 +194,7 @@ This page gives no prices: Microsoft points to the Power Apps pricing guide. A c
 - **New connectors land in the default group.** A new policy puts all connectors in Non-Business. Microsoft advises keeping that as the default group for new connectors; if you set it to Blocked, new connectors that cannot be blocked go to Non-Business instead.
 - **Some connectors cannot be blocked in classic data policies.** Core platform connectors such as Dataverse, Approvals and Notifications, and some Microsoft 365 connectors such as SharePoint, can be classified Business or Non-Business but not Blocked. Advanced connector policies can block them on managed environments; on non-managed environments they stay nonblockable.
 - **HTTP classification affects child flows.** Because child flows share a dependency with the HTTP connector, the group you choose for it can stop child flows running in that environment or tenant.
-- **Custom connectors are governed differently.** Tenant-level policies classify them by host URL pattern, and the wildcard pattern defaults to Ignore, which defers the decision to other policies. Data policy evaluation happens before Set Host URL, which can repoint a custom connector at another REST API, so review who builds them.
+- **Custom connectors are governed differently.** Tenant-level policies classify them by host URL pattern, and the wildcard pattern defaults to Ignore, which defers the decision to other policies. [Set Host URL](https://learn.microsoft.com/connectors/custom-connectors/policy-templates/dynamichosturl/dynamichosturl) can repoint a custom connector at another REST API, so review who builds them.
 - **Older apps may not be enforced.** Custom connector enforcement does not apply to apps last published before October 2020, and some apps published before October 1, 2020 need republishing for connector action rules to apply.
 - **Advanced connector policies block by default.** They take effect as soon as they are saved or published, and every connector not explicitly allowed is blocked. They cover certified connectors only, not custom or HTTP connectors. Design-time enforcement is rolling out per maker portal, and until it reaches a workload ACP is runtime-only there.
 - **Shared connections.** After January 2024 newly created shared connections are secured; apps published earlier need republishing to be secured.
@@ -200,7 +207,7 @@ This page gives no prices: Microsoft points to the Power Apps pricing guide. A c
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which group (Business, Non-Business or Blocked) each prebuilt connector is in</strong><br><small>Tenant</small><br><small class="controls__note">Tenant policies need Power Platform admin; environment policies need Environment Admin. Move to Business is one of the group actions. General, Confidential and Blocked map to Non-business, Business and Blocked.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Settings › Data and privacy › Data policy › policy › Edit Policy › Prebuilt connectors › connector › Move to Business <a href="https://learn.microsoft.com/power-platform/admin/create-dlp-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-ConnectorsToPolicy -PolicyName &lt;policy GUID&gt; -Classification &lt;General|Confidential|Blocked&gt; -Connectors &lt;connector objects&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which group (Business, Non-Business or Blocked) each prebuilt connector is in</strong><br><small>Tenant</small><br><small class="controls__note">Tenant policies need Power Platform admin; environment policies need Environment Admin, or System Administrator instead for environments with a Dataverse database. General, Confidential and Blocked map to Non-business, Business and Blocked.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Settings › Data and privacy › Data policy › policy › Edit Policy › Prebuilt connectors › connector › Move to Business <a href="https://learn.microsoft.com/power-platform/admin/create-dlp-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-ConnectorsToPolicy -PolicyName &lt;policy GUID&gt; -Classification &lt;General|Confidential|Blocked&gt; -Connectors &lt;connector objects&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>How custom connectors are classified, by host URL pattern</strong><br><small>Tenant</small><br><small class="controls__note">The cmdlet reference says it is only enabled for tenant-level policies. Environment-level policies classify custom connectors by name instead.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Settings › Data and privacy › Data policy › policy › Edit Policy › Custom connectors › Add connector pattern <a href="https://learn.microsoft.com/power-platform/admin/dlp-connector-classification" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-PowerAppPolicyUrlPatterns -TenantId &lt;tenant ID&gt; -PolicyName &lt;policy GUID&gt; -NewUrlPatterns &lt;URL patterns object&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-powerapppolicyurlpatterns" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which actions of a blockable connector are allowed</strong><br><small>Tenant</small><br><small class="controls__note">Not available for unblockable or custom connectors. Triggers can be set only in PowerShell. The admin needs Power Apps maker access to list actions.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Data and privacy › Data policy › policy › Edit policy › Prebuilt connectors › connector › More actions › Configure connectors › Connector actions <a href="https://learn.microsoft.com/power-platform/admin/connector-action-control" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-PowerAppDlpPolicyConnectorConfigurations -TenantId &lt;tenant ID&gt; -PolicyName &lt;policy GUID&gt; -NewDlpPolicyConnectorConfigurations &lt;connector configurations&gt;</code> <a href="https://learn.microsoft.com/power-platform/admin/connector-action-control" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Allowlist of connectors and actions for an environment group or environment (advanced connector policy)</strong><br><small>Environment group</small><br><small class="controls__note">Publish rules after saving. A single environment: Security &gt; Data and privacy &gt; Advanced connector policies. A second POST assigns the policy to a group; certified connectors only.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environment groups › environment group › Rules › Advanced connector policies <a href="https://learn.microsoft.com/power-platform/admin/advanced-connector-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>POST https://api.powerplatform.com/governance/ruleBasedPolicies?api-version=2024-10-01</code> <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -227,13 +234,12 @@ To see what exists, `Get-AdminPowerAppConnection` returns connections from all e
 - When will individual triggers be configurable in the Power Platform admin center? Microsoft says support is planned; today it is PowerShell only.
 - Which maker portals already enforce advanced connector policies at design time, and when does ACP reach general availability for each?
 
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note / role: Environment policies need Environment Admin. | Found: To follow the steps for environment-level policies, you need to have Power Apps Environment Admin permissions. For environments with a Dataverse database, you need to be assigned the System Administrator role instead. | Fix: Replace 'environment policies need Environment Admin' in controls[0].note and its rendered note with 'environment policies need Environment Admin, or System Administrator instead for environments with a Dataverse database'. The Governance controls prose already gives this exception. | Source: https://learn.microsoft.com/power-platform/admin/create-dlp-policy
-- [unsupported, major] Risks and limits: Custom connectors / behaviour: Data policy evaluation happens before Set Host URL. | Found: Searched: 'Power Platform data policy evaluation before Set Host URL custom connector', '"DLP" "Set Host URL"'; opened Data policies, Data policies for custom connectors, Set Host URL, and Configure host URL and routing. None states the evaluation order. | Fix: Replace 'Data policy evaluation happens before Set Host URL, which can repoint a custom connector at another REST API, so review who builds them' with 'Set Host URL can repoint a custom connector at another REST API, so review who builds them.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].api / command: POST https://api.powerplatform.com/governance/ruleBasedPolicies?api-version=2024-10-01 creates an ACP connector and action allowlist. | Found: All examples in the article use API version 2024-10-01. ... $apiBaseUrl = "https://api.powerplatform.com" ... $policy = Invoke-RestMethod -Method Post ... "$apiBaseUrl/governance/ruleBasedPolicies?api-version=$apiVersion" | Fix: Keep the call. Add to controls[3].note and its rendered note: 'The request body sets ruleSets[].inputs.AllowedConnectorList in the ConnectorManagement rule set; entries use AllowedConnector, AllowedActionsMode and AllowedActions to select connectors and actions.' | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies
-- [supported, minor] Risks and limits: Custom connectors / behaviour: Set Host URL can repoint custom connector operations at another API host. | Found: the host url defined in the connector will no longer be relevant for the correspinding operations since it will always be replaced by the value evaluated by this template. | Fix: Add https://learn.microsoft.com/connectors/custom-connectors/policy-templates/dynamichosturl/dynamichosturl to sources for the Set Host URL explanation. | Source: https://learn.microsoft.com/connectors/custom-connectors/policy-templates/dynamichosturl/dynamichosturl
-- [supported, minor] Governance controls / applicability: Action control remains a classic data policy feature. | Found: This approach allows you to complement configurations so that data policies can achieve action control and endpoint filtering until such time as those features are native to ACP. | Fix: Replace the sentence with 'Classic data policies retain action control and endpoint filtering; ACP also governs certified connector actions and triggers, but does not support endpoint filtering.' The same cited page's 'Which control to use' table documents this distinction. | Source: https://learn.microsoft.com/power-platform/admin/advanced-connector-policies
+- [supported, minor] controls[0].ui / admin-path: Prebuilt connector classification is reached in Power Platform admin center through Security > Settings > Data and privacy > Data policy > policy > Edit Policy > Prebuilt connectors > connector > Move to Business. | Found: In the Security pane, under Settings, select Data and privacy. In the Data protection and privacy screen, select the Data policy section. ... select the Salesforce and SharePoint connectors, and then select Move to Business from the top menu bar. | Fix: Expand the route to 'Security > Settings > Data and privacy > Data protection and privacy > Data policy > policy > Edit Policy > Prebuilt connectors > Assign connectors > connector > Move to Business'. The added steps are screen and section headings, not additional choices. | Source: https://learn.microsoft.com/power-platform/admin/create-dlp-policy
+- [supported, minor] controls[1].ui / admin-path: Tenant custom connector patterns are reached through Security > Settings > Data and privacy > Data policy > policy > Edit Policy > Custom connectors > Add connector pattern. | Found: You can add new rules by selecting Add connector pattern on the Custom connectors page. | Fix: Expand the route to 'Security > Settings > Data and privacy > Data protection and privacy > Data policy > policy > Edit Policy > Custom connectors > Add connector pattern'. The entry route is supported by the already-cited https://learn.microsoft.com/power-platform/admin/create-dlp-policy; the cited classification page supplies the final steps. | Source: https://learn.microsoft.com/power-platform/admin/dlp-connector-classification
+- [supported, minor] controls[2].ui / admin-path: Connector action control is reached through Security > Data and privacy > Data policy > policy > Edit policy > Prebuilt connectors > connector > More actions > Configure connectors > Connector actions. | Found: On the Data protection and privacy page, select Data policy. ... In the Prebuilt connectors section, select a Blockable connector and then select More actions next to it. Select Configure connectors and then Connector actions. | Fix: Expand the route to 'Security > Data and privacy > Data protection and privacy > Data policy > policy > Edit policy > Prebuilt connectors > connector > More actions > Configure connectors > Connector actions'. The added step is the page heading, not another choice. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
+- [supported, minor] controls[3].ui / admin-path: The environment group ACP allowlist is reached through Manage > Environment groups > environment group > Rules > Advanced connector policies. | Found: Select the Rules tab. Select Advanced connector policies. The Advanced connector policies pane is displayed. ... To add new connectors, select Add connectors to choose from all certified connectors. | Fix: Extend the route to 'Manage > Environment groups > environment group > Rules > Advanced connector policies > Add connectors'. The existing route correctly reaches the policy pane; Add connectors reaches its allowlist selection control. | Source: https://learn.microsoft.com/power-platform/admin/advanced-connector-policies
+- [supported, minor] controls[3].api / command: POST https://api.powerplatform.com/governance/ruleBasedPolicies?api-version=2024-10-01 creates an ACP containing the connector and action allowlist. | Found: $apiBaseUrl = "https://api.powerplatform.com" $apiVersion = "2024-10-01" ... $policy = Invoke-RestMethod -Method Post ` -Uri "$apiBaseUrl/governance/ruleBasedPolicies?api-version=$apiVersion" | Fix: Keep the call. Add to the note: 'The request body sets ruleSets with id ConnectorManagement and inputs.AllowedConnectorList; entries set AllowedConnector, AllowedActionsMode and, for SomeAllowed, AllowedActions.' These properties appear in the cited tutorial's policy shape and create example. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies
 -->

@@ -4,7 +4,7 @@ slug: "microsoft-purview-ediscovery-review-set-limit-increase-558858"
 roadmapId: 558858
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "eDiscovery cases in the Worldwide cloud can hold up to 100 review sets instead of 20. The change has launched with no setting attached and affects only eDiscovery teams working in cases with premium features."
+summary: "eDiscovery cases in the Worldwide cloud can hold up to 100 review sets instead of 20. The change has launched with no separate limit setting documented as of November 2026 and affects only eDiscovery teams working in cases with premium features."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -58,6 +58,9 @@ sources:
   - title: "Manage review sets in eDiscovery"
     url: "https://learn.microsoft.com/purview/edisc-review-set-manage"
     kind: "learn"
+  - title: "Microsoft Purview service description"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-ediscovery"
+    kind: "learn"
   - title: "Audit record of review sets created in eDiscovery cases (ReviewSetAdded) (Microsoft Purview portal)"
     url: "https://learn.microsoft.com/purview/audit-search"
     kind: "learn"
@@ -90,13 +93,13 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Audit > Search"
+      path: "Audit > Search > Activities - operations names"
       docs: "https://learn.microsoft.com/purview/audit-search"
     api:
       kind: "powershell"
       call: "Search-UnifiedAuditLog -StartDate <start date> -EndDate <end date> -Operations ReviewSetAdded"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog"
-    note: "ReviewSetAdded is listed under eDiscovery activities on the Audit log activities page."
+    note: "ReviewSetAdded is listed under eDiscovery activities on the Audit log activities page. Enter ReviewSetAdded in Activities - operations names."
 confidence: "medium"
 created: "2026-11-28"
 updated: "2026-11-28"
@@ -114,32 +117,36 @@ changes:
     note: "Corrected: removed the unsupported Graph call for the per-case premium toggle (now Not yet documented); reworded two unsupported statements; added the E3 qualification and roadmap item 560322 as a source; dropped two checklist steps with no control row."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 65 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-11-28"
+    note: "Corrected: the review set limit is now described as having no separate setting documented as of November 2026; noted the service description's wording on eDiscovery Manager case access; audit path now ends at Activities - operations names."
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-28"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 64
-  unconfirmed: 1
+  claims: 72
+  confirmed: 72
+  unconfirmed: 0
   contradicted: 0
-  attempts: 3
-  hash: "b801354fe955c45cd57ffbc60c7f0a8c"
+  attempts: 0
+  hash: "fc91714b4b337a48ca8e481cb18035c3"
 ---
 
 ## What's changing
 
 Microsoft Purview eDiscovery now allows up to 100 review sets in a single case, up from 20. A review set is the working copy of search results that investigators filter, tag, analyse and export; adding search results to one copies the items and their metadata into Microsoft-managed Azure Storage dedicated to the case.
 
-Microsoft's [Limits in eDiscovery](https://learn.microsoft.com/purview/edisc-ref-limits) page lists 100 as the maximum number of review sets per case, in the column for premium eDiscovery feature support. The roadmap item describes the change as an increase from 20 per case to 100 per case, with no setting attached. Microsoft has not explicitly stated the rollout default for the higher review set limit. The same page gives other per-case limits that the roadmap item does not mention: a case holds at most 40 million documents across all its review sets, and each review set is limited to 1 TB.
+Microsoft's [Limits in eDiscovery](https://learn.microsoft.com/purview/edisc-ref-limits) page lists 100 as the maximum number of review sets per case, in the column for premium eDiscovery feature support. The roadmap item describes the change as an increase from 20 per case to 100 per case. Microsoft has not explicitly stated the rollout default for the higher review set limit. The same page gives other per-case limits that the roadmap item does not mention: a case holds at most 40 million documents across all its review sets, and each review set is limited to 1 TB.
 
 The roadmap item (558858) covers the Worldwide (Standard Multi-Tenant) cloud on the web, is marked Launched with General Availability, and had a target of April CY2026. Microsoft lists the same change for GCC, GCC High and DoD under a separate roadmap item, 560322, which is also Launched, with a target of May CY2026.
 
 ## Why it matters
 
-Large investigations often need separate review sets for different custodians, date ranges or production rounds. For teams that split a matter across cases to stay below 20 review sets, the higher limit may simplify case organisation; 100 per case lets one case, with one membership list and one set of holds, carry the whole review. The roadmap item attaches no setting to the change, and the limits page already lists the new figure.
+Large investigations often need separate review sets for different custodians, date ranges or production rounds. For teams that split a matter across cases to stay below 20 review sets, the higher limit may simplify case organisation; 100 per case lets one case, with one membership list and one set of holds, carry the whole review. The limits page already lists the new figure.
 
 The flip side is that each review set is another copy of collected content. Storage is provisioned per case and shared by its review sets, and Microsoft documents that in a data spillage scenario the only way to remove items from a review set is to delete the whole case. A case with many more review sets means more copies to account for when a matter closes or spilled data has to be removed.
 
@@ -196,12 +203,12 @@ The flip side is that each review set is another copy of collected content. Stor
 <tbody>
 <tr><td data-label="Control"><strong>Who can create and manage eDiscovery cases and access case data</strong><br><small>Tenant</small><br><small class="controls__note">Assigning needs Organization Management or the Role Management role. The cmdlet runs in Security &amp; Compliance PowerShell and takes a mail-enabled security group.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Role groups › Role groups for Microsoft Purview solutions › eDiscovery Manager › Edit › Manage eDiscovery Manager › Choose users <a href="https://learn.microsoft.com/purview/edisc-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember &quot;eDiscoveryManager&quot; -Member &lt;name of security group&gt;</code> <a href="https://learn.microsoft.com/purview/edisc-permissions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether premium eDiscovery features, under which the 100 limit is listed, are on for a case</strong><br><small class="controls__note">Per case. Another Learn page says access to premium features isn't governed by the case settings toggle.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>eDiscovery › Cases › case › Case settings › Premium features › eDiscovery (Premium) <a href="https://learn.microsoft.com/purview/edisc-settings-cases" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Audit record of review sets created in eDiscovery cases (ReviewSetAdded)</strong><br><small>Tenant</small><br><small class="controls__note">ReviewSetAdded is listed under eDiscovery activities on the Audit log activities page.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -StartDate &lt;start date&gt; -EndDate &lt;end date&gt; -Operations ReviewSetAdded</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Audit record of review sets created in eDiscovery cases (ReviewSetAdded)</strong><br><small>Tenant</small><br><small class="controls__note">ReviewSetAdded is listed under eDiscovery activities on the Audit log activities page. Enter ReviewSetAdded in Activities - operations names.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search › Activities - operations names <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -StartDate &lt;start date&gt; -EndDate &lt;end date&gt; -Operations ReviewSetAdded</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-- The review set limit itself has no setting: the limits page lists it as a fixed service limit.
-- eDiscovery Managers can only access and manage the cases they create; eDiscovery Administrators can access all cases. Members of the **Reviewer** role group can only access the data in a review set.
+- Microsoft Learn documents no separate setting for the review set limit at the time of writing (November 2026).
+- The permissions page says eDiscovery Managers can only access and manage cases they create; the [Microsoft Purview service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-ediscovery) says they can access cases of which they are members. eDiscovery Administrators can access all cases. Members of the **Reviewer** role group can only access the data in a review set.
 - A mail-enabled security group can be added to the eDiscovery Managers subgroup with `Add-RoleGroupMember`, but not to the eDiscovery Administrators subgroup.
 - Whether new cases start with premium features is an organisation setting at **eDiscovery > Settings > eDiscovery > General > eDiscovery (Premium)**, which only eDiscovery Administrators can access ([Configure general settings](https://learn.microsoft.com/purview/edisc-settings-general)). It affects only new cases. This setting is not available for organisations with a Microsoft 365 Enterprise E3 subscription.
 - Microsoft's pages disagree on the per-case toggle: the case settings page says to turn on **eDiscovery (Premium)** to use premium features in a case, while the case management page says access to premium features isn't governed by the case settings toggle.
@@ -219,12 +226,8 @@ cost: None. Microsoft publishes no separate charge for the higher limit itself; 
 impact: Low. Only eDiscovery managers, administrators and reviewers who work in large cases will notice: they can split collections across more review sets in one case.
 -->
 
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance controls; summary / absence: The review set limit itself has no setting. | Found: Searched: eDiscovery 100 review sets per case limit configure setting default automatically enabled license charge increase 558858. Read limits, general settings, case settings and Graph settings references: no separate limit setting found, but no text states that none exists. | Fix: Replace the Governance controls bullet with 'Microsoft Learn documents no separate setting for the review set limit at the time of writing (November 2026).' Replace 'with no setting attached' in the summary with 'with no separate limit setting documented as of November 2026'. Do not infer the nonexistence of a setting from the limits table.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / role: eDiscovery Managers can only access and manage the cases they create. | Found: eDiscovery Managers can only access and manage the cases they create. They can't access or manage cases created by other eDiscovery Managers. | Fix: Replace the sentence with 'The permissions page says eDiscovery Managers can only access and manage cases they create; the Microsoft Purview service description says they can access cases of which they are members.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-ediscovery, which states 'eDiscovery managers can only access the cases of which they're members.' | Source: https://learn.microsoft.com/purview/edisc-permissions
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is included because review sets belong to licensed premium eDiscovery. | Found: eDiscovery (premium) | Included | Not included | Included | Included | Not included | Fix: Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-ediscovery to sources as 'Microsoft Purview service description'; its plan table explicitly states that premium eDiscovery is included in the eligible plans. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-ediscovery
-- [supported, minor] controls[2].ui / admin-path: ReviewSetAdded audit searches can be made in the Microsoft Purview portal at Audit > Search. | Found: Select the Audit solution card. ... On the Search page, configure the following search criteria ... Activities - operations names: Enter the exact operation names to search for audited activities | Fix: Extend controls[2].ui.path to 'Audit > Search > Activities - operations names' and add to its note 'Enter ReviewSetAdded in Activities - operations names.' The current path reaches the correct page but stops before the operation filter. | Source: https://learn.microsoft.com/purview/audit-search
+- [supported, minor] Cost and licensing: Licence / licensing: Administrators, compliance officers and legal case workers do not need an E5 licence. | Found: Administrators, compliance officers, or legal personnel who are assigned to cases as members and use premium eDiscovery features to collect, view, and analyze data don't need an E5 license. | Fix: Keep the permissions-page statement, but add: 'The Microsoft Purview service description separately says both the user whose data is analysed and the administrator performing premium analysis must have the appropriate licence or add-on; Get started with eDiscovery says both admins and users require Microsoft 365 Enterprise E3 or E5.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-ediscovery and https://learn.microsoft.com/purview/edisc-get-started. | Source: https://learn.microsoft.com/purview/edisc-permissions
 -->

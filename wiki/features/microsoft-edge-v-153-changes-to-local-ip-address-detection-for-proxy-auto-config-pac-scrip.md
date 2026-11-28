@@ -37,6 +37,9 @@ sources:
   - title: "Release notes for Microsoft Edge Beta Channel"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel"
     kind: "learn"
+  - title: "Microsoft Edge Proxy Support"
+    url: "https://learn.microsoft.com/deployedge/configure-microsoft-edge-proxy-support"
+    kind: "learn"
 videos: []
 related: ["group-policy"]
 controls:
@@ -50,7 +53,7 @@ controls:
       kind: "other"
       call: "Registry value PacMyIpAddressIPv4ProbeAddress (REG_SZ) under SOFTWARE\\Policies\\Microsoft\\Edge"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress"
-    note: "Windows and macOS, version 153 or later. Mandatory only, machine-wide, restart required. Built-in PAC resolver only."
+    note: "Windows and macOS, version 153 or later. Mandatory only, not per profile, restart required. Built-in PAC resolver only."
   - governs: "IPv6 destination Edge uses to choose the local address reported to PAC scripts"
     scope: "other"
     ui:
@@ -61,7 +64,7 @@ controls:
       kind: "other"
       call: "Registry value PacMyIpAddressIPv6ProbeAddress (REG_SZ) under SOFTWARE\\Policies\\Microsoft\\Edge"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress"
-    note: "Windows and macOS, version 153 or later. Mandatory only, machine-wide, restart required. Built-in PAC resolver only."
+    note: "Windows and macOS, version 153 or later. Mandatory only, not per profile, restart required. Built-in PAC resolver only."
 confidence: "high"
 created: "2026-11-28"
 updated: "2026-11-28"
@@ -71,19 +74,23 @@ changes:
     note: "New briefing: version 153 PAC probe destinations, the routing risk Microsoft describes, and the two new override policies."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 70 statements contradicted, 6 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-28"
+    note: "Corrected after the independent check: removed unsupported identity and no-actions statements, reworded the meter statement, described both policies as not per profile, and narrowed the impact rationale."
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-28"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 64
-  unconfirmed: 6
-  contradicted: 0
-  attempts: 1
-  hash: "8999409357ccc1816fddafe90f0c2d2e"
+  claims: 88
+  confirmed: 87
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "e0ab5f8d03dac712ba2b91ee4b665d3a"
 ---
 
 ## What's changing
@@ -108,10 +115,10 @@ If nobody acts, devices on version 153 or later use the new Chromium defaults. I
 - A PAC script that receives an address from an unintended network may send traffic direct instead of through an inspecting proxy, or the reverse. The two probe-address policies let administrators pin the lookup to a destination that routes over the intended network.
 
 **Security & identity**
-- No change to identity or sign-in. The release notes state Edge sends no packets to the probe addresses, so the new Google Public DNS destinations are routing sentinels, not traffic to Google.
+- The release notes state Edge sends no packets to the probe addresses, so the new Google Public DNS destinations are routing sentinels, not traffic to Google.
 
 **Autonomy & actions**
-- No change: the feature takes no actions and reads no new data.
+- The route probe sends no application data.
 
 **Change & support**
 - Microsoft's release notes say a route covering the destination on a device with more than one active connection, such as VPN and Wi-Fi together, can cause a PAC script to receive an address from an unintended network, and that a route leaving the destination unreachable makes Edge fall back to its other address-detection methods.
@@ -122,7 +129,7 @@ If nobody acts, devices on version 153 or later use the new Chromium defaults. I
 
 No licence is named for this change. The two policy pages and the version 153 Stable and Beta release notes describe the behaviour and the policies without naming a licence, plan or charge; licensing specific to this change is not yet published.
 
-There is no meter. The indirect cost is admin and network team time: checking routing tables and VPN split-tunnel configuration for the old and new destinations, reviewing PAC scripts that call `myIpAddress()` or `myIpAddressEx()`, and deploying the policies where needed.
+Microsoft documents no meter for this change at the time of writing (November 2026). The indirect cost is admin and network team time: checking routing tables and VPN split-tunnel configuration for the old and new destinations, reviewing PAC scripts that call `myIpAddress()` or `myIpAddressEx()`, and deploying the policies where needed.
 
 ## Scope
 
@@ -154,12 +161,12 @@ There is no meter. The indirect cost is admin and network team time: checking ro
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>IPv4 destination Edge uses to choose the local address reported to PAC scripts</strong><br><small class="controls__note">Windows and macOS, version 153 or later. Mandatory only, machine-wide, restart required. Built-in PAC resolver only.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Proxy server › Set the IPv4 route-probe address for PAC scripts <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value PacMyIpAddressIPv4ProbeAddress (REG_SZ) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>IPv6 destination Edge uses to choose the local address reported to PAC scripts</strong><br><small class="controls__note">Windows and macOS, version 153 or later. Mandatory only, machine-wide, restart required. Built-in PAC resolver only.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Proxy server › Set the IPv6 route-probe address for PAC scripts <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value PacMyIpAddressIPv6ProbeAddress (REG_SZ) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>IPv4 destination Edge uses to choose the local address reported to PAC scripts</strong><br><small class="controls__note">Windows and macOS, version 153 or later. Mandatory only, not per profile, restart required. Built-in PAC resolver only.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Proxy server › Set the IPv4 route-probe address for PAC scripts <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value PacMyIpAddressIPv4ProbeAddress (REG_SZ) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>IPv6 destination Edge uses to choose the local address reported to PAC scripts</strong><br><small class="controls__note">Windows and macOS, version 153 or later. Mandatory only, not per profile, restart required. Built-in PAC resolver only.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Proxy server › Set the IPv6 route-probe address for PAC scripts <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value PacMyIpAddressIPv6ProbeAddress (REG_SZ) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv6probeaddress" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Both policies are mandatory-only, machine-wide (not per profile) and need a browser restart. They have no effect when a native or system resolver evaluates the PAC script. The IPv4 policy rejects host names, IPv6, loopback, link-local and multicast addresses, addresses in 0.0.0.0/8 and 240.0.0.0/4, and the limited broadcast address; the IPv6 policy rejects host names, IPv4, loopback, link-local, multicast, IPv4-mapped and unspecified addresses. An empty string means the built-in default. On macOS each policy is set through a preference key with the same name.
+Both policies are mandatory-only, not per profile and need a browser restart. They have no effect when a native or system resolver evaluates the PAC script. The IPv4 policy rejects host names, IPv6, loopback, link-local and multicast addresses, addresses in 0.0.0.0/8 and 240.0.0.0/4, and the limited broadcast address; the IPv6 policy rejects host names, IPv4, loopback, link-local, multicast, IPv4-mapped and unspecified addresses. An empty string means the built-in default. On macOS each policy is set through a preference key with the same name.
 
 ## Open questions
 
@@ -170,18 +177,11 @@ Both policies are mandatory-only, machine-wide (not per profile) and need a brow
 <!-- rationale
 risk: Medium. On devices with more than one active connection, such as VPN and Wi-Fi, a route covering the new destination can give a PAC script an address from an unintended network, so traffic may take the wrong proxy path.
 cost: Low. The only cost the sources show is admin time to review routes and PAC scripts and, where needed, set the two policies. No licence or charge is published for this change.
-impact: Medium. The change is on by default from version 153, but only users whose PAC scripts use myIpAddress() or myIpAddressEx() on devices with competing routes would notice different proxy behaviour.
+impact: Medium. The change is on by default from version 153, but users whose PAC scripts depend on local IP detection may notice different proxy behaviour when routing changes the address returned.
 -->
 
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The change makes no change to identity or sign-in. | Found: Searched: 'Microsoft Edge PAC myIpAddress probe changes identity sign-in actions new data'; read both policy pages, Stable and Beta 153 notes, and the User data and privacy in Microsoft Edge sign-in excerpt. None states this assurance for the change. | Fix: Remove 'No change to identity or sign-in.' Keep the following documented statement that Edge sends no packets to the probe addresses.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no actions. | Found: Searched: 'Microsoft Edge PAC myIpAddress probe changes identity sign-in actions new data'; read both policy pages and Stable and Beta 153 notes. They describe a UDP route lookup, not an assurance that the feature takes no actions. | Fix: Replace the Autonomy & actions bullet with 'The route probe sends no application data.', as stated at https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature reads no new data. | Found: Searched: 'Microsoft Edge PAC myIpAddress probe changes identity sign-in actions new data'; read both policy pages and Stable and Beta 153 notes. 'The route probe sends no application data' does not establish that no new data is read. | Fix: Replace the Autonomy & actions bullet with 'The route probe sends no application data.', as stated at https://learn.microsoft.com/deployedge/microsoft-edge-policies/pacmyipaddressipv4probeaddress.
-- [unsupported, blocker] Cost and licensing / cost: There is no meter. | Found: Searched: 'PacMyIpAddressIPv4ProbeAddress PacMyIpAddressIPv6ProbeAddress pricing license consumption meter'; read both policy pages, 153 Stable/Beta notes and Microsoft Edge for Business. None states that there is no meter. | Fix: Replace 'There is no meter.' with 'Microsoft documents no meter for this change at the time of writing (November 2026).'
-- [unsupported, blocker] controls[0].note; controls[1].note; Governance controls / applicability: Both policies are machine-wide. | Found: Searched: 'Microsoft Edge policies Per Profile No machine wide user level policies HKCU HKLM'; '"PacMyIpAddressIPv4ProbeAddress" "machine"'; read both policy pages and Edge policy overview excerpts. They state 'Per Profile: No', not machine-wide enforcement. | Fix: Replace 'machine-wide' with 'not per profile' in both control notes and the rendered table. Change the opening Governance controls sentence to 'Both policies are mandatory-only, not per profile and need a browser restart.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: A PAC script determines whether a URL request uses a proxy or connects directly. | Found: This can be either a proxy server, or the target host. [...] PAC script - proxy resolution is defined using a JavaScript program, that is invoked whenever fetching a URL to get the list of proxy server identifiers to use. | Fix: Add 'Proxy Support in Microsoft Edge' at https://learn.microsoft.com/deployedge/configure-microsoft-edge-proxy-support to sources for the PAC proxy-versus-direct premise. | Source: https://learn.microsoft.com/deployedge/configure-microsoft-edge-proxy-support
-- [unsupported, minor] rationale: impact / behaviour: Only users whose PAC scripts use the IP helper functions on devices with competing routes would notice different proxy behaviour. | Found: Searched: 'Microsoft Edge proxy auto config PAC script DIRECT proxy myIpAddress routing'; read Stable/Beta 153 notes and both policies. They describe unintended-interface and unreachable-destination cases, but do not limit all effects to devices with competing routes. | Fix: Replace the impact rationale with 'Medium. The change is on by default from version 153, but users whose PAC scripts depend on local IP detection may notice different proxy behaviour when routing changes the address returned.'
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating conflicts with the standard's high category for changes to default behaviour. | Found: impact: "medium" impact: Medium. The change is on by default from version 153 Assessment scale: high: most users, or a change to default behaviour. | Fix: Set impact to "high" and replace the impact rationale with: "High. The change alters default behaviour from version 153; users whose PAC scripts depend on local IP detection may notice different proxy behaviour when routing changes the address returned."
 -->

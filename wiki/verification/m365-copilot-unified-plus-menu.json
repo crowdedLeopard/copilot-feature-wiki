@@ -2,39 +2,33 @@
   "slug": "m365-copilot-unified-plus-menu",
   "roadmapId": 552596,
   "title": "Microsoft Copilot Chat: one Plus menu (+) for content, tools, agents and grounding sources",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-11-28",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-11-28",
-    "reasons": [
-      "1 blocking finding (claim 30)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 60,
-    "confirmed": 57,
-    "unconfirmed": 2,
-    "contradicted": 1,
-    "blocker": 1,
-    "major": 2,
-    "minor": 0
+    "claims": 64,
+    "confirmed": 63,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 1
   },
-  "summary": "Hold: the web search row links to generic policy-creation instructions, not documentation of the named web search control. The roadmap facts and the Graph operations are supported, but the assurances that data reach is unchanged and that every action already existed go beyond the evidence.",
+  "summary": "The roadmap facts, licensing and documented agent and web search controls check out. The page should distinguish controls over using those capabilities from the unconfirmed details of which items the Plus menu displays.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Governance guidance",
+      "where": "title; summary; What's changing; Why it matters; rationale: impact",
       "type": "record",
-      "claim": "The unified Plus menu brings user actions together in the Copilot Chat input box.",
+      "claim": "The change brings user actions together under a Plus menu in the Copilot Chat input box.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We're simplifying the Input Box in Copilot Chat by bringing together various user actions under the Plus menu (+).",
@@ -43,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Risk assessment; Governance guidance",
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "record",
-      "claim": "The menu continues to let users add content to prompts.",
+      "claim": "The Plus menu continues to allow users to add content to prompts.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The unified Plus menu (+) will continue to allow users to add content to prompts",
@@ -54,9 +48,9 @@
     },
     {
       "n": 3,
-      "where": "title; summary; What's changing; Risk assessment; Governance guidance",
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "record",
-      "claim": "Users can access tools and agents through the menu.",
+      "claim": "The menu provides access to tools and agents.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "while also letting them access tools/agents",
@@ -65,9 +59,9 @@
     },
     {
       "n": 4,
-      "where": "title; summary; What's changing; Risk assessment; Governance guidance",
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "record",
-      "claim": "Users can manage data sources used to ground Copilot through the menu.",
+      "claim": "The menu lets users manage data sources used to ground Copilot.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "manage data sources used to ground Copilot.",
@@ -89,7 +83,7 @@
       "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -100,7 +94,7 @@
       "n": 7,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is February CY2026.",
+      "claim": "The roadmap target date is February CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"February CY2026\"",
@@ -120,20 +114,9 @@
     },
     {
       "n": 9,
-      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap lists Desktop and Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -141,10 +124,43 @@
       "fix": null
     },
     {
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "Desktop is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 11,
+      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "Web is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-04-22T23:30:25.",
+      "claim": "The roadmap record was modified at 2026-04-22T23:30:25.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-04-22T23:30:25\"",
@@ -152,95 +168,95 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 14,
       "where": "What's changing",
       "type": "absence",
       "claim": "Microsoft Learn does not yet describe the unified Plus menu.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Chat unified Plus menu 552596 default rollout menu items admin disable layout' and '\"Copilot Chat\" \"Plus menu\"'; opened current release notes and searched 552596, Plus menu and input box. No menu-specific documentation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: defaultState; What's changing; Why it matters",
-      "type": "default",
-      "claim": "Microsoft has not stated what the menu does on arrival if administrators take no action.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Chat unified Plus menu 552596 default rollout menu items admin disable layout' and '\"Copilot Chat\" \"Plus menu\" default items license'; read roadmap description, current release notes, Manage Copilot Chat and Copilot settings. No menu default found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft has not published the specific items listed in the menu.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Chat unified Plus menu 552596 default rollout menu items admin disable layout' and '\"Copilot Chat\" \"Plus menu\" default items license'; opened release notes and Manage Copilot Chat. Roadmap supplies action categories, not individual menu items.",
+      "quote": "Searched: Copilot Chat unified Plus menu 552596 prompt box grounding sources; opened Manage Copilot Chat, configure-copilot-admin-center and release-notes; searched release notes for Plus menu; no matching description.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether users can retain the earlier layout.",
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The menu's default state and what happens on arrival are not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Chat unified Plus menu 552596 default rollout menu items admin disable layout' and '\"Copilot Chat\" \"Plus\" \"admin\" layout menu'; opened Copilot settings, Manage Copilot Chat and release notes. No earlier-layout option found.",
+      "quote": "Searched: Microsoft Copilot Chat unified Plus menu on by default available rollout items keep earlier layout; read roadmap, Manage Copilot Chat and Copilot settings; no default for this menu.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "controls[0]; summary; What's changing; Governance controls",
+      "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "No admin UI or API control over the Plus menu layout is documented as of November 2026.",
+      "claim": "The exact menu items and grounding sources available through this menu are not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Chat unified Plus menu 552596 default rollout menu items admin disable layout' and '\"Copilot Chat\" \"Plus\" \"admin\" layout menu'; read Copilot settings and searched all Copilot TCM resource headings for Plus menu/input box. No layout control found.",
+      "quote": "Searched: Microsoft Copilot Chat unified Plus menu 552596 prompt box grounding sources web search agent access visibility; read Manage Copilot Chat and web search guidance; no exact unified-menu item list.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "Why it matters",
+      "where": "controls[0]; summary; What's changing; Governance controls; Open questions",
       "type": "absence",
-      "claim": "No source states that the agent, web search or upload settings change with this menu.",
+      "claim": "Microsoft documents no admin UI or API control specifically for the Plus menu layout.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Chat unified Plus menu web search agent access file upload controls change permissions'; read agent settings, web search controls, Copilot settings, TCM Copilot resources and roadmap. None describes changes to these policies caused by this menu.",
+      "quote": "Searched: Microsoft Graph Copilot Chat Plus menu layout settings resource PowerShell hide menu; read Copilot settings, Manage Copilot Chat and TCM Copilot resource headings; no Plus menu layout control.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "Risk assessment: Data exposure",
+      "where": "Why it matters; Open questions",
       "type": "absence",
-      "claim": "Microsoft documents no new data access specifically for the Plus menu.",
+      "claim": "Microsoft has not stated whether users can keep the earlier prompt box layout.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Chat unified Plus menu web search agent access file upload controls change permissions' and '\"Copilot Chat\" \"Plus menu\"'; read roadmap, release notes, web search and Copilot settings. No new menu-specific data access documented.",
+      "quote": "Searched: Microsoft Copilot Chat unified Plus menu on by default available rollout items keep earlier layout; read Manage Copilot Chat and Copilot settings; no earlier-layout option described.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap description names no new sign-in, permission or identity behavior.",
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft documents no new data access specifically for the Plus menu.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "We're simplifying the Input Box in Copilot Chat by bringing together various user actions under the Plus menu (+).",
+      "source": null,
+      "quote": "Searched: Copilot Chat unified Plus menu layout admin switch default rollout licensing price grounding data access file upload; read Manage Copilot Chat, web search guidance and release notes; no new data access attributed to this menu.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source says that agent, web search or upload settings change with this menu.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot Chat unified Plus menu 552596 prompt box grounding sources web search agent access visibility; read agent settings, web search and TCM Copilot resources; no menu-related change to those settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new sign-in, permission or identity behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The unified Plus menu (+) will continue to allow users to add content to prompts, while also letting them access tools/agents and manage data sources used to ground Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat.",
@@ -251,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Researcher has a Web search toggle in the input box.",
+      "claim": "Researcher has a Web search toggle accessible in the input box.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
       "quote": "Researcher has a Web search toggle accessible in the input box.",
@@ -262,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "controls[1].ui; Governance guidance; Governance controls table",
+      "n": 24,
+      "where": "controls[1].ui; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Agent and plugin user access is configured at Microsoft 365 admin center > Agents > Settings > User access.",
+      "claim": "Agent user access is managed in Microsoft 365 admin center > Agents > Settings > User access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access",
       "quote": "Select Agents > Settings > User access to manage your organization's agents and plugins.",
@@ -273,21 +289,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply an agent user-access baseline in applyOnce mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors\nAn active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
+      "n": 25,
       "where": "controls[1].note; Risk assessment; Governance guidance",
       "type": "default",
-      "claim": "All users is the default for agent and plugin User access.",
+      "claim": "All users is the default for agent and plugin user access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access",
       "quote": "All users - This option is the default. It means that all users in the organization can access agents and plugins, subject to the existing app policies and user assignments.",
@@ -295,18 +300,18 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[1].governs; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "n": 26,
+      "where": "controls[1].governs; Why it matters; Risk assessment; Cost and licensing; rationale: risk",
       "type": "applicability",
-      "claim": "User access governs which users or groups can use Copilot agents and plugins, including those reached through the menu.",
+      "claim": "User access controls which users or groups can use agents and plugins, including those accessed from Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access",
-      "quote": "Use User access to control how members of your organization access and install agents and plugins. Plugins include tools, MCP servers, connectors, skills, and other AI artifacts.",
+      "quote": "only the users or groups you select in this setting can use agents and plugins.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 27,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Plugins include tools, MCP servers, connectors and skills.",
@@ -317,10 +322,21 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 28,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply the agent user access setting with the noted applyOnce resource.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "controls[1].note; Governance controls",
       "type": "command",
-      "claim": "The TCM agent user-access resource type is microsoft.agent.useraccess.",
+      "claim": "The agent user access resource type is microsoft.agent.useraccess.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
       "quote": "\"resourceType\": \"microsoft.agent.useraccess\"",
@@ -328,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 30,
       "where": "controls[1].note; Governance controls",
       "type": "command",
-      "claim": "The userAssignmentCategory property accepts everyone or noOne for agent access.",
+      "claim": "The userAssignmentCategory property accepts everyone or noOne for agent user access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
       "quote": "userAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | everyone, noOne",
@@ -339,98 +355,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[1].note; Governance controls",
-      "type": "role",
-      "claim": "AI Administrator is the least-privileged signed-in user role for TCM remediation and applyOnce.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "AI Administrator is the least-privileged role for the signed-in user for remediation and applyOnce; don't assign that user-role requirement to the service principal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The linked Cloud Policy overview documents the route through Configure Settings to Allow web search in Copilot.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "On the Configure Settings page, select the policies that you want to include in the policy configuration. You can search for the policy by name, or you can create a custom filter.",
-      "severity": "blocker",
-      "fix": "The route is supported by the overview together with the already-cited web search page, but the overview does not document the named control. Set controls[2].ui.docs and the matching table link to https://learn.microsoft.com/copilot/plan/manage-public-web-access#controls-available-to-manage-web-search, which names Allow web search in Copilot and its Cloud Policy location. For the full route, use 'Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot'."
-    },
-    {
       "n": 31,
-      "where": "controls[2].governs and scope; Why it matters; Risk assessment; Governance guidance; rationale: risk",
-      "type": "applicability",
-      "claim": "Allow web search in Copilot controls web search for users or user groups in both Copilot and Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
-      "quote": "This policy allows IT admins to either turn on or turn off web search for users or user groups across the tenant they manage\nThis policy applies to both Microsoft Copilot and Microsoft Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply a web-search baseline in applyOnce mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors\nAn active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[2].note; Governance controls",
-      "type": "command",
-      "claim": "The TCM web-search resource type is microsoft.copilot.allowwebsearch.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "\"resourceType\": \"microsoft.copilot.allowwebsearch\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[2].note; Governance controls",
-      "type": "command",
-      "claim": "The allowwebsearch resource's value property accepts 0, 1 or 2.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "value | Write | String | Controls web search. 0 enables it in Microsoft 365 Copilot and Microsoft 365 Copilot Chat. 1 disables it in both. 2 disables it in Microsoft 365 Copilot Work mode while enabling it in Microsoft 365 Copilot Web mode and Microsoft 365 Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[2].note; Governance controls",
-      "type": "command",
-      "claim": "TCM supports Copilot OCPS settings only in tenant-level policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "The 20 Copilot resources are Office Cloud Policy Service (OCPS) settings. TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "A group-level policy configuring the target Copilot setting makes applyOnce fail for that resource.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "Before using TCM, ensure that the target setting isn't configured in any group-level policy in that admin center. If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
       "where": "controls[1].note; controls[2].note; Governance controls",
-      "type": "availability",
-      "claim": "The TCM resources used in the Graph rows are preview resources in Microsoft Graph beta.",
+      "type": "behaviour",
+      "claim": "The TCM Graph resources used in the rows are in preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "This article lists the Copilot resource types supported in preview for monitoring and snapshots through the Tenant Configuration Management (TCM) APIs in Microsoft Graph beta.",
@@ -438,21 +366,263 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 32,
       "where": "controls[1].note; controls[2].note; Governance controls",
       "type": "command",
       "claim": "Setting mode to applyOnce applies the desired-state baseline once.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "applies a desired-state baseline once in applyOnce mode.\nAn active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
+      "quote": "An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "AI Administrator is the least-privileged signed-in user role for these TCM applyOnce operations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "AI Administrator is the least-privileged role for the signed-in user for remediation and applyOnce; don't assign that user-role requirement to the service principal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The web search policy is reached through Microsoft 365 Apps admin center > Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Start with the basics page, enter a name (required) and a description (optional), then select Next.",
+      "severity": "minor",
+      "fix": "Include the omitted page heading: 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot'. Keep the web search docs link; the cited Cloud Policy source supplies the wizard route."
+    },
+    {
+      "n": 35,
+      "where": "controls[2].governs; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "Allow web search in Copilot is a Cloud Policy control for web search in both Copilot and Copilot Chat, targetable to users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access#controls-available-to-manage-web-search",
+      "quote": "This policy allows IT admins to either turn on or turn off web search for users or user groups across the tenant they manage",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply the web search setting with the noted applyOnce resource.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "The web search resource type is microsoft.copilot.allowwebsearch.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "\"resourceType\": \"microsoft.copilot.allowwebsearch\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "The web search resource's value property accepts 0, 1 or 2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "value | Write | String | Controls web search. 0 enables it in Microsoft 365 Copilot and Microsoft 365 Copilot Chat. 1 disables it in both. 2 disables it in Microsoft 365 Copilot Work mode while enabling it in Microsoft 365 Copilot Web mode and Microsoft 365 Copilot Chat.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "TCM supports the Copilot OCPS settings only in tenant-level policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "The 20 Copilot resources are Office Cloud Policy Service (OCPS) settings. TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "applyOnce fails for a Copilot resource if its setting is configured in a group-level policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "ensure that the target setting isn't configured in any group-level policy in that admin center. If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Web search sends generated search queries to the Bing search service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "Copilot generates a search query that it sends to the Bing search service asking for more information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling web search turns off the user's Web content toggle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "If the IT admin turns off web search, the Web content toggle is turned off",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Web content toggle appears dimmed when an administrator disables web search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "If the IT admin turns off web search, the Web content toggle is turned off and appears dimmed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Users cannot turn web search on with the toggle when the administrator disables it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "Users can't turn on the toggle to use web search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Users can turn web search off themselves when it is enabled by the administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "If the IT admin turns on web search for Microsoft Copilot users, those users still have the option to turn off web search by using the Web content toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Copilot requires a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Users need a Microsoft Copilot license and a qualifying prerequisite license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Copilot also requires a qualifying prerequisite licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Users need a Microsoft Copilot license and a qualifying prerequisite license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.model; Cost and licensing",
+      "type": "licensing",
+      "claim": "The menu is included as a prompt box option within the user's licensed Copilot Chat experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence or price for the Plus menu itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat Plus menu price license data sources rollout; read Microsoft Copilot requirements and licensing search results; no separate menu licence or price published.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter specifically for the Plus menu.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat Plus menu price license data sources rollout; read Copilot requirements and agent resource cost guidance; no meter for the menu itself, distinct from agent usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Allowing access to agents can increase costs in pay-as-you-go deployments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "In pay-as-you-go deployments, allowing access to agents can increase costs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing",
+      "type": "applicability",
+      "claim": "User access is an agent access setting rather than a spending limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "Controls which users or groups can use agents built by Microsoft and the organization, including plugins within agents. Some agents require additional permissions or licenses. In pay-as-you-go deployments, allowing access to agents can increase costs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Rollout",
+      "type": "behaviour",
+      "claim": "Microsoft introduces Copilot features gradually to a subset of tenant users before expanding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "AI Administrator is an appropriate role for managing Copilot settings in the Microsoft 365 admin center.",
+      "claim": "AI Administrator is an appropriate role for managing Copilot settings in Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
       "quote": "To manage Copilot settings in the Microsoft 365 admin center, use an appropriate admin role, such as AI Administrator.",
@@ -460,7 +630,7 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 56,
       "where": "Scope: Roles",
       "type": "role",
       "claim": "Office Apps Administrator is the recommended role for Cloud Policy.",
@@ -471,7 +641,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 57,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
       "claim": "Users require a work or school account in Microsoft Entra ID.",
@@ -482,109 +652,21 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Copilot requires a Microsoft Copilot license and a qualifying prerequisite license.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Users need a Microsoft Copilot license and a qualifying prerequisite license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "front matter: licensing.model; Cost and licensing",
-      "type": "licensing",
-      "claim": "The Plus menu is an included option inside the Copilot Chat experience under the product's existing entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "front matter: licensing.notes",
-      "type": "absence",
-      "claim": "No separate license specific to the Plus menu is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Chat Plus menu license pricing meter charge' and '\"Copilot Chat\" \"Plus menu\" default items license'; read Copilot requirements and licensing search excerpts. Product and agent entitlements are documented, but no menu-specific license was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate price, charge or meter specifically for the Plus menu.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Chat Plus menu license pricing meter charge'; opened Copilot requirements and pay-as-you-go meters and read agent billing search excerpts. Meters concern agent usage; no charge or meter for the menu itself was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "Allowing agent access can increase costs in pay-as-you-go deployments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "In pay-as-you-go deployments, allowing access to agents can increase costs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing: Meter",
+      "n": 58,
+      "where": "Governance controls: File upload",
       "type": "applicability",
-      "claim": "User access is an agent access setting rather than a spending limit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "Controls which users or groups can use agents built by Microsoft and the organization, including plugins within agents. Some agents require additional permissions or licenses. In pay-as-you-go deployments, allowing access to agents can increase costs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Scope: Rollout",
-      "type": "behaviour",
-      "claim": "Microsoft describes Copilot feature rollouts as gradually reaching a subset of tenant users before expanding.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Why it matters; Governance controls: File upload",
-      "type": "applicability",
-      "claim": "An OCPS setting exposed as microsoft.copilot.allowfileupload governs Copilot file uploads.",
+      "claim": "An OCPS setting exposed through TCM as microsoft.copilot.allowfileupload governs file uploads to Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "Controls whether users can upload files to Copilot.\n\"resourceType\": \"microsoft.copilot.allowfileupload\"",
+      "quote": "Controls whether users can upload files to Copilot. ... \"resourceType\": \"microsoft.copilot.allowfileupload\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 59,
       "where": "Governance controls: File upload",
       "type": "command",
-      "claim": "Value 0 permits file uploads in Microsoft 365 Copilot and Copilot Chat.",
+      "claim": "File upload value 0 allows uploads in both Copilot and Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "0 allows uploads in both Microsoft 365 Copilot and Microsoft 365 Copilot Chat.",
@@ -592,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 60,
       "where": "Governance controls: File upload",
       "type": "command",
-      "claim": "Value 1 prevents file uploads in both experiences.",
+      "claim": "File upload value 1 prevents uploads in both Copilot and Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "1 prevents uploads in both.",
@@ -603,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 61,
       "where": "Governance controls: File upload",
       "type": "command",
-      "claim": "Value 2 disables uploads in Web mode and Copilot Chat while permitting them in Work mode.",
+      "claim": "File upload value 2 disables uploads in Web mode and Copilot Chat while allowing them in Work mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "2 disables uploads in Microsoft 365 Copilot Web mode and Microsoft 365 Copilot Chat while allowing uploads in Microsoft 365 Copilot Work mode.",
@@ -614,43 +696,10 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Governance controls: Users keep their own switch",
-      "type": "behaviour",
-      "claim": "Users can turn off Web content when an administrator enables web search.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
-      "quote": "If the IT admin turns on web search for Microsoft Copilot users, those users still have the option to turn off web search by using the Web content toggle.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Risk assessment: Data exposure; Governance controls: Users keep their own switch",
-      "type": "behaviour",
-      "claim": "Disabling web search turns off and dims Web content, preventing users from enabling it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
-      "quote": "If the IT admin turns off web search, the Web content toggle is turned off and appears dimmed. Users can't turn on the toggle to use web search.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Copilot web search sends generated search queries to Bing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
-      "quote": "Based on these terms, Copilot generates a search query that it sends to the Bing search service asking for more information.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Governance controls: Blocking the Copilot app",
+      "n": 62,
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "Blocking the Copilot app through Integrated Apps blocks Copilot Chat rather than just the Plus menu.",
+      "claim": "Blocking the Copilot app through Integrated Apps blocks Copilot Chat, not just this menu.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
       "quote": "This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.",
@@ -658,43 +707,32 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Why it matters; rationale: risk",
+      "n": 63,
+      "where": "Governance controls: No switch for the menu itself",
       "type": "behaviour",
-      "claim": "The menu changes only where things are, not what Copilot Chat can reach.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Copilot Chat unified Plus menu web search agent access file upload controls change permissions'; read roadmap, release notes, Copilot settings and web search controls. These describe consolidation and general controls, not an assurance that data reach is unchanged.",
-      "severity": "major",
-      "fix": "Replace 'This is a change to where things are, not to what Copilot Chat can reach' with 'The roadmap describes bringing user actions together under one Plus menu (+).' In the risk rationale, replace 'not new data access' with 'Microsoft documents no new data access specifically for the menu'."
-    },
-    {
-      "n": 59,
-      "where": "Scope: Users; rationale: impact",
-      "type": "record",
-      "claim": "The change concerns the Copilot Chat input box used for entering prompts.",
+      "claim": "The Copilot settings page lists user access, data access, Copilot actions and other settings.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "We're simplifying the Input Box in Copilot Chat by bringing together various user actions under the Plus menu (+).",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Browse User access, Data access, Copilot actions, and Other settings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "n": 64,
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "All the menu actions, including tool access, agent access and grounding-source management, are existing actions.",
+      "claim": "The existing agent, web search and upload settings decide what users find behind the Plus menu.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: 'Copilot Chat unified Plus menu web search agent access file upload controls change permissions' and '\"Copilot Chat\" \"Plus menu\"'; read roadmap and release notes. The roadmap says content addition continues, but does not establish the history of every other action.",
+      "quote": "Searched: Microsoft Copilot Chat unified Plus menu 552596 prompt box grounding sources web search agent access visibility; read agent settings, web search guidance and TCM resources; they govern use, not documented menu-item rendering.",
       "severity": "major",
-      "fix": "In Why it matters, replace 'The roadmap says the menu continues the existing actions' with 'The roadmap says the menu continues to allow adding content and also provides access to tools, agents and grounding sources'. In Risk assessment and the risk rationale, remove 'existing' when it qualifies all the actions together."
+      "fix": "Replace the clause beginning 'so the settings' with: 'Microsoft documents existing controls over who can use agents and plugins, whether web search is allowed, and whether files can be uploaded.' These controls are supported by the cited agent settings, web search and TCM Copilot resource pages; do not assert which items they show or hide."
     }
   ],
   "precheck": {
-    "at": "2026-11-28T20:12:21.011Z",
+    "at": "2026-11-28T21:44:28.800Z",
     "summary": {
-      "links": 12,
+      "links": 13,
       "unreachable": 0,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 1,
@@ -754,12 +792,17 @@
         "status": 200
       },
       {
+        "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access",
+        "ok": true,
+        "status": 200
+      },
+      {
         "url": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
         "ok": true,
         "status": 200
       },
       {
-        "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access",
+        "url": "https://learn.microsoft.com/copilot/plan/manage-public-web-access#controls-available-to-manage-web-search",
         "ok": true,
         "status": 200
       }
@@ -791,18 +834,23 @@
         "index": 2,
         "side": "ui",
         "governs": "Whether Copilot and Copilot Chat can use web search",
-        "docs": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "docs": "https://learn.microsoft.com/copilot/plan/manage-public-web-access#controls-available-to-manage-web-search",
         "reachable": true,
         "segments": [
           "Customization",
           "Policy Management",
           "Create",
+          "Start with the basics",
           "Choose the scope",
           "Configure Settings",
           "Allow web search in Copilot"
         ],
         "missing": [
-          "Allow web search in Copilot"
+          "Customization",
+          "Policy Management",
+          "Start with the basics",
+          "Choose the scope",
+          "Configure Settings"
         ]
       },
       {
@@ -817,5 +865,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-11-28",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

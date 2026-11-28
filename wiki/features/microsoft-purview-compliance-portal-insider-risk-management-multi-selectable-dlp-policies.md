@@ -65,10 +65,10 @@ controls:
     scope: "other"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Insider Risk Management > Policies > Create policy > Policy template > category > Data leaks > Triggers for this policy > User matches a data loss prevention (DLP) policy triggering event > DLP policy dropdown list"
+      path: "Insider Risk Management > Policies > Create policy > Policy template > category > Data leaks > Content to prioritize > I don't want to specify priority content right now > Triggers for this policy"
       docs: "https://learn.microsoft.com/purview/insider-risk-management-configure"
     api: null
-    note: "Up to 20 DLP policies per Data leaks policy (policy templates page). Requires Insider Risk Management or Insider Risk Management Admins role group."
+    note: "Select User matches a data loss prevention (DLP) policy triggering event, then the DLP policy dropdown list. Up to 20 per Data leaks policy. Needs Insider Risk Management or Insider Risk Management Admins role group."
   - governs: "Whether a DLP rule's alerts reach Insider Risk Management (High report severity)"
     scope: "other"
     ui:
@@ -104,19 +104,23 @@ changes:
     note: "Corrected: the DLP severity row now links the page that documents the High severity setting; narrowed the data exposure statement; removed the policy health monitoring step and an unsupported line about users."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-28"
+    note: "Corrected: the DLP trigger path now includes the Content to prioritize step of the policy workflow; removed the checklist step on user-scope overlap, which had no control row."
+  - date: "2026-11-28"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-28"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 56
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "2cb90c97bf752b7fe6ba59f4a0099a12"
+  contradicted: 0
+  attempts: 0
+  hash: "6add4dd02003690eec9a7e945d8d76fb"
 ---
 
 ## What's changing
@@ -172,7 +176,6 @@ No source says existing policies change on arrival: the DLP triggering event is 
 
 ### Before rollout
 - List the DLP policies with rules set to *High* report severity and decide, with the DLP owner, which should trigger each Data leaks policy.
-- Check that the users in each candidate DLP rule overlap with the users in the insider risk policy, since only users in both are processed.
 - Drop candidates that apply exclusively to Endpoint DLP, Teams, Microsoft 365 Copilot, on-premises repositories or Power BI.
 - Confirm who holds the *Insider Risk Management* and *Insider Risk Management Admins* role groups in the Microsoft Purview portal.
 
@@ -190,7 +193,7 @@ No source says existing policies change on arrival: the DLP triggering event is 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which DLP policies act as the triggering event for a Data leaks insider risk policy</strong><br><small class="controls__note">Up to 20 DLP policies per Data leaks policy (policy templates page). Requires Insider Risk Management or Insider Risk Management Admins role group.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Policies › Create policy › Policy template › category › Data leaks › Triggers for this policy › User matches a data loss prevention (DLP) policy triggering event › DLP policy dropdown list <a href="https://learn.microsoft.com/purview/insider-risk-management-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which DLP policies act as the triggering event for a Data leaks insider risk policy</strong><br><small class="controls__note">Select User matches a data loss prevention (DLP) policy triggering event, then the DLP policy dropdown list. Up to 20 per Data leaks policy. Needs Insider Risk Management or Insider Risk Management Admins role group.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Policies › Create policy › Policy template › category › Data leaks › Content to prioritize › I don't want to specify priority content right now › Triggers for this policy <a href="https://learn.microsoft.com/purview/insider-risk-management-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether a DLP rule's alerts reach Insider Risk Management (High report severity)</strong><br><small class="controls__note">Insider Risk Management alerts aren't generated from rules set at Low or Medium. Low is the default. Security &amp; Compliance PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Policies › policy › Edit policy › Customize advanced DLP rules › rule › Incident reports › Use this severity level in admin alerts and reports <a href="https://learn.microsoft.com/purview/dlp-create-policy-cc-email" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-DlpComplianceRule -Identity &quot;&lt;rule name&gt;&quot; -ReportSeverityLevel High</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who can configure Insider Risk Management policies and settings</strong><br><small>Tenant</small><br><small class="controls__note">Insider Risk Management Admins role group also has Configure policies and settings. Permissions can take up to 30 minutes to apply.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and groups › Roles groups › Insider Risk Management › Edit › Choose users <a href="https://learn.microsoft.com/purview/insider-risk-management-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;Insider Risk Management&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -211,10 +214,8 @@ cost: Low. Insider Risk Management is listed as included in Microsoft 365 E5/A5/
 impact: Low. Insider Risk Management admins and analysts notice it; more users may be scored once more DLP policies feed a policy.
 -->
 
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].ui / admin-path: The printed creation route leads from the Data leaks template directly to Triggers for this policy and the DLP policy dropdown. | Found: On the Content to prioritize page ... I don't want to specify priority content right now. Select this option to skip the priority content detail pages in the workflow. ... If you select I want to prioritize content in the previous step, you see the detail pages | Fix: Insert the documented wizard branch before Triggers for this policy. Set the path to 'Insider Risk Management > Policies > Create policy > Policy template > category > Data leaks > Content to prioritize > I don't want to specify priority content right now > Triggers for this policy > User matches a data loss prevention (DLP) policy triggering event > DLP policy dropdown list', as documented at https://learn.microsoft.com/purview/insider-risk-management-configure. The omitted naming fields and user-scope selections are permitted omissions, but this content-prioritisation choice determines the subsequent wizard pages. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The user-scope overlap check in the checklist has a corresponding control row. | Found: Check that the users in each candidate DLP rule overlap with the users in the insider risk policy ... Table rows cover DLP trigger selection, report severity and role-group membership, not policy user scopes. | Fix: Remove the Before rollout checklist bullet beginning 'Check that the users in each candidate DLP rule overlap'. Keep the verified explanation of the intersection requirement in Why it matters; this correction does not require adding a control row.
+- [supported, minor] controls[0].ui / admin-path: The printed Insider Risk Management creation route reaches the Triggers for this policy page via the Data leaks template and the no-priority-content option. | Found: I don't want to specify priority content right now. Select this option to skip the priority content detail pages in the workflow. If you select the Data leaks or Data leaks by priority users templates, you see options on the Triggers for this policy page | Fix: Extend controls[0].ui.path and its rendered table entry to 'Insider Risk Management > Policies > Create policy > Policy template > category > Data leaks > Content to prioritize > I don't want to specify priority content right now > Triggers for this policy > User matches a data loss prevention (DLP) policy triggering event > DLP policy dropdown list', as documented at https://learn.microsoft.com/purview/insider-risk-management-configure. The omitted name fields and user/admin-unit scope choices are not blocking navigation errors. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
 -->
