@@ -37,6 +37,12 @@ sources:
   - title: "Microsoft Teams Shared Space licensing"
     url: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license"
     kind: "learn"
+  - title: "Microsoft Teams add-on licenses"
+    url: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing"
+    kind: "learn"
+  - title: "License requirements - Microsoft Places"
+    url: "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements"
+    kind: "learn"
   - title: "Desks"
     url: "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/desks"
     kind: "learn"
@@ -116,19 +122,23 @@ changes:
     note: "Corrected: the desk reservation restriction command now includes -AllBookInPolicy $false, without which other users' requests are still auto-approved; the licence purchase path is given in full."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-11-29"
+    note: "Corrected: a desk whose dock device already uses a Shared Space licence needs no extra Single Space licence, so the budgeting step and that open question were fixed; the Teams Premium transition sentence now follows Microsoft Places licensing."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 73
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "f094ea1786b467748e5d4863a9e7abbd"
+  contradicted: 0
+  attempts: 0
+  hash: "d88441ec5ec973335e12932952ac5912"
 ---
 
 ## What's changing
@@ -172,7 +182,7 @@ Where hubs are deployed, expect two support questions: why a desk shows **Reserv
 
 **No free desk licences from a hub.** A Shared Space licence bought for desks or BYOD rooms unlocks three extra $0 Single Space licences, but the page says that when the licence is used for a device it can't be used to acquire those extra licences.
 
-**The desk itself.** Microsoft Places says individual desk booking requires desks to be backed by a space licence. For a limited time, users with a Teams Premium licence can also book desks without a space licence. Microsoft has not said whether the hub's licence also counts as the desk's space licence (see Open questions).
+**The desk itself.** Microsoft Places says individual desk booking requires desks to be backed by a space licence. Microsoft Places says that, to ensure a smooth transition, customers with active Teams Premium subscriptions continue to enjoy premium features until renewal. Microsoft says no additional Teams Shared Space - Single Space licence is required when a Shared Space licence is already used for the bookable desk's dock device ([Microsoft Teams add-on licenses](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing)).
 
 **Indirect costs.** The hub hardware, installation, and admin time to set up desks in Places.
 
@@ -188,7 +198,7 @@ Where hubs are deployed, expect two support questions: why a desk shows **Reserv
 
 ### Before rollout
 - Decide with facilities which desks get hubs and whether visitor (guest) booking is acceptable at each, since no switch for guest booking is documented.
-- Budget one Teams Shared Space licence per hub, separate from any Shared Space or Single Space licences that back the desks.
+- Budget one Teams Shared Space licence per hub; Microsoft says no additional Teams Shared Space - Single Space licence is required for a bookable desk whose dock device already uses Shared Space.
 - Set each target desk's mode to Reservable or Drop-in in the Places management web app, or with `Set-PlaceV3 -Mode`.
 - Confirm with the vendor that the hub model is certified for Teams panels.
 
@@ -223,7 +233,6 @@ Where hubs are deployed, expect two support questions: why a desk shows **Reserv
 
 ## Open questions
 
-- Does a desk hub's Shared Space licence also count as the space licence for the desk it sits on, or does that desk need its own Shared Space or Single Space licence? Watch the Teams Shared Space licensing page.
 - Which account does the desk hub sign in with, and is the licence assigned to that account or to the desk's resource account? Watch the Teams panels deployment pages.
 - Will Microsoft add an admin setting to turn off **Reserve as guest**, and do booking restrictions (`BookInPolicy`) apply to guest reservations? Watch Message center and the desk hub support page.
 - Do hubs already in service get the guest booking experience automatically with a Teams panels app update, or only after an admin updates them? Watch the Teams devices release notes.
@@ -235,12 +244,8 @@ cost: Medium. Each desk hub needs its own Teams Shared Space licence, an add-on 
 impact: Low. Only people who sit at desks fitted with a Teams desk hub, and the facilities and Teams device admins who deploy them, notice the change.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: The desk itself; Open questions: first bullet / absence: Microsoft has not said whether licensing the desk hub also removes the need for a separate space licence for its desk. | Found: If a Microsoft Teams Shared Space license is already being used for a bookable desk's dock device or a BYOD room's Teams panel device, no additional Microsoft Teams Shared Space - Single Space license is required. | Fix: Replace 'Microsoft has not said whether the hub's licence also counts as the desk's space licence (see Open questions)' with 'Microsoft says no additional Teams Shared Space - Single Space licence is required when a Shared Space licence is already used for the bookable desk's dock device.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing and remove the first Open questions bullet. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing
-- [contradicted, blocker] Governance guidance: Before rollout / licensing: Administrators should budget a Shared Space licence per hub separately from licences backing those desks. | Found: If a Microsoft Teams Shared Space license is already being used for a bookable desk's dock device or a BYOD room's Teams panel device, no additional Microsoft Teams Shared Space - Single Space license is required. | Fix: Replace the budgeting bullet with 'Budget one Teams Shared Space licence per hub; Microsoft says no additional Teams Shared Space - Single Space licence is required for a bookable desk whose dock device already uses Shared Space.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is add-on. | Found: Microsoft Teams Shared Space is an add-on license for Teams that supports hybrid work by allowing organizations to designate devices as shared devices. | Fix: Add 'Microsoft Teams add-on licenses' at https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing to sources; it explicitly identifies Shared Space as an add-on and documents the desk-dock licensing exception. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing
-- [supported, minor] Cost and licensing: The desk itself / licensing: For a limited time, Teams Premium users can book desks without a space licence. | Found: For a limited time, users with a Teams Premium license can also book desks that aren't backed by a space license. | Fix: Replace the exception sentence with 'During the transition, customers with active Teams Premium subscriptions continue to enjoy individual desk booking until renewal.' Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements, which qualifies the less precise Desks page. | Source: https://learn.microsoft.com/microsoft-365/places/room-desk-booking/desks
+- [supported, minor] Cost and licensing: Price / admin-path: Purchase Shared Space through Microsoft 365 admin center > Billing > Purchase services > View products > Collaboration and communication > Microsoft Teams Shared Space > Details. | Found: go to Billing > Purchase services. Find the Purchase from Microsoft section, and select View products. Select the Collaboration and communication filter. In the product list, find Microsoft Teams Shared Space, and select Details. | Fix: Replace the purchase path with 'Microsoft 365 admin center > Billing > Purchase services > Purchase from Microsoft > View products > Collaboration and communication > Microsoft Teams Shared Space > Details' to include the documented section heading. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license
 -->

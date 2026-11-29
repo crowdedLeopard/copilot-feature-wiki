@@ -61,15 +61,17 @@ changes:
     note: "Corrected after the independent check: removed unsupported claims that nothing breaks, that data and permissions are unchanged, that the button is used daily and that nothing new acts on its own."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0

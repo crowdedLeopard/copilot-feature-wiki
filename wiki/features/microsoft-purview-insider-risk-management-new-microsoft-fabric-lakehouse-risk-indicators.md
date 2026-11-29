@@ -28,6 +28,9 @@ sources:
   - title: "Configure policy indicators in Insider Risk Management"
     url: "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators"
     kind: "learn"
+  - title: "Learn about Insider Risk Management policy templates"
+    url: "https://learn.microsoft.com/purview/insider-risk-management-policy-templates"
+    kind: "learn"
   - title: "Use Microsoft Purview to protect Microsoft Fabric"
     url: "https://learn.microsoft.com/fabric/governance/microsoft-purview-fabric"
     kind: "learn"
@@ -70,7 +73,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Settings > Account details"
+      path: "Settings > Account details > active Azure subscription > resource group"
       docs: "https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement"
     api: null
     note: "Start the enablement process, select an active Azure subscription, then select its resource group. Global Administrator only; the page is marked preview."
@@ -111,26 +114,30 @@ changes:
     note: "Corrected: IRM processing-unit billing now stated from the billing models page; removed unsupported 'do not block' and 'no change to lakehouse data' claims; extended the Fabric indicators path; trimmed checklist items without table rows."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 66 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-29"
+    note: "Corrected: removed the claims that turning the indicators on links an Azure subscription and that nothing is charged by default; extended the pay-as-you-go path; added the Users dashboard exception for triggering events; trimmed the impact rationale."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 63
-  unconfirmed: 3
+  claims: 72
+  confirmed: 72
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "b56ad876db6d1f30cb177c7e8aa6198f"
+  attempts: 0
+  hash: "6df206f9296c4a72f43d034a19c0cb6a"
 ---
 
 ## What's changing
 
 Microsoft Purview Insider Risk Management (IRM, the Purview solution that scores user activity for signs of data theft or leakage) can now use risk indicators based on what users do in Microsoft Fabric lakehouses, alongside the Power BI indicators it already had. The roadmap item states that organisations can use these indicators in data theft and data leaks policies.
 
-On Microsoft Learn, the lakehouse signals sit in the **Microsoft Fabric indicators** group of built-in policy indicators, which covers "Microsoft Fabric workloads such as Power BI and Lakehouse". The page's examples for lakehouses are downgrading or removing sensitivity labels of Lakehouse assets, and sharing Lakehouse data with people outside the organisation. As with other indicators, they add to a user's risk score and activate only after a triggering event occurs for that user.
+On Microsoft Learn, the lakehouse signals sit in the **Microsoft Fabric indicators** group of built-in policy indicators, which covers "Microsoft Fabric workloads such as Power BI and Lakehouse". The page's examples for lakehouses are downgrading or removing sensitivity labels of Lakehouse assets, and sharing Lakehouse data with people outside the organisation. As with other indicators, they add to a user's risk score and activate only after a triggering event occurs for that user. The policy templates page also says a user without a triggering event can be evaluated when manually added in the Users dashboard.
 
 The indicators do nothing on arrival: Learn states that all global indicators are disabled by default, and that using the Microsoft Fabric indicators requires pay-as-you-go billing to be enabled in the organisation.
 
@@ -140,7 +147,7 @@ The roadmap record lists the item as Launched, with a preview date of January CY
 
 The roadmap item describes Power BI as the Fabric workload IRM supported before this update. For organisations that already run IRM and keep sensitive data in Fabric lakehouses, these indicators add ready-made signals for label downgrades and external sharing of lakehouse data, without building custom detections.
 
-The decision is mainly a budget and privacy one. Turning the indicators on links Purview to an Azure subscription (if it is not already) and adds Fabric activity processing to a consumption meter. Because the indicators are off by default, nothing is scored or charged if nobody acts.
+The decision is mainly a budget and privacy one. Using the indicators requires Purview pay-as-you-go billing linked to an active Azure subscription and adds Fabric activity processing to a consumption meter. Learn states that all global indicators are disabled by default and must be selected to configure an Insider Risk Management policy.
 
 ## Risk assessment
 
@@ -199,7 +206,7 @@ The billing models page defines an IRM processing unit as the compute required t
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether the Microsoft Fabric indicators, including lakehouse activity, are available to Insider Risk Management policies</strong><br><small>Tenant</small><br><small class="controls__note">Select the indicators in the Microsoft Fabric indicators section. Needs pay-as-you-go billing. Applies to all IRM policies.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Settings › Policy indicators › Built-in Indicators › Microsoft Fabric indicators <a href="https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Enabling Purview pay-as-you-go billing that the Fabric indicators need</strong><br><small>Tenant</small><br><small class="controls__note">Start the enablement process, select an active Azure subscription, then select its resource group. Global Administrator only; the page is marked preview.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Account details <a href="https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Enabling Purview pay-as-you-go billing that the Fabric indicators need</strong><br><small>Tenant</small><br><small class="controls__note">Start the enablement process, select an active Azure subscription, then select its resource group. Global Administrator only; the page is marked preview.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Account details › active Azure subscription › resource group <a href="https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Pay-as-you-go processing used by Insider Risk Management indicators</strong><br><small>Tenant</small><br><small class="controls__note">A usage report by data source category and indicator; it does not cap or stop processing.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Reports › Pay-as-you-go <a href="https://learn.microsoft.com/purview/insider-risk-management-reports" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Pausing Insider Risk Management pay-as-you-go processing in the Usage center</strong><br><small>Tenant</small><br><small class="controls__note">The Usage center pauses some Purview pay-as-you-go features but lists Insider Risk Management as not pausable.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who can configure Insider Risk Management policies and settings</strong><br><small>Tenant</small><br><small class="controls__note">Covers IRM in general. The Insider Risk Management Admins role group also configures policies and settings.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and groups › Roles groups › Insider Risk Management › Edit › Choose users <a href="https://learn.microsoft.com/purview/insider-risk-management-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;Insider Risk Management&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -220,16 +227,12 @@ The billing models page defines an IRM processing unit as the compute required t
 <!-- rationale
 risk: Low. Microsoft Learn states that all global indicators are disabled by default, so no lakehouse activity is scored until an administrator selects the Fabric indicators and enables pay-as-you-go billing.
 cost: Variable. The Fabric indicators need Purview pay-as-you-go billing, which charges Insider Risk Management activity in data security processing units on a monthly Azure bill.
-impact: Low. Insider Risk Management administrators and analysts work with the indicators; nothing changes for Fabric users' day-to-day work.
+impact: Low. Insider Risk Management administrators and analysts work with the indicators.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Turning the indicators on links Purview to an Azure subscription if it is not already linked. | Found: Searched: 'Microsoft Purview Microsoft 365 tenant billing subscription association REST API enable pay as you go'; opened Configure policy indicators, billing models, and Enable Microsoft Purview pay-as-you-go features for new customers. They require separate billing enablement, not automatic linkin | Fix: Replace 'Turning the indicators on links Purview to an Azure subscription (if it is not already) and adds Fabric activity processing to a consumption meter' with 'Using the indicators requires Purview pay-as-you-go billing linked to an active Azure subscription and adds Fabric activity processing to a consumption meter.'
-- [unsupported, blocker] Why it matters / cost: Because the indicators are off by default, nothing is charged if nobody acts. | Found: Searched: 'Microsoft Fabric lakehouse Insider Risk Management disabled indicators no charges processing billing'; opened Configure policy indicators and Learn about Microsoft Purview billing models. The explicit no-cost statement found concerns deselected generative AI apps, not lakehouse indicators | Fix: Replace 'Because the indicators are off by default, nothing is scored or charged if nobody acts' with 'Learn states that all global indicators are disabled by default and must be selected to configure an Insider Risk Management policy.' Do not guarantee zero charges from that default statement.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: Policy indicators activate only after a triggering event occurs for a user. | Found: The policy indicators activate only after a triggering event occurs for a user. | Fix: Keep the attribution to the policy indicators page, but add: 'The policy templates page also says a user without a triggering event can be evaluated when manually added in the Users dashboard.' Cite https://learn.microsoft.com/purview/insider-risk-management-policy-templates#policy-template-prerequisites-and-triggering-events, which states that exception. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
-- [supported, minor] controls[1].ui; Governance guidance: Before rollout; Governance controls table / admin-path: The Purview pay-as-you-go enablement process can be started through Settings > Account details. | Found: Select Get Started in the ribbon menu to start the process. This can also be done from Settings > Account details. ... Select your active Azure subscription from the list. ... Select the resource group. | Fix: The path stops on the right page but before the subscription association. Extend controls[1].ui.path to 'Settings > Account details > active Azure subscription > resource group', using the subscription and resource group as administrator-selected items; retain the existing procedure note and preview qualifier. | Source: https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement
-- [unsupported, minor] rationale: impact / behaviour: Nothing changes for Fabric users' day-to-day work. | Found: Searched: 'Microsoft Fabric lakehouse Insider Risk Management indicators triggering events Data leaks policies activities unchanged'; opened Use Microsoft Purview to protect Microsoft Fabric and Configure policy indicators. Neither states that enabling the indicators leaves all user experience uncha | Fix: Remove 'nothing changes for Fabric users' day-to-day work' from the impact rationale. Retain 'Low. Insider Risk Management administrators and analysts work with the indicators.'
+- [supported, minor] controls[3].note; Cost and licensing; Governance guidance; Governance controls; Open questions / behaviour: The Usage center lists Insider Risk Management as not pausable. | Found: The Microsoft Purview Usage center feature is in preview. ... | Feature name | Pausable | Detailed report available | ... | Insider Risk Management | No | Yes | | Fix: Change the first prose statement to 'The Purview Usage center (preview) lists Insider Risk Management as not pausable.' Add '(preview)' after 'Usage center' in controls[3].note. | Source: https://learn.microsoft.com/purview/purview-billing-usage
+- [supported, minor] Governance guidance: Before rollout, Azure subscription bullet / admin-path: The checklist points to Settings > Account details to link the billing subscription. | Found: This can also be done from Settings > Account details. ... Select your active Azure subscription from the list. ... Select the resource group. | Fix: Replace 'link it under Settings > Account details' with 'link it in the Microsoft Purview portal under Settings > Account details > active Azure subscription > resource group', matching controls[1].ui. | Source: https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement
 -->

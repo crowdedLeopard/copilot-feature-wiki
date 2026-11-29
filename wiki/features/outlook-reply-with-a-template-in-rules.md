@@ -81,10 +81,12 @@ changes:
     note: "Correction: removed the sender-identity claim, added the secondary-account licensing qualification and Business Basic web access, and described the Inbox Rules setting as an existing lever, not the only one."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"

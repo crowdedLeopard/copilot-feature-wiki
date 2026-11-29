@@ -15,10 +15,10 @@ risk: "low"
 cost: "low"
 impact: "medium"
 defaultState: "on"
-action: "review"
+action: "prepare"
 licensing:
   model: "mixed"
-  notes: "Per Microsoft's connector prerequisites, synced connectors serve Microsoft Search with any Microsoft 365 plan, and Copilot grounding with the Microsoft 365 Copilot add-on or Microsoft 365 E7; Copilot Studio licences and pay-as-you-go cover agents only. Nothing specific to this change is published."
+  notes: "Per Microsoft's connector prerequisites, synced connectors serve Microsoft Search with any Microsoft 365 plan, and Copilot grounding with the Microsoft 365 Copilot add-on or Microsoft 365 E7; Microsoft 365 with a Copilot Studio licence, or Microsoft 365 Copilot pay-as-you-go, supports Microsoft Search and agents, but not Copilot grounding. Nothing specific to this change is published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["copilot-connectors","servicenow","m365-copilot","m365-admin-center","admin-controls"]
 sources:
@@ -61,7 +61,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Connectors > Connectors > Gallery > ServiceNow Tickets > Users > Access permissions"
+      path: "Copilot > Connectors > Connectors > Gallery > ServiceNow Tickets > Users > Access permissions > Only people with access to this data source > table > Add rule"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-tickets-deployment"
     api: null
     note: "Set when creating the connection: select Only people with access to this data source and add at least one rule per indexed table. Everyone isn't supported."
@@ -74,19 +74,23 @@ changes:
     note: "New briefing: ServiceNow Tickets connector ingests inactive tickets by default; Learn gives two different default query filters, and existing connections are edited in place."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 62 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected: Copilot Studio and pay-as-you-go licences support Microsoft Search and agents but not grounding; newly indexed tickets described as inactive; authentication and connector-action statements narrowed; action set to prepare; access-rule path completed."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 75 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 55
-  unconfirmed: 2
-  contradicted: 5
-  attempts: 1
-  hash: "76168c8cce54412a408db6ca95fdf611"
+  claims: 75
+  confirmed: 73
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 2
+  hash: "ba2fd3781d10530ef5ef38033a368ac0"
 ---
 
 ## What's changing
@@ -101,21 +105,21 @@ The roadmap record gives the status as Launched, with a preview target of Decemb
 
 ## Why it matters
 
-Before this change, a ticket that was closed in ServiceNow could keep appearing in Copilot with an out-of-date status, because inactive tickets were not ingested; Microsoft's release notes give that as the reason for the change. For a service desk that encourages people to ask Copilot "what is the status of my ticket", a stale open status generates repeat contacts.
+Before this change, a ticket that became inactive in ServiceNow could keep appearing in Copilot with an out-of-date status, because inactive tickets were not ingested; Microsoft's release notes give that as the reason for the change. For a service desk that encourages people to ask Copilot "what is the status of my ticket", a stale open status generates repeat contacts.
 
-On arrival, the record says the new default ingests both active and inactive tickets. Existing connections are the decision point: Microsoft's release notes ask admins to review the query filter on existing ServiceNow Tickets connections and update it to include inactive tickets if needed. Including them adds closed and resolved tickets to the index, which improves status answers and also puts more historical ticket text (descriptions, resolution notes) in front of users who pass the connection's access rules.
+On arrival, the record says the new default ingests both active and inactive tickets. Existing connections are the decision point: Microsoft's release notes ask admins to review the query filter on existing ServiceNow Tickets connections and update it to include inactive tickets if needed. Including them adds inactive tickets to the index, which improves status answers and also puts more historical ticket text (descriptions, resolution notes) in front of users who pass the connection's access rules.
 
 ## Risk assessment
 
 **Data exposure**
-- Including inactive tickets indexes closed and resolved records, with properties such as **CompletedWork** (resolution notes) and **Description**. Who can see them is decided by the connection's access rules on the **Users** tab, set per table by user fields (Assigned to, Opened by, Closed by) or ServiceNow roles; check those rules before widening the filter.
+- Including inactive tickets adds inactive records to the index, with properties such as **CompletedWork** (resolution notes) and **Description**. Who can see them is decided by the connection's access rules on the **Users** tab, set per table by user fields (Assigned to, Opened by, Closed by) or ServiceNow roles; check those rules before widening the filter.
 - Microsoft's deployment page says the **Everyone** option isn't supported for this connector and the overview says it doesn't process any permissions; a test connection left on Everyone would expose the wider ticket set to all users.
 
 **Security & identity**
-- No change to authentication: the connection keeps its ServiceNow service account or OAuth/OIDC credentials. Learn notes that incremental crawls don't update permissions or group memberships; only full crawls do, so access changes in ServiceNow reach the index on the next full crawl (daily by default).
+- The connector supports ServiceNow service-account authentication and OAuth/OIDC authentication. Learn notes that incremental crawls don't update permissions or group memberships; only full crawls do, so access changes in ServiceNow reach the index on the next full crawl (daily by default).
 
 **Autonomy & actions**
-- No change: the connector reads and indexes tickets; it does not act in ServiceNow.
+- The connector reads and indexes ticket content for search and Copilot.
 
 **Change & support**
 - Microsoft's manage page says editing a connection might trigger a full crawl. Schedule query string edits on large ServiceNow instances outside busy periods.
@@ -125,7 +129,7 @@ On arrival, the record says the new default ingests both active and inactive tic
 
 Microsoft's connector prerequisites page states: "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses." ServiceNow is named there as a prebuilt synced connector.
 
-The same page's licensing table sets which experiences each licence supports for synced connectors: Microsoft 365 (any plan) supports Microsoft Search only; Microsoft 365 with the Microsoft 365 Copilot add-on, or Microsoft 365 E7, supports Microsoft Search and Copilot grounding and agents; Microsoft 365 with a Copilot Studio licence, or Microsoft 365 Copilot pay-as-you-go, supports agents only, with no Copilot grounding. It adds that with Microsoft 365 Copilot licences, connector grounding in Copilot is included and no extra charges apply, and points to Copilot Studio's billing rates page for usage billing rates.
+The same page's licensing table sets which experiences each licence supports for synced connectors: Microsoft 365 (any plan) supports Microsoft Search only; Microsoft 365 with the Microsoft 365 Copilot add-on, or Microsoft 365 E7, supports Microsoft Search and Copilot grounding and agents; Microsoft 365 with a Copilot Studio licence, or Microsoft 365 Copilot pay-as-you-go, supports Microsoft Search and agents, but not Copilot grounding. It adds that with Microsoft 365 Copilot licences, connector grounding in Copilot is included and no extra charges apply, and points to Copilot Studio's billing rates page for usage billing rates.
 
 Indirect costs: admin time to review filters and access rules, and a possible full crawl after an edit. Copilot Studio's comparison of knowledge sources notes that an indexing quota applies to ingested items, so adding inactive tickets adds to what the connection ingests. Microsoft publishes no licence or price specific to this change.
 
@@ -143,7 +147,7 @@ Indirect costs: admin time to review filters and access rules, and a possible fu
 
 ### Before rollout
 - List existing ServiceNow Tickets connections under Copilot > Connectors > Your Connections and record each connection's current query string.
-- Check each connection's access rules on the Users tab, per indexed table, so that closed tickets will only reach the users who should see them.
+- Check each connection's access rules on the Users tab, per indexed table, so that inactive tickets will only reach the users who should see them.
 - Decide with the ServiceNow owner whether closed and resolved tickets should be searchable, and for how far back.
 
 ### At rollout
@@ -152,9 +156,7 @@ Indirect costs: admin time to review filters and access rules, and a possible fu
 - Tell service desk staff and requesters that ticket status in Copilot answers now follows ServiceNow more closely.
 
 ### After rollout
-- Watch the connection state on the Your Connections tab return to Ready after any full crawl an edit triggers.
 - Spot-check a recently closed ticket in Copilot to confirm its status matches ServiceNow.
-- Review service health for permanent crawl failure notifications for the connection.
 
 ## Governance controls
 
@@ -164,7 +166,7 @@ Indirect costs: admin time to review filters and access rules, and a possible fu
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which ServiceNow tickets an existing connection indexes (query string), including inactive tickets</strong><br><small>Tenant</small><br><small class="controls__note">AI administrator role. The manage page lists Query string (ServiceNow) as editable on a published connection; editing might trigger a full crawl.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connection › Edit connection <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users can see indexed ServiceNow tickets, by table, user field or ServiceNow role</strong><br><small>Tenant</small><br><small class="controls__note">Set when creating the connection: select Only people with access to this data source and add at least one rule per indexed table. Everyone isn't supported.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Connectors › Gallery › ServiceNow Tickets › Users › Access permissions <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-tickets-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users can see indexed ServiceNow tickets, by table, user field or ServiceNow role</strong><br><small>Tenant</small><br><small class="controls__note">Set when creating the connection: select Only people with access to this data source and add at least one rule per indexed table. Everyone isn't supported.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Connectors › Gallery › ServiceNow Tickets › Users › Access permissions › Only people with access to this data source › table › Add rule <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-tickets-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -178,7 +180,7 @@ Both controls need the AI administrator role; setting up the ServiceNow side als
 - Does Microsoft plan an API to set a Microsoft-built connector's query string? Watch the Microsoft Graph external connections reference.
 
 <!-- rationale
-risk: Low. More tickets (closed and resolved ones) reach the index, but they stay behind the connection's existing ServiceNow-based access rules; nothing new is exposed beyond the connector's own permission model.
+risk: Low. More tickets (inactive ones) reach the index, but they stay behind the connection's existing ServiceNow-based access rules; nothing new is exposed beyond the connector's own permission model.
 cost: Low. Microsoft says indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences, and Copilot grounding is included with Microsoft 365 Copilot licences; the cost is admin time to review filters.
 impact: Medium. People who ask Copilot about ServiceNow tickets, mostly IT support staff and requesters checking their own tickets, see more up-to-date status; others notice nothing.
 -->
@@ -186,13 +188,8 @@ impact: Medium. People who ask Copilot about ServiceNow tickets, mostly IT suppo
 <!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: Including inactive tickets specifically adds closed and resolved records. | Found: Searched: ServiceNow Tickets Copilot connector inactive closed resolved; ServiceNow resolved inactive Microsoft connector. Opened release-notes, deployment and overview; these say active/inactive and list lifecycle states, but do not equate inactive with closed and resolved. | Fix: Replace 'closed and resolved' with 'inactive' in factual descriptions of the newly indexed records and the risk rationale; retain questions and advice about which ticket history the organisation wants.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: This change leaves authentication unchanged and preserves the connection's credentials. | Found: Searched: ServiceNow Tickets authentication inactive tickets change; inactive closed resolved authentication existing connection. Opened deployment, admin-setup and release-notes; authentication methods are documented, but preservation across this change is not stated. | Fix: Replace 'No change to authentication: the connection keeps its ServiceNow service account or OAuth/OIDC credentials.' with 'The connector supports ServiceNow service-account authentication and OAuth/OIDC authentication.'
-- [contradicted, blocker] Risk assessment: Autonomy & actions / behaviour: The connector does not act in ServiceNow. | Found: The account needs to write token and other authentication-related information into some tables. Because tokens are refreshed on a regular basis, this account can't be made read-only after initial authentication. | Fix: Replace the bullet with 'The connector reads and indexes ticket content for search and Copilot.' This removes the unqualified no-actions claim without implying that the service account can be made read-only. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-tickets-admin-setup
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Microsoft 365 with a Copilot Studio licence supports agents only. | Found: License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors. Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌ | Fix: In licensing.notes and Cost and licensing, say 'Microsoft 365 with a Copilot Studio licence supports Microsoft Search and agents, but not Copilot grounding.' The table's 'Agents only' qualifies the grounding-and-agents column, not Microsoft Search. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Microsoft 365 Copilot pay-as-you-go supports agents only. | Found: License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors. Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌ | Fix: In licensing.notes and Cost and licensing, say 'Microsoft 365 Copilot pay-as-you-go supports Microsoft Search and agents, but not Copilot grounding.' | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites
+- [unsupported, blocker] controls[0].ui; Governance controls table; Governance guidance: At rollout / admin-path: The query-filter editing route is Copilot > Connectors > Your Connections > connection > Edit connection. | Found: Searched: 'Copilot connectors Edit connection' and 'connectors Edit connection query Copilot'; opened manage-connector, view-details and deployment-overview. The connection-pane route is stated, but the Edit connection button is not. | Fix: Shorten controls[0].ui.path and its rendered table path to 'Copilot > Connectors > Your Connections > connection'. Keep the note that Query string (ServiceNow) is editable on a published connection. In Governance guidance replace 'using Edit connection' with 'as supported for published connections'; no read Microsoft text establishes that button label.
+- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: After selecting ServiceNow Tickets in the gallery, the route proceeds directly to Users and Access permissions. | Found: On the connector page in the admin center, select Custom setup. This option includes three tabs: Users, Content, Sync. | Fix: Replace controls[1].ui.path and its rendered table path with 'Copilot > Connectors > Connectors > Gallery > ServiceNow Tickets > Custom setup > Users > Access permissions > Only people with access to this data source > table > Add rule'. Add https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview to sources for the Custom setup step; keep the deployment URL as the control's docs. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; rendered controls table / admin-path: Microsoft 365 admin center > Copilot > Connectors > Connectors > Gallery > ServiceNow Tickets > Users > Access permissions reaches per-table ticket access configuration. | Found: Choose Copilot > Connectors. Go to the Connectors tab ... choose Gallery ... choose ServiceNow Tickets. Under Access permissions, select Only people with access to this data source ... for each table ... select Add rule. | Fix: Complete the path as 'Copilot > Connectors > Connectors > Gallery > ServiceNow Tickets > Users > Access permissions > Only people with access to this data source > table > Add rule'. The printed steps are correct but stop before the permission option and rule control. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-tickets-deployment
-- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist's connection-state and service-health monitoring controls have no corresponding rows. | Found: Watch the connection state ... return to Ready ... Review service health for permanent crawl failure notifications ... Controls rows: query string; which users can see indexed tickets. | Fix: Remove the checklist bullets beginning 'Watch the connection state' and 'Review service health': neither monitoring control has a table row. Do not add rows as part of this correction.
-- [contradicted, minor] front matter: action / consistency: The review action rating treats this automatically arriving change as optional. | Found: action: review; defaultState: on; 'By default ... now ingest both active and inactive tickets.' The scale reserves review for an optional capability changing nothing until chosen; automatic low-risk changes needing communication are prepare. | Fix: Set action to 'prepare': the changed default arrives automatically and the briefing calls for filter review and communication, while low risk and low cost do not satisfy the act-now threshold.
+- [supported, minor] Risk assessment: Data exposure / applicability: An Everyone connection grants access to the indexed tickets to all users in the organization. | Found: Visible to everyone: The connector grants access to all users in the organization. | Fix: Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions for the statement that Everyone grants access to all users in the organization. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions
 -->

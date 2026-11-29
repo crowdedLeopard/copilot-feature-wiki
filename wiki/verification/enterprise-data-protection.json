@@ -1,0 +1,1004 @@
+{
+  "slug": "enterprise-data-protection",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "Enterprise data protection: which Copilot prompts and responses do Microsoft's enterprise terms cover?",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "6 blocking findings (claims 30, 34, 52, 53, 55, 73)"
+    ]
+  },
+  "counts": {
+    "claims": 76,
+    "confirmed": 68,
+    "unconfirmed": 4,
+    "contradicted": 4,
+    "blocker": 6,
+    "major": 1,
+    "minor": 5
+  },
+  "summary": "Hold: the page incorrectly treats ordinary Anthropic subprocessor use as outside enterprise data protection, although Microsoft explicitly covers it under EDP while excluding it from regional processing commitments. The web-search control links to a page that does not document the setting itself, and the blanket claim that no web-search automation is documented overlooks Microsoft's tenant-level Graph preview.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "EDP names controls and commitments under the DPA and Product Terms covering Copilot and Copilot Chat customer data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "Enterprise data protection refers to controls and commitments, under the Data Protection Addendum (DPA) and the Product Terms, that apply to customer data for users of Microsoft Copilot and Copilot Chat",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Microsoft acts as a data processor for the customer data covered by EDP.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "with Microsoft acting as a data processor.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What it is; Why it matters",
+      "type": "behaviour",
+      "claim": "EDP protects prompts and responses with the same contractual terms as Exchange email and SharePoint files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "With EDP, prompts and responses are protected by the same contractual terms and commitments widely trusted by our customers for their emails in Exchange and their files in SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What it is; Governance controls",
+      "type": "absence",
+      "claim": "EDP itself has no on/off setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: enterprise data protection Copilot disable turn off separate meter price; enterprise data protection not a setting. Opened Learn enterprise-data-protection, privacy-and-protections and Copilot settings search excerpts; no EDP switch found. Windows WIP CSP results concern a different mechanism.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What it is: What the commitment contains",
+      "type": "behaviour",
+      "claim": "Microsoft presents the EDP commitment under five headings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "We secure your data: ... Your data is private: ... Your access controls and policies apply to Copilot: ... You're protected against AI security and copyright risks: ... Your data isn't used to train foundation models:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What it is: Security row",
+      "type": "behaviour",
+      "claim": "EDP includes encryption at rest.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "We help protect your data with encryption at rest and in transit",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What it is: Security row",
+      "type": "behaviour",
+      "claim": "EDP includes encryption in transit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "We help protect your data with encryption at rest and in transit",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What it is: Security row",
+      "type": "behaviour",
+      "claim": "EDP includes physical security controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "rigorous physical security controls",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What it is: Security row",
+      "type": "behaviour",
+      "claim": "EDP includes isolation between tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "data isolation between tenants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What it is: Privacy row",
+      "type": "behaviour",
+      "claim": "Microsoft commits to using covered data only as the customer instructs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "We won't use your data except as you instruct.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What it is: Privacy row",
+      "type": "behaviour",
+      "claim": "EDP privacy commitments include support for GDPR.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "Our commitments to privacy include support for the General Data Protection Regulation (GDPR)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What it is: Privacy row",
+      "type": "behaviour",
+      "claim": "EDP privacy commitments include the EU Data Boundary, subject to the exclusions described later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "Our commitments to privacy include support for ... the EU Data Boundary",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What it is: Privacy row",
+      "type": "behaviour",
+      "claim": "EDP privacy commitments include ISO/IEC 27018.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "ISO/IEC 27018, and our Data Protection Addendum.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What it is: Your controls apply row",
+      "type": "applicability",
+      "claim": "Copilot respects the customer's identity model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "Copilot respects your identity model and permissions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What it is: Your controls apply row; Why it matters",
+      "type": "applicability",
+      "claim": "Copilot respects existing permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "Copilot respects your identity model and permissions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What it is: Your controls apply row",
+      "type": "applicability",
+      "claim": "Microsoft's EDP overview says Copilot inherits sensitivity labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "inherits your sensitivity labels",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What it is: Your controls apply row; Governance controls; What to check",
+      "type": "applicability",
+      "claim": "Copilot applies retention policies to interactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "applies your retention policies",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What it is: Your controls apply row; Governance controls; What to check",
+      "type": "applicability",
+      "claim": "Copilot supports auditing of interactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "supports audit of interactions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What it is: Your controls apply row",
+      "type": "applicability",
+      "claim": "Copilot follows administrative settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "follows your administrative settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What it is: AI risks row",
+      "type": "behaviour",
+      "claim": "EDP includes safeguards against harmful content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "We help safeguard against AI-focused risks such as harmful content and prompt injections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What it is: AI risks row",
+      "type": "behaviour",
+      "claim": "EDP includes safeguards against prompt injection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "We help safeguard against AI-focused risks such as harmful content and prompt injections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What it is: AI risks row",
+      "type": "behaviour",
+      "claim": "Microsoft provides protected material detection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "For content copyright concerns, we provide protected material detection and our Customer Copyright Commitment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What it is: AI risks row",
+      "type": "behaviour",
+      "claim": "Microsoft provides the Customer Copyright Commitment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "For content copyright concerns, we provide protected material detection and our Customer Copyright Commitment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What it is: Training row",
+      "type": "behaviour",
+      "claim": "Prompts, responses and data accessed through Microsoft Graph are not used to train foundation models.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "the prompts, responses, and data accessed through Microsoft Graph aren't used to train foundation models.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What it is: Who it covers; Risks and limits; What to check",
+      "type": "applicability",
+      "claim": "Copilot Chat users signing in with Microsoft Entra work or school accounts are covered by EDP.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "Users signing in with a Microsoft Entra work or school account to Microsoft Copilot Chat are covered by the enterprise data protection commitment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What it is: Who it covers",
+      "type": "licensing",
+      "claim": "Copilot Chat (Basic), Microsoft 365 Copilot (Basic) and Microsoft 365 Copilot (Premium) have EDP with Entra sign-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic), Microsoft 365 Copilot (Basic), and Microsoft 365 Copilot (Premium) are protected by Enterprise Data Protection (EDP) when you sign in with Microsoft Entra accounts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What it is: Who it covers; What to check",
+      "type": "behaviour",
+      "claim": "Copilot Chat indicates EDP with a green shield at the top of its interface next to New Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "Copilot Chat makes it clear that enterprise data protection is applied by featuring a green shield along the top of the user interface next to the New Chat button.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What it is: Who it covers; Why it matters",
+      "type": "behaviour",
+      "claim": "Before returning a Copilot Chat response, prompts and responses are logged and stored in Exchange for auditing and eDiscovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "Before sending the response back to the user, both the prompt and response are logged and stored in Exchange for auditing/eDiscovery (Microsoft 365 tenant).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What it is: Who it covers",
+      "type": "behaviour",
+      "claim": "Files uploaded to Copilot Chat are stored in the user's OneDrive for Business as part of EDP.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "Uploaded files are stored in a user's OneDrive for Business as part of enterprise data protection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "summary; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "Anthropic models are a flow outside EDP's terms, governed by the subprocessor control.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "Unless models are labeled \"Anthropic models with Data Retention,\" the Microsoft Product Terms and Microsoft Data Protection Addendum (DPA) apply ... Such use is also covered under our Enterprise Data Protection.",
+      "severity": "blocker",
+      "fix": "Replace the summary's examples with 'web queries and agents with their own terms; Anthropic subprocessor models remain under EDP but are outside regional processing commitments'. In Why it matters, replace the three-flows sentence with 'Web queries and some agent or model uses have separate terms. Ordinary Anthropic subprocessor use is covered by EDP but excluded from the EU Data Boundary and applicable in-country processing commitments.' Replace the Governance controls sentence with 'These controls govern web queries outside the DPA, access to Anthropic models excluded from regional processing commitments, and access to agents.'"
+    },
+    {
+      "n": 31,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Existing permissions can leave overshared organizational content available to Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "Microsoft Copilot only surfaces organizational data to which individual users have at least view permissions. It's important that you're using the permission models available in Microsoft 365 services",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "EDP is available in Copilot Chat at no extra cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "EDP is available in Copilot Chat at no extra cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The overview marks EDP Yes for all three listed licenses and usage-based billing capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "| Data security consideration | Copilot Chat (Basic) license | Microsoft 365 Copilot (Basic) license | Microsoft 365 Copilot (Premium) license | Usage-based billing capabilities |\n| Enterprise Data Protection (EDP) | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "EDP has no meter of its own.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: enterprise data protection Copilot disable turn off separate meter price; Copilot enterprise data protection no meter. Opened EDP, privacy-and-protections and copilot-overview. No-extra-cost Copilot Chat coverage is stated; a general no-meter assertion is not.",
+      "severity": "blocker",
+      "fix": "Remove 'EDP has no meter of its own.' Keep the sourced statement that EDP is available in Copilot Chat at no extra cost."
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing; Open questions; What to check",
+      "type": "licensing",
+      "claim": "The specific controls and policies backing EDP vary with the underlying subscription plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "The specific controls and policies will vary depending on the underlying subscription plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Pay-as-you-go agents are billed through Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
+      "quote": "By using the pay-as-you-go meter, at the end of each month, your organization pays only for the actual number of Copilot Credits its agents use during the month.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risks and limits: Web search; summary; controls[0]",
+      "type": "applicability",
+      "claim": "Generated Bing web-search queries are outside the DPA coverage provided for Copilot prompts and responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "The Microsoft Products and Services Data Protection Addendum (DPA) doesn't apply to the use of generated web search queries in Microsoft Copilot, Microsoft Copilot Chat, or the Bing search service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risks and limits: Web search",
+      "type": "behaviour",
+      "claim": "Bing operates separately from Microsoft 365 under the Microsoft Services Agreement and Microsoft Privacy Statement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "The Bing search service operates separately from Microsoft 365 and has different data-handling practices covered by the Microsoft Services Agreement between each user and Microsoft, together with the Microsoft Privacy Statement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risks and limits: Web search",
+      "type": "behaviour",
+      "claim": "Microsoft acts as an independent data controller for Bing web queries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "Microsoft acts as an independent data controller responsible for complying with all applicable laws and controller obligations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risks and limits: Web search",
+      "type": "applicability",
+      "claim": "The EU Data Boundary does not apply to web-search queries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "The EU Data Boundary doesn't apply to web search queries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risks and limits: Web search",
+      "type": "applicability",
+      "claim": "HIPAA compliance does not apply to generated web-search queries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "HIPAA compliance doesn't apply to web search queries as they aren't covered by the DPA and Business Associate Agreement (BAA).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risks and limits: Web search",
+      "type": "behaviour",
+      "claim": "Web-search queries are sent with user and tenant identifiers removed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "They're sent via a secure connection with user and tenant identifiers removed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risks and limits: Web search",
+      "type": "behaviour",
+      "claim": "Terms derived from prompts or uploaded files can be sent to Bing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "it consists of a few words informed by the user's prompt. Additional terms from uploaded files or content actively viewed in Edge may also be sent to the Bing search service",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risks and limits: The Office privacy setting",
+      "type": "applicability",
+      "claim": "The optional connected experiences privacy setting available to users in Microsoft 365 apps does not govern web-search availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "The privacy setting for optional connected experiences available to users in Microsoft 365 apps ... has no effect on the availability of web search.",
+      "severity": "minor",
+      "fix": "Change the bullet heading to 'The user privacy setting does not govern web search.' Specify 'the optional connected experiences privacy setting available to users' in its first sentence so readers do not confuse it with the administrator's Allow the use of additional optional connected experiences in Office policy, which the same source says can restrict web search when the Copilot web-search policy is unconfigured."
+    },
+    {
+      "n": 45,
+      "where": "Risks and limits: The Office privacy setting",
+      "type": "behaviour",
+      "claim": "Turning off the optional connected experiences setting leaves Bing queries running.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Allow web search in Copilot Graph PowerShell Cloud Policy. Opened manage-public-web-access: user privacy changes mean web search 'can still be available'; this does not establish that queries necessarily run.",
+      "severity": "major",
+      "fix": "Replace 'Turning it off leaves Bing queries running' with 'Turning off that user privacy setting does not by itself disable web search.'"
+    },
+    {
+      "n": 46,
+      "where": "Risks and limits: Anthropic; controls[1]",
+      "type": "applicability",
+      "claim": "Claude models from Anthropic are currently excluded from the EU Data Boundary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "Claude models from Anthropic are currently excluded from the EU Data Boundary",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risks and limits: Anthropic",
+      "type": "applicability",
+      "claim": "Claude models from Anthropic are excluded from applicable in-country processing commitments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "Claude models from Anthropic are currently excluded from the EU Data Boundary and when applicable, in-country processing commitments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risks and limits: Anthropic; controls[1].note",
+      "type": "default",
+      "claim": "Anthropic models are disabled by default for customers within the EU Data Boundary and in the UK.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "Customers within the EU Data Boundary and customers in the UK have Claude models disabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risks and limits: Anthropic",
+      "type": "applicability",
+      "claim": "Using the Excel and PowerPoint agents requires enabling Anthropic models.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
+      "quote": "These agents exclusively use Anthropic's AI models. This AI model must be enabled. These requirements are mandatory for Word, Excel, and PowerPoint Agents to function.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risks and limits: Anthropic",
+      "type": "behaviour",
+      "claim": "Anthropic-backed Excel and PowerPoint agents process data outside EU Data Boundary and applicable in-country commitments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
+      "quote": "Note that Anthropic models are currently excluded from EU Data Boundary and when applicable, in-country/region processing commitments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risks and limits: Agents; Why it matters; What to check",
+      "type": "behaviour",
+      "claim": "Microsoft tells customers to check each agent's privacy statement and terms of use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+      "quote": "When you're using agents in Microsoft Copilot, check the privacy statement and terms of use of the agents to determine how they'll handle your organization's data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risks and limits: Agents",
+      "type": "applicability",
+      "claim": "An agent from another publisher is not covered by EDP simply because it runs inside Copilot.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: enterprise data protection third-party agents; enterprise data protection agent publisher. Opened EDP, copilot-agent-install and microsoft-365-copilot-privacy. They require reviewing agent terms but do not state this publisher-based coverage rule.",
+      "severity": "blocker",
+      "fix": "Remove 'An agent from another publisher is not covered by EDP simply because it runs inside Copilot.' Keep the documented instruction to check the agent's privacy statement and terms to determine how it handles organizational data."
+    },
+    {
+      "n": 53,
+      "where": "Risks and limits: Coverage depends on the account",
+      "type": "applicability",
+      "claim": "If the green shield is missing, the session is not under EDP.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Copilot Chat green shield missing enterprise data protection not shown; enterprise data protection not shield. Opened privacy-and-protections, copilot-overview and Windows Copilot documentation. They describe the indicator and Entra coverage, not loss of coverage when an indicator is missing.",
+      "severity": "blocker",
+      "fix": "Remove 'If the green shield is missing, the session is not under EDP.' Retain the sourced account requirement and the description of the green shield as an EDP indicator."
+    },
+    {
+      "n": 54,
+      "where": "Risks and limits: LLM processing",
+      "type": "behaviour",
+      "claim": "Copilot Chat traffic outside the EU can be sent to the EU and other countries or regions for LLM processing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "EU traffic stays within the EU Data Boundary, while worldwide traffic can be sent to the EU and other countries or regions for LLM processing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The cited Cloud Policy overview documents Customization > Policy Management > Create > Configure Settings > Allow web search in Copilot.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Configure Settings page, select the policies that you want to include in the policy configuration.",
+      "severity": "blocker",
+      "fix": "Set controls[0].ui.docs and its rendered Learn link to https://learn.microsoft.com/copilot/plan/manage-public-web-access, which documents the setting itself; keep the Cloud Policy overview in sources for the way into the wizard. The printed route is supported by those two cited pages together; the omitted scope-selection and name-entry steps are permitted omissions."
+    },
+    {
+      "n": 56,
+      "where": "controls[0].api",
+      "type": "absence",
+      "claim": "Microsoft has not documented automation that sets this group-scoped web-search control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Allow web search in Copilot Graph PowerShell Cloud Policy. Opened graph/utcm-copilot-resources and utcm-remediation-applyonce-resources: TCM supports tenant-level policies only and fails if the setting is in any group-level policy; no group-setting operation found.",
+      "severity": "minor",
+      "fix": "Keep api null for the group-scoped row, but add to its note: 'No group-scoped automation is documented; Microsoft's TCM Graph preview supports tenant-level policies only and fails when this setting is configured in a group-level policy.' Cite https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources for the qualification."
+    },
+    {
+      "n": 57,
+      "where": "controls[0].governs and note; Governance controls; What to check",
+      "type": "applicability",
+      "claim": "The Cloud Policy web-search policy governs both Microsoft Copilot and Copilot Chat for users or user groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "This policy allows IT admins to either turn on or turn off web search for users or user groups across the tenant ... This policy applies to both Microsoft Copilot and Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Enabling Allow web search in Copilot exposes three policy options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "If the IT admin enables the Allow web search in Copilot policy, they have three options for web search in Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "One policy option disables web search in Microsoft Copilot Work mode while leaving it enabled in Web mode and Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "Disabled in Microsoft Copilot Work mode; Enabled in Microsoft Copilot Web mode and Microsoft Copilot Chat",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "In GCC and DoD, web search remains off when Allow web search in Copilot is unconfigured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "For United States government customers ... (GCC) or DoD offerings: ... If you don't configure the Allow web search in Copilot policy, web search remains turned off",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 admin center opt-in path is Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "select Copilot > Settings > View all. ... Select AI providers operating as Microsoft subprocessors. ... under Available subprocessors for your organization, select Anthropic, and Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[1].api; Open questions",
+      "type": "absence",
+      "claim": "No Microsoft Graph or PowerShell operation for the tenant Anthropic subprocessor setting is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Anthropic Microsoft subprocessor settings user group Microsoft Graph PowerShell API; Anthropic CopilotPolicySettings.ReadWrite. Opened connect-to-ai-subprocessor and all resource headings in utcm-copilot-resources; no operation setting the Anthropic provider was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "Changing the Anthropic subprocessor setting requires AI Administrator or Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "You must be a member of the AI Administrator or Global Administrator role to perform this task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Anthropic user/group access is set under Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Choose who can access Anthropic models for Copilot and generative AI experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "Go to the Microsoft 365 admin center and select Copilot > Settings > View all. ... Select AI providers operating as Microsoft subprocessors. ... Under Choose who can access Anthropic models for Copilot and generative AI experiences, select your users or groups and Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "No documented Graph or PowerShell call sets the Anthropic provider's user/group assignments.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Anthropic Microsoft subprocessor settings user group Microsoft Graph PowerShell API; Anthropic CopilotPolicySettings.ReadWrite. Read connect-to-ai-subprocessor and TCM Copilot resource names; found admin UI assignment steps, no provider-assignment operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[2].governs and note; Governance controls",
+      "type": "applicability",
+      "claim": "Anthropic user/group assignments are enforced at provider level across Microsoft Copilot and Copilot Studio.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "These assignments are applied at the provider level and enforced across Microsoft Copilot and Copilot Studio experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[3].ui; What to check",
+      "type": "admin-path",
+      "claim": "The agent-blocking path is Microsoft 365 admin center > Agents > All agents > agent > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Select Agents > All agents. ... select an agent from the list of agents. ... In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks use of a Copilot package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage.\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[3].governs; Governance controls; What to check",
+      "type": "applicability",
+      "claim": "Blocking an agent restricts its use across the organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Block or unblock agents for the entire organization ... However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
+      "severity": "minor",
+      "fix": "Add to controls[3].note: 'For SharePoint and Microsoft Foundry agents, blocking affects only availability in Copilot Chat. The API blocks a Copilot package; do not assume that a selected-agent block also blocks its whole plugin package.' The agent-actions page states both limitations."
+    },
+    {
+      "n": 70,
+      "where": "controls[3].note; Governance controls",
+      "type": "licensing",
+      "claim": "The Package Management API requires a Microsoft Agent 365 license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[3].note; Governance controls",
+      "type": "role",
+      "claim": "The Graph block call requires CopilotPackages.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "| Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[3].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The Graph package-blocking operation is a beta API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Open questions: Graph or PowerShell web-search policy",
+      "type": "absence",
+      "claim": "No Microsoft Graph or PowerShell way to set Allow web search in Copilot is documented in November 2026.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "Tenant Configuration Management (TCM) drift remediation and applyOnce monitors change workload configuration ... available in preview through Microsoft Graph beta. ... TCM supports these settings only in tenant-level policies ... microsoft.copilot.allowwebsearch",
+      "severity": "blocker",
+      "fix": "Replace the second Open questions bullet with 'Microsoft documents tenant-level web-search configuration through the TCM Microsoft Graph beta preview using microsoft.copilot.allowwebsearch. It does not support this setting when configured in a group-level policy. No Graph or PowerShell operation for the Anthropic subprocessor setting was found at the time of writing (November 2026).' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources."
+    },
+    {
+      "n": 74,
+      "where": "Open questions: subscription plans",
+      "type": "absence",
+      "claim": "The EDP page says controls vary by subscription but does not list the controls for each plan.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot enterprise data protection controls policies vary underlying subscription plan list E3 E5 Purview. Read enterprise-data-protection in full; it has no plan-by-plan list. Search finds separate comparison and governance pages, not a list on the EDP page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "What to check: retention and audit; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist tells readers to confirm retention policies and audit, but neither control has a table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Confirm that retention policies and audit cover Copilot interactions under your subscription plan. ... Table rows cover web search, tenant Anthropic access, group Anthropic access, and agent blocking.",
+      "severity": "minor",
+      "fix": "Replace the final checklist bullet with 'Review the retention and auditing concept pages for the controls available under your subscription plan.' This removes the unmatched direct control-check instruction without adding unverified control rows."
+    },
+    {
+      "n": 76,
+      "where": "sources",
+      "type": "behaviour",
+      "claim": "The permission and oversharing premise, agent prerequisites, and Copilot Credits billing statement are supported by Microsoft pages missing from the source list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents",
+      "quote": "These agents exclusively use Anthropic's AI models. This AI model must be enabled.",
+      "severity": "minor",
+      "fix": "Add these supporting sources: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy ; https://learn.microsoft.com/copilot/manage/wordexcelppt-agents ; https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing . If applying the web-search automation qualifications, also add https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources ."
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T09:25:34.043Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/enterprise-data-protection",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Copilot and Copilot Chat may send web search queries to Bing, outside EDP",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "reachable": true,
+        "segments": [
+          "Customization",
+          "Policy Management",
+          "Create",
+          "Configure Settings",
+          "Allow web search in Copilot"
+        ],
+        "missing": [
+          "Allow web search in Copilot"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether Anthropic models, which are outside the EU Data Boundary, are available to the tenant",
+        "docs": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Settings",
+          "View all",
+          "AI providers operating as Microsoft subprocessors",
+          "Available subprocessors for your organization",
+          "Anthropic"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which users or groups can use Anthropic models in Copilot",
+        "docs": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Settings",
+          "View all",
+          "AI providers operating as Microsoft subprocessors",
+          "Choose who can access Anthropic models for Copilot and generative AI experiences"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether an agent, which may carry its own data terms, is blocked for the whole organisation",
+        "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+        "reachable": true,
+        "segments": [
+          "Agents",
+          "All agents",
+          "Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether an agent, which may carry its own data terms, is blocked for the whole organisation",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+        "reachable": true,
+        "token": "/beta/copilot/admin",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

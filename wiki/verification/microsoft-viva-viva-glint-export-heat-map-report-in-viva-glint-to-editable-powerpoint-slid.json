@@ -2,39 +2,44 @@
   "slug": "microsoft-viva-viva-glint-export-heat-map-report-in-viva-glint-to-editable-powerpoint-slid",
   "roadmapId": 560821,
   "title": "Viva Glint: export the Heat Map report to editable PowerPoint slides",
-  "status": "held",
+  "status": "verified",
   "date": "2026-11-29",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-11-29",
-    "reasons": [
-      "1 blocking finding (claim 49)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 55,
-    "confirmed": 54,
+    "claims": 59,
+    "confirmed": 59,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 0
   },
-  "summary": "The attribute control is described as governing both report sections and filters, but its path ends at Report sections; Microsoft documents Report filters separately. Narrow that control's description to report sections. The roadmap facts, licensing and report-access route are supported, and the briefing correctly distinguishes the launched roadmap item from Learn's narrower export documentation.",
+  "summary": "The briefing accurately distinguishes the launched roadmap item from Learn's narrower editable-export documentation. Its report-access paths and product licensing are supported, and targeted searches found no documented switch or automation for the controls reported as absent.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; Scope; rationale: impact",
+      "where": "title; front matter: products",
       "type": "record",
-      "claim": "The roadmap describes managers exporting the default Heat Map report sections directly to editable PowerPoint slides.",
+      "claim": "The change is a Microsoft Viva feature in Viva Glint.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Viva: Viva Glint - Export Heat Map report in Viva Glint to editable PowerPoint slides",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope: Who; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap describes managers exporting the Heat Map report's default sections directly to editable PowerPoint slides.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Managers will be able to export the default sections from the Heat Map report in Viva Glint directly to editable PowerPoint slides.",
@@ -42,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "What's changing; rationale: risk",
       "type": "record",
       "claim": "The roadmap describes the previous export method as static screenshots.",
@@ -53,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: status; What's changing; changes",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -64,32 +69,10 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap target is July CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"July CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 5,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap gives no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -97,8 +80,19 @@
       "fix": null
     },
     {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is July CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 7,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
       "status": "supported",
@@ -109,7 +103,7 @@
     },
     {
       "n": 8,
-      "where": "front matter: platforms; What's changing; Scope",
+      "where": "front matter: platforms; What's changing; Scope: Platform",
       "type": "record",
       "claim": "The roadmap platform is Web.",
       "status": "supported",
@@ -120,6 +114,17 @@
     },
     {
       "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-08-10T22:43:02.",
@@ -130,208 +135,21 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Heat Map displays question scores broken down by attributes such as team, location or tenure.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/heat-map",
-      "quote": "Heat Maps are interactive and display scores for each question broken down by demographic attributes – (for example: team, location, or tenure).",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 11,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Heat Map colour coding helps identify high and low scoring groups.",
+      "where": "front matter: defaultState; Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the editable Heat Map option appears for every report user or needs enabling.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/heat-map",
-      "quote": "The colors in the Heat Map allow quick identification of systemic patterns and outliers. Color coding is relative and not absolute.",
+      "source": null,
+      "quote": "Searched: Viva Glint Heat Map editable PowerPoint export enable disable admin default sensitivity label sections. Opened export-to-ppt, heat-map, reporting-setup, set-up-user-roles and feature-access-management; no Heat Map editable-export rollout default stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing; rationale: risk",
-      "type": "behaviour",
-      "claim": "Export screenshots to PowerPoint produces static screenshots.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
-      "quote": "Export screenshots to PowerPoint exports static screenshots of the report to PowerPoint. This feature is available for all reports.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The screenshot export is selected from Export and Share.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
-      "quote": "Select the **Export and Share** dropdown.\n3. Choose the **Export screenshots to PowerPoint** option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; summary; Risk assessment; Open questions; changes",
-      "type": "availability",
-      "claim": "Learn documents editable Export Report to PowerPoint for Team Summary and Executive Summary only.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
-      "quote": "This Export Report to PowerPoint feature is available for the Team Summary and Executive Summary reports only.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Why it matters; Risk assessment",
-      "type": "behaviour",
-      "claim": "The documented editable export supports native PowerPoint editing, allowing exported figures to be altered.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
-      "quote": "Export Report to PowerPoint supports all native PowerPoint editing functionality in the exported file.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Governance guidance",
-      "type": "behaviour",
-      "claim": "The documented editable export is selected using Export and Share > Export Report to PowerPoint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
-      "quote": "Select the **Export and Share** dropdown.\n3. Choose the **Export Report to PowerPoint** option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Learn's Heat Map export guidance still refers to screenshots.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
-      "quote": "Before you export Heat Map report screenshots to PowerPoint, review the report layout for readability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The documented editable export modal initially selects the report sections.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
-      "quote": "A modal appears with sections from the report selected by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The user can deselect sections before generating the documented editable export.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
-      "quote": "You can deselect any section before exporting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Generate PPT creates the documented export.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
-      "quote": "Click the **Generate PPT** button.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The documented editable export's slide size follows the survey's admin-selected template.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
-      "quote": "The selected sections are exported into a native PowerPoint (.pptx) file of slide size that matches the PowerPoint template the admin selected for the survey",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Sections without data are excluded from the documented editable export.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
-      "quote": "Sections without data and custom sections aren't included.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Custom sections are excluded from the documented editable export.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
-      "quote": "Sections without data and custom sections aren't included.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "The documented editable export's file is labelled General.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
-      "quote": "The sensitivity label of the exported file is set to General",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The documented exported file's sensitivity label can be changed in PowerPoint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
-      "quote": "The sensitivity label of the exported file is set to General and can be changed in PowerPoint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Risk assessment; Open questions",
-      "type": "absence",
-      "claim": "Learn does not document the Heat Map editable export's sensitivity label.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint Heat Map editable PowerPoint export enable disable admin setting default automatically available users sensitivity General sections. Read export-to-ppt and heat-map; editable instructions cover only Team Summary and Executive Summary.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "front matter: defaultState; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The Heat Map editable export's availability without admin action is not stated, so its defaultState is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint Heat Map editable PowerPoint export enable disable admin setting default automatically available users sensitivity General sections. Read roadmap record, export-to-ppt, heat-map, reporting-setup and manage-general-settings; no Heat Map export default stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "where": "front matter: licensing.model; Cost and licensing",
       "type": "licensing",
-      "claim": "The export is an included reporting option in Viva Glint, which requires a Viva Suite or Viva Glint subscription plan.",
+      "claim": "The export is an option inside licensed Viva Glint reporting, so the licensing model is included.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
       "quote": "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint.",
@@ -339,18 +157,18 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Cost and licensing",
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Active subscription licences should equal or exceed active app users.",
+      "claim": "Using Viva Glint requires a Viva Suite or Viva Glint subscription plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
-      "quote": "The total number of active licenses in your subscriptions should be greater than or equal to the number of active users in the app.",
+      "quote": "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 14,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Individual user licence assignment is not required for using Viva Glint.",
@@ -361,95 +179,205 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No separate price specific to the PowerPoint export is published.",
+      "n": 15,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The total number of active subscription licences should be at least the number of active users in the app.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint export PowerPoint licensing additional price charge meter. Read glint-order-teams and export-to-ppt; neither publishes a separate export price.",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "The total number of active licenses in your subscriptions should be greater than or equal to the number of active users in the app.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price specific to this export.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint export PowerPoint pricing license meter charge. Opened glint-order-teams and export-to-ppt; searched excerpts from reporting-setup and custom-ppt-upload. No export-specific price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "Cost and licensing",
       "type": "absence",
       "claim": "The Viva Glint licensing page publishes no separate meter for this export.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Glint export PowerPoint licensing additional price charge meter. Read glint-order-teams and export-to-ppt; neither names an export meter.",
+      "quote": "Searched: Viva Glint export PowerPoint pricing license meter charge. Read glint-order-teams in full and export-to-ppt; neither names an export meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Report access is reached in Viva Glint via Configuration > Survey Programs > survey > Program Summary > Reporting > Program roles > role > Report Template Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/reporting-setup",
+      "quote": "In the Program roles section, view which roles have access ... Report Template Access | The individual reports this role can view. Select the X to delete a report or use the Search option to add a report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft does not document automation for survey-program Report Template Access.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint Report Template Access survey program API PowerShell Microsoft Graph reporting settings. Opened reporting-setup and survey-reports-overview; results describe UI configuration, not an operation setting Report Template Access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].governs; Scope: Access; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "Report Template Access determines which reports, including Heat Map, a User Role can view.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/reporting-setup",
+      "quote": "Report Template Access | The individual reports this role can view. Select the X to delete a report or use the Search option to add a report. Learn about Viva Glint reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Report access is configured per survey program and per User Role rather than being an export-option setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/survey-reports-overview",
+      "quote": "Admins establish access to survey reports in the Reporting step of Program Summary for each specific User Role. Defining access status is available for recurring and ad hoc survey programs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Report-section attributes are reached via Configuration > Employees > User Roles > role > Role Settings > Report Attributes > Report sections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Select the Configuration symbol. In the Employees section, select User Roles. ... On the Role Settings page, select Report Attributes. ... Report filters ... Report sections ... Comment filters",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft does not document automation for a User Role's Report sections attributes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint User Roles Report Attributes Report sections API PowerShell Microsoft Graph update permissions. Opened set-up-user-roles; read update-attributes search excerpts. No API or command setting Report sections found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].governs; Risk assessment: Data exposure; Governance guidance",
+      "type": "applicability",
+      "claim": "Report sections attributes control the attributes a User Role can use to add report sections, including Heat Map attribute sections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Report sections: Attributes members of this role can use to see more sections in specific reporting components",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Learn advises giving managers access to only one filterable attribute to protect confidentiality.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "To protect confidentiality, give managers access to only one filterable attribute. Assigning more than one filterable attribute increases the chance that a manager can deduce the origin of individual survey responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].ui and api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no tenant or role switch, in UI or automation, for turning editable PowerPoint export on or off.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint Heat Map editable PowerPoint export enable disable admin default sensitivity label sections; Viva Glint Report Template Access survey program API PowerShell Microsoft Graph reporting settings. Opened export-to-ppt, reporting-setup and feature-access-management; no such switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "A user assigned multiple roles receives the union of their access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "When a user is assigned more than one role, Viva Glint combines permissions and data access across all assigned roles. Access is cumulative (the union of all roles), not restricted to the overlap between them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Scope: Access; Governance controls",
+      "type": "behaviour",
+      "claim": "Report Attributes are configured per User Role and govern that role's attribute access across reporting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "The attributes piece of a user role defines which attributes a user can filter with in the various areas of reporting in Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Heat Maps show scores for each question broken down by demographic attributes such as team, location or tenure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/heat-map",
+      "quote": "Heat Maps are interactive and display scores for each question broken down by demographic attributes – (for example: team, location, or tenure).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Heat Map colour coding distinguishes high and low scoring groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/heat-map",
+      "quote": "The Microsoft Viva Glint Heat Map Report identifies high and low scoring teams on engagement and other key drivers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope: Who; rationale: impact",
+      "type": "role",
+      "claim": "Learn lists senior leaders, HR business partners and admins as the Heat Map report's intended users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/survey-reports-overview",
+      "quote": "Heat Map ... Senior leaders, HRBPs, admins (anyone who would benefit from looking across multiple groups for comparisons)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Heat Map results enable comparisons across teams or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/heat-map",
+      "quote": "The Heat Map Report is useful for Human Resource Business Partners (HRBPs), admins, or any senior leader who would benefit from looking across multiple groups for comparisons.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "controls[0].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Report Template Access is reached through Configuration > Survey Programs > survey > Program Summary > Reporting > Program roles > role > Report Template Access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/reporting-setup",
-      "quote": "From the admin dashboard, go to **Configuration** and choose **Survey Programs**. / Admins establish access to survey reports in the **Reporting** step of **Program Summary** for each specific User Role. / **Report Template Access** | The individual reports this role can view.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "No API or automation operation setting Report Template Access is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint Report Template Access Report Attributes user roles API PowerShell Microsoft Graph configure. Read reporting-setup, set-up-user-roles and feature-access-management; no operation setting Report Template Access found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[0].note; Why it matters; Scope; Governance guidance; rationale: risk",
-      "type": "applicability",
-      "claim": "Report Template Access determines which reports a role can view in a particular survey program, rather than configuring the export option.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/reporting-setup",
-      "quote": "Set up the Reporting section of your Microsoft Viva Glint survey by choosing which roles have access to results / **Report Template Access** | The individual reports this role can view.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Configuration > Employees > User Roles > role > Report Attributes > Report sections reaches the role's Report sections attributes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
-      "quote": "In the **Employees** section, select **User Roles**. / From the **User Roles** page, select a role to view or edit. / On the **Role Settings** page, select **Report Attributes**. / Report sections",
-      "severity": "minor",
-      "fix": "Include the omitted page heading in controls[1].ui.path and its rendered table: 'Configuration > Employees > User Roles > role > Role Settings > Report Attributes > Report sections'. The heading is documented at https://learn.microsoft.com/viva/glint/setup/set-up-user-roles."
-    },
-    {
-      "n": 37,
-      "where": "controls[1].api; Governance controls",
-      "type": "absence",
-      "claim": "No API or automation operation setting the role's Report Attributes is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint Report Template Access Report Attributes user roles API PowerShell Microsoft Graph configure. Read set-up-user-roles, reporting-setup and feature-access-management; no operation setting Report Attributes found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[1].note; Risk assessment; Governance controls",
-      "type": "applicability",
-      "claim": "Report sections attributes are configured per role and govern which attributes that role can use for additional report sections.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
-      "quote": "**Report sections**: Attributes members of this role can use to see more sections in specific reporting components",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Heat Map results are available only when confidentiality thresholds are met.",
@@ -460,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Data exposure; Scope",
+      "n": 34,
+      "where": "Risk assessment: Data exposure; Scope: Access",
       "type": "applicability",
-      "claim": "Heat Maps can be generated for attributes the user has permission to use.",
+      "claim": "Heat Maps can be generated for attributes the user has permission to access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/heat-map",
       "quote": "Heat Maps can be generated for any of the attributes for which you have permission, like location or department.",
@@ -471,142 +399,32 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[1].note; Governance guidance",
+      "n": 35,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Learn places the documented PowerPoint export options in a report's Export and Share menu.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
+      "quote": "Navigate to any Report in Viva Glint. Select the Export and Share dropdown. Choose the Export Report to PowerPoint option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; rationale: risk",
       "type": "behaviour",
-      "claim": "Microsoft advises giving managers access to only one filterable attribute to protect confidentiality.",
+      "claim": "Export screenshots to PowerPoint exports static screenshots of the report.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
-      "quote": "To protect confidentiality, give managers access to only one filterable attribute.",
+      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
+      "quote": "Export screenshots to PowerPoint exports static screenshots of the report to PowerPoint.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Scope: Configuring roles",
-      "type": "role",
-      "claim": "Viva Glint Service Admins can create User Roles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
-      "quote": "Viva Glint Service Admins can create additional user roles to grant access or capabilities to users beyond what is provided out of the box.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Scope: Configuring roles",
-      "type": "role",
-      "claim": "Viva Glint Service Admins can modify User Roles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
-      "quote": "Viva Glint Service Admins can modify predefined Viva Glint product roles. / The process to modify any product role or a custom role is the same.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Users with multiple roles receive the union of their access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
-      "quote": "When a user is assigned more than one role, Viva Glint combines permissions and data access across all assigned roles. Access is **cumulative (the union of all roles)**, not restricted to the overlap between them.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Scope: Who; rationale: impact",
-      "type": "role",
-      "claim": "Learn identifies senior leaders, HR business partners and admins as intended Heat Map report users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/heat-map",
-      "quote": "The Heat Map Report is useful for Human Resource Business Partners (HRBPs), admins, or any senior leader who would benefit from looking across multiple groups for comparisons.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Governance controls",
-      "type": "availability",
-      "claim": "The feature access management table lists Copilot in Viva Glint as its only Glint feature.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "| Glint | [Copilot in Viva Glint](/en-us/viva/glint/copilot/admin-enable) | No | Global admin | Viva Glint |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[2].ui and api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No tenant or role switch, including a feature access policy, for editable PowerPoint export is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint disable Export Report to PowerPoint Export and Share role feature access management policy. Read export-to-ppt, reporting-setup, set-up-user-roles, manage-general-settings and feature-access-management; controls found concern comments, raw exports or Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Why it matters; Risk assessment: Security & identity; rationale: impact",
-      "type": "absence",
-      "claim": "No source states that this export enhancement changes existing report access or the survey-taking experience.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint Heat Map editable PowerPoint export enable disable admin setting default automatically available users sensitivity General sections. Read roadmap record, heat-map, export-to-ppt and set-up-user-roles; no access or survey-taking change stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[1].governs; Governance controls table",
-      "type": "applicability",
-      "claim": "The Report sections control governs which attributes a User Role can use for both report sections and filters.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
-      "quote": "**Report filters**: Attributes members of this role can filter with at the top level of reporting.\n- **Report sections**: Attributes members of this role can use to see more sections in specific reporting components",
-      "severity": "blocker",
-      "fix": "Change controls[1].governs and the corresponding rendered table label to 'Which attributes a User Role can use for report sections'. The existing path ends at Report sections; Report filters is a separate selection documented at https://learn.microsoft.com/viva/glint/setup/set-up-user-roles."
-    },
-    {
-      "n": 50,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Report export is a user-triggered operation rather than an autonomous action.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/heat-map",
-      "quote": "Select the **Export and Share** button to open the dropdown menu to choose how you want to export and share your feedback with others.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "applicability",
-      "claim": "The exported report carries results within the user's existing reporting access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
-      "quote": "The data access control within a user role defines which populations users have access to view when analyzing survey results.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Learn does not document whether the Heat Map editable export shares the other reports' section-selection and template behaviour.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint Heat Map editable PowerPoint export enable disable admin setting default automatically available users sensitivity General sections. Read export-to-ppt and heat-map; no editable Heat Map section-selection or template behaviour found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
+      "n": 37,
       "where": "What's changing; rationale: risk",
       "type": "availability",
-      "claim": "Screenshot export to PowerPoint is documented for all reports.",
+      "claim": "Learn documents screenshot export as available for all reports, including Heat Map.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
       "quote": "Export screenshots to PowerPoint exports static screenshots of the report to PowerPoint. This feature is available for all reports.",
@@ -614,35 +432,255 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "What's changing; Why it matters",
+      "n": 38,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The documented editable export produces a native PowerPoint .pptx file.",
+      "claim": "Screenshot export produces a PowerPoint .pptx file.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
-      "quote": "The selected sections are exported into a native PowerPoint (.pptx) file",
+      "quote": "The selected sections are exported as screenshots into a PowerPoint (.pptx) format.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 39,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Export Report to PowerPoint produces a native PowerPoint file supporting native editing, so exported figures can be altered.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
+      "quote": "Export Report to PowerPoint supports all native PowerPoint editing functionality in the exported file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "summary; What's changing; Risk assessment: Change & support; Open questions",
+      "type": "availability",
+      "claim": "Learn limits its editable-export documentation to Team Summary and Executive Summary, unlike the launched Heat Map roadmap item.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
+      "quote": "This Export Report to PowerPoint feature is available for the Team Summary and Executive Summary reports only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn's Heat Map export guidance still refers to exporting screenshots.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
+      "quote": "Before you export Heat Map report screenshots to PowerPoint, review the report layout for readability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "For the documented editable export, the modal initially selects the report sections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
+      "quote": "A modal appears with sections from the report selected by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The user can deselect sections before exporting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
+      "quote": "You can deselect any section before exporting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "Generate PPT is the button that generates the documented export after section selection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
+      "quote": "You can deselect any section before exporting. Click the Generate PPT button.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The documented editable export uses the slide size of the PowerPoint template selected by the admin for the survey.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
+      "quote": "The selected sections are exported into a native PowerPoint (.pptx) file of slide size that matches the PowerPoint template the admin selected for the survey",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The documented editable export omits sections without data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
+      "quote": "Sections without data and custom sections aren't included.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The documented editable export omits custom sections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
+      "quote": "Sections without data and custom sections aren't included.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; Governance guidance",
+      "type": "default",
+      "claim": "The editable export Learn documents sets the exported file's sensitivity label to General.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
+      "quote": "The sensitivity label of the exported file is set to General and can be changed in PowerPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The documented export's sensitivity label can be changed in PowerPoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
+      "quote": "The sensitivity label of the exported file is set to General and can be changed in PowerPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What's changing; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Learn has not documented whether the editable Heat Map export shares the other editable reports' section, template and label behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint Heat Map editable PowerPoint export enable disable admin default sensitivity label sections. Opened export-to-ppt and heat-map; editable-export details explicitly cover Team Summary and Executive Summary, not Heat Map.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes a new export format for an existing report, rather than a new report or access-granting capability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This enhancement allows for easier and quicker consumption of this report outside Viva Glint, compared to the previous export method which included static screenshots.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Report export is a user-triggered operation, not an autonomous action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
+      "quote": "Select the Export and Share dropdown. Choose the Export Report to PowerPoint option. ... Click the Generate PPT button.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Exported survey results can be shared outside Viva Glint with offline users.",
+      "claim": "Exported PowerPoint files can be shared with people outside the live report experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
       "quote": "Microsoft Viva Glint users can export their survey results to share with offline users, read verbatim comments, or create presentations for their teams.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that this export enhancement changes existing report access.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint Heat Map editable PowerPoint export enable disable admin default sensitivity label sections. Read roadmap record, export-to-ppt, heat-map, reporting-setup and set-up-user-roles; no change to existing access stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Scope: Configuring roles",
+      "type": "role",
+      "claim": "Viva Glint Service Admins can create and modify User Roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Viva Glint Service Admins can create additional user roles to grant access or capabilities to users beyond what is provided out of the box. ... Viva Glint Service Admins can modify predefined Viva Glint product roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "The feature access management table lists Copilot in Viva Glint as its only Viva Glint feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "| Glint | Copilot in Viva Glint | No | Global admin | Viva Glint |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "Heat Map supports adding attribute sections using More > Add section.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/heat-map",
+      "quote": "Select the More button to open dropdown and then choose Add section. Within this window you can choose to view survey scores by many score options, by comments, demographic, and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "applicability",
+      "claim": "The Heat Map export carries results from the report the user can access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
+      "quote": "Microsoft Viva Glint users can export their survey results to share with offline users, read verbatim comments, or create presentations for their teams. ... The selected sections are exported into a native PowerPoint (.pptx) file",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "rationale: impact",
+      "type": "role",
+      "claim": "Employees who only take surveys are not the report-viewing audience affected by the new export format.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Active Employees | Automatic role membership based on the employee's status (\"ACTIVE\") in Viva Glint. This role doesn't grant data access. | Survey taker",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-29T07:02:19.522Z",
+    "at": "2026-11-29T09:25:38.246Z",
     "summary": {
       "links": 9,
-      "unreachable": 0,
+      "unreachable": 8,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -650,43 +688,43 @@
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/viva/glint/reports/export-to-ppt",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/glint/reports/heat-map",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/glint/reports/survey-reports-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/glint/setup/reporting-setup",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/glint/setup/program-summary-communications",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/feature-access-management",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=560821",
@@ -700,7 +738,7 @@
         "side": "ui",
         "governs": "Which reports, including Heat Map, a User Role can view in a survey program",
         "docs": "https://learn.microsoft.com/viva/glint/setup/reporting-setup",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Configuration",
           "Survey Programs",
@@ -714,27 +752,48 @@
         "missing": [
           "Configuration",
           "Survey Programs",
-          "Program Summary"
+          "survey",
+          "Program Summary",
+          "Reporting",
+          "Program roles",
+          "role",
+          "Report Template Access"
         ]
       },
       {
         "index": 1,
         "side": "ui",
-        "governs": "Which attributes a User Role can use for report sections and filters",
+        "governs": "Which attributes a User Role can use for report sections",
         "docs": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Configuration",
           "Employees",
           "User Roles",
           "role",
+          "Role Settings",
           "Report Attributes",
           "Report sections"
         ],
-        "missing": []
+        "missing": [
+          "Configuration",
+          "Employees",
+          "User Roles",
+          "role",
+          "Role Settings",
+          "Report Attributes",
+          "Report sections"
+        ]
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-11-29",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

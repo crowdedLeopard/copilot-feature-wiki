@@ -18,7 +18,7 @@ defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "Microsoft lists Redirect external phone calls with Microsoft Teams Enterprise plus Teams Phone, not with Microsoft Teams Enterprise alone. Users who need their own phone number need licensing that includes Teams and Microsoft 365 Phone System, for example a legacy Microsoft 365 E5 licence, or a Microsoft Teams Enterprise licence combined with Microsoft Teams Phone Standard."
+  notes: "Microsoft lists Redirect external phone calls with Microsoft Teams Enterprise plus Teams Phone, not with Microsoft Teams Enterprise alone. For features requiring a Teams Phone licence, Microsoft also requires a connection with the Public Switched Telephone Network (PSTN) and a phone number."
 audiences: ["m365-admin","service-owner","end-user"]
 tags: ["teams","teams-phone","powershell","policy","call-routing","gcc-high","dod"]
 sources:
@@ -87,7 +87,7 @@ controls:
     note: "Existing per-user setting that Unanswered routing relies on; it does not route external calls by itself. Voice tab shows only for users with a Teams Phone licence. Available only in Teams Only deployment mode."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-11-29"
 roadmapModified: "2026-10-19T23:15:15"
 changes:
   - date: "2026-11-22"
@@ -104,19 +104,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-11-29"
+    note: "Corrected licensing: added Microsoft's statement that features needing a Teams Phone licence also need a PSTN connection and phone number; reworded the unanswered-settings checklist step."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-29"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 58
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "1fcd4500893b697899c30cb9ac14058a"
+  contradicted: 0
+  attempts: 0
+  hash: "81b6be2f37ea53ee613eb65a6c783e60"
 ---
 
 ## What's changing
@@ -153,7 +157,7 @@ If nobody acts, the documented default is RegularIncoming (no changes to default
 
 Microsoft's "Routing inbound calls" page names no licence, meter or charge for these routing settings. It says the article applies to Microsoft Calling Plans, Operator Connect, Teams Phone Mobile and Direct Routing. For GCC High and DoD, Microsoft's service description says Phone System is delivered via Direct Routing.
 
-Microsoft's "Teams Calling features" page lists Redirect external phone calls with Microsoft Teams Enterprise plus Teams Phone, not with Microsoft Teams Enterprise alone.
+Microsoft's "Teams Calling features" page lists Redirect external phone calls with Microsoft Teams Enterprise plus Teams Phone, not with Microsoft Teams Enterprise alone. For features requiring a Teams Phone licence, Microsoft also requires a connection with the Public Switched Telephone Network (PSTN) and a phone number.
 
 The Teams Phone licensing page states that users who need their own telephone number to make and receive calls must be assigned licensing that includes the Microsoft Teams and Microsoft 365 Phone System applications. Its examples include a legacy Microsoft 365 E5 licence, or a Microsoft Teams Enterprise licence combined with the Microsoft Teams Phone Standard licence. That page also says that if Microsoft provides PSTN access and phone numbers, the user needs a Microsoft Calling Plan licence in addition.
 
@@ -172,7 +176,7 @@ A separate charge or price for these routing settings, or specific to GCC High a
 ### Before rollout
 - Identify which calling policies are in use and which users are assigned each, so you know who a change will reach.
 - Decide per group whether external calls should go to voicemail, to unanswered settings, or stay on default routing, and agree it with the owners of call groups and delegate arrangements, which the setting overrides.
-- Confirm that each affected user has voicemail enabled and unanswered call settings configured, because a call is disconnected where the chosen destination is not available.
+- Confirm that each affected user has unanswered call settings configured before choosing unanswered routing, because the call is disconnected if unanswered call settings are not enabled.
 
 ### At rollout
 - Create or edit a dedicated calling policy for the affected users rather than changing the Global (default) policy, and set **Routing for PSTN calls** and **Routing for federated calls** as decided.
@@ -209,12 +213,4 @@ Where **Unanswered** is chosen, the destination is the user's own unanswered cal
 risk: Low. The documented default is RegularIncoming, so routing is unchanged until an admin picks voicemail or unanswered settings; the exposure that remains is legitimate external callers being diverted.
 cost: Low. Microsoft lists Redirect external phone calls with Teams Enterprise plus Teams Phone, which phone-number users already need; the cost known is admin time, and the Routing inbound calls page names no separate charge.
 impact: Low. Only users covered by a calling policy that an admin changes notice different routing; nobody is affected until then, and the change is made by Teams admins.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing; Cost and licensing; Scope: Users / licensing: Redirect external phone calls is included with Microsoft Teams Enterprise plus Teams Phone. | Found: For features where a Teams Phone license is required, a connection with the Public Switched Telephone Network (PSTN) and phone number is also required. | Fix: Keep licensing.model as included. Add to the licensing notes and immediately after the Redirect external phone calls licensing sentence: 'For features requiring a Teams Phone licence, Microsoft also requires a connection with the Public Switched Telephone Network (PSTN) and a phone number.' Cite https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system. | Source: https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks readers to check voicemail availability, but no controls row covers that check. | Found: Confirm that each affected user has voicemail enabled and unanswered call settings configured ... Controls: inbound PSTN routing; inbound federated routing; user's unanswered destination. | Fix: Replace the Before rollout bullet with: 'Confirm that each affected user has unanswered call settings configured before choosing unanswered routing, because the call is disconnected if unanswered call settings are not enabled.' Retain the voicemail prerequisite in the body; do not add a control row.
 -->

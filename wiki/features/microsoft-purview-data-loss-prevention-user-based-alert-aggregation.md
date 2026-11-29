@@ -80,19 +80,23 @@ changes:
     note: "First briefing for roadmap item 537276, per-user grouping of DLP single-event alerts in GCC, GCC High and DoD."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 55 statements contradicted, 5 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected after the independent check: removed unsupported claims that detection, alert content and enforcement are unchanged, reworded the risk and impact rationales, and replaced the tenant-setting checklist step."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 49
-  unconfirmed: 5
-  contradicted: 1
-  attempts: 1
-  hash: "6a24d4da3a629bd5e846823dad21c1e8"
+  claims: 58
+  confirmed: 58
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "5b94e970161c8e20923e460b8c85bc5e"
 ---
 
 ## What's changing
@@ -107,20 +111,20 @@ The roadmap record gives status Launched, release phase General Availability, a 
 
 ## Why it matters
 
-This changes the shape of the DLP alert queue rather than what DLP detects. Learn's comparison table says to expect an increase in alert volume with per-user aggregation, because one rule matched by ten users becomes ten alerts instead of one. That helps analysts see a single person's repeated behaviour, and it can swamp a queue staffed for today's per-rule grouping.
+Microsoft describes this as a change to how DLP rule-match events are grouped into alerts. Learn's comparison table says to expect an increase in alert volume with per-user aggregation, because one rule matched by ten users becomes ten alerts instead of one. That helps analysts see a single person's repeated behaviour, and it can swamp a queue staffed for today's per-rule grouping.
 
 Microsoft has not stated what happens on arrival. Learn describes the option as something enabled at tenant level, and no source says existing alert behaviour changes on its own, so the decision is whether to turn it on and with what window, not how to stop it.
 
 ## Risk assessment
 
 **Data exposure**
-- No change to what alerts contain. Alerts already carry entities such as the user, file path, email recipients and subject; Learn says viewing Content preview and matched sensitive content needs the Content Explorer Content Viewer role group, so per-user alerts expose no more content than today to analysts without it.
+- Alerts already carry entities such as the user, file path, email recipients and subject; Learn says viewing Content preview and matched sensitive content needs the Content Explorer Content Viewer role group.
 
 **Security & identity**
 - Learn says that if an alert is closed within the aggregation window and a new match occurs for the same user and rule, the new match is aggregated into the same alert. An analyst who closes early can miss a later match; agree a rule for re-checking closed alerts within the window.
 
 **Autonomy & actions**
-- No change: the feature groups alerts and the sources describe no new automated action.
+- The feature groups alerts and the sources describe no new automated action.
 
 **Change & support**
 - Learn lists user based alert aggregation as not applicable to threshold-based alerts, so rules using count or volume thresholds keep their current behaviour.
@@ -148,7 +152,7 @@ Learn says viewing the DLP alert management dashboard or editing alert configura
 - Agree how analysts treat a new match that folds into an alert they closed within the aggregation window.
 
 ### At rollout
-- Confirm in the DLP settings of your tenant whether user based alert aggregation is offered before planning around it.
+- Confirm availability in a pilot tenant before planning around it.
 - Check which DLP rules send alerts to admins, since the option regroups the alerts those rules generate.
 - Allow up to 3 hours after changing alert settings before judging the result.
 
@@ -180,19 +184,7 @@ In the portal, adding members to a role group needs the Role management role. Le
 - How does per-user aggregation interact with the SharePoint and OneDrive rule of one alert per file per rule? Watch the DLP policy reference.
 
 <!-- rationale
-risk: Low. The change regroups alerts for matches DLP already detects and blocks nothing new; the exposure left is an analyst missing a later match that Learn says folds into an alert already closed within the window.
+risk: Low. The change regroups alerts for matches DLP already detects as described by the roadmap; the exposure left is an analyst missing a later match that Learn says folds into an alert already closed within the window.
 cost: Low. Learn says single-event alerts, which this option modifies, can be configured by every organisation with a DLP subscription; no separate licence or meter for it is published, so the cost is admin and analyst time.
-impact: Low. Only the compliance and security staff who triage DLP alerts in the Microsoft Purview portal or Defender XDR notice it; end users see nothing different.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: The feature does not change what DLP detects. | Found: Searched: 'Purview user based alert aggregation alert content data detection unchanged end users automatic actions'; read dlp-alerts-get-started and aggregation passages in dlp-policy-reference. They describe grouping but do not guarantee unchanged detection. | Fix: Replace 'This changes the shape of the DLP alert queue rather than what DLP detects.' with 'Microsoft describes this as a change to how DLP rule-match events are grouped into alerts.'
-- [unsupported, major] Risk assessment: Data exposure / behaviour: There is no change to what alerts contain. | Found: Searched: 'Purview user based alert aggregation alert content data detection unchanged end users automatic actions'; read dlp-alerts-get-started's affected entities and aggregation sections and dlp-policy-reference. No unchanged-content guarantee is stated. | Fix: Remove 'No change to what alerts contain.' Retain the independently supported list of existing alert entities and the Content Explorer Content Viewer requirement.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Per-user alerts expose no more content than today's alerts to analysts without Content Explorer Content Viewer. | Found: Searched: 'Purview user based alert aggregation alert content data detection unchanged end users automatic actions'; read dlp-alerts-get-started's permissions and entities. The preview permission is documented, but no comparison of all exposed content is stated. | Fix: Remove ', so per-user alerts expose no more content than today to analysts without it'. End the sentence at the documented Content Explorer Content Viewer role-group requirement.
-- [unsupported, major] rationale: risk; Risk assessment: Autonomy & actions / behaviour: The change blocks nothing new and leaves product actions unchanged. | Found: Searched: 'Purview user based alert aggregation alert content data detection unchanged end users automatic actions'; read dlp-alerts-get-started and dlp-policy-reference aggregation sections. No new actions are described, but unchanged enforcement is not guaranteed. | Fix: Remove 'No change:' from Autonomy & actions, leaving 'The feature groups alerts and the sources describe no new automated action.' In the risk rationale replace 'and blocks nothing new' with 'as described by the roadmap'.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Only alert-triaging security and compliance staff notice the feature, and end users see nothing different. | Found: Searched: 'Purview user based alert aggregation alert content data detection unchanged end users automatic actions'; read dlp-alerts-get-started and dlp-policy-reference aggregation sections. Neither states that end-user behaviour or experience is unchanged. | Fix: Replace the impact rationale with 'Low. The documented change groups DLP rule-match events into per-user alerts for administrators to analyse; the operational impact to assess is alert triage.'
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist names a tenant-level aggregation setting to check, but that control has no table row. | Found: Confirm in the DLP settings of your tenant whether user based alert aggregation is offered before planning around it. | Table rows: Whether a DLP rule sends an alert to admins; Who belongs to the Purview role groups. | Fix: Replace the first At rollout bullet with 'Confirm availability in a pilot tenant before planning around it.' Keep the documented tenant-setting limitations in Governance controls; do not add a control row.
+impact: Low. The documented change groups DLP rule-match events into per-user alerts for administrators to analyse; the operational impact to assess is alert triage.
 -->

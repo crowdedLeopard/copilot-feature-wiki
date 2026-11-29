@@ -106,15 +106,17 @@ changes:
     note: "Corrected cost to medium (licences for people who create fields) and completed the licence-request path and checklist wording."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-22"
+  status: "verified-with-gaps"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -211,4 +213,10 @@ The Planner on/off switches in the last row are blunt tools. They turn Planner o
 risk: Low. Custom fields are optional metadata that users add to tasks; Microsoft's notice MC1492955 says existing plans are unaffected and that audit, eDiscovery, labels and lifecycle processes cover the data.
 cost: Medium. Users who need to create fields need a qualifying licence beyond Microsoft 365 read-only access, so spend depends on how many creators need licensing.
 impact: Medium. Plan owners with a qualifying Planner licence will use the fields; users with only a Microsoft 365 licence will see and export the values but not edit them.
+-->
+
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Data exposure; rationale: risk / record: The notice says eDiscovery covers custom field data. | Found: Existing compliance capabilities cover custom field data, including Unified Audit Log, eDiscovery, Microsoft Information Protection through inherited plan-level labels, and Data Lifecycle Management. | Fix: After the notice's compliance statement, add: 'However, Microsoft's Planner compliance page says Purview eDiscovery and history are supported for basic plans contained by groups, and that premium plans and non-group plans are not currently supported.' Cite https://learn.microsoft.com/planner/planner-security-privacy-compliance and add it to sources. Retain the attribution to MC1492955 rather than silently choosing between the notice and Learn.
 -->

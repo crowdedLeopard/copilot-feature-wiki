@@ -58,15 +58,17 @@ changes:
     note: "Corrected after the independent check: removed the claim that reminders only link to messages a user can already see, narrowed the notification-settings and prerequisites statements to what MC1470887 says, and qualified the toast notification wording."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-22"
+  status: "verified-with-gaps"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -156,4 +158,10 @@ The notice says reminders respect existing Teams notification settings; it does 
 risk: Low. Reminders are private to each user, but they store new data tied to message context and Microsoft documents no admin switch for them.
 cost: Low. No licence or meter is published for this feature; the known cost is admin time for user communication and training material updates, which Microsoft's notice MC1470887 suggests.
 impact: High. Microsoft's notice says all Teams users are affected and the feature is enabled by default, so every user will see a new Message Reminder option and a Reminders view. Users receive toast notifications when their reminders are due, subject to existing Teams notification settings.
+-->
+
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model; Open questions / licensing: The included licensing model refers to the existing Teams licence, with feature-specific licensing left unpublished. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Add https://learn.microsoft.com/microsoftteams/user-access to sources to support the existing Teams-licence premise. Keep licensing.model as included and retain the narrower feature-specific licensing caveat. | Source: https://learn.microsoft.com/microsoftteams/user-access
 -->

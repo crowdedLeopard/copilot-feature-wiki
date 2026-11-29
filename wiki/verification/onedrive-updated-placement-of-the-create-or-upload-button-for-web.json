@@ -3,7 +3,7 @@
   "roadmapId": 572683,
   "title": "OneDrive: Create or upload button moves to the right side of the page on the web",
   "status": "verified",
-  "date": "2026-11-22",
+  "date": "2026-11-29",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 44,
-    "confirmed": 44,
+    "claims": 51,
+    "confirmed": 51,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing accurately reports the button relocation, affected pages and rollout window in Microsoft's notice. Its licensing explanation is supported, and independent searches found no documented control to retain the previous placement.",
+  "summary": "The briefing accurately reports the button move, affected pages and rollout window in Microsoft's notice. Its licensing statement is supported by the OneDrive service description, and targeted searches found no documented control to retain the previous placement.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment; Governance guidance",
+      "where": "title; summary; What's changing; Governance guidance; rationale: risk, impact",
       "type": "record",
-      "claim": "The Create or upload button moves out of the left navigation pane in OneDrive for the web.",
+      "claim": "The Create or upload button in OneDrive for the web moves from the left navigation pane to the right side of the page.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The button will move from the left navigation pane to the right side of the page",
@@ -37,20 +37,9 @@
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; Governance guidance; rationale: impact",
-      "type": "record",
-      "claim": "The button's new location is the right side of the page.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The button will move from the left navigation pane to the right side of the page",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "What's changing",
       "type": "record",
-      "claim": "Microsoft says the relocation aims to provide a more consistent file experience across OneDrive and SharePoint.",
+      "claim": "Microsoft's aim is a more consistent file experience across OneDrive and SharePoint.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "OneDrive for the web is updating the placement of the Create or upload button to provide a more consistent file experience across OneDrive and SharePoint.",
@@ -58,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "What's changing",
       "type": "record",
-      "claim": "Microsoft describes the new placement as bringing navigation familiar from SharePoint document libraries to OneDrive.",
+      "claim": "The placement brings navigation familiar from SharePoint document libraries to OneDrive.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "bringing familiar navigation from SharePoint document libraries to OneDrive.",
@@ -69,10 +58,21 @@
       "fix": null
     },
     {
+      "n": 4,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "The available options for creating files are unchanged.",
+      "status": "supported",
+      "source": "Message Center post MC1521617",
+      "quote": "The available options for creating files and folders or uploading content will remain unchanged.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 5,
       "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "record",
-      "claim": "The available options for creating files and folders or uploading content remain unchanged.",
+      "claim": "The available options for creating folders are unchanged.",
       "status": "supported",
       "source": "Message Center post MC1521617",
       "quote": "The available options for creating files and folders or uploading content will remain unchanged.",
@@ -81,7 +81,18 @@
     },
     {
       "n": 6,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "The available options for uploading content are unchanged.",
+      "status": "supported",
+      "source": "Message Center post MC1521617",
+      "quote": "Options for creating files and folders or uploading content are unaffected by this update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: impact",
       "type": "record",
       "claim": "The Create or upload button will no longer appear in Libraries.",
       "status": "supported",
@@ -91,8 +102,8 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "n": 8,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: impact",
       "type": "record",
       "claim": "The Create or upload button will no longer appear in Recycle Bin.",
       "status": "supported",
@@ -102,8 +113,8 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "n": 9,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: impact",
       "type": "record",
       "claim": "The Create or upload button will no longer appear in Meetings.",
       "status": "supported",
@@ -113,8 +124,8 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "n": 10,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: impact",
       "type": "record",
       "claim": "The Create or upload button will no longer appear in Media.",
       "status": "supported",
@@ -124,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "n": 11,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "record",
-      "claim": "Some users may receive the update sooner than others in the same organisation, producing mixed layouts during rollout.",
+      "claim": "Some users may receive the update sooner than others in the same organisation.",
       "status": "supported",
       "source": "Message Center post MC1521617",
       "quote": "Note: Some users may receive this update sooner than others within your organization.",
@@ -135,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -146,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is October CY2026.",
@@ -157,54 +168,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists General Availability as a release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 14,
-      "where": "front matter: releasePhase; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap lists Targeted Release as a release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Web is the only platform listed in the roadmap record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -212,120 +179,65 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing",
+      "n": 15,
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "MC1521617 was published on 2026-10-22.",
+      "claim": "The roadmap lists General Availability as a release phase.",
       "status": "supported",
-      "source": "Message Center post MC1521617",
-      "quote": "Published 2026-10-22; last updated 2026-10-22; Microsoft's end date 2027-01-08",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: releasePhase; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Targeted Release as a release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Web is the only platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "MC1521617 gives the rollout start as late October 2026.",
+      "where": "front matter: defaultState; rationale: impact",
+      "type": "default",
+      "claim": "The default state is on: the layout change reaches OneDrive web users without administrative action.",
       "status": "supported",
       "source": "Message Center post MC1521617",
-      "quote": "General Availability (Worldwide): Rollout will begin in late October 2026 and is expected to complete by early December 2026.",
+      "quote": "Users of Microsoft OneDrive for the web\nThe Create or upload button will be moved from the left navigation pane to the right side of the page\nNo administrative configuration or action is required.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing; Why it matters; Scope; Governance guidance",
-      "type": "record",
-      "claim": "MC1521617 expects rollout completion by early December 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1521617",
-      "quote": "General Availability (Worldwide): Rollout will begin in late October 2026 and is expected to complete by early December 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "The rollout window in MC1521617 is for General Availability (Worldwide).",
-      "status": "supported",
-      "source": "Message Center post MC1521617",
-      "quote": "General Availability (Worldwide): Rollout will begin in late October 2026 and is expected to complete by early December 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1521617 gives no act-by date.",
-      "status": "supported",
-      "source": "Message Center post MC1521617",
-      "quote": "Act by: none",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "summary; Why it matters; Scope; controls[0].note; Governance controls",
-      "type": "record",
-      "claim": "MC1521617 says no administrative configuration or action is required.",
-      "status": "supported",
-      "source": "Message Center post MC1521617",
-      "quote": "No administrative configuration or action is required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Why it matters; Cost and licensing; Governance guidance; rationale: cost",
-      "type": "record",
-      "claim": "Microsoft recommends updating internal training materials that reference the previous button placement.",
-      "status": "supported",
-      "source": "Message Center post MC1521617",
-      "quote": "We recommend that you update internal training materials that reference the previous Create or upload button placement",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Why it matters; Cost and licensing; Governance guidance",
-      "type": "record",
-      "claim": "Microsoft recommends informing help desk, support teams and regular OneDrive web users about the change.",
-      "status": "supported",
-      "source": "Message Center post MC1521617",
-      "quote": "inform help desk, support teams, and users who regularly use OneDrive for the web about this change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Scope: Users; rationale: impact",
-      "type": "record",
-      "claim": "The notice identifies users of Microsoft OneDrive for the web as affected.",
-      "status": "supported",
-      "source": "Message Center post MC1521617",
-      "quote": "Who is affected\n\n- Users of Microsoft OneDrive for the web",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "front matter: defaultState; rationale: impact",
-      "type": "default",
-      "claim": "The default state is on: the web layout changes without an administrator enabling it.",
-      "status": "supported",
-      "source": "Message Center post MC1521617",
-      "quote": "The Create or upload button will be moved from the left navigation pane to the right side of the page, and will no longer appear in Libraries, Recycle Bin, Meetings, or Media. No administrative configuration or action is required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: licensing.model; Cost and licensing",
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The licensing model is included, under the existing plans that provide OneDrive.",
+      "claim": "The licensing model is included within the existing OneDrive entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
       "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.",
@@ -333,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 21,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "OneDrive is included in Microsoft 365 plans.",
@@ -344,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 22,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "OneDrive is included in Office 365 plans.",
@@ -355,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 23,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "OneDrive is included in SharePoint plans.",
@@ -366,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 24,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "OneDrive can also be purchased as a standalone plan.",
@@ -377,35 +289,123 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Cost and licensing; front matter: cost; rationale: cost",
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No separate cost for this button-placement change is stated in the researched sources.",
+      "claim": "The roadmap record and MC1521617 name no additional licence for the button placement change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'OneDrive new Create or upload button placement licensing price meter'; read the OneDrive service description, pricing and storage search excerpts, roadmap record and MC1521617. No separate button-placement price found.",
+      "quote": "Searched: read the supplied roadmap record and MC1521617 in full for licence requirements; neither names one. Opened the OneDrive service description, which supplies the existing product entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate price or charge for this change is stated in the roadmap record or MC1521617.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read the supplied roadmap record and MC1521617 in full for price or charge statements; neither gives one. Opened the OneDrive service description; it documents product plans, not a separate button-placement price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The roadmap record and MC1521617 name no meter for the button placement change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read the supplied roadmap record and MC1521617 in full for a consumption meter; neither names one. Opened the OneDrive service description; it gives product plans and storage limits, not a button-placement meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Scope; controls[0].note; Governance controls",
+      "type": "record",
+      "claim": "MC1521617 says no administrative configuration is required.",
+      "status": "supported",
+      "source": "Message Center post MC1521617",
+      "quote": "No administrative configuration or action is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "summary; Why it matters; Scope; controls[0].note; Cost and licensing; rationale: cost",
+      "type": "record",
+      "claim": "MC1521617 says no administrative action is required.",
+      "status": "supported",
+      "source": "Message Center post MC1521617",
+      "quote": "No administrative configuration or action is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1521617 was published on 2026-10-22.",
+      "status": "supported",
+      "source": "Message Center post MC1521617",
+      "quote": "Published 2026-10-22; last updated 2026-10-22; Microsoft's end date 2027-01-08",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "MC1521617 gives the General Availability Worldwide rollout as beginning in late October 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1521617",
+      "quote": "General Availability (Worldwide): Rollout will begin in late October 2026 and is expected to complete by early December 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Why it matters; Scope; Governance guidance",
+      "type": "record",
+      "claim": "MC1521617 says rollout is expected to complete by early December 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1521617",
+      "quote": "General Availability (Worldwide): Rollout will begin in late October 2026 and is expected to complete by early December 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice gives no act-by date.",
+      "status": "supported",
+      "source": "Message Center post MC1521617",
+      "quote": "Act by: none",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The roadmap record and MC1521617 name no additional licence, meter or charge for the new button placement.",
+      "where": "Scope: Users; rationale: impact",
+      "type": "record",
+      "claim": "Users of Microsoft OneDrive for the web are affected.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: the full roadmap description and supplied MC1521617 for licensing, meters and charges; neither states any for button placement. Also searched 'OneDrive new Create or upload button placement licensing price meter' and read the service description.",
+      "source": "Message Center post MC1521617",
+      "quote": "Who is affected\n- Users of Microsoft OneDrive for the web",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Scope: Prerequisites",
+      "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "No prerequisites for the change are stated in the roadmap record or MC1521617.",
+      "claim": "Microsoft Learn has no page specifically describing this placement change at the time of writing in November 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: the complete roadmap record and supplied MC1521617 for prerequisites, enablement and required configuration. Neither lists prerequisites; the notice says 'No administrative configuration or action is required.'",
+      "quote": "Searched: OneDrive \"Create or upload\" \"placement\" \"button\"; \"572683\" \"OneDrive\". Read returned excerpts and opened OneDrive overview, service description and Set-SPOTenant; no feature-specific Learn description appeared.",
       "severity": null,
       "fix": null
     },
@@ -413,10 +413,10 @@
       "n": 36,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "The roadmap record and MC1521617 describe no change to sign-in.",
+      "claim": "No sign-in change is described in the roadmap record or MC1521617.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: the full roadmap description and supplied MC1521617 for sign-in and identity changes. They describe button placement and unchanged create/upload options, not sign-in changes.",
+      "quote": "Searched: read the supplied roadmap record and MC1521617 in full for sign-in changes. Both describe button placement and unchanged creation/upload options; neither describes a sign-in change.",
       "severity": null,
       "fix": null
     },
@@ -424,10 +424,10 @@
       "n": 37,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "The roadmap record and MC1521617 describe no change to sharing.",
+      "claim": "No sharing change is described in the roadmap record or MC1521617.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: the full roadmap description and supplied MC1521617 for sharing changes. They describe button placement and unchanged create/upload options, not sharing changes.",
+      "quote": "Searched: read the supplied roadmap record and MC1521617 in full for sharing changes. Both describe button placement and unchanged creation/upload options; neither describes a sharing change.",
       "severity": null,
       "fix": null
     },
@@ -435,10 +435,10 @@
       "n": 38,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "The roadmap record and MC1521617 describe no change to permissions.",
+      "claim": "No permissions change is described in the roadmap record or MC1521617.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: the full roadmap description and supplied MC1521617 for permission changes. They describe button placement and unchanged create/upload options, not permission changes.",
+      "quote": "Searched: read the supplied roadmap record and MC1521617 in full for permissions changes. Both describe button placement and unchanged creation/upload options; neither describes a permissions change.",
       "severity": null,
       "fix": null
     },
@@ -457,7 +457,7 @@
       "n": 40,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The website's Upload button is operated by a user who selects Upload and chooses files.",
+      "claim": "Website uploading is user-operated: the user selects Upload and chooses the files.",
       "status": "supported",
       "source": "https://support.microsoft.com/en-us/office/upload-files-and-folders-to-onedrive-a1397e56-61ec-4ed2-9dac-727bf8ac3357",
       "quote": "2. Select Upload.\n3. Select the files you want to upload, and then select Open.",
@@ -466,31 +466,97 @@
     },
     {
       "n": 41,
-      "where": "What's changing; Open questions",
+      "where": "Scope: Prerequisites",
       "type": "absence",
-      "claim": "No Microsoft Learn page about this button-placement change was found at the time of writing in November 2026.",
+      "claim": "No prerequisites for this change are stated in the roadmap record or MC1521617.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'OneDrive \"updated placement\" \"Create or upload\"' and 'OneDrive \"Create or upload\" button placement left right admin setting default rollout'; read OneDrive overview and returned upload documentation. No Learn feature page found; Q&A posts were not official documentation.",
+      "quote": "Searched: read the supplied roadmap record and MC1521617 in full for prerequisites. Neither lists prerequisites for the placement change; MC1521617 says no administrative configuration or action is required.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "controls[0].ui and controls[0].api; Governance controls",
+      "where": "controls[0].ui and api; Governance controls; Open questions",
       "type": "absence",
-      "claim": "No tenant admin UI setting or API to retain the previous Create or upload button placement is documented.",
+      "claim": "Microsoft Learn documents no tenant UI setting or API to keep the Create or upload button in its previous left-pane position.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'OneDrive \"Create or upload\" button placement left right admin setting default rollout'; 'Set-SPOTenant OneDrive Create or upload button placement navigation Microsoft Graph setting'. Read OneDrive overview, Set-SPOTenant and Graph sharepointSettings beta; no placement control found.",
+      "quote": "Searched: OneDrive web Create upload button keep previous placement admin center disable navigation setting; OneDrive create upload button placement Microsoft Graph API restore left navigation. Read OneDrive overview; searched Set-SPOTenant for placement, navigation, button, upload.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The OneDrive overview lists Sharing, Sync, Storage limit, Retention, Access control and Notifications as settings managed through the SharePoint admin center.",
+      "type": "applicability",
+      "claim": "The overview's Sharing setting governs sharing rather than the button placement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/onedrive-overview",
+      "quote": "Sharing. Go to Sharing to set sharing settings at the organization level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The overview's Sync setting governs sync behaviour rather than the button placement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/onedrive-overview",
+      "quote": "Sync. Go to Settings and select Sync. You can require that synced computers be joined to your domain or block uploads based on file type.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The overview's Storage limit setting governs storage space rather than the button placement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/onedrive-overview",
+      "quote": "Storage limit. Go to Settings and select Storage limit. Set the default storage space for all new and existing users who are licensed for a qualifying plan and for whom you haven't set specific storage limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The overview's Retention setting governs retention rather than the button placement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/onedrive-overview",
+      "quote": "Retention. Go to Settings and select Retention. Configure how long to keep data for users whose accounts have been deleted (the default is 30 days).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The overview's Access control setting governs access restrictions rather than the button placement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/onedrive-overview",
+      "quote": "Access control. Go to Access control to control access from unmanaged devices or based on network location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The overview lists Notifications as a separate setting, not a button-placement control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/onedrive-overview",
+      "quote": "Notifications. Go to Settings and select Notifications. For information about this setting, see Control notifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "The OneDrive settings listed by the overview are managed in the SharePoint admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/onedrive-overview",
       "quote": "Many organizations use OneDrive without changing any of the options. To change these settings, use the SharePoint admin center.",
@@ -498,22 +564,33 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The settings listed in the OneDrive overview do not document a control over this button-placement change.",
+      "n": 50,
+      "where": "Why it matters; Cost and licensing; Governance guidance; rationale: cost",
+      "type": "record",
+      "claim": "Microsoft recommends updating internal training material that references the previous button placement.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'OneDrive \"Create or upload\" button placement left right admin setting default rollout'; read the overview's Manage OneDrive section. Its setting descriptions cover sharing, sync, storage, deleted-user retention, access and notifications, not button placement.",
+      "source": "Message Center post MC1521617",
+      "quote": "We recommend that you update internal training materials that reference the previous Create or upload button placement",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Why it matters; Cost and licensing; Governance guidance",
+      "type": "record",
+      "claim": "Microsoft recommends informing help desk, support teams and users who regularly use OneDrive for the web.",
+      "status": "supported",
+      "source": "Message Center post MC1521617",
+      "quote": "inform help desk, support teams, and users who regularly use OneDrive for the web about this change.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-22T07:35:31.563Z",
+    "at": "2026-11-29T09:25:40.399Z",
     "summary": {
       "links": 6,
-      "unreachable": 0,
+      "unreachable": 3,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
@@ -533,18 +610,18 @@
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/onedrive-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://support.microsoft.com/en-us/office/upload-files-and-folders-to-onedrive-a1397e56-61ec-4ed2-9dac-727bf8ac3357",
@@ -560,6 +637,12 @@
       "date": "2026-11-22",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-22",
+      "status": "verified",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

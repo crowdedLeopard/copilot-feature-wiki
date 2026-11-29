@@ -74,15 +74,17 @@ changes:
     note: "Corrected after the independent check: the roadmap's tenant admin persona is no longer described as the only audience, and the control note records that the cmdlet reference says the feature will be rolling out soon."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 43
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -170,9 +172,9 @@ cost: Low. The only cost the sources show is admin time; licensing for this feat
 impact: Low. The roadmap names the tenant admin persona as the audience, so admins notice it and end users do not.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost / licensing: Licensing for this feature is not yet published and the licensing model is unknown. | Found: To access SharePoint, users in your organization need to be assigned a license that includes SharePoint. Searched: SharePoint agent usage statistics across all SharePoint sites licensing price meter prerequisites; read SharePoint service description and SAM prerequisites; no item-specific entitlemen | Fix: Set licensing.model to included for the product-level entitlement, and replace the first licensing sentence in the notes and body with: 'SharePoint requires a licence that includes SharePoint; any additional licensing requirement specific to these planned statistics is not yet published.' Cite https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description. Do not attribute the existing reports' SharePoint Advanced Management entitlement to the unidentified planned report. | Source: https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The existing report is reached in the SharePoint admin center through Reports > Agent Insights. | Found: In the navigation pane, expand Reports and then select Agent Insights. ... As a SharePoint Administrator, select Create a report to create the report. ... Select Create and run. | Fix: For a route that reaches report generation, extend controls[0].ui.path and its rendered table cell to 'Reports > Agent Insights > Create a report > Create and run'. The current route correctly reaches the report page but stops before the generation operation shown on the automation side. | Source: https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The existing report is reached in the SharePoint admin center through Reports > Agent Insights. | Found: In the navigation pane, expand Reports and then select Agent Insights. ... As a SharePoint Administrator, select Create a report to create the report. ... Select Create and run. | Fix: Extend controls[0].ui.path and its rendered table cell to 'Reports > Agent Insights > Create a report > Create and run' to reach report generation, as documented at https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents. | Source: https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost / licensing: Feature-specific licensing is not yet published and the licensing model is unknown. | Found: To access SharePoint, users in your organization need to be assigned a license that includes SharePoint. | Fix: Set licensing.model to included for the product-level entitlement. Replace the first licensing sentence in notes and body with 'SharePoint requires a licence that includes SharePoint; any additional licensing requirement specific to these planned statistics is not yet published.' Cite https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description. Keep the existing report's separate entitlement distinct from the planned statistics. | Source: https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description
 -->

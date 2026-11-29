@@ -3,7 +3,7 @@
   "roadmapId": 559996,
   "title": "Viva Insights: new Overview page in the Agent Dashboard",
   "status": "verified-with-gaps",
-  "date": "2026-11-22",
+  "date": "2026-11-29",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,18 +14,40 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 76,
-    "confirmed": 75,
+    "claims": 81,
+    "confirmed": 80,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 4
   },
-  "summary": "The briefing's rollout facts, licence prerequisites, default state and automation are supported. Minor corrections should complete the web-app policy route, acknowledge Microsoft's conflicting role guidance and narrow the cost rationale; the access-review checklist also refers to a control missing from the table.",
+  "summary": "The briefing passes: the documented controls, defaults, licence prerequisites and Overview metrics are supported, and all cited Learn pages opened successfully. Minor corrections should complete the web-app policy path, report the conflicting administrator-role documentation, clarify that pricing is unpublished and remove the checklist instruction lacking a control row.",
   "claims": [
     {
       "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Roadmap item 559996 introduces an Overview experience in the Microsoft Viva Agent Dashboard.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Viva: New Overview experience in Agent Dashboard",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap products are Microsoft Viva and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Viva\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -36,35 +58,13 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "front matter: releasePhase; What's changing; Open questions",
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap target is June CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"June CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap preview date is June CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"June CY2026\"",
       "severity": null,
       "fix": null
     },
@@ -92,20 +92,31 @@
     },
     {
       "n": 7,
-      "where": "front matter: products",
+      "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The record identifies Microsoft Viva and Microsoft Copilot (Microsoft 365) as the products.",
+      "claim": "The roadmap target is June CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Viva\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "quote": "\"targetDate\": \"June CY2026\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap preview date is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap was modified at 2026-07-28T22:43:45.",
+      "claim": "The roadmap modification timestamp is 2026-07-28T22:43:45.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-07-28T22:43:45\"",
@@ -113,98 +124,32 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; Risk assessment; Open questions",
-      "type": "availability",
-      "claim": "Learn still marks the Copilot Agent Dashboard view as public preview, unlike the roadmap's Launched status.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "The Copilot Agent Dashboard view within the Agent Dashboard is for public preview customers only. Features in preview might not be complete and could undergo changes before becoming available in the broader release.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
-      "where": "front matter: defaultState; summary; Why it matters",
-      "type": "default",
-      "claim": "The Agent Dashboard is on by default for people with access, without administrator action.",
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap describes adoption insights and visibility into who creates agents used in the organisation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "The Agent Dashboard is on by default as part of the Viva Insights web app. Use the steps below to change this setting.",
+      "source": "roadmap record",
+      "quote": "This experience will provide customers with key at-a-glance insights on adoption in their organizations and visibility into who’s creating agents used in their organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "Licensing is mixed across the two views: Microsoft Copilot prerequisites, with Agent 365 licensing additionally required for the Agent 365 view.",
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "The Agent Dashboard is on by default for people with access, without an administrator needing to enable it.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "Copilot Agent Dashboard: Your organization must have at least 50 Microsoft Copilot licenses assigned and have agent activity. Agent 365 Dashboard: The same licensing requirements as the Copilot Agent Dashboard view, plus Agent 365 licensing.",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "The Agent Dashboard is on by default as part of the Viva Insights web app.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance; rationale: cost",
-      "type": "licensing",
-      "claim": "The Copilot Agent Dashboard requires at least 50 assigned Microsoft Copilot licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "Copilot Agent Dashboard: Your organization must have at least 50 Microsoft Copilot licenses assigned and have agent activity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "Agent activity is also a prerequisite for the Copilot Agent Dashboard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "Your organization must have at least 50 Microsoft Copilot licenses assigned and have agent activity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance; rationale: cost",
-      "type": "licensing",
-      "claim": "The Agent 365 Dashboard requires the same prerequisites plus Agent 365 licensing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "Agent 365 Dashboard: The same licensing requirements as the Copilot Agent Dashboard view, plus Agent 365 licensing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "The All agents toggle is absent when the Agent 365 licensing requirement is not met.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "If your organization doesn't meet this requirement, the All agents toggle won't appear in the dashboard.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The Agent Dashboard Learn page publishes no separate Overview-page price, meter or charge.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Agent Dashboard Overview page Viva Insights price meter separate charge licensing. Read agent-dashboard in full and manage-settings-copilot-dashboard; results name view prerequisites and reported Copilot Credits, not an Overview-page price or meter.",
-      "severity": "minor",
-      "fix": "In the cost rationale replace 'and no separate charge for the Overview page' with 'and publishes no separate price or meter for the Overview page', preserving the distinction between an unpublished charge and a documented absence of charges."
-    },
-    {
-      "n": 17,
-      "where": "controls[0].ui",
+      "where": "controls[0].ui; Governance controls: row 1",
       "type": "admin-path",
-      "claim": "The Agent Dashboard policy is reached in Microsoft 365 admin center through Settings > Microsoft Viva > Viva Insights > Set up and management > Access Management > Turn Advanced Insights on or off > Feature access management > Agent Dashboard > Add policy.",
+      "claim": "The Agent Dashboard policy path is Settings > Microsoft Viva > Viva Insights > Set up and management > Access Management > Turn Advanced Insights on or off > Feature access management > Agent Dashboard > Add policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "Under Access Management, select Turn Advanced Insights on or off. On the Feature access management page, select Agent Dashboard and Add policy.",
@@ -212,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "controls[0].api",
+      "n": 13,
+      "where": "controls[0].api; Governance controls: row 1",
       "type": "command",
-      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId AgentDashboard -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone creates a tenant-wide disabling policy.",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId AgentDashboard -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone creates a tenant-wide Agent Dashboard disable policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "Example: Turn off the Agent Dashboard for all users in your tenant\nModuleId : VivaInsights\nFeatureId : AgentDashboard\nName : DisableFeatureForAll\nIsFeatureEnabled : false\nEveryone",
@@ -223,43 +168,21 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "controls[0].note; Governance controls",
-      "type": "role",
-      "claim": "AI Administrators and Global Administrators can manage the Agent Dashboard control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "In addition to the roles described below, all settings can also be managed by Microsoft 365 Global Administrators.\nEnable or disable the Agent Dashboard\nApplies to: AI Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[0].note; Governance guidance",
-      "type": "applicability",
-      "claim": "The Agent Dashboard control can enable or disable access at tenant, group or user level.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "The AI admin can enable or disable the Agent Dashboard at the tenant, group, or user level using the Agent Dashboard VFAM control in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[1].ui",
+      "n": 14,
+      "where": "controls[1].ui; Governance controls: row 2",
       "type": "admin-path",
-      "claim": "The Viva Insights web-app policy is reached through Microsoft 365 admin center > Settings > Viva > Settings > Manage feature access > Create a policy.",
+      "claim": "The Viva Insights web-app policy is reached through Settings > Viva > Settings > Manage feature access > Create a policy in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/control-access-admin-center",
       "quote": "From the Microsoft 365 admin center, select Viva from the settings menu. Select the Settings tab and select Manage feature access. Select Create a policy.",
       "severity": "minor",
-      "fix": "Complete the path as 'Settings > Viva > Settings > Manage feature access > Create a policy > Viva Insights > Viva Insights web app > Access setting > Off'. The cited page next requires choosing the app and feature and the Access setting; the row's existing note identifies the app and feature."
+      "fix": "Complete controls[1].ui.path and its rendered copy as 'Settings > Viva > Settings > Manage feature access > Create a policy > Viva Insights > Viva Insights web app > Access setting > Off'. The current path reaches the correct policy wizard but stops before the app, feature and access setting documented at https://learn.microsoft.com/viva/control-access-admin-center."
     },
     {
-      "n": 22,
-      "where": "controls[1].api",
+      "n": 15,
+      "where": "controls[1].api; Governance controls: row 2",
       "type": "command",
-      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId \"Viva Insights web app\" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone creates a tenant-wide web-app disabling policy.",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId \"Viva Insights web app\" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone creates a tenant-wide web-app disable policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "Example: Turn off the Viva Insights web app for all users in your tenant\nModuleId : VivaInsights\nFeatureId : Viva Insights web app\nName : DisableFeatureForAll\nIsFeatureEnabled : false\nEveryone",
@@ -267,21 +190,21 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "controls[1].note; Governance controls",
-      "type": "role",
-      "claim": "Learn gives AI Administrator as a role for managing the Viva Insights web-app control, with Global Administrators also able to manage it.",
+      "n": 16,
+      "where": "controls[0].governs; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Disabling the Agent Dashboard control disables the dashboard that contains Overview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Enable or disable the Viva Insights web app\nApplies to: AI Administrator\nIn addition to the roles described below, all settings can also be managed by Microsoft 365 Global Administrators.",
-      "severity": "minor",
-      "fix": "Add to the existing role sentence: 'The feature-access-management table instead lists Global admin for the Viva Insights web app control.' Cite https://learn.microsoft.com/viva/feature-access-management, already in sources. Report the disagreement rather than replacing the cited feature-specific role."
+      "quote": "Turning this control off disables the Agent Dashboard.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 24,
-      "where": "Risk assessment; Governance controls",
+      "n": 17,
+      "where": "Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
-      "claim": "Access to the Agent Dashboard requires both the web-app control and the Agent Dashboard control to be enabled.",
+      "claim": "Access to the Agent Dashboard requires both the Viva Insights web app control and the Agent Dashboard control to be enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "To access the Agent Dashboard, both the Viva Insights web app control and this control must be enabled.",
@@ -289,10 +212,65 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 18,
+      "where": "controls[0].scope; controls[0].note; Governance guidance",
+      "type": "applicability",
+      "claim": "The Agent Dashboard enablement policy supports tenant, group and user scopes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "The AI admin can enable or disable the Agent Dashboard at the tenant, group, or user level using the Agent Dashboard VFAM control in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].scope; Governance controls",
+      "type": "applicability",
+      "claim": "The Viva Insights web-app feature access management control supports tenant, group and user scopes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level using the Viva Insights web app feature access management control",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "AI Administrators can manage Agent Dashboard enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "Enable or disable the Agent Dashboard\nApplies to: AI Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Microsoft 365 Global Administrators can also manage all settings on the manage-settings page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "In addition to the roles described below, all settings can also be managed by Microsoft 365 Global Administrators.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "The manage-settings page gives AI Administrator as a role for enabling or disabling the Viva Insights web app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "Enable or disable the Viva Insights web app\nApplies to: AI Administrator",
+      "severity": "minor",
+      "fix": "Append to the role sentence in controls[1].note and Governance controls: 'The feature-access-management table instead lists Global admin for the Viva Insights web app control.' Cite https://learn.microsoft.com/viva/feature-access-management, whose Viva Insights web app row lists Global admin. Preserve the feature-specific page's AI Administrator statement and report the disagreement."
+    },
+    {
+      "n": 23,
       "where": "controls[1].note; Governance controls",
       "type": "applicability",
-      "claim": "Disabling the web-app control disables the whole Viva Insights web app, including the Microsoft Copilot Dashboard, Copilot Analytics reports, advanced analysis and admin tools.",
+      "claim": "Turning off the web-app control disables the entire app, including the Microsoft Copilot Dashboard, Copilot Analytics reports and advanced analysis and admin tools.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "Turning this control off disables the entire app, which includes the Microsoft Copilot Dashboard, Copilot Analytics reports, and advanced analysis and admin tools.",
@@ -300,21 +278,87 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Viva feature access policies take effect within 24 hours unless otherwise noted.",
+      "n": 24,
+      "where": "controls[1].note",
+      "type": "admin-path",
+      "claim": "The policy wizard requires choosing the relevant app and feature, here Viva Insights and Viva Insights web app.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "Changes to access policies take effect for the user within 24 hours, unless noted for a specific feature.",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "Name the policy and select the app and feature for which you'd like to set the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is mixed because the two dashboard views have different licence prerequisites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
+      "quote": "Copilot Agent Dashboard: Your organization must have at least 50 Microsoft Copilot licenses assigned and have agent activity.\nAgent 365 Dashboard: The same licensing requirements as the Copilot Agent Dashboard view, plus Agent 365 licensing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The Copilot Agent Dashboard view requires at least 50 assigned Microsoft Copilot licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
+      "quote": "Your organization must have at least 50 Microsoft Copilot licenses assigned and have agent activity.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Scope: Users and access",
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "The Copilot Agent Dashboard view also requires agent activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
+      "quote": "Your organization must have at least 50 Microsoft Copilot licenses assigned and have agent activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The Agent 365 Dashboard view requires the Copilot Agent Dashboard prerequisites plus Agent 365 licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
+      "quote": "Agent 365 Dashboard: The same licensing requirements as the Copilot Agent Dashboard view, plus Agent 365 licensing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The All agents toggle does not appear when the organisation does not meet the Agent 365 Dashboard licensing requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
+      "quote": "If your organization doesn't meet this requirement, the All agents toggle won't appear in the dashboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The Agent Dashboard Learn page publishes no separate Overview-page price, meter or charge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Insights Agent Dashboard Overview price meter separate charge licensing. Read agent-dashboard in full and manage-settings-copilot-dashboard; results give view prerequisites and reported Copilot Credits, not a separate Overview-page price, meter or charge.",
+      "severity": "minor",
+      "fix": "In rationale: cost replace 'and no separate charge for the Overview page' with 'and publishes no separate price or meter for the Overview page'. This retains the checked absence without implying that Microsoft guarantees no charge."
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Scope: Users and access",
       "type": "admin-path",
-      "claim": "Users with access find the dashboard by selecting Agent Dashboard in the Viva Insights web app.",
+      "claim": "The Agent Dashboard is found by selecting Agent Dashboard on the left of the Viva Insights web app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
       "quote": "If you have access to the Agent Dashboard, you can find it in the Viva Insights web app. On the left, select Agent Dashboard.",
@@ -322,32 +366,21 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "title; summary; What's changing; Why it matters; Governance guidance",
-      "type": "behaviour",
-      "claim": "The dashboard has an Overview page giving leaders and analysts an at-a-glance agent landscape, adoption and creator view.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "The overview page gives leaders and analysts an at-a-glance view of their agent landscape before they move into detailed reporting. It shows which agents and groups are driving adoption, and who is creating the agents used across the organization",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
+      "n": 32,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Overview has top-level adoption insights and agent creation insights.",
+      "claim": "The Overview page contains top-level adoption insights and agent creation insights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "The overview page includes: Top-level insights into agent and user adoption over the last 28 days. Agent creation insights that break down active agents by creator type.",
+      "quote": "The overview page includes:\nTop-level insights into agent and user adoption over the last 28 days.\nAgent creation insights that break down active agents by creator type.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing; Risk assessment; rationale: risk",
+      "n": 33,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Overview metrics, agents and groups cover the last 28 days.",
+      "claim": "All Overview metrics, agents and groups are based on the last 28 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
       "quote": "All metrics, agents, and groups on the overview page are based on the last 28 days.",
@@ -355,18 +388,18 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 34,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Agent adoption card shows the total active agents.",
+      "claim": "The Agent adoption card shows the total number of active agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "Agent adoption\nActive agents: The total number of active agents.",
+      "quote": "Active agents: The total number of active agents.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 35,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The Agent adoption card shows percentage change in active agents.",
@@ -377,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 36,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Agent adoption card ranks the top three agents by agent responses.",
+      "claim": "The Agent adoption card ranks its top three agents by agent responses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
       "quote": "Top agents: The top three agents, ranked by number of agent responses.",
@@ -388,18 +421,18 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 37,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The User adoption card shows total active users.",
+      "claim": "The User adoption card shows the total number of active users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "User adoption\nActive users: The total number of active users.",
+      "quote": "Active users: The total number of active users.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 38,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The User adoption card shows percentage change in active users.",
@@ -410,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 39,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The User adoption card ranks the top three groups by active users.",
+      "claim": "The User adoption card ranks its top three groups by active users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
       "quote": "Top groups: The top three groups, ranked by number of active users.",
@@ -421,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "What's changing; Risk assessment",
+      "n": 40,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Top groups can be viewed by Group, Organization or Job function.",
+      "claim": "The User adoption card can be viewed by group, organisation or job function.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
       "quote": "Select View by to see the top groups by Group (the default), Organization, or Job function.",
@@ -432,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "What's changing",
+      "n": 41,
+      "where": "What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "Job function appears only when the relevant organisational attributes have been uploaded.",
+      "claim": "Job function becomes available only when the relevant organisational data has been uploaded.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
       "quote": "The Job function filter only appears if your Insights admin uploads a .csv file with the organizational data attribute of FunctionType or your Global admin uploads a .csv file with the organizational data attribute of JobDiscipline.",
@@ -443,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 42,
       "where": "What's changing; Why it matters; Governance guidance",
       "type": "behaviour",
-      "claim": "Agent creation insights break active agents down by creator type.",
+      "claim": "Agent creation insights break down active agents by creator type.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
       "quote": "It shows the total number of active agents, along with a breakdown of active agents by creator type.",
@@ -454,8 +487,8 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "What's changing; Risk assessment",
+      "n": 43,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "User means agents built by users and optionally shareable with others.",
       "status": "supported",
@@ -465,8 +498,8 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "What's changing; Why it matters; Risk assessment",
+      "n": 44,
+      "where": "What's changing; Why it matters; Open questions",
       "type": "behaviour",
       "claim": "Your org means admin-approved agents built by and for the organisation.",
       "status": "supported",
@@ -476,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "What's changing; Risk assessment",
+      "n": 45,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Microsoft is a creator category for agents built by Microsoft.",
+      "claim": "Microsoft is the creator type for agents built by Microsoft.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
       "quote": "Microsoft: Agents built by Microsoft",
@@ -487,8 +520,8 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "What's changing; Risk assessment",
+      "n": 46,
+      "where": "What's changing; Open questions",
       "type": "behaviour",
       "claim": "Third party means admin-approved agents built by a third party.",
       "status": "supported",
@@ -498,29 +531,29 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "What's changing; Governance guidance",
+      "n": 47,
+      "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The User category shows how many user-created agents have more than one user, calling them shared agents.",
+      "claim": "The User creator type shows how many user-created agents are shared, defined as having more than one user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "On the User creator type, you can also see how many user-built agents are shared. Shared agents shows the number and percentage of user-created agents that have more than one user.",
+      "quote": "Shared agents shows the number and percentage of user-created agents that have more than one user.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 48,
       "where": "What's changing; Cost and licensing",
       "type": "behaviour",
       "claim": "Overview cards show agent responses in the Copilot Agent Dashboard view.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "On the cards you'll see the following metrics: Active agents; Active users; Agent responses (if using the Copilot Agent Dashboard view); Sessions (if using the Agent 365 Dashboard view)",
+      "quote": "Agent responses (if using the Copilot Agent Dashboard view)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 49,
       "where": "What's changing; Cost and licensing",
       "type": "behaviour",
       "claim": "Overview cards show sessions in the Agent 365 Dashboard view.",
@@ -531,7 +564,7 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 50,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Dashboard data can lag by up to six days.",
@@ -542,40 +575,18 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "What's changing; Risk assessment",
-      "type": "behaviour",
-      "claim": "Agent names are suppressed for groups smaller than the minimum group size to protect privacy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "To protect individual privacy, agent names and group metrics aren't shown for groups that are smaller than the minimum group size.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "What's changing; Risk assessment; rationale: risk",
-      "type": "behaviour",
-      "claim": "Group metrics are suppressed below the minimum group size to protect privacy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "To protect individual privacy, agent names and group metrics aren't shown for groups that are smaller than the minimum group size.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The Agent Dashboard page describes the analysed population as all employees with agent activity, with exclusions discussed separately in the briefing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "The analyzed population in the Agent Dashboard includes all employees who have had agent activity.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 51,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Overview suppresses agent names and group metrics below the minimum group size to protect privacy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
+      "quote": "To protect individual privacy, agent names and group metrics aren't shown for groups that are smaller than the minimum group size.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The preview notice says the feature allows personal data processing.",
@@ -586,10 +597,32 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 53,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Agent Dashboard page says the analysed population includes all employees who have had agent activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
+      "quote": "The analyzed population in the Agent Dashboard includes all employees who have had agent activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "availability",
+      "claim": "The Learn page still labels the Copilot Agent Dashboard view public preview and warns that preview features may change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
+      "quote": "The Copilot Agent Dashboard view within the Agent Dashboard is for public preview customers only. Features in preview might not be complete and could undergo changes before becoming available in the broader release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
       "where": "Risk assessment: Security & identity; Scope",
       "type": "behaviour",
-      "claim": "Automatic access is based on Entra ID manager hierarchy data.",
+      "claim": "Automatic senior-leader access is determined using the Microsoft Entra ID manager hierarchy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
       "quote": "Access is based on Microsoft Entra ID Data, specifically the manager hierarchy attribute.",
@@ -597,21 +630,21 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 56,
       "where": "Scope: Users and access",
       "type": "availability",
-      "claim": "Tenants qualify for senior-leader automatic access when a majority of users share a reporting line.",
+      "claim": "A tenant must have the majority of users in a single reporting line to qualify for automatic senior-leader access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "Tenants must meet both of the following criteria to qualify: The majority of users in the tenant are part of a single reporting line; for example, they report to the same CEO",
+      "quote": "Tenants must meet both of the following criteria to qualify:\nThe majority of users in the tenant are part of a single reporting line; for example, they report to the same CEO",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 57,
       "where": "Scope: Users and access; Open questions",
       "type": "availability",
-      "claim": "A qualifying tenant needs at least 2,500 users with an Entra ID.",
+      "claim": "A tenant must have at least 2,500 users with an Entra ID to qualify for automatic senior-leader access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
       "quote": "The tenant has at least 2,500 users with an Entra ID",
@@ -619,19 +652,19 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Risk assessment; Scope; rationale: impact",
+      "n": 58,
+      "where": "Risk assessment: Security & identity; Scope; rationale: impact",
       "type": "availability",
       "claim": "Automatically enabled senior leaders in qualifying tenants must be in the top three organisational levels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "For those qualifying tenants, only users who meet all of the following criteria are enabled by default: The user's in the top three levels in the organization.",
+      "quote": "For those qualifying tenants, only users who meet all of the following criteria are enabled by default:\nThe user's in the top three levels in the organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Risk assessment; Scope; rationale: impact",
+      "n": 59,
+      "where": "Risk assessment: Security & identity; Scope; rationale: impact",
       "type": "availability",
       "claim": "Automatically enabled senior leaders must have a significant portion of the organisation in their reporting line.",
       "status": "supported",
@@ -641,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Risk assessment; Scope; Governance guidance",
+      "n": 60,
+      "where": "Risk assessment: Security & identity; Scope",
       "type": "role",
-      "claim": "Global Administrators also have dashboard access, subject to the stated PIM caveat.",
+      "claim": "Users assigned Global Administrator are listed as having Agent Dashboard access, subject to the separately stated PIM qualification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
       "quote": "Users who are assigned the Global administrator role also have access to the Agent Dashboard.",
@@ -652,54 +685,54 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Risk assessment; Scope; Governance guidance; rationale: impact",
+      "n": 61,
+      "where": "Risk assessment: Security & identity; Scope; rationale: impact",
       "type": "role",
       "claim": "Enabled managers with existing team-level Copilot Analytics access can access the Agent Dashboard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "Enabled managers who already have team-level access to Copilot Analytics in Viva Insights can also access the dashboard. Managers can see agent insights scoped to the teams they're enabled to view.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Risk assessment; Scope; Governance guidance; rationale: impact",
-      "type": "role",
-      "claim": "Viva Insights Analysts with global partition access automatically have dashboard access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "The following types of users also have automatic access to the Agent Dashboard: Viva Insights Analysts with global partition access; Users with delegate access",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Risk assessment; Scope; Governance guidance; rationale: impact",
-      "type": "role",
-      "claim": "Users with delegate access also have automatic dashboard access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "The following types of users also have automatic access to the Agent Dashboard: Viva Insights Analysts with global partition access; Users with delegate access",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Risk assessment; Scope; Governance guidance; rationale: impact",
-      "type": "role",
-      "claim": "In PIM-enabled tenants, Global Administrators might lack dashboard access and must be explicitly added if access is wanted.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "If you're a Privileged Identity Management (PIM) enabled tenant, global admins might not have access to the Agent Dashboard. If you want to give global admins access to the Agent Dashboard, add them explicitly using these steps",
+      "quote": "Enabled managers who already have team-level access to Copilot Analytics in Viva Insights can also access the dashboard.",
       "severity": null,
       "fix": null
     },
     {
       "n": 62,
+      "where": "Risk assessment: Security & identity; Scope; Governance guidance; rationale: impact",
+      "type": "role",
+      "claim": "In PIM-enabled tenants Global Administrators might lack dashboard access and must be added explicitly if access is wanted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
+      "quote": "If you're a Privileged Identity Management (PIM) enabled tenant, global admins might not have access to the Agent Dashboard. If you want to give global admins access to the Agent Dashboard, add them explicitly",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risk assessment: Security & identity; Scope; rationale: impact",
+      "type": "role",
+      "claim": "Viva Insights Analysts with global partition access also have automatic Agent Dashboard access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
+      "quote": "The following types of users also have automatic access to the Agent Dashboard:\nViva Insights Analysts with global partition access",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risk assessment: Security & identity; Scope; rationale: impact",
+      "type": "role",
+      "claim": "Users with delegate access also have automatic Agent Dashboard access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
+      "quote": "The following types of users also have automatic access to the Agent Dashboard:\nViva Insights Analysts with global partition access\nUsers with delegate access",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
       "where": "Scope: Users and access",
       "type": "role",
-      "claim": "Global Administrators can disable access.",
+      "claim": "Microsoft 365 Global Administrators can disable dashboard access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
       "quote": "Microsoft 365 Global Administrators can disable access at any time.",
@@ -707,21 +740,32 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Scope: Agents covered",
+      "n": 66,
+      "where": "Scope: Clouds and platforms",
       "type": "availability",
-      "claim": "Both views cover agents built in Microsoft Copilot Studio, SharePoint and Microsoft 365 Agents Toolkit.",
+      "claim": "The dashboard is not currently available for national or regional clouds, including U.S. Government clouds and Office 365 operated by 21Vianet.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "Both views cover adoption metrics aggregated at the user level, for agents that might be: Built in Microsoft Copilot Studio, SharePoint, and Microsoft 365 Agents Toolkit",
+      "quote": "The Agent Dashboard isn't currently available for national/regional cloud deployments including but not limited to Microsoft's U.S. Government clouds and Office 365 operated by 21Vianet.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
+      "n": 67,
       "where": "Scope: Agents covered",
-      "type": "availability",
-      "claim": "Both views cover agents built by end users, formally published by the organisation, or created by Microsoft or third parties.",
+      "type": "behaviour",
+      "claim": "Both dashboard views cover agents built in Microsoft Copilot Studio, SharePoint and Microsoft 365 Agents Toolkit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
+      "quote": "Both views cover adoption metrics aggregated at the user level, for agents that might be:\nBuilt in Microsoft Copilot Studio, SharePoint, and Microsoft 365 Agents Toolkit",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Scope: Agents covered",
+      "type": "behaviour",
+      "claim": "Both views cover end-user-built agents, organisation-published agents and agents created by Microsoft or third parties.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
       "quote": "Built by end users, formally published by your organization, and created by Microsoft or third parties",
@@ -729,10 +773,21 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 69,
       "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Viva feature access management policy changes take effect within 24 hours unless a feature states otherwise.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "Changes to access policies take effect for the user within 24 hours, unless noted for a specific feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls: Other settings",
       "type": "default",
-      "claim": "Minimum group size defaults to 10 employees.",
+      "claim": "The dashboard minimum group size defaults to 10 employees.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "The dashboards' adoption and impact pages provide group-level metrics for groups that meet or exceed the minimum group size you set, which by default is 10 employees.",
@@ -740,10 +795,10 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Governance controls",
+      "n": 71,
+      "where": "Governance controls: Other settings",
       "type": "behaviour",
-      "claim": "The minimum group size must be at least five.",
+      "claim": "The documented minimum-group-size setting must be at least five employees.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "Enter your preferred minimum group size, which must be at least five, then select Save.",
@@ -751,21 +806,21 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Risk assessment: Data exposure; Governance controls",
+      "n": 72,
+      "where": "Risk assessment: Data exposure; Governance controls: Other settings",
       "type": "applicability",
-      "claim": "The unified exclusion list hides selected employees from dashboard aggregates.",
+      "claim": "A unified exclusion list can hide chosen employees' data from Agent Dashboard aggregates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Your organization might want to exclude certain users from being included in the aggregated insights in the Microsoft Copilot Dashboard, Agent Dashboard, Consumption Dashboard, or Viva Insights behavior collaboration reports",
+      "quote": "Your organization might want to exclude certain users from being included in the aggregated insights in the Microsoft Copilot Dashboard, Agent Dashboard, Consumption Dashboard, or Viva Insights",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The exclusion-list policy must be turned on to use the list.",
+      "n": 73,
+      "where": "Governance controls: Other settings",
+      "type": "applicability",
+      "claim": "The exclusion-list policy must be turned on to use an exclusion list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "To use an exclusion list, you must turn on the policy.",
@@ -773,21 +828,21 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Governance controls",
+      "n": 74,
+      "where": "Governance controls: Other settings",
       "type": "applicability",
-      "claim": "Organisational data upload affects dashboard attributes and is covered by the cited manage-settings page.",
+      "claim": "Organisational-data uploads affect dashboard insights and their configuration is described on the manage-settings page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Upload organizational data for the Copilot Dashboard and Agent Dashboard\nIf your company has Viva Insights licenses, your Viva Insights Administrator can continue to upload organizational data through the Viva Insights web app",
+      "quote": "If the Viva Insights Administrator and Microsoft 365 Global Administrator both upload data, the dashboard displays insights based on the merge of the uploads and show data based on the more recent upload.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
-      "where": "Governance controls",
+      "n": 75,
+      "where": "Governance controls: Other settings",
       "type": "applicability",
-      "claim": "VFAM can limit Agent 365 Dashboard reporting to agents available to all users.",
+      "claim": "VFAM can restrict Agent 365 Dashboard reporting to agents available to all users instead of including non-public agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "You can also use VFAM to set whether reporting in the Agent 365 Dashboard view includes non-public agents, or only agents available to all users in the organization.",
@@ -795,19 +850,19 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Governance controls",
+      "n": 76,
+      "where": "Governance controls: Other settings",
       "type": "behaviour",
-      "claim": "Non-public agents include the Your org and User creator types.",
+      "claim": "Non-public agents are those with creator type Your org or User.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Non-public agents include agents with a creator type of Your org or user, and might not be available to all users in your organization.",
+      "quote": "Non-public agents include agents with a creator type of Your org or user, and might not be available to all users in your organization. Public agents include those created by Microsoft and third parties.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Governance controls",
+      "n": 77,
+      "where": "Governance controls: Other settings",
       "type": "default",
       "claim": "The Agent 365 Dashboard includes all agents by default.",
       "status": "supported",
@@ -817,43 +872,43 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 78,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "The Overview page is reporting; Learn describes no actions it takes on agents or users.",
+      "claim": "The Overview page is reporting and its Learn page describes no action it takes on agents or users.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Insights Agent Dashboard Overview page actions modify agents users automation. Read agent-dashboard in full and manage-settings-copilot-dashboard. Overview documents metrics, filters and links to reporting, not agent or user mutation.",
+      "quote": "Searched: Viva Insights Agent Dashboard Overview reporting actions agents users. Read agent-dashboard in full and manage-settings-copilot-dashboard; Overview documents metrics, filters and navigation, not actions performed on agents or users.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
+      "n": 79,
       "where": "Governance guidance: Before rollout, first bullet",
       "type": "consistency",
-      "claim": "The checklist asks readers to check existing individual dashboard access, but the table contains only feature-enablement policies.",
+      "claim": "The checklist asks readers to check existing dashboard access, but the controls table has only feature-enablement policies and no individual-access-management row.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Checklist: 'check who already has access to the Viva Insights web app and the Agent Dashboard'. Table rows: 'Whether the Agent Dashboard ... is available' and 'Whether the Viva Insights web app ... is on'.",
+      "quote": "Checklist: 'check who already has access to the Viva Insights web app and the Agent Dashboard'. Table: 'Whether the Agent Dashboard ... is available' and 'Whether the Viva Insights web app ... is on'.",
       "severity": "minor",
-      "fix": "Remove 'and check who already has access to the Viva Insights web app and the Agent Dashboard (enabled managers, global-partition analysts, delegates, and Global Administrators, who must be added explicitly in PIM enabled tenants)' from the first Before rollout bullet. Keep 'Decide who should see group-level agent data.' Do not add a control row."
+      "fix": "Replace the first Before rollout bullet with 'Decide who should see group-level agent data.' Remove the existing instruction to check individual access and its parenthetical list; do not add a control row."
     },
     {
-      "n": 75,
-      "where": "Scope: Clouds and platforms",
-      "type": "availability",
-      "claim": "The dashboard is not currently available in national or regional cloud deployments, including Microsoft's U.S. Government clouds and Office 365 operated by 21Vianet.",
+      "n": 80,
+      "where": "controls[0].api; controls[1].api",
+      "type": "command",
+      "claim": "Add-VivaModuleFeaturePolicy and every parameter printed in the two calls are documented in Exchange Online PowerShell, with $false disabling the feature and Everyone applying the policy to all users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-      "quote": "The Agent Dashboard isn't currently available for national/regional cloud deployments including but not limited to Microsoft's U.S. Government clouds and Office 365 operated by 21Vianet.",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
+      "quote": "Add-VivaModuleFeaturePolicy -FeatureId <String> -IsFeatureEnabled <Boolean> -ModuleId <String> -Name <String> [-Everyone]\n$false: The feature is not enabled by the policy.\nThe Everyone switch specifies that the policy applies to all users in the organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 76,
+      "n": 81,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "The Copilot Agent Dashboard view reports Copilot Credit usage by employees without Microsoft Copilot licences.",
+      "claim": "The Copilot Agent Dashboard view reports associated Copilot Credit usage by employees without Microsoft Copilot licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
       "quote": "Provides leaders and analysts with actionable insights into agent adoption and associated Copilot Credit usage, which measures how agents are used by employees who don't have Microsoft Copilot licenses.",
@@ -862,14 +917,14 @@
     }
   ],
   "precheck": {
-    "at": "2026-11-22T02:05:18.742Z",
+    "at": "2026-11-29T09:25:39.542Z",
     "summary": {
       "links": 6,
-      "unreachable": 0,
+      "unreachable": 5,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -880,28 +935,28 @@
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/feature-access-management",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/control-access-admin-center",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -910,7 +965,7 @@
         "side": "ui",
         "governs": "Whether the Agent Dashboard, including its Overview page, is available",
         "docs": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Microsoft Viva",
@@ -922,23 +977,33 @@
           "Agent Dashboard",
           "Add policy"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Microsoft Viva",
+          "Viva Insights",
+          "Set up and management",
+          "Access Management",
+          "Turn Advanced Insights on or off",
+          "Feature access management",
+          "Agent Dashboard",
+          "Add policy"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether the Agent Dashboard, including its Overview page, is available",
         "docs": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-VivaModuleFeaturePolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether the Viva Insights web app, which hosts the Agent Dashboard, is on",
         "docs": "https://learn.microsoft.com/viva/control-access-admin-center",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Viva",
@@ -946,16 +1011,22 @@
           "Manage feature access",
           "Create a policy"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Viva",
+          "Settings",
+          "Manage feature access",
+          "Create a policy"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether the Viva Insights web app, which hosts the Agent Dashboard, is on",
         "docs": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-VivaModuleFeaturePolicy",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -965,6 +1036,12 @@
       "date": "2026-11-21",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-22",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

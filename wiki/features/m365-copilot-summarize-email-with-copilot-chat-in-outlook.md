@@ -40,6 +40,9 @@ sources:
   - title: "Learn about using Microsoft Purview Data Loss Prevention to protect interactions with Microsoft 365 Copilot, Copilot Chat, and Cowork"
     url: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
     kind: "learn"
+  - title: "Data protection and auditing for Microsoft Copilot"
+    url: "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing"
+    kind: "learn"
   - title: "Supported Copilot resources for Tenant Configuration Management (preview)"
     url: "https://learn.microsoft.com/graph/utcm-copilot-resources"
     kind: "learn"
@@ -48,6 +51,9 @@ sources:
     kind: "learn"
   - title: "Microsoft Copilot usage report"
     url: "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage"
+    kind: "learn"
+  - title: "Microsoft 365 Copilot release notes"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026"
     kind: "learn"
   - title: "Whether Copilot Chat is pinned in Outlook and other Microsoft 365 apps, tenant-wide (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true"
@@ -68,7 +74,7 @@ controls:
       kind: "graph"
       call: "POST /beta/admin/configurationManagement/configurationMonitors"
       docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true"
-    note: "AI administrator role. API in preview: mode applyOnce with resource microsoft.copilot.copilotchatpinning; tenant-level policies only. Changes take up to 48 hours."
+    note: "AI administrator role. API in preview: mode applyOnce with resource microsoft.copilot.copilotchatpinning; tenant-level policies only. Changes take up to 48 hours. properties.value \"0\" disables pinning, \"1\" enables it."
   - governs: "Whether Copilot Chat is pinned for specific groups of users"
     scope: "group"
     ui:
@@ -84,7 +90,7 @@ controls:
       path: "Settings > Integrated Apps > Available Apps > app > Block app"
       docs: "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365"
     api: null
-    note: "Global Admin. Blocks licensed users too. Does not affect Teams."
+    note: "Global Admin. Blocks licensed users too. This page says Teams is unaffected; Manage Copilot Chat says the block includes Teams."
   - governs: "Which users can self-install and use the Copilot app in Outlook and the Microsoft Copilot app"
     scope: "group"
     ui:
@@ -103,7 +109,7 @@ controls:
       kind: "powershell"
       call: "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy"
-    note: "Rule condition Content contains > Sensitivity labels. Covers emails sent on or after January 1, 2025. Example 4 creates the policy with -Locations first."
+    note: "Rule condition Content contains > Sensitivity labels, action Prevent Copilot and Cowork from processing content. Covers emails sent on or after January 1, 2025. Example 4 creates the policy with -Locations first."
 confidence: "medium"
 created: "2026-11-29"
 updated: "2026-11-29"
@@ -113,19 +119,23 @@ changes:
     note: "New briefing: one-click email summaries for unlicensed Copilot Chat users in Outlook, with pinning, Integrated Apps and Copilot DLP controls."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 82 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected: user permissions and encrypting labels already limit summaries; removed the claim that no Copilot DLP policy exists until an admin creates one; a meter is not published rather than absent; noted the Teams disagreement on Integrated Apps blocking."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 76
-  unconfirmed: 1
-  contradicted: 5
-  attempts: 1
-  hash: "8fa7e4aece3b2e9a27985712bd5310b7"
+  claims: 89
+  confirmed: 89
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "7301f70a9a97889c55dfe7f7fa8543b9"
 ---
 
 ## What's changing
@@ -138,9 +148,9 @@ The roadmap record shows the item as Launched, with a target of August CY2025, i
 
 ## Why it matters
 
-This puts AI summarising of mail in front of the users an organisation chose not to license for Microsoft 365 Copilot, usually most of the workforce. Each summary sends the open email to Copilot Chat, including mail from outside the organisation, which Microsoft's DLP page names as a route for prompt injection. Expect users who had never opened Copilot Chat to start using it, and questions to the helpdesk about where the button came from and how accurate it is.
+This puts AI summarising of mail in front of the users an organisation chose not to license for Microsoft 365 Copilot, usually most of the workforce. Each summary sends the open email, where the user's permissions and the email's protection settings allow Copilot to process it, to Copilot Chat, including mail from outside the organisation, which Microsoft's DLP page names as a route for prompt injection. Expect users who had never opened Copilot Chat to start using it, and questions to the helpdesk about where the button came from and how accurate it is.
 
-If nobody acts, the feature stays available wherever Copilot Chat is pinned, which is the default. Sensitivity labels on their own do not keep an email out of the summary. A DLP policy for the Copilot location does that, and nobody has one until an administrator creates it. Organisations that meant Copilot to be for licensed users only need to set pinning and the Copilot app's availability to match that decision.
+If nobody acts, the feature stays available wherever Copilot Chat is pinned, which is the default. A sensitivity label that applies encryption can prevent summarisation when the user lacks VIEW or EXTRACT usage rights ([Data protection and auditing for Microsoft Copilot](https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing)). A DLP policy for the Copilot location can keep labelled email out of the summary. Organisations that meant Copilot to be for licensed users only need to set pinning and the Copilot app's availability to match that decision.
 
 ## Risk assessment
 
@@ -191,7 +201,6 @@ If nobody acts, the feature stays available wherever Copilot Chat is pinned, whi
 
 ### After rollout
 - Test with an unlicensed account in classic and new Outlook for Windows, allowing 48 hours after a pinning change, that the summary entry point matches your decision.
-- Review DLP alerts for the Copilot location policy, and add the **External users** condition once it leaves preview if external mail is a concern.
 
 ## Governance controls
 
@@ -200,15 +209,15 @@ If nobody acts, the feature stays available wherever Copilot Chat is pinned, whi
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Copilot Chat is pinned in Outlook and other Microsoft 365 apps, tenant-wide</strong><br><small>Tenant</small><br><small class="controls__note">AI administrator role. API in preview: mode applyOnce with resource microsoft.copilot.copilotchatpinning; tenant-level policies only. Changes take up to 48 hours.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › Pin Microsoft Copilot Chat <a href="https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&amp;preserve-view=true" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot Chat is pinned in Outlook and other Microsoft 365 apps, tenant-wide</strong><br><small>Tenant</small><br><small class="controls__note">AI administrator role. API in preview: mode applyOnce with resource microsoft.copilot.copilotchatpinning; tenant-level policies only. Changes take up to 48 hours. properties.value &quot;0&quot; disables pinning, &quot;1&quot; enables it.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › Pin Microsoft Copilot Chat <a href="https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&amp;preserve-view=true" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Copilot Chat is pinned for specific groups of users</strong><br><small>Group</small><br><small class="controls__note">The policy's scope is set in the wizard's basics and scope step. Microsoft does not recommend it for most customers.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Office policies › Go to Microsoft 365 Cloud Policy › Create › policies › Pin Microsoft Copilot Chat <a href="https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether the Copilot app (Copilot Chat in Outlook and the Microsoft Copilot app) is blocked for the whole organisation</strong><br><small>Tenant</small><br><small class="controls__note">Global Admin. Blocks licensed users too. Does not affect Teams.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Integrated Apps › Available Apps › app › Block app <a href="https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether the Copilot app (Copilot Chat in Outlook and the Microsoft Copilot app) is blocked for the whole organisation</strong><br><small>Tenant</small><br><small class="controls__note">Global Admin. Blocks licensed users too. This page says Teams is unaffected; Manage Copilot Chat says the block includes Teams.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Integrated Apps › Available Apps › app › Block app <a href="https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users can self-install and use the Copilot app in Outlook and the Microsoft Copilot app</strong><br><small>Group</small><br><small class="controls__note">Global Admin. Does not undo admin deployments; remove unlicensed users from any Copilot app deployment as well.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Integrated Apps › Available Apps › app › Users › Specific users/group in the organization can install <a href="https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which sensitivity-labelled emails Copilot Chat may process</strong><br><small class="controls__note">Rule condition Content contains &gt; Sensitivity labels. Covers emails sent on or after January 1, 2025. Example 4 creates the policy with -Locations first.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which sensitivity-labelled emails Copilot Chat may process</strong><br><small class="controls__note">Rule condition Content contains &gt; Sensitivity labels, action Prevent Copilot and Cowork from processing content. Covers emails sent on or after January 1, 2025. Example 4 creates the policy with -Locations first.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-**How the controls interact.** Pinning decides whether Copilot Chat appears in Outlook's navigation. It does not stop use: with **Do not pin Copilot Chat in Microsoft 365 apps** set, users can still add Copilot from the app store and reach m365.cloud.microsoft/chat. Microsoft's [Copilot Chat management page](https://learn.microsoft.com/copilot/manage/manage-copilot-chat) gives the Integrated Apps availability setting as the way to keep the Copilot app from unlicensed users. Blocking the app in Integrated Apps blocks it tenant-wide across the Microsoft Copilot app, Outlook and the web, including for licensed users. Neither Integrated Apps control affects Teams, which follows the Teams admin center.
+**How the controls interact.** Pinning decides whether Copilot Chat appears in Outlook's navigation. It does not stop use: with **Do not pin Copilot Chat in Microsoft 365 apps** set, users can still add Copilot from the app store and reach m365.cloud.microsoft/chat. Microsoft's [Copilot Chat management page](https://learn.microsoft.com/copilot/manage/manage-copilot-chat) gives the Integrated Apps availability setting as the way to keep the Copilot app from unlicensed users. Blocking the app in Integrated Apps blocks it tenant-wide across the Microsoft Copilot app, Outlook and the web, including for licensed users. The Integrated Apps page says neither Integrated Apps control affects Teams, which follows the Teams admin center. Microsoft documentation disagrees here: [Manage Copilot Chat](https://learn.microsoft.com/copilot/manage/manage-copilot-chat#block-users-from-using-copilot-chat) also says the Integrated Apps block includes Teams.
 
 **Pinning dates.** The pinning page says the setting no longer applies to the Microsoft Copilot app and that Copilot Chat cannot be unpinned from the navigation for all tenants worldwide, giving January 28, 2026 in one section and January 20, 2026 in another. The same page still says **Do not pin** leaves Copilot Chat unavailable by default in Teams and Outlook.
 
@@ -225,23 +234,14 @@ If nobody acts, the feature stays available wherever Copilot Chat is pinned, whi
 - When does the DLP **Email is received from** > **External users** condition leave preview? Watch the Purview DLP page and Message center.
 
 <!-- rationale
-risk: Medium. Unlicensed users can send any open email, including external mail, to Copilot Chat for summarising; DLP for the Copilot location can exclude labelled email, but nothing applies until an administrator creates that policy.
-cost: Low. Copilot Chat (Basic) is included with eligible Microsoft 365 licences, and no meter is attached to this feature; the cost is admin time on pinning, app availability and DLP decisions.
+risk: Medium. Unlicensed users can send open email that their permissions and protection settings allow Copilot to process, including external mail, to Copilot Chat for summarising; DLP for the Copilot location can exclude labelled email.
+cost: Low. Copilot Chat (Basic) is included with eligible Microsoft 365 licences, and neither the roadmap record nor the Copilot overview publishes a meter for these email summaries; the cost is admin time on pinning, app availability and DLP decisions.
 impact: High. It reaches every Outlook user who has Copilot Chat pinned without a Microsoft 365 Copilot licence, and pinning is the default setting.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] rationale: risk; Why it matters / behaviour: Unlicensed users can send any open email to Copilot Chat for summarising. | Found: If the user has VIEW but not EXTRACT, Copilot doesn't summarize the content, but it can return a link so the user can open it outside Copilot. When this content is open in an app, the user can't use Copilot with it. | Fix: Replace 'any open email' in the risk rationale with 'open email that their permissions and protection settings allow Copilot to process'; qualify the corresponding Why it matters sentence the same way. Cite https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing. | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing
-- [contradicted, blocker] Why it matters / applicability: Sensitivity labels on their own do not keep email out of a Copilot summary. | Found: When content is encrypted, whether by a sensitivity label or by Azure Rights Management without a label, the user must have both the VIEW and EXTRACT usage rights for Copilot to summarize or return the content. | Fix: Replace the sensitivity-label sentence with 'A sensitivity label that applies encryption can prevent summarisation when the user lacks VIEW or EXTRACT usage rights.' Cite https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing. | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing
-- [contradicted, blocker] Why it matters / default: Nobody has a DLP policy for the Copilot location until an administrator creates one. | Found: Microsoft created a default DLP policy called Default DLP policy - Protect sensitive M365 Copilot interactions. | Fix: Remove 'and nobody has one until an administrator creates it'. The Microsoft-created default policy detects sensitive information types in prompts and initially logs events in simulation mode; it is not a sensitivity-label email exclusion policy. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-default-policy
-- [unsupported, blocker] rationale: cost / cost: No meter is attached to this feature. | Found: Searched: 'Copilot Chat Outlook summaries price meter billing free included'; read Copilot overview and roadmap record and the pay-as-you-go-meters excerpt. None explicitly states that these summaries are unmetered. | Fix: Replace 'and no meter is attached to this feature' with 'and neither the roadmap record nor the Copilot overview publishes a meter for these email summaries'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: Expansion of Outlook Copilot Chat to the wider mailbox is a separate change. | Found: Roadmap ID: 531910 ... Copilot Chat in Outlook for affected users will expand from reasoning over a single email thread to reasoning over the user's entire inbox, calendar, meetings, and other enterprise data | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026 to sources for the separate mailbox-expansion claim; the related wiki briefing is not evidence. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026
-- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply tenant Copilot pinning with mode applyOnce and resource microsoft.copilot.copilotchatpinning. | Found: Create a new configurationMonitor ... applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Keep the call. Add to controls[0].note: 'The baseline resource properties.value is a string: "0" disables pinning and "1" enables it.' This deciding property is documented at https://learn.microsoft.com/graph/utcm-copilot-resources#copilotchatpinning-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true
-- [supported, minor] controls[2].note; Governance controls: How the controls interact / applicability: Integrated Apps controls do not affect Teams. | Found: The app is only be blocked in the Microsoft Copilot application and Outlook. Teams continues to honor the current setting for Teams Apps made in the Teams admin center | Fix: Add after the Teams sentence: 'Microsoft documentation disagrees here: Manage Copilot Chat also says the Integrated Apps block includes Teams.' Cite https://learn.microsoft.com/copilot/manage/manage-copilot-chat#block-users-from-using-copilot-chat alongside the existing Integrated Apps reference. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
-- [supported, minor] controls[4].ui; Governance controls table / admin-path: Label-based email DLP is configured via Purview > Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the printed path, which reaches the correct policy location. Add to controls[4].note: 'Then configure Content contains > Sensitivity labels and the action Prevent Copilot and Cowork from processing content.' The cited page documents both the condition and deciding action. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks readers to review DLP alerts and add the External users condition, but those controls do not have corresponding rows. | Found: Review DLP alerts for the Copilot location policy, and add the External users condition ...; controls[4] instead governs sensitivity-labelled emails and specifies Content contains > Sensitivity labels. | Fix: Remove the After rollout bullet asking readers to review alerts and add the External users condition; neither control has a table row. Do not add rows as part of this correction.
-- [contradicted, minor] rationale: risk / applicability: Nothing protects email from Copilot processing until an administrator creates the DLP policy. | Found: If the user has VIEW but not EXTRACT, Copilot doesn't summarize the content ... When this content is open in an app, the user can't use Copilot with it. | Fix: Remove 'but nothing applies until an administrator creates that policy' from the risk rationale; existing encryption and usage rights already apply. | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing
+- [supported, minor] controls[0].ui; Governance guidance: Before rollout; rendered controls table / admin-path: Tenant pinning is configured in Microsoft 365 admin center at Copilot > Settings > Pin Microsoft Copilot Chat. | Found: Sign in to the Microsoft 365 admin center. Go to Copilot > Settings. Select Pin Microsoft Copilot Chat. | Fix: Keep the cited route, but add: 'Configure Microsoft Copilot settings gives another route: Copilot > Settings > User access > Pin Copilot Chat.' Cite https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center#configure-user-access, whose table gives that route. | Source: https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar
+- [supported, minor] controls[4].ui; rendered controls table / admin-path: The Copilot DLP policy location is reached in Microsoft Purview portal through Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the supported location path and add to controls[4].note: 'The UI path ends at the policy location. In the rule, configure Content contains > Sensitivity labels and the action Prevent Copilot and Cowork from processing content.' The cited page documents both rule labels; this makes the remaining route explicit without inventing wizard labels. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

@@ -1,0 +1,824 @@
+{
+  "slug": "microsoft-purview-insider-risk-management-new-quick-policies-to-detect-data-theft-from-mic",
+  "roadmapId": 543244,
+  "title": "Microsoft Purview Insider Risk Management: quick policy for data theft from Microsoft Fabric and non-Microsoft 365 apps",
+  "status": "verified-with-gaps",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 15: severity blocker on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page",
+    "claim 51: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page",
+    "the verifier wrote \"hold\" but listed no blocker and fewer than three majors; the claims decide, so the page is not held"
+  ],
+  "hold": null,
+  "counts": {
+    "claims": 59,
+    "confirmed": 55,
+    "unconfirmed": 1,
+    "contradicted": 3,
+    "blocker": 0,
+    "major": 0,
+    "minor": 5
+  },
+  "summary": "Hold: the risk rationale overstates policy creation as a prerequisite for monitoring; Microsoft documents activity collection from globally enabled indicators even without a policy. The roadmap facts, portal paths and processing-unit meter are supported, but the assurance that monitored users see no app changes is not documented.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; What's changing",
+      "type": "record",
+      "claim": "Roadmap item 543244 adds a Purview Insider Risk Management quick policy for data theft from Fabric, Box, Dropbox, Google Drive, Azure and AWS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are adding to Insider Risk Management a pre-configured quick policy template to detect data theft from Microsoft Fabric and non-Microsoft 365 data sources like Box, Dropbox, Google Drive, Azure and Amazon Web Services (AWS).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap general availability target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-03-09T23:15:17.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-09T23:15:17\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; controls[0].note; Scope",
+      "type": "behaviour",
+      "claim": "Data theft from non-Microsoft 365 apps by users leaving your organization detects potential theft, including from Fabric, by departing users or users whose Entra ID account was deleted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+      "quote": "Data theft from non-Microsoft 365 apps by users leaving your organization: Detects potential data theft from non-Microsoft 365 cloud apps, including Microsoft Fabric, by users leaving your organization or whose account was deleted from Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Quick policy settings populate from recommended best practices or the latest analytics scan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+      "quote": "Quick policy settings automatically populate from recommended best practices or on results from the latest analytics scan in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "After reviewing the settings, an administrator can configure a quick policy with a single selection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+      "quote": "When you start the quick policy workflow, review the policy settings and configure the policy with a single selection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Quick policy conditions can be changed after creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+      "quote": "If you need to customize a quick policy, change the conditions after the policy is created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Risk assessment",
+      "type": "default",
+      "claim": "The new quick policy is admin-opt-in: its policy-based detection requires an administrator to create and configure it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "Before potentially risky activities can trigger alerts, you must configure a policy. Use the policy workflow to create new Insider Risk Management policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; rationale: risk",
+      "type": "default",
+      "claim": "All global Insider Risk Management policy indicators are disabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "All global indicators are disabled by default; you must select one or more indicators to configure an Insider Risk Management policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "rationale: risk",
+      "type": "absence",
+      "claim": "Nothing is monitored until an administrator creates the policy and turns on the indicators.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "if a user copies data to personal cloud storage services or portable storage devices and you select these indicators only in global settings, you can review the user's potentially risky activity in the Activity explorer.",
+      "severity": "minor",
+      "fix": "Replace the risk rationale with: 'Low. The new quick policy requires an administrator to create and configure it. All global indicators are disabled by default.' This preserves the supported opt-in assessment without claiming that policy creation is required for all monitoring or billing."
+    },
+    {
+      "n": 16,
+      "where": "controls[0].ui; What's changing; Governance guidance: At rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Microsoft Purview portal route to the quick policy workflow is Insider Risk Management > Policies > Create policy > Quick policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+      "quote": "To get started, go to Insider Risk Management > Policies and select Create policy > Quick policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell cmdlet or Microsoft Graph API for creating this Insider Risk Management quick policy is documented at November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Insider Risk Management create quick policy PowerShell Security Compliance New-InsiderRiskPolicy Microsoft Graph API'; opened insider-risk-management-policies and insider-risk-management-configure. Results document portal creation, not a policy-create cmdlet or Graph operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; What's changing; Scope; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "Creating quick policies requires an unrestricted administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+      "quote": "You must be an unrestricted administrator to create quick policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[2].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "Role-group members without assigned administrative units are unrestricted administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Members who aren't assigned administrative units are unrestricted administrators and have access to all settings, policies, and user data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Open questions",
+      "type": "availability",
+      "claim": "Learn marks the cloud storage and cloud service indicators as preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "Insider Risk Management includes the following cloud indicators (preview):\n- Cloud storage indicators, including Google Drive, Box, and Dropbox\n- Cloud service indicators, including Amazon S3 and Azure (Storage and SQL Server)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "licensing.notes; controls[1].note; What's changing; Scope",
+      "type": "licensing",
+      "claim": "Cloud storage, cloud service and Microsoft Fabric indicators require pay-as-you-go billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "To use this indicator, enable pay-as-you-go billing in your organization.\nTo use the Microsoft Fabric indicators, enable pay-as-you-go billing in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Risk assessment; Scope; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Selecting cloud storage and cloud service indicators requires connecting the relevant cloud apps in Microsoft Defender.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "To select from cloud indicators in Insider Risk Management settings and policies, you must first connect to the relevant cloud apps in Microsoft Defender, if you didn't already.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].ui; Governance guidance: At rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Microsoft Purview portal route to indicator settings is Insider Risk Management > Settings > Policy indicators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "In the Microsoft Purview portal, go to Insider Risk Management > Settings > Policy indicators.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell cmdlet or Microsoft Graph API for selecting global Insider Risk Management indicators is documented at November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Insider Risk Management global policy indicators settings configure PowerShell cmdlet Microsoft Graph API'; opened insider-risk-management-settings-policy-indicators and insider-risk-management-configure. No indicator-setting command or Graph operation was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing: Caps; Governance guidance: At rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Cloud storage indicators can be turned off per app in settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "After configuring the cloud storage indicators, you can turn off indicators for the apps you don't want to use in settings. For example, you can select a content download indicator for Box and Google Drive, but not Dropbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].governs; Governance controls",
+      "type": "applicability",
+      "claim": "Global indicator selections apply across Insider Risk Management policies and cannot be individually configured in the policy workflow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "To enable policy indicators for all insider risk policies, complete the following steps:\nThe indicators you select on the Policy indicators settings page can't be individually configured when creating or editing an insider risk policy in the policy workflow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Purview route for adding members is Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Select Settings in the upper-right corner of the page, select Roles and groups, then select Roles groups in the left navigation pane.\nSelect the Insider Risk Management role group, then select Edit.\nSelect Choose users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"Insider Risk Management\" -Member \"<user-UPN>\" adds the user to the role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group.\nThe Identity parameter specifies the role group to add a member to.\nThe Member parameter specifies who you want to add to the role group.\nUser ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].governs; Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Membership of the Insider Risk Management role group grants policy and settings configuration permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins |\n| Configure policies and settings | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Access to Insider Risk Management alerts and cases is governed by the solution's role groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Depending on how you want to manage Insider Risk Management policies and alerts, assign users to specific role groups to manage different sets of Insider Risk Management features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap states that users are pseudonymized by default.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Built with privacy by design, users are pseudonymized by default, and role-based access controls and audit logs are in place to help ensure user-level privacy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The departing-users policy detects risky activities, scores risk and generates alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policy-templates",
+      "quote": "This policy template uses exfiltration indicators for risk scoring and focuses on detection and alerts in this risk area.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The cited Learn policy page does not say this quick policy itself blocks or changes activity in source apps.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Insider Risk Management quick policy turn off disable policy activate deactivate' and 'Insider Risk Management passive monitoring not impact user experience cloud apps policy'; read insider-risk-management-policies and departing-users policy templates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Autonomy & actions; Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The departing-users template starts scoring with either the HR connector or the Entra account-deletion trigger.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policy-templates",
+      "quote": "When you use either the Microsoft HR connector or the option to automatically check for user account deletion in Microsoft Entra for your organization, this template starts scoring for risk indicators relating to these activities and how they correlate with user employment status.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Scope: Sources; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Cloud indicators include Box, Dropbox, Google Drive, Amazon S3 and Azure Storage and SQL Server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "Cloud storage indicators, including Google Drive, Box, and Dropbox\nCloud service indicators, including Amazon S3 and Azure (Storage and SQL Server)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Sources; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft Fabric indicators cover workloads such as Power BI and Lakehouse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "These indicators include policy indicators for Microsoft Fabric workloads such as Power BI and Lakehouse.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.model; Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, combining the product's supported subscription and user licensing with pay-as-you-go indicators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "The pay-as-you-go billing model builds on the per-user licensing model. The two are complementary, not mutually exclusive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Insider Risk Management requires a supported subscription and appropriate licenses assigned to users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "To access and use Insider Risk Management, administrators need to verify their organization has a supported subscription and assign the appropriate licenses to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The billing models page describes the general per-user Purview model as Microsoft 365 E3/E5/A5/F5/G5 for Microsoft 365 and endpoint assets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "The per-user licensing model is the familiar Microsoft 365 E3/E5/A5/F5/G5 model. It remains unchanged. This licensing model enables you to apply Microsoft Purview controls and protections to Microsoft 365 and Windows/macOS endpoint-based assets.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: cost; licensing.notes; summary; Why it matters; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Insider Risk Management indicators for Box, Dropbox, Google Drive, AWS, Azure and Microsoft Fabric Power BI are metered on data security processing units, supporting variable cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Insider Risk Management indicators that detect activity in cloud storage apps (Box, Dropbox, Google Drive), cloud services (AWS, Azure), and Microsoft Fabric (Power BI) are billed on data security processing units.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: Meter; Risk assessment: Change & support; rationale: cost",
+      "type": "cost",
+      "claim": "One Insider Risk Management processing unit represents the compute needed to process 10,000 user activities matching selected non-Microsoft 365 indicators in data theft and data leak policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "processes user activities corresponding to the non-Microsoft 365 indicators selected in data theft and data leak policies to generate insights, alerts, and cases. For Insider Risk Management, a processing unit represents the compute required to process 10,000 such user activities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "licensing.notes; Why it matters; Cost and licensing: Meter; Scope; Governance guidance: Before rollout",
+      "type": "cost",
+      "claim": "Pay-as-you-go billing is Azure based and requires linking the Microsoft 365 tenant to an active Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "The billing mechanisms are Azure based, so you must associate your Microsoft 365 tenant with an active Azure subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Meter; Why it matters",
+      "type": "cost",
+      "claim": "An Azure bill is generated at the end of each month for pay-as-you-go charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "An Azure bill is generated at the end of the month for the total number of pay-as-you-go charges across all Microsoft solutions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: Meter; Governance guidance: Before rollout",
+      "type": "cost",
+      "claim": "The billing models page links to Microsoft Purview pay-as-you-go pricing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Understand pricing and estimate your expected monthly costs for pay-as-you-go capabilities:\n- Microsoft pay-as-you-go pricing",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: final paragraph",
+      "type": "absence",
+      "claim": "No charge or rate specific to this quick policy, beyond the indicator meter, is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Insider Risk Management quick policy non Microsoft 365 data theft pricing separate charge rate' and 'site:azure.microsoft.com/pricing/details/purview Insider risk management processing unit quick policy pricing'; read billing models and quick-policy documentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[3].note; Why it matters; Cost and licensing: Caps; Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "The Usage center can pause some features but lists Insider Risk Management as not pausable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
+      "quote": "The Microsoft Purview Usage center feature is in preview.\n| Feature name | Pausable | Detailed report available |\n| Insider Risk Management | No | Yes |",
+      "severity": "minor",
+      "fix": "At the first mention in Why it matters, change 'Microsoft's Usage center' to 'Microsoft's Usage center (preview)'. Keep the statement that Insider Risk Management cannot be paused there."
+    },
+    {
+      "n": 47,
+      "where": "controls[3].ui; Governance guidance: After rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "The pay-as-you-go report is in the Purview portal at Insider Risk Management > Reports > Pay-as-you-go.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+      "quote": "The following reports are available by navigating to Insider Risk Management > Reports in the Microsoft Purview portal:\nPay-as-you-go: Review pay-as-you-go usage reports to identify cost-saving opportunities and fine-tune your policy configurations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[3].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell cmdlet or Microsoft Graph API for reading the Insider Risk Management pay-as-you-go report is documented at November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Insider Risk Management Pay-as-you-go report usage processing units Microsoft Graph API PowerShell export'; opened insider-risk-management-reports and purview-billing-usage. Portal report and CSV export are documented; no report-reading cmdlet or Graph operation was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[3].governs; controls[3].note; Cost and licensing: Caps",
+      "type": "behaviour",
+      "claim": "The pay-as-you-go report monitors billed processing usage broken down by data source category and indicator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+      "quote": "The reports let you explore granular breakdowns of billed processing usage across different data source categories and activity indicators over time. View your usage and trends, and understand activity patterns.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Quick policies can send email notifications for policy warnings and high-severity alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+      "quote": "Stay up to date with the detection results for a quick policy by configuring email notifications each time you have a policy warning or each time the policy generates a high severity alert.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Monitored users see no change in their apps.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Insider Risk Management quick policies monitored users experience source apps unchanged' and 'Insider Risk Management passive monitoring not impact user experience cloud apps policy'; read policies, policy templates and Defender app connectors.",
+      "severity": "minor",
+      "fix": "Remove 'monitored users see no change in their apps' from the impact rationale. Retain: 'Low. Insider risk administrators and analysts see the new template and any alerts it raises.'"
+    },
+    {
+      "n": 52,
+      "where": "Governance guidance: Before rollout and At rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The governance checklist includes controls that have no corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Configure email notifications for policy warnings and high-severity alerts on the new policy.\nWhether the Fabric and non-Microsoft 365 data theft quick policy is created\nWho can create and manage Insider Risk Management policies\nBilled pay-as-you-go processing by data source and indicator",
+      "severity": "minor",
+      "fix": "The checklist steps to check the billing link, Defender app connections, departure trigger and email notifications have no corresponding controls-table rows. Record these as the missing checklist controls; do not add rows during correction."
+    },
+    {
+      "n": 53,
+      "where": "Governance controls: first sentence",
+      "type": "absence",
+      "claim": "No separate on/off switch for this quick policy is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Insider Risk Management quick policy turn off disable policy activate deactivate'; searched the policy page for disable, turn off, pause and delete. The page documents creating, editing and deleting policies, but no separate quick-policy on/off switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls: first sentence and table",
+      "type": "consistency",
+      "claim": "The prose asserts an absent separate on/off switch without representing that gap in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "The quick policy itself has no separate on/off switch\nWhether the Fabric and non-Microsoft 365 data theft quick policy is created",
+      "severity": "minor",
+      "fix": "Remove 'The quick policy itself has no separate on/off switch:' and start the sentence 'The quick policy exists only once an administrator creates it'. The standard requires a both-null row for an asserted missing control, but correction must not add rows."
+    },
+    {
+      "n": 55,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes the quick-policy entry point as Policies page > Create Policies.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "All scenario based quick policies can be found in the Policies page > Create Policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "record",
+      "claim": "The roadmap anticipates post-deployment tuning to meet individual alert-volume needs.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Additional tuning post deployment to meet individual alert volume needs can be expected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap description does not specify that the quick policy targets departing users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are adding to Insider Risk Management a pre-configured quick policy template to detect data theft from Microsoft Fabric and non-Microsoft 365 data sources like Box, Dropbox, Google Drive, Azure and Amazon Web Services (AWS).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Scope: Users",
+      "type": "behaviour",
+      "claim": "The policy's assigned scope determines which users it evaluates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+      "quote": "Insider Risk Management policies determine which users are in scope and which types of risk indicators are configured for alerts. You can quickly create a security policy that applies to all users in your organization or define individual users or groups for management in a policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Processing selected non-Microsoft 365 activities supports Insider Risk Management insights, alerts and cases.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Insider Risk Management processes user activities corresponding to the non-Microsoft 365 indicators selected in data theft and data leak policies to generate insights, alerts, and cases.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T09:25:37.249Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 3,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=543244",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-policy-templates",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/purview-billing-models",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/purview-billing-usage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps",
+        "ok": false,
+        "status": 429
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether the Fabric and non-Microsoft 365 data theft quick policy is created",
+        "docs": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+        "reachable": false,
+        "segments": [
+          "Insider Risk Management",
+          "Policies",
+          "Create policy",
+          "Quick policy"
+        ],
+        "missing": [
+          "Insider Risk Management",
+          "Policies",
+          "Create policy",
+          "Quick policy"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which cloud storage, cloud service and Microsoft Fabric indicators are on for all policies",
+        "docs": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+        "reachable": true,
+        "segments": [
+          "Insider Risk Management",
+          "Settings",
+          "Policy indicators"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Who can create and manage Insider Risk Management policies",
+        "docs": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Roles and groups",
+          "Roles groups",
+          "Insider Risk Management",
+          "Edit",
+          "Choose users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Who can create and manage Insider Risk Management policies",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "reachable": true,
+        "token": "Add-RoleGroupMember",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Billed pay-as-you-go processing by data source and indicator",
+        "docs": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+        "reachable": true,
+        "segments": [
+          "Insider Risk Management",
+          "Reports",
+          "Pay-as-you-go"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -92,15 +92,17 @@ changes:
     note: "Corrected the Teams admin center paths for the two calling policy settings to include Edit, added the Teams Enterprise native calling licence statement and the PowerShell-only call log retention note, and removed a checklist item with no controls row."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -197,9 +199,9 @@ cost: Low. The only cost the sources show is admin and help-desk time to brief u
 impact: High. It changes what every user of the Calls app sees in call history by default, as missed calls and voicemails merge into one entry and the history list grows.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing / licensing: The upgrade is an included native Teams calling capability under the Microsoft Teams Enterprise license. | Found: The Microsoft Teams Enterprise license includes native calling features. [...] Support: Your call history is available if you have an Enterprise Voice or Business Voice license as part of your Microsoft 365 subscription. | Fix: Keep the documented native-calling entitlement, but add: 'Microsoft's call-history support page separately says call history is available with an Enterprise Voice or Business Voice license as part of a Microsoft 365 subscription; the pages use different licensing wording.' Cite https://support.microsoft.com/teams/calls-devices/view-your-call-history-in-microsoft-teams. | Source: https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system
-- [supported, minor] Risk assessment: Data exposure; Governance controls / applicability: A retention policy for Teams call logs is the documented mechanism for deleting those logs. | Found: Use a retention policy for call logs if you need to delete this data for compliance reasons. [...] Configuration page: The policy applies only to new call logs that are created after the policy is configured and active. | Fix: Add this qualification to the retention-policy statement: 'The policy applies only to new call logs created after it is configured and active.' The qualification is documented at https://learn.microsoft.com/purview/create-retention-policies. | Source: https://learn.microsoft.com/purview/retention-policies-teams
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing: Licence / licensing: The upgrade is treated as included native Teams calling under the Microsoft Teams Enterprise license. | Found: The Microsoft Teams Enterprise license includes native calling features [...] Support: Your call history is available if you have an Enterprise Voice or Business Voice license as part of your Microsoft 365 subscription. | Fix: Keep the native-calling entitlement, but add: 'Microsoft's call-history support page separately says call history is available with an Enterprise Voice or Business Voice license as part of a Microsoft 365 subscription; the pages use different licensing wording.' Cite https://support.microsoft.com/teams/calls-devices/view-your-call-history-in-microsoft-teams. | Source: https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system
+- [supported, minor] Risk assessment: Data exposure; Governance controls / applicability: A retention policy for Teams call logs is the documented mechanism for deleting those logs. | Found: Use a retention policy for call logs if you need to delete this data for compliance reasons. [...] Configuration: The policy applies only to new call logs that are created after the policy is configured and active. | Fix: Add to the retention-policy statement: 'The policy applies only to new call logs created after it is configured and active.' This qualification is documented at https://learn.microsoft.com/purview/create-retention-policies. | Source: https://learn.microsoft.com/purview/retention-policies-teams
 -->

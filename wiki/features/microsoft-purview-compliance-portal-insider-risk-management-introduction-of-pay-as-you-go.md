@@ -96,19 +96,23 @@ changes:
     note: "New briefing: the Insider Risk Management pay-as-you-go usage report, its meter, prerequisites and the controls that shape the spend it shows."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 62 statements contradicted, 6 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected which roles can configure Insider Risk Management and assign role group members; removed unsupported statements about identity, report actions and end users, and the Azure subscription checklist step."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 54
-  unconfirmed: 6
-  contradicted: 2
-  attempts: 1
-  hash: "c4b42c9560639682118b3047d33b74a1"
+  claims: 63
+  confirmed: 62
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "86ca26f44d03338d605a1fafcd52b747"
 ---
 
 ## What's changing
@@ -131,10 +135,10 @@ If nobody acts, the report is simply there for those who can open Insider Risk M
 - The report shows usage broken down by data source category and activity indicator over time. Confirm what level of detail it shows before granting access to people outside the IRM team, such as a FinOps contact.
 
 **Security & identity**
-- No change to identity or sign-in. Access to Insider Risk Management is governed by its role groups; the IRM permissions page lists no action specific to the pay-as-you-go report, so which role groups can open it should be checked in the tenant.
+- Access to Insider Risk Management is governed by its role groups; the IRM permissions page lists no action specific to the pay-as-you-go report, so which role groups can open it should be checked in the tenant.
 
 **Autonomy & actions**
-- No change: the report reads billing usage and takes no action. Spend continues to depend on which pay-as-you-go indicators are selected in Insider Risk Management settings.
+- The report shows billed processing usage by data source category and activity indicator over time. Spend continues to depend on which pay-as-you-go indicators are selected in Insider Risk Management settings.
 
 **Change & support**
 - Usage that people did not know about becomes visible, which may prompt questions from finance about Purview charges on the Azure bill. Agree in advance who answers them.
@@ -161,7 +165,6 @@ If nobody acts, the report is simply there for those who can open Insider Risk M
 ## Governance guidance
 
 ### Before rollout
-- Confirm with the Azure subscription owner that Purview pay-as-you-go charges are linked to the expected subscription and cost centre.
 - Decide who should read the report (IRM administrators, a FinOps contact) and add them to the appropriate Insider Risk Management role group.
 - List which pay-as-you-go indicators (cloud storage, cloud service, Microsoft Fabric) are selected under Insider Risk Management settings > Policy indicators.
 
@@ -188,7 +191,7 @@ If nobody acts, the report is simply there for those who can open Insider Risk M
 </tbody>
 </table>
 
-The report is present in the Reports page by default. The lever on the spend it shows is indicator selection (row 2), because the Usage center lists Insider Risk Management as not pausable (row 4). Configuring policies and settings needs the Insider Risk Management or Insider Risk Management Admins role group; Global Administrator, Compliance Administrator and Organization Management can also assign users to these role groups. The Usage center needs Global Reader, Security Reader or Global Admin. Microsoft Learn documents no Security & Compliance PowerShell cmdlet for Insider Risk Management indicators at the time of writing (November 2026).
+The report is present in the Reports page by default. The lever on the spend it shows is indicator selection (row 2), because the Usage center lists Insider Risk Management as not pausable (row 4). Members of the Insider Risk Management or Insider Risk Management Admins role group can configure policies and settings. Microsoft Entra ID Global Administrator and Compliance Administrator, and Microsoft Purview Organization Management and Compliance Administrator, can assign users to these groups and have the same solution permissions as Insider Risk Management Admins. The Usage center needs Global Reader, Security Reader or Global Admin. Microsoft Learn documents no Security & Compliance PowerShell cmdlet for Insider Risk Management indicators at the time of writing (November 2026).
 
 ## Open questions
 
@@ -198,21 +201,13 @@ The report is present in the Reports page by default. The lever on the spend it 
 - Will Microsoft add a way to pause or cap Insider Risk Management pay-as-you-go usage in the Usage center? Watch Message center and the Usage center page.
 
 <!-- rationale
-risk: Low. The report shows billed usage that already exists; it reads no new data and changes no policy, and Insider Risk Management role groups already govern who can open the solution.
+risk: Low. The report shows billed usage that already exists, and Insider Risk Management role groups govern who can open the solution.
 cost: Low. The report itself adds no documented charge; it explains spend on the existing data security processing unit meter, billed through Azure. The only new cost shown is admin time.
-impact: Low. Only Insider Risk Management administrators and whoever tracks Purview spend will notice; end users see nothing.
+impact: Low. Only Insider Risk Management administrators and whoever tracks Purview spend will notice; the report is aimed at administrators reviewing billed usage.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: prose after table / role: Configuring policies and settings needs the Insider Risk Management or Insider Risk Management Admins role group. | Found: Members of the following roles ... have the same solution permissions included with the Insider Risk Management Admins role group: ... Global Administrator ... Compliance Administrator ... Organization Management ... Compliance Administrator | Fix: Replace the two sentences about configuration and role assignment with: 'Members of the Insider Risk Management or Insider Risk Management Admins role group can configure policies and settings. Microsoft Entra ID Global Administrator and Compliance Administrator, and Microsoft Purview Organization Management and Compliance Administrator, can assign users to these groups and have the same solution permissions as Insider Risk Management Admins.' Source: https://learn.microsoft.com/purview/insider-risk-management-permissions. | Source: https://learn.microsoft.com/purview/insider-risk-management-permissions
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The usage report makes no change to identity. | Found: Searched: Insider Risk pay-as-you-go report sign-in identity; Insider Risk Management pay-as-you-go report permissions role groups user detail identity sign-in data actions. Read reports and permissions; neither explicitly states an unchanged identity mechanism. | Fix: Remove 'No change to identity or sign-in.' Retain the following supported statement about role-group access.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The usage report makes no change to sign-in. | Found: Searched: Insider Risk pay-as-you-go report sign-in identity. Read reports, permissions and returned identity-related excerpts; no source states that this report leaves sign-in behaviour unchanged. | Fix: Remove 'No change to identity or sign-in.' Retain the following supported statement about role-group access.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The report takes no action. | Found: Searched: Insider Risk Management pay-as-you-go reports data policy actions. Read reports and returned indicator/settings excerpts; Microsoft describes viewing usage and tuning policies, but does not state that the report takes no action. | Fix: Replace 'No change: the report reads billing usage and takes no action.' with 'The report shows billed processing usage by data source category and activity indicator over time.' Source: https://learn.microsoft.com/purview/insider-risk-management-reports.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: The report reads no new data. | Found: Searched: Insider Risk Management pay-as-you-go reports data policy actions. Read reports and billing-models; neither describes the report's data-reading architecture or explicitly excludes new data reads. | Fix: Remove 'it reads no new data and changes no policy' from the risk rationale; join the remaining supported clauses as 'Low. The report shows billed usage that already exists, and Insider Risk Management role groups govern who can open the solution.'
-- [unsupported, minor] rationale: risk / behaviour: The report changes no policy. | Found: Searched: Insider Risk Management pay-as-you-go reports data policy actions. Read reports and returned policy/settings excerpts; the usage-report description does not explicitly state that it makes no policy changes. | Fix: Remove 'it reads no new data and changes no policy' from the risk rationale; join the remaining supported clauses as 'Low. The report shows billed usage that already exists, and Insider Risk Management role groups govern who can open the solution.'
-- [contradicted, minor] Governance guidance: Before rollout, first bullet / consistency: The governance checklist asks administrators to check the Azure subscription linkage, but no controls row covers that linkage. | Found: Confirm with the Azure subscription owner that Purview pay-as-you-go charges are linked to the expected subscription and cost centre. Controls cover report viewing, indicators, role membership and Usage center, not subscription linkage. | Fix: Remove the subscription-linkage check from the Governance guidance checklist; keep the supported Azure subscription prerequisite in Cost and licensing and Scope. Do not add a controls row.
-- [unsupported, minor] rationale: impact / behaviour: End users see nothing as a result of this change. | Found: Searched: Insider Risk Management pay-as-you-go usage report end users employee experience impact changes. Read reports and returned licensing, planning and policy excerpts; no passage explicitly states that end users see no change. | Fix: Replace 'end users see nothing' with 'the report is aimed at administrators reviewing billed usage.' The roadmap describes the report as empowering IRM admins to identify cost-saving opportunities and tune their policies.
+- [contradicted, minor] Open questions: export or API retrieval / consistency: The open question groups documented chart/CSV export with unresolved API retrieval, making the question broader than the remaining gap. | Found: Page: 'Can the report data be exported or retrieved by API for FinOps tooling?' Learn: 'To export data in a report, select Export to download either an image of the report chart or a .csv file with the report values.' | Fix: Replace 'Can the report data be exported or retrieved by API for FinOps tooling? Watch the IRM reports page.' with 'Can the report data be retrieved by API for FinOps tooling? Watch the IRM reports page.' The reports page already documents chart and CSV export. | Source: https://learn.microsoft.com/purview/insider-risk-management-reports
 -->

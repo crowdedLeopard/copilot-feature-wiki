@@ -1,0 +1,670 @@
+{
+  "slug": "microsoft-purview-endpoint-data-loss-prevention-show-customized-message-or-hyperlink-for-m",
+  "roadmapId": 547832,
+  "title": "Microsoft Purview Endpoint DLP: custom message and link in the notification for multiple files (GCC, GCC High, DoD)",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "5 major findings"
+    ]
+  },
+  "counts": {
+    "claims": 49,
+    "confirmed": 43,
+    "unconfirmed": 5,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 5,
+    "minor": 2
+  },
+  "summary": "Hold pending removal or narrowing of three unsupported descriptive statements. Microsoft supports the notification change, licensing and listed controls, but does not establish how organisations usually write their messages, that the support link is the user's only helpdesk route, or that the feature adds no identity or permission requirements.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap title describes custom messages or hyperlinks for multiple-file Endpoint DLP toasts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Purview: Endpoint Data Loss Prevention- Show customized message or hyperlink for multiple file toast",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; governance; rationale: impact",
+      "type": "record",
+      "claim": "When multiple files are involved in a DLP enforcement action, the policy tip shows the files and their respective status.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this feature when multiple files are involved in a DLP enforcement action, the policy tip will now show multiple files and their respective status.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "title; front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The record lists Web as its only platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not explicitly stated whether the multiple-file layout needs configuration or its default state.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Endpoint DLP multiple file toast automatically enabled default layout configuration disable'; read roadmap, endpoint overview, endpoint settings, policy reference and JIT page. No explicit default or layout-enablement requirement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The included licensing model reflects Endpoint DLP being included in the plans listed in the service description.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Endpoint Data Loss Prevention (DLP) | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Endpoint DLP inclusion table names Microsoft 365 E5/A5/G5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Endpoint DLP inclusion table names Microsoft Purview Suite/EDU/GOV/FLW.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Endpoint DLP inclusion table names Microsoft Defender + Purview Suite FLW.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Endpoint DLP inclusion table names Microsoft 365 E5/A5/F5/G5 Information Protection & Governance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Licensing specific to the multiple-file notification is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Endpoint DLP multiple file notification licensing meter pricing'; read the Purview service description and policy reference. Results describe Endpoint DLP entitlement, not a separate entitlement for this notification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The service description publishes no separate meter for Endpoint DLP notifications.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Endpoint DLP multiple file notification licensing meter pricing'; searched the fetched service description for meter, notification and policy tip. Its Endpoint DLP section gives inclusion, with no separate notification meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Endpoint DLP is data loss prevention operating on onboarded devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "Once devices are onboarded into the Microsoft Purview solutions, the information about what users are doing with sensitive items is made visible in activity explorer. You can then enforce protective actions on those items via DLP policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope; Governance controls",
+      "type": "behaviour",
+      "claim": "For Devices-only rules, administrators can customise the notification title.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "If you selected Devices only, you get all the same options that are available for Exchange, SharePoint, OneDrive, Teams Chat and Channel, and Instances, plus the option to customize the notification title, content, and add a hyperlink",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope; Governance controls",
+      "type": "behaviour",
+      "claim": "For Devices-only rules, administrators can customise the notification content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "If you selected Devices only, you get all the same options that are available for Exchange, SharePoint, OneDrive, Teams Chat and Channel, and Instances, plus the option to customize the notification title, content, and add a hyperlink",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "For Devices-only rules, a custom hyperlink can appear as a Get Support button on Windows 10/11 devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "plus the option to customize the notification title, content, and add a hyperlink in the form of a Get Support button that appears on the Windows 10/11 device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "The custom title and body accept the %%FileName%% token.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "You can customize the title and body of text using the following parameters. | file name | %%FileName%% | Contoso doc 1 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "The custom title and body accept the %%PolicyName%% token.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "You can customize the title and body of text using the following parameters. | policy name | %%PolicyName%% | Contoso highly confidential |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The JIT protection page describes a consolidated toast showing the final policy verdict for multi-file activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about-jit",
+      "quote": "In both cases, Endpoint DLP doesn't raise a JIT in progress toast. It only shows the final policy verdict in the consolidated toast.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not yet describe this roadmap item's multiple-file layout itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Endpoint DLP multiple file toast customized message hyperlink configuration disable layout FileName token'; read policy reference, endpoint overview/settings and JIT page. JIT documents consolidation, not this item's per-file-status/custom-message layout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Custom notification text is usually written for one file.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Endpoint DLP multiple file notification custom FileName token which file rule priority helpdesk Get Support sign in permissions'; read policy reference examples. Single-file examples do not establish how organisations usually write their text.",
+      "severity": "major",
+      "fix": "Replace 'Custom notification text is usually written for one file:' with 'Custom notification text may assume one file, for example:'. Keep the following example and advice as analysis."
+    },
+    {
+      "n": 26,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The Get Support link becomes the user's one route from a multi-file block to the helpdesk.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Endpoint DLP multiple file notification custom FileName token which file rule priority helpdesk Get Support sign in permissions'; read policy reference. It documents a Get Support button, not exclusivity of helpdesk access.",
+      "severity": "major",
+      "fix": "Replace 'the Get Support link becomes the one route a user has from a multi-file block to your helpdesk' with 'the Get Support link can point users to helpdesk guidance after a multi-file block'."
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The custom hyperlink must be a resolvable URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "The hyperlink must be a resolvable URL, and it's abstracted behind a selectable control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The feature adds no sign-in.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Endpoint DLP multiple file notification custom FileName token which file rule priority helpdesk Get Support sign in permissions'; read roadmap, policy reference and endpoint overview. No passage establishes absence of new identity or permission requirements.",
+      "severity": "major",
+      "fix": "Replace the bullet with 'The roadmap description concerns notification content; it does not describe sign-in, identity or permission changes.'"
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Endpoint DLP rule actions include block, block with override and audit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "Block: User related activity is blocked, and auditing is enabled. Block with override: This option acts as a standard block but permits users to bypass it. Audit: No blocking of activities, but auditing is enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented which file %%FileName%% denotes in a multiple-file toast.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Endpoint DLP multiple file toast customized message hyperlink configuration disable layout FileName token' and 'Endpoint DLP multiple file notification custom FileName token which file rule priority helpdesk Get Support sign in permissions'; read policy reference and JIT page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Only the policy tip from the highest-priority, most restrictive rule is shown.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "Only the policy tip from the highest priority, most restrictive rule is shown.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Scope: Users",
+      "type": "applicability",
+      "claim": "Both the user and the device must be in policy scope for Endpoint DLP enforcement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "For a DLP policy to be enforced on an endpoint, both the user and the device must be included in the policy scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Scope: Rules; controls[0].note",
+      "type": "applicability",
+      "claim": "Endpoint device policy tip notifications are configured by turning User notifications on and selecting the endpoint notification option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-auto-quarantine-for-onedrive",
+      "quote": "Under User notifications, toggle User notifications to On and under Endpoint devices choose Show users a policy tip notification when an activity if not already enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Custom notification titles have a 120-character limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "Policy tip notifications are subject to the following character limits: | TITLE | 120 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Custom notification content has a 250-character limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "Policy tip notifications are subject to the following character limits: | CONTENT | 250 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Allow at least an hour after a policy change before testing its effects on the device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-auto-quarantine-for-onedrive",
+      "quote": "Allow at least an hour for the new policy to be replicated and applied to the target Windows 10 computer.",
+      "severity": "minor",
+      "fix": "Replace 'allowing at least an hour after any policy change for it to reach the device' with 'allowing about an hour for notification policy updates to synchronise across the service before retesting'. The cited Endpoint DLP overview says updates generally take about an hour across the service and evaluation occurs centrally; the auto-quarantine scenario describes new-policy replication to a device."
+    },
+    {
+      "n": 37,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "command",
+      "claim": "Set-DlpComplianceRule -NotifyPolicyTipCustomTextTranslations configures localised custom policy tip text.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "The NotifyPolicyTipCustomTextTranslations parameter specifies the localized policy tip text that's shown when the conditions of the rule are met, based on the client settings. This parameter uses the syntax CultureCode:Text.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].ui; rendered controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The printed Purview path reaches the endpoint policy tip notification setting in an existing DLP rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-auto-quarantine-for-onedrive",
+      "quote": "Under User notifications, toggle User notifications to On and under Endpoint devices choose Show users a policy tip notification when an activity if not already enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].api; rendered controls table",
+      "type": "command",
+      "claim": "Set-DlpComplianceRule -Identity <rule name> -NotifyUserType PolicyTip selects policy tips as the rule's notification type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "The Identity parameter specifies the DLP rule that you want to modify. The NotifyUserType parameter specifies the type of notification that's used for the rule. Valid values are: NotSet; Email; PolicyTip; Email,PolicyTip.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].note; rendered controls table",
+      "type": "behaviour",
+      "claim": "The NotifyUserType reference describes the rule's notification type without mentioning endpoint devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "The NotifyUserType parameter specifies the type of notification that's used for the rule. Valid values are: NotSet; Email; PolicyTip; Email,PolicyTip.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].note; rendered controls table",
+      "type": "command",
+      "claim": "Set-DlpComplianceRule is available only in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].ui; controls[1].api; controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "No tenant-wide UI or automation switch for the multiple-file notification layout is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Endpoint DLP multiple file toast automatically enabled default layout configuration disable' and 'Set-DlpComplianceRule endpoint device notifications NotifyUserType multiple files toast configuration'; read endpoint settings and Set-DlpComplianceRule. No layout switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance guidance; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist's customisation controls are not represented in the controls table as the standard requires.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Rewrite custom titles and content', 'Set a Get Support hyperlink', 'Check that localised text set with Set-DlpComplianceRule -NotifyPolicyTipCustomTextTranslations'. Table: notification enablement and tenant-wide layout switch only.",
+      "severity": "minor",
+      "fix": "The Before rollout steps to rewrite titles/content and set the Get Support hyperlink, and the After rollout step to check localised text, have no corresponding customisation row in the controls table. Remove those checklist steps in this correction; do not add control rows."
+    },
+    {
+      "n": 44,
+      "where": "controls[1].note; rendered controls table",
+      "type": "applicability",
+      "claim": "Centrally configured endpoint settings apply to all DLP policies for devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-configure-endpoint-settings",
+      "quote": "Centrally configured settings control many aspects of endpoint data loss prevention (DLP) behavior. These settings apply to all DLP policies for devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The policy reference documents custom notification options but does not give a step-by-step path to them.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Endpoint DLP customize notification title content Get Support hyperlink User notifications configure steps'; read policy-reference notification section and disable-scan scenario. The former gives options/limits/tokens, not a navigation procedure; the latter maps title/content settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a notification-display change rather than a change to which files Endpoint DLP reads, blocks or audits.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this feature when multiple files are involved in a DLP enforcement action, the policy tip will now show multiple files and their respective status.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-03-09T23:15:17.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-09T23:15:17\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The feature adds no identity.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Endpoint DLP multiple file notification custom FileName token which file rule priority helpdesk Get Support sign in permissions'; read roadmap, policy reference and endpoint overview. No passage establishes absence of identity changes.",
+      "severity": "major",
+      "fix": "Replace the Security & identity bullet with 'The roadmap description concerns notification content; it does not describe sign-in, identity or permission changes.'"
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The feature adds no permission.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Endpoint DLP multiple file notification custom FileName token which file rule priority helpdesk Get Support sign in permissions'; read roadmap, policy reference and endpoint overview. No passage establishes absence of permission changes.",
+      "severity": "major",
+      "fix": "Replace the Security & identity bullet with 'The roadmap description concerns notification content; it does not describe sign-in, identity or permission changes.'"
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T09:25:35.947Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 6,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-policy-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about-jit",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-configure-endpoint-settings",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-unauthorized-data-sharing",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=547832",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-auto-quarantine-for-onedrive",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a device DLP rule shows policy tip notifications to users on endpoint devices",
+        "docs": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-auto-quarantine-for-onedrive",
+        "reachable": false,
+        "segments": [
+          "Data loss prevention",
+          "Policies",
+          "Edit policy",
+          "Customize advanced DLP rules",
+          "User notifications",
+          "Endpoint devices",
+          "Show users a policy tip notification when an activity"
+        ],
+        "missing": [
+          "Data loss prevention",
+          "Policies",
+          "Edit policy",
+          "Customize advanced DLP rules",
+          "User notifications",
+          "Endpoint devices",
+          "Show users a policy tip notification when an activity"
+        ]
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether a device DLP rule shows policy tip notifications to users on endpoint devices",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+        "reachable": true,
+        "token": "Set-DlpComplianceRule",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

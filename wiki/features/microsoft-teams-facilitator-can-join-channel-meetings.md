@@ -14,7 +14,7 @@ previewDate: null
 risk: "medium"
 cost: "low"
 impact: "medium"
-defaultState: "unknown"
+defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "included"
@@ -81,7 +81,7 @@ controls:
     note: "New channel meetings only; the organiser can still edit existing ones. Turning off meeting policy settings also disables join links and conference IDs of existing meetings of that type the user organised; content stays accessible."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-11-29"
 roadmapModified: "2026-10-20T23:00:34"
 changes:
   - date: "2026-11-22"
@@ -98,19 +98,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 90 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-11-29"
+    note: "Corrected after the independent check: default state is now user-opt-in, per MC1461165 (users can add Facilitator to channel meetings; no preparation required); the default-state caveat and open question were removed."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 89
+  claims: 92
+  confirmed: 91
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "8b407e4bda8b460b1dab1777481e545f"
+  attempts: 0
+  hash: "990416c5a15e73b8db6a32a1c4d51fbd"
 ---
 
 ## What's changing
@@ -123,7 +127,7 @@ The roadmap record shows the item as In development with a target of February CY
 
 ## Why it matters
 
-Channel meetings are visible to a whole team, so an AI agent that writes notes and answers prompts there reaches a different audience from a scheduled meeting with named invitees. Microsoft's notice says organisations that have enabled Facilitator and users licensed for it are affected, and that no action is required. It does not say whether the capability is on by default, so plan on the controls you already have for Facilitator rather than waiting for a new switch.
+Channel meetings are visible to a whole team, so an AI agent that writes notes and answers prompts there reaches a different audience from a scheduled meeting with named invitees. Microsoft's notice says organisations that have enabled Facilitator and users licensed for it are affected, and that no action is required. Microsoft's notice says no administrative preparation is required; licensed users in organisations that have enabled Facilitator can choose to add it to channel meetings.
 
 The practical decision is whether your current Facilitator settings, retention and labelling position suit channel meetings before the February 2027 targets. Facilitator's responses are visible to all participants, and Purview documents gaps for Facilitator AI interactions, so compliance owners should hear about it before users do.
 
@@ -197,7 +201,6 @@ For retention, the Purview page says to use a retention policy with the Teams ch
 
 ## Open questions
 
-- Is Facilitator available in channel meetings by default once it rolls out, or does an admin or organiser have to turn it on? Watch MC1461165 and the Facilitator setup page.
 - Where are Facilitator notes from a channel meeting stored, and who can open them: the initiating user's OneDrive Meetings folder (as the Facilitator page states for meetings) or a SharePoint site folder (as the Loop admin page lists for channel meeting notes)?
 - Do the Facilitator allow/block setting and the collaborative meeting notes property cover channel meetings in the same way as other meetings?
 - Does task capture in channel meetings use the Planner integration the Facilitator page lists as public preview?
@@ -209,8 +212,10 @@ cost: Low. The Facilitator page says Facilitator is included with a Microsoft Co
 impact: Medium. Licensed users in organisations that have enabled Facilitator can add it to channel meetings; everyone in those meetings sees its responses and notes.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState; Why it matters; Open questions / default: The channel-meeting capability's arrival state is unknown. | Found: Users will be able to add Facilitator to channel meetings. No action is required to prepare for this update. | Fix: Set defaultState to "user-opt-in". Replace the default-state caveat in Why it matters with "Microsoft's notice says no administrative preparation is required; licensed users in organisations that have enabled Facilitator can choose to add it to channel meetings." Remove the first Open questions bullet. This does not mean Facilitator automatically joins meetings.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance controls table row 1 / admin-path: Teams admin center > Teams apps > Manage apps > Facilitator > Allow or Block reaches the organisation-wide app control. | Found: In the left rail navigation, select **Teams apps** > **Manage apps**. Select **Facilitator** from the app list. In the actions menu, select **Allow** or **Block**. | Fix: Include the omitted menu heading: set controls[0].ui.path and the rendered row to 'Teams apps > Manage apps > Facilitator > actions menu > Allow or Block', as described at https://learn.microsoft.com/microsoftteams/facilitator-teams. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
+- [contradicted, minor] Governance guidance: Before rollout, first bullet / consistency: The checklist points to row 1 for deciding availability to everyone or a group, but row 1 supplies only the organisation-wide Allow or Block control. | Found: decide whether it should be available to everyone or a group (controls table, row 1). Row 1 gives the organisation-wide Allow or Block action. The Facilitator page separately describes group availability through app policies and app-centric management. | Fix: Replace the first Before rollout bullet with 'Check whether Facilitator is allowed or blocked in the Teams admin center and decide whether it should be allowed for the organisation (controls table, row 1).' This removes the group-availability instruction that has no matching table row; do not add a row.
+- [supported, minor] Why it matters / behaviour: Private scheduled meetings have specific named invitees, unlike channel meetings visible to the channel. | Found: Private meetings - Meetings that individual users schedule with specific people. Channel meetings - Meetings that are visible to everyone in a channel. | Fix: Add 'Plan for Teams meetings' at https://learn.microsoft.com/microsoftteams/plan-meetings to sources to support the comparison with scheduled meetings with named invitees. | Source: https://learn.microsoft.com/microsoftteams/plan-meetings
 -->

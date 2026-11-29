@@ -127,19 +127,23 @@ changes:
     note: "Corrected: cost rationale now says Purview agents run on SCUs and ties alert-based consumption to the DLP triage agent; Posture agents marked as preview; licensing notes narrowed to the DLP triage agent."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 83 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-11-29"
+    note: "Corrected: the DLP triage agent's default now covers eligible alerts from the past 30 days from policies in scope for triage, excluding policies in simulation mode."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 82
+  claims: 94
+  confirmed: 93
   unconfirmed: 0
   contradicted: 1
-  attempts: 3
-  hash: "432eda4402b396ad0d83860cad3af054"
+  attempts: 0
+  hash: "d2b6994d6ad2f0f694f0ad3ac1f220b5"
 ---
 
 ## What's changing
@@ -152,7 +156,7 @@ The roadmap item states that the change does not alter default data access or vi
 
 ## Why it matters
 
-The change widened who can start an agent in Purview without anyone in the tenant choosing it. An analyst given a built-in role group to work alerts can now deploy a triage agent that consumes Security Compute Units (SCUs, the capacity Security Copilot runs on), can run on a schedule Microsoft sets, and by default processes alerts from all DLP policies generated in the past 30 days. If nobody acts, those role groups keep the role, and the decision to run an agent sits with whoever is in them.
+The change widened who can start an agent in Purview without anyone in the tenant choosing it. An analyst given a built-in role group to work alerts can now deploy a triage agent that consumes Security Compute Units (SCUs, the capacity Security Copilot runs on), can run on a schedule Microsoft sets, and by default processes eligible alerts generated in the past 30 days from policies in scope for triage; policies in simulation mode are excluded. If nobody acts, those role groups keep the role, and the decision to run an agent sits with whoever is in them.
 
 The decision for a service owner is whether agent deployment should belong to a smaller, named group. The roadmap item's route is a custom role group without the role; Purview also has a dedicated Purview Agent Management role group for the people who should deploy agents.
 
@@ -240,8 +244,8 @@ cost: Variable. Purview agents run on Security Compute Units (SCUs); for the DLP
 impact: Medium. Data security and insider risk analysts and admins in the affected role groups gain a new ability.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters / applicability: The DLP triage agent by default processes alerts from all DLP policies, without an eligibility qualification. | Found: Policy scope: All policies in scope for triage. The Triage agent in DLP only supports alerts from policies that are in active mode. It doesn't triage alerts from DLP policies that are running in simulation mode. | Fix: Replace 'and by default processes alerts from all DLP policies generated in the past 30 days' with 'and by default processes eligible alerts generated in the past 30 days from policies in scope for triage; policies in simulation mode are excluded', per https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started. | Source: https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: At rollout, first bullet / consistency: The checklist instruction to add analysts to the custom role group has no matching membership control row. | Found: Create a custom role group ... and add the analysts who should not deploy agents. Row 2 governs: Which roles a new custom role group holds. Row 3 governs: Who is in the Purview Agent Management role group. | Fix: Remove ', and add the analysts who should not deploy agents' from the first At rollout bullet; retain the instruction to create a custom group without Purview Agent Deployment.
 -->

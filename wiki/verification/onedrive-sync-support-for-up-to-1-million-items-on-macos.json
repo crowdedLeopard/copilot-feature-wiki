@@ -3,7 +3,7 @@
   "roadmapId": 570448,
   "title": "OneDrive: sync up to 1 million items on macOS",
   "status": "verified-with-gaps",
-  "date": "2026-11-22",
+  "date": "2026-11-29",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 76,
-    "confirmed": 76,
+    "claims": 72,
+    "confirmed": 72,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The controls, licensing and roadmap details are supported. The briefing should also say that Microsoft Support describes the million-item public preview as available, alongside the roadmap's development status and targets.",
+  "summary": "The briefing passes: its roadmap facts, update-ring controls and product licensing are supported, with no blocking findings. Add Microsoft Support's statement that the higher limit is already available in public preview alongside the unchanged roadmap status and target dates.",
   "claims": [
     {
       "n": 1,
@@ -33,16 +33,16 @@
       "source": "roadmap record",
       "quote": "OneDrive Sync supports syncing up to 1 million items on macOS devices",
       "severity": "minor",
-      "fix": "After the roadmap status and dates in What's changing, add: 'Microsoft Support describes support for syncing up to 1,000,000 items as available in public preview for Windows and macOS.' The supporting source is already cited: https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa. Keep the roadmap status and target dates."
+      "fix": "After the roadmap status and dates in What's changing, add: 'Microsoft Support describes support for syncing up to 1,000,000 items per sync instance per device as available in public preview for Windows and macOS.' Cite https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa, already in sources. Keep the roadmap status and target dates."
     },
     {
       "n": 2,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The existing supported macOS sync limit is 300,000 items.",
+      "claim": "The increase is from the existing supported limit of 300,000 items.",
       "status": "supported",
       "source": "Message Center post MC1477187",
-      "quote": "from 300,000 items to 1 million items per sync instance, per device.",
+      "quote": "We are now increasing the same item sync limit for OneDrive on macOS: from 300,000 items to 1 million items per sync instance, per device.",
       "severity": null,
       "fix": null
     },
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The higher limit is per sync instance.",
+      "claim": "The higher limit is per sync instance, per device.",
       "status": "supported",
       "source": "Message Center post MC1477187",
       "quote": "from 300,000 items to 1 million items per sync instance, per device.",
@@ -59,130 +59,31 @@
     },
     {
       "n": 4,
-      "where": "summary; What's changing",
+      "where": "summary; What's changing; Scope; controls[0]",
       "type": "record",
-      "claim": "The higher limit is per device.",
+      "claim": "Participation in the preview requires the Insiders ring.",
       "status": "supported",
-      "source": "Message Center post MC1477187",
-      "quote": "from 300,000 items to 1 million items per sync instance, per device.",
+      "source": "roadmap record",
+      "quote": "This preview requires the Insiders ring and that devices meet minimum hardware and configuration requirements.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "What's changing",
+      "where": "summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "The notice says the Mac increase follows the Windows increase announced in MC1294528.",
+      "claim": "Preview devices must meet minimum hardware and configuration requirements.",
       "status": "supported",
-      "source": "Message Center post MC1477187",
-      "quote": "In MC1294528, we announced an increase to the item sync limit for OneDrive on Windows. We are now increasing the same item sync limit for OneDrive on macOS",
+      "source": "roadmap record",
+      "quote": "This preview requires the Insiders ring and that devices meet minimum hardware and configuration requirements.",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "What's changing",
+      "where": "What's changing; Governance guidance; rationale: risk",
       "type": "record",
-      "claim": "Microsoft intends the increase to help large OneDrive and SharePoint libraries sync reliably across devices.",
-      "status": "supported",
-      "source": "Message Center post MC1477187",
-      "quote": "This increase is designed to help organizations with large OneDrive and SharePoint libraries sync more content reliably across devices.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The capability is scheduled for Public Preview first and General Availability later.",
-      "status": "supported",
-      "source": "Message Center post MC1477187",
-      "quote": "The capability will be available first in Public Preview for devices enrolled in the Insiders ring, and later in General Availability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "summary; What's changing; Scope; Governance guidance; controls[0]; rationale: impact",
-      "type": "record",
-      "claim": "The preview requires the Insiders ring.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This preview requires the Insiders ring and that devices meet minimum hardware and configuration requirements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "summary; What's changing; Scope; Governance guidance; rationale: impact",
-      "type": "record",
-      "claim": "Devices must meet minimum hardware and configuration requirements to use the higher limit.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This preview requires the Insiders ring and that devices meet minimum hardware and configuration requirements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "The notice identifies the operating system as a requirement category.",
-      "status": "supported",
-      "source": "Message Center post MC1477187",
-      "quote": "Ensure devices meet the minimum hardware and configuration requirements (i.e., supported operating system, memory, storage, and processor).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "The notice identifies memory as a requirement category.",
-      "status": "supported",
-      "source": "Message Center post MC1477187",
-      "quote": "Ensure devices meet the minimum hardware and configuration requirements (i.e., supported operating system, memory, storage, and processor).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "The notice identifies storage as a requirement category.",
-      "status": "supported",
-      "source": "Message Center post MC1477187",
-      "quote": "Ensure devices meet the minimum hardware and configuration requirements (i.e., supported operating system, memory, storage, and processor).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "The notice identifies the processor as a requirement category.",
-      "status": "supported",
-      "source": "Message Center post MC1477187",
-      "quote": "Ensure devices meet the minimum hardware and configuration requirements (i.e., supported operating system, memory, storage, and processor).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The notice and roadmap record do not give the requirement values.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: supplied roadmap description and complete MC1477187 for OS version, memory quantity, storage specification and processor model; they name minimum requirements without values.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Why it matters; Governance guidance; rationale: risk",
-      "type": "record",
-      "claim": "Non-qualifying devices remain at the existing supported 300,000-item limit.",
+      "claim": "Devices that do not qualify retain the supported 300,000-item limit.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Devices that don't meet these requirements continue to sync at the existing 300,000-item supported limit with no disruption.",
@@ -190,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 7,
       "where": "What's changing; rationale: risk",
       "type": "record",
       "claim": "The notice says non-qualifying devices will see no change in behaviour.",
@@ -201,7 +102,18 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 8,
+      "where": "What's changing; front matter: releasePhase; Scope",
+      "type": "record",
+      "claim": "The capability arrives first in Public Preview and later in General Availability.",
+      "status": "supported",
+      "source": "Message Center post MC1477187",
+      "quote": "The capability will be available first in Public Preview for devices enrolled in the Insiders ring, and later in General Availability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap item is In development.",
@@ -212,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 10,
       "where": "front matter: previewDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap preview date is October CY2026.",
@@ -223,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 11,
       "where": "front matter: targetDate; What's changing; Scope; Governance guidance",
       "type": "record",
-      "claim": "The General Availability target is June CY2027.",
+      "claim": "The General Availability target is June CY2027, not a commitment.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"June CY2027\"",
@@ -234,18 +146,7 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "front matter: releasePhase; Scope",
-      "type": "record",
-      "claim": "The roadmap release phases are General Availability and Preview.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
+      "n": 12,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
@@ -256,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "title; front matter: platforms; Scope",
+      "n": 13,
+      "where": "front matter: platforms; Scope",
       "type": "record",
-      "claim": "This roadmap item lists Mac as its only platform.",
+      "claim": "This roadmap item lists Mac only.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Mac\"]",
@@ -267,24 +168,123 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "front matter: products; title",
+      "n": 14,
+      "where": "title; front matter: products",
       "type": "record",
-      "claim": "The roadmap product is OneDrive.",
+      "claim": "The feature belongs to OneDrive.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"OneDrive\"]",
+      "quote": "\"title\": \"OneDrive: Sync support for up to 1 million items on macOS\", \"products\": [\"OneDrive\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice says the Mac increase follows the Windows increase announced in MC1294528.",
+      "status": "supported",
+      "source": "Message Center post MC1477187",
+      "quote": "In MC1294528, we announced an increase to the item sync limit for OneDrive on Windows. We are now increasing the same item sync limit for OneDrive on macOS",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The increase is intended to help organisations with large OneDrive and SharePoint libraries sync reliably.",
+      "status": "supported",
+      "source": "Message Center post MC1477187",
+      "quote": "This increase is designed to help organizations with large OneDrive and SharePoint libraries sync more content reliably across devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The notice includes a supported operating system among the device requirements.",
+      "status": "supported",
+      "source": "Message Center post MC1477187",
+      "quote": "Ensure devices meet the minimum hardware and configuration requirements (i.e., supported operating system, memory, storage, and processor).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The notice includes memory among the device requirements.",
+      "status": "supported",
+      "source": "Message Center post MC1477187",
+      "quote": "Ensure devices meet the minimum hardware and configuration requirements (i.e., supported operating system, memory, storage, and processor).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The notice includes storage among the device requirements.",
+      "status": "supported",
+      "source": "Message Center post MC1477187",
+      "quote": "Ensure devices meet the minimum hardware and configuration requirements (i.e., supported operating system, memory, storage, and processor).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The notice includes a processor requirement.",
+      "status": "supported",
+      "source": "Message Center post MC1477187",
+      "quote": "Ensure devices meet the minimum hardware and configuration requirements (i.e., supported operating system, memory, storage, and processor).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The notice and roadmap do not give the values of the hardware and configuration requirements.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read the roadmap description and supplied MC1477187 for operating system, memory, storage and processor values; both name requirements without specifying their values.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1477187 was published on 2026-09-22.",
+      "status": "supported",
+      "source": "Message Center post MC1477187",
+      "quote": "Published 2026-09-22; last updated 2026-10-20",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1477187 was last updated on 2026-10-20.",
+      "status": "supported",
+      "source": "Message Center post MC1477187",
+      "quote": "Published 2026-09-22; last updated 2026-10-20",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "front matter: roadmapModified",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-10-20T23:00:34.",
+      "claim": "The notice scheduled Worldwide Public Preview rollout to begin in mid-October 2026.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-20T23:00:34\"",
+      "source": "Message Center post MC1477187",
+      "quote": "Public Preview (Worldwide): Rollout will begin in mid-October 2026",
       "severity": null,
       "fix": null
     },
@@ -292,71 +292,38 @@
       "n": 25,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1477187 was published on 2026-09-22.",
+      "claim": "The notice expected Worldwide Public Preview rollout to complete by late October 2026.",
       "status": "supported",
       "source": "Message Center post MC1477187",
-      "quote": "Published 2026-09-22; last updated 2026-10-20; Microsoft's end date 2027-07-30",
+      "quote": "is expected to complete by late October 2026.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1477187 was last updated on 2026-10-20.",
+      "where": "What's changing; Scope; Open questions",
+      "type": "absence",
+      "claim": "The notice schedules Worldwide only, and rollout timing for the other listed clouds is not stated.",
       "status": "supported",
-      "source": "Message Center post MC1477187",
-      "quote": "Published 2026-09-22; last updated 2026-10-20; Microsoft's end date 2027-07-30",
+      "source": null,
+      "quote": "Searched: OneDrive sync \"million\" \"macOS\" \"GCC\" \"legal hold\"; read MC1477187, roadmap dates/clouds, Support preview requirements and returned Learn release-note excerpts; no feature-specific GCC, GCC High or DoD schedule.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
       "where": "What's changing",
-      "type": "record",
-      "claim": "The notice scheduled Worldwide Public Preview rollout to begin in mid-October 2026.",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this feature's behaviour.",
       "status": "supported",
-      "source": "Message Center post MC1477187",
-      "quote": "Public Preview (Worldwide): Rollout will begin in mid-October 2026 and is expected to complete by late October 2026.",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"1 million\" \"macOS\" \"preview\" requirements; OneDrive macOS \"1 million\" sync preview enable disable PowerShell Graph policy; opened Mac settings, update process and SharePoint limits. Feature-specific description found on Microsoft Support, not Learn.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice expected Worldwide Public Preview rollout to complete by late October 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1477187",
-      "quote": "Public Preview (Worldwide): Rollout will begin in mid-October 2026 and is expected to complete by late October 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing; Scope; Open questions",
-      "type": "absence",
-      "claim": "The notice provides a rollout schedule only for Worldwide.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: complete supplied MC1477187 rollout schedule for GCC, GCC High and DoD; its only schedule is Public Preview (Worldwide), mid-October to late October 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this million-item Mac feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive macOS 1000000 items preview; OneDrive million sync enable macOS. Opened Mac deployment, sync update process, SharePoint limits and service description; no feature section. Microsoft Support, separately, does describe it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "where": "What's changing; Risk assessment; Governance guidance; Open questions; rationale: risk",
       "type": "record",
       "claim": "The notice says performance is not yet optimised for a high volume of read-only files.",
       "status": "supported",
@@ -366,8 +333,8 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "n": 29,
+      "where": "What's changing; Risk assessment; Governance guidance; Open questions; rationale: risk",
       "type": "record",
       "claim": "The notice says performance is not yet optimised for accounts under legal hold.",
       "status": "supported",
@@ -377,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "What's changing",
+      "n": 30,
+      "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "Microsoft says it is working to improve those performance scenarios.",
+      "claim": "Microsoft says it is working to improve performance and reliability for those scenarios.",
       "status": "supported",
       "source": "Message Center post MC1477187",
       "quote": "We are actively working to improve performance and reliability for these scenarios.",
@@ -388,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 31,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "SharePoint limits recommends syncing no more than 300,000 files in a single OneDrive or team site library.",
@@ -399,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 32,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "The same performance issues can occur at 300,000 items or more across all synced libraries.",
+      "claim": "The same performance issues can occur at 300,000 items or more across all libraries being synced.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
       "quote": "the same performance issues can occur if you have 300,000 items or more across all libraries you're syncing, even if you aren't syncing all items in those libraries.",
@@ -410,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 33,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "The 300,000-item sync performance recommendation also applies to shortcut folders.",
+      "claim": "The 300,000-item performance recommendation also applies to shortcut folders.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
       "quote": "The 300K file “soft” limit for OneDrive Sync also applies to shortcut folders.",
@@ -421,21 +388,21 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 34,
       "where": "front matter: defaultState; Why it matters; Open questions",
       "type": "default",
-      "claim": "Microsoft has not stated whether the higher limit enables automatically on qualifying Insiders Macs.",
+      "claim": "The default is unknown: Microsoft has not stated whether the higher limit enables automatically on qualifying Insiders Macs.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OneDrive macOS 1 million items sync limit enable disable setting default Insiders App Store GCC; OneDrive million sync enable macOS. Read roadmap, MC1477187, Support preview prerequisites, Mac Tier and update process; none states automatic activation.",
+      "quote": "Searched: OneDrive sync macOS \"million\" \"default\" \"setting\"; read roadmap, MC1477187, Support preview requirements and Mac Tier/update-process docs. Sources require Insiders and qualifying devices but state no automatic-enablement default or separate activation step.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 35,
       "where": "summary; Why it matters",
       "type": "record",
-      "claim": "MC1477187 requires no action from administrators who do not plan to participate in Public Preview.",
+      "claim": "MC1477187 says no action is required unless participating in Public Preview.",
       "status": "supported",
       "source": "Message Center post MC1477187",
       "quote": "No action is required if you do not plan to participate in Public Preview.",
@@ -443,52 +410,41 @@
       "fix": null
     },
     {
+      "n": 36,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "The change describes no new data source beyond the libraries users already sync.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read roadmap description and MC1477187 What and why, Who is affected and What will happen for data sources; they describe increasing the sync item limit for OneDrive and SharePoint libraries, not adding a new source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The roadmap and notice describe no change to sign-in.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read the complete roadmap description and supplied MC1477187 for sign-in, authentication and identity changes; neither describes such a change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The roadmap and notice describe no change to permissions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read the complete roadmap description and supplied MC1477187 for permission and access changes; neither describes such a change.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 39,
-      "where": "Risk assessment; rationale: risk",
-      "type": "absence",
-      "claim": "The feature description does not describe a new data source or new data access.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: roadmap description and MC1477187 for data sources and access changes; they describe raising sync capacity for existing OneDrive and SharePoint document libraries.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment",
-      "type": "absence",
-      "claim": "The notice does not discuss local storage use for the larger libraries.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: complete MC1477187 for local disk use and local storage behaviour; storage is named as a prerequisite category, but no local disk-use behaviour or quantity is described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment",
-      "type": "absence",
-      "claim": "The roadmap item and notice describe no change to sign-in.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: supplied roadmap and complete MC1477187 for sign-in, authentication and identity changes; neither describes any.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment",
-      "type": "absence",
-      "claim": "The roadmap item and notice describe no change to permissions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: supplied roadmap and complete MC1477187 for permissions and authorization changes; neither describes any.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment",
+      "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "MC1477187 says no compliance considerations were identified.",
       "status": "supported",
@@ -498,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment",
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The item describes a sync capacity change rather than an agent or autonomous action.",
+      "claim": "This item describes a sync capacity change, not an agent or a new automated action.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "OneDrive Sync supports syncing up to 1 million items on macOS devices, helping teams manage large document libraries and shared content at scale without compromising access across devices.",
@@ -509,21 +465,21 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment; controls[0].note",
-      "type": "behaviour",
-      "claim": "The Insiders ring receives builds that preview new OneDrive features.",
+      "n": 41,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "The notice does not discuss the change's local storage usage.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
-      "quote": "Insiders: The Insiders ring users receive builds that let them preview new features coming to OneDrive.",
+      "source": null,
+      "quote": "Searched: read supplied MC1477187 for local storage and disk usage. It names storage as a hardware prerequisite but gives no description or amount of local storage used by the expanded sync limit.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "n": 42,
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "OneDrive is included in Microsoft 365 and Office 365 plans.",
+      "claim": "The licensing model is included within the product's existing plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
       "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.",
@@ -531,35 +487,79 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "OneDrive is included in Microsoft 365 plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "OneDrive is included in Office 365 plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "OneDrive is included in SharePoint plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
-      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.",
+      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 46,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "OneDrive can be purchased as a standalone plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
-      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.",
+      "quote": "and can also be purchased as a standalone plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The roadmap and notice name no additional licence for the higher limit.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read the complete roadmap description and supplied MC1477187, including Action required and recommendations, for additional licences; none is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A licence specific to the 1 million item limit is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive sync \"million\" \"licensing\" \"price\" \"meter\"; opened OneDrive service description and Support preview prerequisites; read roadmap and MC1477187. General OneDrive plans are documented, but no feature-specific licence is named.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included under the product's existing licensed sync features.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "A price specific to the 1 million item limit is not yet published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
-      "quote": "| Sync features | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "source": null,
+      "quote": "Searched: OneDrive sync \"million\" \"licensing\" \"price\" \"meter\"; opened OneDrive service description and Support preview requirements, read returned pay-as-you-go storage pricing excerpt. No price for the expanded sync item limit was documented.",
       "severity": null,
       "fix": null
     },
@@ -567,48 +567,15 @@
       "n": 50,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The roadmap item and MC1477187 name no additional licence for the higher limit.",
+      "claim": "No meter is documented for this feature at the time of writing in November 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: complete supplied roadmap and MC1477187 for licence, license, subscription and add-on requirements; neither names an additional licence.",
+      "quote": "Searched: OneDrive sync \"million\" \"licensing\" \"price\" \"meter\"; read service description, Support preview requirements and pay-as-you-go storage services excerpt. Published storage/archival meters do not meter the sync item-limit increase.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No licence specific to the million-item limit is yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive million sync licensing price; OneDrive 1,000,000 preview requirements licence. Opened OneDrive service description and Support preview prerequisites; no separate entitlement for this limit is named.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No price specific to the million-item limit is yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive million sync licensing price; OneDrive 1,000,000 preview requirements price meter. Read service description, Support preview section, roadmap and notice; no price for the increased sync limit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No meter is documented for the million-item feature as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive 1,000,000 preview requirements price meter; OneDrive million sync licensing price. Read service description and Support preview prerequisites; no feature-specific consumption meter is described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
       "where": "Cost and licensing; Governance guidance; rationale: cost",
       "type": "behaviour",
       "claim": "Microsoft Support publishes the preview hardware and configuration requirements.",
@@ -619,21 +586,21 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 52,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "A local disk-space quantity needed for larger synced libraries is not yet published.",
+      "claim": "The quantity of local disk space needed for larger synced libraries is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OneDrive million sync disk space. Read Support preview requirements and searched its disk-space text; it requires an SSD but gives no capacity figure for million-item libraries. Mac deployment documents disk-warning settings, not such a figure.",
+      "quote": "Searched: OneDrive sync macOS \"million items\" \"disk space\"; opened Support preview requirements and Mac settings. Support requires an SSD but gives no disk-space quantity for one million synced items; Mac disk-space settings are configurable thresholds, not that requirement.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Scope",
+      "n": 53,
+      "where": "Scope: Users",
       "type": "record",
-      "claim": "The notice names macOS users syncing OneDrive, OneDrive for Business or SharePoint document libraries as affected.",
+      "claim": "The notice names users syncing OneDrive, OneDrive for Business or SharePoint libraries on macOS.",
       "status": "supported",
       "source": "Message Center post MC1477187",
       "quote": "Users syncing OneDrive, OneDrive for Business, or SharePoint document libraries on macOS.",
@@ -641,76 +608,43 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Scope",
-      "type": "record",
-      "claim": "The notice names users whose libraries approach or exceed 300,000 items as affected.",
-      "status": "supported",
-      "source": "Message Center post MC1477187",
-      "quote": "Users with libraries that approach or exceed the current supported sync limit of 300,000 items.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Scope",
-      "type": "record",
-      "claim": "The notice names preview participants using the Insiders ring as affected.",
-      "status": "supported",
-      "source": "Message Center post MC1477187",
-      "quote": "Preview participants using the Insiders ring.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Scope; Governance guidance; Open questions",
+      "n": 54,
+      "where": "Scope: Prerequisites; Governance guidance; Open questions",
       "type": "behaviour",
       "claim": "The Mac App Store sync app follows a separate update process.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/sync-client-update-process",
-      "quote": "The sync app installed from the Mac App Store follows a separate update process. After we finish rolling out updates within the Production ring, we publish them to the Mac App Store",
+      "quote": "The sync app installed from the Mac App Store follows a separate update process. After we finish rolling out updates within the Production ring, we publish them to the Mac App Store, where they're immediately released to everyone.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Scope; Open questions",
+      "n": 55,
+      "where": "Scope: Prerequisites; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not explicitly stated whether the Mac App Store edition participates in this preview.",
+      "claim": "Whether the Mac App Store edition takes part in this preview is not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OneDrive million sync GCC App Store; OneDrive macOS 1 million items sync limit Insiders App Store. Read Support preview, Mac deployment and update process; the latter explains separate Store releases but none explicitly addresses this preview's Store eligibility.",
+      "quote": "Searched: OneDrive \"1 million\" \"Mac App Store\" preview; read Support preview requirements, Mac settings and update process, and returned Office Mac App Store excerpts. None explicitly states the OneDrive Mac App Store edition's eligibility for this preview.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Governance guidance",
-      "type": "record",
-      "claim": "MC1477187 recommends identifying users and devices with large libraries that could benefit.",
-      "status": "supported",
-      "source": "Message Center post MC1477187",
-      "quote": "Identify users and devices with large OneDrive or SharePoint libraries that may benefit from the increased sync limit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[0].ui; Governance controls table",
+      "n": 56,
+      "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "The stated Intune path reaches the Property list file setting for a macOS Preference file profile.",
+      "claim": "Intune provides Devices > Manage devices > Configuration > Create > New policy > macOS > Templates > Preference file > Configuration settings > Property list file.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
-      "quote": "Devices > Manage devices > Configuration > Create > New policy. Platform: Select macOS. Profile type: Select Templates > Preference file. In Configuration settings, configure your settings: Property list file",
+      "quote": "Select Devices > Manage devices > Configuration > Create > New policy.\nPlatform: Select macOS\nProfile type: Select Templates > Preference file.\nIn Configuration settings, configure your settings:\nProperty list file: Select the property list file associated with your app.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[0].api; Governance controls table; Governance controls prose",
+      "n": 57,
+      "where": "controls[0].api",
       "type": "command",
-      "claim": "The Tier key in com.microsoft.OneDriveUpdater.plist sets the sync app update ring using the documented string placeholder.",
+      "claim": "The Tier key in com.microsoft.OneDriveUpdater.plist sets the update ring using <key>Tier</key><string>(UpdateRing)</string>.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
       "quote": "~/Library/Preferences/com.microsoft.OneDriveUpdater.plist | com.microsoft.OneDriveUpdater\nThe example for this setting in the .plist file is:\n<key>Tier</key>\n<string>(UpdateRing)</string>",
@@ -718,21 +652,21 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "controls[0].note; Governance controls table and prose",
-      "type": "absence",
-      "claim": "Tier sets the update ring rather than a numerical item limit.",
+      "n": 58,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Tier sets the sync app update ring, not the item limit.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive macOS 1 million items sync limit enable disable setting default; OneDrive million sync enable macOS. Read Mac settings including Tier, Support preview prerequisites and update process; no separate limit switch. Tier is described as choosing an update ring.",
+      "source": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
+      "quote": "This setting lets you specify the sync app update ring for users in your organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[0].note; Governance controls table and prose",
+      "n": 59,
+      "where": "controls[0].note; Governance controls",
       "type": "role",
-      "claim": "The Intune preference-file deployment documentation names the Policy and Profile Manager built-in role.",
+      "claim": "The documented Intune role for deploying a preference file profile is Policy and Profile Manager.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
       "quote": "Sign in to the Microsoft Intune admin center with an account that has the Policy and Profile Manager built-in role.",
@@ -740,43 +674,54 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "controls[0].note; Governance controls table",
+      "n": 60,
+      "where": "controls[0].note",
       "type": "behaviour",
-      "claim": "The Mac Tier section lists Insiders, Production and Enterprise, also known as Deferred.",
+      "claim": "The Mac settings page lists Insiders, Production and Enterprise, also known as Deferred.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
-      "quote": "The OneDrive sync app updates to the public through three rings; first to Insiders, then to Production, and finally to Deferred. Enterprise (also known as \"Deferred\")",
+      "quote": "Insiders: The Insiders ring users receive builds that let them preview new features coming to OneDrive.\nProduction: The Production ring users get the latest features as they become available.\nEnterprise (also known as \"Deferred\")",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[0].note; Governance controls table",
+      "n": 61,
+      "where": "controls[0].note",
       "type": "absence",
       "claim": "The Mac page's Tier section does not describe Intune deployment.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Tier section of Deploy and configure the OneDrive sync app for Mac for Intune; read the complete section. It gives the rings, plist location, domain and key, but no Intune deployment steps. Other sections of the page do mention Intune.",
+      "quote": "Searched: read the full Tier section on Deploy and configure the OneDrive sync app for Mac for Intune deployment. It describes rings, the updater plist/domain and Tier syntax, but no Intune deployment procedure; Intune appears elsewhere on the page.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
-      "where": "controls[1]; Governance controls table and prose; Open questions",
+      "n": 62,
+      "where": "controls[1]; Governance controls; Open questions",
       "type": "absence",
-      "claim": "No admin UI or API setting specifically turning the million-item sync limit on or off is documented.",
+      "claim": "Microsoft documents no separate admin UI or API setting to turn the 1 million item limit on or off.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OneDrive macOS 1 million items sync limit enable disable setting default Insiders; OneDrive million sync enable macOS. Read Mac settings, Tier, Support preview prerequisites and update process; found ring selection, not a dedicated item-limit UI or API.",
+      "quote": "Searched: OneDrive macOS \"1 million\" sync preview enable disable PowerShell Graph policy; OneDrive sync macOS \"million\" \"default\" \"setting\". Read Mac preference keys, Support preview prerequisites and returned SharePoint/OneDrive policy excerpts; no dedicated limit switch found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
+      "n": 63,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The update ring is the only documented control deciding whether a Mac receives this preview.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive macOS \"1 million\" sync preview enable disable PowerShell Graph policy; read roadmap, MC1477187, Support prerequisites and Mac preference keys. They require Insiders and device eligibility; no second preview-specific availability control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Users cannot change the update ring after an administrator enables Tier and selects a ring.",
+      "claim": "Users cannot change the ring after Tier is enabled and a ring selected.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
       "quote": "When you enable this setting and select a ring, users aren't able to change it.",
@@ -784,10 +729,10 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 65,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Intune does not validate settings in a property list file.",
+      "claim": "Intune does not validate settings in the property list file.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
       "quote": "Test your changes before assigning the profile to your devices. Intune doesn't validate the settings in the property list file.",
@@ -795,10 +740,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 66,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Intune preference-file deployment requires macOS devices to be enrolled and MDM managed by Intune.",
+      "claim": "Devices must be enrolled in Intune to receive the preference file profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
       "quote": "The device must be enrolled and MDM managed by Intune.",
@@ -806,8 +751,19 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Governance guidance",
+      "n": 67,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Devices must be MDM managed by Intune to receive the preference file profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
+      "quote": "The device must be enrolled and MDM managed by Intune.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance guidance: At rollout",
       "type": "default",
       "claim": "Production is the default sync app update ring.",
       "status": "supported",
@@ -817,57 +773,57 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Governance guidance",
+      "n": 69,
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Microsoft recommends leaving users other than the selected early adopters on the default Production ring.",
+      "claim": "Macs on the Insiders ring receive builds previewing other new OneDrive features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
-      "quote": "We also recommend leaving everyone else in the organization in the default Production ring to ensure they receive bug fixes and new features in a timely fashion.",
+      "quote": "Insiders: The Insiders ring users receive builds that let them preview new features coming to OneDrive.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "Update-ring selection is the only documented configurable control for access to this preview.",
+      "n": 70,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends leaving everyone other than selected early adopters on the default Production ring.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive macOS 1 million items sync limit enable disable setting default; OneDrive million sync enable macOS. Read Support preview prerequisites, Mac settings and update process; hardware and configuration prerequisites are named, but no other preview-access switch.",
+      "source": "https://learn.microsoft.com/sharepoint/sync-client-update-process",
+      "quote": "We recommend selecting several people in your IT department as early adopters to join the Insiders ring and receive features early. We recommend leaving everyone else in the organization in the default Production ring",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
-      "where": "Scope; Open questions",
-      "type": "absence",
-      "claim": "Preview and General Availability rollout timing for GCC, GCC High and DoD is not stated separately.",
+      "n": 71,
+      "where": "Governance guidance: Before rollout; Scope: Users",
+      "type": "record",
+      "claim": "MC1477187 recommends identifying users and devices with large OneDrive or SharePoint libraries that may benefit.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive million sync GCC App Store. Read roadmap and MC1477187 and searched Support preview text for government-cloud schedules; the record has general targets, the notice schedules only Worldwide, and no separate government schedule was found.",
+      "source": "Message Center post MC1477187",
+      "quote": "Identify users and devices with large OneDrive or SharePoint libraries that may benefit from the increased sync limit.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 76,
-      "where": "Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated when read-only-file and legal-hold performance will improve or whether GA will wait for it.",
+      "n": 72,
+      "where": "Scope: Users; Why it matters; rationale: impact",
+      "type": "record",
+      "claim": "The notice identifies users whose libraries approach or exceed the current supported sync limit of 300,000 items.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive sync million items legal hold read-only performance improvement General Availability. Read MC1477187 and Support preview notes and searched returned release-note excerpts; the sources promise work on these scenarios but give no completion date or GA dependency.",
+      "source": "Message Center post MC1477187",
+      "quote": "Users with libraries that approach or exceed the current supported sync limit of 300,000 items.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-22T19:56:53.114Z",
+    "at": "2026-11-29T09:25:40.224Z",
     "summary": {
       "links": 8,
-      "unreachable": 0,
+      "unreachable": 5,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
       "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
@@ -885,28 +841,28 @@
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/sync-client-update-process",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1477187",
@@ -920,7 +876,7 @@
         "side": "ui",
         "governs": "Which sync app update ring Mac devices use (Insiders is needed for the preview)",
         "docs": "https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Devices",
           "Manage devices",
@@ -933,14 +889,25 @@
           "Configuration settings",
           "Property list file"
         ],
-        "missing": []
+        "missing": [
+          "Devices",
+          "Manage devices",
+          "Configuration",
+          "Create",
+          "New policy",
+          "macOS",
+          "Templates",
+          "Preference file",
+          "Configuration settings",
+          "Property list file"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Which sync app update ring Mac devices use (Insiders is needed for the preview)",
         "docs": "https://learn.microsoft.com/sharepoint/deploy-and-configure-on-macos",
-        "reachable": true,
+        "reachable": false,
         "token": "Tier key",
         "found": false
       }
@@ -958,6 +925,12 @@
       "date": "2026-11-22",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-22",
+      "status": "verified-with-gaps",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

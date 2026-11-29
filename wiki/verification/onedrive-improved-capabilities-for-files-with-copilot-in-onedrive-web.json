@@ -3,7 +3,7 @@
   "roadmapId": 569215,
   "title": "OneDrive: improved Copilot file skills in OneDrive on the web",
   "status": "verified-with-gaps",
-  "date": "2026-11-22",
+  "date": "2026-11-29",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,19 +14,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 53,
-    "confirmed": 52,
+    "claims": 58,
+    "confirmed": 57,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: the roadmap facts, licence requirement and printed controls are supported, and searches confirmed the feature-specific documentation gaps. The action rating should be review rather than prepare because no source establishes that existing behaviour changes on arrival.",
+  "summary": "The briefing passes: its roadmap facts, documented controls and general Copilot licensing are supported. No documentation for the improved skills' default, separate terms or feature-specific switch was found. The action rating should be review rather than prepare because no source says existing behaviour changes.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "title; summary; What's changing; rationale: risk",
       "type": "record",
       "claim": "Microsoft plans improved Copilot file capabilities in OneDrive on the web.",
       "status": "supported",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "What's changing",
       "type": "record",
-      "claim": "The planned skills let users go from files to finished work directly from chat.",
+      "claim": "The roadmap describes going from files to finished work directly from chat.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "With improved Copilot file skills in OneDrive, you can go from files to finished work directly from chat.",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Copilot is planned to help find the right content.",
+      "claim": "The planned skills help find the right content.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Copilot helps you find the right content",
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Copilot is planned to analyse files and data.",
+      "claim": "The planned skills analyse files.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "analyze files and data",
@@ -70,9 +70,20 @@
     },
     {
       "n": 5,
-      "where": "summary; What's changing; Why it matters; rationale: risk",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The planned skills include creating outputs such as summaries, dashboards and presentations.",
+      "claim": "The planned skills analyse data.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "analyze files and data",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap lists summaries as an example of generated outputs.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "create polished outputs like summaries, dashboards, and presentations",
@@ -80,18 +91,51 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "summary; What's changing; Why it matters; Risk assessment: Autonomy & actions",
+      "n": 7,
+      "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap plans collaboration by saving or sharing results from OneDrive.",
+      "claim": "The roadmap lists dashboards as an example of generated outputs.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "and collaborate by saving or sharing the results from OneDrive.",
+      "quote": "create polished outputs like summaries, dashboards, and presentations",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap lists presentations as an example of generated outputs.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "create polished outputs like summaries, dashboards, and presentations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Why it matters; Risk assessment / Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap says Copilot helps users save results from OneDrive.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "collaborate by saving or sharing the results from OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Why it matters; Risk assessment / Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap says Copilot helps users share results from OneDrive.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "collaborate by saving or sharing the results from OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -102,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 12,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview as release phases.",
+      "claim": "General Availability is a listed release phase.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -113,10 +157,32 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 13,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "Preview is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: targetDate; What's changing; Why it matters; Open questions",
+      "type": "record",
+      "claim": "The general availability target is December CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "front matter: previewDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap preview target is August CY2026.",
+      "claim": "The preview target is August CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"August CY2026\"",
@@ -124,21 +190,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: targetDate; What's changing; Why it matters; Open questions",
-      "type": "record",
-      "claim": "The roadmap general availability target is December CY2026, not a commitment.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"December CY2026\", \"status\": \"In development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
+      "n": 16,
       "where": "front matter: platforms; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "Web is the only platform listed in the roadmap record.",
+      "claim": "Web is the roadmap's only listed platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -146,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 17,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -157,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 18,
       "where": "front matter: products; Scope",
       "type": "record",
-      "claim": "The roadmap lists OneDrive and Microsoft Copilot (Microsoft 365) as products.",
+      "claim": "OneDrive is a listed product.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"OneDrive\", \"Microsoft Copilot (Microsoft 365)\"]",
@@ -168,10 +223,21 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 19,
+      "where": "front matter: products; Scope",
+      "type": "record",
+      "claim": "Microsoft Copilot (Microsoft 365) is a listed product.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"OneDrive\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "Scope",
       "type": "record",
-      "claim": "Government clouds are not listed on this roadmap item.",
+      "claim": "Government clouds are not listed on this roadmap item, without an assertion of unavailability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -179,217 +245,118 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap does not identify supported file types.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Copilot helps you find the right content, analyze files and data, create polished outputs like summaries, dashboards, and presentations, and collaborate by saving or sharing the results from OneDrive.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Beyond OneDrive Web and chat, the roadmap does not identify the specific Copilot surface used.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "OneDrive: Improved capabilities for files with Copilot in OneDrive Web; With improved Copilot file skills in OneDrive, you can go from files to finished work directly from chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap does not specify the permissions used by these skills.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Copilot helps you find the right content, analyze files and data, create polished outputs like summaries, dashboards, and presentations, and collaborate by saving or sharing the results from OneDrive.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The August CY2026 preview target has passed at the November 22, 2026 run while the record remains In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"August CY2026\", \"status\": \"In development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; confidence",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe these improved OneDrive file skills.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"improved\" \"file skills\" \"OneDrive\" \"Advanced work\"; \"569215\" \"OneDrive\" licensing credits permissions sharing confirmation rollout. Opened Copilot release notes and searched 569215, file skills and finished work; no match.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The arrival default for these improved skills is not stated, so defaultState is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive improved Copilot file skills 569215 web admin switch default licensing sharing confirmation Advanced work OneDrive. Opened roadmap record, Copilot settings and release notes; none states this feature's arrival default.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 21,
-      "where": "controls[0]; summary; Why it matters; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "No tenant-wide UI or API switch specific to these improved Copilot file skills in OneDrive is documented.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-08-17T22:52:47.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive Copilot file skills tenant disable enable Microsoft Graph admin settings; \"OneDrive\" \"Copilot\" \"file skills\" switch PowerShell Set-SPOTenant Graph enable default. Opened Copilot settings and Set-SPOTenant; no feature-specific switch.",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-17T22:52:47\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The add-on licensing model reflects the published Microsoft Copilot entitlement, with Microsoft 365 E7 inclusion noted.",
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "The preview target month has passed while the supplied record still says In development.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
-      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education subscription plans.",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"August CY2026\"; \"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "front matter: licensing.notes; summary; Cost and licensing; controls[1].note; rationale: cost",
-      "type": "licensing",
-      "claim": "Microsoft publishes general Copilot licensing for eligible commercial, US Government and education plans.",
+      "where": "What's changing; Governance guidance / After rollout; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe these improved file skills as a feature.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
-      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education subscription plans.",
+      "source": null,
+      "quote": "Searched: \"569215\"; \"OneDrive\" \"improved\" \"file skills\" Copilot licensing default; opened and searched Microsoft 365 Copilot release notes for 569215 and file skills. Results describe other OneDrive capabilities, not this roadmap feature.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "Cost and licensing; Governance controls; rationale: cost",
-      "type": "licensing",
-      "claim": "Microsoft documents a Microsoft Copilot licence requirement for its OneDrive integration.",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap description does not specify supported file types.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig",
-      "quote": "Copilot is only available to users with a license assigned. If you remove the license from a user, the user loses access to Copilot. Integration with SharePoint in Microsoft 365 and OneDrive is a core feature in Microsoft Copilot.",
+      "source": "roadmap record",
+      "quote": "Copilot helps you find the right content, analyze files and data, create polished outputs like summaries, dashboards, and presentations, and collaborate by saving or sharing the results from OneDrive.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "front matter: licensing.notes; Cost and licensing; controls[1].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Separate licensing terms for these improved file skills are not yet published.",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap names chat but does not identify the particular Copilot surface used.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot OneDrive file skills separate licensing usage charges Advanced work billing. Opened Copilot licence options, required configuration and usage-based billing overview; none specifies separate terms for these improved skills.",
+      "source": "roadmap record",
+      "quote": "With improved Copilot file skills in OneDrive, you can go from files to finished work directly from chat.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Licence assignment is available at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not specify which permissions the improved skills use.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "In the admin center, go to the Billing > Licenses page. Select a product. On the product details page, select Assign licenses.",
+      "source": "roadmap record",
+      "quote": "Copilot helps you find the right content, analyze files and data, create polished outputs like summaries, dashboards, and presentations, and collaborate by saving or sharing the results from OneDrive.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence.",
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The improved skills' default state and what happens on arrival are not stated.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"improved\" \"file skills\" Copilot licensing default; OneDrive improved Copilot file skills sharing confirmation permissions rollout eligibility admin role default enabled. Opened Copilot admin settings and release notes; the record states no default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "controls[1].note; Governance controls",
-      "type": "role",
-      "claim": "Assigning licences requires at least License Administrator or User Administrator.",
+      "where": "controls[0]; summary; Why it matters; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No OneDrive-specific tenant switch for these improved skills is documented on either admin UI or API.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"Copilot\" \"Set-SPOTenant\" disable file skills; OneDrive Copilot improved file skills Microsoft Graph adminSettings disable enable. Opened Copilot admin settings, Set-SPOTenant and the required-configuration guide; no switch specific to these improved skills found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Restricted Content Discovery is set at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source found says this planned feature changes existing behaviour automatically.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "In the SharePoint admin center, expand Sites and select Active sites. Select the site you want to configure. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
+      "source": null,
+      "quote": "Searched: OneDrive improved Copilot file skills sharing confirmation permissions rollout eligibility admin role default enabled; \"569215\". Read the record and searched release notes; no automatic replacement or change to existing behaviour was documented for this item.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery.",
+      "where": "Why it matters; Risk assessment / Data exposure; Scope; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft Copilot respects existing SharePoint and OneDrive permissions and references only content the user can access.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Enable Restricted Content Discovery for a site ... Use PowerShell ... Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "Copilot respects existing SharePoint and OneDrive permissions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "controls[2].governs; Risk assessment: Data exposure; Governance controls",
-      "type": "applicability",
-      "claim": "Restricted Content Discovery limits discovery of content from selected SharePoint sites in Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[2].note; Risk assessment: Data exposure; Governance controls",
-      "type": "applicability",
-      "claim": "Restricted Content Discovery is supported only for SharePoint sites, not OneDrive sites, and does not govern these skills' use of OneDrive files.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "You can only apply this feature to SharePoint sites. It's not supported for OneDrive sites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Why it matters; Risk assessment: Data exposure; Scope; rationale: risk",
-      "type": "behaviour",
-      "claim": "Copilot respects existing SharePoint and OneDrive permissions and accesses only content the user is authorised to access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
-      "quote": "Copilot respects existing SharePoint and OneDrive permissions. Copilot only summarizes or references content that the user is already authorized to access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "where": "Why it matters; Risk assessment / Data exposure; rationale: risk",
       "type": "behaviour",
       "claim": "Copilot can surface already overshared content to anyone who has access.",
       "status": "supported",
@@ -399,10 +366,32 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment: Security & identity",
+      "n": 32,
+      "where": "controls[2].governs; Risk assessment / Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery limits Copilot discovery of content from SharePoint sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].note; Risk assessment / Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery is supported only for SharePoint sites, not OneDrive sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "You can only apply this feature to SharePoint sites. It's not supported for OneDrive sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment / Security & identity",
       "type": "behaviour",
-      "claim": "A user needs both VIEW and EXTRACT rights for Copilot to summarise or return encrypted content.",
+      "claim": "For encrypted content, Copilot requires the user to have both VIEW and EXTRACT usage rights to summarise or return content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
       "quote": "When content is encrypted, whether by a sensitivity label or by Azure Rights Management without a label, the user must have both the VIEW and EXTRACT usage rights for Copilot to summarize or return the content.",
@@ -410,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Security & identity",
+      "n": 35,
+      "where": "Risk assessment / Security & identity",
       "type": "behaviour",
-      "claim": "With VIEW but not EXTRACT, Copilot cannot summarise the encrypted content but can return a link.",
+      "claim": "With VIEW but not EXTRACT, Copilot does not summarise the content but can return a link.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
       "quote": "If the user has VIEW but not EXTRACT, Copilot doesn't summarize the content, but it can return a link so the user can open it outside Copilot.",
@@ -421,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Security & identity",
+      "n": 36,
+      "where": "Risk assessment / Security & identity",
       "type": "behaviour",
-      "claim": "New content created by Copilot from labelled items receives the highest-priority label where inheritance is supported.",
+      "claim": "New Copilot content created from labelled items receives the highest-priority label where label inheritance is supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
       "quote": "When Copilot creates new content from labeled items, the label with the highest priority is applied to the new content, where label inheritance is supported.",
@@ -432,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Security & identity",
+      "n": 37,
+      "where": "Risk assessment / Security & identity; Governance controls",
       "type": "applicability",
-      "claim": "A Microsoft Purview DLP policy for Copilot can prevent summarisation of labelled files and emails.",
+      "claim": "Microsoft Purview DLP for Copilot can prevent summarisation of labelled files and emails.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
       "quote": "A DLP policy for Copilot can keep Copilot from summarizing labeled files and emails. Copilot can still return a link so the user can open the item outside Copilot.",
@@ -443,8 +432,8 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Change & support",
+      "n": 38,
+      "where": "Risk assessment / Change & support",
       "type": "behaviour",
       "claim": "Microsoft Purview Audit logs Copilot interactions.",
       "status": "supported",
@@ -454,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Change & support",
+      "n": 39,
+      "where": "Risk assessment / Change & support",
       "type": "behaviour",
-      "claim": "Copilot audit records do not contain the text of prompts or responses.",
+      "claim": "Copilot audit records do not contain prompt or response text.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
       "quote": "Audit records don't contain the text of prompts or responses. To view that text, use eDiscovery or Data Security Posture Management (DSPM) for AI.",
@@ -465,24 +454,35 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "Microsoft has not described whether sharing through these improved skills needs confirmation.",
+      "n": 40,
+      "where": "front matter: licensing.model and notes; summary; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The add-on licensing model describes general Microsoft Copilot licensing, which is also available with Microsoft 365 E7.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot in OneDrive improved file skills sharing generated outputs confirmation sharing settings labels default rollout users roles. Read release-note search excerpts and roadmap; found other sharing features, not this skill's confirmation process.",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education subscription plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing; Governance controls; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft documents an assigned Microsoft Copilot licence requirement for its OneDrive integration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig",
+      "quote": "Copilot is only available to users with a license assigned. If you remove the license from a user, the user loses access to Copilot. ... Integration with SharePoint in Microsoft 365 and OneDrive is a core feature in Microsoft Copilot.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "where": "front matter: licensing.notes; controls[1].note; Cost and licensing; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not described which sharing settings these improved skills use when saving or sharing their generated outputs.",
+      "claim": "Separate licensing terms for these improved file skills have not been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot in OneDrive improved file skills sharing generated outputs confirmation sharing settings labels default rollout users roles; \"569215\" \"OneDrive\" licensing credits permissions sharing confirmation rollout. Read roadmap and sharing search excerpts; no mapping for these skills.",
+      "quote": "Searched: \"OneDrive\" \"improved\" \"file skills\" Copilot licensing default; \"OneDrive\" \"Advanced work\" Copilot file skills licensing sharing. Opened Copilot license options, required configuration and Copilot Credits billing overview; no separate terms for this roadmap feature found.",
       "severity": null,
       "fix": null
     },
@@ -493,7 +493,7 @@
       "claim": "Advanced work in OneDrive is listed among services managed by usage-based billing in Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits",
-      "quote": "Microsoft's usage-based billing model charges customers based on actual usage, measured in Copilot Credits. Services managed by usage-based billing in the Microsoft admin center now include: ... Advanced work in OneDrive (Copilot license required)",
+      "quote": "Services managed by usage-based billing in the Microsoft admin center now include: ... Advanced work in OneDrive (Copilot license required)",
       "severity": null,
       "fix": null
     },
@@ -501,7 +501,7 @@
       "n": 44,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Advanced work in OneDrive requires a Copilot licence.",
+      "claim": "The billing page states that Advanced work in OneDrive requires a Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits",
       "quote": "Advanced work in OneDrive (Copilot license required)",
@@ -512,59 +512,125 @@
       "n": 45,
       "where": "Cost and licensing; rationale: cost; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not identified these improved file skills as Advanced work in OneDrive or published whether this feature uses that service.",
+      "claim": "No documentation found identifies Advanced work in OneDrive as these improved file skills or states that this roadmap feature uses that service.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot OneDrive file skills separate licensing usage charges Advanced work billing; \"improved\" \"file skills\" \"OneDrive\" \"Advanced work\". Opened usage-based billing overview and read licensing search results; no link to these skills or this roadmap item.",
+      "quote": "Searched: \"OneDrive\" \"Advanced work\" Copilot file skills licensing sharing; \"OneDrive\" \"improved\" \"file skills\" Copilot licensing default. Read the Copilot Credits billing overview and record; the billing table names Advanced work in OneDrive without identifying these skills.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Scope; rationale: impact",
+      "where": "Risk assessment / Autonomy & actions",
       "type": "absence",
-      "claim": "The roadmap and Learn do not specify which users get these improved skills or who gets them first.",
+      "claim": "Microsoft has not described whether the improved skills require confirmation before sharing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot in OneDrive improved file skills sharing generated outputs confirmation sharing settings labels default rollout users roles. Opened roadmap and release notes; no feature-specific audience or first-release cohort.",
+      "quote": "Searched: \"OneDrive\" \"improved capabilities\" Copilot permissions default share confirmation file types; OneDrive improved Copilot file skills sharing confirmation permissions rollout eligibility admin role default enabled. Checked release notes and record; no confirmation rule for this feature found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Scope",
+      "where": "Risk assessment / Autonomy & actions; Open questions",
       "type": "absence",
-      "claim": "The roadmap and Learn do not specify roles that configure these improved skills.",
+      "claim": "Microsoft has not identified which sharing and label settings apply when these improved skills save or share generated outputs.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot in OneDrive improved file skills sharing generated outputs confirmation sharing settings labels default rollout users roles. Opened roadmap and Copilot settings; generic roles are documented, not a configuration role for these skills.",
+      "quote": "Searched: \"OneDrive\" \"improved capabilities\" Copilot permissions default share confirmation file types; \"OneDrive\" \"Advanced work\" Copilot file skills licensing sharing. Read data protection, release notes and record; no feature-specific saved-output sharing or label rules found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "Scope",
+      "where": "Scope; rationale: impact",
       "type": "absence",
-      "claim": "The roadmap and Learn do not specify rollout mechanics for these improved skills.",
+      "claim": "The roadmap and Learn do not specify who receives these improved skills or who gets them first.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot in OneDrive improved file skills sharing generated outputs confirmation sharing settings labels default rollout users roles. Opened roadmap and release notes; generic staged deployment is described, not this feature's rollout mechanics.",
+      "quote": "Searched: OneDrive improved Copilot file skills sharing confirmation permissions rollout eligibility admin role default enabled. Read record, license options and release notes; general Copilot licensing is documented, but no recipient or first-wave cohort for this feature was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Governance controls",
-      "type": "licensing",
-      "claim": "Licence assignment is the documented mechanism determining who holds a Microsoft Copilot licence.",
+      "where": "Scope",
+      "type": "absence",
+      "claim": "The roadmap and Learn do not specify roles that configure these improved skills.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig",
-      "quote": "Copilot is only available to users with a license assigned. If you remove the license from a user, the user loses access to Copilot.",
+      "source": null,
+      "quote": "Searched: OneDrive improved Copilot file skills sharing confirmation permissions rollout eligibility admin role default enabled. Read record and Copilot admin settings; no configuration role for these improved skills was documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "The roadmap and Learn do not describe rollout mechanics specific to these improved skills.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive improved Copilot file skills sharing confirmation permissions rollout eligibility admin role default enabled; \"569215\". Read record and release notes; general gradual Copilot deployment is described, but no rollout mechanics for this item were found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Licence assignment is at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page. ... Select a product. ... On the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns the selected licence to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. ... Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "Assigning licences requires at least the License Administrator or User Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Restricted Content Discovery is at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "In the SharePoint admin center, expand Sites and select Active sites. ... Select the site you want to configure. ... Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery for the selected site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Enable Restricted Content Discovery for a site ... Use PowerShell ... Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
       "where": "Governance controls",
       "type": "admin-path",
       "claim": "Sensitivity labels are configured in Microsoft Purview.",
@@ -575,48 +641,37 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 57,
       "where": "Governance controls",
       "type": "admin-path",
-      "claim": "DLP policies for Copilot are configured in Microsoft Purview.",
+      "claim": "Microsoft Purview DLP for Copilot is configured in the Microsoft Purview portal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Sign in to the Microsoft Purview portal. Go to Data Loss Prevention > Policies and select + Create policy.",
+      "quote": "Sign in to the Microsoft Purview portal. ... Go to Data Loss Prevention > Policies and select + Create policy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source says these improved skills change existing behaviour on arrival.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive improved Copilot file skills 569215 web admin switch default licensing sharing confirmation Advanced work OneDrive. Opened roadmap, Copilot settings and release notes; none describes replacement of existing behaviour by these skills.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
+      "n": 58,
       "where": "front matter: action; Why it matters",
       "type": "consistency",
-      "claim": "The prepare action rating fits a capability with an unknown default and no source saying existing behaviour changes.",
+      "claim": "The prepare action rating fits a new capability whose default is unknown and whose sources do not say existing behaviour changes.",
       "status": "contradicted",
       "source": "page",
-      "quote": "action: \"prepare\"; \"No source says existing behaviour changes either.\" The standard assigns review to a new capability with an unstated default when no source says existing behaviour will change.",
+      "quote": "action: \"prepare\"; defaultState: \"unknown\"; \"No source says existing behaviour changes either.\" The standard assigns review to a new capability whose default is unstated when no source says existing behaviour will change.",
       "severity": "minor",
-      "fix": "Change action from prepare to review. The sources describe a planned capability, not an automatic replacement or change to existing behaviour."
+      "fix": "Change action from \"prepare\" to \"review\". The sources describe a planned capability, not an automatic replacement or change to existing behaviour."
     }
   ],
   "precheck": {
-    "at": "2026-11-22T02:59:01.390Z",
+    "at": "2026-11-29T09:25:39.742Z",
     "summary": {
       "links": 12,
-      "unreachable": 0,
+      "unreachable": 6,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -627,23 +682,23 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
@@ -667,13 +722,13 @@
       },
       {
         "url": "https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/create-sensitivity-labels",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
@@ -710,23 +765,28 @@
         "side": "ui",
         "governs": "Which SharePoint sites Microsoft Copilot can discover content from",
         "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Sites",
           "Active sites",
           "Settings",
           "Restrict content from Microsoft Copilot"
         ],
-        "missing": []
+        "missing": [
+          "Sites",
+          "Active sites",
+          "Settings",
+          "Restrict content from Microsoft Copilot"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which SharePoint sites Microsoft Copilot can discover content from",
         "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-SPOSite",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -742,6 +802,12 @@
       "date": "2026-11-22",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-22",
+      "status": "verified-with-gaps",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -60,11 +60,11 @@ controls:
       docs: "https://learn.microsoft.com/viva/glint/setup/reporting-setup"
     api: null
     note: "Set per survey program and per User Role. Governs access to the report, not the export option itself."
-  - governs: "Which attributes a User Role can use for report sections and filters"
+  - governs: "Which attributes a User Role can use for report sections"
     scope: "other"
     ui:
       surface: "Viva Glint admin dashboard"
-      path: "Configuration > Employees > User Roles > role > Report Attributes > Report sections"
+      path: "Configuration > Employees > User Roles > role > Role Settings > Report Attributes > Report sections"
       docs: "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles"
     api: null
     note: "Set per User Role. Learn advises one filterable attribute for manager roles to protect confidentiality."
@@ -82,19 +82,23 @@ changes:
     note: "New briefing: roadmap reports Heat Map editable PowerPoint export as launched; Learn still lists only Team Summary and Executive Summary."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 55 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected the Report sections control to cover report sections only, not filters, and added the Role Settings step to its admin path."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 54
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "8d3c9c952228e3fdfb053785f8d694c2"
+  contradicted: 0
+  attempts: 0
+  hash: "fbcf2173ab600f8196bc67ac7c9cf6cb"
 ---
 
 ## What's changing
@@ -166,7 +170,7 @@ Indirect costs are admin time to review report access for each survey program an
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which reports, including Heat Map, a User Role can view in a survey program</strong><br><small class="controls__note">Set per survey program and per User Role. Governs access to the report, not the export option itself.</small></td><td data-label="Admin UI"><strong>Viva Glint admin dashboard</strong><br>Configuration › Survey Programs › survey › Program Summary › Reporting › Program roles › role › Report Template Access <a href="https://learn.microsoft.com/viva/glint/setup/reporting-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which attributes a User Role can use for report sections and filters</strong><br><small class="controls__note">Set per User Role. Learn advises one filterable attribute for manager roles to protect confidentiality.</small></td><td data-label="Admin UI"><strong>Viva Glint admin dashboard</strong><br>Configuration › Employees › User Roles › role › Report Attributes › Report sections <a href="https://learn.microsoft.com/viva/glint/setup/set-up-user-roles" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which attributes a User Role can use for report sections</strong><br><small class="controls__note">Set per User Role. Learn advises one filterable attribute for manager roles to protect confidentiality.</small></td><td data-label="Admin UI"><strong>Viva Glint admin dashboard</strong><br>Configuration › Employees › User Roles › role › Role Settings › Report Attributes › Report sections <a href="https://learn.microsoft.com/viva/glint/setup/set-up-user-roles" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Tenant or role switch for the editable PowerPoint export</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -184,12 +188,4 @@ Viva Glint governs this export through what each User Role can see, not through 
 risk: Low. The export carries Heat Map results that a User Role can already see and can already export as screenshots; which roles see the report is set per survey program under Report Template Access.
 cost: Low. Viva Glint needs a Viva Suite or Viva Glint subscription plan, and Microsoft publishes no separate price for this export; the cost is admin time to review role access and brief report users.
 impact: Medium. Managers, HR business partners and senior leaders who use the Heat Map report notice a new export format; employees who only take surveys see no change.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].governs; Governance controls table / applicability: The Report sections control governs which attributes a User Role can use for both report sections and filters. | Found: **Report filters**: Attributes members of this role can filter with at the top level of reporting. - **Report sections**: Attributes members of this role can use to see more sections in specific reporting components | Fix: Change controls[1].governs and the corresponding rendered table label to 'Which attributes a User Role can use for report sections'. The existing path ends at Report sections; Report filters is a separate selection documented at https://learn.microsoft.com/viva/glint/setup/set-up-user-roles. | Source: https://learn.microsoft.com/viva/glint/setup/set-up-user-roles
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls / admin-path: Configuration > Employees > User Roles > role > Report Attributes > Report sections reaches the role's Report sections attributes. | Found: In the **Employees** section, select **User Roles**. / From the **User Roles** page, select a role to view or edit. / On the **Role Settings** page, select **Report Attributes**. / Report sections | Fix: Include the omitted page heading in controls[1].ui.path and its rendered table: 'Configuration > Employees > User Roles > role > Role Settings > Report Attributes > Report sections'. The heading is documented at https://learn.microsoft.com/viva/glint/setup/set-up-user-roles. | Source: https://learn.microsoft.com/viva/glint/setup/set-up-user-roles
 -->

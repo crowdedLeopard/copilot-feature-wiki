@@ -2,80 +2,52 @@
   "slug": "microsoft-teams-facilitator-follow-up-mode",
   "roadmapId": 566523,
   "title": "Microsoft Teams: Facilitator follow-up mode lets users chat without tagging it",
-  "status": "held",
+  "status": "verified",
   "date": "2026-11-29",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-11-29",
-    "reasons": [
-      "3 blocking findings (claims 43, 56, 72)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 73,
-    "confirmed": 70,
+    "claims": 58,
+    "confirmed": 58,
     "unconfirmed": 0,
-    "contradicted": 3,
-    "blocker": 3,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "Hold: the briefing treats existing Facilitator rules for prompt visibility, licensed access and unsupported chat contexts as unconfirmed for follow-up mode, although Microsoft's documentation states those rules for Facilitator generally. The roadmap facts and the documented administration routes are supported; the disagreement between Microsoft's two administration pages is correctly disclosed.",
+  "summary": "The briefing passes: its roadmap targets, Facilitator licensing and existing controls are supported. It distinguishes current Facilitator behaviour from the undocumented follow-up mode and explicitly reports the conflicting Microsoft instructions for managing Facilitator availability.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: roadmapId; sources",
+      "where": "title; summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "The briefing concerns roadmap item 566523.",
+      "claim": "Microsoft plans Facilitator follow-up mode so users can chat without tagging it each time.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 566523, \"title\": \"Microsoft Teams: Facilitator follow-up mode\"",
+      "quote": "Chat naturally with Facilitator without tagging it each time.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; Why it matters",
+      "where": "front matter: products; title; What's changing",
       "type": "record",
-      "claim": "Microsoft plans a Teams Facilitator follow-up mode for chatting without tagging Facilitator each time.",
+      "claim": "The record associates this feature with Microsoft Teams and Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"title\": \"Microsoft Teams: Facilitator follow-up mode\", \"description\": \"Chat naturally with Facilitator without tagging it each time.\"",
+      "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap lists Microsoft Teams as a product.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap lists Microsoft Copilot (Microsoft 365) as a product.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -86,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 4,
       "where": "front matter: targetDate; summary; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap target is January CY2027, presented as a target rather than a commitment.",
+      "claim": "The roadmap target is January CY2027, not a committed availability date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2027\", \"status\": \"In development\"",
@@ -97,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 5,
       "where": "front matter: previewDate; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap preview date is December CY2026.",
+      "claim": "The roadmap preview target is December CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"December CY2026\"",
@@ -108,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "General Availability is a listed release phase.",
+      "claim": "The record lists General Availability and Preview as release phases.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -119,18 +91,7 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "Preview is a listed release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The record lists Worldwide (Standard Multi-Tenant).",
@@ -141,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Android is a listed platform.",
+      "claim": "The record lists Android, Desktop, iOS, Mac and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
@@ -152,54 +113,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Desktop is a listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "iOS is a listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Mac is a listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Web is a listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
+      "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-11-20T23:20:27.",
+      "claim": "The roadmap record was modified at 2026-11-20T23:20:27.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-11-20T23:20:27\"",
@@ -207,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 10,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The record's description contains only the statement about chatting without tagging each time, not additional action details.",
+      "claim": "The record describes follow-up mode only as chat without repeated tagging.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"description\": \"Chat naturally with Facilitator without tagging it each time.\", \"moreInfoLink\": null",
@@ -218,32 +135,65 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Governance guidance",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe follow-up mode at the time of writing in November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Facilitator\" \"follow-up\"; opened https://learn.microsoft.com/microsoftteams/facilitator-teams and read the Teams Rooms search excerpts; no follow-up mode description found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
+      "n": 11,
       "where": "front matter: defaultState; summary; Why it matters; Governance guidance; Open questions",
-      "type": "default",
-      "claim": "Microsoft has not stated follow-up mode's default state or what happens on arrival without administrator action.",
+      "type": "absence",
+      "claim": "Microsoft has not stated the arrival default for follow-up mode.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Facilitator follow-up mode default enabled admin switch licensing price meter untagged messages visibility Teams meetings chats Rooms; opened https://learn.microsoft.com/microsoftteams/facilitator-teams; record gives no default.",
+      "quote": "Searched: Facilitator follow-up mode default settings admin licensing price meter; Facilitator follow-up mode. Read facilitator-teams and manage-apps; the record and these pages give no follow-up-mode default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 12,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe follow-up mode at the time of writing in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Facilitator follow-up mode; Facilitator Teams follow-up mode availability licensing default controls. Read facilitator-teams and returned Facilitator excerpts; none describes follow-up mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified which chat or Teams Rooms surfaces support follow-up mode.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Facilitator follow-up untagged messages meeting chat Teams Rooms sensitivity labels data loss prevention; Facilitator follow-up mode. Read facilitator-teams and rooms/facilitator-teams-rooms excerpts; no follow-up surfaces are specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Why it matters; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not said how Facilitator decides an untagged message is directed to it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Facilitator follow-up untagged messages meeting chat Teams Rooms sensitivity labels data loss prevention; Facilitator follow-up mode. Read facilitator-teams and returned Facilitator excerpts; no untagged-message routing mechanism is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not described how follow-up mode changes the number of messages Facilitator acts on.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Facilitator follow-up mode; Facilitator follow-up untagged messages meeting chat Teams Rooms sensitivity labels data loss prevention. Read facilitator-teams; no processing volume or message-selection behaviour for follow-up mode is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The included licensing model rests on Facilitator being included with a Microsoft Copilot licence.",
+      "claim": "Facilitator is included with a Microsoft Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "Facilitator is included with a Microsoft Copilot license and subject to available capacity.",
@@ -251,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 17,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Facilitator's inclusion is subject to available capacity.",
+      "claim": "Facilitator access is subject to available capacity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "Facilitator is included with a Microsoft Copilot license and subject to available capacity.",
@@ -262,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 18,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The Facilitator prerequisites include an eligible Microsoft 365 base licence.",
+      "claim": "An eligible Microsoft 365 base licence is a Facilitator licensing prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "Users must meet all of the following requirements: ... An eligible Microsoft 365 base license.",
@@ -273,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 19,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The Facilitator prerequisites include an eligible Microsoft Teams licence.",
+      "claim": "An eligible Microsoft Teams licence is a Facilitator licensing prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "Have an eligible Microsoft Teams license.",
@@ -284,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 20,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Facilitator prerequisites include a Microsoft Copilot licence.",
+      "claim": "A Microsoft Copilot licence is a Facilitator licensing prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "Have a Microsoft Copilot license.",
@@ -295,197 +245,65 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 21,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
       "claim": "No licence requirement specific to follow-up mode is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Facilitator follow-up mode pricing licensing capacity Copilot credits; opened https://learn.microsoft.com/microsoftteams/facilitator-teams and read billing-licensing search excerpts; only general requirements found.",
+      "quote": "Searched: Facilitator licensing pricing capacity follow-up mode Microsoft Copilot; Facilitator follow-up mode default settings admin licensing price meter. Read facilitator-teams and Copilot license-options excerpts; no mode-specific licence requirement is given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A price specific to follow-up mode is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Facilitator licensing pricing capacity follow-up mode Microsoft Copilot; Facilitator follow-up mode default settings admin licensing price meter. Read facilitator-teams and Copilot licensing/billing search excerpts; no follow-up-mode price is given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A meter specific to follow-up mode is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Facilitator licensing pricing capacity follow-up mode Microsoft Copilot; Facilitator follow-up mode default settings admin licensing price meter. Read facilitator-teams and Copilot capacity/billing excerpts; none names a follow-up-mode meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Licensed users can currently interact with Facilitator by mentioning it in chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Licensed users can interact with the agent by mentioning it in the chat, for example \"@Facilitator add these topics to the agenda…\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment: Data exposure and Security & identity",
+      "type": "behaviour",
+      "claim": "All users, including unlicensed users, can see a user's prompt to Facilitator in the meeting conversation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "If a user prompts Facilitator, all users can view that communication, just like if the user was talking with another person in the meeting chat.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No price specific to follow-up mode is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator follow-up mode pricing licensing capacity Copilot credits; opened https://learn.microsoft.com/microsoftteams/facilitator-teams and read requirements-messages-management search excerpts; no follow-up price found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter specific to follow-up mode is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator follow-up mode pricing licensing capacity Copilot credits; opened https://learn.microsoft.com/microsoftteams/facilitator-teams and read requirements-messages-management search excerpts; no follow-up meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[0].ui; Governance controls: row 1; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Facilitator availability is managed in Teams admin center > Teams apps > Built-in Teams agents > agent > Edit availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "Sign in to the Teams admin center and go to Teams apps > Built-in Teams agents. ... To change who can use an agent, select one or more agents and choose Edit availability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[0].note; Governance controls: row 1; Governance guidance",
+      "where": "What's changing; Risk assessment; Governance guidance: Before rollout; rationale: impact",
       "type": "behaviour",
-      "claim": "Edit availability can make an agent available to everyone.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "You can make an agent available to everyone, to specific users or groups, or to no one.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[0].note; Governance controls: row 1; Governance guidance",
-      "type": "behaviour",
-      "claim": "Edit availability can make an agent available to specific users or groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "You can make an agent available to everyone, to specific users or groups, or to no one.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].note; Governance controls: row 1; Governance guidance",
-      "type": "behaviour",
-      "claim": "Edit availability can make an agent available to no one.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "You can make an agent available to everyone, to specific users or groups, or to no one.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[0].governs and note; Why it matters; Governance controls",
-      "type": "applicability",
-      "claim": "The availability control governs access to Facilitator as a whole, rather than being a separate follow-up mode control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "Built-in Teams agents like Channel Agent, Facilitator, and other built-in agents ... are managed from the Built-In Teams agents page ... To change who can use an agent ... choose Edit availability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[0].api; Governance controls: row 1 API",
-      "type": "absence",
-      "claim": "No automation operation is documented for the built-in Facilitator availability control.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams built-in agents Facilitator availability Microsoft Graph API PowerShell management; opened https://learn.microsoft.com/microsoftteams/manage-apps and https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp; no built-in agent operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[1].ui; Governance controls: row 2",
-      "type": "admin-path",
-      "claim": "The Facilitator setup page gives Teams admin center > Teams apps > Manage apps > app > actions menu > Allow or Block.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "In the left rail navigation, select Teams apps > Manage apps. ... Select Facilitator from the app list. ... In the actions menu, select Allow or Block.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[1].api; Governance controls: row 2 API",
-      "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> is a documented MicrosoftTeams PowerShell call for changing an app's tenant state.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Module: MicrosoftTeams PowerShell module. ... -Id: Application ID of Microsoft Teams app. ... -IsBlocked: The state of the app in the tenant. ... Type: Boolean",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[1].note; Governance controls: row 2 note",
-      "type": "absence",
-      "claim": "The Update-M365TeamsApp reference does not confirm that it manages built-in Facilitator.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator built-in Teams agents Edit availability PowerShell API Update-M365TeamsApp AppAssignmentType; opened https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp; no built-in Facilitator applicability stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[1].note; Governance controls: row 2 note",
-      "type": "behaviour",
-      "claim": "The cmdlet reference's examples describe -IsBlocked $true as unblocking.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true ... Unblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Governance controls: paragraph after table",
-      "type": "behaviour",
-      "claim": "The Teams administration overview assigns Facilitator to Built-in Teams agents rather than Manage apps, differing from the setup page's route.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "Built-in Teams agents like Channel Agent, Facilitator, and other built-in agents available across chats, channels, and meetings are managed from the Built-In Teams agents page, not the Manage apps page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[2].ui and api; Why it matters; Governance controls; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "No tenant-wide UI or automation switch specific to follow-up mode is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator follow-up mode tenant setting policy PowerShell Graph API; opened https://learn.microsoft.com/microsoftteams/facilitator-teams and https://learn.microsoft.com/microsoftteams/manage-apps; only general availability and AI-notes controls found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Learn documents licensed users interacting with Facilitator by mentioning it in chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Licensed users can interact with the agent by mentioning it in the chat, for example \"@Facilitator add these topics to the agenda...\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "What's changing; Risk assessment: Data exposure and Security & identity",
-      "type": "behaviour",
-      "claim": "All users in the meeting conversation can see a user's prompt to Facilitator, including unlicensed users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "If a user prompts Facilitator, all users can view that communication ... Unlicensed users can't prompt Facilitator, but they can see others' prompts to Facilitator and Facilitator's responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "What's changing; Risk assessment; Governance guidance; rationale: impact",
-      "type": "behaviour",
-      "claim": "Facilitator displays its response in the meeting conversation for everyone, including unlicensed users.",
+      "claim": "Facilitator's response is visible to everyone in the meeting conversation, including unlicensed users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "Facilitator then displays its response within the meeting's conversation for everyone to see. ... Unlicensed users can't prompt Facilitator, but they can see others' prompts to Facilitator and Facilitator's responses.",
@@ -493,282 +311,29 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "The visibility rule for Facilitator prompts and responses is not stated for follow-up mode.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "If a user prompts Facilitator, all users can view that communication, just like if the user was talking with another person in the meeting chat. Facilitator then displays its response within the meeting's conversation for everyone to see.",
-      "severity": "blocker",
-      "fix": "Remove 'Whether follow-up mode keeps that visibility' from What's changing and remove 'If follow-up mode behaves the same way, an untagged exchange is visible to all participants; Learn does not say.' from Data exposure. Keep the preceding documented general visibility rule; Learn states it for Facilitator prompts without a tagging qualification."
-    },
-    {
-      "n": 44,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "No follow-up-mode-specific description identifies its meeting-chat entry point or scope.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator follow-up mode default enabled admin switch licensing price meter untagged messages visibility Teams meetings chats Rooms; opened https://learn.microsoft.com/microsoftteams/facilitator-teams; no mode-specific meeting-chat description found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published a follow-up-mode-specific description of other chat contexts.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Facilitator\" \"follow-up\" and Facilitator follow-up mode default enabled admin switch licensing price meter untagged messages visibility Teams meetings chats Rooms; opened https://learn.microsoft.com/microsoftteams/facilitator-teams; no mode-specific chat description found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft has not published a follow-up-mode-specific description for Teams Rooms.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator follow-up mode default enabled admin switch licensing price meter untagged messages visibility Teams meetings chats Rooms; read https://learn.microsoft.com/microsoftteams/rooms/facilitator-teams-rooms search excerpts; no follow-up mode text found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "What's changing; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not explained how follow-up mode decides an untagged message is meant for Facilitator.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator follow-up mode default enabled admin switch licensing price meter untagged messages visibility Teams meetings chats Rooms; opened https://learn.microsoft.com/microsoftteams/facilitator-teams; no untagged-message recognition mechanism found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not explained whether follow-up mode reads every message or how it changes the number of messages Facilitator acts on.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Facilitator follow-up mode default enabled admin switch licensing price meter untagged messages visibility Teams meetings chats Rooms; opened https://learn.microsoft.com/microsoftteams/facilitator-teams; no message-selection or message-volume rule for the mode found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Data exposure; Open questions; rationale: risk",
-      "type": "applicability",
-      "claim": "Purview marks data loss prevention as unsupported for Facilitator AI interactions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
-      "quote": "Use the following table to see at a glance the Microsoft Purview capabilities that are supported with Microsoft Facilitator. ... Data loss prevention | ✕",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Risk assessment: Data exposure; Open questions; rationale: risk",
-      "type": "applicability",
-      "claim": "Purview marks sensitivity labels as unsupported for Facilitator AI interactions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
-      "quote": "Capability or solution in Microsoft Purview | Supported for AI interactions ... Sensitivity labels | ✕",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Prevent copy and paste is not applied to Facilitator responses in meetings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Meeting settings like Prevent copy and paste and Watermarks aren't applied to Facilitator's responses or AI-generated notes in meetings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Watermarks are not applied to Facilitator responses in meetings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Meeting settings like Prevent copy and paste and Watermarks aren't applied to Facilitator's responses or AI-generated notes in meetings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "No published description says follow-up mode changes the current Facilitator protection gaps.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Facilitator\" \"follow-up\"; opened https://learn.microsoft.com/purview/ai-teams-facilitator and https://learn.microsoft.com/microsoftteams/facilitator-teams; no follow-up-specific change or exception to the protection rules found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Risk assessment: Security & identity",
-      "type": "licensing",
-      "claim": "Unlicensed users cannot prompt Facilitator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Unlicensed users can't prompt Facilitator, but they can see others' prompts to Facilitator and Facilitator's responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
+      "n": 27,
       "where": "Scope: Users and licences",
       "type": "licensing",
       "claim": "Only licensed users can initiate Facilitator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Only licensed users can initiate Facilitator.",
+      "quote": "Only licensed userscan initiate Facilitator.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Scope: Users and licences",
-      "type": "absence",
-      "claim": "Whether follow-up mode follows Facilitator's licensed-user access rule is not stated.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Only licensed users can initiate Facilitator. ... Unlicensed users can't prompt Facilitator, but they can see others' prompts to Facilitator and Facilitator's responses.",
-      "severity": "blocker",
-      "fix": "Remove 'Whether follow-up mode follows the same rule is not stated.' from Scope. The preceding general Facilitator licensing rule is documented without an exception for untagged prompts; keep the narrower statement that no licence specific to follow-up mode is published."
-    },
-    {
-      "n": 57,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Learn lists Word document creation using a Facilitator mention.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Word document creation in meeting or post meeting, for example \"@Facilitator, create a BRD based on this meeting for the executive review\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Learn lists adding topics to the agenda using a Facilitator mention.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Licensed users can interact with the agent by mentioning it in the chat, for example \"@Facilitator add these topics to the agenda...\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Risk assessment: Change & support",
-      "type": "default",
-      "claim": "The Facilitator setup page says Facilitator is allowed by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Facilitator is allowed by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Risk assessment: Change & support",
-      "type": "default",
-      "claim": "The Facilitator setup page says Facilitator is blocked if all apps are blocked for the organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "However, if all apps are blocked for your organization, Facilitator is also blocked.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "Audit supports Facilitator AI-generated notes for meetings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
-      "quote": "Auditing and AI interactions ... AI app-specific information: Facilitator AI-generated notes, moderation, and questions and answers for meetings are supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "Audit supports Facilitator moderation for meetings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
-      "quote": "Auditing and AI interactions ... AI app-specific information: Facilitator AI-generated notes, moderation, and questions and answers for meetings are supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "Audit supports Facilitator questions and answers for meetings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
-      "quote": "Auditing and AI interactions ... AI app-specific information: Facilitator AI-generated notes, moderation, and questions and answers for meetings are supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "Learn specifies a retention policy with the Teams chats option for Facilitator AI interactions in meetings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
-      "quote": "For Facilitator AI interactions in meetings, use a retention policy with the Teams chats option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "Learn requires the Teams Administrator role for using Teams admin center, including agent availability governance.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "To use Teams admin center, you must have a Teams Administrator role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Governance controls: final paragraph",
-      "type": "role",
-      "claim": "Administrators with a higher-privilege role can also perform agent and app governance tasks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "Some admins with a higher privilege role can accomplish agent and app governance tasks but we recommend using the lower privilege role where possible.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
+      "n": 28,
       "where": "Scope: Prerequisites and limits",
       "type": "behaviour",
-      "claim": "Facilitator in meetings requires Loop experiences in Teams to be turned on.",
+      "claim": "Loop experiences in Teams must be turned on to use Facilitator in meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Have Loop experiences in Teams for Facilitator in meetings turned on. ... Loop experiences in Teams need to be turned on in order for Facilitator to be used in meetings.",
+      "quote": "Loop experiences in Teams need to be turned on in order for Facilitator to be used in meetings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 29,
       "where": "Scope: Prerequisites and limits; Open questions",
       "type": "availability",
       "claim": "Facilitator is currently unsupported in 1:1 chats.",
@@ -779,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 30,
       "where": "Scope: Prerequisites and limits; Open questions",
       "type": "availability",
       "claim": "Facilitator is currently unsupported in group chats.",
@@ -790,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 31,
       "where": "Scope: Prerequisites and limits; Open questions",
       "type": "availability",
-      "claim": "Facilitator is currently unsupported in external chats.",
+      "claim": "Facilitator is currently unsupported in external chats and meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
       "quote": "Currently, Facilitator isn't supported in 1:1 chats, group chats, or external chats and meetings.",
@@ -801,48 +366,312 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Scope: Prerequisites and limits; Open questions",
-      "type": "availability",
-      "claim": "Facilitator is currently unsupported in external meetings.",
+      "n": 32,
+      "where": "Risk assessment: Data exposure; Open questions; rationale: risk",
+      "type": "applicability",
+      "claim": "Purview marks data loss prevention as unsupported for Facilitator AI interactions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Currently, Facilitator isn't supported in 1:1 chats, group chats, or external chats and meetings.",
+      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
+      "quote": "| Capability or solution in Microsoft Purview | Supported for AI interactions | ... | Data loss prevention | ✕ |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Scope: Prerequisites and limits",
-      "type": "absence",
-      "claim": "Whether follow-up mode inherits Facilitator's current prerequisites and chat-context limitations is not stated.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-      "quote": "Loop experiences in Teams need to be turned on in order for Facilitator to be used in meetings. ... Currently, Facilitator isn't supported in 1:1 chats, group chats, or external chats and meetings.",
-      "severity": "blocker",
-      "fix": "Remove 'Whether follow-up mode inherits those limits is not stated.' from Scope. Keep the preceding current Facilitator prerequisites and limitations; Microsoft states them for Facilitator generally, and no follow-up-specific exception was found."
+      "n": 33,
+      "where": "Risk assessment: Data exposure; Open questions; rationale: risk",
+      "type": "applicability",
+      "claim": "Purview marks sensitivity labels as unsupported for Facilitator AI interactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
+      "quote": "| Capability or solution in Microsoft Purview | Supported for AI interactions | ... | Sensitivity labels | ✕ |",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 73,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Prevent copy and paste is not applied to Facilitator's meeting responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Meeting settings like Prevent copy and paste and Watermarks aren't applied to Facilitator's responses or AI-generated notes in meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Watermarks are not applied to Facilitator's meeting responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Meeting settings like Prevent copy and paste and Watermarks aren't applied to Facilitator's responses or AI-generated notes in meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "The follow-up-mode description does not specify whether untagged messages trigger Word creation or agenda changes.",
+      "claim": "Microsoft has not said whether follow-up mode changes the documented protection gaps.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Facilitator\" \"follow-up\"; opened https://learn.microsoft.com/microsoftteams/facilitator-teams; Word and agenda examples use mentions, and the record describes chat without specifying action-trigger behaviour.",
+      "quote": "Searched: Facilitator follow-up untagged messages meeting chat Teams Rooms sensitivity labels data loss prevention; Facilitator follow-up mode. Read ai-teams-facilitator and facilitator-teams; neither describes a change to protections for follow-up mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Facilitator supports Word document creation through a mention-triggered prompt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Word document creation in meeting or post meeting, for example \"@Facilitator, create a BRD based on this meeting for the executive review\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Facilitator supports adding topics to an agenda through a mention-triggered prompt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Licensed users can interact with the agent by mentioning it in the chat, for example \"@Facilitator add these topics to the agenda…\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Change & support",
+      "type": "default",
+      "claim": "The Facilitator setup page says Facilitator is allowed by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Facilitator is allowed by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Change & support",
+      "type": "default",
+      "claim": "The Facilitator setup page says Facilitator is blocked if all apps are blocked for the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "However, if all apps are blocked for your organization, Facilitator is also blocked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "Audit supports Facilitator AI-generated notes for meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
+      "quote": "Auditing and AI interactions ... Facilitator AI-generated notes, moderation, and questions and answers for meetings are supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "Audit supports Facilitator moderation for meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
+      "quote": "Auditing and AI interactions ... Facilitator AI-generated notes, moderation, and questions and answers for meetings are supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "Audit supports Facilitator questions and answers for meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
+      "quote": "Auditing and AI interactions ... Facilitator AI-generated notes, moderation, and questions and answers for meetings are supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "Facilitator AI interactions in meetings use a retention policy with the Teams chats option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-teams-facilitator",
+      "quote": "For Facilitator AI interactions in meetings, use a retention policy with the Teams chats option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Using the Teams admin center for app availability management requires the Teams Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "To use Teams admin center, you must have a Teams Administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Some higher-privilege administrator roles can perform agent and app governance tasks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Some admins with a higher privilege role can accomplish agent and app governance tasks but we recommend using the lower privilege role where possible.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Facilitator user availability is managed at Teams admin center > Teams apps > Built-in Teams agents > agent > Edit availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Sign in to the Teams admin center and go to Teams apps > Built-in Teams agents. ... To change who can use an agent, select one or more agents and choose Edit availability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "Automation for the Built-in Teams agents Facilitator availability control is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Built-in Teams agents Facilitator PowerShell Graph API availability Update-M365TeamsApp; built-in agents Facilitator API availability. Read manage-apps and update-m365teamsapp; the generic app cmdlet does not document built-in-agent availability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].governs and note; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "The built-in-agent availability control governs who can use Facilitator as a whole rather than configuring follow-up mode separately.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Built-in Teams agents like Channel Agent, Facilitator, and other built-in agents available across chats, channels, and meetings are managed from the Built-In Teams agents page ... To change who can use an agent ... choose Edit availability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].note; Governance guidance: Before rollout; Governance controls table",
+      "type": "behaviour",
+      "claim": "Edit availability can make an agent available to everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "You can make an agent available to everyone, to specific users or groups, or to no one.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].note; Governance guidance: Before rollout and At rollout; Governance controls table",
+      "type": "behaviour",
+      "claim": "Edit availability can restrict agent availability to specific users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "You can make an agent available to everyone, to specific users or groups, or to no one.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].note; Governance guidance: Before rollout; Governance controls table",
+      "type": "behaviour",
+      "claim": "Edit availability can make an agent available to no one.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "You can make an agent available to everyone, to specific users or groups, or to no one.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].ui; Governance controls table and prose",
+      "type": "admin-path",
+      "claim": "The Facilitator setup page gives Teams admin center > Teams apps > Manage apps > app > actions menu > Allow or Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "In the left rail navigation, select Teams apps > Manage apps. ... Select Facilitator from the app list. ... In the actions menu, select Allow or Block.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "The MicrosoftTeams module documents Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> as an app-state update operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Module: MicrosoftTeams PowerShell module ... Update-M365TeamsApp -Id <String> [-IsBlocked <Boolean>] ... -Id: Application ID of Microsoft Teams app. ... -IsBlocked: The state of the app in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The Update-M365TeamsApp reference describes examples with -IsBlocked $true as unblocking an app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "PS C:\\> Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true ... Unblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].note; Governance controls table",
+      "type": "absence",
+      "claim": "The general Update-M365TeamsApp reference does not confirm that it manages built-in Facilitator.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Built-in Teams agents Facilitator PowerShell Graph API availability Update-M365TeamsApp; built-in agents Facilitator API availability. Read update-m365teamsapp in full and manage-apps; the reference neither names Facilitator nor addresses built-in agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[2]; summary; Why it matters; Governance guidance; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no tenant-wide UI switch or automation operation specific to follow-up mode.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Facilitator follow-up mode default settings admin licensing price meter; Facilitator follow-up PowerShell Graph. Read facilitator-teams, manage-apps and update-m365teamsapp; the searches and pages give no follow-up-specific control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Security & identity",
+      "type": "licensing",
+      "claim": "Unlicensed users cannot prompt Facilitator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
+      "quote": "Unlicensed users can't prompt Facilitator, but they can see others' prompts to Facilitator and Facilitator's responses.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-29T07:02:29.890Z",
+    "at": "2026-11-29T09:25:37.403Z",
     "summary": {
       "links": 5,
-      "unreachable": 0,
+      "unreachable": 4,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -853,23 +682,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-apps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/ai-teams-facilitator",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -878,36 +707,45 @@
         "side": "ui",
         "governs": "Who can use Facilitator, and so follow-up mode",
         "docs": "https://learn.microsoft.com/microsoftteams/manage-apps",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Teams apps",
           "Built-in Teams agents",
           "Edit availability"
         ],
-        "missing": []
+        "missing": [
+          "Teams apps",
+          "Built-in Teams agents",
+          "Edit availability"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether Facilitator is allowed or blocked for the organisation",
         "docs": "https://learn.microsoft.com/microsoftteams/facilitator-teams",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Teams apps",
           "Manage apps",
           "actions menu",
           "Allow or Block"
         ],
-        "missing": []
+        "missing": [
+          "Teams apps",
+          "Manage apps",
+          "actions menu",
+          "Allow or Block"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether Facilitator is allowed or blocked for the organisation",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-        "reachable": true,
+        "reachable": false,
         "token": "Update-M365TeamsApp",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -922,6 +760,12 @@
     {
       "date": "2026-11-22",
       "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-29",
+      "status": "held",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

@@ -3,7 +3,7 @@
   "roadmapId": 480729,
   "title": "SharePoint: tenant-wide usage statistics for SharePoint agents",
   "status": "verified-with-gaps",
-  "date": "2026-11-22",
+  "date": "2026-11-29",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 43,
-    "confirmed": 43,
+    "claims": 46,
+    "confirmed": 46,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing accurately reports the roadmap's overdue target and distinguishes documented reports from the still-unidentified planned statistics. The existing report's command and access requirements are supported; minor corrections should complete its UI route and acknowledge SharePoint's general licensing requirement.",
+  "summary": "The briefing accurately reports the roadmap and distinguishes the planned statistics from existing reports. The licensing model should acknowledge SharePoint's published general entitlement, and the existing report's UI route should extend to report generation.",
   "claims": [
     {
       "n": 1,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Microsoft plans to aggregate SharePoint agents' usage statistics across all SharePoint sites.",
+      "claim": "Microsoft plans to aggregate SharePoint agent usage statistics across all SharePoint sites.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "SharePoint agents' usage statistics would be aggregated across all SharePoint sites and available for the tenant admin persona.",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "The roadmap describes the tenant admin persona as the audience for the statistics.",
+      "claim": "The roadmap names the tenant admin persona as the audience for the statistics.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "SharePoint agents' usage statistics would be aggregated across all SharePoint sites and available for the tenant admin persona.",
@@ -59,42 +59,9 @@
     },
     {
       "n": 4,
-      "where": "front matter: status; What's changing; Risk assessment; Open questions",
-      "type": "record",
-      "claim": "The record's status remains In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: targetDate; What's changing; Risk assessment; Open questions",
-      "type": "record",
-      "claim": "The roadmap target is December CY2025, which precedes the briefing's run date of 22 November 2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"December CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "General Availability is the roadmap's release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -102,10 +69,21 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: platforms; Scope",
       "type": "record",
-      "claim": "Developer and Web are the listed platforms.",
+      "claim": "The platforms are Developer and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Developer\", \"Web\"]",
@@ -113,10 +91,32 @@
       "fix": null
     },
     {
+      "n": 7,
+      "where": "front matter: status; What's changing; Risk assessment; Open questions",
+      "type": "record",
+      "claim": "The roadmap status remains In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is December CY2025, not a committed availability date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 9,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record supplies no preview date.",
+      "claim": "The record gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -125,23 +125,23 @@
     },
     {
       "n": 10,
-      "where": "front matter: roadmapModified",
+      "where": "Scope",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2025-07-29T23:15:56.",
+      "claim": "No US Government clouds are listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2025-07-29T23:15:56\"",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "Scope",
-      "type": "record",
-      "claim": "No US Government clouds are listed in the record, without asserting that they are excluded.",
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "date",
+      "claim": "The December CY2025 target precedes the briefing date of 22 November 2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"targetDate\": \"December CY2025\"",
       "severity": null,
       "fix": null
     },
@@ -158,9 +158,9 @@
     },
     {
       "n": 13,
-      "where": "What's changing; Why it matters",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap does not specify the measures in the planned statistics.",
+      "claim": "The roadmap does not specify which measures the statistics will include.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "SharePoint agents' usage statistics would be aggregated across all SharePoint sites and available for the tenant admin persona.",
@@ -171,7 +171,7 @@
       "n": 14,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap does not specify the statistics' refresh frequency.",
+      "claim": "The roadmap does not specify how often the statistics refresh.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "SharePoint agents' usage statistics would be aggregated across all SharePoint sites and available for the tenant admin persona.",
@@ -182,7 +182,7 @@
       "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Microsoft documents reporting on agent access across SharePoint and OneDrive sites.",
+      "claim": "Microsoft documents a report on agent access across SharePoint and OneDrive sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
       "quote": "The agent access insights report provides SharePoint administrators with rich information on how the agents access content across all SharePoint and OneDrive sites in your organization.",
@@ -193,7 +193,7 @@
       "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Microsoft documents SharePoint agent usage in the Microsoft Copilot Agents usage report.",
+      "claim": "The Microsoft Copilot Agents usage report includes SharePoint agent usage in Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new?view=o365-worldwide",
       "quote": "You can see which agents both licensed and unlicensed Microsoft Copilot users use across Declarative, SharePoint, and Custom engine agents.",
@@ -204,10 +204,10 @@
       "n": 17,
       "where": "What's changing; Governance controls",
       "type": "absence",
-      "claim": "The checked sources do not explicitly identify a documented report as roadmap item 480729.",
+      "claim": "The sources checked do not explicitly identify an existing report as roadmap item 480729.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"480729\" \"SharePoint\"; SharePoint \"480729\" usage statistics tenant admin report default rollout roles metrics. Opened insights-on-agent-access, insights-on-sharepoint-agents, monitor-agent-usage and microsoft-365-copilot-agents-new; none identifies item 480729.",
+      "quote": "Searched: \"480729\" SharePoint agent usage statistics default rollout admin roles statistics measures refresh users sites; opened Monitor agent usage, both SharePoint insights report pages, and Microsoft Copilot Agents usage report; none explicitly identifies item 480729.",
       "severity": null,
       "fix": null
     },
@@ -215,7 +215,7 @@
       "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn says Microsoft is prioritizing richer analytics across four named reporting surfaces in the coming months.",
+      "claim": "Learn says Microsoft is prioritising richer analytics across the four named reporting surfaces in the coming months.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/monitor-agent-usage",
       "quote": "Microsoft is prioritizing delivering even richer analytics across Copilot Analytics dashboard, Microsoft 365 Admin Center, SharePoint Advanced Management, and SharePoint Online in the coming months.",
@@ -224,108 +224,9 @@
     },
     {
       "n": 19,
-      "where": "front matter: defaultState; summary; Why it matters",
-      "type": "default",
-      "claim": "Microsoft has not stated what the planned statistics do on arrival, so defaultState is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint agent\" \"usage statistics\" \"roles\" \"default\"; SharePoint \"480729\" usage statistics tenant admin report default rollout roles metrics. Read the record, monitor-agent-usage, insights-on-agent-access and microsoft-365-copilot-agents-new; no default for this item.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "Licensing for this feature is not yet published and the licensing model is unknown.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
-      "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint. Searched: SharePoint agent usage statistics across all SharePoint sites licensing price meter prerequisites; read SharePoint service description and SAM prerequisites; no item-specific entitlement.",
-      "severity": "minor",
-      "fix": "Set licensing.model to included for the product-level entitlement, and replace the first licensing sentence in the notes and body with: 'SharePoint requires a licence that includes SharePoint; any additional licensing requirement specific to these planned statistics is not yet published.' Cite https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description. Do not attribute the existing reports' SharePoint Advanced Management entitlement to the unidentified planned report."
-    },
-    {
-      "n": 21,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No meter for the planned statistics is documented at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint agent usage statistics across all SharePoint sites licensing price meter prerequisites. Opened sharepoint-agents-azure-billing, sharepoint-advanced-management-prerequisites and SharePoint service description; billing meters agent interactions, not this unidentified reporting item.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Risk assessment: Security & identity; Scope",
-      "type": "absence",
-      "claim": "Specific administrator roles for the planned statistics are not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint agent\" \"usage statistics\" \"roles\" \"default\". Opened monitor-agent-usage, insights-on-agent-access, insights-on-sharepoint-agents and sharepoint-advanced-management-prerequisites; roles cover named existing reports, with no explicit mapping to item 480729.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Rollout mechanics for the planned statistics are not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint \"480729\" usage statistics tenant admin report default rollout roles metrics. Opened monitor-agent-usage and the cited report pages and read the roadmap record; no rollout mechanism explicitly tied to this item was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether the planned statistics identify users or sites.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint tenant wide agent usage statistics admin settings PowerShell Microsoft Graph report user site names refresh. Opened insights-on-agent-access and microsoft-365-copilot-agents-new; their documented names and privacy rules are not explicitly assigned to item 480729.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "It is not stated whether the planned statistics show cost.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint agent usage statistics across all SharePoint sites licensing price meter prerequisites. Opened monitor-agent-usage, sharepoint-agents-azure-billing and the cited report pages; none assigns cost columns to the planned roadmap item.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "No setting specifically for the planned statistics is documented as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint tenant wide agent usage statistics admin settings PowerShell Microsoft Graph report user site names refresh. Opened insights-on-sharepoint-agents, insights-on-agent-access, Start-SPOCopilotAgentInsightsReport and microsoft-365-copilot-agents-new; no item-specific setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "The checked sources do not say this roadmap item changes existing behaviour.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint \"480729\" usage statistics tenant admin report default rollout roles metrics. Read the record and opened monitor-agent-usage and the cited reporting pages; no replacement or mandatory behaviour change is attributed to this item.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing; controls[0].governs and scope; Governance controls",
+      "where": "What's changing; controls[0].governs and note; Governance controls",
       "type": "behaviour",
-      "claim": "The existing Agent Insights report covers recently created agents across all SharePoint and OneDrive sites within the organization.",
+      "claim": "The existing Agent Insights report covers recently created agents across all SharePoint and OneDrive sites in the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents",
       "quote": "The insights report on agents in SharePoint provides SharePoint administrators with rich information on the recently created agents across all SharePoint sites and OneDrive sites within their organization.",
@@ -333,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Agent Insights report is built from FileCreated and FileRenamed audit data.",
+      "claim": "The existing Agent Insights report uses audit data on file creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents",
       "quote": "The insights report is based on the Microsoft audit data logged for the agents created in SharePoint through the FileCreated and FileRenamed events.",
@@ -344,18 +245,29 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing; controls[0].note; Governance controls",
+      "n": 21,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The existing creation-based Agent Insights report reports agent inventory rather than interaction frequency.",
+      "claim": "The existing Agent Insights report uses audit data on file renaming.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents",
-      "quote": "This report helps admins learn about the sites with the highest number of agents created. ... CopilotAgentsOnSites: Provides the name of all the agents currently available on all sites.",
+      "quote": "The insights report is based on the Microsoft audit data logged for the agents created in SharePoint through the FileCreated and FileRenamed events.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 22,
+      "where": "What's changing; controls[0].note",
+      "type": "behaviour",
+      "claim": "The existing creation report reports agent inventory rather than interaction frequency.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents",
+      "quote": "This report helps admins learn about the sites with the highest number of agents created. ... The insights report is based on the Microsoft audit data logged for the agents created in SharePoint through the FileCreated and FileRenamed events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
       "claim": "The existing report is reached in the SharePoint admin center through Reports > Agent Insights.",
@@ -363,57 +275,46 @@
       "source": "https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents",
       "quote": "In the navigation pane, expand Reports and then select Agent Insights. ... As a SharePoint Administrator, select Create a report to create the report. ... Select Create and run.",
       "severity": "minor",
-      "fix": "For a route that reaches report generation, extend controls[0].ui.path and its rendered table cell to 'Reports > Agent Insights > Create a report > Create and run'. The current route correctly reaches the report page but stops before the generation operation shown on the automation side."
+      "fix": "Extend controls[0].ui.path and its rendered table cell to 'Reports > Agent Insights > Create a report > Create and run' to reach report generation, as documented at https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents."
     },
     {
-      "n": 32,
+      "n": 24,
       "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "Start-SPOCopilotAgentInsightsReport -ReportPeriodInDays 28 generates the existing report for 28 days.",
+      "claim": "Start-SPOCopilotAgentInsightsReport -ReportPeriodInDays 28 generates the existing report for the past 28 days.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spocopilotagentinsightsreport",
-      "quote": "Using this cmdlet, administrators may trigger the build of a new Copilot agent insight report for the specified number of days. ... The possible values of ReportPeriodInDays are: 1, 7, 14, 28.",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents",
+      "quote": "For example, to generate a report for the past 28 days, run the command: Start-SPOCopilotAgentInsightsReport -ReportPeriodInDays <28>",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 25,
       "where": "controls[0].note; Risk assessment; Scope; Governance controls",
       "type": "role",
-      "claim": "Microsoft names the SharePoint administrator role for generating existing Agent Insights reports in the admin center and Management Shell.",
+      "claim": "Learn names SharePoint administrator credentials for generating the existing report in the admin centre.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents",
-      "quote": "Sign in to the SharePoint admin center with the SharePoint administrator credentials for your organization. ... With permissions of at least a SharePoint administrator, you can generate and view the insights report by using the following commands:",
+      "quote": "Sign in to the SharePoint admin center with the SharePoint administrator credentials for your organization. ... As a SharePoint Administrator, select Create a report to create the report.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "licensing.notes; controls[0].note; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Generating and viewing the existing report through Management Shell requires the organization to have SharePoint Advanced Management or a Microsoft Copilot licence.",
+      "n": 26,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "PowerShell generation of the existing report requires at least SharePoint administrator permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents",
-      "quote": "To generate and view these reports, ensure the organization has the SharePoint Advanced Management add-on SKU or Microsoft Copilot license.",
+      "quote": "With permissions of at least a SharePoint administrator, you can generate and view the insights report by using the following commands:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Without a SharePoint Advanced Management licence, administrators are asked to enable data collection for the existing report.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents",
-      "quote": "If you don't have a Microsoft SharePoint Advanced Management license, you're asked to enable data collection so that relevant audit data is collected to build the report.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
+      "n": 27,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "role",
-      "claim": "Regular site owners cannot run the existing reports unless explicitly granted roles.",
+      "claim": "Regular site owners cannot run the existing reports unless granted explicit roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/monitor-agent-usage",
       "quote": "Unless you grant explicit roles, regular site owners can't run these reports.",
@@ -421,10 +322,153 @@
       "fix": null
     },
     {
+      "n": 28,
+      "where": "licensing.notes; Cost and licensing; controls[0].note; rationale: cost",
+      "type": "licensing",
+      "claim": "The SharePoint Advanced Management add-on SKU is a documented entitlement for generating and viewing the existing report in PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents",
+      "quote": "To generate and view these reports, ensure the organization has the SharePoint Advanced Management add-on SKU or Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "licensing.notes; Cost and licensing; controls[0].note; rationale: cost",
+      "type": "licensing",
+      "claim": "A Microsoft Copilot licence is the documented alternative entitlement for PowerShell use of the existing report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents",
+      "quote": "To generate and view these reports, ensure the organization has the SharePoint Advanced Management add-on SKU or Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Without a SharePoint Advanced Management licence, administrators are asked to enable data collection before generating the existing report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents",
+      "quote": "If you don't have a Microsoft SharePoint Advanced Management license, you're asked to enable data collection so that relevant audit data is collected to build the report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated the planned statistics' arrival behaviour, so the default state is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"480729\" SharePoint agent usage statistics default rollout admin roles statistics measures refresh users sites; read roadmap, Monitor agent usage, both insights reports and Copilot Agents usage report; no arrival default explicitly linked to the planned statistics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "No source identifies a change to existing behaviour from these planned statistics.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"480729\" SharePoint agent usage statistics default rollout admin roles statistics measures refresh users sites; read roadmap and cited reporting pages; no change to existing behaviour attributed to these planned statistics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "absence",
+      "claim": "Specific administrative roles for the unidentified planned statistics are not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"480729\" SharePoint agent usage statistics default rollout admin roles statistics measures refresh users sites; read Monitor agent usage and both insights reports and Copilot Agents usage report; roles are published for those reports, not explicitly for item 480729.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Feature-specific licensing is not yet published and the licensing model is unknown.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
+      "severity": "minor",
+      "fix": "Set licensing.model to included for the product-level entitlement. Replace the first licensing sentence in notes and body with 'SharePoint requires a licence that includes SharePoint; any additional licensing requirement specific to these planned statistics is not yet published.' Cite https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description. Keep the existing report's separate entitlement distinct from the planned statistics."
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter for the planned statistics is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint tenant-wide agent usage statistics reporting licensing price meter prerequisites; read SharePoint service description, SAM prerequisites, agents Azure billing and search excerpts for pay-as-you-go pricing and heatmap licensing; no meter for item 480729.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Whether the planned statistics show cost is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint tenant-wide agent usage statistics reporting licensing price meter prerequisites; read roadmap, Monitor agent usage, agents Azure billing, both insights reports and Copilot Agents usage report; no cost display specified for item 480729.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 37,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the unidentified planned statistics name users.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"480729\" SharePoint agent usage statistics default rollout admin roles statistics measures refresh users sites; read roadmap and cited report pages; existing Copilot report documents usernames, but none explicitly attributes user naming to item 480729.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the unidentified planned statistics name sites.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"480729\" SharePoint agent usage statistics default rollout admin roles statistics measures refresh users sites; read roadmap and cited report pages; existing insights reports expose sites, but none explicitly attributes site naming to item 480729.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Rollout mechanics for the planned statistics are not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"480729\" SharePoint agent usage statistics default rollout admin roles statistics measures refresh users sites; read roadmap, Monitor agent usage and cited report pages; no rollout mechanics identified for the planned statistics beyond the roadmap target and phase.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No setting specifically for the unidentified planned statistics is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint agent usage statistics across all SharePoint sites enable disable setting PowerShell Microsoft Graph reports; read both insights reports, Monitor agent usage and Copilot Agents usage report; existing controls are documented, but none identified as item 480729.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "controls[0].note; Governance controls table",
       "type": "availability",
-      "claim": "The cmdlet reference says the associated feature will be rolling out soon.",
+      "claim": "The cmdlet reference says its associated feature will be rolling out soon.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spocopilotagentinsightsreport",
       "quote": "The feature associated with this cmdlet will be rolling out soon.",
@@ -432,32 +476,21 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Why it matters; Risk assessment: Change & support",
+      "n": 42,
+      "where": "Why it matters; Risk assessment: Change & support; Cost and licensing",
       "type": "behaviour",
-      "claim": "Existing monitoring options include Agent Insights, Microsoft Purview audit logs and Microsoft Cost Management.",
+      "claim": "The Microsoft Purview audit log is a documented route to monitor agent creation and usage details.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/monitor-agent-usage",
-      "quote": "The Agent Insights report gives SharePoint admins detailed visibility into newly created agents ... Users with at least Compliance admin permissions with access to Purview can track agent creation and usage details. ... Use Microsoft Cost Management to monitor the cost of agent usage",
+      "quote": "Users with at least Compliance admin permissions with access to Purview can track agent creation and usage details.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Cost and licensing",
+      "n": 43,
+      "where": "Why it matters; Risk assessment: Change & support; Cost and licensing",
       "type": "cost",
-      "claim": "SharePoint agent usage can incur pay-as-you-go charges.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
-      "quote": "To use pay-as-you-go billing, you need to first set up SharePoint agents as a resource in Azure. That resource is used whenever a user without a Microsoft Copilot license uses a SharePoint agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "SharePoint agent usage charges appear under the Copilot Studio meter on the invoice.",
+      "claim": "SharePoint agent pay-as-you-go charges appear under the Copilot Studio meter on the invoice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
       "quote": "Charges of SharePoint agent usage appear under the Copilot Studio meter in your invoice. However, in Microsoft cost management, you can see a detailed breakdown by feature, including SharePoint agents.",
@@ -465,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Cost and licensing; Why it matters",
+      "n": 44,
+      "where": "Why it matters; Risk assessment: Change & support; Cost and licensing",
       "type": "behaviour",
-      "claim": "Microsoft Cost Management is documented for monitoring agent usage cost at organization level.",
+      "claim": "Microsoft Cost Management is a documented route to monitor organisation-level agent usage cost.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/monitor-agent-usage",
       "quote": "SharePoint admins can use Microsoft Cost Management to monitor the cost of agent usage at the organization level.",
@@ -476,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "n": 45,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap item describes statistics, not new agent actions.",
+      "claim": "The roadmap describes statistics, not new agent actions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "SharePoint agents' usage statistics would be aggregated across all SharePoint sites and available for the tenant admin persona.",
@@ -487,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 46,
       "where": "rationale: risk",
       "type": "record",
-      "claim": "The roadmap description states no new data access mechanism.",
+      "claim": "The roadmap states no new data access or agent behaviour beyond the planned statistics.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "SharePoint agents' usage statistics would be aggregated across all SharePoint sites and available for the tenant admin persona.",
@@ -499,14 +532,14 @@
     }
   ],
   "precheck": {
-    "at": "2026-11-22T14:04:48.232Z",
+    "at": "2026-11-29T09:25:41.767Z",
     "summary": {
       "links": 7,
-      "unreachable": 0,
+      "unreachable": 6,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -517,33 +550,33 @@
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spocopilotagentinsightsreport",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/monitor-agent-usage",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-agents-new?view=o365-worldwide",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -552,21 +585,24 @@
         "side": "ui",
         "governs": "Agent Insights report on agents across SharePoint and OneDrive sites",
         "docs": "https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Reports",
           "Agent Insights"
         ],
-        "missing": []
+        "missing": [
+          "Reports",
+          "Agent Insights"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Agent Insights report on agents across SharePoint and OneDrive sites",
         "docs": "https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents",
-        "reachable": true,
+        "reachable": false,
         "token": "Start-SPOCopilotAgentInsightsReport",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -582,6 +618,12 @@
       "date": "2026-11-22",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-22",
+      "status": "verified-with-gaps",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

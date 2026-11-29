@@ -66,7 +66,7 @@ controls:
     note: "Learn documents no such control at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-11-29"
 roadmapModified: "2026-11-20T23:20:27"
 changes:
   - date: "2026-11-22"
@@ -79,26 +79,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-29"
+    note: "Corrected after the independent check: removed three statements that said Facilitator's visibility rule, licensed-user rule and current prerequisites and limits were not stated for follow-up mode."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 70
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "4e5f6f6f61d2195b0bd4f9aab03c80c2"
+  contradicted: 0
+  attempts: 0
+  hash: "6f07ef10933583a5a13a56cf64160a96"
 ---
 
 ## What's changing
 
 The roadmap item describes Facilitator follow-up mode in Microsoft Teams as the ability to "chat naturally with Facilitator without tagging it each time". That sentence is all the record says about it. Microsoft Learn does not describe follow-up mode at the time of writing (November 2026), so what follows about behaviour is the roadmap's description only.
 
-Today Learn documents that licensed users can interact with Facilitator by mentioning it in the chat, and that when a user prompts Facilitator, all users can view that communication and Facilitator's response in the meeting's conversation. Whether follow-up mode keeps that visibility, where it works (meeting chat, other chats, Teams Rooms) and how Facilitator decides that an untagged message is meant for it are not stated.
+Today Learn documents that licensed users can interact with Facilitator by mentioning it in the chat, and that when a user prompts Facilitator, all users can view that communication and Facilitator's response in the meeting's conversation. Where follow-up mode works (meeting chat, other chats, Teams Rooms) and how Facilitator decides that an untagged message is meant for it are not stated.
 
 The record gives the status In development, a preview date of December CY2026 and a target date of January CY2027, with release phases General Availability and Preview. It lists Android, Desktop, iOS, Mac and Web, and the Worldwide (Standard Multi-Tenant) cloud. These are Microsoft's targets, not commitments.
 
@@ -112,7 +116,7 @@ Microsoft has not stated whether the mode is on when it arrives or whether it ha
 
 **Data exposure**
 
-- Learn says Facilitator's responses appear in the conversation for everyone, as if another person were talking in the chat. If follow-up mode behaves the same way, an untagged exchange is visible to all participants; Learn does not say.
+- Learn says Facilitator's responses appear in the conversation for everyone, as if another person were talking in the chat.
 - The Purview page for Facilitator marks data loss prevention and sensitivity labels as not supported for Facilitator AI interactions, and Learn says Prevent copy and paste and Watermarks are not applied to Facilitator's responses. These gaps are documented for Facilitator today; nothing says whether follow-up mode changes them.
 
 **Security & identity**
@@ -136,13 +140,13 @@ A price, meter or licence specific to follow-up mode is not yet published. The i
 
 ## Scope
 
-**Users and licences:** Learn says only licensed users can initiate Facilitator today. Whether follow-up mode follows the same rule is not stated.
+**Users and licences:** Learn says only licensed users can initiate Facilitator today.
 
 **Roles:** Learn says using the Teams admin center needs a Teams Administrator role.
 
 **Clouds and platforms:** the record lists Worldwide (Standard Multi-Tenant) and Android, Desktop, iOS, Mac and Web.
 
-**Prerequisites and limits documented for Facilitator today:** Learn lists Loop experiences in Teams for Facilitator in meetings as a user requirement, and says Facilitator is currently not supported in 1:1 chats, group chats, or external chats and meetings. Whether follow-up mode inherits those limits is not stated.
+**Prerequisites and limits documented for Facilitator today:** Learn lists Loop experiences in Teams for Facilitator in meetings as a user requirement, and says Facilitator is currently not supported in 1:1 chats, group chats, or external chats and meetings.
 
 **Rollout:** the record gives a preview date of December CY2026 and a target of January CY2027.
 
@@ -191,12 +195,4 @@ Learn documents no switch specific to follow-up mode at the time of writing (Nov
 risk: Medium. Microsoft has not said how follow-up mode decides a message is meant for Facilitator, and Purview marks DLP and sensitivity labels as unsupported for Facilitator AI interactions today.
 cost: Low. Learn says Facilitator is included with a Microsoft Copilot licence, so the known cost is admin time; a price or meter specific to follow-up mode is not yet published.
 impact: Medium. Licensed users who prompt Facilitator notice the change first, and Learn says everyone in the conversation sees Facilitator's responses to prompts today.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Risk assessment: Data exposure / absence: The visibility rule for Facilitator prompts and responses is not stated for follow-up mode. | Found: If a user prompts Facilitator, all users can view that communication, just like if the user was talking with another person in the meeting chat. Facilitator then displays its response within the meeting's conversation for everyone to see. | Fix: Remove 'Whether follow-up mode keeps that visibility' from What's changing and remove 'If follow-up mode behaves the same way, an untagged exchange is visible to all participants; Learn does not say.' from Data exposure. Keep the preceding documented general visibility rule; Learn states it for Facilitator prompts without a tagging qualification. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
-- [contradicted, blocker] Scope: Users and licences / absence: Whether follow-up mode follows Facilitator's licensed-user access rule is not stated. | Found: Only licensed users can initiate Facilitator. ... Unlicensed users can't prompt Facilitator, but they can see others' prompts to Facilitator and Facilitator's responses. | Fix: Remove 'Whether follow-up mode follows the same rule is not stated.' from Scope. The preceding general Facilitator licensing rule is documented without an exception for untagged prompts; keep the narrower statement that no licence specific to follow-up mode is published. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
-- [contradicted, blocker] Scope: Prerequisites and limits / absence: Whether follow-up mode inherits Facilitator's current prerequisites and chat-context limitations is not stated. | Found: Loop experiences in Teams need to be turned on in order for Facilitator to be used in meetings. ... Currently, Facilitator isn't supported in 1:1 chats, group chats, or external chats and meetings. | Fix: Remove 'Whether follow-up mode inherits those limits is not stated.' from Scope. Keep the preceding current Facilitator prerequisites and limitations; Microsoft states them for Facilitator generally, and no follow-up-specific exception was found. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
 -->

@@ -72,15 +72,17 @@ changes:
     note: "Corrected the licensing statement for multiple accounts, added the Cloud Policy limit for Microsoft 365 Apps for business, narrowed two behaviour statements, set action to act-now and removed the audit-log checklist item."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 65
+  claims: 73
+  confirmed: 72
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -178,10 +180,10 @@ cost: Low. The only cost the sources show is admin time to set the policy and br
 impact: Medium. Users of new Outlook for Windows with two or more eligible connected accounts see a changed inbox by default; users with one account are not described as affected.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary / record: No administrator action is required. | Found: No admin action is required unless you want to manage this experience for your users. | Fix: Replace 'no action is required' in the summary with 'action is needed only to manage the experience', preserving the notice's qualification and distinguishing optional management from a mandatory rollout task.
-- [supported, minor] Governance controls / behaviour: Purview auditing records creation, deletion and modification of Cloud Policy configurations. | Found: When auditing is enabled, events such as the creation, deletion, modification of policy configurations, changes to configured policy settings, and adjustments to priority order are tracked. | Fix: Replace the auditing clause with 'when auditing is enabled, Purview auditing records creation, deletion and modification of policy configurations', retaining the condition stated in https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy#microsoft-purview-support. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [contradicted, minor] Governance guidance: After rollout; controls / consistency: Every control that the governance checklist tells readers to check appears in the controls table. | Found: check group membership and policy priority if it differs. The table contains only 'Whether All Accounts view is shown or hidden by default' and 'Whether users can change the configured All Accounts view'. | Fix: Remove 'and policy priority' from the After rollout checklist bullet. Keep the documented explanation of priority in Risk assessment; do not add a control row as part of this correction.
+- [supported, minor] summary / record: No administrator action is required. | Found: No admin action is required unless you want to manage this experience for your users. | Fix: Replace 'no action is required' in the summary with 'action is needed only to manage the experience'. This retains Microsoft's qualification without implying a mandatory rollout task.
+- [supported, minor] Governance controls / behaviour: Purview auditing records creation, deletion and modification of Cloud Policy configurations. | Found: When auditing is enabled, events such as the creation, deletion, modification of policy configurations, changes to configured policy settings, and adjustments to priority order are tracked. | Fix: Replace the auditing clause with 'when auditing is enabled, Purview auditing records creation, deletion and modification of policy configurations', retaining the condition in https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy#microsoft-purview-support. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [contradicted, minor] Governance guidance: After rollout; controls table / consistency: Every control the governance checklist tells readers to check appears in the controls table. | Found: check group membership and policy priority if it differs. The table lists only 'Whether All Accounts view is shown or hidden by default' and 'Whether users can change the configured All Accounts view'. | Fix: Remove 'and policy priority' from the After rollout checklist bullet. Retain the documented priority explanation in Risk assessment; do not add a control row.
 -->

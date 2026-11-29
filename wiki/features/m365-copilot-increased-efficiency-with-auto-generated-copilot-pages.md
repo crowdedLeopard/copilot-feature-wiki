@@ -90,19 +90,23 @@ changes:
     note: "Corrected after the independent check: default state is now Not stated (action moved to prepare), removed claims that Pages are created without the user asking, removed checklist steps with no control row, and added three source pages."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-29"
+    note: "Corrected after the independent check: replaced the claim that a shared Page reaches whoever it is shared with by what the permissions page says about Page sharing and guests, and removed the Copilot Notebooks licence comparison."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 68
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "efa2089dc85dcfc7cd5adb1ae4682989"
+  contradicted: 0
+  attempts: 0
+  hash: "8c62f963f24845b98db996a9bd8f1978"
 ---
 
 ## What's changing
@@ -122,7 +126,7 @@ Microsoft has not stated the default of automatic Page creation. Copilot Pages c
 ## Risk assessment
 
 **Data exposure**
-- An automatically created Page holds content Copilot produced in chat, which can draw on work data. Once saved and shared, it reaches whoever it is shared with. Sensitivity labels are available for Copilot Pages and DLP rules are enforced with policy tips, according to the Copilot Pages compliance summary.
+- An automatically created Page holds content Copilot produced in chat, which can draw on work data. Page sharing grants access to the specific page with edit or read-only permissions, based on organisational sharing settings. External users (guests) cannot access shared Copilot Pages directly via link, according to the [Copilot Pages permissions page](https://learn.microsoft.com/microsoft-365/loop/cpcn-permission). Sensitivity labels are available for Copilot Pages and DLP rules are enforced with policy tips, according to the Copilot Pages compliance summary.
 - Information Barriers are not supported for content in SharePoint Embedded containers, which the compliance summary says Copilot Pages use. Where Information Barriers are a requirement, that page points to the admin policy to disable Copilot Pages.
 
 **Security & identity**
@@ -136,7 +140,7 @@ Microsoft has not stated the default of automatic Page creation. Copilot Pages c
 
 ## Cost and licensing
 
-The Copilot Pages requirements page lists a OneDrive licence and an active OneDrive site as the licence for Copilot Pages; if a OneDrive site exists and the licence is later removed, Copilot Pages continue to work. Copilot Notebooks need a Microsoft Copilot or Copilot Chat licence, which does not apply to Pages.
+The Copilot Pages requirements page lists a OneDrive licence and an active OneDrive site as the licence for Copilot Pages; if a OneDrive site exists and the licence is later removed, Copilot Pages continue to work.
 
 No meter is documented for automatic Page creation at the time of writing (November 2026), and Microsoft publishes no separate licence or charge for it. The indirect cost is storage: the storage page says Pages count against the user's OneDrive storage limit, and legacy Pages (created before November 2025) count against the organisation's SharePoint storage quota. Plan for admin time to set the Cloud Policy and brief users.
 
@@ -156,7 +160,7 @@ No meter is documented for automatic Page creation at the time of writing (Novem
 - Consider disabling Copilot Pages for users subject to Information Barriers, as the compliance summary suggests.
 
 ### At rollout
-- Tell Copilot Chat users on the web that Copilot may open a Page beside the chat, where Pages are saved and that sharing a Page shares its content.
+- Tell Copilot Chat users on the web that Copilot may open a Page beside the chat, where Pages are saved and that sharing a Page grants access to that specific page with edit or read-only permissions.
 - Confirm where new Pages are stored in your tenant (OneDrive or SharePoint Embedded), since Microsoft's pages differ.
 
 ### After rollout
@@ -191,13 +195,4 @@ Sensitivity labels, DLP and retention policies for all SharePoint sites apply to
 risk: Medium. Chat answers can become saved, shareable .page files when Copilot Chat detects a relevant scenario; sensitivity labels, DLP and retention cover Copilot Pages, but Information Barriers do not and no switch for the automatic behaviour alone is documented.
 cost: Low. Copilot Pages need a OneDrive licence and an active OneDrive site, and new Pages count against the user's OneDrive storage limit; the cost the sources show is storage and admin time.
 impact: High. It changes Copilot Chat behaviour on the web: users may see a Page open beside the chat when Copilot Chat detects a relevant scenario.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; Governance guidance: At rollout / behaviour: Once saved and shared, a Page reaches whoever it is shared with. | Found: External users (guests) can't access shared Copilot Pages directly via link. | Fix: Replace 'Once saved and shared, it reaches whoever it is shared with.' with 'Page sharing grants access to the specific page with edit or read-only permissions, based on organisational sharing settings. External users (guests) cannot access shared Copilot Pages directly via link.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-permission. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-permission
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: disabled creation / behaviour: After disabling creation, users can still view and edit existing items if they have permission. | Found: Users can still view and edit existing items if they have permission. ... Microsoft Copilot app: For accessing items created in chat experiences | Fix: After this sentence, add: 'The TCM resource reference additionally says that, when disabled, Copilot Chat does not provide live access to view or edit shared Loop files.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type to disclose the difference between the two cited pages. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
-- [supported, minor] Cost and licensing: Notebooks comparison / licensing: The requirements page lists a Microsoft Copilot or Copilot Chat licence for Notebooks, rather than the OneDrive requirement it lists for Pages. | Found: Copilot Pages: Users need a OneDrive license and an active OneDrive site. ... Copilot Notebooks: Users need the Microsoft Copilot or Copilot Chat license. | Fix: Remove the sentence 'Copilot Notebooks need a Microsoft Copilot or Copilot Chat licence, which does not apply to Pages.' The cited requirements page supports it, but https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type instead says 'Copilot Notebooks also require a Microsoft 365 Copilot license'; removing the neighbouring-feature comparison avoids choosing between the two. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
 -->
