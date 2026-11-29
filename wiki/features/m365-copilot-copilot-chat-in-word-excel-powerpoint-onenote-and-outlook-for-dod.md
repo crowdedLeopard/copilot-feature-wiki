@@ -46,11 +46,11 @@ sources:
   - title: "Supported Copilot resources for Tenant Configuration Management (preview)"
     url: "https://learn.microsoft.com/graph/utcm-copilot-resources"
     kind: "learn"
+  - title: "Apps for Microsoft 365 that work across application hosts"
+    url: "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365"
+    kind: "learn"
   - title: "Copilot features in Word, Excel, PowerPoint, Outlook and OneNote (connected experiences that analyse content) (Group Policy Management)"
     url: "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls"
-    kind: "learn"
-  - title: "Whether the Copilot app (Copilot Chat in Outlook and the Microsoft Copilot app) is blocked for the whole organisation (Microsoft 365 admin center)"
-    url: "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365"
     kind: "learn"
   - title: "Which users hold a Microsoft 365 Copilot licence (Premium rather than Basic experience) (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
@@ -80,14 +80,14 @@ controls:
       docs: "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365"
     api: null
     note: "Global Administrator. Blocks for licensed users too; affects Outlook and the Microsoft Copilot app, not Teams."
-  - governs: "Which users can install and use the Copilot app (Copilot Chat in Outlook)"
+  - governs: "Which users can self-install and use the Copilot app (Copilot Chat in Outlook)"
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
       path: "Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install"
       docs: "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365"
     api: null
-    note: "Global Administrator. Manage Copilot Chat recommends a group that includes only licensed users, and not deploying the app to unlicensed users."
+    note: "Global Administrator. Recommended for a group of only licensed users. This availability setting does not affect administrator-deployed apps; previous administrator deployments are still honoured."
   - governs: "Which users hold a Microsoft 365 Copilot licence (Premium rather than Basic experience)"
     scope: "user"
     ui:
@@ -108,19 +108,23 @@ changes:
     note: "New briefing: Copilot Chat side pane in Word, Excel, PowerPoint, OneNote and Outlook for DoD, with the web-app gap for Basic users and the documented app-side and Outlook controls."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected: Premium organisational-data grounding now depends on Work IQ being on; the Integrated Apps availability control covers self-installation only, not admin deployments; reworded the licence-review step; noted the Manage Copilot Chat page's differing Teams statement."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 58
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "d9b916f22a576a8e11b21587889a308b"
+  contradicted: 0
+  attempts: 0
+  hash: "5ed8523faf614d1821440793760b6dbb"
 ---
 
 ## What's changing
@@ -142,7 +146,7 @@ For DoD tenants the questions are where prompts go, what content users can feed 
 ## Risk assessment
 
 **Data exposure**
-- Basic users bring work content to the pane by uploading it or working with open content; the [overview](https://learn.microsoft.com/copilot/plan/copilot-overview) says Basic users can't use organisational data via Microsoft Graph in Copilot Chat. Premium users' responses use organisational data through Microsoft Graph and Work IQ, so the add-on widens what the pane can reach.
+- Basic users bring work content to the pane by uploading it or working with open content; the [overview](https://learn.microsoft.com/copilot/plan/copilot-overview) says Basic users can't use organisational data via Microsoft Graph in Copilot Chat. When Work IQ is on, Premium responses are grounded in web data and organisational data through Microsoft Graph and Work IQ; when it is off, responses are not grounded in Microsoft Graph or Work IQ.
 - Basic responses are grounded in web data, and the service description says web grounding isn't enabled by default for government clouds, so Basic users in a tenant that has not enabled it may get weaker answers.
 
 **Security & identity**
@@ -160,7 +164,7 @@ For DoD tenants the questions are where prompts go, what content users can feed 
 
 **Licence.** The roadmap item says the pane is available to Copilot Chat users with a Microsoft 365 licence and to Microsoft 365 Copilot licensed users. The [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) calls Copilot Chat (Basic) the standalone baseline experience included with eligible Microsoft 365 licences, and says Microsoft 365 Copilot (Basic) users don't have the add-on but can use Copilot in Word, Excel, PowerPoint and OneNote. It notes that some features are subject to fair use limits.
 
-**Premium add-on.** The [License options](https://learn.microsoft.com/copilot/plan/copilot-license-options) page says Microsoft Copilot is available as an add-on in GCC, GCC High and DoD for listed plans, including Microsoft 365 G5, G3 and F1 and Office 365 G5, G3, G1 and F3. The add-on gives the full in-app experience grounded in organisational data; the roadmap item does not make it a condition for the pane.
+**Premium add-on.** The [License options](https://learn.microsoft.com/copilot/plan/copilot-license-options) page says Microsoft Copilot is available as an add-on in GCC, GCC High and DoD for listed plans, including Microsoft 365 G5, G3 and F1 and Office 365 G5, G3, G1 and F3. The add-on gives the full in-app experience grounded in organisational data when Work IQ is on; the roadmap item does not make it a condition for the pane.
 
 **Indirect costs.** Admin time to decide who gets the pane, and help desk time for the web-app gap for Basic users.
 
@@ -181,13 +185,13 @@ For DoD tenants the questions are where prompts go, what content users can feed 
 - Decide whether the Copilot app (Copilot Chat in Outlook) should be available to all users or only to a group of licensed users in Integrated Apps.
 
 ### At rollout
-- Set the Copilot app's availability in Integrated Apps to **Specific users/group in the organization can install** if only licensed users should have Copilot Chat in Outlook.
+- Set the Copilot app's availability in Integrated Apps to **Specific users/group in the organization can install** if only licensed users should have Copilot Chat in Outlook. This availability setting does not affect administrator-deployed apps; previous administrator deployments are still honoured.
 - Tell help desk staff that Basic users in DoD get the pane in desktop and mobile apps but not in the Word, Excel, PowerPoint and OneNote web apps.
 - Tell users to sign in with their work account so Enterprise Data Protection applies.
 
 ### After rollout
 - Re-check the Copilot service description's DoD column for changes to the web-app and Excel qualifications.
-- Review licence assignments where Basic users ask for organisational-data answers that only Premium provides.
+- Review licence assignments where Basic users ask for automatic organisational-data grounding through Microsoft Graph and Work IQ; Premium supports this when Work IQ is on.
 
 ## Governance controls
 
@@ -198,14 +202,14 @@ For DoD tenants the questions are where prompts go, what content users can feed 
 <tbody>
 <tr><td data-label="Control"><strong>Copilot features in Word, Excel, PowerPoint, Outlook and OneNote (connected experiences that analyse content)</strong><br><small>User</small><br><small class="controls__note">2=Disabled. Also turns off other connected experiences that analyse content. Can be set through Cloud Policy too.</small></td><td data-label="Admin UI"><strong>Group Policy Management</strong><br>User Configuration › Policies › Administrative Templates › Microsoft Office 2016 › Privacy › Trust Center › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry: HKEY_CURRENT_USER\Software\Policies\Microsoft\office\16.0\common\privacy &quot;usercontentdisabled&quot;=dword:00000002</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the Copilot app (Copilot Chat in Outlook and the Microsoft Copilot app) is blocked for the whole organisation</strong><br><small>Tenant</small><br><small class="controls__note">Global Administrator. Blocks for licensed users too; affects Outlook and the Microsoft Copilot app, not Teams.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Integrated Apps › Available Apps › app › Block app <a href="https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users can install and use the Copilot app (Copilot Chat in Outlook)</strong><br><small>Group</small><br><small class="controls__note">Global Administrator. Manage Copilot Chat recommends a group that includes only licensed users, and not deploying the app to unlicensed users.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Integrated Apps › Available Apps › app › Users › Specific users/group in the organization can install <a href="https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users can self-install and use the Copilot app (Copilot Chat in Outlook)</strong><br><small>Group</small><br><small class="controls__note">Global Administrator. Recommended for a group of only licensed users. This availability setting does not affect administrator-deployed apps; previous administrator deployments are still honoured.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Integrated Apps › Available Apps › app › Users › Specific users/group in the organization can install <a href="https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users hold a Microsoft 365 Copilot licence (Premium rather than Basic experience)</strong><br><small>User</small><br><small class="controls__note">Decides Premium versus Basic; it does not remove the Basic pane from users without the add-on.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 The connected-experiences policy is broad: it removes Copilot from Word, Excel, PowerPoint, Outlook and OneNote on current versions for Windows, Mac, iOS and Android, together with other features that analyse content such as PowerPoint Designer and Translator. If the policy is not configured, these experiences are available.
 
-In Integrated Apps, the Copilot app settings apply to both the Microsoft Copilot and Copilot Chat apps, and blocking the app is tenant-wide, including for Microsoft 365 Copilot licence holders. The Integrated Apps controls affect Outlook and the Microsoft Copilot app, not Teams, and are documented for Global Administrators.
+In Integrated Apps, the Copilot app settings apply to both the Microsoft Copilot and Copilot Chat apps, and blocking the app is tenant-wide, including for Microsoft 365 Copilot licence holders. The Integrated Apps controls affect Outlook and the Microsoft Copilot app, not Teams, and are documented for Global Administrators. The [Manage Copilot Chat](https://learn.microsoft.com/copilot/manage/manage-copilot-chat#block-users-from-using-copilot-chat) page disagrees: its Block users from using Copilot Chat section says Integrated Apps blocking also blocks Teams.
 
 Microsoft Graph Tenant Configuration Management (preview) lists a [copilotChatSidePane resource](https://learn.microsoft.com/graph/utcm-copilot-resources#copilotchatsidepane-resource-type) that shows or hides Copilot Chat entry points in Microsoft 365 apps for users without a Microsoft 365 Copilot license; it does not apply to licensed users, and AI Administrator is the least-privileged role for remediation and applyOnce.
 
@@ -220,14 +224,4 @@ Microsoft Graph Tenant Configuration Management (preview) lists a [copilotChatSi
 risk: Medium. A generative AI chat reaches the everyday Office apps of DoD users, including users without the Copilot add-on; it stays in the government cloud, but the documented app-side switch also removes other Office features.
 cost: Low. The roadmap item makes the pane available to Copilot Chat users with a Microsoft 365 licence; the Microsoft 365 Copilot add-on is needed only for the Premium experience. The known cost is admin and help desk time.
 impact: High. Every DoD user with an eligible Microsoft 365 licence is in scope across desktop, Mac, mobile and web, and Basic and Premium users see different experiences.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; Cost and licensing: Premium add-on / behaviour: Premium users' responses use organisational data through Microsoft Graph and Work IQ without a configuration qualification. | Found: When Work IQ is off, Copilot responses aren't grounded in Microsoft Graph and Work IQ. Users can still receive responses, but those responses aren't enriched with work-specific context | Fix: Replace the Premium grounding sentence with 'When Work IQ is on, Premium responses are grounded in web data and organisational data through Microsoft Graph and Work IQ; when it is off, responses are not grounded in Microsoft Graph or Work IQ.' Add 'when Work IQ is on' to the Premium add-on paragraph's organisational-grounding clause, citing https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-- [contradicted, blocker] controls[2].governs; Governance guidance: At rollout / applicability: Setting availability to a licensed-user group determines which users can use the app, with no qualification for administrator deployments. | Found: The availability setting of an app doesn't impact any admin deployed apps. The availability setting only allows you to control which end users can install and use these apps on their own. Any previous admin deployments made are still be honored. | Fix: Change controls[2].governs to 'Which users can self-install and use the Copilot app (Copilot Chat in Outlook)'. Append to its note and the At rollout availability instruction: 'This availability setting does not affect administrator-deployed apps; previous administrator deployments are still honoured.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
-- [contradicted, blocker] Governance guidance: After rollout / licensing: Only Premium provides organisational-data answers. | Found: Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) users can provide organizational content as part of their prompt by manually uploading a file directly or by using a pay-as-you-go agent that has access to organizational content. | Fix: Replace the final After rollout bullet with 'Review licence assignments where Basic users ask for automatic organisational-data grounding through Microsoft Graph and Work IQ; Premium supports this when Work IQ is on.' Cite https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls / applicability: Integrated Apps blocking affects Outlook and the Microsoft Copilot app, not Teams. | Found: The app is only be blocked in the Microsoft Copilot application and Outlook. Teams continues to honor the current setting for Teams Apps made in the Teams admin center | Fix: After the statement that Teams is unaffected, add 'The Manage Copilot Chat page disagrees: its Block users from using Copilot Chat section says Integrated Apps blocking also blocks Teams.' Cite https://learn.microsoft.com/copilot/manage/manage-copilot-chat. Keep the existing scope statement attributed to the Integrated Apps reference. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
 -->

@@ -125,14 +125,16 @@ changes:
     note: "Corrected: built-in Teams agent availability now lists the Update-M365TeamsApp call documented via app centric management, the open question on PowerShell is narrowed to unified management, and the Channel Agent setup route is added."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -221,9 +223,9 @@ To stop users buying third-party apps, Microsoft documents disabling purchases w
 - Does Update-M365TeamsApp with -IsBlocked $true block or unblock? The reference's own examples describe it as unblocking while the parameter is described as the state of the app.
 - Is there a PowerShell or API call to move a tenant to unified app management? Microsoft documents only the admin centre route.
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: Facilitator setup route / admin-path: The Facilitator setup page still gives Teams apps > Manage apps > Facilitator > Allow or Block. | Found: In the left rail navigation, select Teams apps > Manage apps. ... Select Facilitator from the app list. ... In the actions menu, select Allow or Block. | Fix: Replace the attributed Facilitator setup route with 'Teams apps > Manage apps > Facilitator > Actions > Allow or Block'. Keep the existing explanation that the Manage apps overview gives a different route. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
-- [supported, minor] What it is: Channel Agent setup route / admin-path: The Channel Agent setup page gives Teams apps > Manage apps > Channel Agent > Allow or Block. | Found: The following feature is currently in public preview. ... In the left rail navigation, select Teams apps > Manage apps. ... Select Channel Agent from the app list. ... In the Actions menu, select Allow or Block | Fix: Replace the sentence with: 'The Channel Agent setup page, which marks Channel Agent as public preview, likewise directs administrators to Teams apps > Manage apps > Channel Agent > Actions > Allow or Block.' Keep its existing link. | Source: https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams
+- [supported, minor] What it is: Facilitator setup route / admin-path: The Facilitator setup page gives Teams apps > Manage apps > Facilitator > Allow or Block. | Found: In the left rail navigation, select Teams apps > Manage apps. Select Facilitator from the app list. In the actions menu, select Allow or Block. | Fix: Replace the attributed route with 'Teams apps > Manage apps > Facilitator > Actions > Allow or Block'. Keep the existing explanation that the Manage apps overview directs built-in agents to a different page. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
+- [supported, minor] What it is: Channel Agent setup route / admin-path: The Channel Agent setup page gives Teams apps > Manage apps > Channel Agent > Allow or Block, without the concept page identifying this setup documentation as public preview. | Found: The following feature is currently in public preview. In the left rail navigation, select Teams apps > Manage apps. Select Channel Agent from the app list. In the Actions menu, select Allow or Block | Fix: Replace the sentence with: 'The Channel Agent setup page, which marks Channel Agent as public preview, likewise directs administrators to Teams apps > Manage apps > Channel Agent > Actions > Allow or Block.' Keep its existing link. | Source: https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams
 -->

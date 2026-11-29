@@ -46,6 +46,12 @@ sources:
   - title: "Update externalConnection"
     url: "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0"
     kind: "learn"
+  - title: "Deploy connectors in the Microsoft 365 admin center"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview"
+    kind: "learn"
+  - title: "Manage access permissions for connectors"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions"
+    kind: "learn"
 videos: []
 related: ["m365-copilot-admins-can-now-edit-user-mappings-and-query-filters-for-servicenow-connector","copilot-connectors","m365-copilot-admins-can-manage-access-more-precisely-with-support-for-nested-permissions-i","m365-copilot-edit-capability-for-selecting-permission-reading-option-for-existing-servicen","m365-admin-center-usage-reports-m365-copilot-connectors"]
 controls:
@@ -53,7 +59,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Connectors > Your Connections > connection > Edit connection"
+      path: "Copilot > Connectors > Your Connections > connection"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector"
     api: null
     note: "AI administrator role. The manage page lists Query string (ServiceNow) as editable on a published connection; editing might trigger a full crawl."
@@ -61,7 +67,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Connectors > Connectors > Gallery > ServiceNow Tickets > Users > Access permissions > Only people with access to this data source > table > Add rule"
+      path: "Copilot > Connectors > Connectors > Gallery > ServiceNow Tickets > Custom setup > Users > Access permissions > Only people with access to this data source > table > Add rule"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-tickets-deployment"
     api: null
     note: "Set when creating the connection: select Only people with access to this data source and add at least one rule per indexed table. Everyone isn't supported."
@@ -78,19 +84,23 @@ changes:
     note: "Corrected: Copilot Studio and pay-as-you-go licences support Microsoft Search and agents but not grounding; newly indexed tickets described as inactive; authentication and connector-action statements narrowed; action set to prepare; access-rule path completed."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 75 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-29"
+    note: "Corrected two admin paths: the query string is edited from the connection's pane under Your Connections, and access rules are set under Custom setup; cited the access permissions page for the Everyone option."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 81 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-11-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 73
+  claims: 81
+  confirmed: 80
   unconfirmed: 1
-  contradicted: 1
-  attempts: 2
-  hash: "ba2fd3781d10530ef5ef38033a368ac0"
+  contradicted: 0
+  attempts: 3
+  hash: "c8d33a5bad78c486a8e5bfeec19839b3"
 ---
 
 ## What's changing
@@ -151,7 +161,7 @@ Indirect costs: admin time to review filters and access rules, and a possible fu
 - Decide with the ServiceNow owner whether closed and resolved tickets should be searchable, and for how far back.
 
 ### At rollout
-- Edit the query string on connections that should include inactive tickets, using Edit connection, and keep the creation-date condition unless a longer history is wanted.
+- Edit the query string on connections that should include inactive tickets, as supported for published connections, and keep the creation-date condition unless a longer history is wanted.
 - Check the filter shown on screen when creating a new ServiceNow Tickets connection, since Learn gives two different defaults.
 - Tell service desk staff and requesters that ticket status in Copilot answers now follows ServiceNow more closely.
 
@@ -165,8 +175,8 @@ Indirect costs: admin time to review filters and access rules, and a possible fu
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which ServiceNow tickets an existing connection indexes (query string), including inactive tickets</strong><br><small>Tenant</small><br><small class="controls__note">AI administrator role. The manage page lists Query string (ServiceNow) as editable on a published connection; editing might trigger a full crawl.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connection › Edit connection <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users can see indexed ServiceNow tickets, by table, user field or ServiceNow role</strong><br><small>Tenant</small><br><small class="controls__note">Set when creating the connection: select Only people with access to this data source and add at least one rule per indexed table. Everyone isn't supported.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Connectors › Gallery › ServiceNow Tickets › Users › Access permissions › Only people with access to this data source › table › Add rule <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-tickets-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which ServiceNow tickets an existing connection indexes (query string), including inactive tickets</strong><br><small>Tenant</small><br><small class="controls__note">AI administrator role. The manage page lists Query string (ServiceNow) as editable on a published connection; editing might trigger a full crawl.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connection <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users can see indexed ServiceNow tickets, by table, user field or ServiceNow role</strong><br><small>Tenant</small><br><small class="controls__note">Set when creating the connection: select Only people with access to this data source and add at least one rule per indexed table. Everyone isn't supported.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Connectors › Gallery › ServiceNow Tickets › Custom setup › Users › Access permissions › Only people with access to this data source › table › Add rule <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-tickets-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -188,8 +198,5 @@ impact: Medium. People who ask Copilot about ServiceNow tickets, mostly IT suppo
 <!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].ui; Governance controls table; Governance guidance: At rollout / admin-path: The query-filter editing route is Copilot > Connectors > Your Connections > connection > Edit connection. | Found: Searched: 'Copilot connectors Edit connection' and 'connectors Edit connection query Copilot'; opened manage-connector, view-details and deployment-overview. The connection-pane route is stated, but the Edit connection button is not. | Fix: Shorten controls[0].ui.path and its rendered table path to 'Copilot > Connectors > Your Connections > connection'. Keep the note that Query string (ServiceNow) is editable on a published connection. In Governance guidance replace 'using Edit connection' with 'as supported for published connections'; no read Microsoft text establishes that button label.
-- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: After selecting ServiceNow Tickets in the gallery, the route proceeds directly to Users and Access permissions. | Found: On the connector page in the admin center, select Custom setup. This option includes three tabs: Users, Content, Sync. | Fix: Replace controls[1].ui.path and its rendered table path with 'Copilot > Connectors > Connectors > Gallery > ServiceNow Tickets > Custom setup > Users > Access permissions > Only people with access to this data source > table > Add rule'. Add https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview to sources for the Custom setup step; keep the deployment URL as the control's docs. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / applicability: An Everyone connection grants access to the indexed tickets to all users in the organization. | Found: Visible to everyone: The connector grants access to all users in the organization. | Fix: Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions for the statement that Everyone grants access to all users in the organization. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions
+- [unsupported, blocker] Governance guidance: Before rollout, second bullet / admin-path: Each existing connection's per-table access rules can be checked on the Users tab. | Found: Searched: "ServiceNow Tickets" "existing" "Users" "permissions". Read deployment, deployment overview, manage-connector, manage-access-permissions and troubleshooting results: Users is documented for setup, not this existing-connection review. | Fix: Remove 'on the Users tab' from the checklist bullet, leaving: 'Check each connection's access rules, per indexed table, so that inactive tickets will only reach the users who should see them.' Retain the documented creation-time Users-tab path in the controls table.
 -->

@@ -1,0 +1,823 @@
+{
+  "slug": "microsoft-edge-v-151-passkey-sync-for-enterprise-users",
+  "roadmapId": 561652,
+  "title": "Microsoft Edge: passkeys saved in the password manager sync across devices for work accounts",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "3 blocking findings (claims 30, 34, 55)"
+    ]
+  },
+  "counts": {
+    "claims": 59,
+    "confirmed": 55,
+    "unconfirmed": 1,
+    "contradicted": 3,
+    "blocker": 3,
+    "major": 1,
+    "minor": 0
+  },
+  "summary": "Hold: the licensing description omits the Enterprise State Roaming requirement for customers with only Entra ID P1 or P2, and disabling synced passkeys in one profile does not override another qualifying profile. The encryption question also overlooks Microsoft's published protection rules for all enterprise sync data. The listed control paths and automation references are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "Passkeys created in Edge can be synced across devices for enterprise users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Edge is introducing support for passkey synchronization for enterprise users, enabling secure, passwordless authentication across devices. Passkeys created in Edge can now be synced seamlessly",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap identifies this feature with Edge version 151.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Edge: v.151 - Passkey Sync for Enterprise Users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is July CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists only Web as its platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "applicability",
+      "claim": "The Stable release notes identify PasswordManagerPasskeysEnabled as the availability control for enterprise passkey sync.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Admins can control availability to this feature using the PasswordManagerPasskeysEnabled policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Scope",
+      "type": "date",
+      "claim": "The Stable notes list passkey sync under version 151.0.4129.59 dated July 31, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Version 151.0.4129.59: July 31, 2026 (Stable) ... Passkey Sync for Enterprise Users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Scope",
+      "type": "date",
+      "claim": "The Stable notes previously listed passkey sync under version 149.0.4022.52 dated June 04, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Version 149.0.4022.52: June 04, 2026 (Stable) ... Passkey Sync for Enterprise Users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The version 149 notes described passkey sync as a controlled feature rollout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Passkeys created in Edge can now be synced seamlessly ... Note: This is a controlled feature rollout. If you don't see this change, check back as we continue the rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "title; summary; What's changing; controls[0].note; rationale: risk",
+      "type": "behaviour",
+      "claim": "PasswordManagerPasskeysEnabled controls saving passkeys in Edge's built-in password manager.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled",
+      "quote": "This policy controls whether users can save passkeys in the built-in password manager.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Saving passkeys is available without administrator action when the policy is enabled or not configured and the user is signed in to Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled",
+      "quote": "If this policy is enabled or not configured, users can save passkeys in the built-in password manager when signed in to Microsoft Edge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].note; What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Disabling PasswordManagerPasskeysEnabled stops users saving new passkeys in Edge's password manager.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled",
+      "quote": "If this policy is disabled, users cannot save new passkeys to the built-in password manager.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; What's changing; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling PasswordManagerPasskeysEnabled does not remove or block previously saved passkeys.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled",
+      "quote": "It does not limit access to, or change the contents of, passkeys already saved in the password manager. ... Previously saved passkeys continue to work.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].note; Scope",
+      "type": "applicability",
+      "claim": "PasswordManagerPasskeysEnabled applies per profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled",
+      "quote": "Per Profile: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Scope",
+      "type": "applicability",
+      "claim": "PasswordManagerPasskeysEnabled does not apply to profiles signed in with a Microsoft account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Group Policy path is Administrative Templates > Microsoft Edge > Password manager and protection > Enable saving passkeys to the password manager.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled",
+      "quote": "GP name: Enable saving passkeys to the password manager; GP path (Mandatory): Administrative Templates/Microsoft Edge/Password manager and protection",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].api; Governance controls table; Governance guidance",
+      "type": "command",
+      "claim": "PasswordManagerPasskeysEnabled is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge; Value name: PasswordManagerPasskeysEnabled; Value type: REG_DWORD; Example registry value: 0x00000000",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Group Policy path is Administrative Templates > Microsoft Edge > Disable synchronization of data using Microsoft sync services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/syncdisabled",
+      "quote": "GP name: Disable synchronization of data using Microsoft sync services; GP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "SyncDisabled is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/syncdisabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge; Value name: SyncDisabled; Value type: REG_DWORD; Example registry value: 0x00000001",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].note; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "SyncDisabled disables all Edge cloud synchronization rather than passkeys alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/syncdisabled",
+      "quote": "Disables data synchronization in Microsoft Edge. ... This policy disables cloud synchronization only and has no impact on the RoamingProfileSupportEnabled policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Entra admin center path is Entra ID > Security > Authentication methods > Policies > Passkey (FIDO2) > Configure > profile > Passkey type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
+      "quote": "Browse to Entra ID > Security > Authentication methods > Policies. Select Passkey (FIDO2) > Configure. Add a profile or edit an existing profile. Under Passkey type, select Synced",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /v1.0/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/fido2 updates the Entra passkey policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/fido2authenticationmethodconfiguration-update?view=graph-rest-1.0",
+      "quote": "Update the properties of a fido2AuthenticationMethodConfiguration object ... PATCH https://graph.microsoft.com/v1.0/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/fido2",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "The Graph request body sets passkeyTypes within passkeyProfiles to configure synced passkey eligibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/fido2authenticationmethodconfiguration-update?view=graph-rest-1.0",
+      "quote": "\"passkeyProfiles\": [ { \"id\": \"00000000-0000-0000-0000-000000000001\", \"name\": \"Default passkey profile\", \"passkeyTypes\": \"deviceBound,synced\", \"attestationEnforcement\": \"disabled\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "Authentication Policy Administrator is the least privileged role for the Entra configuration and delegated Graph update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/fido2authenticationmethodconfiguration-update?view=graph-rest-1.0",
+      "quote": "For delegated access using work or school accounts ... Authentication Policy Administrator is the least privileged role supported for this operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Passkey profiles must be enabled before editing the profile-based synced passkey setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
+      "quote": "Enable synced passkeys ... Make sure passkey profiles are enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].note; Risk assessment; Governance guidance; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "The Entra passkey profile's Synced passkey type governs synced passkeys used for Microsoft Entra sign-in, not Edge storage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
+      "quote": "A passkey profile is a named set of policy rules that governs how users in targeted groups can register and authenticate with passkeys (FIDO2). ... Under Passkey type, select Synced",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Disabling synced passkeys for a given profile prevents all its targeted users signing in with already registered synced passkeys.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
+      "quote": "When a user is scoped for multiple passkey profiles, registration and authentication with a passkey are allowed if the passkey fully satisfies the requirements of at least one of the scoped passkey profiles.",
+      "severity": "blocker",
+      "fix": "Qualify the sentence: 'Disabling synced passkeys in a profile blocks previously registered synced passkeys unless another profile targeting the user fully permits that passkey.' Cite https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2."
+    },
+    {
+      "n": 31,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Edge sync functionality is enabled through user consent after sync is configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-sync",
+      "quote": "After sync is configured, sync functionality is enabled via user consent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "ForceSync can force browser synchronization without the consent prompt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-sync",
+      "quote": "ForceSync: Force synchronization of browser data and don't show the sync consent prompt. Users can't disable this policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model reflects the subscriptions that already provide Edge enterprise sync.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-sync",
+      "quote": "Microsoft Edge sync for Microsoft Entra accounts is available for any of the following subscriptions: Microsoft Entra ID (P1 or P2) ... Microsoft 365 Business Premium, Business Standard, or Business Basic",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Entra ID P1 or P2 provides Edge enterprise sync without any stated Enterprise State Roaming qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-sync",
+      "quote": "Customers that only have Microsoft Entra ID P1 or P2 must enable Microsoft Entra Enterprise State Roaming (ESR).",
+      "severity": "blocker",
+      "fix": "Add to both licensing notes and the licensing paragraph: 'Customers with only Microsoft Entra ID P1 or P2 must enable Microsoft Entra Enterprise State Roaming (ESR).' Keep model included. Cite https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-sync."
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Business Premium, Business Standard and Business Basic are listed as subscriptions supporting Edge sync.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-sync",
+      "quote": "Microsoft Edge sync for Microsoft Entra accounts is available for any of the following subscriptions: ... Microsoft 365 Business Premium, Business Standard, or Business Basic",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Business Basic or Business Standard tenants created before 2021 need Microsoft Purview RMS enabled for Edge sync.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-sync",
+      "quote": "Microsoft 365 Business Basic or Business Standard can support Microsoft Edge sync, but tenants created before 2021 need to have Microsoft Purview Rights Management Service (RMS) - RMS_S_BASIC enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The enterprise sync page's prerequisites list an Enterprise Mobility + Security service plan A3, A5, E3, E5, G3 or G5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-sync",
+      "quote": "The following prerequisites apply to Microsoft Edge enterprise sync: ... An Enterprise Mobility + Security service plan, specifically A3, A5, E3, E5, G3, or G5.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The enterprise sync page's list of synchronized data types does not name passkeys.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-sync",
+      "quote": "Users can sync the following data: Favorites; Passwords; Addresses and more (form-fill); Settings; Extensions; Open tabs; History; Feature usage data",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence specific to Edge passkey sync has been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge passkey sync separate license pricing meter enterprise'; read enterprise sync prerequisites and subscriptions, PasswordManagerPasskeysEnabled, Stable release notes, enterprise sync FAQ. No passkey-specific licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No price specific to Edge passkey sync has been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge passkey sync separate license pricing meter enterprise'; read enterprise sync licensing, enterprise sync FAQ, PasswordManagerPasskeysEnabled and Stable passkey sync release notes. No passkey-specific price or meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Entra passkeys (FIDO2) are available in every Entra ID edition, including Free.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
+      "quote": "Passkeys (FIDO2) are available in all Microsoft Entra ID editions, including Microsoft Entra ID Free.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "No extra licences are required for Entra passkeys (FIDO2).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
+      "quote": "Passkeys (FIDO2) are available in all Microsoft Entra ID editions, including Microsoft Entra ID Free. No extra licenses are required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "PasswordManagerPasskeysEnabled is supported on Windows from version 145.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled",
+      "quote": "Supported versions: Windows: ≥ 145",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "PasswordManagerPasskeysEnabled is supported on macOS from version 145.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled",
+      "quote": "Supported versions: macOS: ≥ 145",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "PasswordManagerPasskeysEnabled is supported on iOS from version 149.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled",
+      "quote": "Supported versions: iOS: ≥ 149",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "PasswordManagerPasskeysEnabled is supported on Android from version 152.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled",
+      "quote": "Supported versions: Android: ≥ 152",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "Department of Defense subscriptions are not supported for Edge enterprise sync.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-sync",
+      "quote": "Note that Department of Defense (DoD) and Government Community Cloud (GCC) High subscriptions aren't supported at this time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "Government Community Cloud High subscriptions are not supported for Edge enterprise sync.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-sync",
+      "quote": "Note that Department of Defense (DoD) and Government Community Cloud (GCC) High subscriptions aren't supported at this time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "When PasswordManagerEnabled is Disabled, saving passkeys is already disabled and PasswordManagerPasskeysEnabled has no effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled",
+      "quote": "If the PasswordManagerEnabled policy is Disabled, saving to the built-in password manager is disabled in general, including passkeys. In this case, this policy has no effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "SyncTypesListDisabled excludes specified data types from Edge synchronization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/synctypeslistdisabled",
+      "quote": "If you enable this policy, all the specified data types are excluded from synchronization. This policy can be used to limit the type of data uploaded to the Microsoft Edge synchronization service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "SyncTypesListDisabled lists no separate passkey data type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/synctypeslistdisabled",
+      "quote": "You can provide one of the following data types for this policy: \"favorites\", \"settings\", \"passwords\", \"addressesAndMore\", \"extensions\", \"history\", \"openTabs\", \"edgeWallet\", \"apps\", and \"edgeFeatureUsage\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Learn documents no policy that excludes passkeys alone from Edge sync while leaving other sync enabled.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge policies disable passkeys synchronization only SyncTypesListDisabled PasswordManagerPasskeysEnabled'; read SyncTypesListDisabled, SyncDisabled, PasswordManagerPasskeysEnabled, enterprise sync and policy search excerpts. No passkey-only exclusion found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The passkey sync feature takes no action on its own.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge passkey sync user creates automatically autonomous actions password manager'; read Stable passkey sync notes, PasswordManagerPasskeysEnabled, enterprise sync, and Edge privacy search excerpts. None states this blanket absence of autonomous action.",
+      "severity": "major",
+      "fix": "Replace the bullet with 'The roadmap describes synchronization of passkeys created in Edge.' Remove the unsupported assertion that the feature takes no action on its own."
+    },
+    {
+      "n": 54,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Device-bound passkeys remain on one device or security key, unlike passkeys synchronized between devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
+      "quote": "Device-bound passkeys: The private key is created and stored on a single physical device and never leaves it. ... Synced passkeys ... Other devices authenticated with the passkey provider may then use the passkey.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Open questions: encryption",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether enterprise Edge sync encryption rules cover synchronized passkeys.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-sync-faq",
+      "quote": "All data types are additionally encrypted at rest in Microsoft's service using AES128. All data types except the data used for open tab and history sync are additionally encrypted before leaving the user's device with keys managed via the Azure Information Protection policy.",
+      "severity": "blocker",
+      "fix": "Remove the encryption open question. Microsoft's enterprise sync FAQ states protection rules for all sync data types, with only open tabs and history excepted from additional client-side encryption: https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-sync-faq."
+    },
+    {
+      "n": 56,
+      "where": "Open questions: Entra registration",
+      "type": "absence",
+      "claim": "Documentation does not explicitly resolve whether Edge password-manager passkeys can be registered with Entra as synced passkeys.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge PasswordManager passkeys Entra registration supported Edge password manager synced passkeys'; read Entra passkeys, registration and compatibility excerpts, Edge policy and Stable notes. No explicit Edge password-manager provider registration statement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Open questions: platform scope",
+      "type": "absence",
+      "claim": "Microsoft has not published a platform matrix specifically for enterprise passkey synchronization in Edge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge password manager passkeys Microsoft Entra sign in synced passkey provider encryption platforms'; read Stable release notes, PasswordManagerPasskeysEnabled and Entra compatibility excerpts. Policy availability and Entra browser support are not a passkey-sync platform matrix.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "A passkey is a sign-in credential.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
+      "quote": "Passkeys are FIDO2-based credentials that provide strong, phishing-resistant authentication.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Autonomy & actions; rationale: impact",
+      "type": "behaviour",
+      "claim": "Users can choose to save passkeys in Edge's built-in password manager.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled",
+      "quote": "If this policy is enabled or not configured, users can save passkeys in the built-in password manager when signed in to Microsoft Edge.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T14:19:16.375Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=561652",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-sync",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/synctypeslistdisabled",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-state-roaming",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/passkeyprofile?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/syncdisabled",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/fido2authenticationmethodconfiguration-update?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users can save new passkeys in Edge's password manager",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Password manager and protection",
+          "Enable saving passkeys to the password manager"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can save new passkeys in Edge's password manager",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether Edge syncs any data to Microsoft sync services",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/syncdisabled",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Disable synchronization of data using Microsoft sync services"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether Edge syncs any data to Microsoft sync services",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/syncdisabled",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether synced passkeys are allowed for Microsoft Entra sign-in",
+        "docs": "https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2",
+        "reachable": true,
+        "segments": [
+          "Entra ID",
+          "Security",
+          "Authentication methods",
+          "Policies",
+          "Passkey",
+          "Configure",
+          "profile",
+          "Passkey type"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether synced passkeys are allowed for Microsoft Entra sign-in",
+        "docs": "https://learn.microsoft.com/graph/api/fido2authenticationmethodconfiguration-update?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/policies/authenticationMethodsPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

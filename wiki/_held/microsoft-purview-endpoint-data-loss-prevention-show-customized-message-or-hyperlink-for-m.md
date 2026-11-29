@@ -77,19 +77,23 @@ changes:
     note: "New briefing on the multiple-file Endpoint DLP notification with custom message or link, for GCC, GCC High and DoD."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 5 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected: reworded unsupported statements about single-file notification text, the Get Support link and identity changes; removed checklist steps for customisation settings that have no row in the controls table."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 43 statements contradicted, 2 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 43
-  unconfirmed: 5
-  contradicted: 1
-  attempts: 1
-  hash: "2b0d4cd76b7769ef711b7c69e7741f75"
+  claims: 43
+  confirmed: 39
+  unconfirmed: 2
+  contradicted: 2
+  attempts: 2
+  hash: "b28633a1f03340a868a8514290257609"
 ---
 
 ## What's changing
@@ -102,7 +106,7 @@ This roadmap item is the US Government version: it lists GCC, GCC High and DoD. 
 
 ## Why it matters
 
-Custom notification text is usually written for one file: "%%FileName%% can't be copied to USB". Once a single toast covers several files, text written that way may read oddly or name only one file, and the *Get Support* link becomes the one route a user has from a multi-file block to your helpdesk. That is a change to what users already see, so it is worth reviewing even though the roadmap describes no change to enforcement.
+Custom notification text may assume one file, for example: "%%FileName%% can't be copied to USB". Once a single toast covers several files, text written that way may read oddly or name only one file, and the *Get Support* link can point users to helpdesk guidance after a multi-file block. That is a change to what users already see, so it is worth reviewing even though the roadmap describes no change to enforcement.
 
 Microsoft has not stated whether the multiple-file layout needs any configuration; the roadmap says the policy tip "will now show" multiple files and their status. Plan on it appearing in existing device rules that show notifications, and check the wording before users raise tickets about it.
 
@@ -113,7 +117,7 @@ Microsoft has not stated whether the multiple-file layout needs any configuratio
 - The custom hyperlink is a URL you choose; the policy reference says it must be a resolvable URL.
 
 **Security & identity**
-- No change: the feature adds no sign-in, identity or permission.
+- The roadmap description concerns notification content; it does not describe sign-in, identity or permission changes.
 
 **Autonomy & actions**
 - No change: the block, block with override or audit action is set in the rule as before.
@@ -138,15 +142,12 @@ Endpoint DLP is listed as **Included** in Microsoft 365 E5/A5/G5, Microsoft Purv
 
 ### Before rollout
 - List the device DLP rules that show policy tip notifications on endpoint devices, in the Microsoft Purview portal under Data loss prevention > Policies.
-- Rewrite custom titles and content that assume a single file, keeping within the 120-character title and 250-character content limits.
-- Set a *Get Support* hyperlink on Devices-only rules that block, pointing to a page that explains what to do when several files are stopped.
 
 ### At rollout
 - Test on an onboarded Windows device by copying several matching files to a USB drive or network share, allowing at least an hour after any policy change for it to reach the device.
 - Brief the helpdesk that one toast can now list several files with different outcomes.
 
 ### After rollout
-- Check that localised text set with Set-DlpComplianceRule -NotifyPolicyTipCustomTextTranslations still reads correctly in the multiple-file toast.
 - Review helpdesk tickets about DLP notifications and adjust wording where users misread which files were blocked.
 
 ## Governance controls
@@ -180,12 +181,11 @@ impact: Medium. Users on onboarded devices who act on several sensitive files at
 <!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Custom notification text is usually written for one file. | Found: Searched: 'Endpoint DLP multiple file notification custom FileName token which file rule priority helpdesk Get Support sign in permissions'; read policy reference examples. Single-file examples do not establish how organisations usually write their text. | Fix: Replace 'Custom notification text is usually written for one file:' with 'Custom notification text may assume one file, for example:'. Keep the following example and advice as analysis.
-- [unsupported, major] Why it matters / behaviour: The Get Support link becomes the user's one route from a multi-file block to the helpdesk. | Found: Searched: 'Endpoint DLP multiple file notification custom FileName token which file rule priority helpdesk Get Support sign in permissions'; read policy reference. It documents a Get Support button, not exclusivity of helpdesk access. | Fix: Replace 'the Get Support link becomes the one route a user has from a multi-file block to your helpdesk' with 'the Get Support link can point users to helpdesk guidance after a multi-file block'.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The feature adds no sign-in. | Found: Searched: 'Endpoint DLP multiple file notification custom FileName token which file rule priority helpdesk Get Support sign in permissions'; read roadmap, policy reference and endpoint overview. No passage establishes absence of new identity or permission requirements. | Fix: Replace the bullet with 'The roadmap description concerns notification content; it does not describe sign-in, identity or permission changes.'
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The feature adds no identity. | Found: Searched: 'Endpoint DLP multiple file notification custom FileName token which file rule priority helpdesk Get Support sign in permissions'; read roadmap, policy reference and endpoint overview. No passage establishes absence of identity changes. | Fix: Replace the Security & identity bullet with 'The roadmap description concerns notification content; it does not describe sign-in, identity or permission changes.'
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The feature adds no permission. | Found: Searched: 'Endpoint DLP multiple file notification custom FileName token which file rule priority helpdesk Get Support sign in permissions'; read roadmap, policy reference and endpoint overview. No passage establishes absence of permission changes. | Fix: Replace the Security & identity bullet with 'The roadmap description concerns notification content; it does not describe sign-in, identity or permission changes.'
+- [contradicted, blocker] Governance controls: customisation path gap / absence: Learn gives notification character limits and tokens but not a step-by-step path to the customisation option. | Found: Set User notifications to On. ... Under Endpoint devices select Show users a policy tip notification when an activity is restricted.... ... Select Customize the notification. ... Enter ... in the Notification Title. ... Enter ... in the Notification Content. | Fix: Replace 'Learn gives its character limits and tokens but not a step-by-step path to the option' with 'The DLP policy reference gives its character limits and tokens'. This removes the incorrect general claim about Learn without adding another control. | Source: https://learn.microsoft.com/purview/dlp-create-policy-sharing-set-unsupported-files
+- [unsupported, major] Open questions: previous notification behaviour / behaviour: The previous behaviour was one file per toast. | Found: Searched: "Endpoint DLP" "single" "toast" "previously"; read endpoint-dlp-learn-about-jit and the roadmap record. Single-file examples and present consolidation do not establish the historical one-file-per-toast behaviour. | Fix: Replace the final open question with 'Can an organisation disable the multiple-file notification layout?'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: At rollout / behaviour: Allow at least an hour after a policy change before testing its effects on the device. | Found: Allow at least an hour for the new policy to be replicated and applied to the target Windows 10 computer. | Fix: Replace 'allowing at least an hour after any policy change for it to reach the device' with 'allowing about an hour for notification policy updates to synchronise across the service before retesting'. The cited Endpoint DLP overview says updates generally take about an hour across the service and evaluation occurs centrally; the auto-quarantine scenario describes new-policy replication to a device. | Source: https://learn.microsoft.com/purview/endpoint-dlp-create-policy-auto-quarantine-for-onedrive
-- [contradicted, minor] Governance guidance; Governance controls / consistency: The checklist's customisation controls are not represented in the controls table as the standard requires. | Found: Checklist: 'Rewrite custom titles and content', 'Set a Get Support hyperlink', 'Check that localised text set with Set-DlpComplianceRule -NotifyPolicyTipCustomTextTranslations'. Table: notification enablement and tenant-wide layout switch only. | Fix: The Before rollout steps to rewrite titles/content and set the Get Support hyperlink, and the After rollout step to check localised text, have no corresponding customisation row in the controls table. Remove those checklist steps in this correction; do not add control rows.
+- [supported, minor] What's changing: JIT background / behaviour: JIT protection documents a consolidated toast showing the final policy verdict for a multiple-file activity. | Found: This section describes the user experience with antimalware client version 4.18.25080 or later. ... In both cases, Endpoint DLP doesn't raise a JIT in progress toast. It only shows the final policy verdict in the consolidated toast. | Fix: Add 'for antimalware client version 4.18.25080 or later' to the JIT background sentence, retaining its attribution to https://learn.microsoft.com/purview/endpoint-dlp-learn-about-jit. | Source: https://learn.microsoft.com/purview/endpoint-dlp-learn-about-jit
+- [unsupported, minor] rationale: impact / behaviour: Other users and administrators see no change. | Found: Searched: Endpoint DLP multiple files toast custom notification FileName layout configuration default NotifyUserType PolicyTip; read the roadmap, dlp-policy-reference and endpoint-dlp-learn-about-jit. No source states this complete exclusion of effects on other users and administrators. | Fix: Remove '; other users and admins see no change' from the impact rationale.
+- [supported, minor] Governance guidance: At rollout / behaviour: Allow at least an hour after a policy change before testing on the device. | Found: Allow at least an hour for the new policy to be replicated and applied to the target Windows 10 computer. | Fix: Replace 'allowing at least an hour after any policy change for it to reach the device' with 'allowing about an hour for ordinary policy updates to synchronise across the service, or 24 hours for Authorized Groups changes'. The already-cited https://learn.microsoft.com/purview/endpoint-dlp-learn-about gives those timings and says evaluation is central rather than distributed to individual devices. | Source: https://learn.microsoft.com/purview/endpoint-dlp-create-policy-auto-quarantine-for-onedrive
+- [contradicted, minor] Governance guidance: After rollout; controls table / consistency: The checklist tells administrators to adjust notification wording, but the controls table has no wording-customisation row. | Found: Review helpdesk tickets about DLP notifications and adjust wording where users misread which files were blocked. ... Controls: Whether a device DLP rule shows policy tip notifications; Tenant-wide switch for the multiple-file notification layout. | Fix: Replace the After rollout bullet with 'Review helpdesk tickets about DLP notifications to identify where users misread which files were blocked.' This removes the unrepresented configuration instruction without adding a row.
 -->

@@ -1,0 +1,569 @@
+{
+  "slug": "outlook-emails-marked-with-external-to-be-supported-as-rules-conditions",
+  "roadmapId": 563806,
+  "title": "Outlook: use the External tag as a condition in inbox rules",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "3 blocking findings (claims 15, 16, 31)"
+    ]
+  },
+  "counts": {
+    "claims": 39,
+    "confirmed": 33,
+    "unconfirmed": 5,
+    "contradicted": 1,
+    "blocker": 3,
+    "major": 2,
+    "minor": 4
+  },
+  "summary": "Hold: the briefing states an arrival default and an absence of metering that the sources do not establish. The roadmap details and existing external-tagging and mailbox-policy controls are supported, but the owner-only rule-creation assertion also needs narrowing.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Outlook supports the External tag as an inbox-rule condition.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The External tag on an email, set by the ExternalInOutlook feature, will now be usable as a condition in Outlook Inbox Rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "The External tag used by the condition comes from ExternalInOutlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The External tag on an email, set by the ExternalInOutlook feature",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Scope: Clients",
+      "type": "record",
+      "claim": "The roadmap description names new Outlook for Windows, Outlook on the web and Outlook for Mac for creating or modifying these rules.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This change also makes available the ability to create or modify these Rules on the new Outlook for Windows, Outlook Web, and Outlook for Mac.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope: Clients",
+      "type": "record",
+      "claim": "The record lists Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; Scope: Clouds",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap products are Exchange and Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Exchange\", \"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-07-15T22:55:27.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-07-15T22:55:27\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: documentation gap",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this External-tag rule condition.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook External tag inbox rules condition ExternalInOutlook enable disable condition admin switch; \"Outlook\" \"External\" \"condition\" \"rules\". Read New-InboxRule, ExternalInOutlook references and returned rule-condition excerpts; none described this condition.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: External tag background",
+      "type": "availability",
+      "claim": "External sender identification is documented for Outlook, Outlook for Mac, Outlook on the web, and Outlook for iOS and Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps",
+      "quote": "Use the Set-ExternalInOutlook cmdlet to modify the configuration of external sender identification that's available in Outlook, Outlook for Mac, Outlook on the web, and Outlook for iOS and Android.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].note; Scope: Prerequisite",
+      "type": "availability",
+      "claim": "Set-ExternalInOutlook is an Exchange Online control available only in the cloud-based service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps",
+      "quote": "This cmdlet is available only in the cloud-based service. -Enabled Applicable: Exchange Online",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The External condition is user-opt-in on arrival, imposes nothing if nobody acts, and leaves mailboxes without such a rule unchanged.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook inbox rules External condition new actions data access default automatic existing rules; Outlook create inbox rules user choose condition action automatically new Outlook. Read roadmap, New-InboxRule and Organize Outlook messages; none states this feature's arrival default.",
+      "severity": "blocker",
+      "fix": "Set defaultState to unknown. Replace the arrival assertions with 'Microsoft has not stated what happens on arrival; no source says existing mailbox behaviour changes.' Replace the impact rationale's final clause with 'The roadmap describes a new rule condition, not a change to existing rules.'"
+    },
+    {
+      "n": 16,
+      "where": "What's changing: third paragraph",
+      "type": "role",
+      "claim": "A mailbox is affected only once its owner creates a rule on it.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook create inbox rules user choose condition action automatically new Outlook. Read New-InboxRule: adequate mailbox permissions are required and -Mailbox identifies the target; neither it nor the roadmap states an owner-only restriction for the External condition.",
+      "severity": "blocker",
+      "fix": "Remove 'a mailbox is affected only once its owner creates a rule on it'. The roadmap does not establish an owner-only restriction for these rules."
+    },
+    {
+      "n": 17,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The condition adds no new data access and only sorts mail a user already receives.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook inbox rules External condition new actions data access default automatic existing rules. Read roadmap, New-InboxRule and Organize Outlook messages; they describe conditions and incoming messages but do not state this feature adds no access.",
+      "severity": "major",
+      "fix": "Replace the Data exposure bullet with 'The roadmap describes matching the External tag in inbox rules; Microsoft has not documented further data-access behaviour.' Narrow the risk rationale to 'Low. The roadmap describes a new condition using the existing External tag.'"
+    },
+    {
+      "n": 18,
+      "where": "Why it matters; controls[0].governs",
+      "type": "behaviour",
+      "claim": "External sender identification can be enabled or disabled for the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps",
+      "quote": "The Enabled parameter enables or disables external sender identification in supported versions of Outlook. $false: External sender identification in Outlook is disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].governs and note; Why it matters; Risk assessment; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "Messages from allow-listed senders or domains do not receive the External icon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-externalinoutlook?view=exchange-ps",
+      "quote": "AllowList: The list of exceptions. Messages received from the specified senders or senders in the specified domains don't receive the External icon in the area of subject line.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-ExternalInOutlook -Enabled $true enables external sender identification for the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps",
+      "quote": "Set-ExternalInOutlook -Enabled $true\nThis example enables external sender identification in supported versions of Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-ExternalInOutlook -AllowList accepts sender addresses or domains to configure tagging exceptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps",
+      "quote": "The AllowList parameter specifies exceptions to external sender identification in supported versions of Outlook. Valid values are an individual domain (contoso.com), a domain and all subdomains (*.contoso.com) or email addresses (admin@contoso.com).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].ui; Governance controls prose",
+      "type": "absence",
+      "claim": "No admin-centre UI is documented for enabling or disabling native external sender identification.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: external sender identification Outlook ExternalInOutlook admin center UI allow list. Read Set-ExternalInOutlook and Get-ExternalInOutlook and search excerpts; these document PowerShell configuration, not an admin-centre path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No admin-centre UI is documented for the ExternalInOutlook allow list.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: external sender identification Outlook ExternalInOutlook admin center UI allow list. Read Set-ExternalInOutlook and Get-ExternalInOutlook; the AllowList configuration is documented through PowerShell, with no UI path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Exchange admin center route is Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "go to Roles > Outlook web app policies. select the policy ... Features: Select Manage features. ... Information management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity <policy name> -RulesEnabled $false disables users' rule creation and editing in the covered clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The Identity parameter specifies the Outlook on the web mailbox policy that you want to modify. ... Name ... $false: Users can't view, create, or modify server-side rules in Outlook on the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].governs and note; Risk assessment; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "The Inbox Rules mailbox-policy setting governs custom rule creation and editing generally in Outlook on the web and new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+      "quote": "Information management: ... Inbox Rules: If set to Enabled, a user can create and edit custom rules in Outlook on the web and the new Outlook for Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].note; Scope: Configuration",
+      "type": "date",
+      "claim": "Outlook on the web mailbox-policy changes might take up to 60 minutes to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Changes to Outlook on the web mailbox policies might take up to 60 minutes to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[3].ui and api; summary; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft does not document a tenant switch that offers or withholds just the External rule condition.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook External tag inbox rules condition ExternalInOutlook enable disable condition admin switch. Read Set-OwaMailboxPolicy, New-InboxRule, ExternalInOutlook and mailbox-policy pages; no External-condition availability switch was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Inbox rules are included Exchange Online features listed under Recipients in feature availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "These features are available for all Business (basic, standard, and premium), Enterprise (E1, E3, E5 and F3) and Exchange Online plans (1, 2 and Kiosk) ... Recipients ... Inbox rules",
+      "severity": "minor",
+      "fix": "Keep model included, but name the entitlement in the notes and licensing paragraph: 'The Exchange Online service description lists inbox rules for Business Basic, Standard and Premium; Enterprise E1, E3, E5 and F3; and Exchange Online plans 1, 2 and Kiosk, subject to the service description's caveats.'"
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users",
+      "type": "licensing",
+      "claim": "Microsoft says inbox rules do not work for a mailbox with an F1 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/exchange/outlook-issues/resolve-inbox-rule-issues",
+      "quote": "Check whether the mailbox has a Microsoft 365 F1 license. Inbox rules won't work for a mailbox that has an F1 license. This behavior is by design.",
+      "severity": "minor",
+      "fix": "Replace 'F1 licence' with 'Microsoft 365 F1 licence' in all three occurrences to retain the product qualification in the troubleshooting step."
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: first paragraph",
+      "type": "cost",
+      "claim": "No meter applies to inbox rules in the cited pages.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook External condition inbox rules licensing price meter. Read Exchange Online service description and Diagnose Outlook Inbox rules that aren't working; neither states that no meter applies. Inclusion in a plan is not a statement about metering.",
+      "severity": "blocker",
+      "fix": "Replace 'No meter applies to inbox rules in the pages above' with 'These pages publish no separate meter for inbox rules at the time of writing (November 2026)'."
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licensing or metering specific to the External condition is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook External condition inbox rules licensing price meter. Read Exchange Online service description, inbox-rule troubleshooting and ExternalInOutlook references; none published feature-specific licensing or metering for this condition.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Inbox rules process Inbox messages based on conditions and take actions such as moving or deleting messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
+      "quote": "Inbox rules process messages in the Inbox based on conditions and take actions such as moving a message to a specified folder or deleting a message.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps to sources; it supports this rule-behaviour statement but is not listed there."
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The condition adds no new actions.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook inbox rules External condition new actions data access default automatic existing rules. Read roadmap, New-InboxRule and Organize Outlook messages; the roadmap announces a condition but does not explicitly exclude changes to actions.",
+      "severity": "major",
+      "fix": "Replace 'The condition adds a new trigger, not new actions' with 'The roadmap describes a new condition.'"
+    },
+    {
+      "n": 35,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft advises disabling subject-prefix mail flow rules before enabling native external identification to avoid duplication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps",
+      "quote": "If your organization already uses mail flow rules (also known as transport rules) to add text to the subject line of messages from external senders, you should disable those rules before you enable this feature to avoid duplication.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-ExternalInOutlook returns the organisation's enabled state and current allow list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-externalinoutlook?view=exchange-ps",
+      "quote": "Enabled: True means the feature is enabled; False means the feature is disabled. AllowList: The list of exceptions. ... This example returns the settings of the external sender identification feature for the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls: permissions",
+      "type": "role",
+      "claim": "Running the ExternalInOutlook cmdlets requires assigned Exchange permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps",
+      "quote": "You need to be assigned permissions before you can run this cmdlet. ... To find the permissions required to run any cmdlet or parameter in your organization, see Find the permissions required to run any Exchange cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls: permissions",
+      "type": "role",
+      "claim": "The policy pages direct readers to the Outlook on the web mailbox policies entry in Feature permissions in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "For information on the permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance guidance: Before rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist tells readers to check subject-prefix mail flow rules, but that control has no table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check for mail flow rules that add text to the subject line of external mail; Microsoft advises disabling them before enabling the native feature. The table contains external identification, its allow list, Inbox Rules and a condition-specific switch, but no mail flow rule row.",
+      "severity": "minor",
+      "fix": "Remove the checklist bullet 'Check for mail flow rules that add text to the subject line of external mail; Microsoft advises disabling them before enabling the native feature.' Keep the documented advice in Why it matters; do not add a control row during correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T14:19:21.296Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=563806",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-externalinoutlook?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/troubleshoot/exchange/outlook-issues/resolve-inbox-rule-issues",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Outlook marks messages from external senders with the External tag the rule condition uses",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-ExternalInOutlook",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which senders and domains never receive the External tag",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-ExternalInOutlook",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "reachable": true,
+        "segments": [
+          "Roles",
+          "Outlook web app policies",
+          "Features",
+          "Manage features",
+          "Information management",
+          "Inbox Rules"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-OwaMailboxPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

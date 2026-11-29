@@ -37,6 +37,12 @@ sources:
   - title: "Audit log activities"
     url: "https://learn.microsoft.com/purview/audit-log-activities"
     kind: "learn"
+  - title: "Learn about Data Security Investigations"
+    url: "https://learn.microsoft.com/purview/data-security-investigations"
+    kind: "learn"
+  - title: "Learn about Microsoft Purview billing models"
+    url: "https://learn.microsoft.com/purview/purview-billing-models"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 542930"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=542930"
     kind: "roadmap"
@@ -72,7 +78,7 @@ controls:
     scope: "other"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Data Security Investigations > Investigations > investigation > Mitigation > Purge queue > purge query > Run"
+      path: "Data Security Investigations > Investigations > investigation > Mitigation > Purge queue > purge query > Run > Soft purge or Hard purge"
       docs: "https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions"
     api: null
     note: "The investigator picks Soft purge or Hard purge in the purge confirmation dialog. Soft purge is unavailable when the query includes Teams messages."
@@ -104,19 +110,23 @@ changes:
     note: "New briefing: DSI purge for Exchange and Teams items, the role groups that can run it, its compute-unit billing and audit event."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 67 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected: removed the unsupported claim that soft purge came under a separate roadmap item, reworded the impact rationale to cover every role group that can purge, completed the purge-method path, dropped three checklist steps that had no control row, and added two source pages."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 64
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "4e585039d7ddc6f5d86717578e269376"
+  claims: 66
+  confirmed: 65
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 2
+  hash: "00c86a4cd8a7fe958d558f1993248247"
 ---
 
 ## What's changing
@@ -127,7 +137,7 @@ Microsoft Learn documents purge for Exchange mailbox items and Microsoft Teams m
 
 Both purge methods respect litigation holds, eDiscovery holds and retention policies: items under a hold or retention policy are kept in the Recoverable Items folder until the hold is removed or the retention period expires. Purging removes items from their source locations but not from the copy held in the investigation scope; that copy goes only when the investigation is deleted.
 
-The roadmap item is **Launched**, with a preview date of January CY2026 and a general availability target of March CY2026, for the Worldwide (Standard Multi-Tenant) cloud on the web. The soft purge option arrived under a separate roadmap item; see [the soft purge briefing](/features/microsoft-purview-data-security-investigations-introducing-new-soft-purge-mitigation-actio/).
+The roadmap item is **Launched**, with a preview date of January CY2026 and a general availability target of March CY2026, for the Worldwide (Standard Multi-Tenant) cloud on the web. For more on soft purge, see [the soft purge briefing](/features/microsoft-purview-data-security-investigations-introducing-new-soft-purge-mitigation-actio/).
 
 ## Why it matters
 
@@ -173,8 +183,6 @@ Nothing is deleted until someone runs a purge query, so leaving the feature alon
 
 ### Before rollout
 - Review membership of the Data Security Investigations Admins and Investigators role groups, and of Compliance Administrator and Organization Management, since all of them can run purge queries.
-- Agree with legal and records owners which mailboxes need a litigation hold, eDiscovery hold or retention policy so that a mistaken hard purge stays recoverable.
-- Set an Azure budget and alert thresholds on the DSI resource group, as the billing page recommends.
 
 ### At rollout
 - Tell investigators to use soft purge for Exchange-only queries, as Microsoft's guidance advises, and to repeat **Review for purge** immediately before running a saved purge query.
@@ -183,7 +191,6 @@ Nothing is deleted until someone runs a purge query, so leaving the feature alon
 ### After rollout
 - Search the audit log for DSIPurgeStarted and reconcile each job against an approved incident.
 - Check the DSI **Usage dashboard** for compute unit use in investigations that ran purges.
-- Delete closed investigations so that the copies in the investigation scope are removed and storage charges stop.
 
 ## Governance controls
 
@@ -194,7 +201,7 @@ Nothing is deleted until someone runs a purge query, so leaving the feature alon
 <tbody>
 <tr><td data-label="Control"><strong>Who can create and run purge queries in Data Security Investigations</strong><br><small>Tenant</small><br><small class="controls__note">Admins and Investigators can create and run purge queries; Reviewers cannot. Compliance Administrator and Organization Management include the DSI Admin role.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and groups › Role groups › role group › Edit › Choose users <a href="https://learn.microsoft.com/purview/data-security-investigations-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;&lt;role-group&gt;&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide switch for purge in Data Security Investigations</strong><br><small>Tenant</small><br><small class="controls__note">No switch documented; access follows the role groups above.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether a purge query hard purges or soft purges its items</strong><br><small class="controls__note">The investigator picks Soft purge or Hard purge in the purge confirmation dialog. Soft purge is unavailable when the query includes Teams messages.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Security Investigations › Investigations › investigation › Mitigation › Purge queue › purge query › Run <a href="https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether a purge query hard purges or soft purges its items</strong><br><small class="controls__note">The investigator picks Soft purge or Hard purge in the purge confirmation dialog. Soft purge is unavailable when the query includes Teams messages.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Security Investigations › Investigations › investigation › Mitigation › Purge queue › purge query › Run › Soft purge or Hard purge <a href="https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Searching audit records of DSI purge jobs</strong><br><small>Tenant</small><br><small class="controls__note">DSIPurgeStarted records that a user started a purge job.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -StartDate &lt;ExDateTime&gt; -EndDate &lt;ExDateTime&gt; -Operations DSIPurgeStarted</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Storage and compute unit spend per investigation</strong><br><small>Tenant</small><br><small class="controls__note">Data Security Investigations Admin role only. Billing data can take up to 48 hours to appear.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Security Investigations › Usage dashboard <a href="https://learn.microsoft.com/purview/data-security-investigations-billing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -214,17 +221,13 @@ The choice between soft and hard purge is made by the investigator on each run, 
 <!-- rationale
 risk: Medium. Hard purge permanently deletes Exchange mailbox items and Teams messages with no recovery path, and the right to run it comes with the Compliance Administrator and Organization Management role groups as well as the dedicated investigator groups. Holds and retention policies still preserve items.
 cost: Variable. Purge processing is charged on the pay-as-you-go Data Security Investigations compute unit, billed through the Azure subscription linked to Data Security Investigations.
-impact: Low. Only members of the Data Security Investigations role groups run purges; the mailbox owners and chat members whose items are removed are the only others who notice.
+impact: Low. Users with purge permissions run purges; mailbox owners and chat members may notice when their items are removed.
 -->
 
 <!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: separate soft purge roadmap item / behaviour: The soft purge option arrived under a separate roadmap item. | Found: Searched: "Data Security Investigations" "soft purge" roadmap; "Data Security Investigations" "soft purge" "roadmap" "new". Read mitigation actions, the supplied roadmap and What's new March 2026 excerpts; none identifies a separate roadmap record. | Fix: Replace 'The soft purge option arrived under a separate roadmap item; see' with 'For more on soft purge, see', retaining the existing briefing link. This removes the unverified roadmap-history assertion.
-- [contradicted, blocker] rationale: impact; Risk assessment: Security & identity / consistency: Only members of the dedicated Data Security Investigations role groups run purges. | Found: Members of these role groups have Data Security Investigations access without needing explicit assignment to a Data Security Investigations-specific role group. ... Compliance Administrator | Data Security Investigation Admin | Full administrative access | Fix: Replace the impact rationale with 'Low. Users with purge permissions run purges; mailbox owners and chat members may notice when their items are removed.' The current 'Only members of the Data Security Investigations role groups' conflicts with the verified additional role-group access and the body's 'without being added to a DSI group'. | Source: https://learn.microsoft.com/purview/data-security-investigations-permissions
+- [contradicted, blocker] Risk assessment: Change & support / role: Helpdesk and compliance staff can search purge audit records without a stated audit-role qualification. | Found: You must be assigned the *Audit Logs* or *View-Only Audit Logs* roles in the Microsoft Purview portal to search the audit log. ... To access audit cmdlets, you must be assigned the *Audit Logs* or *View-Only Audit Logs* roles in the Exchange admin center. | Fix: Replace 'which helpdesk and compliance staff can search' with 'which helpdesk and compliance staff assigned Audit Logs or View-Only Audit Logs in the Microsoft Purview portal can search; audit cmdlets require those roles in the Exchange admin center', as stated at https://learn.microsoft.com/purview/audit-search. | Source: https://learn.microsoft.com/purview/audit-search
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: DSI definition / behaviour: DSI is a Microsoft Purview solution for analysing content involved in data security incidents. | Found: Microsoft Purview Data Security Investigations helps cybersecurity teams in your organization use generative artificial intelligence (AI) to analyze and respond to data security incidents, risky insiders, and data breaches. | Fix: Add https://learn.microsoft.com/purview/data-security-investigations to sources as 'Learn about Data Security Investigations' for the introductory product definition. | Source: https://learn.microsoft.com/purview/data-security-investigations
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The purge-method route is DSI > Investigations > investigation > Mitigation > Purge queue > purge query > Run. | Found: On the Mitigation tab for the investigation, you're automatically directed to the Purge queue dashboard. ... On the purge query details page, review the query details and select Run. ... On the purge confirmation dialog, select the purge method for the query | Fix: The path stops at the dialog before its deciding control. Set controls[2].ui.path to 'Data Security Investigations > Investigations > investigation > Mitigation > Purge queue > purge query > Run > Soft purge or Hard purge', retaining the same docs URL and note. | Source: https://learn.microsoft.com/purview/data-security-investigations-mitigation-actions
-- [supported, minor] Cost and licensing: Meter; rationale: cost / cost: Compute charges are Azure charges associated with the subscription and resource group linked during DSI billing setup. | Found: The billing mechanisms are Azure based, so you must associate your Microsoft 365 tenant with an active Azure subscription. ... An Azure bill is generated at the end of the month for the total number of pay-as-you-go charges across all Microsoft solutions. | Fix: Add https://learn.microsoft.com/purview/purview-billing-models to sources as 'Learn about Microsoft Purview billing models' and cite it for the Azure billing statement. The existing DSI billing source supplies the subscription and resource-group setup. | Source: https://learn.microsoft.com/purview/purview-billing-models
-- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: Every control the governance checklist tells readers to configure or use appears in the controls table. | Found: Agree with legal and records owners which mailboxes need a litigation hold, eDiscovery hold or retention policy ... Set an Azure budget and alert thresholds ... Delete closed investigations ... The table has permissions, switch, method, audit and dashboard rows only. | Fix: The checklist's holds/retention planning, Azure budget and alert configuration, and investigation-deletion steps have no control rows. Remove those three checklist bullets; retain the already verified explanations in the risk, cost and governance-controls prose. Do not add control rows.
+- [supported, minor] controls[0].note; Why it matters; Scope; rationale: risk / role: Compliance Administrator and Organization Management include the DSI Admin role and therefore grant administrative access without a dedicated DSI-group assignment. | Found: | Compliance Administrator | Data Security Investigation Admin | Full administrative access | ... Members of these role groups have Data Security Investigations access without needing explicit assignment to a Data Security Investigations-specific role group. | Fix: After the statement about these groups granting purge access, add: 'The permissions page grants these groups administrative access without a dedicated DSI-group assignment; the mitigation actions page instead names the Data Security Investigation Admin or Investigator role groups as required to purge.' Both pages are already cited. | Source: https://learn.microsoft.com/purview/data-security-investigations-permissions
 -->

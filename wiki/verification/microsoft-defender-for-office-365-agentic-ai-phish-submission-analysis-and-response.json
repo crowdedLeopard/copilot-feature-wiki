@@ -1,0 +1,755 @@
+{
+  "slug": "microsoft-defender-for-office-365-agentic-ai-phish-submission-analysis-and-response",
+  "roadmapId": 503112,
+  "title": "Defender for Office 365: agentic AI grading and AI explanations for reported phishing",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "2 blocking findings (claims 50, 51)"
+    ]
+  },
+  "counts": {
+    "claims": 59,
+    "confirmed": 55,
+    "unconfirmed": 0,
+    "contradicted": 4,
+    "blocker": 2,
+    "major": 0,
+    "minor": 4
+  },
+  "summary": "Hold: the reporting guidance incorrectly limits the destination setting to the built-in Outlook button and omits a flag required when disabling reporting in PowerShell. Microsoft documents support for non-Microsoft reporting tools and requires EnableThirdPartyAddress to be false as well. The roadmap details, Plan 2 entitlement and submission analysis descriptions are otherwise supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; summary; What's changing; changes",
+      "type": "behaviour",
+      "claim": "Microsoft has added agentic AI grading for some admin and user reported phishing messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-result-definitions",
+      "quote": "In Defender for Office 365 Plan 2, agentic AI grading is available for admin and user reported phishing messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: licensing.model and notes; summary; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Agentic AI grading is included in Defender for Office 365 Plan 2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-result-definitions",
+      "quote": "In Defender for Office 365 Plan 2, agentic AI grading is available for admin and user reported phishing messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The grading system has machine learning, agentic grading and human grader layers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-result-definitions",
+      "quote": "The agentic grading system has multiple layers: a machine learning grader model, agentic grading, and human graders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "A high-confidence machine learning verdict is shown as the submission result.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-result-definitions",
+      "quote": "If machine learning returns a verdict with high confidence, this verdict is shown for the submission result.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Without a high-confidence machine learning verdict, the message goes to agentic grading.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-result-definitions",
+      "quote": "If not, the message goes to agentic grading for additional analysis/response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "After agentic grading, a human grader performs final review if required.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-result-definitions",
+      "quote": "After that, the message goes to a human grader for final review if required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "title; summary; What's changing; Scope; changes",
+      "type": "behaviour",
+      "claim": "AI-powered Submissions Response provides generative AI explanations for admin and user reported email submissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-result-definitions",
+      "quote": "AI-powered Submissions Response provides generative AI explanations for admin and user reported email submissions to Microsoft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Admins read submission analysis results in the Submissions page details flyout in the Defender portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-admin",
+      "quote": "The analysis results of the reported item are shown in the details flyout that opens when you select an entry on the Emails, Teams messages, Email attachments, or URLs tab of the Submissions page:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Change & support; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "File submissions do not receive AI-generated explanations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-result-definitions",
+      "quote": "AI-generated explanations aren't used for the following types of submissions:\n\n- Files\n- URLs\n- Microsoft Teams messages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Change & support; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "URL submissions do not receive AI-generated explanations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-result-definitions",
+      "quote": "AI-generated explanations aren't used for the following types of submissions:\n\n- Files\n- URLs\n- Microsoft Teams messages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment: Change & support; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "Microsoft Teams message submissions do not receive AI-generated explanations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-result-definitions",
+      "quote": "AI-generated explanations aren't used for the following types of submissions:\n\n- Files\n- URLs\n- Microsoft Teams messages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "AI explanations are available for Spam, Bulk, Threats found, No threats found and Unknown verdicts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-result-definitions",
+      "quote": "AI-generated explanations are available for the following verdicts:\n\n- Spam\n- Bulk\n- Threats found\n- No threats found\n- Unknown",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The system falls back to the existing explanation when the AI-generated explanation is unavailable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-result-definitions",
+      "quote": "If the AI-generated explanation is unavailable, the system falls back to the existing explanation as described in the following table.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The grading capability is on without separate admin enablement for submitted phishing reports in Plan 2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-defender-service-description",
+      "quote": "By default, Microsoft Defender for Office 365 features are enabled at the tenant level for all users within the tenant.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-defender-service-description to sources. Attribute default enablement to its product-wide statement rather than inferring it from the absence of an AI switch; retain the documented conditional grading sequence."
+    },
+    {
+      "n": 21,
+      "where": "controls[1]; summary; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no separate UI or API setting to enable or disable agentic grading or AI explanations as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Defender 'agentic AI grading' settings; Microsoft Graph Exchange PowerShell agentic AI grading AI-powered Submissions Response configuration disable. Opened submissions-result-definitions, submissions-admin, User reported settings and Set-ReportSubmissionPolicy; no AI switch or parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The destination setting is at Microsoft Defender portal > Settings > Email & collaboration > User reported settings > Reported item destinations > Send reported items to.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "go to Settings > Email & collaboration > User reported settings tab.\nReported item destinations section > Send reported items to: Select one of the following options:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].api; Governance controls table and prose",
+      "type": "command",
+      "claim": "Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -EnableReportToMicrosoft $false sets the Microsoft reporting flag to false in Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "The only available policy is named DefaultReportSubmissionPolicy.\nThe EnableReportToMicrosoft parameter specifies whether Microsoft integrated reporting experience is enabled or disabled. Valid values are $true or $false.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].governs and note; Why it matters; rationale: risk",
+      "type": "applicability",
+      "claim": "User reported settings determine whether user reported email reaches Microsoft for submission analysis.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-result-definitions",
+      "quote": "In Microsoft 365 organizations with mailboxes in Exchange Online, user reported settings determine whether user reported email messages are sent to Microsoft for analysis.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Scope",
+      "type": "default",
+      "claim": "Send reported items to defaults to Microsoft and my reporting mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "The default settings on the User reported settings page include Send reported items to > Microsoft and my reporting mailbox with a blank value for the reporting mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Microsoft and my reporting mailbox and Microsoft only send user reports to Microsoft for analysis.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Microsoft and my reporting mailbox: User reported messages go to Microsoft for analysis and to the specified reporting mailbox.\nMicrosoft only: User reported messages go directly to Microsoft for analysis.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure; Scope",
+      "type": "behaviour",
+      "claim": "My reporting mailbox only sends user reports only to the specified reporting mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "My reporting mailbox only: User reported messages go only to the specified reporting mailbox for an admin or the security operations team to analyze.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "Grader analysis is not performed for submissions from GCC, GCC High or DoD organizations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-result-definitions",
+      "quote": "In U.S. Government organizations (Microsoft 365 GCC, GCC High, and DoD) ... Payload reputation, detonation, and grader analysis aren't done for compliance reasons (data isn't allowed to leave the organization boundary).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "My reporting mailbox only is the only user reporting destination available in GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "In U.S. Government organizations (Microsoft 365 GCC, GCC High, and DoD), the only available value for Send reported items to is My reporting mailbox only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A submission to Microsoft copies message content, headers, attachments and routing data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-report-messages-files-to-microsoft",
+      "quote": "This copy includes all data associated with the submission, including message content, headers, any attachments, related data about routing, and all other data directly associated with the submission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "Microsoft holds submissions in data centres in the USA.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-report-messages-files-to-microsoft",
+      "quote": "Your submission is held in secured and audited data centers in the USA.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft personnel might read submitted messages and attachments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-report-messages-files-to-microsoft",
+      "quote": "Microsoft personnel might read your submitted messages and attachments, which is normally not permitted for customer data in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft might use AI to evaluate submissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-report-messages-files-to-microsoft",
+      "quote": "Microsoft might also use AI to evaluate and create responses tailored to your submissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Security Administrator or Security Reader role group membership provides Submissions page access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-admin",
+      "quote": "Email & collaboration permissions in the Microsoft Defender portal: Membership in the Security Administrator or Security Reader role groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The Security Administrator or Security Reader Microsoft Entra role provides Submissions page access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-admin",
+      "quote": "Microsoft Entra permissions: Membership in the Security Administrator or Security Reader roles gives users the required permissions and permissions for other features in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Defender unified RBAC permissions can provide access to read submission results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-admin",
+      "quote": "Security operations/Security data/Response (manage) or Security operations/Security data/Security data basics (read).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Learn describes no additional role or permission specific to this grading and explanation feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Defender Office 365 agentic grading AI explanations new permissions role opt out Graph. Opened submission result definitions and Submissions prerequisites; searched role documentation results. No additional permission specific to submission grading or explanations was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Learn describes grading and explanations as submission analysis results, without describing tenant-changing actions by this grading layer.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Defender Office 365 agentic AI submission grading automatically changes tenant actions verdict explanations. Read submissions-result-definitions and submissions-admin grading notes; they describe analysis and results, not a tenant remediation operation by this layer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Admin email and URL submissions with Threats found, No threats found, Spam or Bulk results can be disputed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-admin",
+      "quote": "The item was submitted from the Emails or URLs tabs of the Submissions page.\nThe Status property value is Completed.\nThe Result property is one of the following values: Threats found; No threats found; Spam; Bulk.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Dispute submission result allows an item to be disputed only once.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-admin",
+      "quote": "Dispute: Select Dispute submission result to dispute eligible items.\nYou can dispute an item only once.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "User submissions must first be converted to admin submissions before dispute.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-admin",
+      "quote": "To dispute items on the User submitted tab, you first need to convert the user submission to an admin submission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Grader feedback could take up to a day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-admin",
+      "quote": "If there wasn't a problem in email authentication or delivery wasn't affected by an override or policy, the detonation and feedback from graders could take up to a day.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "The AI-powered Submissions Response note itself names no licensing plan.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read the full AI-powered Submissions Response note in submissions-result-definitions and the corresponding submissions-admin note. Both describe admin and user reported email explanations without a plan name; the separate agentic grading note names Plan 2.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published whether Plan 1 tenants receive AI-powered Submissions Response explanations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'AI-powered Submissions Response' 'Plan 1' license price meter; Defender 'AI-powered Submissions Response' licensing. Opened submission definitions, Submissions, Office 365 service description and feature service description; no Plan 1 explanation entitlement stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate price or meter for agentic submission grading or AI explanations is published as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Defender Office 365 agentic AI grading AI-powered Submissions Response pricing meter; 'AI-powered Submissions Response' 'Plan 1' license price meter. Opened submission definitions, Submissions and both Office 365 service descriptions; no separate feature price or meter stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Security Administrator or Hygiene Management role group membership permits configuration of user reported settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Exchange Online permissions: Membership in the Security Administrator or Hygiene Management role groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Global Administrator or Security Administrator Microsoft Entra membership provides the required user reported settings permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Membership in the Global Administrator or Security Administrator roles gives users the required permissions and permissions for other features in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Security operations/Security data/Response (manage) is a unified RBAC permission for changing user reported settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "If Email & collaboration > Exchange Online permissions is Active. Affects the Defender portal only, not PowerShell): Security operations/Security data/Response (manage)",
+      "severity": "minor",
+      "fix": "Qualify the unified RBAC alternative with: 'in the Defender portal only, when Email & collaboration > Exchange Online permissions is Active; unified RBAC does not grant PowerShell access.'"
+    },
+    {
+      "n": 49,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "For Microsoft reporting tools, reporting mailbox only uses EnableReportToMicrosoft false with ReportJunkToCustomizedAddress, ReportNotJunkToCustomizedAddress and ReportPhishToCustomizedAddress true.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "Microsoft reporting tools are available in Outlook, but reported messages are sent only to the reporting mailbox: The ReportJunkToCustomizedAddress, ReportNotJunkToCustomizedAddress, and ReportPhishToCustomizedAddress parameter values are $true.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Setting EnableReportToMicrosoft and the three Report*ToCustomizedAddress parameters to false turns off reporting in Outlook.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "Reporting in Outlook is disabled. ... The EnableThirdPartyAddress, ReportJunkToCustomizedAddress, ReportNotJunkToCustomizedAddress, and ReportPhishToCustomizedAddress parameter values are $false.",
+      "severity": "blocker",
+      "fix": "Replace 'with all four $false, reporting in Outlook is turned off' with 'Reporting in Outlook is disabled when EnableReportToMicrosoft, EnableThirdPartyAddress, ReportJunkToCustomizedAddress, ReportNotJunkToCustomizedAddress and ReportPhishToCustomizedAddress are all $false', citing https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy."
+    },
+    {
+      "n": 51,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Send reported items to governs user reports from the built-in Report button only.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "User reported settings and the reporting mailbox work with the following message reporting tools:\n- The built-in Report button in Outlook\n- Supported non-Microsoft reporting tools",
+      "severity": "blocker",
+      "fix": "Replace 'The Send reported items to setting governs user reports from the built-in Report button only' with 'The Send reported items to setting governs reports from the built-in Report button in Outlook and supported non-Microsoft reporting tools', citing https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox."
+    },
+    {
+      "n": 52,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Admins separately choose to submit messages to Microsoft from the Submissions page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-admin",
+      "quote": "Admins identify and report messages, attachments, or URLs (entities) by selecting Submit to Microsoft for analysis from the tabs on the Submissions page",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance guidance: After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist directs analysts to use Dispute submission result, but the controls table contains no dispute row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Use Dispute submission result on admin submissions whose verdict you disagree with, converting user submissions to admin submissions first. The table contains only report destinations and the absent AI setting.",
+      "severity": "minor",
+      "fix": "The After rollout step 'Use Dispute submission result' has no corresponding controls row. Do not add a row as part of this correction."
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist directs analysts to monitor completed submissions and explanations, but the controls table contains no results-monitoring row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Sample completed email submissions on the Submissions page and compare the AI explanation with your own analysis. The table contains only report destinations and the absent AI setting.",
+      "severity": "minor",
+      "fix": "The After rollout step 'Sample completed email submissions on the Submissions page' has no corresponding monitoring control row. Do not add a row as part of this correction."
+    },
+    {
+      "n": 55,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "An analyst can create a Tenant Allow/Block List allow entry from a No threats found submission result.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-result-definitions",
+      "quote": "No threats found ... Until the filters learn about the submission, you can create block entries or allow entries for the item in the Tenant Allow/Block List.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Admins can notify the reporting user of the outcome on the Submissions page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-admin",
+      "quote": "From the User reported tab, admins can review, submit (or resubmit) these messages to Microsoft for analysis, mark them with a verdict, and notify the reporting user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "What's changing; Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "AI-powered Submissions Response explanations tell enterprise admins why messages were classified.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-result-definitions",
+      "quote": "These explanations provide enterprise admins with clear, detailed, human-readable explanations for why messages were classified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Scope: What reaches Microsoft",
+      "type": "behaviour",
+      "claim": "Reports routed to My reporting mailbox only show Not Submitted to Microsoft as their result.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "On the User reported tab on the Submissions page ... the Result value for these entries is Not Submitted to Microsoft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Data exposure; Scope: What reaches Microsoft",
+      "type": "behaviour",
+      "claim": "With My reporting mailbox only, Microsoft analysis requires an admin to submit the message manually.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+      "quote": "Messages don't go to Microsoft for analysis unless an admin manually submits the message.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T14:19:15.724Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/submissions-result-definitions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/submissions-admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/submissions-report-messages-files-to-microsoft",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=503112",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether user reported messages are sent to Microsoft for analysis, and so to its grading",
+        "docs": "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Email & collaboration",
+          "User reported settings",
+          "Reported item destinations",
+          "Send reported items to"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether user reported messages are sent to Microsoft for analysis, and so to its grading",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+        "reachable": true,
+        "token": "Set-ReportSubmissionPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

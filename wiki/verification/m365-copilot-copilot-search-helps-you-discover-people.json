@@ -1,0 +1,805 @@
+{
+  "slug": "m365-copilot-copilot-search-helps-you-discover-people",
+  "roadmapId": 555240,
+  "title": "Copilot Search: find people by skill, and pick the right person from a carousel when names match",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "9 blocking findings (claims 25, 27, 37, 40, 41, 47, 48, 49, 55)"
+    ]
+  },
+  "counts": {
+    "claims": 56,
+    "confirmed": 46,
+    "unconfirmed": 2,
+    "contradicted": 8,
+    "blocker": 9,
+    "major": 1,
+    "minor": 1
+  },
+  "summary": "Hold: both People Skills admin paths omit the Apps and services selection required when creating a policy. The briefing also overstates who can appear in results and treats documented people-data sources and skills-sharing protections as unresolved.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the feature as Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in this roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The item lists Web as its platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The item belongs to Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-10-27T23:05:02.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-10-27T23:05:02\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Copilot Search now returns matching people for broader people queries.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now Copilot Search can return matching people for your broader people search queries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "Users can discover potential contacts through the People data source by skills such as Project leadership or Artificial Intelligence.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Whether you're looking for people with a specific skill like \"Project leadership\" or \"Artificial Intelligence\" Copilot Search can help you explore potential contacts through the People data source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Multiple exact-name, email or alias matches appear in a new people carousel on the main results page alongside other results.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When there are multiple people matching in exact name, email, or alias Copilot Search will help you disambiguate through a new carousel on the main results page alongside other relevant results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: first paragraph",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this specific carousel and skill-query enhancement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 555240 Copilot; Copilot Search discover people skills carousel disambiguate People data source; Copilot Search skills carousel. Opened Search overview, FAQ and Graph social-intel-concept-overview; no item-specific carousel description found.",
+      "severity": "minor",
+      "fix": "Replace 'Microsoft Learn does not describe this feature yet' with 'Microsoft Learn describes Copilot Search people-data sources, but the carousel and skill-query enhancement described here are reported from the roadmap item.'"
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Copilot Search is the Search module of the Microsoft Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+      "quote": "Copilot Search is integrated into the Microsoft Copilot app as a dedicated Search module.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope",
+      "type": "default",
+      "claim": "Admins and users do not need to take action to set up Copilot Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+      "quote": "Admins and users don't need to take any action to set up Copilot Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The launched people-results enhancement reaches eligible Copilot Search users without admin enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+      "quote": "If a user has an eligible Microsoft Copilot license, Copilot Search appears as a tab in the Microsoft Copilot app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; controls[0].note",
+      "type": "licensing",
+      "claim": "Copilot Search is included with an eligible Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+      "quote": "It's included as part of the Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: cost and licensing.notes; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Copilot Search itself has no additional cost for users with an eligible Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+      "quote": "Copilot Search is available to users with an eligible Microsoft Copilot license at no extra cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Cost and licensing; Governance guidance",
+      "type": "licensing",
+      "claim": "Users without an assigned eligible Copilot licence see classic Microsoft Search rather than Copilot Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+      "quote": "Users who don't have an assigned and eligible Microsoft Copilot license will continue to see the classic search experience in Microsoft 365 (also known as Microsoft Search).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Copilot Search is not included with Microsoft Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+      "quote": "No, Microsoft Copilot Search is not included with Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "Microsoft has published no licence or price specific to this people-results enhancement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Search people results licensing price meter prerequisites Entra account; 555240 Copilot. Opened Search overview and FAQ and People Skills overview; product entitlement is documented, no separate people-results licence or price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing: Meter or cap",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter for Copilot Search itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Search people results licensing price meter prerequisites Entra account. Opened Search overview and FAQ; Search itself is included, with no Search meter named; connector costs are discussed separately.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].ui; Governance controls: licence assignment row",
+      "type": "admin-path",
+      "claim": "Licence assignment is at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "go to the Users > Active users page. ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].api; Governance controls: licence assignment row",
+      "type": "command",
+      "claim": "Set-MgUserLicense with UserId, AddLicenses SkuId and an empty RemoveLicenses array assigns a licence using Microsoft Graph PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1]; What's changing; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no tenant-wide UI setting or API that separately disables people results in Copilot Search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Search people results tenant disable switch Microsoft Graph peopleAdminSettings search settings; peopleAdminSettings search Microsoft Graph beta. Opened Search admin experience, Copilot settings and beta peopleAdminSettings; no separate people-results switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].ui; Governance controls: Skills Profile Visibility row",
+      "type": "admin-path",
+      "claim": "Skills Profile Visibility is configured at Settings > Viva > Settings > Feature access management > People Skills > Add policy > Feature > Access setting.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Select People Skills in Apps and services ... Select the Feature* you'd like to configure ... Select your Access setting*",
+      "severity": "blocker",
+      "fix": "Replace controls[2].ui.path with 'Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services > People Skills > Feature > Access setting'. Retain the note to choose Skills Profile Visibility. The cited page requires selecting People Skills in Apps and services before Feature."
+    },
+    {
+      "n": 26,
+      "where": "controls[2].api; Governance controls: Skills Profile Visibility row",
+      "type": "command",
+      "claim": "The printed Add-VivaModuleFeaturePolicy command soft disables SkillsProfileVisibility for everyone while allowing user opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId SkillsProfileVisibility -Name SoftDisable -IsFeatureEnabled $true -IsUserControlEnabled $true -IsUserOptedInByDefault $false -Everyone",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[3].ui; Governance controls: Show AI-Inferred skills row",
+      "type": "admin-path",
+      "claim": "Show AI-Inferred skills is configured at Settings > Viva > Settings > Feature access management > People Skills > Add policy > Feature > Access setting.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Select People Skills in Apps and services ... Select the Feature* you'd like to configure ... Select your Access setting*",
+      "severity": "blocker",
+      "fix": "Replace controls[3].ui.path with 'Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services > People Skills > Feature > Access setting'. Retain the note to choose Show AI-Inferred skills. See https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls."
+    },
+    {
+      "n": 28,
+      "where": "controls[3].api; Governance controls: Show AI-Inferred skills row",
+      "type": "command",
+      "claim": "The printed Add-VivaModuleFeaturePolicy command hard disables ShowAISkills for everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId ShowAISkills -Name  HardDisable -IsFeatureEnabled $false -Everyone",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].governs; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Skills Profile Visibility governs sharing People Skills data with other Microsoft 365 experiences such as Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "whether skills data is shared with other Microsoft 365 experiences, such as Copilot and leader dashboards and analytics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].note; Why it matters; Risk assessment; rationale: risk",
+      "type": "default",
+      "claim": "Skills Profile Visibility defaults to on and users can opt out.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "On, allow users to opt out (default) ... Skills profile visibility is soft enabled (default)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].note; Risk assessment; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Skills Profile Visibility can only be soft disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "We don't offer the option to hard disable Skills Profile Visibility. A user can always opt in to sharing their skills profile from their personal skills settings in Profile Editor.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[3].governs; Risk assessment",
+      "type": "applicability",
+      "claim": "Show AI-inferred Skills governs whether AI-generated skills are visible to others and shared with Microsoft 365 applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "The Show AI-inferred Skills control determines whether AI-generated skills show as visible to others on the Microsoft 365 Profile Card, and are shared with other Microsoft 365 applications that use Skills data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[3].note; Risk assessment; rationale: risk",
+      "type": "default",
+      "claim": "Show AI-inferred Skills defaults to on with user opt-out.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "On, allow users to opt out (default) ... AI-generated skills are shown as visible to colleagues ... Users have the ability to opt themselves out of showing AI-inferred skills.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[3].note; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Admins can hard disable sharing of AI-inferred skills.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Completely disable sharing of AI-generated skills: With this policy, AI-generated skills aren't shared with anyone but themselves and users can't opt in to sharing their AI skill suggestions before confirming them",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[3].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Feature access management changes can take up to 72 hours to propagate across experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Changes in Feature access management take up to 24 hours to complete, and end-to-end changes may take up to 72 hours to fully propagate across all experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls: second bullet; controls[2] and controls[3].scope",
+      "type": "behaviour",
+      "claim": "People Skills controls support tenant, group and individual-user scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "All controls can be scoped at either the entire tenant level, to specific user groups, or to individual users. You configure these controls using Feature access management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls: second bullet",
+      "type": "behaviour",
+      "claim": "When more than one policy applies to a user, the most restrictive takes effect.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "if a user is included in both a group-level and an organization-wide policy, the group-level policy takes priority.",
+      "severity": "blocker",
+      "fix": "Replace the policy-precedence sentence with 'Specific people or group policies take precedence over tenant-wide policies; when applicable policy modes conflict, hard disable takes precedence over soft disable, soft enable and hard enable.' See the Policy precedence section at https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls."
+    },
+    {
+      "n": 38,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Copilot uses complete person data known in Microsoft 365 when reasoning and searching for people.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/social-intel-concept-overview",
+      "quote": "Copilot uses this complete person data for reasoning and searching for people based on the full set of person data known in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft 365 profiles draw on Entra ID, SharePoint, People Skills, people connectors and user edits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/social-intel-concept-overview",
+      "quote": "The Microsoft 365 User Profile is built based on multiple people data sources: ... Microsoft Entra ID ... Copilot connectors for people data ... SharePoint ... People Skills ... User edits",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope: Users; rationale: impact",
+      "type": "availability",
+      "claim": "Anyone in the directory can appear in Copilot Search people results.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/social-intel-concept-overview",
+      "quote": "providing a personalized view of all Microsoft Entra ID users you're allowed to look up",
+      "severity": "blocker",
+      "fix": "Replace 'anyone in the directory can appear in them' with 'Microsoft Entra ID users the searcher is allowed to look up can appear in them'. In Scope, replace the directory sentence with 'Copilot Search provides a personalised view of Microsoft Entra ID users the searcher is allowed to look up.' Cite https://learn.microsoft.com/graph/social-intel-concept-overview."
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure, first bullet",
+      "type": "applicability",
+      "claim": "Skill-based discovery exposes skills data to anyone with Copilot Search.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+      "quote": "Copilot only returns information that the user already has access to-respecting existing permissions and security boundaries.",
+      "severity": "blocker",
+      "fix": "Replace the first sentence with 'Skill-based discovery makes accessible skills data easier to find; Copilot Search respects existing permissions and security boundaries.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-faq."
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Data exposure; controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Skills from people connectors still surface in people search and Copilot Chat when People Skills is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/peopleconnectors",
+      "quote": "when People Skills is enabled, skills from people connectors are only available in people search and Microsoft 365 Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Data exposure; controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "SharePoint user profile skills remain editable and can surface in Copilot Chat and people search when People Skills is deployed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-overview",
+      "quote": "When you deploy People Skills, skills from these other sources continue to be accessible to your users to edit. They can edit using the SharePoint user profile editor and surface in some experiences, such as Microsoft Copilot Chat and people search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "People connector properties are read-only in Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/peopleconnectors",
+      "quote": "All properties ingested via the people connectors are read-only. ... The administrator can update the information directly in the source system.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Copilot Search follows Microsoft Copilot's data protection, privacy standards and security configurations, rather than introducing a different sign-in configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+      "quote": "Microsoft Copilot Search follows the same data protection, privacy standards, and security configurations as Microsoft Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature takes no action on anyone's behalf.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Copilot Search discover people skills carousel disambiguate People data source; 555240 Copilot. Read roadmap description and Search overview/FAQ; they describe search and transitions to Chat but do not state this categorical no-action guarantee.",
+      "severity": "major",
+      "fix": "Replace the bullet with 'The roadmap description covers discovering and disambiguating people in search results; it does not describe autonomous actions.'"
+    },
+    {
+      "n": 47,
+      "where": "Scope: Prerequisites",
+      "type": "licensing",
+      "claim": "There are no prerequisites beyond a Copilot licence.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+      "quote": "Users with Entra accounts (work or school) can use the app.",
+      "severity": "blocker",
+      "fix": "Replace 'none beyond the Copilot licence; Microsoft says no setup is needed for Copilot Search' with 'Users need an eligible Microsoft Copilot licence and an Entra work or school account; Microsoft says admins and users need take no action to set up Copilot Search.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-overview."
+    },
+    {
+      "n": 48,
+      "where": "Open questions: first bullet",
+      "type": "absence",
+      "claim": "Microsoft has not documented which skills sources Copilot Search matches on.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/social-intel-concept-overview",
+      "quote": "enabling Copilot Search to look up users based on all information in the people representation.",
+      "severity": "blocker",
+      "fix": "Remove the first Open questions bullet. The cited https://learn.microsoft.com/graph/social-intel-concept-overview states that Copilot Search uses all information in the people representation and lists its data sources, including People Skills, SharePoint and people connectors."
+    },
+    {
+      "n": 49,
+      "where": "Open questions: third bullet; Governance controls: second bullet; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not confirmed that Skills Profile Visibility governs People Skills sharing with Copilot Search.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Skills Profile Visibility ... Controls whether any of a user's skills (AI-inferred, Confirmed, or Imported) are shown on the user's Microsoft 365 Profile Card or shared with other Microsoft 365 applications.",
+      "severity": "blocker",
+      "fix": "Remove the third Open questions bullet. Replace the applicability caveat in Governance controls and the risk rationale with 'Skills Profile Visibility controls sharing People Skills data with other Microsoft 365 applications, including Copilot.' The control's documented reach covers the Search module of that app. Cite https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls."
+    },
+    {
+      "n": 50,
+      "where": "Open questions: second bullet",
+      "type": "behaviour",
+      "claim": "Microsoft documents that the Microsoft Search API excludes people hidden from address lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/search-concept-person",
+      "quote": "Relevant aspects for the use case when a directory source searches in the global addressing list in Microsoft Entra ID: ... People who are hidden in the address list will not be returned",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Open questions: second bullet",
+      "type": "absence",
+      "claim": "The precise treatment of address-list-hidden people in this Copilot Search enhancement is not explicitly documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Search people hidden address lists information barriers skills visibility. Opened Search FAQ, Graph social-intel-concept-overview, peopleconnectors and search-concept-person; access boundaries are documented, no explicit address-list rule for this enhancement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Administrators correct connector-provided profile information in the source system.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/peopleconnectors",
+      "quote": "The administrator can update the information directly in the source system. After the connector performs its next scheduled crawl, the updated data is reflected on the user's profile card.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls: second bullet; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "People Skills controls are configured through Feature access management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "You configure these controls using Feature access management, available in: Microsoft admin center, or PowerShell",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls: final bullet; controls[2].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "Users can opt back in to skills-profile sharing from their personal skills settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "A user can always opt in to sharing their skills profile from their personal skills settings in Profile Editor.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[2].note; Risk assessment: Data exposure, third bullet",
+      "type": "applicability",
+      "claim": "People Skills controls do not govern SharePoint profile skills or people-connector skills.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: People Skills controls connector skills visibility. Opened sharing-inferencing-controls, People Skills overview and peopleconnectors. They say legacy and connector skills still surface when People Skills is deployed, not how those skills behave when visibility policies are disabled.",
+      "severity": "blocker",
+      "fix": "Remove 'not SharePoint profile or connector skills' from controls[2].note. Replace 'Skills from other sources sit outside the People Skills controls' with 'When People Skills is deployed, Microsoft documents that connector skills and SharePoint user profile skills still surface in people search and Copilot Chat.' Cite https://learn.microsoft.com/graph/peopleconnectors and https://learn.microsoft.com/copilot/manage/people-skills-overview; do not infer a policy exemption from continued availability."
+    },
+    {
+      "n": 56,
+      "where": "Governance controls: first bullet",
+      "type": "behaviour",
+      "claim": "The Copilot Search admin experience covers bookmarks, acronyms, customising results and filters, usage metrics and connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-admin-experience",
+      "quote": "Configure frequently searched content within your organization like bookmarks and acronyms. ... Customize search results and filters. ... Monitor usage, adoption, and performance metrics. ... Manage all your data sources",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T14:19:16.025Z",
+    "summary": {
+      "links": 12,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=555240",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/copilot-search-admin-experience",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/people-skills-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/social-intel-concept-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/peopleconnectors",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/search-concept-person",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which users get Copilot Search, and so its people results (Microsoft Copilot licence assignment)",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "Active users",
+          "Licenses and Apps",
+          "Licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which users get Copilot Search, and so its people results (Microsoft Copilot licence assignment)",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether users' skills are shared with Copilot and other Microsoft 365 experiences (Skills Profile Visibility)",
+        "docs": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Settings",
+          "Feature access management",
+          "People Skills",
+          "Add policy",
+          "Feature",
+          "Access setting"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users' skills are shared with Copilot and other Microsoft 365 experiences (Skills Profile Visibility)",
+        "docs": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+        "reachable": true,
+        "token": "Add-VivaModuleFeaturePolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether AI-inferred skills are shown to others and shared with Microsoft 365 experiences",
+        "docs": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Settings",
+          "Feature access management",
+          "People Skills",
+          "Add policy",
+          "Feature",
+          "Access setting"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether AI-inferred skills are shown to others and shared with Microsoft 365 experiences",
+        "docs": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+        "reachable": true,
+        "token": "Add-VivaModuleFeaturePolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

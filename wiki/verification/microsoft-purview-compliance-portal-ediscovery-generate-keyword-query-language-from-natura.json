@@ -1,0 +1,1027 @@
+{
+  "slug": "microsoft-purview-compliance-portal-ediscovery-generate-keyword-query-language-from-natura",
+  "roadmapId": 505444,
+  "title": "Microsoft Purview eDiscovery: draft keyword queries from natural language with Security Copilot",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 74: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "6 blocking findings (claims 16, 21, 48, 51, 66, 70)"
+    ]
+  },
+  "counts": {
+    "claims": 77,
+    "confirmed": 69,
+    "unconfirmed": 2,
+    "contradicted": 6,
+    "blocker": 6,
+    "major": 0,
+    "minor": 6
+  },
+  "summary": "Hold: removing a contributor assignment does not necessarily remove Copilot access, and auto-provisioning does not establish that every eDiscovery user gets the builder. The briefing also overstates data-location guarantees, omits a capacity-management role requirement, and reports automation as absent where Microsoft documents it.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Security Copilot embedded in eDiscovery translates a natural-language search prompt into keyword query language.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot for Security is embedded in eDiscovery to enable users to provide a search prompt in natural language and will translate into keyword query language to help expedite the start of an eDiscovery search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-02-24T00:15:57.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-24T00:15:57\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The query builder is user-opt-in: a user chooses to invoke it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-query",
+      "quote": "After you select data sources for your query, select Draft a query with Copilot. Searched: Security Copilot eDiscovery disable administrator setting; opened edisc-search-query and copilot-in-purview-overview; no builder-specific admin enablement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, with E5/E7 inclusion and a separate purchased-capacity route.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Microsoft 365 E5 and E7 eligible customers get Security Copilot at no additional cost as part of their license. Customers without Microsoft 365 E5 and E7 licenses can continue to access Security Copilot using the existing pricing model.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The builder requires Security Copilot in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-overview",
+      "quote": "When you sign up for Security Copilot in the same tenant as Microsoft Purview, you can use both the Security Copilot embedded and standalone experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Eligible Microsoft 365 E5 and E7 customers receive Security Copilot at no additional cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Microsoft 365 E5 and E7 eligible customers get Security Copilot at no additional cost as part of their license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Customers without Security Copilot inclusion provision purchased SCUs through Security Copilot or Azure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manual-onboarding",
+      "quote": "If Security Copilot isn't included in your license, you need to provision SCUs. You can choose from the following options to provision capacity: Option 1 (Recommended): Provision capacity within Security Copilot; Option 2: Provision capacity through Azure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft publishes no SCU rate specific to a KeyQL generation or refinement as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Security Copilot eDiscovery KeyQL SCU generation cost rate. Opened edisc-search-query, manage-usage and security-copilot-inclusion; no generation-specific rate found. The Security Copilot FAQ search excerpt says SCU consumption isn't fixed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].ui; Governance guidance",
+      "type": "admin-path",
+      "claim": "The Purview source is controlled in Microsoft Security Copilot at Prompt bar > Sources > Manage plugins > Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-overview",
+      "quote": "Open Sources in the prompt bar. On the Manage plugins page, set the Purview toggle to On to enable or Off to disable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].api",
+      "type": "absence",
+      "claim": "No automation is documented for changing the Purview plugin's enabled state.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.security/update-mgbetasecuritycopilotworkspaceplugin?view=graph-powershell-beta",
+      "quote": "Update the navigation property plugins in security. Update-MgBetaSecurityCopilotWorkspacePlugin -PluginName <string> -WorkspaceId <string> ... [-IsEnabled]. [IsEnabled <Boolean?>]: Displays whether the plugin is enabled for use within the catalogScope.",
+      "severity": "blocker",
+      "fix": "Replace controls[0].api with kind powershell, call 'Update-MgBetaSecurityCopilotWorkspacePlugin -WorkspaceId <workspace ID> -PluginName <plugin name> -IsEnabled:$false', and docs https://learn.microsoft.com/powershell/module/microsoft.graph.beta.security/update-mgbetasecuritycopilotworkspaceplugin?view=graph-powershell-beta. Amend the note to say this Microsoft.Graph.Beta.Security command changes a workspace plugin; Graph beta APIs are subject to change and not supported for production use. Do not claim that no automation is documented."
+    },
+    {
+      "n": 17,
+      "where": "controls[0].note; Why it matters",
+      "type": "default",
+      "claim": "Security Copilot in Purview is enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-overview",
+      "quote": "Security Copilot in Purview is enabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].governs; controls[0].note; Governance controls; Governance guidance",
+      "type": "applicability",
+      "claim": "Enabling the Purview source governs both standalone and embedded Purview Security Copilot experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-overview",
+      "quote": "Security Copilot in Purview must be enabled for both the standalone and embedded experiences to work.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Graph beta documents only a List operation for workspace plugins, with no operation to change them on the plugin resource page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/security-securitycopilot-plugin?view=graph-rest-beta",
+      "quote": "Methods: List ... Get a list of the plugin objects and their properties.",
+      "severity": "minor",
+      "fix": "Replace the broad 'Graph beta documents only a List operation' wording with 'The Graph beta plugin resource page lists only List, but the Microsoft.Graph.Beta.Security reference also documents Update-MgBetaSecurityCopilotWorkspacePlugin with -IsEnabled.' Cite https://learn.microsoft.com/powershell/module/microsoft.graph.beta.security/update-mgbetasecuritycopilotworkspaceplugin?view=graph-powershell-beta."
+    },
+    {
+      "n": 20,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Security Copilot role assignment is reached through Home menu > Role assignment > Add members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "Select the home menu. Select Role assignment > Add members. ... Select the Security Copilot role to assign (Copilot owner or Copilot contributor).",
+      "severity": "minor",
+      "fix": "Extend controls[1].ui.path to 'Home menu > Role assignment > Add members > Copilot owner or Copilot contributor'. The printed route reaches the correct dialog but stops before the role choice."
+    },
+    {
+      "n": 21,
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "Microsoft documents no automation for granting access through a Security Copilot owner or contributor group.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/security/activity-export-api",
+      "quote": "Add the new Service Principal as an Owner in Security Copilot role assignments ... create a RAG and then add your Service Principal (SP) to it ... API—Microsoft Graph: Add group member.",
+      "severity": "blocker",
+      "fix": "Replace controls[1].api with kind graph, call 'POST /v1.0/groups/{group-id}/members/$ref', and docs https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0. Add this exact qualification to the note: 'This adds membership to a role-assignable group already assigned a Copilot role; it does not assign a Copilot role to the group. The request body sets @odata.id. RoleManagement.ReadWrite.Directory is additionally required for role-assignable groups; delegated callers need Privileged Role Administrator or a supported higher role.' Cite https://learn.microsoft.com/copilot/security/activity-export-api for the Copilot access mechanism."
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Governance guidance",
+      "type": "role",
+      "claim": "Security Copilot supports assigning permissions only to role-assignable groups when groups are used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "Security Copilot only supports assigning permissions to Role-assignable groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].note; Risk assessment; rationale: risk",
+      "type": "role",
+      "claim": "Purview roles inherit contributor access when Security Copilot is auto-provisioned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/auto-provisioning-security-copilot",
+      "quote": "The following Microsoft Defender and Purview roles automatically inherit Security Copilot contributor access: ... Microsoft Purview roles. For more information, see Purview roles in Security Copilot.",
+      "severity": "minor",
+      "fix": "Narrow the repeated wording to 'Some documented Microsoft Purview roles inherit Security Copilot contributor access when it is auto-provisioned.' Link https://learn.microsoft.com/copilot/security/purview-contributor-roles rather than implying every Purview role inherits access. That published list does not include eDiscovery Manager."
+    },
+    {
+      "n": 24,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The eDiscovery membership path is Settings > Role groups > Role groups for Microsoft Purview solutions > eDiscovery Manager > Edit > Manage eDiscovery Manager > Choose users in the Microsoft Purview portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "Go to Settings > Role groups. On Role groups for Microsoft Purview solutions, select eDiscovery Manager. ... Select Edit. On Manage eDiscovery Manager, select Choose users or Choose groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Security & Compliance PowerShell supports Add-RoleGroupMember \"eDiscoveryManager\" -Member <name of security group> to grant eDiscovery Manager group membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "You can add a mail-enabled security group as a member of the eDiscovery Managers subgroup ... by using the Add-RoleGroupMember cmdlet in Security & Compliance PowerShell. Add-RoleGroupMember \"eDiscoveryManager\" -Member <name of security group>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].note",
+      "type": "role",
+      "claim": "A security group added this way must be mail-enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "Exchange distribution groups and Microsoft 365 Groups aren't supported. You must use a mail-enabled security group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].note; Scope",
+      "type": "role",
+      "claim": "Assigning eDiscovery permissions requires Organization Management membership or the Role Management role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "You need to be a member of the Organization Management role group or be assigned the Role Management role to assign eDiscovery permissions in the Microsoft Purview portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "The Security Copilot usage dashboard is reached at Home menu > Owner settings > Usage monitoring.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "Sign in to Security Copilot (https://securitycopilot.microsoft.com) and go to the Home menu > Owner settings. Select Usage monitoring.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[3].api",
+      "type": "absence",
+      "claim": "Microsoft documents no API equivalent for the SCU consumption dashboard.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Security Copilot SCU usage monitoring consumption export API Microsoft Graph. Opened manage-usage and activity-export-api; the export API documents prompts and evaluations, not SCU consumption. No matching SCU dashboard API found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[3].note; Scope",
+      "type": "role",
+      "claim": "The usage dashboard is available to Copilot owners, not contributors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "View usage dashboard | Yes | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "The dashboard includes up to 90 days of data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "The dashboard includes up to 90 days of data, offering a robust window into recent activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "Usage dashboard data can be exported to Excel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "Export usage dashboard data into Excel files for easier analysis, sharing, or offline access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[3].governs; Governance guidance",
+      "type": "behaviour",
+      "claim": "SCU usage can be analysed by user, plugin and Copilot experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "The following filters are available: Copilot experience; Users; Plugins used; Type; Category.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "KeyQL is used in eDiscovery searches for email, documents and chats.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-query",
+      "quote": "Find all emails containing the words budget and finance and have attachments; Search all chats in the month of January 2020 that contain the word 'financial year'; Search for files of type .docx that contain the words confidential and budget.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "behaviour",
+      "claim": "Learn labels the builder Natural Language Query (preview), unlike the roadmap's GA phase.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-query",
+      "quote": "The Natural Language Query (preview) KeyQL builder option in search lets you use natural language and Microsoft Security Copilot to quickly generate a Keyword Query Language (KeyQL) statement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "After selecting search data sources, users select Draft a query with Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-query",
+      "quote": "After you select data sources for your query, select Draft a query with Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can type a natural-language request or choose a suggested prompt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-query",
+      "quote": "Enter your search query question. You can include user, data source, and other content details as applicable. ... Select View prompts to select one of the following prompt suggestions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Refine lets Copilot refine the natural-language prompt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-query",
+      "quote": "Review the natural language prompt. To refine the prompt with Copilot, select Refine.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "Users select Generate KeyQL when the prompt is final.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-query",
+      "quote": "When the prompt is finalized, select Generate KeyQL.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The generated query appears in a separate KeyQL result pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-query",
+      "quote": "Review the KeyQL query in the Keyword Query Language (KeyQL) result pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "Users select Copy KeyQL to copy the finished result.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-query",
+      "quote": "When the KeyQL results are finalized, select Copy KeyQL.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "Users paste the result into the Keyword query language (KeyQL) tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-query",
+      "quote": "Paste the KeyQL results in the query field on the Keyword query language (KeyQL) tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The documented builder workflow leaves running the search to the user rather than executing it autonomously.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-query",
+      "quote": "Paste the KeyQL results in the query field on the Keyword query language (KeyQL) tab. ... Select Run query. If you want to save the query parameters you defined and run the query later, select Save as draft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing; Scope: Clouds; Open questions",
+      "type": "availability",
+      "claim": "The Security Copilot FAQ says the product currently is not designed for US government clouds, including GCC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/faq-data-compliance",
+      "quote": "Currently, Security Copilot isn't designed for use by customers using US government clouds, including but not limited to GCC, GCC High, DoD, and Microsoft Azure Government.",
+      "severity": "minor",
+      "fix": "Keep the attributed FAQ statement and add: 'The Security Copilot privacy page also describes GCC customers adopting the Security Copilot Commercial SKU, with relevant Customer Data stored in the US Geo of the Azure Public Cloud.' Cite https://learn.microsoft.com/copilot/security/privacy-data-security. Keep the recommendation to confirm the builder's GCC availability with Microsoft; the privacy page does not establish that availability."
+    },
+    {
+      "n": 45,
+      "where": "Why it matters; Risk assessment; Scope; Governance controls",
+      "type": "role",
+      "claim": "eDiscovery permissions and case access govern the content and cases a user can search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "An eDiscovery Manager can search content locations in the organization ... run searches associated with a case, and access case data. ... For users who aren't eDiscovery Administrators, the cases shown are limited to those where the user is a member.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Security Copilot does not elevate the user's underlying data access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "Security Copilot doesn't go beyond the access you have ... Each Microsoft plugin has its own role requirements that remain in effect to access the plugin's service and its data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Why it matters; Scope: Users; Governance controls",
+      "type": "role",
+      "claim": "Security Copilot access requires its own owner or contributor role in addition to the relevant workload permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "Specific Security Copilot roles must be assigned in order for a group or individual to access the Security Copilot platform. ... Security Copilot owner; Security Copilot contributor. ... Each Microsoft plugin has its own role requirements that remain in effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Auto-provisioning Security Copilot establishes that eDiscovery staff can find the builder without any admin step.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Security Copilot eDiscovery Manager natural language query button permissions contributor roles. Opened auto-provisioning-security-copilot, purview-contributor-roles, authentication and edisc-search-query. No blanket button entitlement found; eDiscovery Manager is absent from the role list.",
+      "severity": "blocker",
+      "fix": "Replace 'In a Microsoft 365 E5 or E7 tenant where Security Copilot has been auto-provisioned, expect eDiscovery staff to find the button without any admin step' with 'Security Copilot is automatically provisioned for eligible Microsoft 365 E5 and E7 tenants; check each eDiscovery user's Security Copilot role before assuming they can use the builder.' In the first Before rollout bullet, replace 'so you know whether eDiscovery users can already see the builder' with 'and check the users' Security Copilot role assignments'."
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The natural-language prompt can contain user, case-related and search-content details.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-query",
+      "quote": "Enter your search query question. You can include user, data source, and other content details as applicable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Security Copilot may copy, process and store Microsoft 365 Customer Data to generate responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Relevant Customer Data may be copied, processed, and stored by Security Copilot to provide responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft 365 data is copied, processed and stored in the geography chosen at provisioning.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/security/auto-provisioning-security-copilot",
+      "quote": "If your tenant's Customer Data storage location is not in the EU, then prompts are processed globally (US, UK, EU, ANZ) depending on locality and GPU availability.",
+      "severity": "blocker",
+      "fix": "Remove ', in the geography chosen at provisioning' from the Data exposure bullet. Storage and prompt processing locations are distinct; https://learn.microsoft.com/copilot/security/privacy-data-security also says that opting into data sharing can store prompts and responses outside the chosen workspace geo."
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Data exposure; Scope: Configuring roles",
+      "type": "admin-path",
+      "claim": "Copilot owners can manage data-sharing options in Owner settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/owner-settings",
+      "quote": "You need the Security Copilot owner role to manage owner settings. ... Help improve Copilot - Help improve Copilot by allowing Microsoft to capture data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Purview Compliance Admin and Purview Organization Management inherit owner access in auto-provisioned tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/auto-provisioning-security-copilot",
+      "quote": "The following Microsoft Entra, Intune, Defender, and Purview roles automatically inherit Security Copilot owner access: ... ComplianceBundle ... Purview Compliance Admin ... Purview Organization Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Security & identity; Governance guidance",
+      "type": "role",
+      "claim": "Some organisations retain the Everyone group as a Copilot contributor assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "Some organizations may still have the Everyone group assigned to Copilot contributor access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: Licence; front matter: licensing.notes; rationale: cost",
+      "type": "cost",
+      "claim": "E5/E7 inclusion supplies 400 SCUs per month for every 1,000 paid user licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Customers with Microsoft 365 E5 and E7 will have 400 Security Compute Units (SCU) each month for every 1,000 paid user license, up to 10,000 SCUs each month at no additional cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: Licence",
+      "type": "cost",
+      "claim": "Included monthly capacity is limited to 10,000 SCUs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "up to 10,000 SCUs each month at no additional cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: Licence",
+      "type": "cost",
+      "claim": "Included SCU allocations reset monthly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "SCU allocations reset monthly and don't roll over if unused.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing: Licence",
+      "type": "cost",
+      "claim": "Unused included SCUs do not roll over.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Customers can't carry forward unused SCUs to future months.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Customers purchasing SCUs need an Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manual-onboarding",
+      "quote": "Azure subscription: Required to purchase SCUs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Security Copilot charges SCUs for public-preview capabilities, so the builder's preview label does not establish that it is free.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "SCUs are charged based on the capability release stage: Generally available (GA) | Yes; Public preview | Yes; Private preview | No.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "summary; front matter: cost; Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "Security Copilot workloads use Security Compute Units, supporting the variable cost rating.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "A Security Compute Unit is a unit measure of the compute power to run Security Copilot workloads for AI capabilities within the standalone and embedded experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing: Spend control",
+      "type": "cost",
+      "claim": "Microsoft says usage beyond included SCUs will be throttled at a future date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Usage beyond the allocated SCUs will be throttled at a future date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Cost and licensing: Spend control",
+      "type": "cost",
+      "claim": "At that future date, scaling beyond the included allocation will be offered at $6 USD per SCU on a pay-as-you-go basis.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Customers have an option to scale beyond the allocated amount at $6 USD for each SCU on a pay-as-you go basis at that time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing: Spend control",
+      "type": "date",
+      "claim": "Microsoft promises 30 days' advance notice when the pay-as-you-go option becomes available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Customers will get a 30-day advanced notification when this option is available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Cost and licensing: Spend control",
+      "type": "behaviour",
+      "claim": "Provisioned and overage SCUs can be changed in the Security Copilot or Azure portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "You can update provisioned security compute units and overage units in the Azure portal and the Security Copilot portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls: final sentence",
+      "type": "role",
+      "claim": "Azure capacity owner or contributor access is the stated requirement for changing provisioned or overage SCUs, without a portal qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "Azure portal required role: Azure capacity owner or contributor. Security Copilot portal required role: Azure capacity owner or contributor who are also Security Copilot owners.",
+      "severity": "blocker",
+      "fix": "Replace the final sentence with 'Changing provisioned or overage SCUs in Azure requires Azure capacity owner or contributor access; in the Security Copilot portal, the administrator must also be a Security Copilot owner.'"
+    },
+    {
+      "n": 67,
+      "where": "Scope: Prerequisites",
+      "type": "applicability",
+      "claim": "The embedded Purview experiences require Security Copilot provisioned in the same tenant as Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-overview",
+      "quote": "When you sign up for Security Copilot in the same tenant as Microsoft Purview, you can use both the Security Copilot embedded and standalone experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Scope: Prerequisites; Governance controls",
+      "type": "applicability",
+      "claim": "Turning off Security Copilot access to Microsoft 365 service data prevents Copilot use with Microsoft Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Customers can choose not to share their Microsoft 365 service data with Copilot in the Owner settings page. However, the organization won't be able to use Copilot with Microsoft 365 products such as like Microsoft Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Owner settings control logging Security Copilot audit data in Microsoft Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/owner-settings",
+      "quote": "Logging audit data in Microsoft Purview - Manage logging audit data by configuring whether to allow Microsoft Purview to access, process, copy, and store Customer Data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls: first paragraph",
+      "type": "applicability",
+      "claim": "Removing someone from the Copilot contributor role removes the builder without changing their eDiscovery access.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "Create sessions | Yes | Yes ... The following Microsoft Entra, Microsoft Intune, and Microsoft Purview roles automatically inherit Copilot owner access ... Only the selected owner roles will inherit the owner role on that workspace.",
+      "severity": "blocker",
+      "fix": "Remove the sentence 'Removing someone from the Copilot contributor role removes the builder without changing their eDiscovery access.' Contributor removal alone does not establish loss of Copilot access because owner access and inherited or group-based assignments can remain."
+    },
+    {
+      "n": 71,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Graph beta plugin resource reports its enabled state through isEnabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/security-securitycopilot-plugin?view=graph-rest-beta",
+      "quote": "isEnabled | Boolean | Displays whether the plugin is enabled for use within the catalogScope. Supports $filter (eq).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "front matter: action",
+      "type": "consistency",
+      "claim": "The act-now rating fits a capability the briefing otherwise describes as user-opt-in with a manually invoked workflow.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "action: \"act-now\"; defaultState: \"user-opt-in\"; \"The builder is an option each user chooses\". The assessment scale assigns review to an optional capability that changes nothing until someone chooses it.",
+      "severity": "minor",
+      "fix": "Set action to 'review': the verified workflow is an optional query-building capability, and no supplied Message Center post sets an act-by deadline."
+    },
+    {
+      "n": 73,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no setting to disable only the eDiscovery natural-language query builder as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Security Copilot eDiscovery Draft a query with Copilot disable administrator setting KeyQL SCU generation cost rate. Opened edisc-search-query, copilot-in-purview-overview, authentication and owner-settings; found the broader Purview toggle, but no builder-specific switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Only people with eDiscovery permissions who build searches in cases see the Draft a query with Copilot option.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Security Copilot eDiscovery Manager natural language query button permissions contributor roles. Opened edisc-search-query, edisc-permissions and authentication. The pages give workflow and access requirements, not an exhaustive rule for which users see the button.",
+      "severity": "minor",
+      "fix": "Replace the impact rationale with 'Low. The documented workflow is for building searches in eDiscovery cases.' Keep the low impact judgement without asserting an undocumented visibility rule."
+    },
+    {
+      "n": 75,
+      "where": "rationale: cost",
+      "type": "cost",
+      "claim": "Purchased provisioned and overage capacity is associated with Azure billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "You can update provisioned security compute units and overage units in the Azure portal and the Security Copilot portal. You also have the option to view billing in Azure while updating SCUs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Scope: Configuring roles",
+      "type": "role",
+      "claim": "Security Copilot owners, rather than contributors, can change tenant availability of preinstalled plugins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "Change availability of preinstalled plugins for the tenant | Yes | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Scope: Platform",
+      "type": "behaviour",
+      "claim": "The eDiscovery search workflow is in the Microsoft Purview portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-search-query",
+      "quote": "Go to the Microsoft Purview portal and sign in with the credentials for a user account assigned eDiscovery permissions. Select the eDiscovery solution card, and then select Cases in the left navigation.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T14:19:16.823Z",
+    "summary": {
+      "links": 12,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=505444",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/edisc-search-query",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/copilot-in-purview-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/security/auto-provisioning-security-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/security/owner-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/security/faq-data-compliance",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/security/manual-onboarding",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/security-securitycopilot-plugin?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/security/authentication",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/edisc-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/security/manage-usage",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Security Copilot experiences in Microsoft Purview, including this builder, work",
+        "docs": "https://learn.microsoft.com/purview/copilot-in-purview-overview",
+        "reachable": true,
+        "segments": [
+          "Prompt bar",
+          "Sources",
+          "Manage plugins",
+          "Purview"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Who can use Security Copilot (Copilot owner or Copilot contributor role)",
+        "docs": "https://learn.microsoft.com/copilot/security/authentication",
+        "reachable": true,
+        "segments": [
+          "Home menu",
+          "Role assignment",
+          "Add members"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Who can search content and work in eDiscovery cases (eDiscovery Manager role group)",
+        "docs": "https://learn.microsoft.com/purview/edisc-permissions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Role groups",
+          "Role groups for Microsoft Purview solutions",
+          "eDiscovery Manager",
+          "Edit",
+          "Manage eDiscovery Manager",
+          "Choose users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Who can search content and work in eDiscovery cases (eDiscovery Manager role group)",
+        "docs": "https://learn.microsoft.com/purview/edisc-permissions",
+        "reachable": true,
+        "token": "Add-RoleGroupMember",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Security Compute Unit consumption by user, plugin and Copilot experience",
+        "docs": "https://learn.microsoft.com/copilot/security/manage-usage",
+        "reachable": true,
+        "segments": [
+          "Home menu",
+          "Owner settings",
+          "Usage monitoring"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -1,0 +1,801 @@
+{
+  "slug": "sharepoint-admin-policy-for-expiring-people-in-your-organization-links",
+  "roadmapId": 553220,
+  "title": "SharePoint and OneDrive: admin policy to expire \"People in your organization\" links",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "1 blocking finding (claim 57)"
+    ]
+  },
+  "counts": {
+    "claims": 60,
+    "confirmed": 59,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 1,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: the briefing says users notice changes only after an administrator configures expiry, but Microsoft has not published the policy's initial state. The roadmap facts and six PowerShell controls are supported; the assurance about unchanged behaviour needs to be narrowed.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "This is a SharePoint and OneDrive policy for expiring People in your organization sharing links.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"SharePoint: Admin policy for expiring \\\"People in your organization\\\" links\"; \"products\": [\"OneDrive\", \"SharePoint\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-07-20T22:37:15.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-07-20T22:37:15\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; summary; Risk assessment",
+      "type": "record",
+      "claim": "Administrators can set organisation-wide policies to automatically expire organisation sharing links after a specified period.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Administrators can now set organization-wide policies to automatically expire \"People in your organization\" sharing links after a specified period.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap gives 30 days, 90 days or a custom period as examples.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Configure expiration timeframes that align with your organization's data governance requirements—whether that's 30 days, 90 days, or a custom period.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Security & identity; rationale: risk",
+      "type": "behaviour",
+      "claim": "Organisation links work for people who sign in as members of the Microsoft 365 directory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization",
+      "quote": "The link works for people who sign in as members of your Microsoft 365 directory.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Recipients can forward organisation links to other directory members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization",
+      "quote": "They can forward it to other members, but it doesn't work for guests or people outside the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Organisation links do not work for guests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization",
+      "quote": "They can forward it to other members, but it doesn't work for guests or people outside the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Effective access is the highest permission from any source, including direct access, a group or the parent site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization",
+      "quote": "A user's effective access is the highest permission granted by any source: direct access, a group, the parent folder or site, the hero link, or another sharing link.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Expiring a sharing link does not remove access granted through another permission source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization",
+      "quote": "A user's effective access is the highest permission granted by any source: direct access, a group, the parent folder or site, the hero link, or another sharing link. ... Reducing access requires changing each source that grants a higher permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].api; Governance guidance: At rollout; rendered controls table",
+      "type": "command",
+      "claim": "Set-SPOTenant -CoreOrganizationSharingLinkMaxExpirationInDays <7-720> sets the maximum organisation-link lifetime on SharePoint sites excluding OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Specifies the maximum number of days before organization sharing links expire for all SharePoint sites (not including OneDrive sites). This is a tenant wide setting, and all geos will inherit the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].api; Governance guidance: At rollout; rendered controls table",
+      "type": "command",
+      "claim": "Set-SPOTenant -OneDriveOrganizationSharingLinkMaxExpirationInDays <7-720> sets the maximum organisation-link lifetime on OneDrive sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Specifies the maximum number of days before organization sharing links expire for all OneDrive sites. This is a tenant wide setting, and all geos will inherit the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[2].api; Governance guidance: At rollout; rendered controls table",
+      "type": "command",
+      "claim": "Set-SPOTenant -CoreOrganizationSharingLinkRecommendedExpirationInDays <7-720> sets the suggested organisation-link expiry on SharePoint sites excluding OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Specifies the recommended number of days before organization sharing links expire for all SharePoint sites (not including OneDrive sites). This setting provides a suggested expiration period to users when they create sharing links.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[3].api; Governance guidance: At rollout; rendered controls table",
+      "type": "command",
+      "claim": "Set-SPOTenant -OneDriveOrganizationSharingLinkRecommendedExpirationInDays <7-720> sets the suggested organisation-link expiry on OneDrive sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Specifies the recommended number of days before organization sharing links expire for all OneDrive sites. This setting provides a suggested expiration period to users when they create sharing links.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[4].api; Governance guidance: At rollout; rendered controls table",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site-url> -OverrideTenantOrganizationSharingLinkExpirationPolicy $true overrides the tenant organisation-link expiry policy for the identified site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+      "quote": "For any parameters that are passed in, the `Set-SPOSite` cmdlet sets or updates the setting for the site collection identified by parameter Identity. ... True: Override the tenant-level organization sharing link expiration policy (can be more or less restrictive).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[5].api; Governance guidance: At rollout; rendered controls table",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site-url> -OrganizationSharingLinkMaxExpirationInDays <7-720> sets the maximum organisation-link expiry for the identified site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+      "quote": "Specifies the maximum number of days before organization sharing links expire for this site. ... The value can be from 7 to 720 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; controls[0].api; controls[1].api; Governance guidance",
+      "type": "behaviour",
+      "claim": "Both tenant maximum parameters accept 7 to 720 days, including the roadmap's 30-day and 90-day examples.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "The value can be from 7 to 720 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; controls[1].note; What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Setting either tenant maximum to 0 removes its expiration requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "To remove the expiration requirement, set the value to zero (0).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; What's changing; Scope",
+      "type": "applicability",
+      "claim": "All geos inherit the tenant SharePoint maximum policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "This is a tenant wide setting, and all geos will inherit the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; What's changing; Scope",
+      "type": "applicability",
+      "claim": "All geos inherit the tenant OneDrive maximum policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Specifies the maximum number of days before organization sharing links expire for all OneDrive sites. This is a tenant wide setting, and all geos will inherit the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Scope",
+      "type": "applicability",
+      "claim": "All geos inherit the tenant SharePoint recommended-expiry policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "This setting provides a suggested expiration period to users when they create sharing links. This is a tenant wide setting, and all geos will inherit the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Scope",
+      "type": "applicability",
+      "claim": "All geos inherit the tenant OneDrive recommended-expiry policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Specifies the recommended number of days before organization sharing links expire for all OneDrive sites. This setting provides a suggested expiration period to users when they create sharing links. This is a tenant wide setting, and all geos will inherit the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].note; What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "The tenant SharePoint recommended lifetime is 7 to 720 days and cannot exceed the corresponding maximum.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "The value can be from 7 to 720 days and must be less than or equal to the maximum expiration value set by `CoreOrganizationSharingLinkMaxExpirationInDays`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].note; What's changing",
+      "type": "behaviour",
+      "claim": "Setting the tenant SharePoint recommended lifetime to 0 makes it take the corresponding maximum's value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "When set to 0, the default value will be `CoreOrganizationSharingLinkMaxExpirationInDays`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[3].note; What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "The tenant OneDrive recommended lifetime is 7 to 720 days and cannot exceed the corresponding maximum.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "The value can be from 7 to 720 days and must be less than or equal to the maximum expiration value set by `OneDriveOrganizationSharingLinkMaxExpirationInDays`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[3].note; What's changing",
+      "type": "behaviour",
+      "claim": "Setting the tenant OneDrive recommended lifetime to 0 makes it take the corresponding maximum's value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "When set to 0, the default value will be `OneDriveOrganizationSharingLinkMaxExpirationInDays`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note; controls[1].note; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Running Set-SPOTenant requires a SharePoint Online administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "You must be a SharePoint Online administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[4].note; controls[5].note; Scope; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "Running Set-SPOSite requires both SharePoint Online administrator and site collection administrator rights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+      "quote": "You must be a SharePoint Online administrator and be a site collection administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[4].note; What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "The site override replaces both tenant maximum and recommended organisation-link expiry values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+      "quote": "Choose whether to override the tenant-level organization sharing link expiration policy on this site. Overrides both the maximum and recommended values.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[4].note; What's changing; Why it matters; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "A site override can be more or less restrictive, so the tenant maximum is not an unoverrideable limit for every site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+      "quote": "True: Override the tenant-level organization sharing link expiration policy (can be more or less restrictive).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[5].api; What's changing",
+      "type": "behaviour",
+      "claim": "The site maximum organisation-link expiry accepts 7 to 720 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+      "quote": "Specifies the maximum number of days before organization sharing links expire for this site. ... The value can be from 7 to 720 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[5].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Setting the site maximum to 0 removes its expiration requirement, allowing an exemption through a site override.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+      "quote": "To remove the expiration requirement, set the value to zero (0).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Set-SPOSite also has a recommended organisation-link expiry setting that suggests a lifetime when users create links.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+      "quote": "Specifies the recommended number of days before organization sharing links expire for this site. This setting provides a suggested expiration period to users when they create sharing links.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The site recommended expiry accepts 7 to 720 days and must not exceed the site's maximum.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+      "quote": "The value can be from 7 to 720 days and must be less than or equal to the maximum expiration value set by `OrganizationSharingLinkMaxExpirationInDays`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "When the site's recommended expiry is 0, it takes the site's maximum expiry value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+      "quote": "When set to 0, the default value will be `OrganizationSharingLinkMaxExpirationInDays`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].ui; summary; Risk assessment; Governance controls; changes",
+      "type": "absence",
+      "claim": "No admin UI for the tenant SharePoint maximum organisation-link expiry is documented in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint admin center organization sharing link maximum recommended expiration site override user interface policy. Opened Manage sharing settings and Set-SPOTenant; only Anyone-link expiry is shown in the UI documentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].ui; summary; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI for the tenant OneDrive maximum organisation-link expiry is documented in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint organization sharing link expiration admin center maximum recommended site override default existing links CoreOrganizationSharingLinkMaxExpirationInDays. Opened Manage sharing settings and Set-SPOTenant; no OneDrive organisation-link expiry UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2].ui; summary; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI for the tenant SharePoint recommended organisation-link expiry is documented in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint admin center organization sharing link maximum recommended expiration site override user interface policy. Opened Manage sharing settings and Set-SPOTenant; recommended organisation-link expiry appears only in the PowerShell reference.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[3].ui; summary; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI for the tenant OneDrive recommended organisation-link expiry is documented in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint admin center organization sharing link maximum recommended expiration site override user interface policy. Opened Manage sharing settings and Set-SPOTenant; no OneDrive recommended organisation-link expiry UI is given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[4].ui; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI for the site organisation-link expiry override is documented in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint admin center organization sharing link maximum recommended expiration site override user interface policy. Opened Change the sharing settings for a site and Set-SPOSite; the UI article covers guest expiry, not organisation-link expiry overrides.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[5].ui; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI for the site maximum organisation-link expiry is documented in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint admin center organization sharing link maximum recommended expiration site override user interface policy. Opened Change the sharing settings for a site and Set-SPOSite; no organisation-link maximum UI is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: defaultState; Why it matters; Open questions; rationales",
+      "type": "absence",
+      "claim": "Microsoft does not state the tenant's initial organisation-link expiry value or whether this policy changes existing behaviour on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint organization sharing link expiration policy default value before configuration existing links automatic enforcement. Read roadmap, Set-SPOTenant organisation-expiry entries and sharing settings; no initial tenant value or arrival enforcement is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The policy is an included option within SharePoint under the product-level requirement that users have a licence including SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence or add-on specific to organisation-link expiry in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint People in your organization links expiration policy licensing price add-on meter; SharePoint Advanced Management organization sharing link expiration license requirements. Read SharePoint service description, SAM prerequisites and both cmdlet expiry entries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter specific to organisation-link expiry in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint People in your organization links expiration policy licensing price add-on meter. Read SharePoint service description and both cmdlet expiry entries; search returned Embedded billing meters, not a meter for this SharePoint/OneDrive policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no dedicated feature article on this organisation-link expiry policy at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint organization sharing link expiration admin center maximum recommended site override default existing links CoreOrganizationSharingLinkMaxExpirationInDays. Opened both cmdlet references, shareable-links article and tenant/site sharing articles; no dedicated article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft describes no automated action by this policy beyond link expiry.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint OneDrive organization sharing links expiration hero main link existing links default policy automated actions. Read roadmap, organisation-expiry entries in Set-SPOTenant/Set-SPOSite and shareable-links article; no further automated action described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated what a new or shorter organisation-link maximum does to existing organisation links.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint organization sharing link expiration policy default value before configuration existing links automatic enforcement. Read both cmdlet organisation-expiry entries, shareable-links article and sharing settings; retroactive expiry text concerns Anyone links.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Site overrides; Open questions",
+      "type": "behaviour",
+      "claim": "The Set-SPOSite reference's valid-parameter list for OneDrive site collections omits the organisation-link expiry parameters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+      "quote": "For OneDrive for Business site collection, the only valid parameters are Identity, AllowDownloadingNonWebViewableFiles, AllowEditing, ConditionalAccessPolicy, DefaultLinkPermission, DefaultSharingLinkType, DisableCompanyWideSharingLinks,",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Why it matters; Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "The admin centre's Link expiration setting under advanced settings for Anyone links requires expiry for Anyone links.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+      "quote": "Link expiration - You can require all Anyone links to expire, and specify the maximum number of days allowed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Open questions: hero link and Other links",
+      "type": "behaviour",
+      "claim": "The hero link and additional links listed under Other links are separate sharing mechanisms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization",
+      "quote": "The sharing dialog lists them under Other links, along with links inherited from a parent folder. ... Changing the hero link doesn't change or remove extra links.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "rationale: impact; summary: Optional; Scope: Who it affects",
+      "type": "default",
+      "claim": "Users notice this policy only once an administrator sets a maximum or recommended expiry.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: SharePoint organization sharing link expiration policy default value before configuration existing links automatic enforcement. Read roadmap and both cmdlet expiry entries; they do not say enforcement or user-visible changes start only after administrator configuration.",
+      "severity": "blocker",
+      "fix": "Replace the impact rationale's second sentence with 'With the initial policy state not stated, this rating assumes today's behaviour continues.' Replace 'Optional;' in the summary with 'Initial state not stated;' and remove 'once a value is set' from Scope's Who it affects bullet. Keep defaultState as unknown."
+    },
+    {
+      "n": 58,
+      "where": "Scope: Site overrides; Open questions",
+      "type": "behaviour",
+      "claim": "The Set-SPOSite reference's valid-parameter list for Groups site collections omits the organisation-link expiry parameters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+      "quote": "For Groups site collection, the only valid parameters are Identity, AllowSelfServiceUpgrade, DefaultLinkPermission, DefaultSharingLinkType, DenyAddAndCustomizePages, DisableCompanyWideSharingLinks, DisableSharingForNonOwners,",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Open questions: existing organisation links",
+      "type": "behaviour",
+      "claim": "For Anyone links, existing links adopt a shorter new expiry setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+      "quote": "If you change the expiration time, existing links keep their current expiration time if the new setting is longer, or update to the new setting if the new setting is shorter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls: SharePoint Online Management Shell",
+      "type": "command",
+      "claim": "The listed PowerShell controls belong to the SharePoint Online Management Shell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+      "quote": "The SharePoint Online Management Shell is a Windows PowerShell module that you can use to manage SharePoint settings at the organization and site level.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites to sources for its SharePoint Online PowerShell module section; this citation supports the module identity, not a SAM licensing requirement for organisation-link expiry."
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T14:19:22.309Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 6,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=553220",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/change-external-sharing-site",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Maximum lifetime of organisation sharing links on all SharePoint sites (not OneDrive)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Maximum lifetime of organisation sharing links on all OneDrive sites",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Expiry suggested to users creating organisation links on SharePoint sites",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Expiry suggested to users creating organisation links in OneDrive",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Whether a site overrides the tenant organisation-link expiration policy",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+        "reachable": true,
+        "token": "Set-SPOSite",
+        "found": true
+      },
+      {
+        "index": 5,
+        "side": "api",
+        "governs": "Maximum lifetime of organisation sharing links on one site",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite",
+        "reachable": true,
+        "token": "Set-SPOSite",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

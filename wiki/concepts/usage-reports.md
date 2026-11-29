@@ -87,14 +87,16 @@ changes:
     note: "Corrected after the independent check: the audit event for changing the usage-report privacy setting is now named, and the audit-search checklist step and its open question are removed."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 81
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -167,9 +169,10 @@ The conceal setting is an organisation setting; Microsoft says Global administra
 - Is the report settings API available in US Government clouds? The v1.0 reference lists US Government L4 and L5 as not available, the beta reference lists them as available.
 - Do the 30-day history limit and the pre-3 May 2025 gap on the Copilot Credits report apply after the preview ends?
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: How they work / admin-path: The Copilot usage report is at Reports > Usage > Microsoft Copilot > Copilot > Usage. | Found: On the Usage page, under Reports, select Microsoft Copilot, and then select Copilot. ... On the report page, select the Usage tab to view adoption and usage metrics. | Fix: Include the Reports heading on the Usage page: 'Reports > Usage > Reports > Microsoft Copilot > Copilot > Usage'. The cited page says 'under Reports'; the existing route otherwise gives the correct choices. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage
-- [supported, minor] What it is: How they work / admin-path: The Copilot Credits report is at Reports > Usage > Microsoft Copilot > Credits. | Found: On the Usage page, under Reports, select Microsoft Copilot, and then select Credits. | Fix: Include the Reports heading on the Usage page: 'Reports > Usage > Reports > Microsoft Copilot > Credits'. The cited page says 'under Reports'; the existing route otherwise gives the correct choices. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits
+- [supported, minor] What it is: How they work / admin-path: The Copilot usage report is at Reports > Usage > Microsoft Copilot > Copilot > Usage. | Found: On the **Usage** page, under **Reports**, select **Microsoft Copilot**, and then select **Copilot**. 5. On the report page, select the **Usage** tab to view adoption and usage metrics. | Fix: Use 'Reports > Usage > Reports > Microsoft Copilot > Copilot > Usage'. The omitted Reports step is a heading, not a choice. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage
+- [supported, minor] What it is: How they work / admin-path: The Copilot Credits report is at Reports > Usage > Microsoft Copilot > Credits. | Found: On the **Usage** page, under **Reports**, select **Microsoft Copilot**, and then select **Credits**. | Fix: Use 'Reports > Usage > Reports > Microsoft Copilot > Credits'. The omitted Reports step is a heading, not a choice. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits
+- [supported, minor] Risks and limits: Deleted users disappear / behaviour: Microsoft deletes a deleted user's usage data within 30 days and the user disappears from the details table. | Found: When you delete a user account, Microsoft deletes that user's usage data within 30 days. However, when you select a particular day (up to 28 days from the current date), the report shows the user's usage for that day in the User Details table. | Fix: Add: 'However, selecting a particular day up to 28 days from the current date can still show the user's usage for that day in the User Details table.' | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports
 -->

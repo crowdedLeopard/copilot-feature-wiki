@@ -1,0 +1,816 @@
+{
+  "slug": "microsoft-purview-compliance-portal-insider-risk-management-administrative-units-support",
+  "roadmapId": 422503,
+  "title": "Microsoft Purview Insider Risk Management: scope admins and investigators with administrative units",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "5 blocking findings (claims 10, 13, 48, 54, 56)"
+    ]
+  },
+  "counts": {
+    "claims": 58,
+    "confirmed": 53,
+    "unconfirmed": 0,
+    "contradicted": 5,
+    "blocker": 5,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold: administrative unit assignments do not restrict overlapping permissions granted by Microsoft Entra roles, a qualification the briefing omits. The guidance also recommends dynamic administrative units without their government-cloud restriction, and the policy path omits the required policy category choice.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap item was modified on 2026-02-27T23:15:13.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-27T23:15:13\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap example limits German investigators to German users' alerts and activities.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "German investigators can only investigate alerts and activities from only German users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "applicability",
+      "claim": "Insider Risk Management supports administrative units for regional or departmental scoping of policies, alerts, cases and user activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "Alerts and cases: Restricted administrators can view and investigate alerts and cases only for users within their assigned administrative units.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "applicability",
+      "claim": "Assigning units to a role group member makes their effective Insider Risk Management access restricted to those units.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "When both scoped Microsoft Purview role assignments and Entra roles are present, Entra roles always take precedence, and scoping applied through Administrative Units doesn't restrict the user's effective permissions for overlapping capabilities.",
+      "severity": "blocker",
+      "fix": "Qualify the statements about a member's effective restriction with: 'Microsoft Entra roles take precedence over scoped Purview role group assignments: administrative units do not restrict overlapping capabilities granted by an Entra role.' Cite https://learn.microsoft.com/purview/purview-permissions#role-precedence-and-scope-behavior."
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Why it matters; controls[0].note; Governance controls; rationale: risk",
+      "type": "role",
+      "claim": "Members without assigned administrative units are unrestricted administrators with access to all settings, policies and user data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Members who aren't assigned administrative units are unrestricted administrators and have access to all settings, policies, and user data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; summary; Why it matters; Risk assessment; rationale: risk",
+      "type": "default",
+      "claim": "The administrative unit control is admin-opt-in: it restricts nothing until an administrator assigns units.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "To use admin units in Insider Risk Management, you must first create the admin units if they aren't already created, then assign the admin units to members of role groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; controls[2].note",
+      "type": "behaviour",
+      "claim": "When administrative units exist in the tenant, the policy wizard shows the Admin units page.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "If the policy template is based on priority user groups, you can't select an admin unit to scope the policy. Priority user groups aren't currently supported for use with admin units.",
+      "severity": "blocker",
+      "fix": "Add to the policy-scoping sentence and controls[2].note: 'Policy templates based on priority user groups cannot be scoped to administrative units.' Keep the existing tenant-unit prerequisite. Source: https://learn.microsoft.com/purview/insider-risk-management-configure."
+    },
+    {
+      "n": 14,
+      "where": "What's changing; controls[2].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "Restricted administrators must select one or more of their administrative units when configuring a supported policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "Restricted administrators must select one or more administrative units as part of the policy configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Newly restricted administrators cannot see or edit existing policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "After you assign administrative units to members of the role groups, these restricted administrators can't see and edit existing policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Existing policies continue operating after administrators are restricted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "However, there's no operational change to these policies",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Existing policies remain visible and editable to unrestricted administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "they remain visible and can be edited by unrestricted administrators.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Restricted administrators cannot see historical data such as earlier alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "Restricted administrators also can't see historical data by using features that support administrative units, such as activity explorer and alerts. They remain visible to unrestricted administrators.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Risk assessment; controls[1].note; Open questions",
+      "type": "behaviour",
+      "claim": "Alerts for users assigned through security or distribution groups in administrative units are visible only to unrestricted administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Restricted administrators can't access alerts for the users assigned to them through security groups or distribution groups added in administrative units. Such user alerts are visible only to unrestricted administrators.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Security & identity; controls[1].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft recommends adding users directly to administrative units so restricted administrators can see their alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Microsoft recommends adding users directly to administrative units to ensure their alerts are also visible to restricted administrators with administrative units assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Insider Risk Management alerts also surface in Microsoft Defender XDR.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "Although DLP and Insider Risk Management both surface alerts in Microsoft Defender XDR",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Risk assessment; Scope; Open questions",
+      "type": "applicability",
+      "claim": "Microsoft Defender XDR supports administrative units only for DLP.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "Microsoft Defender XDR only supports administrative units for DLP.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure; Scope; Governance guidance",
+      "type": "applicability",
+      "claim": "Purview administrative unit scoping does not scope Insider Risk Management alerts in Microsoft Defender XDR.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "Although DLP and Insider Risk Management both surface alerts in Microsoft Defender XDR, Microsoft Defender XDR only supports administrative units for DLP.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance",
+      "type": "role",
+      "claim": "Scoped members cannot create quick policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "| Create quick policies | Not allowed, if scoped | Not allowed, if scoped | Never allowed | Never allowed | Never allowed |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance",
+      "type": "role",
+      "claim": "Scoped members cannot configure Adaptive Protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "| Configure Adaptive Protection | Not allowed, if scoped | Not allowed, if scoped | Never allowed | Never allowed | Never allowed |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "role",
+      "claim": "Scoped members cannot configure priority user groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "| Configure priority user groups | Not allowed, if scoped | Not allowed, if scoped | Never allowed | Never allowed | Never allowed |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Change & support",
+      "type": "role",
+      "claim": "Scoped members cannot access analytics insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "| Access analytics insights | Not allowed, if scoped | Not allowed, if scoped | Not allowed, if scoped | Never allowed | Never allowed |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "role",
+      "claim": "Scoped members cannot approve forensic evidence capturing requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "| Approve forensic evidence capturing requests | Not allowed, if scoped | Never allowed | Never allowed | Never allowed | Not allowed, if scoped |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "role",
+      "claim": "Scoped members cannot assign or reassign alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "| Assign or reassign alerts | Not allowed, if scoped | Never allowed | Not allowed, if scoped | Not allowed, if scoped | Never allowed |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "role",
+      "claim": "Scoped members cannot assign or reassign cases.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "| Assign or reassign cases | Not allowed, if scoped | Never allowed | Not allowed, if scoped | Not allowed, if scoped | Never allowed |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "Administrative units limit the adaptive scopes selectable when creating or editing a policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "If one or more admin units scope role groups for your organization, the admin units limit the adaptive scopes that you can select when you create or edit a policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Dynamic distribution group members do not automatically become administrative unit members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "Members of Dynamic Distribution Groups don't automatically become members of an administrative unit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "The Purview administrative units page requires Microsoft Entra ID P1 or P2 licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "Before configuring administrative units for Microsoft Purview solutions, make sure your organization and users meet the following subscription and licensing requirements: Microsoft Entra ID P1 or P2 licensing",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Administrative units are included under one of the listed Purview subscriptions rather than a separately documented scoping add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "Microsoft Purview licensing (one of the following subscriptions): Microsoft 365 E5/A5/G5; Microsoft 365 E5/A5/G5/F5 Compliance or F5 Security & Compliance; Microsoft 365 E5/A5/G5/F5 Information Protection & Governance; Microsoft 365 E5/A5/F5 Insider Risk Management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No separate charge or meter for administrative unit scoping is published at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Purview administrative units licensing price meter scoping'; opened purview-admin-units, purview-billing-models and Microsoft Purview service description. Listed IRM meters cover non-Microsoft 365 indicators and forensic evidence, not administrative unit scoping.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].note; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Assigning administrative units to a Purview role group member requires the Role management role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "To assign a role group member to an administrative unit, administrators must be assigned the Role management role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Who configures it",
+      "type": "role",
+      "claim": "Creating administrative units in Microsoft Entra requires at least Privileged Role Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-manage",
+      "quote": "Sign in to the Microsoft Entra admin center as at least a Privileged Role Administrator.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-manage to sources for the administrative unit creation role requirement."
+    },
+    {
+      "n": 38,
+      "where": "controls[1].note; Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "Adding existing administrative unit members through the Entra admin center requires at least Privileged Role Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-members-add",
+      "quote": "Sign in to the Microsoft Entra admin center as at least a Privileged Role Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope: Role groups",
+      "type": "role",
+      "claim": "The six named built-in Insider Risk Management role groups accept administrative unit assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "Insider Risk Management; Insider Risk Management Admins; Insider Risk Management Analysts; Insider Risk Management Approvers; Insider Risk Management Investigators; Insider Risk Management Session Approvers",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope: Role groups",
+      "type": "role",
+      "claim": "Compliance Administrator and Organization Management role group members can receive administrative unit assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "You can assign role group members to administrative units within the following built-in role groups: Compliance Administrator | Cross-solution; Organization Management | Cross-solution",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Role groups",
+      "type": "role",
+      "claim": "Administrative units can be assigned for any custom role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "Assign admin units is always available when you create custom role groups. You can assign administrative units for any custom role group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Timing",
+      "type": "behaviour",
+      "claim": "Role group permission changes can take up to 30 minutes to apply.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "After configuring your role groups, it might take up to 30 minutes for the role group permissions to apply to assigned users across your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Not covered",
+      "type": "behaviour",
+      "claim": "Data risk graphs for alerts are Not supported for scoped roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "| View data risk graphs for alerts | Not supported | Not supported | Not supported | Not supported | Not supported |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The Purview assignment path is Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users > user > Assign admin units.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "On Edit members of the role group, select Choose users or Choose groups. ... If the selected users or groups need to be assigned to administrative units, select the users or groups and select Assign admin units.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[0].api; Open questions",
+      "type": "absence",
+      "claim": "No PowerShell or API operation is documented for assigning administrative units to Purview role group members.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview role group member assign administrative units PowerShell AdministrativeUnits Set-RoleGroup Set-RoleGroupMember' and 'Microsoft Graph beta Purview role group member administrative unit assignment API'; read Add-RoleGroupMember, Set-RoleGroup and Purview permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The Entra user membership path is Entra ID > Roles & admins > Admin units > admin unit > Users > Add member.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-members-add",
+      "quote": "Browse to Entra ID > Roles & admins > Admin units. Select the administrative unit you want to add users, groups, or devices to. Select one of the following: Users; Groups; Devices. Select Add member, Add, or Add device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "POST /v1.0/directory/administrativeUnits/{id}/members/$ref adds an existing member to an administrative unit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/administrativeunit-post-members",
+      "quote": "POST https://graph.microsoft.com/v1.0/directory/administrativeUnits/{id}/members/$ref\nContent-type: application/json\n{\n  \"@odata.id\":\"https://graph.microsoft.com/v1.0/groups/{id}\"\n}",
+      "severity": "minor",
+      "fix": "Add to controls[1].note: 'The request body sets @odata.id to the directory object's URL.' Leave the method and path unchanged."
+    },
+    {
+      "n": 48,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The policy scoping path is Insider Risk Management > Policies > Create policy > Policy template > template > Admin units > Add admin units.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "On the Policy template page, choose a policy category and then select the template for the new policy.",
+      "severity": "blocker",
+      "fix": "Replace controls[2].ui.path and its rendered path with 'Insider Risk Management > Policies > Create policy > Policy template > policy category > template > Admin units > Add admin units'. The omitted policy category is a required wizard choice. Source: https://learn.microsoft.com/purview/insider-risk-management-configure."
+    },
+    {
+      "n": 49,
+      "where": "controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no PowerShell or API for an Insider Risk Management policy's administrative unit selection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Insider Risk Management policy administrative units PowerShell API Set-InsiderRiskPolicy' and '\"Insider Risk\" \"policy\" \"PowerShell\" \"administrative\"'; read configure, permissions, admin-units and policy search excerpts. No operation for policy admin unit selection was returned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[3].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The Insider Risk Management permissions page gives Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users for adding members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Select Settings in the upper-right corner of the page, select Roles and groups, then select Roles groups in the left navigation pane. Select the Insider Risk Management role group, then select Edit. Select Choose users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"Insider Risk Management\" -Member \"<user-UPN>\" adds a user to that role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "The Identity parameter specifies the role group to add a member to. ... The Member parameter specifies who you want to add to the role group. ... User ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The Add-RoleGroupMember reference lists no administrative unit parameter at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'site:learn.microsoft.com/powershell Purview \"AdministrativeUnits\" \"RoleGroup\"'; read the complete Add-RoleGroupMember reference. Its parameters are Identity, Member, BypassSecurityGroupManagerCheck, Confirm, DomainController, WhatIf and CommonParameters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[3].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Adding a new member to the Insider Risk Management role group without an administrative unit assignment gives unrestricted Insider Risk Management permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Members who aren't assigned administrative units are unrestricted administrators and have access to all settings, policies, and user data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: Before rollout",
+      "type": "availability",
+      "claim": "Administrators for this government-cloud feature can build administrative units with users added directly or by dynamic membership rules.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-members-dynamic",
+      "quote": "Global Azure cloud (not available in specialized clouds, such as Azure Government or Microsoft Azure operated by 21Vianet)",
+      "severity": "blocker",
+      "fix": "Replace the bullet with 'Add users directly to administrative units in the Microsoft Entra admin center, not through security or distribution groups, so their alerts reach restricted administrators.' Remove the unqualified recommendation to use dynamic membership rules; the cited dynamic-membership page excludes specialized clouds and also requires P1/P2 coverage for user members."
+    },
+    {
+      "n": 55,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "View my permissions in the policy wizard shows the role groups and administrative units assigned to the administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "To view a summary of the role groups and admin units that you're assigned to, select View my permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Open questions: licence prerequisites",
+      "type": "absence",
+      "claim": "Whether the Entra and Purview licensing prerequisites apply to administrative unit members or only administrators remains unpublished.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-members-add",
+      "quote": "Microsoft Entra ID P1 or P2 license for each administrative unit administrator; Microsoft Entra ID Free licenses for administrative unit members",
+      "severity": "blocker",
+      "fix": "Remove this open question. Microsoft documents Entra licensing for manual unit membership in https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-members-add, dynamic user-member licensing in https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-members-dynamic, and says users benefit from Insider Risk Management by having their activities monitored in https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-insider-risk-management."
+    },
+    {
+      "n": 57,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Purview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Purview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Going forward, restricted administrators see related data only for their assigned administrative units.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-admin-units",
+      "quote": "Going forward, restricted administrators can see this related data for their assigned administrative units only.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T14:19:21.532Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=422503",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/purview-admin-units",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/purview-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-members-add",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/administrativeunit-post-members",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which administrative units an Insider Risk Management role group member is restricted to",
+        "docs": "https://learn.microsoft.com/purview/purview-permissions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Roles and scopes",
+          "Role groups",
+          "Role groups for Microsoft Purview solutions",
+          "role group",
+          "Edit",
+          "Edit members of the role group",
+          "Choose users",
+          "Assign admin units"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users and groups an administrative unit contains",
+        "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-members-add",
+        "reachable": true,
+        "segments": [
+          "Entra ID",
+          "Roles & admins",
+          "Admin units",
+          "admin unit",
+          "Users",
+          "Add member"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users and groups an administrative unit contains",
+        "docs": "https://learn.microsoft.com/graph/api/administrativeunit-post-members",
+        "reachable": true,
+        "token": "/v1.0/directory/administrativeUnits",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which administrative units an Insider Risk Management policy covers",
+        "docs": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+        "reachable": true,
+        "segments": [
+          "Insider Risk Management",
+          "Policies",
+          "Create policy",
+          "Policy template",
+          "template",
+          "Admin units",
+          "Add admin units"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Who belongs to the Insider Risk Management role group (unrestricted unless admin units are assigned)",
+        "docs": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Roles and groups",
+          "Roles groups",
+          "Insider Risk Management",
+          "Edit",
+          "Choose users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Who belongs to the Insider Risk Management role group (unrestricted unless admin units are assigned)",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "reachable": true,
+        "token": "Add-RoleGroupMember",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

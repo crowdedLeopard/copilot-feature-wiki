@@ -58,15 +58,17 @@ changes:
     note: "Correction: Change & support now says Cloud Policy settings apply on restart after the device has retrieved them; removed an unsupported claim about documents users open; extended the control path to the policy name."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 49
+  claims: 51
+  confirmed: 50
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -170,8 +172,8 @@ cost: Low. Learn names no separate licence or meter for the plugin; the cost sho
 impact: Medium. People who work on legal documents in Word desktop notice it first; Learn says the plugin is enabled by default for Microsoft 365 Copilot commercial subscribers.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist tells administrators to check policy changes in the Purview audit log, but the controls table contains only the legal-plugin availability policy. | Found: Check the Microsoft Purview audit log for changes to the policy configuration, if auditing is enabled. | Whether the legal plugin is available in Copilot in Word desktop, per user group | Fix: The After rollout audit-log checklist step has no corresponding controls-table row. Remove that checklist bullet to align the checklist with the existing table; retain the supported audit-support statement in Governance controls and do not add a new row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls: table / consistency: The governance checklist asks administrators to check the Purview audit log, but no audit control appears in the controls table. | Found: Check the Microsoft Purview audit log for changes to the policy configuration, if auditing is enabled. | Whether the legal plugin is available in Copilot in Word desktop, per user group | Fix: Remove the After rollout bullet 'Check the Microsoft Purview audit log for changes to the policy configuration, if auditing is enabled.' Retain the supported audit-support statement in Governance controls; do not add a controls-table row.
 -->

@@ -1,29 +1,38 @@
 # Lint report
 
-Generated 2026-11-29T10:06:17.981Z. 1125 briefings, 53 concepts, 0 quarantined.
-Independent check: 312 verified, 866 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 18 held and not published.
+Generated 2026-11-29T14:49:25.087Z. 1131 briefings, 54 concepts, 0 quarantined.
+Independent check: 314 verified, 871 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 27 held and not published.
 
 ## Errors (0)
 
-## Warnings (26)
+## Warnings (35)
 - _held/agent-365-control-plane-for-agents.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 30, 71, 73, 75)
 - _held/copilot-studio-computer-use-for-web-browsing-on-microsoft-copilot-harness.md: held (parked since 2026-11-16, 6 attempts): 5 blocking findings (claims 28, 48, 64, 66, 73)
 - _held/copilot-studio-mcp-tools-in-agents.md: held (parked since 2026-11-16, 6 attempts): 6 blocking findings (claims 20, 50, 51, 52, 68, 72)
 - _held/dataverse-agent-users-entra-agent-identity.md: held (parked since 2026-11-16, 6 attempts): 2 blocking findings (claims 33, 49)
-- _held/enterprise-data-protection.md: held (failed since 2026-11-29, 1 attempt): 6 blocking findings (claims 30, 34, 52, 53, 55, 73)
+- _held/enterprise-data-protection.md: held (failed since 2026-11-29, 2 attempts): 2 blocking findings (claims 4, 5)
 - _held/facilitator.md: held (parked since 2026-11-22, 4 attempts): 1 blocking finding (claim 14)
 - _held/m365-admin-center-cross-tenant-orchestrated-migration.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 25, 53, 59, 70)
-- _held/m365-apps-cloud-update-simplified-channel-management.md: held (failed since 2026-11-29, 1 attempt): 1 blocking finding (claim 49)
-- _held/m365-copilot-copilot-chat-in-word-excel-powerpoint-onenote-and-outlook-for-dod.md: held (failed since 2026-11-29, 1 attempt): 3 blocking findings (claims 21, 45, 51)
-- _held/m365-copilot-ticket-status-updates-more-frequently-in-servicenow-tickets-copilot-connector.md: held (failed since 2026-11-29, 2 attempts): 2 blocking findings (claims 42, 43)
+- _held/m365-copilot-copilot-search-helps-you-discover-people.md: held (failed since 2026-11-29, 1 attempt): 9 blocking findings (claims 25, 27, 37, 40, 41, 47, 48, 49, 55)
+- _held/m365-copilot-ticket-status-updates-more-frequently-in-servicenow-tickets-copilot-connector.md: held (failed since 2026-11-29, 3 attempts): 1 blocking finding (claim 64)
 - _held/microsoft-copilot-studio-conversational-configuration-of-connectors-in-copilot-studio.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 28, 70)
-- _held/microsoft-purview-data-security-investigations-introducing-new-purge-mitigation-action.md: held (failed since 2026-11-29, 1 attempt): 1 blocking finding (claim 65)
-- _held/microsoft-purview-endpoint-data-loss-prevention-show-customized-message-or-hyperlink-for-m.md: held (failed since 2026-11-29, 1 attempt): 5 major findings
+- _held/microsoft-defender-for-office-365-admins-can-block-external-users-in-microsoft-teams-from.md: held (failed since 2026-11-29, 1 attempt): 2 blocking findings (claims 29, 48); 3 major findings
+- _held/microsoft-defender-for-office-365-agentic-ai-phish-submission-analysis-and-response.md: held (failed since 2026-11-29, 1 attempt): 2 blocking findings (claims 50, 51)
+- _held/microsoft-edge-v-151-passkey-sync-for-enterprise-users.md: held (failed since 2026-11-29, 1 attempt): 3 blocking findings (claims 30, 34, 55)
+- _held/microsoft-purview-compliance-portal-ediscovery-generate-keyword-query-language-from-natura.md: held (failed since 2026-11-29, 1 attempt): 6 blocking findings (claims 16, 21, 48, 51, 66, 70)
+- _held/microsoft-purview-compliance-portal-insider-risk-management-adaptive-scopes.md: held (failed since 2026-11-29, 1 attempt): 1 blocking finding (claim 57)
+- _held/microsoft-purview-compliance-portal-insider-risk-management-administrative-units-support.md: held (failed since 2026-11-29, 1 attempt): 5 blocking findings (claims 10, 13, 48, 54, 56)
+- _held/microsoft-purview-data-security-investigations-introducing-new-purge-mitigation-action.md: held (failed since 2026-11-29, 2 attempts): 1 blocking finding (claim 46)
+- _held/microsoft-purview-endpoint-data-loss-prevention-show-customized-message-or-hyperlink-for-m.md: held (failed since 2026-11-29, 2 attempts): 1 blocking finding (claim 36)
+- _held/microsoft-purview-information-protection-email-attachment-preview-in-activity-explorer.md: held (failed since 2026-11-29, 1 attempt): 1 blocking finding (claim 39)
 - _held/microsoft-purview-integration-with-entra-gsa-internet-access-to-enable-sensitive-file-filt.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 68, 73)
-- _held/microsoft-teams-facilitator-can-help-manage-tasks-and-create-documents.md: held (failed since 2026-11-29, 1 attempt): 3 blocking findings (claims 40, 54, 66)
+- _held/microsoft-teams-copilot-chat-for-chats-channels-calls-and-meetings-in-gcc-gcc-high-and-dod.md: held (failed since 2026-11-29, 1 attempt): 2 blocking findings (claims 10, 45)
+- _held/microsoft-teams-copilot-in-teams-meetings-responses-can-be-exported-to-word-and-excel.md: held (failed since 2026-11-29, 1 attempt): 2 blocking findings (claims 33, 44)
+- _held/microsoft-teams-voice-tethering.md: held (failed since 2026-11-29, 1 attempt): 1 blocking finding (claim 31)
+- _held/outlook-emails-marked-with-external-to-be-supported-as-rules-conditions.md: held (failed since 2026-11-29, 1 attempt): 3 blocking findings (claims 15, 16, 31)
 - _held/power-apps-manage-model-driven-app-ai-features-from-consolidated-settings.md: held (parked since 2026-11-18, 6 attempts): 8 blocking findings (claims 24, 26, 27, 28, 29, 80, 81, 82)
 - _held/retention.md: held (parked since 2026-11-18, 4 attempts): 4 blocking findings (claims 71, 73, 77, 115)
-- _held/user-profiles.md: held (failed since 2026-11-29, 2 attempts): 1 blocking finding (claim 76)
+- _held/sharepoint-admin-policy-for-expiring-people-in-your-organization-links.md: held (failed since 2026-11-29, 1 attempt): 1 blocking finding (claim 57)
 - features/m365-copilot-copilot-in-sharepoint.md: status drift. Briefing says cancelled, roadmap says launched (queued for refresh)
 - concepts/app-management.md: body link to missing concepts/facilitator
 - concepts/backup-and-recovery.md: body link to missing concepts/retention
@@ -33,7 +42,7 @@ Independent check: 312 verified, 866 verified with gaps, 0 awaiting correction (
 - concepts/meeting-transcripts.md: body link to missing concepts/retention
 - concepts/sensitivity-labels.md: body link to missing concepts/retention
 
-## Info (1032)
+## Info (1034)
 - features/access-rounded-corners-on-access-form-controls.md: control "Administrator switch for rounded corners on Access form controls" has neither an admin UI nor an API documented
 - features/access-rounded-corners-on-access-form-controls.md: low confidence, roadmap text only
 - features/access-zooming-for-continuous-forms-and-multiple-items-forms.md: control "Administrator switch or policy for zoom in Access continuous and pop-up forms" has neither an admin UI nor an API documented
@@ -98,7 +107,7 @@ Independent check: 312 verified, 866 verified with gaps, 0 awaiting correction (
 - features/m365-copilot-copilot-extensibility-simplified-people-resolution-for-custom-copilot-connect.md: control "Admin switch for people resolution in custom connectors" has neither an admin UI nor an API documented
 - features/m365-copilot-copilot-extensibility-users-will-be-able-to-upload-files-stored-locally-or-in.md: control "An upload-specific tenant-wide switch for the planned custom engine agent capability" has neither an admin UI nor an API documented
 - features/m365-copilot-copilot-in-forms-us-government-clouds.md: control "Whether Copilot in Forms is available to users in the tenant" has neither an admin UI nor an API documented
-- features/m365-copilot-copilot-in-sharepoint.md: last checked 10 days ago (re-check due)
+- features/m365-copilot-copilot-in-sharepoint.md: last checked 11 days ago (re-check due)
 - features/m365-copilot-copilot-people-connectors-introduces-people-data-ingestions-with-differentiat.md: control "Scoping imported people data to specific individuals and groups" has neither an admin UI nor an API documented
 - features/m365-copilot-copilot-prompt-gallery-company-wide-prompt-publishing.md: control "Showing organisation prompts to only some users or groups" has neither an admin UI nor an API documented
 - features/m365-copilot-copilot-response-personalization-memory-citations.md: control "Separate switch for memory citations" has neither an admin UI nor an API documented
@@ -139,8 +148,10 @@ Independent check: 312 verified, 866 verified with gaps, 0 awaiting correction (
 - features/m365-copilot-now-smarter-with-visuals-copilot-chat-leverages-embedded-images-for-richer-mo.md: control "Whether Copilot Chat reads images embedded in Word, PowerPoint and PDF files" has neither an admin UI nor an API documented
 - features/m365-copilot-now-smarter-with-visuals-declarative-agents-leverage-embedded-images-for-rich.md: control "Whether declarative agents read images embedded in Word, PowerPoint and PDF files" has neither an admin UI nor an API documented
 - features/m365-copilot-power-bi-reports-as-references-in-copilot-notebooks.md: control "Whether users can add Power BI reports as Notebook references" has neither an admin UI nor an API documented
+- features/m365-copilot-press-and-hold-win-c-or-copilot-key-to-activate-voice-on-the-m365-copilot-app.md: control "Feature-specific admin switch for Copilot voice chat, including press and hold of Win + C or the Copilot key" has neither an admin UI nor an API documented
 - features/m365-copilot-realtime-voice-interactions-in-word-and-powerpoint.md: control "A feature-specific switch for voice in Word and PowerPoint" has neither an admin UI nor an API documented
 - features/m365-copilot-reference-a-teams-meeting-or-chat-when-creating-a-presentation-with-ag-555884.md: control "A setting that turns off referencing Teams meetings or chats in Agent Mode in PowerPoint" has neither an admin UI nor an API documented
+- features/m365-copilot-reference-an-email-with-work-iq-when-using-edit-with-copilot-in-powerpoint-to.md: control "Tenant switch for referencing an email in Copilot in PowerPoint" has neither an admin UI nor an API documented
 - features/m365-copilot-reference-files-saved-in-sharepoint-libraries-and-onedrive-folders-when-creat.md: control "Whether this file-reference capability is available to users" has neither an admin UI nor an API documented
 - features/m365-copilot-reference-webpages-when-creating-a-presentation-with-agent-mode-in-pow-555893.md: control "Switch for referencing webpages in PowerPoint Agent Mode on Mac" has neither an admin UI nor an API documented
 - features/m365-copilot-reference-webpages-when-creating-a-presentation-with-agent-mode-in-pow-555896.md: control "A switch for referencing webpages in PowerPoint Agent Mode alone" has neither an admin UI nor an API documented
@@ -574,6 +585,7 @@ Independent check: 312 verified, 866 verified with gaps, 0 awaiting correction (
 - features/sharepoint-cross-post-sharepoint-news-to-engage.md: control "Tenant-wide switch for SharePoint News to Engage cross-posting" has neither an admin UI nor an API documented
 - features/sharepoint-dark-mode-support-in-sharepoint-admin-center.md: control "Tenant-wide switch for dark mode in the SharePoint admin center" has neither an admin UI nor an API documented
 - features/sharepoint-dark-mode-support-in-sharepoint-admin-center.md: low confidence, roadmap text only
+- features/sharepoint-enterprise-store-plugins-in-copilot-in-sharepoint.md: control "Switch for plugins in Copilot in SharePoint only" has neither an admin UI nor an API documented
 - features/sharepoint-esignature-for-m365-recipient-groups.md: control "A separate switch for recipient groups" has neither an admin UI nor an API documented
 - features/sharepoint-governance-reviews-dashboard-for-site-owners.md: control "Whether the Governance Reviews Dashboard is available to site owners" has neither an admin UI nor an API documented
 - features/sharepoint-lists-as-a-knowledge-source-for-agents-in-sharepoint-and-onedrive.md: control "A switch that turns Microsoft Lists on or off as an agent knowledge source" has neither an admin UI nor an API documented
@@ -590,7 +602,6 @@ Independent check: 312 verified, 866 verified with gaps, 0 awaiting correction (
 - features/visio-desktop-model-context-protocol-mcp-server.md: control "Whether the Visio Desktop MCP server is available" has neither an admin UI nor an API documented
 - features/visio-desktop-model-context-protocol-mcp-server.md: low confidence, roadmap text only
 - features/viva-engage-my-team-audiences-and-flexible-targeting-for-leader-communications.md: control "Tenant-wide switch for My Team and publish-time targeting" has neither an admin UI nor an API documented
-- features/word-legal-plugin.md: last checked 7 days ago (re-check due)
 - features/work-iq-a2a-and-mcp-elicitation.md: control "Whether tasks may request missing information or authorisation, and from which agents" has neither an admin UI nor an API documented
 - features/work-iq-a2a-and-mcp-long-running-tasks.md: control "Tenant switch for Work IQ A2A and MCP long-running tasks" has neither an admin UI nor an API documented
 - features/work-iq-dynamic-skills.md: control "Setting specific to dynamic skill selection" has neither an admin UI nor an API documented
@@ -644,8 +655,7 @@ Independent check: 312 verified, 866 verified with gaps, 0 awaiting correction (
 - features/m365-admin-center-organizational-messages-now-supports-action-segments.md: orphan (no inbound related links)
 - features/m365-admin-center-unified-google-workspace-migration.md: orphan (no inbound related links)
 - features/m365-app-microsoft-places-support-to-gcc-high.md: orphan (no inbound related links)
-- features/m365-apps-cloud-update-enhanced-rollout-waves.md: orphan (no inbound related links)
-- features/m365-apps-cloud-update-extended-rollback-support-for-monthly-enterprise-channel.md: orphan (no inbound related links)
+- features/m365-apps-cloud-update-simplified-channel-management.md: orphan (no inbound related links)
 - features/m365-change-meeting-organizer-via-powershell-cmdlet-in-exchange-online.md: orphan (no inbound related links)
 - features/m365-copilot-admins-can-create-and-deploy-custom-model-context-protocol-mcp-connectors-acr.md: orphan (no inbound related links)
 - features/m365-copilot-ask-copilot-about-highlighted-response-content.md: orphan (no inbound related links)
@@ -654,7 +664,7 @@ Independent check: 312 verified, 866 verified with gaps, 0 awaiting correction (
 - features/m365-copilot-copilot-can-edit-your-document-in-powerpoint-557177.md: orphan (no inbound related links)
 - features/m365-copilot-copilot-can-edit-your-document-in-powerpoint-557276.md: orphan (no inbound related links)
 - features/m365-copilot-copilot-chat-apply-your-brand-kit-and-style-to-visual-creations-506755.md: orphan (no inbound related links)
-- features/m365-copilot-copilot-chat-in-word-excel-powerpoint-and-onenote-for-gcc-m.md: orphan (no inbound related links)
+- features/m365-copilot-copilot-chat-in-word-excel-powerpoint-onenote-and-outlook-for-dod.md: orphan (no inbound related links)
 - features/m365-copilot-copilot-chats-conversations.md: orphan (no inbound related links)
 - features/m365-copilot-copilot-code.md: orphan (no inbound related links)
 - features/m365-copilot-copilot-connectors-are-available-for-u-s-department-of-defense-environment.md: orphan (no inbound related links)
@@ -701,10 +711,11 @@ Independent check: 312 verified, 866 verified with gaps, 0 awaiting correction (
 - features/m365-copilot-new-rich-answer-cards.md: orphan (no inbound related links)
 - features/m365-copilot-people-skills-expanded-ai-inferencing-for-e3-e5-users.md: orphan (no inbound related links)
 - features/m365-copilot-power-bi-reports-as-references-in-copilot-notebooks.md: orphan (no inbound related links)
+- features/m365-copilot-press-and-hold-win-c-or-copilot-key-to-activate-voice-on-the-m365-copilot-app.md: orphan (no inbound related links)
+- features/m365-copilot-reference-an-email-with-work-iq-when-using-edit-with-copilot-in-powerpoint-to.md: orphan (no inbound related links)
 - features/m365-copilot-reference-the-content-of-a-powerpoint-file-when-creating-a-presentatio-555887.md: orphan (no inbound related links)
 - features/m365-copilot-reference-webpages-when-creating-a-presentation-with-agent-mode-in-pow-555893.md: orphan (no inbound related links)
 - features/m365-copilot-researcher-output-formats.md: orphan (no inbound related links)
-- features/m365-copilot-say-hey-copilot-to-activate-voice-conversations-with-the-m365-copilot-app-on.md: orphan (no inbound related links)
 - features/m365-copilot-scheduling-with-copilot-532735.md: orphan (no inbound related links)
 - features/m365-copilot-share-agents-to-teams.md: orphan (no inbound related links)
 - features/m365-copilot-sharepoint-list-agent.md: orphan (no inbound related links)
@@ -901,6 +912,7 @@ Independent check: 312 verified, 866 verified with gaps, 0 awaiting correction (
 - features/microsoft-teams-expand-presenter-visibility-in-manage-what-attendees-see-for-teams-events.md: orphan (no inbound related links)
 - features/microsoft-teams-explicit-recording-and-transcription-consent-for-pstn-participants-now-ava.md: orphan (no inbound related links)
 - features/microsoft-teams-external-bot-detection-and-activity-reports-in-admin-center.md: orphan (no inbound related links)
+- features/microsoft-teams-facilitator-can-help-manage-tasks-and-create-documents.md: orphan (no inbound related links)
 - features/microsoft-teams-facilitator-can-join-channel-meetings.md: orphan (no inbound related links)
 - features/microsoft-teams-facilitator-follow-up-mode.md: orphan (no inbound related links)
 - features/microsoft-teams-front-of-room-view-control-for-town-hall-in-teams-rooms-on-android.md: orphan (no inbound related links)
@@ -937,7 +949,6 @@ Independent check: 312 verified, 866 verified with gaps, 0 awaiting correction (
 - features/microsoft-teams-teams-phone-user-multi-line.md: orphan (no inbound related links)
 - features/microsoft-teams-teams-shared-display-mode-and-peripheral-detection-available-for-dod-envir.md: orphan (no inbound related links)
 - features/microsoft-teams-temporarily-pause-all-notifications.md: orphan (no inbound related links)
-- features/microsoft-teams-turn-meeting-discussions-into-powerpoint-presentations-with-facilitator.md: orphan (no inbound related links)
 - features/microsoft-teams-unified-agent-and-app-installation-management-across-m365-and-teams-admin.md: orphan (no inbound related links)
 - features/microsoft-teams-updated-header-and-dashboard-for-chats-and-channels-on-mobile.md: orphan (no inbound related links)
 - features/microsoft-teams-upgraded-call-history-in-teams-calls-app.md: orphan (no inbound related links)
@@ -1034,6 +1045,7 @@ Independent check: 312 verified, 866 verified with gaps, 0 awaiting correction (
 - features/sharepoint-authoritative-sites.md: orphan (no inbound related links)
 - features/sharepoint-chat-one-on-one-with-sharepoint-agents-in-teams.md: orphan (no inbound related links)
 - features/sharepoint-dark-mode-support-in-sharepoint-admin-center.md: orphan (no inbound related links)
+- features/sharepoint-enterprise-store-plugins-in-copilot-in-sharepoint.md: orphan (no inbound related links)
 - features/sharepoint-esignature-for-m365-recipient-groups.md: orphan (no inbound related links)
 - features/sharepoint-governance-reviews-dashboard-for-site-owners.md: orphan (no inbound related links)
 - features/sharepoint-modifications-in-the-embedded-container-type-creation-cmdlets-in-powershell.md: orphan (no inbound related links)
@@ -1042,7 +1054,6 @@ Independent check: 312 verified, 866 verified with gaps, 0 awaiting correction (
 - features/sharepoint-page-agent.md: orphan (no inbound related links)
 - features/sharepoint-power-automate-trigger-and-action-for-forms-in-sharepoint.md: orphan (no inbound related links)
 - features/sharepoint-powershell-support-for-brand-fonts-deletion.md: orphan (no inbound related links)
-- features/sharepoint-site-skills-in-copilot-in-sharepoint.md: orphan (no inbound related links)
 - features/sharepoint-viva-connections-multi-home-site-management-moving-to-sharepoint-admin-center.md: orphan (no inbound related links)
 - features/universal-print-audit-logging.md: orphan (no inbound related links)
 - features/visio-desktop-model-context-protocol-mcp-server.md: orphan (no inbound related links)

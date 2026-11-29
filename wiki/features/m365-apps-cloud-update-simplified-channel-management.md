@@ -75,7 +75,7 @@ controls:
       path: "Cloud Update > profile > Settings > Rollout configuration > Update deadline"
       docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline"
     api: null
-    note: "Default 3 days, settable from 0 to 14 days. Depending on the profile, the setting is under Deadline instead of Rollout configuration."
+    note: "Default 3 days, settable from 0 to 14 days; for the Monthly Enterprise profile, wave delays plus the deadline cannot exceed 25 days. Depending on the profile, it is under Deadline instead of Rollout configuration."
 confidence: "high"
 created: "2026-11-29"
 updated: "2026-11-29"
@@ -85,19 +85,23 @@ changes:
     note: "New briefing: device selection criteria for cloud update profiles, channel moves by group assignment, and removal of Switch device update channel."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 76 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected: the update deadline note now gives the 25-day Monthly Enterprise limit on wave delays plus deadline; narrowed the data exposure line; removed three checklist steps that had no matching control row."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 71
-  unconfirmed: 1
-  contradicted: 4
-  attempts: 1
-  hash: "d98c20825a00e64daead4c18e57c8ff9"
+  claims: 75
+  confirmed: 75
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "713840298bcd7338d0232ee2e2e5c49e"
 ---
 
 ## What's changing
@@ -119,7 +123,7 @@ In tenants that already used cloud update, the change arrived without an admin d
 ## Risk assessment
 
 **Data exposure**
-- No change: the feature assigns devices to update profiles and reads nothing new.
+- The feature assigns devices to update profiles.
 
 **Security & identity**
 - Assigned Microsoft Entra groups take the highest priority in conflict resolution, so the owners of those groups decide which channel a device lands on. Microsoft's prepare page advises confirming who has permission to maintain group membership.
@@ -153,8 +157,7 @@ In tenants that already used cloud update, the change arrived without an admin d
 ## Governance guidance
 
 ### Before rollout
-- Review channel distribution in Inventory before assigning built-in channel groups, so you know how many devices each group will onboard or move.
-- Decide which Microsoft Entra groups will be assigned to each profile, and restrict who can change their membership, since membership now sets the update channel.
+- Decide which Microsoft Entra groups will be assigned to each profile, since membership now sets the update channel.
 - Add devices that must stay outside cloud update, such as non-persistent virtual machines, to an exclude group under Cloud Update > Settings > Exclude groups.
 
 ### At rollout
@@ -164,7 +167,6 @@ In tenants that already used cloud update, the change arrived without an admin d
 - Replace any runbook step that used Switch device update channel in Inventory with an assignment on the destination profile.
 
 ### After rollout
-- Track channel moves from each profile's Devices tab and investigate devices that stay on the old channel.
 - Check that offboarded devices are picked up by the next update management source you expect.
 
 ## Governance controls
@@ -176,7 +178,7 @@ In tenants that already used cloud update, the change arrived without an admin d
 <tbody>
 <tr><td data-label="Control"><strong>Which devices a cloud update profile manages, and so which update channel they are moved to</strong><br><small>Group</small><br><small class="controls__note">Add Microsoft Entra groups with + Add groups or built-in channel groups with + Add channels. Membership is evaluated at least once per day.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Cloud Update › profile › Settings › Device selection criteria <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-profiles-channels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users or devices cloud update never manages, across all profiles</strong><br><small>Tenant</small><br><small class="controls__note">Exclude groups take the highest priority and need Microsoft Entra groups; excluded devices appear as excluded in Inventory within 24 hours.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Cloud Update › Settings › Exclude groups › Exclude specific groups of devices and/or users <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-exclusions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>How long users can postpone an update on a profile, and so how soon a channel move completes</strong><br><small class="controls__note">Default 3 days, settable from 0 to 14 days. Depending on the profile, the setting is under Deadline instead of Rollout configuration.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Cloud Update › profile › Settings › Rollout configuration › Update deadline <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>How long users can postpone an update on a profile, and so how soon a channel move completes</strong><br><small class="controls__note">Default 3 days, settable from 0 to 14 days; for the Monthly Enterprise profile, wave delays plus the deadline cannot exceed 25 days. Depending on the profile, it is under Deadline instead of Rollout configuration.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Cloud Update › profile › Settings › Rollout configuration › Update deadline <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -195,16 +197,9 @@ cost: Low. Cloud update needs one of the subscription plans Microsoft lists (Mic
 impact: Low. Office Apps Administrators see the new Device selection criteria page; users notice when an assignment moves their device to another update channel.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].note; Governance controls table / behaviour: The update deadline is settable from 0 to 14 days without a stated restriction from existing rollout-wave delays. | Found: For the Monthly Enterprise profile, the combined total for rollout wave delays and the update deadline can't exceed 25 days. | Fix: Replace 'Default 3 days, settable from 0 to 14 days' in controls[2].note and the rendered table with 'Default 3 days, settable from 0 to 14 days; for the Monthly Enterprise profile, the combined total of rollout-wave delays and the update deadline cannot exceed 25 days.' Retain the existing navigation qualification. Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The feature reads nothing new. | Found: Searched: Microsoft 365 Apps cloud update device selection criteria data collection audit logging; cloud update reads data selection. Opened profiles-channels, enhancements, cloud-update and cloud-update-purview; none states that this change reads no new data. | Fix: Replace 'No change: the feature assigns devices to update profiles and reads nothing new' with 'The feature assigns devices to update profiles.' The sources establish assignment behaviour, not unchanged data collection.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Profile assignment is reached in Microsoft 365 Apps admin center through Cloud Update > profile > Settings > Device selection criteria. | Found: In the left navigation, expand Cloud Update, and then select the profile that you want to manage. On the profile page, select the Settings tab. Select Device selection criteria. | Fix: The path reaches the correct settings page but stops before adding an assignment. Extend it to 'Cloud Update > profile > Settings > Device selection criteria > + Add groups' for Microsoft Entra groups, or end with '+ Add channels' for built-in channel groups, as documented at https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-profiles-channels. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-profiles-channels
-- [supported, minor] controls[2].ui; controls[2].note; Governance controls table / admin-path: Update deadline is reached through Cloud Update > profile > Settings > Rollout configuration, with Deadline used instead depending on the profile. | Found: On the profile page, select the Settings tab. Select Deadline or Rollout configuration, depending on the profile. Adjust the Update deadline slider to the value that you want, and then select Save. | Fix: Make the path match the existing note: 'Cloud Update > profile > Settings > Deadline or Rollout configuration (depending on the profile) > Update deadline'. The cited page documents both alternatives. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline
-- [supported, minor] Open questions: Device selection criteria audit logging / absence: Neither the profile assignment page nor the enhancements page says whether Device selection criteria changes are recorded in a searchable audit log. | Found: Searched: cloud update Device selection criteria audit; Office 365 Management Activity API cloud update profile configuration schema device selection criteria groups. Opened profiles-channels, enhancements and cloud-update-purview; read schema excerpt. No criteria-specific audit property is listed. | Fix: Narrow the question and cite the published auditing documentation: 'Cloud update documents searchable audit records for profile configuration changes when auditing is enabled, but its published profile schema does not name Device selection criteria or its assigned groups. What assignment details are included in these records?' Cite https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview and https://learn.microsoft.com/office/office-365-management-api/office-365-management-activity-api-schema#cloud-update-profile-configuration-schema. Do not assert that this particular setting has no audit event.
-- [contradicted, minor] Governance guidance: Before rollout, Inventory review / consistency: The checklist asks administrators to review Inventory channel distribution, but there is no Inventory monitoring row in the controls table. | Found: Review channel distribution in Inventory before assigning built-in channel groups ... Controls rows: profile device selection criteria; exclude groups; update deadline. | Fix: The Before rollout Inventory channel-distribution check has no corresponding controls row. Leave the table unchanged; remove this checklist bullet to resolve the checklist/table mismatch without adding an unverified row.
-- [contradicted, minor] Governance guidance: Before rollout, group membership permissions / consistency: The checklist asks administrators to restrict group-membership permissions, but there is no group-permissions row in the controls table. | Found: Decide which Microsoft Entra groups will be assigned to each profile, and restrict who can change their membership ... Controls rows: profile device selection criteria; exclude groups; update deadline. | Fix: The instruction to restrict Microsoft Entra group-membership permissions has no corresponding controls row. Remove 'and restrict who can change their membership' from that checklist bullet; retain the existing discussion of group ownership elsewhere. Do not add a control row.
-- [contradicted, minor] Governance guidance: After rollout, Devices tab / consistency: The checklist asks administrators to monitor each profile's Devices tab, but there is no corresponding monitoring row in the controls table. | Found: Track channel moves from each profile's Devices tab and investigate devices that stay on the old channel. Controls rows: profile device selection criteria; exclude groups; update deadline. | Fix: The After rollout Devices-tab monitoring step has no corresponding controls row. Leave the table unchanged; remove this checklist bullet to resolve the checklist/table mismatch without adding an unverified row.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Profile assignment is reached in Microsoft 365 Apps admin center through Cloud Update > profile > Settings > Device selection criteria. | Found: In the left navigation, expand Cloud Update, and then select the profile that you want to manage. On the profile page, select the Settings tab. Select Device selection criteria. Select + Add groups ... or select + Add channels | Fix: The path reaches the correct settings page but stops before adding an assignment. Extend it to 'Cloud Update > profile > Settings > Device selection criteria > + Add groups' for Microsoft Entra groups, or '+ Add channels' for built-in channel groups, as documented at https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-profiles-channels. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-profiles-channels
+- [supported, minor] Open questions: audit / absence: The profile assignment and enhancements pages do not say whether Device selection criteria changes are recorded in a searchable audit log. | Found: Searched: cloud update Device selection criteria audit log; Office 365 Management Activity API cloud update profile configuration schema device selection criteria groups assignments. Read both cited pages and cloud-update-purview; the profile audit schema has no assignment criteria field. | Fix: Replace the audit question with 'Which details of Device selection criteria changes appear in cloud update profile audit records? Microsoft documents searchable profile configuration audit records, but the published profile schema does not name assignment criteria.' Cite https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview and https://learn.microsoft.com/office/office-365-management-api/office-365-management-activity-api-schema#cloud-update-profile-configuration-schema.
 -->

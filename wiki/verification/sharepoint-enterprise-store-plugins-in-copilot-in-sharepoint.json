@@ -1,0 +1,838 @@
+{
+  "slug": "sharepoint-enterprise-store-plugins-in-copilot-in-sharepoint",
+  "roadmapId": 567669,
+  "title": "SharePoint: enterprise store plugins in Copilot in SharePoint",
+  "status": "verified-with-gaps",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 61,
+    "confirmed": 60,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 0,
+    "minor": 7
+  },
+  "summary": "The roadmap facts, licensing prerequisites and control routes are supported. The briefing needs clearer preview and MCP governance qualifications, and should acknowledge Microsoft's conflicting guidance about discovery of blocked publisher categories.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: title, roadmapId, products",
+      "type": "record",
+      "claim": "Roadmap item 567669 concerns SharePoint enterprise store plugins in Copilot in SharePoint.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 567669, \"title\": \"SharePoint: Enterprise store plugins in Copilot in SharePoint\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The general availability target is December CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is August CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"August CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Plugins can bundle skills, MCP servers and other capabilities that extend what Copilot can do.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "A plugin can bundle skills, MCP servers, and other capabilities that extend what Copilot can do.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Why it matters; Scope; rationale: risk and impact",
+      "type": "record",
+      "claim": "Microsoft plans for plugins made available to the organisation, installed tenant-wide or added by users, to work directly in Copilot in SharePoint under Microsoft 365 admin governance.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Any plugin made available to your organization, whether installed tenant-wide by an admin or added by you, works directly in Copilot in SharePoint, all governed by your M365 admin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap gives a company-wide accessibility plugin published once and used across agentic products as its example.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "your organization can publish a company-wide accessibility plugin once and have it work consistently across all agentic products, including Copilot in SharePoint",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe enterprise store plugins in Copilot in SharePoint.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot in SharePoint\" \"plugins\" enterprise store content MCP. Opened SharePoint get-started, plugins/overview and plugin management; results describe other hosts or general plugins, not this integration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "Administrators install plugin packages in Microsoft 365 admin center under Agents > Tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Select Agents > Tools. From the list, select the plugin or skill that you want to install, and then select Install.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Individual plugin availability is managed at Microsoft 365 admin center > Agents > Tools > Plugins > plugin > Users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Select Agents > Tools > Plugins. Select the plugin that you want to manage. Open Users, and then choose one of the following availability options:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /beta/copilot/admin/catalog/packages/{id} changes package user availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+      "quote": "PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}\nAPIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": "minor",
+      "fix": "Add to controls[0].note and its rendered table note: 'Preview API; subject to change and not supported for production applications.' The cited update reference states this qualification."
+    },
+    {
+      "n": 15,
+      "where": "controls[0].note; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Plugin availability options are All users, No users, and Specific users and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "All users: Make the plugin available to everyone in the organization. No users: Make the plugin unavailable to all users. Specific users and groups: Make the plugin available only to selected users or groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The availability update uses availableTo and allowedUsersAndGroups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+      "quote": "allowedUsersAndGroups | Users/groups for whom the package is available.\navailableTo | Enum value specifying which users or groups within the tenant can access this package. Required if updating allowedUsersAndGroups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Organisation-wide plugin blocking is at Microsoft 365 admin center > Agents > Tools > Plugins > plugin > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Select Agents > Tools > Plugins. From the list, select the plugin or skill that you want to block. Select Block, and then select Block again to confirm.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks a plugin package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block\nAPIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": "minor",
+      "fix": "Add to controls[1].note and its rendered table note: 'Preview API; subject to change and not supported for production applications.' The cited block reference states this qualification."
+    },
+    {
+      "n": 19,
+      "where": "controls[1].governs and note; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Blocking a plugin package prevents organisation-wide access to the plugin and its included or dependent agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "You can block a plugin or skill package across your entire organization ... Blocking a plugin prevents users from accessing the plugin and any agents that depend on it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Shared MCP servers and connectors can remain available to other plugins after package blocking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Shared MCP servers and connectors can remain available to other plugins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Restricted Content Discovery is configured at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "In the SharePoint admin center, expand Sites and select Active sites. Select the site you want to configure. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Open PowerShell as an administrator and run the following command:\nSet-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[2].governs and note; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery prevents Copilot in SharePoint and AI actions from appearing on the site regardless of other availability settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "If it's enabled on a site, Copilot in SharePoint and AI actions don't appear on that site. This rule applies regardless of your other availability settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[3]; Why it matters; Risk assessment: Change & support",
+      "type": "absence",
+      "claim": "No UI or API switch specifically enables or blocks plugins in Copilot in SharePoint without affecting other Copilot experiences, as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot in SharePoint\" plugins availability disable SharePoint only Set-SPOTenant Graph package host settings; \"copilot\" \"packages\" \"SharePoint\" host specific availability plugin. Read SharePoint get-started, plugin management, package overview/update; no host-specific switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: defaultState; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The change reaches users of already available plugins without a new administrator enablement decision, warranting defaultState on.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Any plugin made available to your organization, whether installed tenant-wide by an admin or added by you, works directly in Copilot in SharePoint, all governed by your M365 admin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Copilot in SharePoint has a mixed licensing model combining included capabilities and credit consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Copilot in SharePoint uses a hybrid business model. Everyday individual productivity is included with the Microsoft 365 Copilot license. Advanced work requires usage-based billing and consumes Copilot Credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Copilot in SharePoint users need an active Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Users must have an active Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Everyday individual productivity in Copilot in SharePoint is included with the Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Everyday individual productivity is included with the Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "cost",
+      "claim": "Advanced work in Copilot in SharePoint requires usage-based billing and consumes Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Advanced work requires usage-based billing and consumes Copilot Credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published whether running these plugins counts as everyday or advanced work in Copilot in SharePoint.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot in SharePoint\" \"plugins\" license credit rate advanced work. Opened SharePoint get-started and plugins/cost-considerations; neither assigns enterprise store plugin execution to an included or advanced capability category.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; controls[0].note; controls[1].note; Cost and licensing",
+      "type": "licensing",
+      "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Microsoft's Copilot in SharePoint getting-started page gives September 30, 2026 as the start of general availability rollout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Copilot in SharePoint is currently in public preview. General availability begins rolling out on September 30, 2026. Capabilities might appear in your tenant after that date as the rollout progresses.",
+      "severity": "minor",
+      "fix": "Replace the final sentence of What's changing with: 'The Copilot in SharePoint getting-started page still calls the product public preview, while giving September 30, 2026 as the start of general availability rollout and warning that capabilities can appear later as rollout progresses.' Keep its existing link."
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Data processed by non-Microsoft services is not subject to Microsoft agreements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+      "quote": "Data processed by non-Microsoft services isn't subject to Microsoft agreements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters; Governance controls: User access",
+      "type": "admin-path",
+      "claim": "Organisation-wide user access to agents and plugins is configured at Microsoft 365 admin center > Agents > Settings > User access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+      "quote": "Select Agents > Settings > User access to manage your organization's agents and plugins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters; Governance controls: User access",
+      "type": "default",
+      "claim": "User access defaults to All users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+      "quote": "All users - This option is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters; Governance controls: User access",
+      "type": "behaviour",
+      "claim": "All users access remains subject to existing app policies and user assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+      "quote": "It means that all users in the organization can access agents and plugins, subject to the existing app policies and user assignments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described which SharePoint content Copilot in SharePoint passes to enterprise store plugins or their MCP servers.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot in SharePoint\" \"plugin\" \"content\" \"MCP\" data passed. Opened SharePoint get-started and plugins/overview; search passages describe declarative-agent data flow and other integrations, not this host's content handoff.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Package approval or blocking does not grant or revoke connected-service permissions or credentials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Don't treat package approval or blocking as granting or revoking connected-service permissions or credentials.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Users might need sign-in, consent or service connection setup after installation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Users might still need to sign in, grant consent, or configure a service connection after installation, depending on the component and product.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Microsoft Entra is the administration surface for application permissions and tenant-wide consent required by plugin services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/govern-plugins",
+      "quote": "Microsoft Entra admin center: Application permissions and tenant-wide consent when required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Reviewing and approving MCP registrations requires tenant-wide consent capability, and AI Administrator and Global Administrator meet the requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "You must be able to grant tenant-wide consent. Two roles meet both requirements: AI Administrator. Global Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Administrators can allow or block individual tools, including write or delete tools, within supported MCP servers registered on Agent 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Tool-level granular control lets you allow or block individual tools within a supported MCP server registered on Agent 365 ... tools that write, delete, or process payments",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "availability",
+      "claim": "Tool-level granular control is rolling out and supports only specific MCP server types.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Tool-level granular control is rolling out to tenants and supports only specific types of MCP servers registered on Agent 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls: Plugins and MCP servers are governed separately",
+      "type": "behaviour",
+      "claim": "Blocking an MCP server disables its tools and can affect dependent plugins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Blocking an MCP server disables all the tools it exposes. ... Effects on dependent plugins and linked connectors depend on the applicable management route. Don't assume the policy applies across all products or connected components.",
+      "severity": "minor",
+      "fix": "Add after the MCP-blocking sentence: 'This blocks governed Agent 365 and Microsoft 365 admin center consumption, not direct access to the underlying API or service outside that boundary.' Add after the tool-level-control sentence in Risk assessment: 'The Agent 365 Tooling Gateway enforces these policies for supported tools and experiences that use the gateway.' Both qualifications are in the cited plugin management page."
+    },
+    {
+      "n": 45,
+      "where": "controls[0].governs; controls[3].note; Why it matters; Scope; rationale: risk",
+      "type": "applicability",
+      "claim": "Plugin package availability governs discovery and use in Copilot experiences rather than a separate SharePoint-only assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Plugin availability controls govern who can discover and use plugin packages in Copilot experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Meter",
+      "type": "admin-path",
+      "claim": "A spending policy for Advanced work in SharePoint is added under Copilot > Cost management > Add spending policy, selecting Advanced work in SharePoint under Agents and services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Under Access scope, choose whether the policy applies to all users or to specific security groups. Under Agents and services, select Advanced work in SharePoint.",
+      "severity": "minor",
+      "fix": "Insert before the Agents and services selection: 'Under Access scope, choose all users or specific security groups.' The omitted audience-selection step is documented in the cited getting-started page."
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Plugin dependencies",
+      "type": "behaviour",
+      "claim": "Microsoft asks plugin publishers to provide administrators their required licences, permissions, consent, connections and external services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/govern-plugins",
+      "quote": "If you built the plugin or agent, give the responsible administrator or owner: ... Required licenses, permissions, consent, connections, and external services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "Microsoft has not published a licence specific to enterprise store plugins in Copilot in SharePoint.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot in SharePoint\" \"plugins\" license credit rate advanced work. Opened SharePoint get-started, plugins/cost-considerations and package API overview; product and API licences are stated, but no licence specific to this integration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "Microsoft has not published a credit rate specific to enterprise store plugins in Copilot in SharePoint.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot in SharePoint\" \"plugins\" license credit rate advanced work; \"plugins\" \"SharePoint\" \"credit\" rate pricing enterprise store. Read SharePoint get-started and plugins/cost-considerations; no integration-specific rate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "Copilot in SharePoint is not currently supported in GCC, GCC High, DoD, Office 365 air-gapped environments or Microsoft 365 operated by 21Vianet.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Microsoft 365 Government—GCC, GCC High, DoD, Office 365 air-gapped cloud environments, and Microsoft 365 operated by 21Vianet don't currently support Copilot in SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "What's changing; Risk assessment; Governance guidance; Governance controls: Publisher categories",
+      "type": "admin-path",
+      "claim": "Publisher-category access is configured at Microsoft 365 admin center > Agents > Settings > Agent and plugin access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Select Agents > Settings > Agent and plugin access. Under the installation settings, choose which publisher categories users can access",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls: Publisher categories; Governance guidance",
+      "type": "behaviour",
+      "claim": "Organisation-wide publisher categories include Microsoft, the organisation and certified external publishers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "These settings apply across your organization ... choose which publisher categories users can access: Microsoft, your organization, or certified external publishers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls: Publisher categories",
+      "type": "behaviour",
+      "claim": "Plugins in an unselected publisher category remain discoverable but display the organisation-policy blocking message.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "If you don't select a category, affected plugins remain discoverable but display the message: \"This plugin is blocked by your organization's policy.\"",
+      "severity": "minor",
+      "fix": "Append: 'Microsoft's Agent settings page gives different discovery guidance: disabled categories do not appear in the Agent store, except Microsoft-built items remain visible but cannot be installed.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings, already in sources."
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Plugin access requests are reviewed under Microsoft 365 admin center > Agents > Tools > Requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Select Agents > Tools > Requests. Select the plugin access request that you want to review.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Administrators can review MCP servers and their dependent plugins before blocking a shared server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Admins can review every MCP server and view dependent plugins before blocking a shared MCP server to understand the potential impact and avoid unintended disruption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls: Package boundary; controls[0].note",
+      "type": "behaviour",
+      "claim": "User availability and package blocking are package-level controls, not separate controls for every included component.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "These availability settings apply to the selected plugin package, not to separate assignments for each included skill, agent, MCP server, or connection. ... These package-level actions aren't separate controls for each included component.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls: Publisher categories",
+      "type": "behaviour",
+      "claim": "Graph Tenant Configuration Management preview lists microsoft.agent.allowedagenttypes for controlling the types of apps, agents and plugins users can see and install.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "Controls which types of apps, agents, and plugins users can see in their store and install. ... \"resourceType\": \"microsoft.agent.allowedagenttypes\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls: Graph calls",
+      "type": "command",
+      "claim": "The update and block Graph calls require the delegated work-or-school permission CopilotPackages.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance guidance: Before rollout and After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "Every control the governance checklist asks readers to configure or review appears in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: decide publisher categories; review access requests; check MCP servers before approving or blocking. Table: plugin Users, plugin Block, site Restricted Content Discovery, and absent SharePoint-only switch.",
+      "severity": "minor",
+      "fix": "The publisher-category decision, plugin-request review and MCP-registration approval/blocking steps lack controls-table rows. Do not add rows as part of this correction; remove these three steps from Governance guidance, retaining the existing explanations elsewhere."
+    },
+    {
+      "n": 60,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-07-14T22:41:38.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-07-14T22:41:38\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: Plugins and MCP servers are governed separately",
+      "type": "behaviour",
+      "claim": "Plugin availability settings do not by themselves change an MCP server's status in the Tools registry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Plugin availability controls govern who can discover and use plugin packages in Copilot experiences. They don't by themselves change MCP server status in the Tools registry.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T14:19:23.221Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=567669",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/plugins/govern-plugins",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-agent-resources",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which users can use an individual plugin, in Copilot in SharePoint and other Copilot experiences",
+        "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+        "reachable": true,
+        "segments": [
+          "Agents",
+          "Tools",
+          "Plugins",
+          "plugin",
+          "Users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which users can use an individual plugin, in Copilot in SharePoint and other Copilot experiences",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+        "reachable": true,
+        "token": "/beta/copilot/admin",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Blocking a plugin package for the whole organisation",
+        "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+        "reachable": true,
+        "segments": [
+          "Agents",
+          "Tools",
+          "Plugins",
+          "plugin",
+          "Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Blocking a plugin package for the whole organisation",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+        "reachable": true,
+        "token": "/beta/copilot/admin",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether Copilot in SharePoint and AI actions appear on a site",
+        "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+        "reachable": true,
+        "segments": [
+          "Sites",
+          "Active sites",
+          "Settings",
+          "Restrict content from Microsoft Copilot"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether Copilot in SharePoint and AI actions appear on a site",
+        "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+        "reachable": true,
+        "token": "Set-SPOSite",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

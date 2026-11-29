@@ -5,7 +5,7 @@ slug: "user-profiles"
 summary: "The profile data Microsoft 365 keeps about each person, in the Microsoft 365 profile and the SharePoint user profile. Administrators use it to decide which attributes profile cards show, which source wins and which custom properties search can find."
 created: "2026-11-29"
 updated: "2026-11-29"
-version: 2
+version: 3
 tags: ["user-profiles","privacy","sharepoint","microsoft-graph","entra-id","people-skills","copilot-search"]
 covers: []
 sources:
@@ -85,7 +85,7 @@ controls:
       kind: "graph"
       call: "PATCH /v1.0/admin/people/profilePropertySettings/{profilePropertySettingId}"
       docs: "https://learn.microsoft.com/graph/api/profilepropertysetting-update"
-    note: "The request body sets prioritizedSourceUrls. People Administrator is the least privileged role for the API."
+    note: "The request body sets prioritizedSourceUrls. People Administrator is the least privileged role for the API. Use the arrows in the table to re-order the list of connectors."
   - governs: "Default privacy setting of a custom SharePoint profile property and whether users may override it"
     scope: "tenant"
     ui:
@@ -127,7 +127,7 @@ controls:
       docs: "https://learn.microsoft.com/graph/api/personcertification-delete"
     note: "Beta. Delegated User.ReadWrite or User.ReadWrite.All. The REST reference says application permissions are unsupported; the PowerShell reference lists application User.ReadWrite.All. The references disagree."
 confidence: "medium"
-dependents: 7
+dependents: 8
 changes:
   - date: "2026-11-29"
     note: "New page: what the Microsoft 365 and SharePoint user profiles hold, where the data comes from, and the controls over profile cards, precedence and custom properties."
@@ -137,18 +137,22 @@ changes:
     note: "Corrected: removed the claim that a custom SharePoint property stays empty unless imported; the privacy path now ends at Default Privacy Setting; the certification-removal note records that the REST and PowerShell references disagree on application permissions."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 83 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-11-29"
+    note: "Corrected: PeopleSettings.ReadWrite.All now applies only to PowerShell commands that add, update or remove card properties; precedence narrowed to single-valued data, multi-valued email and phone come from all sources; precedence row notes connector re-ordering."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 82
+  claims: 91
+  confirmed: 91
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "1a3d2ea5d9fa5acb6ae31c120d8c08b1"
+  contradicted: 0
+  attempts: 0
+  hash: "8c41c8768777cd26280d5a11bc3a9fd5"
 ---
 
 ## What it is
@@ -162,7 +166,7 @@ A user profile is the descriptive data Microsoft 365 holds about each person in 
 | Microsoft 365 profile (the Microsoft Graph `profile` resource, in beta) | Properties descriptive of a user, such as anniversaries, awards, certifications, languages, positions, projects and skills | Microsoft Entra ID, organisational data in Microsoft 365, Copilot connectors for people data, and details users supply |
 | SharePoint user profile (the User Profile Application, UPA) | A predetermined set of Entra attributes, plus custom properties an administrator creates | Entra ID syncs the fixed set; custom property values are loaded through a bulk import API |
 
-Profile card properties map to attributes in the Microsoft 365 profile resource. Where several sources supply the same attribute, profile source precedence decides which value Microsoft 365 returns; it is set in the Microsoft 365 Organizational Data Service, explained at [/concepts/organizational-data-service/](/concepts/organizational-data-service/).
+Profile card properties map to attributes in the Microsoft 365 profile resource. For single-valued profile data such as job title, source precedence decides which source's value Microsoft 365 returns; for multi-valued email addresses and phone numbers, values from all sources are returned in precedence order, except exact duplicates. Precedence is set in the Microsoft 365 Organizational Data Service, explained at [/concepts/organizational-data-service/](/concepts/organizational-data-service/).
 
 In SharePoint, the properties the UPA sync copies from Entra ID are not configurable. Administrators can add custom properties (Microsoft's examples are languages spoken, emergency contact info and sales account), which are not synced back to Entra ID. Each custom property has a default privacy setting, an option letting users edit it, and search settings: **Indexed** makes searches return all profiles matching the property's value.
 
@@ -204,7 +208,7 @@ Two licensing conditions touch the SharePoint profile. Changes reach the User Pr
 <tbody>
 <tr><td data-label="Control"><strong>Which optional Entra attributes profile cards show, such as user principal name, alias and fax</strong><br><small>Tenant</small><br><small class="controls__note">Global Administrator or People Administrator. The request body sets directoryPropertyName. Up to 24 hours to apply.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › People settings › Profile card › Contact info <a href="https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/admin/people/profileCardProperties</code> <a href="https://learn.microsoft.com/graph/add-properties-profilecard" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which Microsoft Entra custom extension attributes appear on every user's profile card</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets directoryPropertyName to CustomAttribute1 to CustomAttribute15, one at a time. Removed with DELETE on the same collection.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/admin/people/profileCardProperties</code> <a href="https://learn.microsoft.com/graph/add-properties-profilecard" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which source supplies the value in the Microsoft 365 User Profile when sources overlap (data precedence)</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets prioritizedSourceUrls. People Administrator is the least privileged role for the API.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Microsoft 365 Organizational Data Service › Settings › Data prioritization › Edit data prioritization <a href="https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/admin/people/profilePropertySettings/{profilePropertySettingId}</code> <a href="https://learn.microsoft.com/graph/api/profilepropertysetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which source supplies the value in the Microsoft 365 User Profile when sources overlap (data precedence)</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets prioritizedSourceUrls. People Administrator is the least privileged role for the API. Use the arrows in the table to re-order the list of connectors.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Microsoft 365 Organizational Data Service › Settings › Data prioritization › Edit data prioritization <a href="https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/admin/people/profilePropertySettings/{profilePropertySettingId}</code> <a href="https://learn.microsoft.com/graph/api/profilepropertysetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Default privacy setting of a custom SharePoint profile property and whether users may override it</strong><br><small>Tenant</small><br><small class="controls__note">Set with the User can override box. Microsoft documents no remote API for creating custom properties.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>More features › User profiles › Open › People › Manage User Properties › New Property › Policy Settings › Default Privacy Setting <a href="https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether searches return all user profiles matching a custom property's value (Indexed)</strong><br><small>Tenant</small><br><small class="controls__note">Alias, in the same section, is available only when the Default Privacy Setting is Everyone.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>More features › User profiles › Open › People › Manage User Properties › New Property › Search Settings › Indexed <a href="https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether users can edit the value of a custom SharePoint profile property</strong><br><small>Tenant</small><br><small class="controls__note">Properties editable by end users cannot be loaded through the bulk import API.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>More features › User profiles › Open › People › Manage User Properties › New Property › Allow users to edit values for this property <a href="https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -213,9 +217,9 @@ Two licensing conditions touch the SharePoint profile. Changes reach the User Pr
 </tbody>
 </table>
 
-**Roles.** Profile card settings in the Microsoft 365 admin center need Global Administrator or People Administrator. Delegated Graph calls on profileCardProperty need the signed-in user to hold a Tenant Administrator role, and the PowerShell commands need the PeopleSettings.ReadWrite.All permission. For updating profilePropertySetting, People Administrator is the least privileged role; the admin centre steps for data prioritization are marked as applying to Global Administrator. SharePoint user profile settings are for SharePoint Administrators and above.
+**Roles.** Profile card settings in the Microsoft 365 admin center need Global Administrator or People Administrator. Delegated Graph calls on profileCardProperty need the signed-in user to hold a Tenant Administrator role, and the PowerShell commands that add, update or remove profile card properties need the PeopleSettings.ReadWrite.All permission. For updating profilePropertySetting, People Administrator is the least privileged role; the admin centre steps for data prioritization are marked as applying to Global Administrator. SharePoint user profile settings are for SharePoint Administrators and above.
 
-**How they interact.** Precedence decides which value a profile shows, visibility decides whether a profile card shows it, and neither deletes data from its source. The SharePoint privacy, edit and search settings apply to SharePoint custom properties, not to Entra attributes on profile cards. Custom SharePoint properties have no remote API for creation, so that step is manual in each tenant. Users can export their profile card data to see the source ID behind each property, which tells the administrator which system to correct.
+**How they interact.** For single-valued data, precedence decides which source's value a profile shows, visibility decides whether a profile card shows it, and neither deletes data from its source. The SharePoint privacy, edit and search settings apply to SharePoint custom properties, not to Entra attributes on profile cards. Custom SharePoint properties have no remote API for creation, so that step is manual in each tenant. Users can export their profile card data to see the source ID behind each property, which tells the administrator which system to correct.
 
 ## What to check
 
@@ -232,12 +236,3 @@ Two licensing conditions touch the SharePoint profile. Changes reach the User Pr
 - Does a custom property's SharePoint default privacy setting limit what Copilot Search returns about it?
 - Is there a tenant setting that stops users adding awards, certifications or skills to their own Microsoft 365 profile?
 - When will the Graph `profile` resource reach v1.0?
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: Roles / role: The PowerShell commands for profile card properties need PeopleSettings.ReadWrite.All. | Found: The get commands require the PeopleSettings.Read.All permission. The new command requires the PeopleSettings.ReadWrite.All permission. The update command requires the PeopleSettings.ReadWrite.All permission. | Fix: Replace 'and the PowerShell commands need the PeopleSettings.ReadWrite.All permission' with 'and the PowerShell commands that add, update or remove profile card properties need the PeopleSettings.ReadWrite.All permission'. This narrows the requirement to the operations Microsoft documents as needing write access. | Source: https://learn.microsoft.com/graph/add-properties-profilecard
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui / admin-path: Data precedence is configured in Microsoft 365 admin center under Microsoft 365 Organizational Data Service > Settings > Data prioritization > Edit data prioritization. | Found: On the left, select Settings. Under Data prioritization, select Edit data prioritization. Use the arrows in the table to re-order the list of connectors based on how you'd like to prioritize the data. | Fix: Keep the supported path, which ends on the correct page, and append to controls[2].note: 'Use the arrows in the table to re-order the list of connectors.' Repeat the note in the rendered table. | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence
-- [supported, minor] What it is: paragraph after Two stores; summary; Governance controls: How they interact / behaviour: When sources supply overlapping attributes, profile source precedence decides which value Microsoft 365 returns. | Found: The work position information, such as job title, on the profile card will show the value provided by the highest precedence source that has a value for this property. For multivalue data like email address and phone, the data from all sources is provided on the API | Fix: Narrow the sentence after Two stores to: 'For single-valued profile data such as job title, source precedence decides which source's value Microsoft 365 returns; for multi-valued email addresses and phone numbers, values from all sources are returned in precedence order, except exact duplicates.' In How they interact, replace 'Precedence decides which value a profile shows' with 'For single-valued data, precedence decides which source's value a profile shows'. | Source: https://learn.microsoft.com/graph/social-intel-concept-overview
--->
