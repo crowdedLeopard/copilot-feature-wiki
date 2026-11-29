@@ -60,15 +60,17 @@ changes:
     note: "New briefing: the Android language option is launched, on by default per MC1461164, and has no documented admin switch."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
+  claims: 57
+  confirmed: 56
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -161,9 +163,9 @@ cost: Low. The only cost the sources show is admin time to update room guidance.
 impact: Medium. Anyone using a Teams Rooms on Android device will see a new Language option on the console, and the feature is on by default on eligible app versions.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The licensing page says Teams Rooms devices should only be assigned Teams Rooms Basic or Teams Rooms Pro licences. | Found: Teams Rooms devices should only be assigned Teams Rooms Basic or Teams Rooms Pro licenses (Teams Rooms legacy licenses are also valid). | Fix: Add '(Teams Rooms legacy licences are also valid)' immediately after the Basic-or-Pro statement in licensing.notes and Cost and licensing, preserving the qualification at https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist tells administrators to take stock of the configured default language, but the controls table has no corresponding row. | Found: Record each room's current default Teams app language ... The table's sole row is Whether room users can change the Teams Rooms app language on Android. | Fix: Remove the Before rollout bullet beginning 'Record each room's current default Teams app language'. The verified Microsoft recommendation can remain in Why it matters; do not add an unverified control row.
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The licensing page says Teams Rooms devices should only be assigned Teams Rooms Basic or Teams Rooms Pro licences. | Found: Teams Rooms devices should only be assigned Teams Rooms Basic or Teams Rooms Pro licenses (Teams Rooms legacy licenses are also valid). | Fix: Add '(Teams Rooms legacy licences are also valid)' immediately after the Basic-or-Pro licence statement in licensing.notes and Cost and licensing, preserving the qualification at https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist tells administrators to inventory the configured default language, but the controls table has no corresponding row. | Found: Record each room's current default Teams app language ... The table's only control is 'Whether room users can change the Teams Rooms app language on Android'. | Fix: Remove the Before rollout bullet beginning 'Record each room's current default Teams app language'. The verified Microsoft recommendation may remain in Why it matters; do not add an unverified control row.
 -->

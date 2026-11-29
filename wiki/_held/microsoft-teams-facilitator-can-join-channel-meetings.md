@@ -96,18 +96,20 @@ changes:
     note: "Corrected after the independent check: row 1 now gives the Update-M365TeamsApp automation (documented as unblocking) instead of saying none is documented."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 90 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-22"
+  status: "held"
+  date: "2026-11-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 95
+  claims: 90
+  confirmed: 89
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "8b407e4bda8b460b1dab1777481e545f"
 ---
 
@@ -205,4 +207,10 @@ For retention, the Purview page says to use a retention policy with the Teams ch
 risk: Medium. Facilitator's prompts, responses and notes are visible to everyone in the meeting, and Purview lists no support for sensitivity labels, DLP or Insider Risk Management for Facilitator AI interactions.
 cost: Low. The Facilitator page says Facilitator is included with a Microsoft Copilot licence; it states no separate price or meter for channel meetings, so the known cost is licence assignment and admin time.
 impact: Medium. Licensed users in organisations that have enabled Facilitator can add it to channel meetings; everyone in those meetings sees its responses and notes.
+-->
+
+<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: defaultState; Why it matters; Open questions / default: The channel-meeting capability's arrival state is unknown. | Found: Users will be able to add Facilitator to channel meetings. No action is required to prepare for this update. | Fix: Set defaultState to "user-opt-in". Replace the default-state caveat in Why it matters with "Microsoft's notice says no administrative preparation is required; licensed users in organisations that have enabled Facilitator can choose to add it to channel meetings." Remove the first Open questions bullet. This does not mean Facilitator automatically joins meetings.
 -->

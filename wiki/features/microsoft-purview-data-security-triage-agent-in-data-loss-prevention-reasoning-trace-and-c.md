@@ -94,17 +94,19 @@ changes:
     note: "Correction after verification: the agent identity statement, device-alert prerequisite, 10-file boundary, feedback and audit qualifications, and two checklist items were fixed."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 89 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 88
-  unconfirmed: 0
-  contradicted: 0
+  claims: 89
+  confirmed: 87
+  unconfirmed: 1
+  contradicted: 1
   attempts: 0
   hash: "bf30205a27ff45dacdd8e8d7ce8a7056"
 ---
@@ -196,8 +198,11 @@ cost: Variable. The triage agent consumes security compute units (SCUs) under pa
 impact: Medium. Alert analysts and SOC teams who use the Triage Agent view are the people who would see and rely on the new fields; other users are not affected.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: The cited DLP agent page requires both standard per-seat licensing and pay-as-you-go billing, supporting the mixed model. | Found: This agent requires both the standard per seat licensing model and the pay-as-you-go billing model. | Fix: Keep the attribution to the DLP agent page and the mixed model, but add to the licensing notes and Cost and licensing: 'Microsoft's Security Copilot inclusion page separately states that eligible Microsoft 365 E5 and E7 customers receive included SCU capacity covering core agentic scenarios in Microsoft Purview; usage of that included capacity is not an hourly charge.' Cite https://learn.microsoft.com/copilot/security/security-copilot-inclusion. Qualify the cost rationale's 'under pay-as-you-go billing' as 'with pay-as-you-go billing documented on the agent page and included capacity separately documented for eligible Microsoft 365 E5 and E7 customers'. | Source: https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started
+- [supported, minor] Risk assessment: Security & identity / behaviour: The agent can use its own Agent Identity. | Found: An agent now has its own agent identity ... or can be set up by assigning the user's identity who is setting the agent. | Fix: Keep the current setup page's identity description. Add: 'Microsoft's preview agents page still describes the DLP agent as running under the administrator who enabled it, whereas the current setup page documents an agent identity or the configuring user's identity.' Cite https://learn.microsoft.com/purview/copilot-in-purview-agents, whose DLP Identity row says 'Runs as the administrator who turned on the agent.' | Source: https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: The DLP agent setup page requires standard per-seat licensing and pay-as-you-go billing, supporting the mixed licensing model. | Found: This agent requires both the standard per seat licensing model and the pay-as-you-go billing model. | Fix: Keep the mixed model and attribution to the DLP agent page. Add to the licensing notes and Cost and licensing: 'Microsoft's Security Copilot inclusion page separately documents included SCU capacity for eligible Microsoft 365 E5 and E7 customers covering core agentic scenarios in Microsoft Purview; this included capacity is not billed hourly.' Cite https://learn.microsoft.com/copilot/security/security-copilot-inclusion. Replace the cost rationale's 'under pay-as-you-go billing' with 'with pay-as-you-go billing documented on the agent page and included capacity separately documented for eligible Microsoft 365 E5 and E7 customers'. | Source: https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started
+- [unsupported, minor] rationale: impact / behaviour: Users other than alert analysts and SOC teams are not affected by this enhancement. | Found: Searched: "reasoning trace" "confidence score" "DLP". Read roadmap, DLP setup and Alerts dashboard; they name the intended audience, not an exhaustive absence of effects on other users. | Fix: Remove '; other users are not affected' from the impact rationale. Keep the statement that alert analysts and SOC teams are the audience described by the roadmap.
+- [contradicted, minor] Governance guidance: Before rollout, first bullet; controls / consistency: The checklist asks readers to review viewing and administration permissions, but no controls-table row governs those permissions. | Found: Review the viewing and administration role requirements in the Triage Agent permissions section of the Learn page. | Table rows cover activation, agent configuration, SCU monitoring and audit searches, not Triage Agent permission assignments. | Fix: Remove the Before rollout bullet 'Review the viewing and administration role requirements in the Triage Agent permissions section of the Learn page.' Keep the existing role discussion and Learn references; do not add an unverified permissions control row.
 -->

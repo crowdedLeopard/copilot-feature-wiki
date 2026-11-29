@@ -2,30 +2,735 @@
   "slug": "m365-copilot-scheduling-with-copilot-532735",
   "roadmapId": 532735,
   "title": "Microsoft Copilot (Microsoft 365): scheduling meetings from Copilot Chat in the worldwide cloud",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-11-29",
   "version": 1,
-  "model": "none",
-  "engine": "manual",
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
   "attempts": 0,
-  "hold": {
-    "reason": "unverified",
-    "since": "2026-11-29",
-    "reasons": [
-      "Written but not yet checked against Microsoft Learn."
-    ]
-  },
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
-    "claims": 0,
-    "confirmed": 0,
-    "unconfirmed": 0,
+    "claims": 54,
+    "confirmed": 53,
+    "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
-    "major": 0,
-    "minor": 0
+    "major": 1,
+    "minor": 5
   },
-  "summary": "Written but not yet checked against Microsoft Learn.",
-  "claims": [],
-  "precheck": null,
-  "history": []
+  "summary": "The briefing passes: its roadmap facts, admin paths and printed commands are supported, and searches confirmed the narrowly described control gaps. Licensing needs qualifications because newer Microsoft documentation includes Copilot in Microsoft 365 E7 and allows meeting scheduling in Outlook Chat without the add-on; the claim that chat scheduling drafts an attendee list is not established.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "The item belongs to Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Copilot (Microsoft 365): Scheduling with Copilot\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "Users can ask Copilot to schedule meetings with colleagues directly from chat.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now schedule meetings directly from chat. Simply ask Copilot to schedule a meeting with colleagues",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Scheduling with Copilot finds available meeting times.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "it will find available times, book rooms, draft agendas, and send invites",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "Scheduling with Copilot books rooms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "it will find available times, book rooms, draft agendas, and send invites",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Scheduling with Copilot drafts agendas.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "it will find available times, book rooms, draft agendas, and send invites",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "Scheduling with Copilot sends invites within the chat experience.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "send invites—all within the chat experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "summary; licensing.notes; controls[1].governs; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "The roadmap makes chat scheduling available to Microsoft 365 Copilot licence holders, described in the control label as the licence scheduling requires.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "generally available in Copilot chat across all endpoints for users with a Microsoft 365 Copilot license",
+      "severity": "minor",
+      "fix": "Keep the roadmap-attributed entitlement statement. Change controls[1].governs to 'Which users hold a Microsoft 365 Copilot licence' and add: 'Microsoft's current Outlook Chat documentation also lists \"Schedule a meeting with my manager\" for users without the Copilot add-on licence.' Cite https://support.microsoft.com/Outlook/copilot-outlook/chat-with-copilot-in-outlook; do not present the roadmap's audience as a universal requirement for every Outlook scheduling experience."
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes a phased rollout across Copilot Chat endpoints.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature will roll out in phases and is expected to be generally available in Copilot chat across all endpoints",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap item names no administrator step before users receive scheduling.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now schedule meetings directly from chat. Simply ask Copilot to schedule a meeting with colleagues",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is December CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: clouds; title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "This item lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platforms are Android, Desktop, iOS, Teams and Surface Devices, and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Teams and Surface Devices\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-02-13T23:15:55.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-13T23:15:55\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope; front matter: changes",
+      "type": "record",
+      "claim": "The corresponding GCC, GCC High and DoD scheduling item is roadmap item 573220.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 573220; \"title\": \"Microsoft Copilot (Microsoft 365): Scheduling with Copilot\"; \"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": "minor",
+      "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=573220 to sources as 'Microsoft 365 Roadmap item 573220', kind roadmap. Its locally supplied roadmap record supports the cross-item facts; the other briefing is not evidence."
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Roadmap item 573220 is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Item 573220: \"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Roadmap item 573220 targets October CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Item 573220: \"targetDate\": \"October CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Scheduling reaches the licensed users it targets without an administrator enabling a scheduling-specific setting.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now schedule meetings directly from chat. ... This feature will roll out in phases ... for users with a Microsoft 365 Copilot license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
+      "severity": "minor",
+      "fix": "Retain the attribution to the service description, but add: 'The current License options for Microsoft Copilot page also says Copilot is included with Microsoft 365 E7.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. Narrow the rationale's buying claim to 'Extending access to users whose plans do not include Copilot can require buying the add-on.'"
+    },
+    {
+      "n": 22,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate scheduling price or meter, and the service description lists none.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"scheduling with Copilot\" price meter charge licensing. Read Copilot service description, License options, and Copilot pay-as-you-go meters; none names a separate meter or price for this built-in scheduling feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0]; summary; What's changing; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No tenant or user UI or automation switch is documented for scheduling alone; it is not among the documented Copilot actions settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"scheduling with Copilot\" disable admin setting PowerShell Microsoft Graph meeting scheduling. Read Configure Microsoft Copilot settings in the Microsoft 365 admin center; its Copilot actions table contains no scheduling-only setting. No relevant automation result was returned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Licence assignment is at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "go to the Users > Active users page. ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense with the printed UserId, AddLicenses SkuId and empty RemoveLicenses assigns a licence through Microsoft Graph PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].note; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "The Copilot licence controls access to a suite of Copilot capabilities rather than scheduling alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
+      "quote": "A Microsoft 365 Copilot license includes these features and capabilities: ... Microsoft Copilot Chat, including Pages ... Copilot in Microsoft 365 apps, including Teams",
+      "severity": "minor",
+      "fix": "Replace controls[1].note with 'Governs access to licensed Microsoft 365 Copilot capabilities, not scheduling alone.' Cite https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing for the licence's suite-wide reach; the Outlook Chat qualification in the licensing correction explains why this is not a switch for all scheduling."
+    },
+    {
+      "n": 27,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Exchange admin center path reaches the option to select delegates who accept or decline room booking requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes",
+      "quote": "Recipients > Resources ... select the room mailbox ... Booking tab ... Manage delegate settings in the Booking delegate settings section ... Select delegates who can accept or decline booking requests",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "The printed Set-CalendarProcessing command sets room delegate approval with AllBookInPolicy false, AllRequestInPolicy true and ResourceDelegates users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes",
+      "quote": "Set-CalendarProcessing -Identity $_.Identity -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates \"Robin Wood\"; Delegate Approval ... ResourceDelegates: {users or groups}",
+      "severity": "minor",
+      "fix": "The cited management article supports the command and its group placeholder, but https://learn.microsoft.com/powershell/module/exchangepowershell/set-calendarprocessing describes ResourceDelegates as users. Use the conservative call 'Set-CalendarProcessing -Identity <room mailbox> -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates <users>' and cite that reference alongside the existing management article."
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Copilot room rebooking requires the organiser to hold a Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "Copilot room rebooking is available when: The organizer has a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "default",
+      "claim": "Rebook declined rooms is enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "Rebook declined rooms is enabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Change & support",
+      "type": "behaviour",
+      "claim": "Copilot automatically attempts to replace a declined room added through Copilot scheduling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "If the original room was added from a supported client or through Copilot scheduling, Copilot will automatically try to book another room if that room declines the invitation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Attendees receive a meeting update after a substitute room accepts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "After a substitute accepts, the meeting location is updated and attendees receive a meeting update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Autonomy & actions; Scope; Governance guidance: At rollout",
+      "type": "availability",
+      "claim": "Room rebooking is supported in Outlook on the web, new Outlook for Windows and the Calendar in Microsoft Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "Copilot room rebooking is currently supported in Outlook on the web, new Outlook for Windows, and the Calendar in Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "Classic Outlook for Windows does not currently support room rebooking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "Classic Outlook for Windows isn't currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "Automatic rebooking applies only to rooms added by the organiser.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "Rebooking applies only to rooms added by the organizer. If another attendee adds a room, Copilot doesn't automatically rebook it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "Each participating room must be represented by an Exchange Online room mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "Each participating room must be represented by an Exchange Online room mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[3]; Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "There is no separately documented tenant or user UI or automation control to enable or disable Copilot room rebooking.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot room rebooking\" disable tenant user exclude room PowerShell Graph. Read Configure Automatic Room Rebooking with Copilot: administrators can't enable or disable it separately at tenant or user level; no contrary automation was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[3].note; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Organisers can turn off Rebook declined rooms for an individual meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "An organizer can turn Rebook declined rooms off for an individual meeting before the meeting starts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The per-meeting Rebook declined rooms control is available in the event form, Places finder or Room Finder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "The control is available in the event form, Places finder, or Room Finder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft documents no setting to exclude a particular room from Copilot room rebooking.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot room rebooking\" disable tenant user exclude room PowerShell Graph. Read Configure Automatic Room Rebooking with Copilot: 'Currently there's no setting to exclude a specific room from Copilot room rebooking.'",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Copilot might select an informally reserved room as a substitute if no booking policy enforces its reservation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "If a room is informally reserved for specific users or groups but has no booking policy that enforces it, Copilot might choose it as a substitute.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].note; Risk assessment: Autonomy & actions",
+      "type": "applicability",
+      "claim": "Rooms requiring delegate approval are not considered as rebooking substitutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "These rooms are configured with RequestInPolicy (or AllRequestInPolicy set to $true) and ResourceDelegates. They may remain tentative until a delegate responds, and these rooms will not be considered as substitutes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Autonomy & actions; Governance controls",
+      "type": "applicability",
+      "claim": "For rooms restricted through BookInPolicy, a room is not considered as a substitute when the organiser is not in BookInPolicy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "When the organizer isn't in BookInPolicy, the room will not be considered as a substitute.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls: direct-booking command",
+      "type": "command",
+      "claim": "The printed Set-CalendarProcessing command with AutoAccept, AllBookInPolicy false and BookInPolicy restricts automatic direct booking to named users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+      "quote": "Set-CalendarProcessing -Identity \"Executive Boardroom\" -AutomateProcessing AutoAccept -AllBookInPolicy $false -BookInPolicy \"Leadership Team\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls: closing paragraph",
+      "type": "applicability",
+      "claim": "Room booking and approval settings govern requests sent to the Exchange room mailbox, not only Copilot-originated requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes",
+      "quote": "Resource delegates are responsible for accepting or declining all meeting requests sent to the resource mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The classic Outlook scheduling release note says Copilot sends invites automatically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "It finds available times, books rooms, drafts agendas, and sends invites automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The same classic Outlook release note ends its user instructions with reviewing and sending the invite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "1.1. Open classic Outlook for Windows. ... 1.3. Ask Copilot to schedule a meeting with colleagues. 1.4. Review and send the meeting invite.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The classic Outlook scheduling release note is dated August 25, 2026 and identifies roadmap item 542185.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "August 25, 2026 ... Scheduling with Copilot chat in classic Outlook for Windows [Windows] ... Roadmap ID: 542185",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no dedicated page for roadmap item 532735, although related scheduling and room-rebooking pages exist.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"532735\" scheduling Copilot; Scheduling with Copilot chat scheduling rooms agendas send invites admin disable licensing calendar identity confirmation. Read returned release-note excerpts and the room-rebooking article; no dedicated Learn article for 532735 was returned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The specific calendar details and content used by this cross-endpoint chat scheduling feature to find times and draft agendas are not described.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"scheduling with Copilot\" calendar agenda sources identity confirm send invite 532735; Copilot scheduling chat meeting organizer behalf confirmation calendar agenda draft sources. Read Outlook Chat and rebooking; no specific cross-endpoint scheduling inputs found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft has not specified which identity performs room booking and invite sending for this chat scheduling item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"scheduling with Copilot\" calendar agenda sources identity confirm send invite 532735; Copilot scheduling chat meeting organizer behalf confirmation calendar agenda draft sources. Read Outlook Chat and rebooking; neither specifies the executing identity for this item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Whether this item requires user confirmation before sending on every endpoint is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"scheduling with Copilot\" calendar agenda sources identity confirm send invite 532735. Read roadmap, Outlook Chat and release notes; the classic Outlook note says both automatic sending and review-and-send, and no all-endpoint confirmation rule was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance guidance: At rollout, first bullet",
+      "type": "behaviour",
+      "claim": "Chat scheduling drafts an attendee list.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Copilot scheduling chat meeting organizer behalf confirmation calendar agenda draft sources. Read roadmap 532735, Outlook Chat and scheduling release notes; attendee-list generation was described for scheduling from an email thread, not established for this chat scheduling item.",
+      "severity": "major",
+      "fix": "Replace 'ask them to check any agenda and attendee list Copilot drafts' with 'ask them to check the agenda and attendee list before sending an invite'. This retains the advice without asserting an undocumented attendee-list drafting mechanism."
+    },
+    {
+      "n": 54,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The service description says the Schedule with Copilot scenario in Outlook is not yet available in GCC, GCCH or DOD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Copilot in Outlook: Schedule with Copilot and Themes by Copilot scenarios are not yet available in GCC, GCCH, or DOD.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T07:02:11.590Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=532735",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users hold the Microsoft 365 Copilot licence that scheduling requires",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "Active users",
+          "Licenses and Apps",
+          "Licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users hold the Microsoft 365 Copilot licence that scheduling requires",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether a room's booking requests go to delegates for approval instead of being accepted automatically",
+        "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Resources",
+          "room mailbox",
+          "Booking",
+          "Booking delegate settings",
+          "Manage delegate settings",
+          "Select delegates who can accept or decline booking requests"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether a room's booking requests go to delegates for approval instead of being accepted automatically",
+        "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes",
+        "reachable": true,
+        "token": "Set-CalendarProcessing",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": [
+    {
+      "date": "2026-11-29",
+      "status": "held",
+      "version": 1,
+      "model": "none"
+    }
+  ]
 }

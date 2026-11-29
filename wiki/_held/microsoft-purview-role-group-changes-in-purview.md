@@ -18,7 +18,7 @@ defaultState: "on"
 action: "act-now"
 licensing:
   model: "mixed"
-  notes: "The role comes with existing Purview role groups. The agents it deploys need per-seat licensing for the solution (Microsoft Data Loss Prevention for the DLP triage agent) plus pay-as-you-go Security Compute Units, per the agent's setup page."
+  notes: "The role comes with existing Purview role groups. The DLP triage agent needs Microsoft Data Loss Prevention licensing plus Security Compute Units, per its setup page."
 audiences: ["security","compliance","m365-admin","finops"]
 tags: ["purview","role-groups","security-copilot","security-compute-units","least-privilege","agent-identity","dlp","auditing"]
 sources:
@@ -123,26 +123,30 @@ changes:
     note: "Corrected: remediation reminders limited to Needs Attention alerts and Teams app settings; removed unsupported cost and end-user claims; full portal routes in checklist and notes; dropped checklist steps without control rows."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-29"
+    note: "Corrected: cost rationale now says Purview agents run on SCUs and ties alert-based consumption to the DLP triage agent; Posture agents marked as preview; licensing notes narrowed to the DLP triage agent."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 83 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-11-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 87
+  claims: 83
+  confirmed: 82
   unconfirmed: 0
   contradicted: 1
-  attempts: 2
-  hash: "d554489993efe2828c90330261b1e3bc"
+  attempts: 3
+  hash: "432eda4402b396ad0d83860cad3af054"
 ---
 
 ## What's changing
 
 Microsoft has added a new Microsoft Purview role, **Purview Agent Deployment**, to built-in role groups used by analysts and administrators, so that their members can deploy the Security Copilot agents that run in Purview. Microsoft's role reference describes the role as "Deploy Purview Agents" and lists it in nine role groups: Compliance Administrator, Data Security Management, Information Protection, Information Protection Analysts, Information Protection Investigators, Insider Risk Management, Insider Risk Management Analysts, Insider Risk Management Investigators and Purview Agent Management. The same reference marks it as a role that is not assigned to the Organization Management role group by default.
 
-Security Copilot agents in Purview triage Data Loss Prevention (DLP) and Insider Risk Management alerts, or help find sensitive data (the Posture agents). The role is one of several an analyst needs. For the Triage Agent in DLP, Microsoft's setup page asks analysts for one role from each of three groups, with Purview Agent Deployment in the second group and Security Copilot Contributor or Purview Copilot Workspace Contributor in the third.
+Security Copilot agents in Purview triage Data Loss Prevention (DLP) and Insider Risk Management alerts, or help find sensitive data (the Posture agents, currently in preview). The role is one of several an analyst needs. For the Triage Agent in DLP, Microsoft's setup page asks analysts for one role from each of three groups, with Purview Agent Deployment in the second group and Security Copilot Contributor or Purview Copilot Workspace Contributor in the third.
 
 The roadmap item states that the change does not alter default data access or visibility into customer content, that all other permissions in each role group are unchanged, and that analysts in custom role groups cannot deploy agents unless the role is added to those groups. Microsoft's suggested way to limit deployment is a custom role group without the role. The item is listed as Launched (General Availability), with a target of February CY2026, for the Worldwide (Standard Multi-Tenant) cloud on the web.
 
@@ -170,7 +174,7 @@ The decision for a service owner is whether agent deployment should belong to a 
 
 ## Cost and licensing
 
-**Licence.** The roadmap item names no licence for the role, which comes with the role groups listed above. The agents it lets people deploy are licensed separately: the [Triage Agent in DLP setup page](https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started) says that agent requires both the standard per seat licensing model and the pay-as-you-go billing model, and that the organisation must be licensed for Microsoft Data Loss Prevention.
+**Licence.** The roadmap item names no licence for the role, which comes with the role groups listed above. For the DLP triage agent: the [Triage Agent in DLP setup page](https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started) says that agent requires both the standard per seat licensing model and the pay-as-you-go billing model, and that the organisation must be licensed for Microsoft Data Loss Prevention.
 
 **Meter.** The [Security Copilot agents in Microsoft Purview overview](https://learn.microsoft.com/purview/copilot-in-purview-agents-overview) says Purview agents run on Security Compute Units and that the organisation must have SCUs provisioned for them to run. The DLP triage page says the number of SCUs consumed depends on the number and type of alerts processed. Microsoft's [Security Copilot inclusion page](https://learn.microsoft.com/copilot/security/security-copilot-inclusion) lists agentic scenarios across Microsoft Purview among the core experiences included for Microsoft 365 E5 and E7 customers.
 
@@ -232,15 +236,12 @@ The decision for a service owner is whether agent deployment should belong to a 
 
 <!-- rationale
 risk: Medium. Members of nine built-in role groups can now deploy agents that read alert content and consume Security Compute Units; Purview role groups control it, but only once an admin reorganises membership.
-cost: Variable. The agents that this role lets people deploy run on Security Compute Units (SCUs), and consumption depends on the number and type of alerts processed.
+cost: Variable. Purview agents run on Security Compute Units (SCUs); for the DLP triage agent, consumption depends on the number and type of alerts processed.
 impact: Medium. Data security and insider risk analysts and admins in the affected role groups gain a new ability.
 -->
 
 <!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] rationale: cost / cost: Consumption for the agents this role allows people to deploy depends on the number and type of alerts processed. | Found: The agent consumes SCUs every time it runs based on the complexity of analysis it performs. | Fix: Replace the cost rationale with 'Variable. Purview agents run on Security Compute Units (SCUs); for the DLP triage agent, consumption depends on the number and type of alerts processed.' The DLP-specific premise is verified at https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started. | Source: https://learn.microsoft.com/purview/copilot-in-purview-posture-agent-get-started
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: Purview Posture agents help find sensitive data. | Found: The agent's primary role is to help you discover sensitive data across your data estate by using a simple natural language-based search. | Fix: Change '(the Posture agents)' to '(the Posture agents, currently in preview)'. The cited overview marks both Posture experiences as preview. | Source: https://learn.microsoft.com/purview/copilot-in-purview-agents-overview
-- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: Purview agents beyond the DLP triage agent also have setup documentation specifying per-seat licensing and pay-as-you-go billing. | Found: This agent requires both the standard per seat licensing model and the pay-as-you-go billing model. | Fix: Narrow the uncited generalisation in licensing.notes to 'The DLP triage agent needs Microsoft Data Loss Prevention licensing plus Security Compute Units, per its setup page.' Change 'The agents it lets people deploy are licensed separately:' in Cost and licensing to 'For the DLP triage agent:'. Keep the separately cited E5/E7 inclusion statement. | Source: https://learn.microsoft.com/purview/copilot-in-purview-posture-agent-get-started
+- [contradicted, blocker] Why it matters / applicability: The DLP triage agent by default processes alerts from all DLP policies, without an eligibility qualification. | Found: Policy scope: All policies in scope for triage. The Triage agent in DLP only supports alerts from policies that are in active mode. It doesn't triage alerts from DLP policies that are running in simulation mode. | Fix: Replace 'and by default processes alerts from all DLP policies generated in the past 30 days' with 'and by default processes eligible alerts generated in the past 30 days from policies in scope for triage; policies in simulation mode are excluded', per https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started. | Source: https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started
 -->

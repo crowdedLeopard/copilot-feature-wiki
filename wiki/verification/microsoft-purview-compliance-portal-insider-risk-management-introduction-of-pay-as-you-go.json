@@ -1,0 +1,847 @@
+{
+  "slug": "microsoft-purview-compliance-portal-insider-risk-management-introduction-of-pay-as-you-go",
+  "roadmapId": 511816,
+  "title": "Microsoft Purview Insider Risk Management: pay-as-you-go usage report",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 58: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page",
+    "claim 59: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page",
+    "claim 62: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "1 blocking finding (claim 51)",
+      "3 major findings"
+    ]
+  },
+  "counts": {
+    "claims": 62,
+    "confirmed": 54,
+    "unconfirmed": 6,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 3,
+    "minor": 4
+  },
+  "summary": "Hold: the briefing understates who can configure Insider Risk Management, because Microsoft gives several administrator roles the same permissions as Insider Risk Management Admins. The roadmap details, navigation paths, command and billing facts are supported, but several assurances about unchanged behaviour go beyond Microsoft's documentation.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft Purview Insider Risk Management has a Pay-as-you-go usage report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+      "quote": "Pay-as-you-go: Review pay-as-you-go usage reports to identify cost-saving opportunities and fine-tune your policy configurations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Risk assessment; controls[0].governs",
+      "type": "behaviour",
+      "claim": "The report breaks down billed processing usage by data source category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+      "quote": "The reports let you explore granular breakdowns of billed processing usage across different data source categories and activity indicators over time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment; controls[0].governs",
+      "type": "behaviour",
+      "claim": "The report breaks down billed processing usage by activity indicator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+      "quote": "The reports let you explore granular breakdowns of billed processing usage across different data source categories and activity indicators over time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The report shows billed processing usage over time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+      "quote": "View your usage and trends, and understand activity patterns.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The usage report provides information for more accurate budget planning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+      "quote": "Pay-as-you-go usage reports provide transparency and enable more accurate budget planning and policy tuning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The report helps administrators identify cost-saving opportunities and tune policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+      "quote": "This information empowers you to identify cost-saving opportunities and fine-tune your policy configurations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: defaultState; summary; controls[0].note; What's changing; Why it matters; Scope",
+      "type": "default",
+      "claim": "The report is available on the Reports page by default, consistent with defaultState on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+      "quote": "This report is available in the Reports page by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Insider Risk Management uses per-user licensing, pay-as-you-go billing or both, consistent with mixed licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "This feature uses pay-as-you-go billing or per-user licensing for Microsoft Purview capabilities or both.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Pay-as-you-go billing requires the Microsoft 365 tenant to be associated with an active Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "The billing mechanisms are Azure based, so you must associate your Microsoft 365 tenant with an active Azure subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published a separate licence for the usage report.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management pay-as-you-go usage report licensing price charge prerequisites. Read reports, configure and purview-billing-models; found product licensing and indicator billing, not a separate report licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists General Availability as a release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap also lists Preview as a release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "The roadmap identifies Microsoft Purview as the product.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Purview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap was modified at 2026-03-16T23:00:10.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-16T23:00:10\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].ui; What's changing; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "The report is reached in Microsoft Purview portal at Insider Risk Management > Reports > Pay-as-you-go.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+      "quote": "The following reports are available by navigating to Insider Risk Management > Reports in the Microsoft Purview portal: ... Pay-as-you-go: Review pay-as-you-go usage reports",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not documented an API or PowerShell operation for viewing the pay-as-you-go usage report.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management pay-as-you-go usage report API PowerShell export report. Read reports and search excerpts for settings and share-data; the documented alert-export API is not a billing-report API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Scope: Prerequisites; Governance controls table",
+      "type": "licensing",
+      "claim": "The report requires the pay-as-you-go billing model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+      "quote": "This report is available in the Reports page by default. For prerequisites and billing details, see Pay-as-you-go billing model.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].ui; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "Policy indicators can be reached in Microsoft Purview portal at Settings > Insider Risk Management > Policy indicators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "Indicators: Select Settings, then select Policy indicators. Analytics page: Select Settings in the upper-right corner of the page. Select Insider Risk Management to go to the Insider Risk Management settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].api; Governance controls table and prose",
+      "type": "absence",
+      "claim": "Microsoft has not documented an API or Security & Compliance PowerShell cmdlet to configure Insider Risk Management indicators.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Security Compliance PowerShell Insider Risk Management policy indicators settings Set-InsiderRiskPolicy API; site:learn.microsoft.com/powershell/module/exchangepowershell InsiderRisk. Read indicators and returned policy/settings excerpts; no matching operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Cost and licensing: Caps; Governance controls table",
+      "type": "default",
+      "claim": "All global indicators are disabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "All global indicators are disabled by default; you must select one or more indicators to configure an Insider Risk Management policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].governs and scope; Governance controls table",
+      "type": "applicability",
+      "claim": "Global policy indicator settings apply to all insider risk policies in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "To enable policy indicators for all insider risk policies, complete the following steps",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; Governance controls table",
+      "type": "licensing",
+      "claim": "Cloud storage indicators require pay-as-you-go billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "Cloud storage indicators ... To use this indicator, enable pay-as-you-go billing in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Governance controls table",
+      "type": "licensing",
+      "claim": "Cloud service indicators require pay-as-you-go billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "Cloud service indicators ... To use this indicator, enable pay-as-you-go billing in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Role-group membership is edited at Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Select Settings ... select Roles and groups, then select Roles groups ... Select the Insider Risk Management role group, then select Edit. ... Select Choose users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"Insider Risk Management\" -Member \"<user-UPN>\" adds a user to that role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group ... Member ... User ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Role-group permissions may take up to 30 minutes to apply.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "After configuring your role groups, it might take up to 30 minutes for the role group permissions to apply to assigned users across your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].note; Risk assessment; Scope; Open questions",
+      "type": "absence",
+      "claim": "The permissions page does not list an action or distinct role requirement specific to the pay-as-you-go report.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management pay-as-you-go report permissions role groups user detail identity sign-in data actions. Read the full permissions action and administrative-unit tables and reports page; no pay-as-you-go-specific permission row.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[3].ui; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "Purview pay-as-you-go usage and available pause/active controls are at Usage center > Pay-as-you-go.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
+      "quote": "To access the Usage center > Pay-as-you-go ... pages ... The pay-as-you-go usage page also lets you toggle the features listed between paused and active states.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[3].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not documented an API or PowerShell operation to pause or activate features through the Purview Usage center.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Purview Usage center pay-as-you-go pause resume feature API PowerShell. Read billing-usage and billing-models; results for Synapse and Power Platform do not document a Purview Usage center toggle API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[3].note; Governance controls table",
+      "type": "availability",
+      "claim": "The Purview Usage center is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
+      "quote": "The Microsoft Purview Usage center feature is in preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[3].note; Why it matters; Cost and licensing; Governance controls",
+      "type": "behaviour",
+      "claim": "The Usage center lists Insider Risk Management as not pausable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
+      "quote": "| Feature name | Pausable | Detailed report available | ... | Insider Risk Management | No | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[3].note; Governance controls table and prose",
+      "type": "role",
+      "claim": "Access to Usage center > Pay-as-you-go requires Global Reader, Security Reader or Global Admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
+      "quote": "To access the Usage center > Pay-as-you-go ... pages, the account you use must have one of the following roles: Global Reader; Security Reader; Global Admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The get-started page directs administrators to subscription requirements and appropriate user licences for Insider Risk Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "To access and use Insider Risk Management, administrators need to verify their organization has a supported subscription and assign the appropriate licenses to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "One Insider Risk Management processing unit represents the compute required to process 10,000 relevant user activities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "For Insider Risk Management, a processing unit represents the compute required to process 10,000 such user activities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Insider Risk Management pay-as-you-go usage is measured daily on the data security processing unit meter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "| Insider Risk Management | Detect risky behavior for non-Microsoft 365 locations when using Cloud and generative AI policy indicators | Data Security processing unit as measured on a daily basis |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing",
+      "type": "cost",
+      "claim": "Cloud storage indicators for Box, Dropbox and Google Drive are billed on data security processing units.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Insider Risk Management indicators that detect activity in cloud storage apps (Box, Dropbox, Google Drive), cloud services (AWS, Azure), and Microsoft Fabric (Power BI) are billed on data security processing units.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing",
+      "type": "cost",
+      "claim": "Cloud service indicators for AWS and Azure are billed on data security processing units.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Insider Risk Management indicators that detect activity in cloud storage apps (Box, Dropbox, Google Drive), cloud services (AWS, Azure), and Microsoft Fabric (Power BI) are billed on data security processing units.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing; Governance guidance",
+      "type": "cost",
+      "claim": "Microsoft Fabric (Power BI) indicators are billed on data security processing units.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Insider Risk Management indicators that detect activity in cloud storage apps (Box, Dropbox, Google Drive), cloud services (AWS, Azure), and Microsoft Fabric (Power BI) are billed on data security processing units.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: Meter; Why it matters; Risk assessment; rationale: cost",
+      "type": "cost",
+      "claim": "Purview pay-as-you-go billing is Azure based.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "The billing mechanisms are Azure based",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "An Azure bill is generated at the end of each month for pay-as-you-go charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "An Azure bill is generated at the end of the month for the total number of pay-as-you-go charges across all Microsoft solutions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The billing models page links to Microsoft Purview pricing and the Azure pricing calculator for estimates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Understand pricing and estimate your expected monthly costs for pay-as-you-go capabilities: Microsoft pay-as-you-go pricing; Estimate your costs for Microsoft Purview pay-as-you-go feature use",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Not yet published; rationale: cost",
+      "type": "absence",
+      "claim": "The report page publishes no separate charge for the report itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management pay-as-you-go usage report licensing price charge prerequisites. Read the full reports page and billing-models; the report section points to billing details and states no separate report charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What's changing; Why it matters; Cost and licensing: Meter and Caps; Scope; Governance controls",
+      "type": "cost",
+      "claim": "Insider Risk Management processing-unit spend depends on activities from selected non-Microsoft 365 indicators in data theft and data leak policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Insider Risk Management processes user activities corresponding to the non-Microsoft 365 indicators selected in data theft and data leak policies to generate insights, alerts, and cases. ... Billing is based on the number of processing units utilized.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Administrators can turn off cloud storage indicators for apps they do not want to use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "After configuring the cloud storage indicators, you can turn off indicators for the apps you don't want to use in settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Security & identity; Why it matters; Scope; rationale: risk",
+      "type": "applicability",
+      "claim": "Insider Risk Management role groups govern access to the solution and its reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+      "quote": "To get started and view Insider Risk Management reports, you must be a member of the applicable role or role group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls: prose after table",
+      "type": "role",
+      "claim": "Configuring policies and settings needs the Insider Risk Management or Insider Risk Management Admins role group.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Members of the following roles ... have the same solution permissions included with the Insider Risk Management Admins role group: ... Global Administrator ... Compliance Administrator ... Organization Management ... Compliance Administrator",
+      "severity": "blocker",
+      "fix": "Replace the two sentences about configuration and role assignment with: 'Members of the Insider Risk Management or Insider Risk Management Admins role group can configure policies and settings. Microsoft Entra ID Global Administrator and Compliance Administrator, and Microsoft Purview Organization Management and Compliance Administrator, can assign users to these groups and have the same solution permissions as Insider Risk Management Admins.' Source: https://learn.microsoft.com/purview/insider-risk-management-permissions."
+    },
+    {
+      "n": 52,
+      "where": "Governance controls: prose after table",
+      "type": "role",
+      "claim": "Global Administrator, Compliance Administrator and Organization Management can assign users to Insider Risk Management role groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Members of the following roles can assign users to Insider Risk Management role groups ... Microsoft Entra ID Global Administrator ... Microsoft Entra ID Compliance Administrator ... Microsoft Purview Organization Management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: Who sees it",
+      "type": "role",
+      "claim": "The reports page says report permission requirements differ by report area.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+      "quote": "Permission requirements differ for viewing reports for alerts and cases and the permissions required to view reports for analytics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Who sees it",
+      "type": "applicability",
+      "claim": "The reports page says administrative units can affect access to reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+      "quote": "If your organization uses administrative units, access might vary for these reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The usage report makes no change to identity.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Insider Risk pay-as-you-go report sign-in identity; Insider Risk Management pay-as-you-go report permissions role groups user detail identity sign-in data actions. Read reports and permissions; neither explicitly states an unchanged identity mechanism.",
+      "severity": "major",
+      "fix": "Remove 'No change to identity or sign-in.' Retain the following supported statement about role-group access."
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The usage report makes no change to sign-in.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Insider Risk pay-as-you-go report sign-in identity. Read reports, permissions and returned identity-related excerpts; no source states that this report leaves sign-in behaviour unchanged.",
+      "severity": "major",
+      "fix": "Remove 'No change to identity or sign-in.' Retain the following supported statement about role-group access."
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The report takes no action.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management pay-as-you-go reports data policy actions. Read reports and returned indicator/settings excerpts; Microsoft describes viewing usage and tuning policies, but does not state that the report takes no action.",
+      "severity": "major",
+      "fix": "Replace 'No change: the report reads billing usage and takes no action.' with 'The report shows billed processing usage by data source category and activity indicator over time.' Source: https://learn.microsoft.com/purview/insider-risk-management-reports."
+    },
+    {
+      "n": 58,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "The report reads no new data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management pay-as-you-go reports data policy actions. Read reports and billing-models; neither describes the report's data-reading architecture or explicitly excludes new data reads.",
+      "severity": "minor",
+      "fix": "Remove 'it reads no new data and changes no policy' from the risk rationale; join the remaining supported clauses as 'Low. The report shows billed usage that already exists, and Insider Risk Management role groups govern who can open the solution.'"
+    },
+    {
+      "n": 59,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "The report changes no policy.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management pay-as-you-go reports data policy actions. Read reports and returned policy/settings excerpts; the usage-report description does not explicitly state that it makes no policy changes.",
+      "severity": "minor",
+      "fix": "Remove 'it reads no new data and changes no policy' from the risk rationale; join the remaining supported clauses as 'Low. The report shows billed usage that already exists, and Insider Risk Management role groups govern who can open the solution.'"
+    },
+    {
+      "n": 60,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The report presents usage that has already been billed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+      "quote": "The reports let you explore granular breakdowns of billed processing usage across different data source categories and activity indicators over time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance guidance: Before rollout, first bullet",
+      "type": "consistency",
+      "claim": "The governance checklist asks administrators to check the Azure subscription linkage, but no controls row covers that linkage.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Confirm with the Azure subscription owner that Purview pay-as-you-go charges are linked to the expected subscription and cost centre. Controls cover report viewing, indicators, role membership and Usage center, not subscription linkage.",
+      "severity": "minor",
+      "fix": "Remove the subscription-linkage check from the Governance guidance checklist; keep the supported Azure subscription prerequisite in Cost and licensing and Scope. Do not add a controls row."
+    },
+    {
+      "n": 62,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "End users see nothing as a result of this change.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management pay-as-you-go usage report end users employee experience impact changes. Read reports and returned licensing, planning and policy excerpts; no passage explicitly states that end users see no change.",
+      "severity": "minor",
+      "fix": "Replace 'end users see nothing' with 'the report is aimed at administrators reviewing billed usage.' The roadmap describes the report as empowering IRM admins to identify cost-saving opportunities and tune their policies."
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T07:02:17.900Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=511816",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/purview-billing-models",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/purview-billing-usage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Viewing Insider Risk Management pay-as-you-go usage by data source category and indicator",
+        "docs": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+        "reachable": true,
+        "segments": [
+          "Insider Risk Management",
+          "Reports",
+          "Pay-as-you-go"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which policy indicators, including pay-as-you-go indicators, are enabled for all insider risk policies",
+        "docs": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Insider Risk Management",
+          "Policy indicators"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Who can configure Insider Risk Management policies and settings",
+        "docs": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Roles and groups",
+          "Roles groups",
+          "Insider Risk Management",
+          "Edit",
+          "Choose users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Who can configure Insider Risk Management policies and settings",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "reachable": true,
+        "token": "Add-RoleGroupMember",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether each Purview pay-as-you-go feature is paused or active",
+        "docs": "https://learn.microsoft.com/purview/purview-billing-usage",
+        "reachable": true,
+        "segments": [
+          "Usage center",
+          "Pay-as-you-go"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

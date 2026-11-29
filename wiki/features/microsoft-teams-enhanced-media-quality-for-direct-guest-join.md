@@ -93,15 +93,17 @@ changes:
     note: "Corrected after the independent check: Google Meet DGJ on Teams Rooms for Android now reflects Learn's September 2026 release notes; action set to prepare; one firewall checklist bullet and a WebRTC aside removed."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 81
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0

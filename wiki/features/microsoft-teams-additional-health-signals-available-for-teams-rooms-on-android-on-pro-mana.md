@@ -96,15 +96,17 @@ changes:
     note: "Correction: removed the 'portal-only' conclusion, extended the webhook path and noted the Add incident webhook label, and removed the role-membership checklist bullet."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 96 statements confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 96
+  claims: 95
+  confirmed: 95
   unconfirmed: 0
   contradicted: 0
   attempts: 0

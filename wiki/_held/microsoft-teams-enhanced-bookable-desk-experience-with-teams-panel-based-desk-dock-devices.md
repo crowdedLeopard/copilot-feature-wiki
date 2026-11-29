@@ -114,7 +114,21 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
   - date: "2026-11-29"
     note: "Corrected: the desk reservation restriction command now includes -AllBookInPolicy $false, without which other users' requests are still auto-approved; the licence purchase path is given in full."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
+verification:
+  status: "held"
+  date: "2026-11-29"
+  version: 3
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 75
+  confirmed: 73
+  unconfirmed: 0
+  contradicted: 2
+  attempts: 1
+  hash: "f094ea1786b467748e5d4863a9e7abbd"
 ---
 
 ## What's changing
@@ -219,4 +233,14 @@ Where hubs are deployed, expect two support questions: why a desk shows **Reserv
 risk: Low. Nothing happens until an organisation buys, licenses and configures a hub for a desk; the exposure is names and reservation times on the desk screen, and visitors booking desks with no documented admin switch.
 cost: Medium. Each desk hub needs its own Teams Shared Space licence, an add-on that Microsoft's licensing page refers to as an $8 licence, plus the hardware itself.
 impact: Low. Only people who sit at desks fitted with a Teams desk hub, and the facilities and Teams device admins who deploy them, notice the change.
+-->
+
+<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: The desk itself; Open questions: first bullet / absence: Microsoft has not said whether licensing the desk hub also removes the need for a separate space licence for its desk. | Found: If a Microsoft Teams Shared Space license is already being used for a bookable desk's dock device or a BYOD room's Teams panel device, no additional Microsoft Teams Shared Space - Single Space license is required. | Fix: Replace 'Microsoft has not said whether the hub's licence also counts as the desk's space licence (see Open questions)' with 'Microsoft says no additional Teams Shared Space - Single Space licence is required when a Shared Space licence is already used for the bookable desk's dock device.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing and remove the first Open questions bullet. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing
+- [contradicted, blocker] Governance guidance: Before rollout / licensing: Administrators should budget a Shared Space licence per hub separately from licences backing those desks. | Found: If a Microsoft Teams Shared Space license is already being used for a bookable desk's dock device or a BYOD room's Teams panel device, no additional Microsoft Teams Shared Space - Single Space license is required. | Fix: Replace the budgeting bullet with 'Budget one Teams Shared Space licence per hub; Microsoft says no additional Teams Shared Space - Single Space licence is required for a bookable desk whose dock device already uses Shared Space.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model / licensing: The licensing model is add-on. | Found: Microsoft Teams Shared Space is an add-on license for Teams that supports hybrid work by allowing organizations to designate devices as shared devices. | Fix: Add 'Microsoft Teams add-on licenses' at https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing to sources; it explicitly identifies Shared Space as an add-on and documents the desk-dock licensing exception. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing
+- [supported, minor] Cost and licensing: The desk itself / licensing: For a limited time, Teams Premium users can book desks without a space licence. | Found: For a limited time, users with a Teams Premium license can also book desks that aren't backed by a space license. | Fix: Replace the exception sentence with 'During the transition, customers with active Teams Premium subscriptions continue to enjoy individual desk booking until renewal.' Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements, which qualifies the less precise Desks page. | Source: https://learn.microsoft.com/microsoft-365/places/room-desk-booking/desks
 -->

@@ -46,6 +46,9 @@ sources:
   - title: "teamworkFeaturesConfiguration resource type"
     url: "https://learn.microsoft.com/graph/api/resources/teamworkfeaturesconfiguration?view=graph-rest-beta"
     kind: "learn"
+  - title: "Reserving a room using a QR code on a Teams Panel"
+    url: "https://learn.microsoft.com/microsoftteams/devices/reserving-rooms-with-a-qr-code"
+    kind: "learn"
 videos: []
 related: ["microsoft-teams-ad-hoc-room-reservation-from-teams-rooms-on-windows-console","microsoft-teams-one-stop-admin-portal-for-teams-devices-with-teams-rooms-pro-management","microsoft-teams-improved-device-settings-experience-on-teams-rooms-on-android"]
 controls:
@@ -66,19 +69,23 @@ changes:
     note: "New briefing: ad-hoc room reservation on Teams Rooms on Android consoles, its per-device setting, Teams Rooms Pro licensing and the move of Android settings management to the Pro Management portal."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected after the independent check: added the Administrative Unit limit on Pro Management portal access, narrowed who can reserve to Microsoft's wording, and softened what facilities teams will see on room calendars."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 47
-  unconfirmed: 2
+  claims: 51
+  confirmed: 50
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "174dbfc1db71c8588ac7b632bb0fafd3"
+  attempts: 0
+  hash: "ff9b7487cc245c10076c72253ac58de3"
 ---
 
 ## What's changing
@@ -91,7 +98,7 @@ The roadmap item is **Launched** for General Availability, with a target of Apri
 
 ## Why it matters
 
-The change moves some room booking to the room itself. A walk-in group can hold a free room on the room calendar instead of risking being displaced by someone who books it from a desk a minute later. Facilities teams that use room calendars for utilisation figures will see these short-notice bookings alongside scheduled ones.
+The change moves some room booking to the room itself. A walk-in group can hold a free room on the room calendar instead of risking being displaced by someone who books it from a desk a minute later. Facilities teams that use room calendars for utilisation figures should check how these short-notice reservations appear.
 
 Microsoft has not stated what happens on arrival, so check a Pro-licensed console on the April 2026 app or later to see whether the button shows. The timing also matters for where the setting is managed: Microsoft is moving Teams Rooms on Android device management from the Teams admin center to the Teams Rooms Pro Management portal, so the configuration-profile route the feature page names is being retired.
 
@@ -104,7 +111,7 @@ Microsoft has not stated what happens on arrival, so check a Pro-licensed consol
 - Microsoft does not describe which identity creates the reservation. Confirm it on a test room rather than assume it is the room's resource account.
 
 **Autonomy & actions**
-- Anyone at the console can place a booking on the room calendar while the room is free. The control is the per-device **Allow ad hoc room reservation** setting; how long a reservation lasts and whether the room mailbox's Exchange calendar processing settings apply to it are not documented for Teams Rooms on Android.
+- Microsoft describes the feature as allowing room users to book the meeting room for immediate use when it is available. The control is the per-device **Allow ad hoc room reservation** setting; how long a reservation lasts and whether the room mailbox's Exchange calendar processing settings apply to it are not documented for Teams Rooms on Android.
 
 **Change & support**
 - The release notes say the feature may reach some device makes and models later than others, so rooms with different hardware may behave differently for a while.
@@ -153,7 +160,7 @@ Microsoft has not stated what happens on arrival, so check a Pro-licensed consol
 </tbody>
 </table>
 
-The setting is per device. The feature page also says it can be set with the Teams Rooms on Android configuration profile in the Teams admin center, but gives no path, and Microsoft is retiring Teams admin center management of Teams Rooms on Android in favour of the Teams Rooms Pro Management portal. Existing Teams admin center configuration profiles can be imported there as settings templates (**Settings** > **Device settings** > **Templates (Preview)** > **Import Configuration Profiles**). The Pro Management portal's list of remotely managed settings for Teams Android devices does not include **Allow ad hoc room reservation** at the time of writing (November 2026). Access to the Pro Management portal requires a Microsoft Entra role such as Teams Administrator or Teams Device Administrator, or a Pro Management portal role; changing device settings there needs role-based access control permissions for Rooms Management. Microsoft Graph's Teams device configuration resource has no property for this setting at the time of writing.
+The setting is per device. The feature page also says it can be set with the Teams Rooms on Android configuration profile in the Teams admin center, but gives no path, and Microsoft is retiring Teams admin center management of Teams Rooms on Android in favour of the Teams Rooms Pro Management portal. Existing Teams admin center configuration profiles can be imported there as settings templates (**Settings** > **Device settings** > **Templates (Preview)** > **Import Configuration Profiles**). The Pro Management portal's list of remotely managed settings for Teams Android devices does not include **Allow ad hoc room reservation** at the time of writing (November 2026). Access to the Pro Management portal requires a Microsoft Entra role such as Teams Administrator or Teams Device Administrator, or a Pro Management portal role; changing device settings there needs role-based access control permissions for Rooms Management. Administrators scoped to an Administrative Unit in Microsoft Entra ID cannot access the portal through that scope; an administrator with full access must create custom roles in the Pro Management portal to delegate granular access. Microsoft Graph's Teams device configuration resource has no property for this setting at the time of writing.
 
 ## Open questions
 
@@ -165,15 +172,11 @@ The setting is per device. The feature page also says it can be set with the Tea
 <!-- rationale
 risk: Low. The console books only the room it sits in, and a per-device setting, Allow ad hoc room reservation, turns the Reserve button off.
 cost: None. The roadmap item and the Teams Rooms release notes place ad-hoc room reservation in Teams Rooms Pro, so rooms already on Pro get it; rooms on Teams Rooms Basic would need a Pro licence.
-impact: Medium. People who use Pro-licensed Teams Rooms on Android rooms see a new Reserve button, and facilities teams see walk-in bookings on room calendars.
+impact: Medium. People who use Pro-licensed Teams Rooms on Android rooms see a new Reserve button, and facilities teams should check how walk-in reservations appear.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: portal access roles / role: Portal-access guidance lists an appropriate Microsoft Entra role such as Teams Administrator or Teams Device Administrator, or a portal role, without an exception for Administrative Unit-scoped administrators. | Found: If an admin is scoped to an Administrative Unit in Entra ID, they won't be able to access the portal. In that case, have an administrator with full access create custom roles in the Pro Management Portal to delegate granular access. | Fix: Add after the access-role sentence: 'Administrators scoped to an Administrative Unit in Microsoft Entra ID cannot access the portal through that scope; an administrator with full access must create custom roles in the Pro Management portal to delegate granular access.' The qualification is at https://learn.microsoft.com/microsoftteams/rooms/aboutunifieddevicemanagement-pmp1. | Source: https://learn.microsoft.com/microsoftteams/rooms/aboutunifieddevicemanagement-pmp1
-- [unsupported, blocker] Risk assessment: Autonomy & actions / role: Anyone at the console can place a room-calendar booking while the room is free. | Found: Searched: Teams Rooms on Android Reserve button anyone console user authentication sign in reservation. Opened mtr-home-refresh and rooms-release-note. They say users can book the meeting room but do not state that every person at the console is eligible without further conditions. | Fix: Replace 'Anyone at the console can place a booking on the room calendar while the room is free.' with 'Microsoft describes the feature as allowing room users to book the meeting room for immediate use when it is available.' This wording is supported by https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh.
-- [unsupported, major] Why it matters; rationale: impact / behaviour: Facilities teams will see console-created short-notice bookings alongside scheduled bookings on room calendars. | Found: Searched: "Teams Rooms on Android" "ad-hoc room reservation" organizer subject duration Exchange calendar processing. Opened mtr-home-refresh and rooms-release-note. They document room booking and the Reserve action but do not describe how these entries appear to facilities teams. | Fix: Replace 'Facilities teams that use room calendars for utilisation figures will see these short-notice bookings alongside scheduled ones.' with 'Facilities teams that use room calendars for utilisation figures should check how these short-notice reservations appear.' Replace 'and facilities teams see walk-in bookings on room calendars' in the impact rationale with 'and facilities teams should check how walk-in reservations appear'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Not in this item / behaviour: Teams panels have separate room-reservation features and settings. | Found: Teams Panels supports the ability for users to reserve the room by scanning a QR code on the home screen. ... you can turn it off on the device by going to Settings > Device settings > Teams Admin Settings > Meetings and turning off Allow room reservations by QR code. | Fix: Add https://learn.microsoft.com/microsoftteams/devices/reserving-rooms-with-a-qr-code to sources for the sentence that Teams panels have their own reservation features and settings. | Source: https://learn.microsoft.com/microsoftteams/devices/reserving-rooms-with-a-qr-code
+- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist directs readers to inventory room licensing using License Type, but the controls table contains no licensing-inventory row. | Found: List the rooms ... using the **License Type** column in the Pro Management portal **Rooms** view. | The controls table contains only Whether the Reserve button for ad-hoc room reservation appears on a Teams Rooms on Android console. | Fix: Remove the first Before rollout bullet that directs readers to list room licences using the License Type column; leave the accurate Scope description of that column unchanged.
 -->

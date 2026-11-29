@@ -5,28 +5,1002 @@
   "status": "held",
   "date": "2026-11-29",
   "version": 3,
-  "model": "none",
-  "engine": "manual",
-  "attempts": 2,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
   "hold": {
-    "reason": "unverified",
+    "reason": "failed",
     "since": "2026-11-29",
     "reasons": [
-      "Written but not yet checked against Microsoft Learn."
+      "2 blocking findings (claims 62, 70)"
     ]
   },
   "counts": {
-    "claims": 0,
-    "confirmed": 0,
+    "claims": 75,
+    "confirmed": 73,
     "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
+    "contradicted": 2,
+    "blocker": 2,
     "major": 0,
-    "minor": 0
+    "minor": 2
   },
-  "summary": "Written but not yet checked against Microsoft Learn.",
-  "claims": [],
-  "precheck": null,
+  "summary": "Hold: the briefing leaves a documented licensing exception unresolved and tells administrators to budget separate desk licences. Microsoft's Teams add-on licensing table says no additional Shared Space - Single Space licence is required when Shared Space already licenses the desk's dock device. The roadmap facts and the listed control paths and commands are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists the feature as Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is August CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Android.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-09-02T22:56:59.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-02T22:56:59\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Scope: Devices",
+      "type": "record",
+      "claim": "The feature uses the Teams panel app on panel-based desk dock devices such as Yealink Linkhub.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The Teams panel app now enables devices, such as the Yealink Linkhub, to enhance bookable desk experiences by indicating at-a-glance availability and letting visitors book directly on the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "A desk hub is a touchscreen device installed at a bookable desk.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "The Teams desk hub is a touch screen device installed at a bookable desk that displays availability, upcoming reservations, and options for managing your reservation directly from the touch screen.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Each desk hub requires a Microsoft Teams Shared Space licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "A Teams Shared Space license is required for each device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing",
+      "quote": "Microsoft Teams Shared Space is an add-on license for Teams that supports hybrid work by allowing organizations to designate devices as shared devices.",
+      "severity": "minor",
+      "fix": "Add 'Microsoft Teams add-on licenses' at https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing to sources; it explicitly identifies Shared Space as an add-on and documents the desk-dock licensing exception."
+    },
+    {
+      "n": 12,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Shared Space licensing page lists Desk dock for bookable desks as a covered device type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
+      "quote": "Teams Shared Space license can be used for the following Teams device types: ... Desk dock for bookable desks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Each Shared Space device licence enables one device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
+      "quote": "Note that each license enables one device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The capability is admin-opt-in because the organisation must configure the desk and device before use.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "Your organization must configure the desk and associated device before it can be used.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Desk mode is configured in Places management web app via desk > ellipsis (...) > Edit properties > Mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "In the Places management web app, find the desk or desk pool. ... Select the ellipsis (...) next to it, then select Edit properties. ... Choose the desired mode from the Mode dropdown.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].api; Governance controls table; Governance guidance",
+      "type": "command",
+      "claim": "Set-PlaceV3 -Identity <DeskOrWorkspacePlaceId> -Mode @{Name='DropIn'} sets desk or workspace mode to DropIn.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placev3",
+      "quote": "This example updates the mode value to DropIn mode. ... Set-PlaceV3 -Identity <DeskOrWorkspacePlaceId> -Mode @{Name='DropIn'}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Reservation restrictions are in Places management web app via place > ellipsis (...) > Edit reservation settings > Restrict reservation to specific users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "Restrict reservation to specific users or groups ... In the Places management web app, find the place you want to configure. ... Select the ellipsis (...) next to it, then select Edit reservation settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].api; Governance controls table; Governance guidance",
+      "type": "command",
+      "claim": "Set-CalendarProcessing <desk_mailbox_alias> -BookInPolicy <BookableGroupDL> -AllBookInPolicy $false controls automatic booking approval for the desk mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing",
+      "quote": "The BookInPolicy parameter specifies users or groups ... automatically approved. ... $false: In-policy requests from all users aren't automatically approved (approval by a delegate is required).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "BookInPolicy lists users or groups whose in-policy requests are automatically approved.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing",
+      "quote": "The BookInPolicy parameter specifies users or groups who are allowed to submit in-policy meeting requests to the resource mailbox that are automatically approved.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "AllBookInPolicy $false ends automatic approval for all users outside the explicit booking list, requiring delegate approval.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing",
+      "quote": "$false: In-policy requests from all users aren't automatically approved (approval by a delegate is required).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2]; Risk assessment; Governance controls; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no admin UI or API setting specifically disabling Reserve as guest on desk hubs as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams desk hub disable guest reservations admin setting BookInPolicy'; 'desk hub guest disable'; 'Teams desk hub guest setting policy'. Opened desk hub support, Teams panels, device release notes, Places admin web app and CalendarProcessing; no guest-specific switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[3].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Cloud peripheral-data ingestion is controlled in Teams Rooms Pro Management portal via Settings > General > BYOD Rooms and Desk management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "BYOD Rooms and Desk management ... This setting option is located under the General tab in Teams Pro Management portal and controls if peripheral data is ingested into the cloud service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[3].api; Governance controls table; Risk assessment; Governance guidance",
+      "type": "command",
+      "claim": "Set-CsTeamsBYODAndDesksPolicy -Identity <policy name> -DeviceDataCollection Disabled disables peripheral data collection in the named policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "The following example configures the DeviceDataCollection setting. ... Set-CsTeamsBYODAndDesksPolicy -Identity \"Test\" -DeviceDataCollection Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[3].note; Governance controls: Data collection",
+      "type": "applicability",
+      "claim": "DeviceDataCollection is a policy applying to users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "Grant-CSTeamsBYODAndDesksPolicy -PolicyName Test -Identity testuser@test.onmicrosoft.com",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[3].scope; controls[3].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Pro Management portal cloud ingestion setting governs the tenant's peripheral data rather than an individual user's policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "This setting option is located under the General tab in Teams Pro Management portal and controls if peripheral data is ingested into the cloud service. ... Disabling this setting will stop showing any reports for BYOD rooms or Desks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[3].note; Governance controls table",
+      "type": "default",
+      "claim": "The portal cloud ingestion setting is enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "This feature is currently enabled by default, but admins have the option to disable it with this function.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[3].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Disabling the portal setting stops showing desk reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "Disabling this setting will stop showing any reports for BYOD rooms or Desks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[3].note; Governance controls: Data collection",
+      "type": "behaviour",
+      "claim": "Disabling DeviceDataCollection stops affected users' BYOD and desk information flowing to the service and supplying report signals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "Disabling this setting for certain users will cause BYOD and desk information to cease flowing to the service. The Teams BYOD and Desk solution requires peripheral data sent from users ... to ... generate reports",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Bookable desks rely on peripheral data sent from users' Teams clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "Bookable desks in Microsoft Teams use peripheral data crowdsourced from the Teams desktop client running on the users' laptops to discover peripherals. This data also helps you understand when those associated desk pools or individual desks are used.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The September 09, 2026 Teams admin release notes announce desk reservation directly on devices such as Yealink Linkhub.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "September 09, 2026 ... Teams desk hub devices, such as Yealink Linkhub, now help users find and reserve available desks directly from the device",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Scope: Devices",
+      "type": "date",
+      "claim": "The August 2026 Teams devices release notes describe desk-hub support for Teams panel-based devices like Logi Dock Flex.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
+      "quote": "August 2026 ... Desk hub device support: The experience on Teams panel-based desk hub devices like Logi Dock Flex is updated to work better with Teams bookable desks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A green desk-hub LED indicates the desk can be reserved.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "When a desk is available, the desk hub's LED shines green to indicate the desk can be reserved.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The desk-hub screen shows the desk name.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "Teams desk hub shows the current date, time, desk name, availability status, and any upcoming reservations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "The desk-hub screen shows availability.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "Teams desk hub shows the current date, time, desk name, availability status, and any upcoming reservations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The desk hub displays upcoming reservations.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "Teams desk hub shows the current date, time, desk name, availability status, and any upcoming reservations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Reservations made through Microsoft Places appear on the hub calendar.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "Reservations created through Microsoft Places appear on the desk hub calendar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Scope: Users",
+      "type": "behaviour",
+      "claim": "Tenant users reserve an available desk by connecting their laptop to the hub cable with Teams open.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "To reserve an available desk: ... Make sure Microsoft Teams is open on your laptop. ... Connect your laptop to the desk hub cable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Connecting the laptop to the hub cable while Teams is running checks in to an existing reservation.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "To check in, connect your laptop to the Teams desk hub cable while Microsoft Teams is running.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "After check-in the hub screen displays the person's name, visible on the shared desk screen.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "After check-in the Teams desk hub screen will display your name and reservation time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "After check-in the hub displays the reservation time.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "After check-in the Teams desk hub screen will display your name and reservation time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Manage lets a user extend the reservation when time is available.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "If additional time is available, you can extend your reservation. ... Select Manage. ... Select Extend reservation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Manage lets a user check out of the reservation.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "On the Teams desk hub, select Manage. ... Select Check out.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "title; summary; What's changing; Why it matters; Scope: Users",
+      "type": "behaviour",
+      "claim": "Visitors outside the tenant can reserve desks on the touchscreen using Reserve as guest.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "If you're visiting from another organization and don't belong to the organization associated with the desk, you can reserve the desk as a guest. ... On the Teams desk hub, select Reserve as guest.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Guest reservations display Reserved rather than a person's name.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "When a guest reservation is confirmed, the Teams desk hub will display Reserved instead of a person's name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A guest reservation made between 8:00 AM and 5:00 PM runs until 5:00 PM unless there is a subsequent reservation that day.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "Between 8:00 AM and 5:00 PM: ... your reservation will automatically book until 5:00 PM, unless there is another reservation later that day.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "When there is a later reservation that day, the guest reservation ends 15 minutes before it.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "If another reservation begins later that day, your reservation will end 15 minutes before the next one.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Guest reservations outside 8:00 AM to 5:00 PM last two hours.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "Outside the hours of 8:00 AM and 5:00 PM: ... The reservation lasts for two hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "behaviour",
+      "claim": "Reserve as guest uses the hub's confirmation flow without requiring the visitor to sign in on the hub.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "On the Teams desk hub, select Reserve as guest. ... Review the confirmation message: \"Only use this when you are not in this organization's tenant.\" ... Select OK.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].note; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Assigned desks cannot be reserved through the hub.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "If a desk is configured as assigned or unavailable in Microsoft Places, it can't be reserved through the Teams desk hub.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].note; Risk assessment; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Unavailable desks cannot be reserved through the hub, including desks placed under maintenance.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "If a desk is configured as assigned or unavailable in Microsoft Places, it can't be reserved through the Teams desk hub.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The hub does not currently show Assigned and Unavailable statuses.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "These statuses aren't currently shown on the desk hub.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Teams notifies users of unavailable or assigned desks when they connect their laptops.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "If you connect your laptop, Teams notifies you that the desk is unavailable or assigned to another user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Why it matters; Risk assessment; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "The hub currently shows no check-in button even when the reservation requires check-in.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "Currently, a check-in button isn't displayed on the Teams desk hub, even when a reservation requires check-in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Users can check in through the check-in email.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+      "quote": "You can also check in using the check-in email sent at the start of your reservation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing; Governance controls: Pro Management portal access",
+      "type": "date",
+      "claim": "Before April 2026, Microsoft Teams Shared Space was called Microsoft Teams Shared Devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
+      "quote": "Prior to April 2026, this license was called Microsoft Teams Shared Devices license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: Price; rationale: cost",
+      "type": "cost",
+      "claim": "Microsoft's Shared Space page refers to a single $8 Shared Space licence without the briefing asserting a billing period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
+      "quote": "Aside from Teams devices, a single $8 Shared Space license can be used to enable 4 bookable desks or bring your own device (BYOD) rooms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: Price",
+      "type": "admin-path",
+      "claim": "Purchase Shared Space in Microsoft 365 admin center via Billing > Purchase services > View products > Collaboration and communication > Microsoft Teams Shared Space > Details.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
+      "quote": "go to Billing > Purchase services. ... select View products. ... Select the Collaboration and communication filter. ... find Microsoft Teams Shared Space, and select Details.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing: No free desk licences from a hub",
+      "type": "licensing",
+      "claim": "Using a paid Shared Space licence for desks or BYOD rooms unlocks three additional $0 Single Space licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
+      "quote": "When a Teams Shared Space license is provisioned for a bookable desk or BYOD room, the admin will see three additional $0 Microsoft Teams Shared Space - Single Space licenses that can be allocated to three additional bookable desks or BYOD rooms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing: No free desk licences from a hub",
+      "type": "licensing",
+      "claim": "A Shared Space licence used for a device cannot acquire additional Single Space licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
+      "quote": "When a Teams Shared Space license is used for a device, you cannot use it to acquire additional Shared Space - Single Space licenses for BYOD rooms or bookable desks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing: The desk itself",
+      "type": "licensing",
+      "claim": "Places individual desk booking generally requires a space licence, subject to the stated Teams Premium transition exception.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/desks",
+      "quote": "Individual desk booking is a premium feature that requires desks to be backed by a space license. For a limited time, users with a Teams Premium license can also book desks that aren't backed by a space license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Cost and licensing: The desk itself",
+      "type": "licensing",
+      "claim": "For a limited time, Teams Premium users can book desks without a space licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/desks",
+      "quote": "For a limited time, users with a Teams Premium license can also book desks that aren't backed by a space license.",
+      "severity": "minor",
+      "fix": "Replace the exception sentence with 'During the transition, customers with active Teams Premium subscriptions continue to enjoy individual desk booking until renewal.' Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements, which qualifies the less precise Desks page."
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing: The desk itself; Open questions: first bullet",
+      "type": "absence",
+      "claim": "Microsoft has not said whether licensing the desk hub also removes the need for a separate space licence for its desk.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing",
+      "quote": "If a Microsoft Teams Shared Space license is already being used for a bookable desk's dock device or a BYOD room's Teams panel device, no additional Microsoft Teams Shared Space - Single Space license is required.",
+      "severity": "blocker",
+      "fix": "Replace 'Microsoft has not said whether the hub's licence also counts as the desk's space licence (see Open questions)' with 'Microsoft says no additional Teams Shared Space - Single Space licence is required when a Shared Space licence is already used for the bookable desk's dock device.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing and remove the first Open questions bullet."
+    },
+    {
+      "n": 63,
+      "where": "Scope: Devices",
+      "type": "date",
+      "claim": "The certified panels list gives Logitech Dock Flex (VR0035) a September 3, 2026 certification end date with re-certification pending.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/teams-panels-certified-hardware",
+      "quote": "| Logitech Dock Flex (VR0035) | `1.10.81` | September 3, 2026 (re-certification is pending) | 10 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Scope: Prerequisites; Governance guidance: Before rollout; controls[0]",
+      "type": "applicability",
+      "claim": "Reservable and Drop-in are the desk modes that enable desk booking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/desks",
+      "quote": "To make a desk bookable, set the mode to Reservable or Drop-In. A mailbox is created automatically if one isn't provided.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[0].note; Scope: Admin roles; Governance controls: Roles",
+      "type": "role",
+      "claim": "Places, Building and Desk Admins manage desk modes and reservation settings in the Places management web app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "The Microsoft Places Management web application enables Places, Building, and Desk Admins to manage the Places directory, including ... configuring desk modes and reservation settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls: Roles",
+      "type": "licensing",
+      "claim": "The admin account needs an Exchange licence to access the Places management web app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "The admin account must have an Exchange license assigned and a mailbox enabled to access the Management Web App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls: Roles",
+      "type": "availability",
+      "claim": "The admin account must have an enabled mailbox to access the Places management web app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "The admin account must have an Exchange license assigned and a mailbox enabled to access the Management Web App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls: Roles",
+      "type": "availability",
+      "claim": "EnablePlacesWebApp must be enabled for the tenant for admins to access the management web app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "The \"EnablePlacesWebApp\" setting must be enabled for the tenant in order for the admin users to access the Management Web App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls: Pro Management portal access",
+      "type": "licensing",
+      "claim": "Pro Management portal access requires at least one Pro, Premium or Teams Shared Space licence, called Teams Shared Device in the cited portal documentation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "To have access to the portal, you'll need at least one pro, premium, or Teams Shared Device (TSD) license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "Administrators should budget a Shared Space licence per hub separately from licences backing those desks.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing",
+      "quote": "If a Microsoft Teams Shared Space license is already being used for a bookable desk's dock device or a BYOD room's Teams panel device, no additional Microsoft Teams Shared Space - Single Space license is required.",
+      "severity": "blocker",
+      "fix": "Replace the budgeting bullet with 'Budget one Teams Shared Space licence per hub; Microsoft says no additional Teams Shared Space - Single Space licence is required for a bookable desk whose dock device already uses Shared Space.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing."
+    },
+    {
+      "n": 71,
+      "where": "Risk assessment: Security & identity; Open questions: account bullet",
+      "type": "absence",
+      "claim": "The desk-hub-specific pages do not describe the hub's sign-in account or where its licence is assigned.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams desk hub sign in account'; 'desk hub Shared Space desk license resource account sign in deployment'. Opened desk hub support, release notes, Shared Space licensing and Teams panels; room-panel accounts are documented, but desk-hub account mapping is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Open questions: app update bullet",
+      "type": "absence",
+      "claim": "The desk-hub release notes do not resolve whether existing hubs obtain guest booking automatically or through an admin update.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams desk hub update automatically check-in button'. Opened Teams devices August 2026 release notes and Teams panels deployment page; the version and update-management capability are documented, but the desk-hub-specific update rollout is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[1].note; Governance controls: Reservation settings; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented how desk mailbox booking restrictions apply to guest reservations made on the hub.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Reserve as guest desk policy reservation restrictions'; 'Teams desk hub disable guest reservations admin setting BookInPolicy'. Opened desk hub support, Desks, Places admin web app and Set-CalendarProcessing; no mapping of guest touchscreen requests to booking restrictions found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls: Reservation settings",
+      "type": "behaviour",
+      "claim": "Reservation settings cannot be changed while a desk is in Assigned or Unavailable mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "Reservation settings can't be changed if the desk is in Assigned or Unavailable mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "The roadmap identifies Microsoft Teams as the product.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T07:02:12.148Z",
+    "summary": {
+      "links": 12,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=561031",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/teams/calls-devices/use-teams-desk-hub-reserve-manage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/teams-admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/desks",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/devices/teams-panels-certified-hardware",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placev3",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a desk can be reserved through the hub at all (desk mode: Reservable, Drop-in, Assigned, Unavailable)",
+        "docs": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+        "reachable": true,
+        "segments": [
+          "desk",
+          "ellipsis",
+          "Edit properties",
+          "Mode"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether a desk can be reserved through the hub at all (desk mode: Reservable, Drop-in, Assigned, Unavailable)",
+        "docs": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placev3",
+        "reachable": true,
+        "token": "Set-PlaceV3",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users or groups can reserve a desk",
+        "docs": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+        "reachable": true,
+        "segments": [
+          "place",
+          "ellipsis",
+          "Edit reservation settings",
+          "Restrict reservation to specific users or groups"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users or groups can reserve a desk",
+        "docs": "https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing",
+        "reachable": true,
+        "token": "Set-CalendarProcessing",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether peripheral data from Teams clients flows to the service for bookable desks",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "General",
+          "BYOD Rooms and Desk management"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether peripheral data from Teams clients flows to the service for bookable desks",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+        "reachable": true,
+        "token": "Set-CsTeamsBYODAndDesksPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
   "history": [
     {
       "date": "2026-11-29",
@@ -39,6 +1013,12 @@
       "status": "held",
       "version": 2,
       "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-29",
+      "status": "held",
+      "version": 3,
+      "model": "none"
     }
   ]
 }

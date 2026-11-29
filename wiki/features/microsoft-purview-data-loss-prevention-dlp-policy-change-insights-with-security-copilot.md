@@ -46,6 +46,12 @@ sources:
   - title: "Learn about data loss prevention"
     url: "https://learn.microsoft.com/purview/dlp-learn-about-dlp"
     kind: "learn"
+  - title: "Understand how Security Copilot is auto provisioned for eligible Microsoft 365 E5 and E7 customers"
+    url: "https://learn.microsoft.com/copilot/security/auto-provisioning-security-copilot"
+    kind: "learn"
+  - title: "Privacy and data security in Microsoft Security Copilot"
+    url: "https://learn.microsoft.com/copilot/security/privacy-data-security"
+    kind: "learn"
 videos: []
 related: ["data-loss-prevention-dlp-policy-change-insights-with-security-copilot","microsoft-purview-data-loss-prevention-new-guided-experience-to-diagnose-and-resolve-dlp-i","microsoft-purview-data-loss-prevention-data-security-triage-agent-summaries-and-categoriza","microsoft-purview-endpoint-data-loss-prevention-policy-sync-and-device-health-ai-powered-i","endpoint-dlp"]
 controls:
@@ -56,7 +62,7 @@ controls:
     note: "No setting is documented for this feature. The Purview source in Security Copilot is a prerequisite for Security Copilot experiences in Purview, not a switch for this feature alone."
 confidence: "low"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-11-29"
 roadmapModified: "2026-07-28T22:43:45"
 changes:
   - date: "2026-11-22"
@@ -69,19 +75,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-29"
+    note: "Correction: replaced the storage open question with one on policy version history, added Microsoft's Security Copilot workspace storage rule to Data exposure, and reworded the prerequisites line."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "6834fc8acac5c484bd2c770aaa7b910e"
+  contradicted: 0
+  attempts: 0
+  hash: "db36d79d8a132f1a58be17e0ed2d2431"
 ---
 
 ## What's changing
@@ -102,6 +112,7 @@ Microsoft has not stated what happens on arrival or whether an administrator has
 
 **Data exposure**
 - The roadmap says the capability analyses the pre-update and post-update versions of a DLP policy, so rule, condition, action and location settings are the input. Microsoft's Security Copilot inclusion page says relevant Customer Data may be copied, processed and stored by Security Copilot to provide responses. How this feature handles policy data is not described.
+- Microsoft documents general Security Copilot storage rules for Customer Data, including responses. Purview experiences use the default workspace, whose Customer Data storage location determines the geography where its responses are stored.
 - That page also says that if an organisation chooses not to share Microsoft 365 service data with Security Copilot in Owner settings, it cannot use Security Copilot with Microsoft products such as Microsoft Purview.
 
 **Security & identity**
@@ -131,7 +142,7 @@ Who: compliance and security administrators who maintain Purview DLP policies. T
 
 Clouds and platforms: the roadmap record lists Worldwide (Standard Multi-Tenant) and the Web platform. Release phases listed are Preview and General Availability. A separate briefing covers the roadmap item for GCC, GCC High and DoD.
 
-Prerequisites: none are published for this feature. The related Get insights with Copilot feature requires a Security Copilot licence and the Information protection admin role. Learn states that the Microsoft Purview source in Security Copilot is enabled by default and that the embedded experiences need it enabled.
+Prerequisites: Feature-specific prerequisites are not yet published. The related Get insights with Copilot feature requires a Security Copilot licence and the Information protection admin role. Learn states that the Microsoft Purview source in Security Copilot is enabled by default and that the embedded experiences need it enabled.
 
 ## Governance guidance
 
@@ -170,7 +181,7 @@ Two related controls exist for Security Copilot in Purview. In the Security Copi
 - Which role is required to see the explanations: Information protection admin, as for Get insights with Copilot, or another? Watch the Purview DLP pages on Learn.
 - Is there a tenant setting to turn the explanations on or off, and is it on by default? Watch Message center and Learn.
 - The Preview and General Availability targets (September and October CY2026) have passed with the status still In development. When will it reach tenants? Watch the Microsoft 365 roadmap item.
-- Where are the explanations stored, and are they kept as part of the policy's version history? Not yet described by Microsoft.
+- Are the explanations kept as part of the policy's version history? Not yet described by Microsoft.
 
 <!-- rationale
 risk: Low. The roadmap describes explanations of DLP policy changes for admins, with no stated change to enforcement; the default state is not stated, so this rates today's behaviour continuing.
@@ -178,10 +189,10 @@ cost: Variable. The roadmap says it uses Security Copilot, which is metered in S
 impact: Low. The roadmap identifies compliance and security administrators as the intended audience for the explanations. End users are not described as affected.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: Where are the explanations stored? / absence: Microsoft has not described where Security Copilot's policy change explanations are stored. | Found: Security Copilot experiences across Microsoft Defender, Entra, Purview, and Intune use the default workspace. Customer Data storage location is the geography where customer's prompts, responses, and any Customer Data associated with a workspace are stored. | Fix: Replace the final Open questions bullet with 'Are the explanations kept as part of the policy's version history? Not yet described by Microsoft.' Add to Data exposure: 'Microsoft documents general Security Copilot storage rules for Customer Data, including responses. Purview experiences use the default workspace, whose Customer Data storage location determines the geography where its responses are stored.' Cite https://learn.microsoft.com/copilot/security/auto-provisioning-security-copilot and https://learn.microsoft.com/copilot/security/privacy-data-security. Keep the existing narrower statement that feature-specific policy-data handling is not described. | Source: https://learn.microsoft.com/copilot/security/auto-provisioning-security-copilot
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Prerequisites / absence: No prerequisites are published for this feature, although the paragraph lists general and related-feature requirements. | Found: Searched: '"DLP" "policy change" "Security Copilot" default role license prerequisites storage version insights'. Read DLP testing and Purview Copilot overview. No feature-specific prerequisite list was found; the Purview source is a general prerequisite. | Fix: Replace 'Prerequisites: none are published for this feature.' with 'Feature-specific prerequisites are not yet published.' Keep the following related-skill requirements and general Purview source prerequisite.
+- [supported, minor] Risk assessment: Data exposure / behaviour: The default workspace's Customer Data storage location determines the geography where its responses are stored. | Found: Customer Data storage location is the geography where customer's prompts, responses, and any Customer Data associated with a workspace are stored. | Fix: Keep the workspace storage statement, but append: 'When data sharing is opted in, Customer Data such as prompts and responses may also be stored outside the chosen workspace geography.' Cite https://learn.microsoft.com/copilot/security/privacy-data-security#customer-data-storage-location, which states this qualification. | Source: https://learn.microsoft.com/copilot/security/auto-provisioning-security-copilot
+- [supported, minor] What's changing; Risk assessment: Change & support; Open questions / date: Both roadmap targets have passed, described in the prose as earlier than today, 22 November 2026. | Found: "targetDate": "October CY2026", "previewDate": "September CY2026", "status": "In development" | Fix: Replace 'Both targets are earlier than today (22 November 2026)' with 'Both targets have passed as of 29 November 2026'. The target comparison is correct, but the current run date is 29 November, not 22 November.
+- [supported, minor] Risk assessment: Security & identity / behaviour: AI-generated Security Copilot summaries can be incorrect or incomplete. | Found: Overreliance on AI occurs when users accept incorrect or incomplete AI outputs, mainly because mistakes in AI outputs may be hard to detect. | Fix: Add 'Application card: Microsoft Security Copilot' at https://learn.microsoft.com/copilot/security/security-copilot-application-card to sources and cite its 'Be aware of the risk of overreliance' guidance for this sentence. | Source: https://learn.microsoft.com/copilot/security/security-copilot-application-card#best-practices-for-deploying-and-adopting-microsoft-security-copilot
 -->

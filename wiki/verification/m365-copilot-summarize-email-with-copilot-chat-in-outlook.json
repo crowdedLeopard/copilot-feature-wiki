@@ -1,0 +1,1108 @@
+{
+  "slug": "m365-copilot-summarize-email-with-copilot-chat-in-outlook",
+  "roadmapId": 498320,
+  "title": "Outlook: one-click email summaries with Copilot Chat for users without a Microsoft 365 Copilot licence",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 81: severity blocker on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "4 blocking findings (claims 18, 19, 20, 69)"
+    ]
+  },
+  "counts": {
+    "claims": 82,
+    "confirmed": 76,
+    "unconfirmed": 1,
+    "contradicted": 5,
+    "blocker": 4,
+    "major": 0,
+    "minor": 6
+  },
+  "summary": "Hold: the page overstates what mail Copilot can summarise and incorrectly says tenants have no Copilot DLP policy until an administrator creates one. Microsoft documents encryption restrictions and a Microsoft-created default DLP policy in simulation mode. The controls largely match their references, but the cost rationale also turns an undocumented meter into a claim that no meter exists.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The record's products are Outlook and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Cost and licensing; rationale: impact",
+      "type": "record",
+      "claim": "Users without a Microsoft 365 Copilot licence can summarise email in one click with Copilot Chat in Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users without a Microsoft 365 Copilot license can now easily summarize emails in a single click, using Copilot chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "This capability requires access to Copilot Chat and pinning enabled.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users must have access to Copilot chat and pinning enabled to utilize.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The description names classic and new Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This change is coming to both Classic and New Outlook for Windows #newoutlookforwindows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is August CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-02-11T00:15:04.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-11T00:15:04\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "Default state is on because eligible users have Copilot Chat pinned automatically without administrator action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
+      "quote": "Pin Copilot Chat in Microsoft 365 apps (recommended): Copilot Chat is automatically pinned for all users. Users aren't prompted. This option is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Copilot Chat (Basic) is included with eligible Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "A Microsoft 365 Copilot add-on is not required for the record's email summary capability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users without a Microsoft 365 Copilot license can now easily summarize emails in a single click, using Copilot chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe this specific one-click summary for unlicensed users in a dedicated page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook summarize email Copilot Chat 498320 single click' and 'Copilot Chat Outlook summarize email one click without license pinning admin DLP'; read release-note and usage-report results, which describe other capabilities or generic summaries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; front matter: licensing; Cost and licensing",
+      "type": "availability",
+      "claim": "The overview lists Outlook and Teams as Copilot Chat (Basic) entry points.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You can access Copilot Chat (Basic) through: ... Copilot Chat in Outlook and Teams",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Copilot Chat can use the content open in Outlook when generating a summary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Use Copilot Chat in select Microsoft 365 apps like Teams and Outlook with content you have open. In this context, Copilot Chat is aware of your open content and can use it",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "rationale: risk; Why it matters",
+      "type": "behaviour",
+      "claim": "Unlicensed users can send any open email to Copilot Chat for summarising.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "If the user has VIEW but not EXTRACT, Copilot doesn't summarize the content, but it can return a link so the user can open it outside Copilot. When this content is open in an app, the user can't use Copilot with it.",
+      "severity": "blocker",
+      "fix": "Replace 'any open email' in the risk rationale with 'open email that their permissions and protection settings allow Copilot to process'; qualify the corresponding Why it matters sentence the same way. Cite https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing."
+    },
+    {
+      "n": 19,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Sensitivity labels on their own do not keep email out of a Copilot summary.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "When content is encrypted, whether by a sensitivity label or by Azure Rights Management without a label, the user must have both the VIEW and EXTRACT usage rights for Copilot to summarize or return the content.",
+      "severity": "blocker",
+      "fix": "Replace the sensitivity-label sentence with 'A sensitivity label that applies encryption can prevent summarisation when the user lacks VIEW or EXTRACT usage rights.' Cite https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing."
+    },
+    {
+      "n": 20,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "Nobody has a DLP policy for the Copilot location until an administrator creates one.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-default-policy",
+      "quote": "Microsoft created a default DLP policy called Default DLP policy - Protect sensitive M365 Copilot interactions.",
+      "severity": "blocker",
+      "fix": "Remove 'and nobody has one until an administrator creates it'. The Microsoft-created default policy detects sensitive information types in prompts and initially logs events in simulation mode; it is not a sensitivity-label email exclusion policy."
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The overview says Copilot Chat (Basic) cannot use organisational data via Microsoft Graph in Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) can't use organizational data via Microsoft Graph when interacting with Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Expansion of Outlook Copilot Chat to the wider mailbox is a separate change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026",
+      "quote": "Roadmap ID: 531910 ... Copilot Chat in Outlook for affected users will expand from reasoning over a single email thread to reasoning over the user's entire inbox, calendar, meetings, and other enterprise data",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026 to sources for the separate mailbox-expansion claim; the related wiki briefing is not evidence."
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot Chat normally routes LLM calls to the closest regional data centres but can use other regions at high utilisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "route calls to the LLM to the closest data centers in the region but can also call into other regions where greater capacity is available when utilization is especially high.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "EU traffic stays within the EU Data Boundary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "EU traffic stays within the EU Data Boundary, while worldwide traffic can be sent to the EU and other countries or regions for LLM processing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Enterprise data protection applies to Copilot Chat when users sign in with Microsoft Entra accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic), Microsoft 365 Copilot (Basic), and Microsoft 365 Copilot (Premium) are protected by Enterprise Data Protection (EDP) when you sign in with Microsoft Entra accounts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "availability",
+      "claim": "Only Entra-authenticated users can have Copilot Chat pinned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
+      "quote": "Only users who authenticate with a Microsoft Entra account can have Copilot Chat pinned to their navigation bar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "External email can contain untrusted instructions or prompt-injection content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Contoso ... is concerned that external email could carry untrusted instructions or prompt-injection content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[4].note; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "Copilot-location DLP with Content contains > Sensitivity labels can prevent labelled emails being processed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "create DLP policies that use the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location with the Content contains > Sensitivity labels condition to exclude items from being processed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[4].note; Risk assessment: Data exposure",
+      "type": "date",
+      "claim": "Sensitivity-label DLP coverage includes emails sent on or after January 1, 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "A rule configured to protect items with sensitivity labels ... supports the following content: ... Emails sent on or after January 1, 2025.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Security & identity; Governance guidance; Open questions",
+      "type": "applicability",
+      "claim": "Email is received from > External users can exclude external email from Copilot Chat summarisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "with the Email is received from > External users condition. When the policy detects that an email was received from a sender outside your organization's accepted domains, Copilot excludes that email from grounding, summarization, and citation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity; Governance guidance; Open questions",
+      "type": "availability",
+      "claim": "External email exclusion is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Block external email from being processed (preview) ... This feature is in preview. It applies to Microsoft 365 Copilot and Copilot Chat, including email summarization and reasoning experiences that use email data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The record describes user-requested one-click summarisation, not sending, moving or changing mail.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users without a Microsoft 365 Copilot license can now easily summarize emails in a single click, using Copilot chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].ui; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "Tenant pinning is reached through Microsoft 365 admin center > Copilot > Settings > Pin Microsoft Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
+      "quote": "Sign in to the Microsoft 365 admin center. ... Go to Copilot > Settings. ... Select Pin Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].api; controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply tenant Copilot pinning with mode applyOnce and resource microsoft.copilot.copilotchatpinning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
+      "quote": "Create a new configurationMonitor ... applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
+      "severity": "minor",
+      "fix": "Keep the call. Add to controls[0].note: 'The baseline resource properties.value is a string: \"0\" disables pinning and \"1\" enables it.' This deciding property is documented at https://learn.microsoft.com/graph/utcm-copilot-resources#copilotchatpinning-resource-type."
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note; Scope",
+      "type": "role",
+      "claim": "The pinning setting requires the AI administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
+      "quote": "To configure the Copilot Chat pinning setting in the Microsoft 365 admin center, you need to be assigned the AI administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].note",
+      "type": "availability",
+      "claim": "The TCM API is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "This article lists the Copilot resource types supported in preview for monitoring and snapshots through the Tenant Configuration Management (TCM) APIs in Microsoft Graph beta.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note",
+      "type": "applicability",
+      "claim": "TCM supports these Copilot settings only in tenant-level policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "A setting configured in a group-level policy causes TCM operations for that resource to fail.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "ensure that the target setting isn't configured in any group-level policy ... If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].note; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Pinning changes can take up to 48 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
+      "quote": "You can make changes to Copilot Chat pinning settings at any time. Changes take up to 48 hours to go into effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Change & support; Governance controls: How the controls interact",
+      "type": "behaviour",
+      "claim": "The pinning page says Do not pin leaves Copilot Chat unavailable by default in Teams and Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
+      "quote": "Do not pin Copilot Chat in Microsoft 365 apps: If you choose this option, Copilot Chat won't be available by default for users in Teams and Outlook. Users can still visit their app store and add Copilot themselves.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support; Governance controls: How the controls interact",
+      "type": "behaviour",
+      "claim": "Unpinning alone does not block access at m365.cloud.microsoft/chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "Users can still access Copilot Chat from m365.cloud.microsoft/chat even if Do not pin Copilot Chat in Microsoft 365 apps is selected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Group pinning uses Microsoft 365 Apps admin center > Office policies > Go to Microsoft 365 Cloud Policy > Create > policies > Pin Microsoft Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
+      "quote": "In the Office policies card, select Go to Microsoft 365 Cloud Policy. ... Select Create. ... Customize the basics and scope of the policy. ... In policies, search for and select \"Pin Microsoft Copilot Chat.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "An API for group-scoped Cloud Policy Copilot pinning is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Cloud Policy group Pin Microsoft Copilot Chat Graph PowerShell API group-level configuration'; read utcm-copilot-resources and copilotPolicySetting update search examples. Both exclude group-level policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "The wizard sets policy basics and scope before selecting the pinning policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
+      "quote": "Select Create. ... Customize the basics and scope of the policy. ... In policies, search for and select \"Pin Microsoft Copilot Chat.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "Microsoft does not recommend group-level pinning for most customers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
+      "quote": "This option isn't recommended for most customers due to management complexity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].ui; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "Blocking the Copilot app uses Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Block app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, and then select Integrated Apps. ... Select the Available Apps list. ... Select an app from the Available Apps list to open the overview pane. ... Select Block app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft does not document an API that blocks the Copilot Chat application through Integrated Apps.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot app Integrated Apps block availability users Microsoft Graph API Exchange PowerShell'; read Integrated Apps, Manage Copilot Chat, and Package Management overview. Package block APIs describe agents and tools, not the Copilot Chat app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[3].ui; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "App availability uses Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, then select Integrated Apps. ... Select the Available Apps list. ... select the app ... select the Users tab ... Specific users/group in the organization can install",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[3].api; Governance controls table",
+      "type": "absence",
+      "claim": "An API for this Copilot application's Integrated Apps availability setting is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot app Integrated Apps block availability users Microsoft Graph API Exchange PowerShell'; read Integrated Apps, Manage Copilot Chat and Package Management overview. No operation for the Copilot application's self-installation audience is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2].note; controls[3].note; Scope",
+      "type": "role",
+      "claim": "The documented Integrated Apps controls are available only to Global Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The following controls on the integrated apps portal in the Microsoft 365 Admin Center are only available to Global Admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[2].note; Governance guidance; Governance controls: How the controls interact",
+      "type": "applicability",
+      "claim": "Blocking the Copilot app blocks the Microsoft Copilot app, Outlook and web tenant-wide, including licensed users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "If you block the Copilot app using the Integrated app control, you block the Copilot app tenant-wide across the Microsoft Copilot app, Outlook, and the web, including for users assigned a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].note; Governance controls: How the controls interact",
+      "type": "applicability",
+      "claim": "Integrated Apps controls do not affect Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The app is only be blocked in the Microsoft Copilot application and Outlook. Teams continues to honor the current setting for Teams Apps made in the Teams admin center",
+      "severity": "minor",
+      "fix": "Add after the Teams sentence: 'Microsoft documentation disagrees here: Manage Copilot Chat also says the Integrated Apps block includes Teams.' Cite https://learn.microsoft.com/copilot/manage/manage-copilot-chat#block-users-from-using-copilot-chat alongside the existing Integrated Apps reference."
+    },
+    {
+      "n": 53,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "App availability restrictions do not undo administrator deployments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The availability setting of an app doesn't impact any admin deployed apps. ... Any previous admin deployments made are still be honored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[3].governs; Governance controls table",
+      "type": "behaviour",
+      "claim": "The Specific users/group option determines which users can self-install and use the app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Specific users/group in the organization can install means that only the users selected by you are able to install the app on their own from the store and use it in the client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance guidance: At rollout; Governance controls: How the controls interact",
+      "type": "applicability",
+      "claim": "Microsoft advises assigning a licensed-users-only group to app availability to prevent unlicensed users acquiring the Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "To prevent the Copilot app from being available in the App store for unlicensed users, select Specific users/group in the organization can install and assign a group that includes only licensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[3].note",
+      "type": "applicability",
+      "claim": "To prevent unlicensed users accessing the Copilot app, it should not be deployed to those users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "To prevent access to the Copilot app for unlicensed users, including US government customers, don't deploy the Copilot app to these users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Label-based email DLP is configured via Purview > Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on.",
+      "severity": "minor",
+      "fix": "Keep the printed path, which reaches the correct policy location. Add to controls[4].note: 'Then configure Content contains > Sensitivity labels and the action Prevent Copilot and Cowork from processing content.' The cited page documents both the condition and deciding action."
+    },
+    {
+      "n": 58,
+      "where": "controls[4].api; Governance controls table",
+      "type": "command",
+      "claim": "The printed New-DLPComplianceRule call creates a sensitivity-label content-processing restriction for the Copilot policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+      "quote": "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[4].note",
+      "type": "command",
+      "claim": "Example 4 first creates the Copilot policy with the Locations parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+      "quote": "New-DLPCompliancePolicy -Name \"Copilot Policy\" -Locations $loc -EnforcementPlanes @(\"CopilotExperiences\")",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "DLP policy creation permits the listed roles, including Microsoft Entra AI Admin, Purview Data Security AI Admin and Purview Compliance Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy ... Microsoft Entra AI Admin ... Purview Data Security AI Admin ... Purview Compliance Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: DLP",
+      "type": "availability",
+      "claim": "The Copilot DLP location is available only in the Custom template.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "The Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location is only available in the Custom policy template.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls: DLP",
+      "type": "behaviour",
+      "claim": "DLP updates can take up to four hours to reach Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Updates to a DLP policy can take up to four hours to reflect in the Microsoft Copilot, Copilot Chat, and Copilot Cowork experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Copilot-location DLP supports alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "DLP alerts and DLP notifications are supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "The DLP feature page refers readers to enterprise plans and service descriptions for licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "For information on licensing, see ... Microsoft 365 Enterprise Plans ... Microsoft 365 Service Descriptions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Neither the record nor the overview publishes a meter or charge for these email summaries.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Chat Outlook summaries price meter billing free included'; read the roadmap record and Copilot overview, plus pay-as-you-go-meters search text. The record and overview name no summary meter; the meters text describes agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The overview describes access to custom or other agents as pay-as-you-go.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Access to custom or other agents is pay-as-you-go only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Cost and licensing: Limits",
+      "type": "behaviour",
+      "claim": "Some Copilot Chat features are subject to fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Some features are subject to fair use limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Cost and licensing: Limits; Open questions",
+      "type": "absence",
+      "claim": "Whether one-click summaries have fair use limits is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Copilot Chat summarize email single click unlicensed fair use limits sensitivity labels encryption prevents summarization' and '\"limits-for-features-copilot-chat\" \"Outlook\" \"summarize\"'; opened the overview and limits-for-features-copilot-chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "rationale: cost",
+      "type": "cost",
+      "claim": "No meter is attached to this feature.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Copilot Chat Outlook summaries price meter billing free included'; read Copilot overview and roadmap record and the pay-as-you-go-meters excerpt. None explicitly states that these summaries are unmetered.",
+      "severity": "blocker",
+      "fix": "Replace 'and no meter is attached to this feature' with 'and neither the roadmap record nor the Copilot overview publishes a meter for these email summaries'."
+    },
+    {
+      "n": 70,
+      "where": "Governance controls: Pinning dates; Open questions",
+      "type": "date",
+      "claim": "The pinning page gives January 28, 2026 for the worldwide unpinning change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
+      "quote": "The Pin Copilot Chat in Microsoft 365 apps setting no longer applies to the Microsoft Copilot app, and Copilot Chat cannot be unpinned from the navigation for all tenants worldwide as of January 28, 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance controls: Pinning dates",
+      "type": "date",
+      "claim": "A second section of the pinning page gives January 20, 2026 for that change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
+      "quote": "Copilot Chat cannot be unpinned from the navigation for all tenants worldwide as of January 20, 2026. This also means the pinning policy no longer applies to the Microsoft Copilot app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls: Further settings for unlicensed users",
+      "type": "applicability",
+      "claim": "copilotchatsidepane shows or hides Copilot Chat app entry points only for users without the Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "Shows or hides Microsoft 365 Copilot Chat entry points in Microsoft 365 apps for users without a Microsoft 365 Copilot license. ... This policy doesn't apply to licensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls: Further settings for unlicensed users",
+      "type": "applicability",
+      "claim": "blockaccesstoopenfiles controls whether Copilot can access currently open content when responding to prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "This policy applies only to users without a Microsoft 365 Copilot license. ... Allows or prevents Copilot from accessing the currently open file when responding to prompts. ... In Outlook, blocking access also blocks all entry points to Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls: Further settings for unlicensed users; Open questions",
+      "type": "absence",
+      "claim": "The TCM resource page does not provide the Microsoft 365 Apps admin centre labels for these two policies.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"copilotchatsidepane\" \"Cloud Policy\" \"name\"' and '\"blockaccesstoopenfiles\" \"Cloud Policy\"'; read the entire TCM Copilot resources page. It gives API descriptions and sample baseline displayName values, not confirmed portal labels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "The Microsoft Copilot usage report includes a Summarize an Outlook email thread row.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage",
+      "quote": "Outlook | Summarize an Outlook email thread | In an email thread, select Summarize by Copilot or Summarize at the top of the email thread.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Governance guidance: After rollout",
+      "type": "consistency",
+      "claim": "The checklist asks readers to review DLP alerts and add the External users condition, but those controls do not have corresponding rows.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Review DLP alerts for the Copilot location policy, and add the External users condition ...; controls[4] instead governs sensitivity-labelled emails and specifies Content contains > Sensitivity labels.",
+      "severity": "minor",
+      "fix": "Remove the After rollout bullet asking readers to review alerts and add the External users condition; neither control has a table row. Do not add rows as part of this correction."
+    },
+    {
+      "n": 77,
+      "where": "Governance controls: Further settings for unlicensed users",
+      "type": "applicability",
+      "claim": "blockaccesstoopenfiles applies only to users without a Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "This policy applies only to users without a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance controls: Further settings for unlicensed users",
+      "type": "behaviour",
+      "claim": "In Outlook, blocking access to open files also blocks all Copilot Chat entry points.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "In Outlook, blocking access also blocks all entry points to Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Governance controls: Further settings for unlicensed users",
+      "type": "behaviour",
+      "claim": "The TCM page's Copilot settings are Office Cloud Policy Service settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "The 20 Copilot resources are Office Cloud Policy Service (OCPS) settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Governance controls: Pinning dates",
+      "type": "applicability",
+      "claim": "The navigation pinning setting no longer applies to the Microsoft Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
+      "quote": "The Pin Copilot Chat in Microsoft 365 apps setting no longer applies to the Microsoft Copilot app",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "rationale: risk",
+      "type": "applicability",
+      "claim": "Nothing protects email from Copilot processing until an administrator creates the DLP policy.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "If the user has VIEW but not EXTRACT, Copilot doesn't summarize the content ... When this content is open in an app, the user can't use Copilot with it.",
+      "severity": "minor",
+      "fix": "Remove 'but nothing applies until an administrator creates that policy' from the risk rationale; existing encryption and usage rights already apply."
+    },
+    {
+      "n": 82,
+      "where": "Risk assessment: Change & support; Governance controls: How the controls interact",
+      "type": "behaviour",
+      "claim": "Users can add Copilot from the app store even when Do not pin is selected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
+      "quote": "Do not pin Copilot Chat in Microsoft 365 apps: ... Users can still visit their app store and add Copilot themselves.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T07:02:16.428Z",
+    "summary": {
+      "links": 12,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=498320",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&amp;preserve-view=true",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Copilot Chat is pinned in Outlook and other Microsoft 365 apps, tenant-wide",
+        "docs": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Settings",
+          "Pin Microsoft Copilot Chat"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Copilot Chat is pinned in Outlook and other Microsoft 365 apps, tenant-wide",
+        "docs": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
+        "reachable": true,
+        "token": "/beta/admin/configurationManagement",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether Copilot Chat is pinned for specific groups of users",
+        "docs": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
+        "reachable": true,
+        "segments": [
+          "Office policies",
+          "Go to Microsoft 365 Cloud Policy",
+          "Create",
+          "policies",
+          "Pin Microsoft Copilot Chat"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether the Copilot app (Copilot Chat in Outlook and the Microsoft Copilot app) is blocked for the whole organisation",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Block app"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which users can self-install and use the Copilot app in Outlook and the Microsoft Copilot app",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Users",
+          "Specific users/group in the organization can install"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Which sensitivity-labelled emails Copilot Chat may process",
+        "docs": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "reachable": true,
+        "segments": [
+          "Data Loss Prevention",
+          "Policies",
+          "+ Create policy",
+          "Custom",
+          "Custom policy",
+          "Locations",
+          "Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Which sensitivity-labelled emails Copilot Chat may process",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+        "reachable": true,
+        "token": "New-DLPComplianceRule",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

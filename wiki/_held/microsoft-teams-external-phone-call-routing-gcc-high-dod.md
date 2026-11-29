@@ -102,18 +102,20 @@ changes:
     note: "Corrected licensing: Microsoft lists Redirect external phone calls with Teams Enterprise plus Teams Phone, so the model is now included; removed the unpublished-licence wording."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-22"
+  status: "held"
+  date: "2026-11-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 55
+  claims: 60
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "1fcd4500893b697899c30cb9ac14058a"
 ---
 
@@ -209,8 +211,10 @@ cost: Low. Microsoft lists Redirect external phone calls with Teams Enterprise p
 impact: Low. Only users covered by a calling policy that an admin changes notice different routing; nobody is affected until then, and the change is made by Teams admins.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing; Cost and licensing; Scope: Users / licensing: Redirect external phone calls is included with Microsoft Teams Enterprise plus Teams Phone. | Found: For features where a Teams Phone license is required, a connection with the Public Switched Telephone Network (PSTN) and phone number is also required. | Fix: Keep licensing.model as included. Add to the licensing notes and immediately after the Redirect external phone calls licensing sentence: 'For features requiring a Teams Phone licence, Microsoft also requires a connection with the Public Switched Telephone Network (PSTN) and a phone number.' Cite https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system. | Source: https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: The checklist asks administrators to check whether voicemail is enabled, but the controls table has no row for voicemail availability. | Found: Confirm that each affected user has voicemail enabled and unanswered call settings configured ... Controls: inbound PSTN routing; inbound federated routing; user's unanswered destination. | Fix: Remove 'voicemail enabled and' from the Before rollout checklist bullet, leaving 'Confirm that each affected user has unanswered call settings configured, because a call is disconnected where the chosen destination is not available.' Keep the supported voicemail prerequisite in the body; do not add a control row.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks readers to check voicemail availability, but no controls row covers that check. | Found: Confirm that each affected user has voicemail enabled and unanswered call settings configured ... Controls: inbound PSTN routing; inbound federated routing; user's unanswered destination. | Fix: Replace the Before rollout bullet with: 'Confirm that each affected user has unanswered call settings configured before choosing unanswered routing, because the call is disconnected if unanswered call settings are not enabled.' Retain the voicemail prerequisite in the body; do not add a control row.
 -->

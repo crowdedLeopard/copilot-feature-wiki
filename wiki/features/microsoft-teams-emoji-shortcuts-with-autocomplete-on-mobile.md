@@ -86,10 +86,12 @@ changes:
     note: "Corrected after the independent check: Upload custom emojis path now includes Edit, the Autonomy & actions bullet follows the notice, custom emoji control wording matches Learn, and licensing now cites the Teams service description."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -189,8 +191,8 @@ cost: Low. The only cost the sources show is admin time for help desk and traini
 impact: High. Microsoft's notice says all Teams users on iOS and Android are affected and the feature is enabled by default, so users will see a new suggestion menu when they type a colon.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] rationale: impact / record: Users see the new suggestion menu when they type a colon. | Found: Users can open the emoji suggestion menu by typing : followed by at least two characters (e.g., :sm) | Fix: Replace the impact rationale's final clause with 'so users will see a new suggestion menu when they type a colon followed by at least two characters.' The body already gives this qualification correctly.
+- [supported, minor] rationale: impact / record: Users see a new suggestion menu when they type a colon. | Found: Users can open the emoji suggestion menu by typing : followed by at least two characters (e.g., :sm) | Fix: Replace the impact rationale's final clause with 'so users will see a new suggestion menu when they type a colon followed by at least two characters.' This restores the qualification already stated correctly in the body.
 -->

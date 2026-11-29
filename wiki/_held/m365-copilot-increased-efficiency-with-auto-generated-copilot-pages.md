@@ -14,8 +14,8 @@ previewDate: null
 risk: "medium"
 cost: "low"
 impact: "high"
-defaultState: "on"
-action: "act-now"
+defaultState: "unknown"
+action: "prepare"
 licensing:
   model: "included"
   notes: "The Copilot Pages requirements page lists a OneDrive licence and an active OneDrive site for Copilot Pages; Pages keep working if the licence is later removed. No licence, meter or charge specific to automatic Page creation is published."
@@ -45,6 +45,15 @@ sources:
     kind: "learn"
   - title: "Microsoft 365 Copilot release notes"
     url: "https://learn.microsoft.com/microsoft-365/copilot/release-notes"
+    kind: "learn"
+  - title: "Create and Collaborate with Copilot Pages"
+    url: "https://learn.microsoft.com/training/modules/work-smarter-with-microsoft-365-copilot-chat/3-create-collaborate-with-copilot-pages"
+    kind: "learn"
+  - title: "Overview of Copilot Pages and Copilot Notebooks permissions"
+    url: "https://learn.microsoft.com/microsoft-365/loop/cpcn-permission"
+    kind: "learn"
+  - title: "Microsoft Copilot Chat Privacy and Protections"
+    url: "https://learn.microsoft.com/copilot/plan/privacy-and-protections"
     kind: "learn"
   - title: "Whether users can create and view Copilot Pages and Copilot Notebooks, including Pages Copilot Chat creates (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
@@ -77,19 +86,23 @@ changes:
     note: "First briefing for this roadmap item: automatic Page creation in Copilot Chat, with the Copilot Pages Cloud Policy setting and its Graph route."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 67 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected after the independent check: default state is now Not stated (action moved to prepare), removed claims that Pages are created without the user asking, removed checklist steps with no control row, and added three source pages."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 64
-  unconfirmed: 2
+  claims: 69
+  confirmed: 68
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "2cf146f68bf9b8ebafec83239bdd2a22"
+  attempts: 2
+  hash: "efa2089dc85dcfc7cd5adb1ae4682989"
 ---
 
 ## What's changing
@@ -102,9 +115,9 @@ The roadmap record lists the item as Launched, at General Availability, with a t
 
 ## Why it matters
 
-Copilot Chat may now take the step of creating a Page for the user. What was a passing chat answer can become a persistent file in the user's storage that can be edited and shared, and so falls under your retention, labelling and eDiscovery arrangements for Copilot Pages. Expect more Pages, more storage use and questions from users who did not ask for one.
+Copilot Chat may now take the step of creating a Page for the user. What was a passing chat answer can become a persistent file in the user's storage that can be edited and shared, and so falls under your retention, labelling and eDiscovery arrangements for Copilot Pages. Expect more Pages, more storage use and questions from users.
 
-If nobody acts, the behaviour is on for anyone allowed to create Copilot Pages: the item is Launched and the Copilot Pages creation policy is Enabled by default. Microsoft documents no setting that switches off the automatic creation while keeping Pages, so the decision available today is whether each group of users may create Pages at all.
+Microsoft has not stated the default of automatic Page creation. Copilot Pages creation and integration are available by default, but that does not establish when automatic creation runs. Microsoft documents no setting that switches off the automatic creation while keeping Pages, so the decision available today is whether each group of users may create Pages at all.
 
 ## Risk assessment
 
@@ -138,18 +151,15 @@ No meter is documented for automatic Page creation at the time of writing (Novem
 ## Governance guidance
 
 ### Before rollout
-- Decide which groups may create Copilot Pages, knowing that allowing Pages now also allows Copilot Chat to create them unprompted.
+- Decide which groups may create Copilot Pages, knowing that the roadmap describes automatic creation when Copilot detects a relevant scenario.
 - Check the Cloud Policy setting Create and view Copilot Pages and Copilot Notebooks for each group, and set it to Disabled where Pages are not wanted (see the controls table).
 - Consider disabling Copilot Pages for users subject to Information Barriers, as the compliance summary suggests.
 
 ### At rollout
 - Tell Copilot Chat users on the web that Copilot may open a Page beside the chat, where Pages are saved and that sharing a Page shares its content.
-- Confirm that sensitivity labels and DLP policies that should cover Copilot Pages are in place before Pages multiply.
 - Confirm where new Pages are stored in your tenant (OneDrive or SharePoint Embedded), since Microsoft's pages differ.
 
 ### After rollout
-- Search the Purview audit log for Page activity, filtering on SourceFileExtension page, to see how many Pages are being created.
-- Watch OneDrive storage for heavy Pages users.
 - Re-read the Copilot Pages admin policies page for a setting that governs automatic creation alone, and add it if one appears.
 
 ## Governance controls
@@ -178,21 +188,16 @@ Sensitivity labels, DLP and retention policies for all SharePoint sites apply to
 - Does the automatic behaviour extend to Copilot Chat outside the web? The August 2026 release notes describe a mobile version; watch the release notes.
 
 <!-- rationale
-risk: Medium. Chat answers can become saved, shareable .page files without the user asking; sensitivity labels, DLP and retention cover Copilot Pages, but Information Barriers do not and no switch for the automatic behaviour alone is documented.
+risk: Medium. Chat answers can become saved, shareable .page files when Copilot Chat detects a relevant scenario; sensitivity labels, DLP and retention cover Copilot Pages, but Information Barriers do not and no switch for the automatic behaviour alone is documented.
 cost: Low. Copilot Pages need a OneDrive licence and an active OneDrive site, and new Pages count against the user's OneDrive storage limit; the cost the sources show is storage and admin time.
-impact: High. It changes default Copilot Chat behaviour on the web: users may see a Page open beside the chat without asking for one.
+impact: High. It changes Copilot Chat behaviour on the web: users may see a Page open beside the chat when Copilot Chat detects a relevant scenario.
 -->
 
 <!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; Why it matters; rationale: impact / default: Automatic Page creation is on for anyone allowed to create Pages if nobody acts. | Found: Searched: 'Copilot Pages automatically create default' and 'Copilot Pages automatic creation web scenarios confirmation saved without editing default'; read admin policies, roadmap, release-note excerpts and Create and collaborate with Copilot Pages. They do not state the automatic feature's default | Fix: Set defaultState to "unknown". Replace the second paragraph's opening sentence in Why it matters with: "Microsoft has not stated the default of automatic Page creation. Copilot Pages creation and integration are available by default, but that does not establish when automatic creation runs." Remove "default" from the impact rationale.
-- [unsupported, major] Governance guidance: Before rollout; rationale: risk; rationale: impact; Why it matters / behaviour: Copilot Chat creates Pages without the user asking for one. | Found: Searched: 'Copilot Pages auto-trigger web confirmation' and 'Copilot Pages automatic creation web scenarios confirmation saved without editing default'; read roadmap, release-note excerpts and Create and collaborate with Copilot Pages. Automatic creation is stated, but absence of a creation request  | Fix: Replace "knowing that allowing Pages now also allows Copilot Chat to create them unprompted" with "knowing that the roadmap describes automatic creation when Copilot detects a relevant scenario". Remove "without the user asking", "without asking for one" and "who did not ask for one" from the rationales and body; retain the explicit uncertainty about triggers and confirmation.
+- [contradicted, blocker] Risk assessment: Data exposure; Governance guidance: At rollout / behaviour: Once saved and shared, a Page reaches whoever it is shared with. | Found: External users (guests) can't access shared Copilot Pages directly via link. | Fix: Replace 'Once saved and shared, it reaches whoever it is shared with.' with 'Page sharing grants access to the specific page with edit or read-only permissions, based on organisational sharing settings. External users (guests) cannot access shared Copilot Pages directly via link.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-permission. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-permission
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Why it matters / behaviour: Users can edit a Page directly and keep refining it with Copilot. | Found: The page opens beside your conversation. Ask Chat to add to or update the page, or ask questions about what's already on it. You can also edit directly | Fix: Add https://learn.microsoft.com/training/modules/work-smarter-with-microsoft-365-copilot-chat/3-create-collaborate-with-copilot-pages to sources for Page editing and refinement. | Source: https://learn.microsoft.com/training/modules/work-smarter-with-microsoft-365-copilot-chat/3-create-collaborate-with-copilot-pages
-- [supported, minor] What's changing; Data exposure; Governance guidance / behaviour: Sharing a Page gives recipients access to its content. | Found: Page Sharing: Grants access to a specific page (not the whole notebook) with options for edit or read-only access. | Fix: Add https://learn.microsoft.com/microsoft-365/loop/cpcn-permission to sources for Page sharing and recipient access. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-permission?view=o365-worldwide
-- [supported, minor] Risk assessment: Data exposure / behaviour: Copilot Chat responses can draw on work data. | Found: Users can also access organizational content through agents that have been grounded in shared tenant data, such as SharePoint or Microsoft 365 Copilot connector content. | Fix: Add https://learn.microsoft.com/copilot/plan/privacy-and-protections to sources for Copilot Chat access to organisational content. | Source: https://learn.microsoft.com/copilot/plan/privacy-and-protections#organizational-data
-- [supported, minor] Cost and licensing / licensing: The requirements page assigns a Microsoft Copilot or Copilot Chat licence to Notebooks, not to Pages. | Found: Copilot Pages: Users need a OneDrive license and an active OneDrive site. Copilot Notebooks: Users need the Microsoft Copilot or Copilot Chat license. | Fix: Replace the Notebooks sentence with: "The requirements page says Notebooks need a Microsoft Copilot or Copilot Chat licence, while the TCM resource reference says Notebooks require a Microsoft 365 Copilot licence; these pages differ. The requirements page lists a OneDrive licence for Pages." Both sources are already cited. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
-- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls table / consistency: Every control that the checklist tells administrators to check has a controls-table row. | Found: Checklist: "Confirm that sensitivity labels and DLP policies ... are in place"; "Search the Purview audit log"; "Watch OneDrive storage". Table: only Page creation and the absent automatic-creation switch. | Fix: Remove the checklist bullets beginning "Confirm that sensitivity labels and DLP policies", "Search the Purview audit log" and "Watch OneDrive storage" because these controls have no rows. Keep the documented capabilities in the prose; do not add control rows as part of this correction.
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: A Copilot Page can turn a Chat response into persistent editable content. | Found: A Copilot Page turns a Chat response into an editable page where you can refine content and collaborate with colleagues. Changes are saved automatically. | Fix: Add https://learn.microsoft.com/training/modules/work-smarter-with-microsoft-365-copilot-chat/3-create-collaborate-with-copilot-pages to sources for turning Chat responses into saved editable Pages. | Source: https://learn.microsoft.com/training/modules/work-smarter-with-microsoft-365-copilot-chat/3-create-collaborate-with-copilot-pages
+- [supported, minor] Governance controls: disabled creation / behaviour: After disabling creation, users can still view and edit existing items if they have permission. | Found: Users can still view and edit existing items if they have permission. ... Microsoft Copilot app: For accessing items created in chat experiences | Fix: After this sentence, add: 'The TCM resource reference additionally says that, when disabled, Copilot Chat does not provide live access to view or edit shared Loop files.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type to disclose the difference between the two cited pages. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+- [supported, minor] Cost and licensing: Notebooks comparison / licensing: The requirements page lists a Microsoft Copilot or Copilot Chat licence for Notebooks, rather than the OneDrive requirement it lists for Pages. | Found: Copilot Pages: Users need a OneDrive license and an active OneDrive site. ... Copilot Notebooks: Users need the Microsoft Copilot or Copilot Chat license. | Fix: Remove the sentence 'Copilot Notebooks need a Microsoft Copilot or Copilot Chat licence, which does not apply to Pages.' The cited requirements page supports it, but https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type instead says 'Copilot Notebooks also require a Microsoft 365 Copilot license'; removing the neighbouring-feature comparison avoids choosing between the two. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
 -->

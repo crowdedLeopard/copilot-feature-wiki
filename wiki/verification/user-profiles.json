@@ -1,0 +1,1185 @@
+{
+  "slug": "user-profiles",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "User profiles: what Microsoft 365 holds about each person, and who decides what colleagues see",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "1 blocking finding (claim 36)"
+    ]
+  },
+  "counts": {
+    "claims": 86,
+    "confirmed": 85,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: custom SharePoint profile properties do not stay empty unless imported; Microsoft documents user editing and individual property updates as other ways to populate them. The listed API calls, including the bulk import method and certification deletion endpoint flagged by the pre-check, are documented.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What it is: opening; summary",
+      "type": "behaviour",
+      "claim": "A Microsoft 365 user profile contains descriptive information about a person in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/profile?view=graph-rest-beta",
+      "quote": "Represents properties that are descriptive of a user in a tenant; for example, anniversaries and education activities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What it is: opening",
+      "type": "behaviour",
+      "claim": "Profile information includes name, job title, department, manager and phone numbers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/user-profile-sync",
+      "quote": "DisplayName | Name; telephoneNumber | Work phone; Title | Title Job Title; Department | Department; Manager | Manager | User Manager for organization hierarchy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What it is: opening and Microsoft 365 profile row",
+      "type": "behaviour",
+      "claim": "The Microsoft 365 profile resource holds awards.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/profile?view=graph-rest-beta",
+      "quote": "Represents the details of awards or honors associated with a person.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What it is: opening and Microsoft 365 profile row",
+      "type": "behaviour",
+      "claim": "The Microsoft 365 profile resource holds certifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/profile?view=graph-rest-beta",
+      "quote": "Represents the details of certifications associated with a person.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What it is: opening and Microsoft 365 profile row",
+      "type": "behaviour",
+      "claim": "The Microsoft 365 profile resource holds skills.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/profile?view=graph-rest-beta",
+      "quote": "Represents detailed information about skills associated with a user in various services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What it is: Microsoft 365 profile row",
+      "type": "behaviour",
+      "claim": "Other profile relationships include anniversaries, languages, positions and projects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/profile?view=graph-rest-beta",
+      "quote": "anniversaries | personAnniversary collection; languages | languageProficiency collection; positions | workPosition collection; projects | projectParticipation collection",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What it is: opening",
+      "type": "availability",
+      "claim": "Profile cards show profile information to colleagues in Outlook, Teams and the Microsoft Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "When enabled, these properties appear in the Profile tab of the profile cards in Outlook Web, Outlook for Windows, Teams, Microsoft Copilot app and People Companion app. They're visible to users viewing their own profile and when viewing the profiles of others.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What it is: Microsoft 365 profile row",
+      "type": "behaviour",
+      "claim": "Profile data can come from Entra ID, organizational data, Copilot connectors for people data and user-provided details.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "can be populated from various sources, including: Microsoft Entra ID; Organizational data in Microsoft 365; Microsoft 365 Copilot connectors for people data; User-provided details",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What it is: SharePoint user profile row; summary",
+      "type": "behaviour",
+      "claim": "SharePoint maintains a user profile in the User Profile Application based on a predetermined set of Entra attributes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/user-profile-sync",
+      "quote": "the UPA sync process creates a profile in the User Profile Application based on a predetermined set of attributes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What it is: SharePoint user profile row",
+      "type": "behaviour",
+      "claim": "SharePoint custom profile property values can be loaded through a bulk import API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/solution-guidance/bulk-user-profile-update-api-for-sharepoint-online",
+      "quote": "SharePoint has the ability to bulk import custom user profile properties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What it is: paragraph after stores table",
+      "type": "behaviour",
+      "claim": "Profile card properties map to attributes in the Microsoft 365 profile resource.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "Properties in profile cards map to attributes in the Microsoft 365 profile resource",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What it is: paragraph after stores table; summary",
+      "type": "behaviour",
+      "claim": "Profile source precedence determines the authoritative source when multiple sources supply overlapping profile data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+      "quote": "When multiple sources provide overlapping data, a tenant administrator can configure the authoritative source of profile data for users in their organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What it is: SharePoint paragraph; Risks and limits: Fixed sync set",
+      "type": "behaviour",
+      "claim": "The Entra properties copied by UPA sync are not configurable and are limited to a preconfigured set.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/user-profile-sync",
+      "quote": "The profile properties that are synced by the UPA sync process aren't configurable. UPA synchronization is limited to a preconfigured set of properties to guarantee consistent performance across the service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What it is: SharePoint paragraph",
+      "type": "behaviour",
+      "claim": "Administrators can create custom SharePoint user properties such as languages spoken, emergency contact information and sales account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+      "quote": "If you need to create custom user profile properties, such as languages spoken, emergency contact info, or sales account, you can use user properties in SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What it is: SharePoint paragraph",
+      "type": "behaviour",
+      "claim": "Custom SharePoint user properties are not synchronized back to Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+      "quote": "Note that these properties are NOT synced back to Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What it is: SharePoint paragraph; controls[3].note",
+      "type": "behaviour",
+      "claim": "Custom properties have a default privacy setting and a User can override option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+      "quote": "In the Policy Settings section, select the policy setting and default privacy setting that you want for this property. Select the User can override box to enable users to override these settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What it is: SharePoint paragraph; controls[5]",
+      "type": "behaviour",
+      "claim": "A custom property's edit setting allows users to change its value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+      "quote": "If you want users to be able to change this profile information for themselves, select Allow users to edit values for this property.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What it is: opening and SharePoint paragraph; Why it matters; summary",
+      "type": "behaviour",
+      "claim": "Indexed makes searches return user profiles matching the property's value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+      "quote": "Select the Indexed if you want searches to return all the user profiles matching that property. For example, if you have a property for \"University,\" a search for that value would return all alumni from that university.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What it is: Microsoft Edge browser profiles",
+      "type": "applicability",
+      "claim": "BrowserAddProfileEnabled controls creation of Microsoft Edge browser profiles through Add profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/browseraddprofileenabled",
+      "quote": "Allows users to create new profiles, using the Add profile option. If you disable this policy, users cannot add new profiles from the Identity flyout menu or the Settings page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters: first paragraph; controls[1].scope",
+      "type": "availability",
+      "claim": "Custom profile card attributes are added for all users in the organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
+      "quote": "Custom profile card attributes are added for all users in the organization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft warns administrators to take precautions against accidental exposure of sensitive data through custom card attributes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
+      "quote": "Custom profile card attributes are added for all users in the organization, requiring necessary precautions to prevent accidental exposure of sensitive data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters: People Skills example",
+      "type": "applicability",
+      "claim": "People Skills surfaces people's skills through profile cards and people-related Copilot queries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-overview#where-does-people-skills-data-appear",
+      "quote": "Users can view and manage their skills with others directly from the profile card in Microsoft 365 to share their skills and learn more about others. If you use Microsoft Copilot, shared skills surface in people related queries in Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters: Copilot Search example",
+      "type": "applicability",
+      "claim": "Copilot Search makes profile information available for people discovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/social-intel-concept-overview",
+      "quote": "enabling Copilot Search to look up users based on all information in the people representation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters: Hiding is not deleting",
+      "type": "behaviour",
+      "claim": "Hiding a property removes it from profile cards without deleting its underlying profile data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "Hiding a property removes it from profile cards but doesn't delete the underlying data from Microsoft 365 profiles",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters: Hiding is not deleting",
+      "type": "behaviour",
+      "claim": "Hiding a property on profile cards does not stop it appearing in other Microsoft 365 experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "or stop the property from appearing in other Microsoft 365 experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters: Hiding is not deleting",
+      "type": "behaviour",
+      "claim": "Administrators permanently delete source-managed profile data by removing it from its source system.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "To permanently delete the data, admins need to remove it from the source system.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters: precedence example",
+      "type": "behaviour",
+      "claim": "Giving organizational data precedence can make profile cards return an uploaded HR value instead of the Entra ID value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+      "quote": "If you assign data precedence to organizational data, when an experience like Profile cards in Microsoft 365 queries the Microsoft 365 User Profile to get the jobTitle property for that end user, \"Senior Software Engineer\" is returned instead of \"Software Engineer.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing: opening",
+      "type": "absence",
+      "claim": "Microsoft has not documented a separate licence for the user profile itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 user profile separate license pricing meter profile Graph. Read profile resource, profile-card customization, UPA synchronization, Graph metering overview excerpts and metered API list; no separate user-profile licence identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing: opening",
+      "type": "absence",
+      "claim": "Microsoft has not documented a separate meter for the user profile itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 user profile separate license pricing meter profile Graph. Read Graph metering overview excerpts and metered API list, profile resource, profile-card and UPA documentation; no user-profile meter identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing: SharePoint conditions",
+      "type": "licensing",
+      "claim": "A user must be enabled and licensed for UPA sync to process changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/user-profile-sync",
+      "quote": "The user must be enabled and licensed for changes to be processed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Education subscription",
+      "type": "default",
+      "claim": "In Microsoft 365 Education tenants, user profiles are not created for new accounts by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/user-profile-sync",
+      "quote": "For organizations that have a Microsoft 365 Education subscription, user profiles aren't created for new accounts by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing: Education subscription",
+      "type": "behaviour",
+      "claim": "A basic stub profile is created when an Education user first accesses SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/user-profile-sync",
+      "quote": "The user must access SharePoint once, at which time a basic stub profile will be created for the user account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: bulk import storage",
+      "type": "cost",
+      "claim": "Bulk import files and logs reside in document libraries and consume site storage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/solution-guidance/bulk-user-profile-update-api-for-sharepoint-online",
+      "quote": "These files are stored in document libraries, so they consume a portion of the assigned storage for the site collection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing: closing",
+      "type": "licensing",
+      "claim": "Licensing for a consuming feature such as People Skills is documented on that feature's own page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-overview",
+      "quote": "People Skills comes with your Microsoft Copilot or Viva licenses and doesn't need a separate license. People Skills AI inferencing and experiences are based on a user's Microsoft Copilot, Microsoft 365, Office 365, and Viva plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risks and limits: Fixed sync set",
+      "type": "behaviour",
+      "claim": "Custom properties from Active Directory or Entra ID are not synchronized with SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+      "quote": "Custom properties from Active Directory or Microsoft Entra ID aren't synchronized with SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risks and limits: Fixed sync set",
+      "type": "behaviour",
+      "claim": "A custom SharePoint property stays empty unless its values are imported.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+      "quote": "If you want users to be able to change this profile information for themselves, select Allow users to edit values for this property.",
+      "severity": "blocker",
+      "fix": "Remove 'A custom property stays empty unless its values are imported.' Microsoft documents user editing in https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties and individual custom-property updates in https://learn.microsoft.com/sharepoint/dev/solution-guidance/read-or-update-user-profile-properties-sample-app-for-sharepoint; import is not the only population route."
+    },
+    {
+      "n": 37,
+      "where": "Risks and limits: Overwrites",
+      "type": "behaviour",
+      "claim": "UPA sync overwrites default synchronized properties to align with Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/user-profile-sync",
+      "quote": "For the default properties that are synced by UPA synchronization, values are overwritten to align with Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risks and limits: Disabled accounts",
+      "type": "behaviour",
+      "claim": "Accounts with sign-in blocked or disabled accounts synchronized from on-premises Active Directory are not processed by UPA sync.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/user-profile-sync",
+      "quote": "If block sign-in is set on the user account in Microsoft Entra ID or disabled accounts are synced from Active Directory on premises, those user accounts won't be processed as part of the UPA sync process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risks and limits: Editable properties; controls[5].note; What to check",
+      "type": "behaviour",
+      "claim": "Bulk import into an end-user-editable profile property raises an exception, so that property cannot also be maintained through the bulk import API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/solution-guidance/bulk-user-profile-update-api-for-sharepoint-online",
+      "quote": "Trying to import a JSON object property to a user profile property that is marked as “editable by end users” results in an exception when the CSOM API is called.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risks and limits: Permanent choices",
+      "type": "behaviour",
+      "claim": "A string (Multi Value) property cannot be changed to single-valued without deleting and recreating it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+      "quote": "If you select string (Multi Value), the property will be permanently set as a multi-valued property. You can't change this setting after you select OK. You can only delete the property and add it again as a new single-value property.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risks and limits: Permanent choices",
+      "type": "behaviour",
+      "claim": "The Type element of an existing profile property cannot be edited; a new property is needed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+      "quote": "Some elements of profile properties, such as the Type element, are unavailable because they can't be edited. To define these elements, create a new property.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risks and limits: Alias needs Everyone; controls[4].note",
+      "type": "behaviour",
+      "claim": "Alias is available only when Default Privacy Setting is Everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+      "quote": "The Alias check box is available only if you set the Default Privacy Setting > Everyone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risks and limits: Defaults cannot be hidden",
+      "type": "default",
+      "claim": "Name, email, chat, work phone, mobile, work location, company, job title, department and business address appear when available and cannot be hidden by administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "Some properties are shown by default on profile cards when data is available. Admins can't hide these properties: Name; Email; Chat; Work phone; Mobile; Work location; Company; Job title; Department; Business address",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risks and limits: Custom card attributes",
+      "type": "behaviour",
+      "claim": "Custom Entra extension attributes added to profile cards are not searchable across Microsoft apps and services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
+      "quote": "Custom properties aren't searchable and can't be used to search for people across Microsoft apps and services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risks and limits: Custom card attributes; controls[0].note",
+      "type": "behaviour",
+      "claim": "Changes to profile card properties can take up to 24 hours to appear.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
+      "quote": "It takes up to 24 hours for the changes to show on profile cards.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risks and limits: Desktop apps differ",
+      "type": "availability",
+      "claim": "The Graph card customizations described by Microsoft do not apply to Win32 Outlook and Office desktop clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
+      "quote": "The profile card properties customizations described in this article don't apply to Win32 applications such as Outlook and Office desktop clients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risks and limits: Desktop apps differ",
+      "type": "behaviour",
+      "claim": "Microsoft directs administrators to registry-key customization for Win32 profile cards.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
+      "quote": "To learn how to customize profile card properties in Win32 applications for your organization, see Customize the profile card in Win32 apps using registry keys.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What it is: Microsoft 365 profile row; Risks and limits: Beta API",
+      "type": "availability",
+      "claim": "The Graph profile resource is documented in beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/profile?view=graph-rest-beta",
+      "quote": "APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risks and limits: Beta API",
+      "type": "behaviour",
+      "claim": "Microsoft does not support use of these beta APIs in production applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/profile?view=graph-rest-beta",
+      "quote": "Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Optional profile card attributes are configured in Microsoft 365 admin center > Settings > Org settings > People settings > Profile card > Contact info.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "admins can configure their visibility by navigating to Settings > Org settings > People settings > Profile card > Contact info in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].api and note",
+      "type": "command",
+      "claim": "POST /v1.0/admin/people/profileCardProperties adds an optional attribute using directoryPropertyName.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
+      "quote": "POST https://graph.microsoft.com/v1.0/admin/people/profileCardProperties\nContent-Type: application/json\n{\n  \"directoryPropertyName\": \"Alias\"\n}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Microsoft 365 admin center profile card settings require Global Administrator or People Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "You must be a Global Administrator or a People Administrator to do the tasks in this article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].ui",
+      "type": "absence",
+      "claim": "No admin UI is documented for adding the 15 Entra custom extension attributes to profile cards.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 profile card custom extension attributes admin center UI CustomAttribute1. Read customize-profile-cards and add-properties-profilecard; the UI's optional property list does not include extensionAttribute1-15 and custom attributes are added through Graph.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "POST /v1.0/admin/people/profileCardProperties adds an Entra custom extension attribute to profile cards.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
+      "quote": "POST https://graph.microsoft.com/v1.0/admin/people/profileCardProperties\n\"directoryPropertyName\": \"CustomAttribute1\",\n\"isVisible\": true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "directoryPropertyName accepts CustomAttribute1 through CustomAttribute15, with one profileCardProperty added at a time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
+      "quote": "You can add any of the 15 Microsoft Entra ID custom extension attributes to users' profile cards ... You can add one profileCardProperty resource at a time. extensionAttribute1 | CustomAttribute1; extensionAttribute15 | CustomAttribute15",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "A custom profile card attribute can be removed with DELETE on its member of the profileCardProperties collection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
+      "quote": "DELETE https://graph.microsoft.com/v1.0/admin/people/profileCardProperties/CustomAttribute5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Data precedence is configured in Microsoft 365 admin center > Microsoft 365 Organizational Data Service > Settings > Data prioritization > Edit data prioritization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+      "quote": "In the Microsoft 365 admin center, navigate to Microsoft 365 Organizational Data Service. On the left, select Settings. Under Data prioritization, select Edit data prioritization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[2].api and note",
+      "type": "command",
+      "claim": "PATCH /v1.0/admin/people/profilePropertySettings/{profilePropertySettingId} updates precedence using prioritizedSourceUrls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/profilepropertysetting-update",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/admin/people/profilePropertySettings/00000000-0000-0000-0000-000000000001\n\"prioritizedSourceUrls\": [\n\"https://graph.microsoft.com/v1.0/admin/people/profileSources(sourceId='contosohr1')\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[2].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "People Administrator is the least privileged supported administrator role for delegated profilePropertySetting updates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/profilepropertysetting-update",
+      "quote": "For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role. People Administrator is the least privileged role supported for this operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "SharePoint custom-property privacy settings are reached through More features > User profiles > Open > People > Manage User Properties > New Property > Policy Settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+      "quote": "Under User profiles, select Open. Under People, select Manage User Properties. Select New Property. In the Policy Settings section, select the policy setting and default privacy setting that you want for this property.",
+      "severity": "minor",
+      "fix": "End controls[3].ui.path at the named privacy control: 'More features > User profiles > Open > People > Manage User Properties > New Property > Policy Settings > Default Privacy Setting'. Keep the note naming User can override, as documented at https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties."
+    },
+    {
+      "n": 61,
+      "where": "controls[3].api",
+      "type": "absence",
+      "claim": "No remote API is documented to set a custom SharePoint property definition's default privacy and user-override policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint Online custom user profile property privacy Indexed IsUserEditable remote API CSOM SetProperty CreateProperty. Read add-and-edit-user-profile-properties, bulk import and CSOM property-update guidance; no property-definition privacy API identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "Indexed is reached in SharePoint admin center through More features > User profiles > Open > People > Manage User Properties > New Property > Search Settings > Indexed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+      "quote": "Go to More features in the new SharePoint admin center ... Under User profiles, select Open. Under People, select Manage User Properties. Select New Property. In the Search Settings section ... Select the Indexed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[4].api",
+      "type": "absence",
+      "claim": "No remote API is documented to set Indexed on a custom SharePoint profile property definition.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint Online custom user profile property privacy Indexed IsUserEditable remote API CSOM SetProperty CreateProperty. Read add-and-edit-user-profile-properties, bulk import and CSOM property-update guidance; no property-definition indexing API identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[5].ui",
+      "type": "admin-path",
+      "claim": "User editing is configured through SharePoint admin center > More features > User profiles > Open > People > Manage User Properties > New Property > Allow users to edit values for this property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+      "quote": "Go to More features in the new SharePoint admin center ... Under User profiles, select Open. Under People, select Manage User Properties. Select New Property. ... select Allow users to edit values for this property.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[5].api",
+      "type": "absence",
+      "claim": "No remote API is documented to configure whether users can edit a custom SharePoint property definition.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint Online custom user profile property privacy Indexed IsUserEditable remote API CSOM SetProperty CreateProperty. Read add-and-edit-user-profile-properties, bulk import and CSOM property-update guidance; no property-definition edit-setting API identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[6].ui",
+      "type": "absence",
+      "claim": "No admin UI for the bulk import operation is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint Online bulk user profile import QueueImportProfileProperties admin center UI. Read bulk import and SharePoint profile-management pages; imports are queued with CSOM or PowerShell, with no admin UI documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[6].api",
+      "type": "command",
+      "claim": "Office365Tenant.QueueImportProfileProperties(idType, sourceDataIdProperty, propertyMap, sourceUri) queues a bulk property import.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/solution-guidance/bulk-user-profile-update-api-for-sharepoint-online",
+      "quote": "QueueImportProfileProperties method located in the Office365Tenant object. public ClientResult<Guid> QueueImportProfileProperties(ImportProfilePropertiesUserIdType idType, string sourceDataIdProperty, IDictionary<string, string> propertyMap, string sourceUri);",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[6].note",
+      "type": "behaviour",
+      "claim": "The bulk import CSOM method can be used from .NET or PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/solution-guidance/bulk-user-profile-update-api-for-sharepoint-online",
+      "quote": "This tool can be implemented by using managed code (.NET) or as a PowerShell script by using the CSOM APIs. ... Note that the user profile service properties must already exist.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[7].ui",
+      "type": "absence",
+      "claim": "No admin UI for deleting an individual Microsoft 365 profile certification is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 certifications delete profile editor user remove certification admin UI; Microsoft 365 profile awards certifications skills tenant administrator disable users adding profile. Read personCertification deletion, profile-card management and people-data-source documentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[7].api and note",
+      "type": "command",
+      "claim": "DELETE /beta/users/{userId}/profile/certifications/{id} removes an individual certification using the beta API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/personcertification-delete",
+      "quote": "Deletes a personCertification object from a user's profile. DELETE https://graph.microsoft.com/beta/users/{userId}/profile/certifications/{id}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[7].note",
+      "type": "role",
+      "claim": "The certification deletion REST reference says application permissions are unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/personcertification-delete?view=graph-rest-beta",
+      "quote": "Delegated (work or school account) | User.ReadWrite | AgentIdUser.ReadWrite.All, AgentIdUser.ReadWrite.IdentityParentedBy, User.ReadWrite.All; Application | Not supported. | Not supported.",
+      "severity": "minor",
+      "fix": "Append to controls[7].note: 'The REST reference says application permissions are unsupported, but the PowerShell reference lists application User.ReadWrite.All, AgentIdUser.ReadWrite.All and AgentIdUser.ReadWrite.IdentityParentedBy; the references disagree.' Cite https://learn.microsoft.com/powershell/module/microsoft.graph.beta.people/remove-mgbetauserprofilecertification?view=graph-powershell-beta."
+    },
+    {
+      "n": 72,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "Delegated profileCardProperty operations require a Tenant Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
+      "quote": "Operations on the profileCardProperty resource that use delegated permissions require the signed-in user to have a Tenant Administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "PowerShell commands that change profile card properties require PeopleSettings.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
+      "quote": "The new command requires the PeopleSettings.ReadWrite.All permission. ... The update command requires the PeopleSettings.ReadWrite.All permission. ... The remove command requires the PeopleSettings.ReadWrite.All permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "The admin center data-prioritization steps apply to Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+      "quote": "How to assign data precedence\nApplies to: Microsoft 365 Global Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Governance controls: sources supporting uncited facts",
+      "type": "behaviour",
+      "claim": "The page relies on Microsoft pages about People Skills licensing and discovery and Copilot people search that it does not cite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/social-intel-concept-overview",
+      "quote": "enabling Copilot Search to look up users based on all information in the people representation.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/graph/social-intel-concept-overview and https://learn.microsoft.com/copilot/manage/people-skills-overview to sources for the existing people-discovery and People Skills licensing statements."
+    },
+    {
+      "n": 76,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "SharePoint admin center user profile settings are managed by SharePoint Administrators and above.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-user-profiles",
+      "quote": "This article is for SharePoint Administrators and above in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[3].note; Governance controls: How they interact",
+      "type": "behaviour",
+      "claim": "There is no remote API for creating custom SharePoint profile properties, so creation is manual in each tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/solution-guidance/bulk-user-profile-update-api-for-sharepoint-online",
+      "quote": "Because there are no remote APIs for creating custom properties in the user profile service, this step must be performed manually for each of the tenants where custom user profile properties are needed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance controls: How they interact",
+      "type": "applicability",
+      "claim": "SharePoint property privacy, editing and search options configure SharePoint custom profile properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+      "quote": "Add a property for a user profile ... In the Policy Settings section, select the policy setting and default privacy setting that you want for this property. ... In the Search Settings section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Governance controls: How they interact",
+      "type": "applicability",
+      "claim": "Entra attribute visibility on profile cards is configured by profileCardProperty, rather than by SharePoint custom-property settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
+      "quote": "Adding an attribute as a profileCardProperty to the profileCardProperties collection for an organization configures profile cards to display the attribute value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Governance controls: How they interact",
+      "type": "behaviour",
+      "claim": "Users can export profile card data to identify the source ID behind each property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "Users can learn the source of each property on their profile cards by exporting their profile card data. The export shows source IDs for each property, indicating the system the data comes from.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Open questions: audit events",
+      "type": "absence",
+      "claim": "Which audit events record profile card settings, custom-property definition or precedence changes remains an open documentation question.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 profileCardProperty profilePropertySetting SharePoint custom user property audit events; Purview audit log activities profile card profile precedence. Read control pages and Purview activity excerpts; no events naming these settings were returned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Open questions: Copilot Search privacy",
+      "type": "absence",
+      "claim": "The effect of SharePoint custom-property default privacy on Copilot Search results is not established by the cited documentation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Search custom SharePoint user profile properties default privacy setting Everyone. Read SharePoint property guidance, Delve retirement and people-data-source excerpts; search privacy material returned for SharePoint Server does not establish Copilot Search behavior.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Open questions: adding profile details",
+      "type": "absence",
+      "claim": "A tenant-wide setting stopping users from adding awards, certifications or skills to the general Microsoft 365 profile remains unestablished.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 profile awards certifications skills tenant administrator disable users adding profile. Read profile API and People Skills control excerpts; skills-specific controls do not establish a general awards/certifications switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Open questions: Graph v1.0",
+      "type": "absence",
+      "claim": "Microsoft has not published a date for the Graph profile resource reaching v1.0.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph profile resource v1.0 availability release date. Read beta profile reference and Graph what's-new excerpts; no profile-resource v1.0 release date was identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "controls[7].note",
+      "type": "role",
+      "claim": "The certification deletion API supports delegated User.ReadWrite and User.ReadWrite.All permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/personcertification-delete",
+      "quote": "Delegated (work or school account) | User.ReadWrite | AgentIdUser.ReadWrite.All, AgentIdUser.ReadWrite.IdentityParentedBy, User.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "controls[6].note",
+      "type": "behaviour",
+      "claim": "Bulk import requires the target user profile service properties to exist already.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/solution-guidance/bulk-user-profile-update-api-for-sharepoint-online",
+      "quote": "Note that the user profile service properties must already exist.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T07:02:14.363Z",
+    "summary": {
+      "links": 12,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 5,
+      "apiCallsNotOnPage": 2,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/add-properties-profilecard",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/profile?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/profilepropertysetting-update",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/user-profile-sync",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/manage-user-profiles",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/dev/solution-guidance/bulk-user-profile-update-api-for-sharepoint-online",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/personcertification-delete?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/browseraddprofileenabled",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/personcertification-delete",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which optional Entra attributes profile cards show, such as user principal name, alias and fax",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Org settings",
+          "People settings",
+          "Profile card",
+          "Contact info"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which optional Entra attributes profile cards show, such as user principal name, alias and fax",
+        "docs": "https://learn.microsoft.com/graph/add-properties-profilecard",
+        "reachable": true,
+        "token": "/v1.0/admin/people",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which Microsoft Entra custom extension attributes appear on every user's profile card",
+        "docs": "https://learn.microsoft.com/graph/add-properties-profilecard",
+        "reachable": true,
+        "token": "/v1.0/admin/people",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which source supplies the value in the Microsoft 365 User Profile when sources overlap (data precedence)",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+        "reachable": true,
+        "segments": [
+          "Microsoft 365 Organizational Data Service",
+          "Settings",
+          "Data prioritization",
+          "Edit data prioritization"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which source supplies the value in the Microsoft 365 User Profile when sources overlap (data precedence)",
+        "docs": "https://learn.microsoft.com/graph/api/profilepropertysetting-update",
+        "reachable": true,
+        "token": "/v1.0/admin/people",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Default privacy setting of a custom SharePoint profile property and whether users may override it",
+        "docs": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+        "reachable": true,
+        "segments": [
+          "More features",
+          "User profiles",
+          "Open",
+          "People",
+          "Manage User Properties",
+          "New Property",
+          "Policy Settings"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether searches return all user profiles matching a custom property's value (Indexed)",
+        "docs": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+        "reachable": true,
+        "segments": [
+          "More features",
+          "User profiles",
+          "Open",
+          "People",
+          "Manage User Properties",
+          "New Property",
+          "Search Settings",
+          "Indexed"
+        ],
+        "missing": []
+      },
+      {
+        "index": 5,
+        "side": "ui",
+        "governs": "Whether users can edit the value of a custom SharePoint profile property",
+        "docs": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+        "reachable": true,
+        "segments": [
+          "More features",
+          "User profiles",
+          "Open",
+          "People",
+          "Manage User Properties",
+          "New Property",
+          "Allow users to edit values for this property"
+        ],
+        "missing": []
+      },
+      {
+        "index": 6,
+        "side": "api",
+        "governs": "Bulk import of custom SharePoint profile property values from an external source",
+        "docs": "https://learn.microsoft.com/sharepoint/dev/solution-guidance/bulk-user-profile-update-api-for-sharepoint-online",
+        "reachable": true,
+        "token": "Office365Tenant.QueueImportProfileProperties(<idType>, <sourceDataIdProperty>,",
+        "found": false
+      },
+      {
+        "index": 7,
+        "side": "api",
+        "governs": "Removal of an individual certification from a user's Microsoft 365 profile",
+        "docs": "https://learn.microsoft.com/graph/api/personcertification-delete",
+        "reachable": true,
+        "token": "/beta/users/profile",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

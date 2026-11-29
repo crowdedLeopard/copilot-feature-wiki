@@ -68,15 +68,17 @@ changes:
     note: "New briefing: Ask Copilot suggestion and button in Teams mobile search, rolling out in November 2026 with no admin action required."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-11-22"
+  status: "verified-with-gaps"
+  date: "2026-11-29"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 41
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -167,4 +169,10 @@ Learn also says blocking Copilot through Integrated Apps in the Microsoft 365 ad
 risk: Low. Microsoft's notice describes a shortcut that opens Copilot with the user's query and says it follows existing Copilot licensing and admin controls; no new data store or action is described.
 cost: Low. The notice says the feature follows existing Copilot licensing, so the only cost the sources show is admin time to inform users; a licence or charge specific to this feature is not yet published.
 impact: Medium. Teams users on iOS and Android see a new Copilot suggestion in search as rollout reaches the tenant; Microsoft has not said which users it appears for.
+-->
+
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance controls: Integrated Apps paragraph / behaviour: The Manage Copilot Chat page provides the steps for the Integrated Apps block. | Found: Blocking Copilot through Integrated Apps [links to /microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app] | Fix: Replace 'Its steps are on the Manage Copilot Chat page' with 'The Manage Copilot Chat page links to the Integrated Apps blocking instructions.' Keep the existing link to https://learn.microsoft.com/copilot/manage/manage-copilot-chat. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
 -->

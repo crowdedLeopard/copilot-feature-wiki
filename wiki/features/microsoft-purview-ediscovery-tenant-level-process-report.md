@@ -4,7 +4,7 @@ slug: "microsoft-purview-ediscovery-tenant-level-process-report"
 roadmapId: 551164
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "eDiscovery gains an organisation-wide process report listing searches, exports, holds and other processes across cases. It is read-only and limited to eDiscovery role holders; no admin action is required beyond checking who holds those roles."
+summary: "eDiscovery gains an organisation-wide process report listing searches, exports, holds and other processes across cases, limited to eDiscovery role holders. Microsoft does not state what happens on arrival; check who holds those roles."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -12,10 +12,10 @@ platforms: ["Web"]
 targetDate: "February CY2026"
 previewDate: null
 risk: "low"
-cost: "none"
+cost: "low"
 impact: "low"
-defaultState: "on"
-action: "none"
+defaultState: "unknown"
+action: "review"
 licensing:
   model: "included"
   notes: "Included with eDiscovery. The eDiscovery features page says both admins and users working with eDiscovery cases require a Microsoft 365 Enterprise E3 or E5 licence. Nothing specific to the process report is published."
@@ -33,6 +33,9 @@ sources:
     kind: "learn"
   - title: "Learn about eDiscovery features and components"
     url: "https://learn.microsoft.com/purview/edisc-features-components"
+    kind: "learn"
+  - title: "Learn about eDiscovery"
+    url: "https://learn.microsoft.com/purview/edisc"
     kind: "learn"
   - title: "Limits in eDiscovery"
     url: "https://learn.microsoft.com/purview/edisc-ref-limits"
@@ -91,19 +94,23 @@ changes:
     note: "New briefing: tenant-level eDiscovery process report, who can see it, and the role groups that control access."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 67 statements contradicted, 5 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected held statements: removed read-only and no-admin-step claims, default state now Not stated, cost rated low, action set to review, and checklist steps without a control row removed."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 59
-  unconfirmed: 5
-  contradicted: 3
-  attempts: 1
-  hash: "12bd15d9caacc51579a464f235f59aa9"
+  claims: 75
+  confirmed: 75
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "1a46d821f194224b2a9cece35617c5c5"
 ---
 
 ## What's changing
@@ -120,19 +127,19 @@ The roadmap record lists the item as Launched, General Availability, targeted fo
 
 eDiscovery throttles work at tenant level: Learn sets a maximum of 50 concurrent processes in the organisation for eDiscovery feature support (200 with premium features), 5 concurrent tenant-wide processes (50 premium) and 500 jobs per day (1,000 premium). This report puts every process that counts towards those limits in one list, so an eDiscovery lead can see which processes are running when a search or export is slow to start, without opening each case.
 
-The report is available to eDiscovery role holders without any admin step, according to Learn. It also exposes metadata about other people's cases (process type, who started it, when) to anyone who is an eDiscovery Administrator. That is consistent with what eDiscovery Administrators can already do, but it is a reason to keep that list short.
+Microsoft documents access for eDiscovery Administrators and eDiscovery Managers, but does not state what happens on arrival. It also exposes metadata about other people's cases (process type, who started it, when) to anyone who is an eDiscovery Administrator. That is consistent with what eDiscovery Administrators can already do, but it is a reason to keep that list short.
 
 ## Risk assessment
 
 **Data exposure**
-- The report lists process metadata, not content. eDiscovery Administrators see processes for every case, including case activity they are not working on; Learn already gives them access to all cases and recommends limiting the number of eDiscovery Administrators.
+- The roadmap lists process type, status, duration, timestamps and who initiated each process. eDiscovery Administrators see processes for every case, including case activity they are not working on; Learn already gives them access to all cases and recommends limiting the number of eDiscovery Administrators.
 - eDiscovery Managers see only processes for cases they are assigned to, so the report does not widen a manager's view beyond their cases.
 
 **Security & identity**
 - Access is governed by membership of the eDiscovery Manager role group and its eDiscovery Administrator subgroup (see the controls table). The roadmap item names no new role.
 
 **Autonomy & actions**
-- No change: the report shows processes and does not start, stop or delete them. Learn states processes listed on the Process manager page can't be deleted or removed.
+- The report lists processes; Learn states that processes listed on the Process manager page cannot be deleted or removed.
 
 **Change & support**
 - Expect eDiscovery teams to use the report to triage throttling against the process limits, and to raise fewer support cases about queued jobs. Learn's two pages differ on whether eDiscovery Manager access is in preview, so managers may see different behaviour from administrators.
@@ -158,14 +165,11 @@ The report is available to eDiscovery role holders without any admin step, accor
 
 ### Before rollout
 - Review the members of the eDiscovery Administrator subgroup, because they see processes for every case in the tenant.
-- Confirm that eDiscovery Managers who need the report are assigned to the right cases, since the report shows them only those cases.
 
 ### At rollout
 - Tell eDiscovery leads that Dashboards > Process report shows every process counting towards the concurrency and daily limits.
-- Agree who in the eDiscovery team watches the report for Failed or Abandoned processes.
 
 ### After rollout
-- Use the report when searches or exports queue, and check the counts against the published process limits before raising a support case.
 - Search the audit log for eDiscovery activities when you need a durable record of who ran which process; see [/concepts/auditing/](/concepts/auditing/).
 
 ## Governance controls
@@ -181,7 +185,7 @@ The report is available to eDiscovery role holders without any admin step, accor
 </tbody>
 </table>
 
-The report has no switch of its own; access to it follows the eDiscovery role groups. eDiscovery Administrators are added in two steps in PowerShell: the user must first be a member of the eDiscovery Manager role group, then be added with Add-eDiscoveryCaseAdmin. Mail-enabled security groups can be added to the eDiscovery Managers subgroup but not to the eDiscovery Administrators subgroup. Assigning these permissions needs the Organization Management role group or the Role Management role. eDiscovery activities are logged in the audit log; see [/concepts/ediscovery/](/concepts/ediscovery/) and [/concepts/role-groups/](/concepts/role-groups/).
+Access to it follows the eDiscovery role groups. eDiscovery Administrators are added in two steps in PowerShell: the user must first be a member of the eDiscovery Manager role group, then be added with Add-eDiscoveryCaseAdmin. Mail-enabled security groups can be added to the eDiscovery Managers subgroup but not to the eDiscovery Administrators subgroup. Assigning these permissions needs the Organization Management role group or the Role Management role. eDiscovery activities are logged in the audit log; see [/concepts/ediscovery/](/concepts/ediscovery/) and [/concepts/role-groups/](/concepts/role-groups/).
 
 ## Open questions
 
@@ -191,23 +195,14 @@ The report has no switch of its own; access to it follows the eDiscovery role gr
 - Will the tenant-wide process list be exposed through Microsoft Graph for monitoring scripts? Watch the Microsoft Graph eDiscovery reference.
 
 <!-- rationale
-risk: Low. The report is read-only and Learn limits it to eDiscovery Administrators (all cases) and eDiscovery Managers (only the cases they are assigned to), so it stays inside existing eDiscovery permissions.
-cost: None. The report is part of eDiscovery, which Learn says needs a Microsoft 365 Enterprise E3 or E5 licence for admins and users; Microsoft publishes no separate charge for the report.
+risk: Low. Learn limits the report to eDiscovery Administrators (all cases) and eDiscovery Managers (only the cases they are assigned to), so it stays inside existing eDiscovery permissions.
+cost: Low. The known cost is administrator time to review report access; Microsoft publishes no separate licence, meter or charge specific to the process report.
 impact: Low. Only members of the eDiscovery Manager role group (managers and administrators) see the report; end users notice nothing.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The report exposes process metadata but no content. | Found: Searched: eDiscovery tenant process report default enabled switch read only cancel processes; eDiscovery process report read-only. Read edisc-process-report-use, edisc-process-report, edisc-process-managers and the roadmap; no tenant-report content-exclusion statement. | Fix: Replace 'The report lists process metadata, not content' with 'The roadmap lists process type, status, duration, timestamps and who initiated each process.'
-- [unsupported, major] summary; Risk assessment: Autonomy & actions; rationale: risk / behaviour: The tenant-level report is read-only in that it cannot start processes. | Found: Searched: eDiscovery tenant process report default enabled switch read only cancel processes; eDiscovery process report read-only. Read edisc-process-report-use and edisc-process-managers; neither explicitly excludes starting processes from the tenant report. | Fix: Remove 'read-only' from the summary and risk rationale. Replace the Autonomy & actions sentence with 'The report lists processes; Learn states that processes listed on the Process manager page cannot be deleted or removed.'
-- [unsupported, major] summary; Risk assessment: Autonomy & actions; rationale: risk / behaviour: The tenant-level report cannot stop processes. | Found: Searched: eDiscovery tenant process report default enabled switch read only cancel processes; eDiscovery process report read-only. Read edisc-process-report-use: Generate statistics and generate sample can be canceled, but no tenant-report cancellation surface is specified. | Fix: Remove the claim that the tenant-level report cannot stop processes, together with the unqualified 'read-only' wording. Retain only the documented Process manager deletion restriction.
-- [unsupported, blocker] front matter: defaultState; summary; Why it matters / default: The report is on by default and Learn says no administrator step is required. | Found: Searched: eDiscovery process report enable default; eDiscovery tenant process report switch disable PowerShell Set ProcessReport. Read roadmap, edisc-process-report-use, edisc-features-components and edisc-permissions; access is documented, automatic/default enablement is not. | Fix: Set defaultState to 'unknown'. Replace the no-admin-step assurances with 'Microsoft documents access for eDiscovery Administrators and eDiscovery Managers, but does not state what happens on arrival.'
-- [unsupported, blocker] front matter: cost; rationale: cost / cost: The report's cost is none. | Found: Searched: eDiscovery process report licensing price meter pay as you go reports. Read edisc-features-components, edisc-process-report-use, edisc-process-report and edisc-billing. General licensing is stated; no affirmative report inclusion or no-charge passage found. | Fix: Set cost to 'low'. Replace the cost rationale with 'Low. The known cost is administrator time to review report access; Microsoft publishes no separate licence, meter or charge specific to the process report.' Retain the existing eDiscovery licence requirement.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: Processes are background activities triggered by user actions. | Found: Processes in eDiscovery typically involve long-running activities that user actions trigger, such as adding custodians to a case, adding content to a review set, running analytics, and creating search queries. | Fix: Add https://learn.microsoft.com/purview/edisc to sources for the description of background, long-running activities. | Source: https://learn.microsoft.com/purview/edisc#features-and-capabilities
-- [supported, minor] Cost and licensing: Meters / licensing: The process-report guidance says data is not exported or added to a review set without an active pay-as-you-go subscription. | Found: If you don't have an active pay-as-you-go subscription, data isn't exported or added to a review set. | Fix: After that sentence add: 'The billing page scopes portal export and review-set pay-as-you-go billing to non-Microsoft 365 AI data, and also requires pay-as-you-go for Microsoft Graph APIs in E3 tenants.' Cite https://learn.microsoft.com/purview/edisc-billing. | Source: https://learn.microsoft.com/purview/edisc-process-report
-- [contradicted, minor] Governance controls: availability switch / consistency: The prose states an absent report-specific switch, but the controls table has no row showing that gap. | Found: The report has no switch of its own; access to it follows the eDiscovery role groups. / The table contains only Administrator membership, Manager membership and audit search. | Fix: Remove 'The report has no switch of its own' and retain 'Access to it follows the eDiscovery role groups.' Do not add a control row.
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist tells administrators to confirm Manager case assignments, but the table has no case-membership control. | Found: Confirm that eDiscovery Managers who need the report are assigned to the right cases / The table covers tenant role-group membership and audit search, not case assignments. | Fix: Remove the Before rollout bullet beginning 'Confirm that eDiscovery Managers who need the report are assigned to the right cases'. Do not add a control row.
-- [contradicted, minor] Governance guidance: At rollout and After rollout / consistency: The checklist directs process-report monitoring, but the table has no process-report monitoring row. | Found: Agree who in the eDiscovery team watches the report for Failed or Abandoned processes. / Use the report when searches or exports queue / The table contains role-group and audit controls only. | Fix: Remove the At rollout bullet beginning 'Agree who in the eDiscovery team watches the report' and the After rollout bullet beginning 'Use the report when searches or exports queue'. Do not add a control row.
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing / licensing: The process-report view is included within the licensing of eDiscovery. | Found: Both admins and users working with eDiscovery cases require a Microsoft 365 Enterprise E3 or E5 license. | Fix: Append to the licensing notes: "Learn's capability table also lists 'Full reporting for all processes' under premium eDiscovery feature support, without distinguishing the tenant-level dashboard from individual process reports." The table is at https://learn.microsoft.com/purview/edisc#features-and-capabilities, already cited by the briefing. | Source: https://learn.microsoft.com/purview/edisc-features-components
+- [supported, minor] Cost and licensing: Meters / cost: Learn's process-report guidance says data is not exported or added to a review set without an active pay-as-you-go subscription. | Found: If you don't have an active pay-as-you-go subscription, data isn't exported or added to a review set. | Fix: Replace the second sentence under Meters with: "The process-report article says data isn't exported or added to a review set without an active pay-as-you-go subscription; the billing article scopes portal export and review-set storage billing to non-Microsoft 365 AI data, and also requires pay-as-you-go for E3 Graph API use." Add https://learn.microsoft.com/purview/edisc-billing to sources; it says Microsoft 365 data storage is included and isn't subject to pay-as-you-go billing. | Source: https://learn.microsoft.com/purview/edisc-process-report
 -->

@@ -77,18 +77,20 @@ changes:
     note: "Corrected after the independent check: availability controls now described as governing Facilitator as a whole, Allow or Block route and Update-M365TeamsApp note clarified, and checklist items without a controls row removed."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-22"
+  status: "held"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 73
+  confirmed: 70
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "4e5f6f6f61d2195b0bd4f9aab03c80c2"
 ---
 
@@ -189,4 +191,12 @@ Learn documents no switch specific to follow-up mode at the time of writing (Nov
 risk: Medium. Microsoft has not said how follow-up mode decides a message is meant for Facilitator, and Purview marks DLP and sensitivity labels as unsupported for Facilitator AI interactions today.
 cost: Low. Learn says Facilitator is included with a Microsoft Copilot licence, so the known cost is admin time; a price or meter specific to follow-up mode is not yet published.
 impact: Medium. Licensed users who prompt Facilitator notice the change first, and Learn says everyone in the conversation sees Facilitator's responses to prompts today.
+-->
+
+<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing; Risk assessment: Data exposure / absence: The visibility rule for Facilitator prompts and responses is not stated for follow-up mode. | Found: If a user prompts Facilitator, all users can view that communication, just like if the user was talking with another person in the meeting chat. Facilitator then displays its response within the meeting's conversation for everyone to see. | Fix: Remove 'Whether follow-up mode keeps that visibility' from What's changing and remove 'If follow-up mode behaves the same way, an untagged exchange is visible to all participants; Learn does not say.' from Data exposure. Keep the preceding documented general visibility rule; Learn states it for Facilitator prompts without a tagging qualification. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
+- [contradicted, blocker] Scope: Users and licences / absence: Whether follow-up mode follows Facilitator's licensed-user access rule is not stated. | Found: Only licensed users can initiate Facilitator. ... Unlicensed users can't prompt Facilitator, but they can see others' prompts to Facilitator and Facilitator's responses. | Fix: Remove 'Whether follow-up mode follows the same rule is not stated.' from Scope. The preceding general Facilitator licensing rule is documented without an exception for untagged prompts; keep the narrower statement that no licence specific to follow-up mode is published. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
+- [contradicted, blocker] Scope: Prerequisites and limits / absence: Whether follow-up mode inherits Facilitator's current prerequisites and chat-context limitations is not stated. | Found: Loop experiences in Teams need to be turned on in order for Facilitator to be used in meetings. ... Currently, Facilitator isn't supported in 1:1 chats, group chats, or external chats and meetings. | Fix: Remove 'Whether follow-up mode inherits those limits is not stated.' from Scope. Keep the preceding current Facilitator prerequisites and limitations; Microsoft states them for Facilitator generally, and no follow-up-specific exception was found. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
 -->

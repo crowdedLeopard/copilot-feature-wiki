@@ -58,7 +58,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled"
       docs: "https://learn.microsoft.com/microsoftteams/set-up-events"
-    note: "Existing control. Decides who can create town halls at all; it does not govern the presenter panel."
+    note: "Existing control. Decides who can create town halls at all; it does not govern the presenter panel. The Set-CsTeamsEventsPolicy reference marks this policy as preview."
   - governs: "Whether organisers can create events with up to 1,000 attendees (webinars)"
     scope: "user"
     ui:
@@ -69,7 +69,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled"
       docs: "https://learn.microsoft.com/microsoftteams/set-up-events"
-    note: "Existing control. Decides who can create webinars at all; it does not govern the presenter panel."
+    note: "Existing control. Decides who can create webinars at all; it does not govern the presenter panel. The Set-CsTeamsEventsPolicy reference marks this policy as preview."
 confidence: "medium"
 created: "2026-11-29"
 updated: "2026-11-29"
@@ -79,19 +79,23 @@ changes:
     note: "New briefing: resizable presenter panel in Manage what attendees see, rolling out with General Availability expected to complete by end of November 2026."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 59 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected: Why it matters now says only that the notice names no change to attendee capabilities; events policies are described as governing event creation only; the events policy rows note that the cmdlet reference marks the policy as preview."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 57
-  unconfirmed: 2
+  claims: 58
+  confirmed: 58
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "0710b8e05d442e54a21e5494b91ae461"
+  attempts: 0
+  hash: "680316d8a11e82e95a7b26c85fd8160a"
 ---
 
 ## What's changing
@@ -104,7 +108,7 @@ The roadmap item is **Rolling out**, with a target of August CY2026, for General
 
 ## Why it matters
 
-This is a usability change for the small group who produce Teams events, not a change to what attendees can see or do. If nobody acts, the panel becomes resizable for those users automatically, as Microsoft's notice states. The practical effect for a service owner is on support and guidance: producers who run large town halls or webinars with many presenters will find the production view looks different, and any internal run-books or screenshots for event production may go out of date.
+Microsoft's notice describes a usability change for the people who produce Teams events and names no change to attendee capabilities. If nobody acts, the panel becomes resizable for those users automatically, as Microsoft's notice states. The practical effect for a service owner is on support and guidance: producers who run large town halls or webinars with many presenters will find the production view looks different, and any internal run-books or screenshots for event production may go out of date.
 
 There is nothing to switch on or off. Microsoft's Plan for Teams events page lists admin control over Manage what attendees see as "No control", so the only levers are the existing events policies that decide who can create events at all.
 
@@ -161,12 +165,12 @@ There is nothing to switch on or off. Microsoft's Plan for Teams events page lis
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Admin setting for Manage what attendees see, including the presenter panel, in events</strong><br><small>Tenant</small><br><small class="controls__note">Plan for Teams events lists admins as having &quot;No control&quot; over Manage what attendees see; organisers decide who can use production tools per event.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether organisers can create events optimised for a large audience (town halls)</strong><br><small>User</small><br><small class="controls__note">Existing control. Decides who can create town halls at all; it does not govern the presenter panel.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -AllowTownhalls Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether organisers can create events with up to 1,000 attendees (webinars)</strong><br><small>User</small><br><small class="controls__note">Existing control. Decides who can create webinars at all; it does not govern the presenter panel.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Events up to 1k attendees <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -AllowWebinars Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether organisers can create events optimised for a large audience (town halls)</strong><br><small>User</small><br><small class="controls__note">Existing control. Decides who can create town halls at all; it does not govern the presenter panel. The Set-CsTeamsEventsPolicy reference marks this policy as preview.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -AllowTownhalls Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether organisers can create events with up to 1,000 attendees (webinars)</strong><br><small>User</small><br><small class="controls__note">Existing control. Decides who can create webinars at all; it does not govern the presenter panel. The Set-CsTeamsEventsPolicy reference marks this policy as preview.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Events up to 1k attendees <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -AllowWebinars Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Microsoft's Plan for Teams events page lists admin control over **Manage what attendees see** as "No control" for both events up to 1,000 attendees and events optimised for large audiences, and the Set-CsTeamsEventsPolicy reference lists no parameter for it at the time of writing (November 2026). Organisers decide per event who controls production tools. The two events policy settings below do not govern the panel; they decide which users can create webinars and town halls at all, and so who can ever reach this view. Turning either off after a user has scheduled an event stops that event from being run or started.
+Microsoft's Plan for Teams events page lists admin control over **Manage what attendees see** as "No control" for both events up to 1,000 attendees and events optimised for large audiences, and the Set-CsTeamsEventsPolicy reference lists no parameter for it at the time of writing (November 2026). Organisers decide per event who controls production tools. The two events policy settings below do not govern the panel; they decide which users can create webinars and town halls at all. Turning either off after a user has scheduled an event stops that event from being run or started.
 
 ## Open questions
 
@@ -180,12 +184,8 @@ cost: None. Manage what attendees see is listed among the Advanced event feature
 impact: Low. Only the people who run event production (organisers and producers using Manage what attendees see) notice; attendees are not named as affected.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance controls: 'and so who can ever reach this view' / applicability: Policies controlling who can create webinars and town halls decide who can ever reach the production view. | Found: Searched: Teams events producers presenters AllowTownhalls AllowWebinars join event. Read set-up-events, Set-CsTeamsEventsPolicy and plan-events: creation policies govern scheduling; plan-events separately permits organisers to choose presenters for production tools. | Fix: Remove ', and so who can ever reach this view' from Governance controls. End the sentence: 'they decide which users can create webinars and town halls at all.' The documented scope is creation, not all access to production tools.
-- [unsupported, major] Why it matters: first sentence / behaviour: The change does not change what attendees can see or do. | Found: Searched: Teams presenter panel resize Manage what attendees see; Manage what attendees see resize. Read MC1443518 and plan-events; they describe producer visibility and spotlight controls but do not expressly guarantee unchanged attendee behaviour. | Fix: Replace the first sentence with: 'Microsoft's notice describes a usability change for the people who produce Teams events and names no change to attendee capabilities.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organisers with that policy from creating events optimised for large audiences. | Found: To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled | Fix: Append to controls[1].note and its rendered copy: 'The Set-CsTeamsEventsPolicy reference marks this policy as preview.' The reference is https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
-- [supported, minor] controls[2].api / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled prevents organisers with that policy from creating events with up to 1,000 attendees. | Found: To prevent organizers with this policy from creating events with up to 1,000 attendees, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled | Fix: Append to controls[2].note and its rendered copy: 'The Set-CsTeamsEventsPolicy reference marks this policy as preview.' The reference is https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Producers continue to choose manually which presenters to show on screen. | Found: Turn the Bring participant on screen toggle that appears over their video feed or profile picture on or off to bring them on or off screen. | Fix: Add https://support.microsoft.com/teams/meetings/manage-what-attendees-see-in-microsoft-teams to sources, titled 'Manage what attendees see in Microsoft Teams', to support the manual presenter-control statement. | Source: https://support.microsoft.com/teams/meetings/manage-what-attendees-see-in-microsoft-teams
 -->

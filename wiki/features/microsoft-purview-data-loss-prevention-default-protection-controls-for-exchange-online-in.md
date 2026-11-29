@@ -38,10 +38,10 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig"
     kind: "learn"
 videos: []
-related: ["microsoft-purview-data-loss-prevention-count-of-labelled-documents-condition","sensitive-information-types","microsoft-purview-data-loss-prevention-new-guided-experience-to-diagnose-and-resolve-dlp-i"]
+related: ["microsoft-purview-data-loss-prevention-count-of-labelled-documents-condition","sensitive-information-types"]
 controls:
   - governs: "Whether Exchange Online DLP detects classification failures"
-    scope: "tenant"
+    scope: "other"
     ui:
       surface: "Microsoft Purview portal"
       path: "Settings > Data loss prevention > Scan failure settings for Exchange > toggle"
@@ -53,7 +53,7 @@ controls:
     note: "Preview. Exchange Online only. $json is '{\"Classification\":{\"State\":1}}'; State 0 disables. Allow up to one hour to synchronise."
 confidence: "high"
 created: "2026-11-21"
-updated: "2026-11-22"
+updated: "2026-11-29"
 roadmapModified: "2026-09-01T22:59:38"
 changes:
   - date: "2026-11-21"
@@ -66,19 +66,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 47 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-29"
+    note: "Corrected the control's scope from tenant to other, and the Security & identity risk now says the setting applies to Exchange Online DLP only, as the Learn page states."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
+  claims: 53
+  confirmed: 52
   unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "e461614100e6356ee4a774fd7ce8b331"
+  attempts: 0
+  hash: "f775162c81b03712b5d8015763fe8361"
 ---
 
 ## What's changing
@@ -102,7 +106,7 @@ Because the setting is administrator-enabled, nothing changes in a tenant until 
 - Scan-failure rules detect failures only from classifiers DLP has already evaluated. A content-detection rule placed after a scan-failure rule can have its failure missed, so rule order matters (see Governance).
 
 **Security & identity**
-- No new identity or permission model is described on the feature page. The setting is tenant-wide for Exchange Online DLP; Learn names no per-user or per-policy scope for it.
+- No new identity or permission model is described on the feature page. The setting applies to Exchange Online DLP only; Learn names no per-user or per-policy scope for it.
 
 **Autonomy & actions**
 - The actions are whatever your rules specify. The Learn example uses Audit for timeout, throttling and other failures, and Block for content rules.
@@ -144,7 +148,7 @@ No price or credit rate for the feature is published. The costs shown by the sou
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Exchange Online DLP detects classification failures</strong><br><small>Tenant</small><br><small class="controls__note">Preview. Exchange Online only. $json is '{&quot;Classification&quot;:{&quot;State&quot;:1}}'; State 0 disables. Allow up to one hour to synchronise.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Data loss prevention › Scan failure settings for Exchange › toggle <a href="https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PolicyConfig -DlpErrorHandlingConfig $json</code> <a href="https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Exchange Online DLP detects classification failures</strong><br><small class="controls__note">Preview. Exchange Online only. $json is '{&quot;Classification&quot;:{&quot;State&quot;:1}}'; State 0 disables. Allow up to one hour to synchronise.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Data loss prevention › Scan failure settings for Exchange › toggle <a href="https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PolicyConfig -DlpErrorHandlingConfig $json</code> <a href="https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -167,8 +171,8 @@ cost: Low. The feature page names no licence or meter; the cost is admin time to
 impact: Low. Administrators enable it and write the rules. Senders notice only if a rule they trigger blocks or flags messages whose attachments failed to scan.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].scope; Governance controls table; Risk assessment: Security & identity / applicability: The detection setting is tenant-wide. | Found: Searched: Purview Exchange classification failure detection tenant-wide organization scope Scan failure settings DlpErrorHandlingConfig; opened the feature page and Set-PolicyConfig reference. They give an Exchange-only setting but do not explicitly state its tenant-wide reach. | Fix: Set controls[0].scope to 'other' and change the rendered scope from 'Tenant' to 'Other'. Replace 'The setting is tenant-wide for Exchange Online DLP' with 'The setting applies to Exchange Online DLP only', as stated at https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [unsupported, minor] rationale: impact / behaviour: Senders notice only if a rule they trigger blocks or flags messages whose attachments failed to scan. | Found: Searched: Exchange Online DLP rule actions sender notification moderation message outcomes. Read the feature page and Exchange conditions and actions reference, including redirect, moderation and content actions; neither establishes this exhaustive restriction on what senders notice. | Fix: Remove the sentence 'Senders notice only if a rule they trigger blocks or flags messages whose attachments failed to scan.' from the impact rationale; retain 'Low. Administrators enable it and write the rules.'
 -->

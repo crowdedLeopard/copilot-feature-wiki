@@ -101,15 +101,17 @@ changes:
     note: "Corrected Facilitator licence prerequisites, the Update-M365TeamsApp call and note, the rollout wording and the action rating; added Purview retention and hold references."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
+  claims: 70
+  confirmed: 69
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -224,8 +226,9 @@ cost: Low. Microsoft's notice and the roadmap item name no new licence or charge
 impact: Medium. Anyone who starts notes in a meeting they did not organise stops owning the file, and organisers become owners of files others created. The notes experience in Teams is described as unchanged for participants.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control that the page tells readers to check is represented in its controls table. | Found: Check that the retention policies, holds and eDiscovery collections you use for meeting content reach organisers' OneDrive locations; check both properties. The table contains only collaborative notes creation, Facilitator availability and the storage-choice gap. | Fix: The retention-policy, hold and eDiscovery-collection scoping checklist step has no corresponding row; replace it with 'Ask compliance owners to review the effect of organiser-owned storage on meeting-content governance, as MC1523076 recommends.' In Governance controls, remove 'so check both properties' because IsLoopEnabled has no row. Do not add control rows in this correction.
+- [supported, minor] Risk assessment: Data exposure / applicability: An eDiscovery investigation scoped to the note-starter's data locations does not automatically search the organiser's OneDrive. | Found: When you create a search by using specific data sources, you search only the locations specified in the data source. | Fix: Cite https://learn.microsoft.com/purview/edisc-data-sources for the eDiscovery custodian/data-source scoping statement. | Source: https://learn.microsoft.com/purview/edisc-data-sources
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control the checklist tells readers to check is represented in the controls table. | Found: Check that the retention policies, holds and eDiscovery collections ... reach organisers' OneDrive locations; so check both properties. The table contains only collaborative notes creation, Facilitator availability and the storage-choice gap. | Fix: Replace the retention/hold/collection checklist bullet with 'Ask compliance owners to review the effect of organiser-owned storage on meeting-content governance, as MC1523076 recommends.' Remove 'so check both properties' from Governance controls because IsLoopEnabled has no row. Do not add rows.
 -->

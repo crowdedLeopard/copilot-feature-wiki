@@ -57,15 +57,17 @@ changes:
     note: "First briefing for this item: the label setting now blocks all connected experiences that analyse content in Word, Excel and PowerPoint."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -161,9 +163,9 @@ cost: Low. The only cost shown is admin time to review labels and tell users; Mi
 impact: Medium. Users notice only on files that carry a label with the setting, in updated Word, Excel and PowerPoint, where connected experiences such as Copilot in those apps no longer work on those files.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: manual labelling plan example / licensing: The service description's manual sensitivity labelling table lists Included for Microsoft 365 E5/A5/G5/E3/A3/G3/F1/F3/Business Premium. | Found: Microsoft 365 E5/A5/G5/E3/A3/G3/F1/F3/Business Premium ... | Manual Sensitivity Labeling | Included | Included | Included | Included | Included | | Fix: After the manual-labelling table example, add: 'The same service-description section also says sensitivity labelling requires Microsoft 365 E5 or Microsoft 365 Information Protection and Governance (IPG), so its prose and manual-labelling table differ.' Retain the existing service-description citation. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
-- [supported, minor] Open questions: first bullet / behaviour: The Office apps page gives a subset table for older Windows versions rather than enumerating the broader behaviour's experiences there. | Found: On newer Windows clients and on all supported MacOS and mobile client versions, the setting affects all connected experiences that analyze content in Word, Excel, and PowerPoint. | Fix: Replace the first Open questions bullet with: 'Which experiences in Microsoft's linked Connected experiences in Office list are affected on each supported client? The Office apps page links to that list and separately enumerates the older Windows subset.' Link 'Connected experiences in Office' to https://learn.microsoft.com/microsoft-365-apps/privacy/connected-experiences and add that source. | Source: https://learn.microsoft.com/purview/sensitivity-labels-office-apps
+- [supported, minor] Cost and licensing: manual labelling plan example / licensing: The service description's manual-labelling table lists Microsoft 365 E5/A5/G5/E3/A3/G3/F1/F3/Business Premium as included. | Found: Sensitivity labeling, including automatic or policy-based labeling, requires a Microsoft 365 E5 license or Microsoft 365 Information Protection and Governance (IPG). | Manual Sensitivity Labeling | Included | Included | Included | Included | Included | | Fix: After the manual-labelling example, add: 'The same service-description section also says sensitivity labelling requires Microsoft 365 E5 or Microsoft 365 Information Protection and Governance (IPG), so its prose and manual-labelling table differ.' Retain the existing service-description citation. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [supported, minor] Open questions: first bullet / behaviour: The Office apps page enumerates the older Windows subset rather than providing a separate table enumerating the broader behaviour's experiences. | Found: On newer Windows clients and on all supported MacOS and mobile client versions, the setting affects all connected experiences that analyze content in Word, Excel, and PowerPoint. Supported versions are listed in the Prevent all connected experiences that analyze content row. | Fix: Replace the first Open questions bullet with: 'Which experiences in Microsoft's linked Connected experiences in Office list are affected on each supported client? The Office apps page links to that list and separately enumerates the older Windows subset.' Link 'Connected experiences in Office' to https://learn.microsoft.com/microsoft-365-apps/privacy/connected-experiences and add that source. | Source: https://learn.microsoft.com/purview/sensitivity-labels-office-apps
 -->

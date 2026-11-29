@@ -15,7 +15,7 @@ risk: "medium"
 cost: "low"
 impact: "medium"
 defaultState: "on"
-action: "prepare"
+action: "act-now"
 licensing:
   model: "included"
   notes: "No separate licence is named for this change. Windows Hello for Business entitlements come with Windows Pro, Enterprise E3/E5 and Education A3/A5 per Learn; Conditional Access authentication strengths need Microsoft Entra ID P1."
@@ -25,8 +25,14 @@ sources:
   - title: "Windows Hello for Business"
     url: "https://learn.microsoft.com/windows/security/identity-protection/hello-for-business/"
     kind: "learn"
+  - title: "Microsoft Entra authentication overview"
+    url: "https://learn.microsoft.com/entra/identity/authentication/overview-authentication"
+    kind: "learn"
   - title: "Authentication methods in Microsoft Entra ID - Platform Credential for macOS"
     url: "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-platform-credential-for-macos"
+    kind: "learn"
+  - title: "macOS Platform Single Sign-on overview"
+    url: "https://learn.microsoft.com/entra/identity/devices/macos-psso"
     kind: "learn"
   - title: "Platform SSO configuration guide for macOS devices using Microsoft Intune"
     url: "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-platform-sso-macos"
@@ -39,6 +45,9 @@ sources:
     kind: "learn"
   - title: "System-preferred authentication"
     url: "https://learn.microsoft.com/entra/identity/authentication/concept-system-preferred-authentication"
+    kind: "learn"
+  - title: "Authentication methods policy overview"
+    url: "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-methods-manage"
     kind: "learn"
   - title: "Create authenticationStrengthPolicy"
     url: "https://learn.microsoft.com/graph/api/authenticationstrengthroot-post-policies?view=graph-rest-1.0"
@@ -53,7 +62,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Entra admin center"
-      path: "Entra ID > Authentication methods > Authentication strengths > New authentication strength"
+      path: "Entra ID > Authentication methods > Authentication strengths > New authentication strength > available methods"
       docs: "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-strength-advanced-options"
     api:
       kind: "graph"
@@ -62,7 +71,7 @@ controls:
     note: "Custom strengths only; built-in strengths can't be modified. Request body sets allowedCombinations. Needs Entra ID P1 and, in the admin centre, at least Security Administrator."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-11-29"
 roadmapModified: "2026-08-11T22:53:53"
 changes:
   - date: "2026-11-22"
@@ -71,19 +80,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 67 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected: Learn's Entra authentication overview lists Platform Credential for macOS for secondary MFA and qualifies WHfB step-up; noted that system-preferred guidance differs; action set to act-now; control path extended to the method selection."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 63
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "53ee31877465be434d25e84fc1fbbd74"
+  claims: 73
+  confirmed: 71
+  unconfirmed: 0
+  contradicted: 2
+  attempts: 0
+  hash: "12fb47234ed32bb97e4e3e86b8e9a7c3"
 ---
 
 ## What's changing
@@ -92,7 +105,7 @@ Windows Hello for Business (WHfB) and macOS Platform single sign-on (macOS PSSO)
 
 The roadmap item also states that users who have only WHfB or macOS PSSO are treated as MFA-capable and are no longer automatically prompted to register another method. Because both methods are tied to a specific device, Microsoft recommends having users register a portable method, such as a passkey or Microsoft Authenticator, during onboarding so they can complete MFA from any device.
 
-Microsoft Learn already describes part of this. The Windows Hello for Business overview says it "also qualifies as a standalone multifactor authentication method in Microsoft Entra ID" and "satisfies step-up prompts, authentication strengths, and sign-in frequency checks without requiring an additional credential". Learn's Intune guidance for macOS Platform SSO says the Secure Enclave method "meets phish-resistant multifactor (MFA) requirements"; Learn does not yet state standalone second-factor behaviour for macOS PSSO at the time of writing (November 2026).
+Microsoft Learn already describes part of this. The Windows Hello for Business overview says it "also qualifies as a standalone multifactor authentication method in Microsoft Entra ID" and "satisfies step-up prompts, authentication strengths, and sign-in frequency checks without requiring an additional credential". Microsoft Learn guidance differs: the Entra authentication overview says WHfB step-up MFA requires passkey (FIDO2) enablement and a registered passkey, while system-preferred authentication describes WHfB and macOS PSSO as first-factor only. Learn's Intune guidance for macOS Platform SSO says the Secure Enclave method "meets phish-resistant multifactor (MFA) requirements"; the Microsoft Entra authentication overview lists Platform Credential for macOS for both primary authentication and secondary MFA.
 
 The roadmap item is In development with a target of October CY2026, release phase General Availability, for Worldwide (Standard Multi-Tenant) and GCC, on Desktop and Mac. That target month has passed at the time of writing (November 2026) and the record still shows In development. No Message Center post was supplied for the item.
 
@@ -152,7 +165,7 @@ WHfB needs a supported Windows edition (Pro, Enterprise, Pro Education/SE or Edu
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which authentication method combinations a custom authentication strength accepts, including Windows Hello for Business</strong><br><small>Tenant</small><br><small class="controls__note">Custom strengths only; built-in strengths can't be modified. Request body sets allowedCombinations. Needs Entra ID P1 and, in the admin centre, at least Security Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Authentication methods › Authentication strengths › New authentication strength <a href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-strength-advanced-options" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/policies/authenticationStrengthPolicies</code> <a href="https://learn.microsoft.com/graph/api/authenticationstrengthroot-post-policies?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which authentication method combinations a custom authentication strength accepts, including Windows Hello for Business</strong><br><small>Tenant</small><br><small class="controls__note">Custom strengths only; built-in strengths can't be modified. Request body sets allowedCombinations. Needs Entra ID P1 and, in the admin centre, at least Security Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Authentication methods › Authentication strengths › New authentication strength › available methods <a href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-strength-advanced-options" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/policies/authenticationStrengthPolicies</code> <a href="https://learn.microsoft.com/graph/api/authenticationstrengthroot-post-policies?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -165,24 +178,17 @@ Creating or editing authentication strengths requires at least the Security Admi
 - Does the new behaviour change the Learn-documented limit that WHfB is not prompted for when a user signs in with a password and the authentication strength requires WHfB? Watch the authentication strengths page.
 - When will the roadmap item move from In development, given the October CY2026 target has passed? Watch the roadmap item and Message center.
 - Is there a tenant or per-user setting that controls whether WHfB and macOS PSSO count as standalone MFA, or is the behaviour applied to all tenants? Watch the Microsoft Entra authentication methods documentation.
-- Which Learn page will document macOS PSSO as a standalone second factor, and does it cover the GCC cloud listed on the roadmap?
+- When will Microsoft reconcile the authentication overview, which lists macOS platform credentials for secondary MFA, with system-preferred authentication guidance, which describes macOS PSSO as first-factor only? Watch those Learn pages.
 
 <!-- rationale
 risk: Medium. Per the roadmap, users with only Windows Hello for Business or macOS Platform SSO are treated as MFA-capable and are no longer prompted to register another method, so they may have no portable method on other devices.
 cost: Low. The roadmap item names no new licence or meter; the cost visible in the sources is admin time, and Conditional Access authentication strengths need Microsoft Entra ID P1 as the Learn page states.
-impact: Medium. Users who sign in with only Windows Hello for Business or macOS Platform SSO notice fewer step-up prompts and no registration prompt; users with other methods see no described change.
+impact: Medium. Users who sign in with only Windows Hello for Business or macOS Platform SSO can satisfy step-up prompts without registering an additional credential and are no longer automatically prompted to register another method, per the roadmap; users with other methods see no described change.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Open questions: macOS standalone second factor / absence: Microsoft Learn does not yet state standalone second-factor behaviour for macOS PSSO in November 2026. | Found: | Method | Primary authentication | Secondary authentication | SSPR / Account recovery | | [Platform Credential for macOS](concept-authentication-platform-credential-for-macos) | Yes | MFA | No | | Fix: Replace 'Learn does not yet state standalone second-factor behaviour for macOS PSSO at the time of writing (November 2026)' with 'The Microsoft Entra authentication overview lists Platform Credential for macOS for both primary authentication and secondary MFA, although system-preferred authentication guidance still describes macOS PSSO as first-factor only.' Cite https://learn.microsoft.com/entra/identity/authentication/overview-authentication and the existing system-preferred authentication source. Replace the last open question with 'When will Microsoft reconcile the authentication overview, which lists macOS platform credentials for secondary MFA, with system-preferred authentication guidance, which describes macOS PSSO as first-factor only? Watch those Learn pages.' | Source: https://learn.microsoft.com/entra/identity/authentication/overview-authentication
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: The WHfB overview says it qualifies as standalone MFA in Microsoft Entra ID. | Found: Windows Hello for Business also qualifies as a standalone multifactor authentication method in Microsoft Entra ID. | Fix: After the WHfB quotation, add: 'Microsoft Learn guidance differs: the Entra authentication overview says WHfB step-up MFA requires passkey (FIDO2) enablement and a registered passkey, while system-preferred authentication describes WHfB and macOS PSSO as first-factor only.' Add https://learn.microsoft.com/entra/identity/authentication/overview-authentication to sources and retain the system-preferred authentication citation. | Source: https://learn.microsoft.com/windows/security/identity-protection/hello-for-business/
-- [supported, minor] Scope / behaviour: Administrators configure macOS PSSO on managed Macs through Intune or another supported MDM. | Found: To enable it, an administrator needs to configure PSSO through Microsoft Intune or other supported MDM. | Fix: Add https://learn.microsoft.com/entra/identity/devices/macos-psso to sources for this general PSSO deployment statement; the cited platform-credential page states the other-MDM instruction specifically in its SmartCard section. | Source: https://learn.microsoft.com/entra/identity/devices/macos-psso
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The admin UI route is Microsoft Entra admin center > Entra ID > Authentication methods > Authentication strengths > New authentication strength. | Found: Browse to Entra ID > Authentication methods > Authentication strengths. Select New authentication strength. Select the available methods that you want to allow. | Fix: Extend controls[0].ui.path and the rendered path to 'Entra ID > Authentication methods > Authentication strengths > New authentication strength > available methods'. The current route reaches the correct page but stops before the method-selection control. | Source: https://learn.microsoft.com/entra/identity/authentication/concept-authentication-strength-advanced-options
-- [supported, minor] Governance guidance: Before rollout / behaviour: Administrators can inspect a user's registered authentication methods in the Microsoft Entra admin center. | Found: Administrators can view user authentication methods in the Microsoft Entra admin center. Usable methods are listed first, followed by non-usable methods. | Fix: Add https://learn.microsoft.com/entra/identity/authentication/concept-authentication-methods-manage to sources for the registered-method inventory instruction. | Source: https://learn.microsoft.com/entra/identity/authentication/concept-authentication-methods-manage
-- [unsupported, minor] rationale: impact / behaviour: Users who sign in with only WHfB or macOS PSSO notice fewer step-up prompts because of this change. | Found: Searched: Windows Hello Platform SSO step-up prompts reduce fewer. Read WHfB overview, WHfB FAQ excerpt, Intune PSSO, authentication strengths and system-preferred authentication; none establishes fewer step-up prompts from this change for both methods. | Fix: Replace 'notice fewer step-up prompts and no registration prompt' with 'can satisfy step-up prompts without registering an additional credential and are no longer automatically prompted to register another method, per the roadmap'.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks readers to inspect registered methods and review Conditional Access strengths and sign-in frequency, but the table covers only custom strength creation. | Found: Identify ... from each user's registered authentication methods ... Review Conditional Access policies that use Require authentication strength or a sign-in frequency ... Table: Which authentication method combinations a custom authentication strength accepts | Fix: The Before rollout registered-method inventory and Conditional Access policy/sign-in-frequency review steps have no corresponding controls-table rows. Do not add rows in this correction.
-- [contradicted, minor] front matter: action / consistency: The prepare action fits an automatic medium-risk change targeted within about 60 days of the run. | Found: action: prepare; defaultState: on; risk: medium; targetDate: October CY2026. The standard assigns act-now to automatic medium-risk changes targeted within about 60 days that need a decision. | Fix: Set action to 'act-now': on 29 November 2026, the October target counted from 1 October is 59 days overdue, defaultState is on, and the page identifies a medium-risk onboarding decision.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks administrators to take stock of registered authentication methods, but the controls table has no corresponding row. | Found: Identify which users hold only WHfB or macOS PSSO ... from each user's registered authentication methods in the Microsoft Entra admin center. The table contains only a custom authentication strength row. | Fix: The first Before rollout step, which inspects each user's registered authentication methods in the Microsoft Entra admin center, has no corresponding controls-table row. Do not add a row as part of this correction.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks administrators to review Conditional Access policy authentication-strength and sign-in-frequency controls, but neither policy control has a table row. | Found: Review Conditional Access policies that use Require authentication strength or a sign-in frequency ... The table only documents creating a custom authentication strength, not configuring or reviewing Conditional Access policies. | Fix: Replace the second Before rollout bullet with 'Decide whether WHfB or macOS PSSO alone is acceptable for each protected app.' This retains the decision without directing readers to policy controls missing from the table.
 -->
