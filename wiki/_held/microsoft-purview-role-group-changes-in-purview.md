@@ -119,19 +119,23 @@ changes:
     note: "New briefing: the Purview Agent Deployment role, the nine role groups that carry it, and how to limit agent deployment with custom role groups."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 78 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected: remediation reminders limited to Needs Attention alerts and Teams app settings; removed unsupported cost and end-user claims; full portal routes in checklist and notes; dropped checklist steps without control rows."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 74
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "d648b79da83d11a0959e80e607532aeb"
+  claims: 88
+  confirmed: 87
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 2
+  hash: "d554489993efe2828c90330261b1e3bc"
 ---
 
 ## What's changing
@@ -158,7 +162,7 @@ The decision for a service owner is whether agent deployment should belong to a 
 - The Microsoft Entra Compliance Administrator role maps to the Compliance Administrator role group, which carries the role. Members of an Entra role are managed in Microsoft Entra ID, not on the Purview role group page.
 
 **Autonomy & actions**
-- After setup the Triage Agent in DLP starts within 30 to 60 minutes and can run automatically on a schedule that organisations cannot configure. With remediation reminders (preview) turned on, it sends a Teams chat to the last person who modified a SharePoint or OneDrive file in an alert. These settings are under the agent's configuration (row 4).
+- After setup the Triage Agent in DLP starts within 30 to 60 minutes and can run automatically on a schedule that organisations cannot configure. With remediation reminders (preview) turned on, the DLP triage agent sends a Teams chat to the last modifier of a SharePoint or OneDrive file for alerts categorised as Needs Attention, provided the organisation's Teams settings allow deployment of the app ([setup page](https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started)). These settings are under the agent's configuration (row 4).
 - There can be only one instance of each agent in a tenant, so an analyst's deployment is the tenant's agent.
 
 **Change & support**
@@ -185,9 +189,8 @@ The decision for a service owner is whether agent deployment should belong to a 
 ## Governance guidance
 
 ### Before rollout
-- List the members of the nine built-in role groups that carry Purview Agent Deployment, under Settings > Roles and scopes > Role groups in the Microsoft Purview portal (row 1).
+- List the members of the nine built-in role groups that carry Purview Agent Deployment, under Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group (row 1).
 - Decide who should deploy agents, and add them to the Purview Agent Management role group (row 3).
-- Confirm whether the tenant is onboarded to Security Copilot and has SCUs provisioned, since the agents need both to run.
 
 ### At rollout
 - Create a custom role group with the analyst roles people need but without Purview Agent Deployment (row 2), and add the analysts who should not deploy agents.
@@ -195,7 +198,7 @@ The decision for a service owner is whether agent deployment should belong to a 
 - Update RBAC documentation and onboarding guides to say which role groups can deploy agents, as the roadmap item recommends.
 
 ### After rollout
-- Open Agents > Explore agents and check, for each deployed agent, its configuration (row 4) and whether its deployment configurations tab shows an agent identity or a user's identity.
+- Open Agents > Explore agents and check, for each deployed agent, its configuration (row 4).
 - Search the audit log for UpdateRBACRoleGroupDefinition, GrantPermissionsAsync and DeletePermissionAsync to see role group changes (row 5).
 
 ## Governance controls
@@ -215,7 +218,7 @@ The decision for a service owner is whether agent deployment should belong to a 
 
 - **Roles required.** The permissions page says viewing and changing role groups needs a global administrator or the Role Management role, which it says is assigned only to Organization Management; Microsoft's role reference also lists Role Management in the Purview Administrators role group.
 - **Role groups add up.** Removing a member from a role group removes a feature only if that role group was the member's only means of access to it, so a custom role group without Purview Agent Deployment restricts an analyst only once they are out of every built-in group that carries it.
-- **Adding the role to a custom group.** Where a custom role group should deploy agents, add Purview Agent Deployment through the [Update a custom Microsoft Purview role group](https://learn.microsoft.com/purview/purview-permissions) procedure (Edit roles of the role group > Choose roles).
+- **Adding the role to a custom group.** Where a custom role group should deploy agents, add Purview Agent Deployment through the [Update a custom Microsoft Purview role group](https://learn.microsoft.com/purview/purview-permissions) procedure (Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Name the role group > Edit roles of the role group > Choose roles).
 - **Entra roles.** Holders of the Entra Compliance Administrator role reach the Compliance Administrator role group through the mapping; their membership is managed in Microsoft Entra ID.
 - **PowerShell.** The role group cmdlets run in Security & Compliance PowerShell.
 - **Agent settings.** Microsoft says agent settings can only be edited from the Microsoft Purview portal, even for an agent deployed from the Defender XDR portal.
@@ -229,19 +232,15 @@ The decision for a service owner is whether agent deployment should belong to a 
 
 <!-- rationale
 risk: Medium. Members of nine built-in role groups can now deploy agents that read alert content and consume Security Compute Units; Purview role groups control it, but only once an admin reorganises membership.
-cost: Variable. The role costs nothing itself, but the agents it lets people deploy run on Security Compute Units (SCUs), and consumption depends on the number and type of alerts processed.
-impact: Medium. Data security and insider risk analysts and admins in the affected role groups gain a new ability; end users see nothing unless an agent's Teams reminders are turned on.
+cost: Variable. The agents that this role lets people deploy run on Security Compute Units (SCUs), and consumption depends on the number and type of alerts processed.
+impact: Medium. Data security and insider risk analysts and admins in the affected role groups gain a new ability.
 -->
 
 <!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Autonomy & actions / behaviour: Turning on remediation reminders sends a Teams chat to the last modifier of a SharePoint or OneDrive file in an alert. | Found: This is applicable only for the alerts categorized as "Needs Attention". If your organization's settings for Microsoft Teams do not allow the deployment of new Microsoft Teams apps, the Remediation reminders will not be sent to users in your organization. | Fix: Replace the sentence with: 'With remediation reminders (preview) turned on, the DLP triage agent sends a Teams chat to the last modifier of a SharePoint or OneDrive file for alerts categorised as Needs Attention, provided the organisation's Teams settings allow deployment of the app.' Cite https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started. | Source: https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started
-- [unsupported, blocker] rationale: cost / cost: The role costs nothing itself. | Found: Searched: Purview Agent Deployment role licensing price no additional cost; "Purview Agent Deployment" "cost" "license". Read scc-permissions, purview-permissions, DLP triage setup, Security Copilot inclusion and purview-billing-models; none states that the role itself is free. | Fix: Delete 'The role costs nothing itself, but' and start the cost rationale: 'Variable. The agents that this role lets people deploy run on Security Compute Units (SCUs), and consumption depends on the number and type of alerts processed.'
+- [contradicted, blocker] rationale: cost / cost: Consumption for the agents this role allows people to deploy depends on the number and type of alerts processed. | Found: The agent consumes SCUs every time it runs based on the complexity of analysis it performs. | Fix: Replace the cost rationale with 'Variable. Purview agents run on Security Compute Units (SCUs); for the DLP triage agent, consumption depends on the number and type of alerts processed.' The DLP-specific premise is verified at https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started. | Source: https://learn.microsoft.com/purview/copilot-in-purview-posture-agent-get-started
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing: Licence / licensing: The licensing model is mixed, with per-seat solution licensing and pay-as-you-go SCUs for agents. | Found: This agent requires both the standard per seat licensing model and the pay-as-you-go billing model. | Fix: Keep mixed, but qualify licensing.notes and the Licence paragraph with: 'The DLP triage setup page describes per-seat DLP licensing plus pay-as-you-go SCUs. The Security Copilot inclusion page also documents an included monthly SCU allocation for eligible Microsoft 365 E5 and E7 customers, so SCU use does not always mean a separate charge.' Both source pages are already cited. | Source: https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started
-- [supported, minor] Governance controls: Adding the role to a custom group / admin-path: The linked custom-role-group update procedure uses Edit roles of the role group > Choose roles to add a role. | Found: On Edit roles of the role group, select Choose roles to add roles to update the roles assigned to the role group. | Fix: Expand the parenthetical route to 'Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Name the role group > Edit roles of the role group > Choose roles', as given by the already-linked update procedure. | Source: https://learn.microsoft.com/purview/purview-permissions
-- [supported, minor] Governance guidance: Before rollout / admin-path: Settings > Roles and scopes > Role groups is the starting page for inspecting affected role-group membership. | Found: Go to Settings > Roles and scopes to view and manage compliance and governance roles in your organization. Select Role groups. On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group | Fix: Use the full row 1 route in this checklist item: 'Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group'. Stop there when reviewing rather than removing members. | Source: https://learn.microsoft.com/purview/purview-permissions
-- [unsupported, minor] rationale: impact / behaviour: End users see nothing unless an agent's Teams reminders are turned on. | Found: Searched: Purview Triage Agent DLP end users notifications reminders Needs Attention Teams app allowed. Read DLP triage setup and agents overview. These document reminders, not the exhaustive absence of other end-user effects across all Purview agents. | Fix: Delete '; end users see nothing unless an agent's Teams reminders are turned on'. Keep: 'Medium. Data security and insider risk analysts and admins in the affected role groups gain a new ability.'
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; controls / consistency: All controls the governance checklist tells readers to review are represented in the controls table. | Found: Confirm whether the tenant is onboarded to Security Copilot and has SCUs provisioned check ... whether its deployment configurations tab shows an agent identity or a user's identity. The table has membership, role selection, agent configuration and audit rows, but no onboarding/SCU or identity row. | Fix: The Before rollout onboarding/SCU check and After rollout identity-choice check have no corresponding control rows. Remove those checklist clauses; retain their already-documented facts in Scope and Risk assessment. Do not add control rows during correction.
+- [supported, minor] What's changing / behaviour: Purview Posture agents help find sensitive data. | Found: The agent's primary role is to help you discover sensitive data across your data estate by using a simple natural language-based search. | Fix: Change '(the Posture agents)' to '(the Posture agents, currently in preview)'. The cited overview marks both Posture experiences as preview. | Source: https://learn.microsoft.com/purview/copilot-in-purview-agents-overview
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: Purview agents beyond the DLP triage agent also have setup documentation specifying per-seat licensing and pay-as-you-go billing. | Found: This agent requires both the standard per seat licensing model and the pay-as-you-go billing model. | Fix: Narrow the uncited generalisation in licensing.notes to 'The DLP triage agent needs Microsoft Data Loss Prevention licensing plus Security Compute Units, per its setup page.' Change 'The agents it lets people deploy are licensed separately:' in Cost and licensing to 'For the DLP triage agent:'. Keep the separately cited E5/E7 inclusion statement. | Source: https://learn.microsoft.com/purview/copilot-in-purview-posture-agent-get-started
 -->

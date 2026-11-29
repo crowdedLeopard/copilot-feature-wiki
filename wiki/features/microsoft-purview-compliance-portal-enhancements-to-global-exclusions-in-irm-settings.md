@@ -99,19 +99,23 @@ changes:
     note: "Corrected the email keyword example and the keyword control note to match the roadmap's rule, limited detection groups to keyword, file path and domain exclusions, reworded the cost rationale and added the Type panel to the exclusion paths."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-29"
+    note: "Corrected the domain exclusion scope to files uploaded to external domains using the Microsoft Edge browser, and narrowed the data exposure line to the page's wording on which excluded activities don't generate alerts."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "ffec1e87e102be3fd7e72510fd286aca"
+  contradicted: 0
+  attempts: 0
+  hash: "3d33e9a11631600564faeee79b05be73"
 ---
 
 ## What's changing
@@ -123,7 +127,7 @@ Microsoft has changed how the **Global exclusions** setting in Microsoft Purview
 - **Removable media paths.** File path exclusions are supported for removable media.
 - **Browsing indicators.** Domain exclusions are supported for browsing indicators.
 
-The [global exclusions page](https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions) on Microsoft Learn documents the keyword, file path and domain exclusion settings, but does not yet spell out these four changes, so what is said here about the new behaviour is the roadmap's description. The page says keyword exclusions cover keywords in file names, file paths or email subject lines, up to 500 keywords; file path exclusions take network share or device paths, up to 500; and domain exclusions cover email sent to, items shared with and files uploaded to external domains.
+The [global exclusions page](https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions) on Microsoft Learn documents the keyword, file path and domain exclusion settings, but does not yet spell out these four changes, so what is said here about the new behaviour is the roadmap's description. The page says keyword exclusions cover keywords in file names, file paths or email subject lines, up to 500 keywords; file path exclusions take network share or device paths, up to 500; and domain exclusions cover email sent to, items shared with and files uploaded to external domains using the Microsoft Edge browser.
 
 The roadmap record lists the item as Launched, General Availability, with a target of June CY2025, for the GCC, GCC High and DoD clouds, on the web.
 
@@ -136,7 +140,7 @@ The practical effect is on alert volume and blind spots, not on data. Expect a d
 ## Risk assessment
 
 **Data exposure**
-- Exclusions remove activity from scoring, and the roadmap describes no new data collection. The exposure is missed detection. A file path exclusion that matches a removable-media path, or a domain exclusion applied to browsing indicators, means activity at those locations generates no alerts.
+- Exclusions remove activity from scoring, and the roadmap describes no new data collection. The exposure is missed detection. The global exclusions page says user activities that map to specific indicators and occur in excluded file path locations don't generate policy alerts, and that allowed domains don't generate alerts; on the roadmap's description, that now reaches removable-media paths and browsing indicators.
 
 **Security & identity**
 - Global exclusions are part of IRM settings. The permissions page gives *Configure policies and settings* to the *Insider Risk Management* and *Insider Risk Management Admins* role groups, and lists *Configure global settings* as unrestricted for those two groups when admin units are in use. Any member can therefore add an exclusion that affects every user in scope.
@@ -207,12 +211,4 @@ All exclusion settings sit under one tenant-wide **Global exclusions** page and 
 risk: Low. Exclusions only remove activity from risk scoring; the exposure is that a broad keyword or path now matching removable-media copies or browsing hides activity an analyst would want to see.
 cost: Low. Insider Risk Management is included in the plans the Microsoft Purview service description lists, such as Microsoft 365 E5; reviewing exclusion lists is an indirect administrative cost, and Microsoft has not published a separate price or meter for these exclusions.
 impact: Low. Only Insider Risk Management administrators and the analysts who triage its alerts notice the change, through which activities are scored and alerted.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing / applicability: Domain exclusions cover files uploaded to external domains without a browser qualification. | Found: Files uploaded to external domains (using the Microsoft Edge browser). | Fix: Replace 'files uploaded to external domains' with 'files uploaded to external domains using the Microsoft Edge browser', preserving the qualification at https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; Why it matters / behaviour: Matching file path exclusions suppress alerts for activity at those locations. | Found: When you exclude file paths, user activities that map to specific indicators and that occur in those file path locations don't generate policy alerts. | Fix: Replace the absolute sentence about activity generating no alerts with 'For supported indicators, matching file path and domain exclusions suppress policy alerts; Microsoft also documents that an excluded event can remain in a sequence when it is part of an obfuscation activity.' Cite https://learn.microsoft.com/purview/insider-risk-management-policies#sequence-detection, which states that such an event is included in the sequence. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions
 -->

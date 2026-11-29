@@ -64,18 +64,20 @@ changes:
     note: "Corrected: removed an unsupported claim that a block action applies to every message, extended the portal path to the toggle, and removed checklist items that had no controls-table row."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 47 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-22"
+  status: "held"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 43
-  unconfirmed: 0
+  claims: 47
+  confirmed: 46
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "e461614100e6356ee4a774fd7ce8b331"
 ---
 
@@ -163,4 +165,10 @@ The per-failure-type behaviour is set in rules through the **DocumentScanFailure
 risk: Medium. Until an administrator turns detection on, the scan-failure conditions detect only text extraction failures, so a rule built on them does not match classification failures such as timeouts; turning it on can also raise rule matches.
 cost: Low. The feature page names no licence or meter; the cost is admin time to enable the setting, add rules and tune them. DLP for Exchange Online sits under the licences in the Microsoft Purview service description.
 impact: Low. Administrators enable it and write the rules. Senders notice only if a rule they trigger blocks or flags messages whose attachments failed to scan.
+-->
+
+<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] controls[0].scope; Governance controls table; Risk assessment: Security & identity / applicability: The detection setting is tenant-wide. | Found: Searched: Purview Exchange classification failure detection tenant-wide organization scope Scan failure settings DlpErrorHandlingConfig; opened the feature page and Set-PolicyConfig reference. They give an Exchange-only setting but do not explicitly state its tenant-wide reach. | Fix: Set controls[0].scope to 'other' and change the rendered scope from 'Tenant' to 'Other'. Replace 'The setting is tenant-wide for Exchange Online DLP' with 'The setting applies to Exchange Online DLP only', as stated at https://learn.microsoft.com/purview/dlp-exchange-classification-failure-protection.
 -->

@@ -75,15 +75,17 @@ changes:
     note: "Corrected after verification: added the tenant licence-count rule for Customer Key for Multiple Workloads, reworded the DEP assignment note and removed the checklist pointer to a controls row."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -193,10 +195,10 @@ cost: Low. Learn names no charge specific to CMK on direct export; the cost is C
 impact: Low. Only administrators who set up Customer Key and the eDiscovery users who run direct exports are involved; Learn describes no change to the export steps.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Governance guidance: Before rollout / absence: The export documentation does not name U.S. government clouds for the CMK feature or specify a cloud-specific enablement route. | Found: Searched: GCC, DoD, CMK and MDEP in edisc-search-export; read its CMK prerequisites and download guidance. The CMK section has no government-cloud qualification, although later download guidance names GCC and GCCH. | Fix: Replace 'The page does not name the US Government clouds' with 'The CMK section does not specify availability or an enablement route for GCC, GCC High or DoD.' In the checklist, refer to the CMK section rather than the whole export page.
-- [supported, minor] controls[1].note; Governance controls; Governance guidance: Before rollout; Open questions / applicability: The correctly documented multi-workload assignment control is qualified with a caveat that the export page does not explicitly name its DEP type. | Found: | -Scenario | Workload: MDEP (Multiple Workloads) or EXO (Exchange) | MDEP or EXO | | Fix: Keep the correct command, but replace the DEP-type caveat in the note and prose with 'The export page requires a DEP assigned through MDEP; Customer Key setup identifies MDEP as Multiple Workloads.' Remove the first Open questions bullet and the checklist request to identify the DEP type. The existing cited setup page documents this mapping. | Source: https://learn.microsoft.com/purview/customer-key-set-up
-- [supported, minor] Open questions: final bullet / date: The final open question describes general availability in January CY2027 without identifying that date as a target. | Found: "status": "In development", "targetDate": "January CY2027", "releasePhase": ["General Availability"] | Fix: Replace the final question with 'Will the feature stay request-only at general availability, currently targeted for January CY2027, or become available without a support request? Watch the roadmap item and Message center.'
+- [supported, minor] controls[1].note; Governance controls; Governance guidance: Before rollout; Open questions / applicability: The documented multi-workload assignment control is qualified as requiring confirmation because the export page does not explicitly name its DEP type. | Found: | -Scenario | Workload: MDEP (Multiple Workloads) or EXO (Exchange) | MDEP or EXO | | Fix: Keep the command. Replace the DEP-type caveat in controls[1].note and Governance controls with 'The export page requires a DEP assigned through MDEP; Customer Key setup identifies MDEP as Multiple Workloads.' Remove the first Open questions bullet. Replace the last Before rollout bullet with 'Ask your Microsoft contact whether GCC, GCC High or DoD changes the request route, because the CMK section does not specify a cloud-specific route.' The existing cited https://learn.microsoft.com/purview/customer-key-set-up documents the mapping. | Source: https://learn.microsoft.com/purview/customer-key-set-up
+- [supported, minor] What's changing; Governance guidance: Before rollout / absence: The export documentation does not specify government-cloud availability or a cloud-specific enablement route for CMK direct exports. | Found: Searched: eDiscovery direct exports CMK not enabled export encryption status GCC MDEP; read edisc-search-export. Its CMK section has no cloud qualification; later download guidance explicitly names GCC, GCCH and DOD. | Fix: Replace 'The page does not name the US Government clouds' with 'The CMK section does not specify availability or an enablement route for GCC, GCC High or DoD.' In the checklist, refer to the CMK section rather than the whole export page.
+- [supported, minor] Open questions: final bullet / date: The final question refers to general availability in January CY2027 without saying it is a target. | Found: "status": "In development", "targetDate": "January CY2027", "releasePhase": ["General Availability"] | Fix: Replace the final question with 'Will the feature stay request-only at general availability, currently targeted for January CY2027, or become available without a support request? Watch the roadmap item and Message center.'
 -->

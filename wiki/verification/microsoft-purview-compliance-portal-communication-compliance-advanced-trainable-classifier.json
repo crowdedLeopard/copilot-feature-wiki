@@ -1,0 +1,973 @@
+{
+  "slug": "microsoft-purview-compliance-portal-communication-compliance-advanced-trainable-classifier",
+  "roadmapId": 169212,
+  "title": "Microsoft Purview Communication Compliance: LLM-based classifiers that score hate, violence and other unsafe text by severity",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 70: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "1 blocking finding (claim 31)"
+    ]
+  },
+  "counts": {
+    "claims": 72,
+    "confirmed": 68,
+    "unconfirmed": 2,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 1,
+    "minor": 7
+  },
+  "summary": "Hold: the admin-opt-in default and the summary's assurance that policies do not change overlook automatic classification of user-reported Teams messages. The body correctly describes that exception, but the default and summary must agree with it. Most controls, licensing and classifier limits are supported; two descriptions go beyond the documentation.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is December CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "The feature belongs to Microsoft Purview Communication Compliance.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Purview compliance portal: Communication Compliance - Advanced trainable classifiers to detect workplace safety scenarios",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing: first paragraph",
+      "type": "record",
+      "claim": "The roadmap describes detection of potential hate and violence and severity scores for unsafe text across languages.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "detecting potential hate and violence then assigning severity scores to unsafe text across languages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing: definition",
+      "type": "behaviour",
+      "claim": "Communication Compliance checks communications for business conduct and regulatory policy violations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-solution-overview",
+      "quote": "Communication Compliance uses machine learning models and keyword matching to identify messages containing potential business conduct or regulatory policy violations that an investigator reviews.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "The content safety classifiers run on large language models.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "These classifiers run on large language models and are highly accurate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; controls[0].governs",
+      "type": "behaviour",
+      "claim": "The four classifiers are Hate, Sexual, Violence and Self-harm.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "These classifiers include Hate, Sexual, Violence, and Self-harm.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters; Scope; Cost and licensing",
+      "type": "availability",
+      "claim": "These classifiers support only Microsoft 365 Copilot, Teams and Viva Engage workloads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "Only Microsoft 365 Copilot, Teams, and Viva Engage workloads are supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "applicability",
+      "claim": "Administrators can select the content safety classifiers as conditions in a custom Communication Compliance policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "In the Conditions section, add the conditions you want to detect. You can choose from many different conditions for messages and message attachments",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; controls[0].note; Governance guidance",
+      "type": "applicability",
+      "claim": "The Detect inappropriate content template uses Hate, Violence, Sexual and Self-harm for Teams and Viva Engage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "Detect inappropriate content | - Location: Microsoft Teams, Viva Engage - Direction: Inbound, Outbound, Internal - Review Percentage: 100% - Conditions: Hate, Violence, Sexual, Self-harm classifiers",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What's changing; Risk assessment: Data exposure; Open questions",
+      "type": "behaviour",
+      "claim": "A classifier severity of 4 or higher causes the evaluated message to be displayed as an alert.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "If the evaluated severity is 4 or higher, the solution displays the message as an alert",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "Content safety classifier alerts add a Severity column to the Alerts dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "adds a Severity column to the Alerts dashboard to make it easier to prioritize alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Investigators can sort and filter the Severity column.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "Investigators can sort and filter on the Severity column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "The classifier Severity column is empty for other classifiers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "The Severity column only appears if the policy match comes from one of the classifiers listed in the following table. For all other classifiers, the column is empty.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The system User-reported messages policy is implemented for licensed tenants and evaluates reported Teams messages with these classifiers without an administrator adding the conditions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "The User-reported messages policy is implemented for your organization when you purchase a license that includes Microsoft Purview Communication Compliance. Azure AI Content Safety's hate, self-harm, sexual, and violence classifiers evaluate user-reported messages.",
+      "severity": "minor",
+      "fix": "After the licensing-trigger statement add: 'The Teams integration page instead says implementation follows creation of the first Communication Compliance policy.' Cite https://learn.microsoft.com/purview/communication-compliance-teams#how-to-use-communication-compliance-in-microsoft-teams."
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Why it matters; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Reported messages that trigger the classifiers show the classifier name and a severity value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "Any user-reported content that triggers the Content Safety classifiers shows the classifier name that flagged the message and a corresponding severity value is visible in the Severity column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing: limits",
+      "type": "behaviour",
+      "claim": "The content safety classifiers do not evaluate attachments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "It doesn't evaluate attachments and OCR images.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing: limits",
+      "type": "behaviour",
+      "claim": "The content safety classifiers do not evaluate OCR images.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "It doesn't evaluate attachments and OCR images.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing: limits",
+      "type": "behaviour",
+      "claim": "The content safety classifiers do not evaluate Teams meeting transcripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "The solution doesn't evaluate Teams meeting transcripts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing: limits",
+      "type": "behaviour",
+      "claim": "The classifiers support up to 10,000 characters per message.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "The solution supports up to 10,000 characters per message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "behaviour",
+      "claim": "The feedback loop for submitting misclassified items to Microsoft is not yet supported for these classifiers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "Feedback loop isn't yet supported to submit misclassified items to Microsoft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Governance guidance: After rollout; Open questions",
+      "type": "behaviour",
+      "claim": "The policies page's description gives a minimum of three words.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "They evaluate messages containing three or more words.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Governance guidance: After rollout; Open questions",
+      "type": "behaviour",
+      "claim": "The same page's considerations give a conflicting minimum of five words.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "The solution evaluates only messages containing five or more words.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Governance guidance: After rollout; Open questions",
+      "type": "availability",
+      "claim": "The Get started page labels content safety classifiers for Teams as preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "Communication Compliance also includes content safety classifiers (preview) for Microsoft Teams that are based on large language models (LLMs).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing: final paragraph",
+      "type": "availability",
+      "claim": "The policies page describes the classifiers for Copilot, Teams and Viva Engage without marking that section as preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "Content safety classifiers based on large language models\nCommunication Compliance includes a set of Azure AI classifiers for Microsoft 365 Copilot, Teams, and Viva Engage communications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "The classifiers read the full text of in-scope users' chats, Viva Engage messages and Copilot interactions.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Communication Compliance content safety classifiers evaluate full text entire message 10000 characters'; opened policies and solution overview. They document message evaluation and a character limit, not that the full text of every in-scope communication is read.",
+      "severity": "major",
+      "fix": "Replace 'read the full text of in-scope users' Teams chats, Viva Engage messages and Copilot interactions' with 'evaluate message text in Microsoft 365 Copilot, Teams and Viva Engage, subject to the documented message-length limits'."
+    },
+    {
+      "n": 31,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The feature is admin-opt-in and nothing changes for policies until an administrator adds the classifiers.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "The User-reported messages policy is implemented for your organization when you purchase a license that includes Microsoft Purview Communication Compliance. Azure AI Content Safety's hate, self-harm, sexual, and violence classifiers evaluate user-reported messages.",
+      "severity": "blocker",
+      "fix": "Set defaultState to 'on' for the automatic user-reported-message evaluation. Replace the summary's second sentence with 'Admins choose them in custom policies; reported Teams messages are scored automatically.' In Why it matters and the risk rationale, limit the opt-in assurance to administrator-created policies, retaining the documented system-policy exception."
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure; Scope: Users; controls[0].governs",
+      "type": "applicability",
+      "claim": "Policy users, exclusions, communication locations, conditions and assigned reviewers determine what is evaluated and reviewed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "In the Excluded users and groups section, add any users or groups to exclude from the policy. In the Reviewers section, choose the reviewers for the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure; Governance guidance; controls[2].governs",
+      "type": "behaviour",
+      "claim": "Show anonymized versions of usernames hides identities from Communication Compliance Analysts through pseudonyms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-plan",
+      "quote": "User names are anonymized to prevent users in Communication Compliance Analysts role group from seeing who is associated with policy alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure; controls[2].note",
+      "type": "role",
+      "claim": "Communication Compliance Investigators always see user names rather than pseudonyms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-plan",
+      "quote": "Users in the Communication Compliance Investigators role group always see user names, not the anonymized versions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].note",
+      "type": "applicability",
+      "claim": "The username anonymization setting applies to all Communication Compliance policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-plan",
+      "quote": "Choosing this setting anonymizes all users with current and past policy matches and applies to all policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity; Scope; controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Communication Compliance and Communication Compliance Admins can configure policies and settings, including privacy settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "| Configure policies and settings | Yes | Yes | No | No | No |\n| Manage privacy settings and notice templates | Yes | Yes | No | No | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure, Security & identity; controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "The permissions table grants alert access to Communication Compliance, Analysts and Investigators but not Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "| Actions | Communication Compliance | Communication Compliance Admins | Communication Compliance Analysts | Communication Compliance Investigators | Communication Compliance Viewers |\n| Access and investigate alerts | Yes | No | Yes | Yes | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Entra Global Administrator and Compliance Administrator and Purview Organization Management and Compliance Administrator have the Admins role group's solution permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "Members of the following roles have the same solution permissions included with the Communication Compliance Admins role group:",
+      "severity": "minor",
+      "fix": "Add 'The Learn overview instead says Global Administrators do not have access to Communication Compliance features by default; follow the dedicated permissions page.' Cite https://learn.microsoft.com/purview/communication-compliance#workflow."
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The classifiers do not automatically remediate messages; human review is required before action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-solution-overview",
+      "quote": "Investigators have a range of actions they can take to address the displayed message and no automatic actions are taken without manual investigator review.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "role",
+      "claim": "Removing a Teams message is an investigator remediation action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-solution-overview",
+      "quote": "With role-based access controls, human investigators can take remediation actions such as removing a message from Teams or notifying senders of potentially inappropriate conduct.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The overview says Microsoft receives no customer data or evaluations unless investigators explicitly consent to Report as Misclassified.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-solution-overview",
+      "quote": "Microsoft doesn't receive any customer data or evaluations unless your organization's investigators explicitly consent to the Report as Misclassified action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support",
+      "type": "default",
+      "claim": "The associated alert policy assigns medium severity to Communication Compliance policy-match alert triggers by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "By default, all policy matches alert triggers are assigned a severity level of medium in the associated alert policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Communication Compliance and its Teams, Viva Engage and Exchange workloads are included in the service description's listed E5/A5/G5, Purview Suite and Insider Risk Management plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Communication Compliance | Included | Included | Included | Included |\n| Microsoft Teams chats | Included | Included | Included | Included |\n| Viva Engage conversations | Included | Included | Included | Included |\n| Exchange Online emails | Included | Included | Included | Included |",
+      "severity": "minor",
+      "fix": "Keep the service description's entitlement list. Add 'The planning page gives a different licensing list: Microsoft Purview Suite, Office 365 Enterprise E3 with Advanced Compliance, or Office 365 Enterprise E5.' Cite https://learn.microsoft.com/purview/communication-compliance-plan#scoped-users."
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance",
+      "type": "licensing",
+      "claim": "The table includes Copilot prompt and response analysis only in its Microsoft 365 E5 + Microsoft Copilot and Microsoft 365 Purview Suite + Microsoft Copilot columns.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Microsoft Copilot for Microsoft 365 prompt and response analysis | Included | Included | Not included | Not included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Meter",
+      "type": "licensing",
+      "claim": "Detecting risky interactions in non-Microsoft 365 AI data requires enabling pay-as-you-go billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "Additionally, to detect inappropriate or risky interactions for non-Microsoft 365 AI data, you need to enable pay-as-you-go billing in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The Get started page states there are no pay-as-you-go requirements or charges for detecting risky Microsoft 365 Copilot interactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "There aren't any pay-as-you-go billing requirements or charges for Microsoft 365 detecting inappropriate or risky interaction for Microsoft 365 Copilot data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Meter",
+      "type": "applicability",
+      "claim": "The non-Microsoft 365 AI data meter is outside the documented workloads of these content safety classifiers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "Only Microsoft 365 Copilot, Teams, and Viva Engage workloads are supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "The service description publishes no separate line or price for these content safety classifiers as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Communication Compliance content safety classifiers licensing price separate charge'; opened Purview service description, policies and Get started. The Communication Compliance table lists the solution and workloads, but no separate content safety classifier line or price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Workloads",
+      "type": "applicability",
+      "claim": "Viva Engage must be in Native Mode for Communication Compliance to check its messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "Your Viva Engage tenant must be in Native Mode for Communication Compliance policies to check and identify risky conversations in private messages and community conversations in Viva Engage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Administrators scoped by admin units cannot create policies from templates but can create custom policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "If your role is scoped by one or more admin units, you can't create a policy based on a template. You can create a custom policy, however.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Reviewers",
+      "type": "role",
+      "claim": "Reviewers must have Exchange Online-hosted mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "Reviewers are individual users and all reviewers must have mailboxes hosted on Exchange Online.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "Communication Compliance is available for tenants in geographical regions supported by Azure service dependencies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "Communication Compliance is currently available for tenants hosted in geographical regions and countries supported by Azure service dependencies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The policy-condition route is Microsoft Purview portal > Communication Compliance > Policies > Create policy > Custom policy > Choose conditions and review percentage > Conditions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "Select Policies in the left navigation. Select Create policy, then select Custom policy. On the Choose conditions and review percentage page: In the Conditions section, add the conditions you want to detect.",
+      "severity": "minor",
+      "fix": "Expand the path to 'Communication Compliance > Policies > Create policy > Custom policy > Name and describe your policy > Choose users and reviewers > Choose locations to detect communications > Choose conditions and review percentage > Conditions'. Add to the note: 'If the organisation has admin units, an Admin units (preview) page appears before Choose users and reviewers.' Source: https://learn.microsoft.com/purview/communication-compliance-configure#step-5-required-create-a-communication-compliance-policy."
+    },
+    {
+      "n": 54,
+      "where": "controls[0].api; Governance controls: classifier-condition automation",
+      "type": "absence",
+      "claim": "No documented automation call specifies how to set these content safety classifier conditions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Graph communication compliance content safety classifier conditions Hate Violence supervisoryReviewRule API'; opened policies, TCM resource reference and New-SupervisoryReviewRule. Condition syntax and placeholder data-model descriptions do not identify these classifier settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Role membership is edited through Microsoft Purview portal > Settings > Roles and groups > Role groups > role group > Edit > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "Select Settings in the upper-right corner of the page, select Roles and groups, then select Role groups in the left navigation pane. Select the Communication Compliance role group, then select Edit. Select Choose users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds the specified user to a management role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. The Identity parameter specifies the role group to add a member to. User ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The anonymization route is Microsoft Purview portal > Communication Compliance > Settings > Communication Compliance > Privacy > Show anonymized versions of usernames.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "Go to the Communication Compliance solution. Select Settings in the upper-right corner of the page, select Communication Compliance, select the Privacy tab, select Show anonymized versions of usernames, and then select Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation call is documented for the Communication Compliance username anonymization setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Communication Compliance Show anonymized versions of usernames PowerShell Set privacy API' and 'Security Compliance PowerShell Communication Compliance privacy anonymization Set-SupervisoryReviewConfig'; opened planning, Get started and TCM reference; no matching setting operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Auditing is enabled through Microsoft Purview portal > Audit > Start recording user and admin activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
+      "quote": "Select the Audit solution card. If the Audit solution card isn't displayed, select View all solutions and then select Audit from the Core section. Select the Start recording user and admin activity banner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true enables auditing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
+      "quote": "Run the following PowerShell command to turn on auditing.\nSet-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[3].note; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Communication Compliance requires audit logs to show alerts and record reviewers' remediation actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "Communication Compliance requires audit logs to show alerts and log remediation actions that reviewers take.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[3].note",
+      "type": "role",
+      "claim": "Turning auditing on or off requires the Audit Logs role in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
+      "quote": "You must be assigned the Audit Logs role in Exchange Online to turn auditing on or off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: At rollout",
+      "type": "availability",
+      "claim": "Test your conditions is a preview capability available while creating or editing policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "Test conditions (preview) when you create or edit a policy\nOn the Conditions and percentage page, after entering your conditions, select Test your conditions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance guidance: At rollout",
+      "type": "role",
+      "claim": "Testing conditions requires the Communication Compliance Admins or Communication Compliance role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-configure",
+      "quote": "Make sure you're a member of the Communication Compliance Admins role group or the Communication Compliance role group. You must be a member of one of these role groups to use this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "Role group permission changes can take up to 30 minutes to apply.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "After configuring your role groups, it might take up to 30 minutes for the role group permissions to apply to assigned users across your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance guidance: After rollout",
+      "type": "role",
+      "claim": "Keeping at least one user in Communication Compliance or Communication Compliance Admins avoids a zero-administrator configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+      "quote": "Make sure you always have at least one user in the Communication Compliance or Communication Compliance Admins role groups (depending on the option you choose) so that your Communication Compliance configuration doesn't get in to a 'zero administrator' scenario",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls: first paragraph",
+      "type": "behaviour",
+      "claim": "The Graph TCM reference lists supervisoryReviewPolicy and supervisoryReviewRule as Supervision policy and rule resource types.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-securityandcompliance-resources",
+      "quote": "supervisoryReviewPolicy resource type\nThis resource configures a Supervision Policy in Security and Compliance.\nsupervisoryReviewRule resource type\nThis resource configures a Supervision Review Rule in Security and Compliance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls: first paragraph",
+      "type": "behaviour",
+      "claim": "The supervisoryReviewRule resource has a string Condition parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-securityandcompliance-resources",
+      "quote": "| Condition | Write | String | The Condition parameter specifies the conditions and exceptions for the rule. | - |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "Only assigned reviewers can be modified on the User-reported messages policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "you can only modify the assigned reviewers for the policy. You can't edit all other policy properties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Monitored users see nothing unless an investigator acts on an alert.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Communication Compliance monitored users notification policy full text messages classifiers'; opened policies and solution overview, read Teams integration excerpts. These describe remediation notifications and reporting, not a universal absence of visible changes for monitored users.",
+      "severity": "minor",
+      "fix": "Remove '; monitored users see nothing unless an investigator acts on an alert' from the impact rationale. Retain the sentence about admins, analysts and investigators seeing conditions and the Severity column."
+    },
+    {
+      "n": 71,
+      "where": "Governance guidance: At rollout; Governance controls",
+      "type": "consistency",
+      "claim": "Every control the checklist instructs readers to use has a controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Use Test your conditions (preview) on the policy before widening its scope. The table covers policy conditions, role membership, username anonymization and unified auditing, but no Test your conditions control.",
+      "severity": "minor",
+      "fix": "The At rollout instruction to use Test your conditions has no corresponding control row. Remove that checklist instruction; do not add an unverified control row."
+    },
+    {
+      "n": 72,
+      "where": "Governance controls: first paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft states that PowerShell is not supported for creating and managing Communication Compliance policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "quote": "PowerShell isn't supported for creating and managing Communication Compliance policies. To create and manage these policies, use the policy management controls in the Communication Compliance solution.",
+      "severity": "minor",
+      "fix": "After that sentence add: 'The PowerShell reference nevertheless documents New-SupervisoryReviewRule for supervisory review rules; it does not document how to set these content safety classifiers.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/new-supervisoryreviewrule?view=exchange-ps. Keep the classifier automation side null."
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T05:19:47.114Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=169212",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/communication-compliance-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/communication-compliance-configure",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/communication-compliance-plan",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/communication-compliance-solution-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-securityandcompliance-resources",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-log-enable-disable",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which communications and users the Hate, Violence, Sexual and Self-harm classifiers evaluate",
+        "docs": "https://learn.microsoft.com/purview/communication-compliance-configure",
+        "reachable": true,
+        "segments": [
+          "Communication Compliance",
+          "Policies",
+          "Create policy",
+          "Custom policy",
+          "Choose conditions and review percentage",
+          "Conditions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Who can configure Communication Compliance policies and settings",
+        "docs": "https://learn.microsoft.com/purview/communication-compliance-permissions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Roles and groups",
+          "Role groups",
+          "role group",
+          "Edit",
+          "Choose users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Who can configure Communication Compliance policies and settings",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "reachable": true,
+        "token": "Add-RoleGroupMember",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether analysts see pseudonyms instead of user names on alerts",
+        "docs": "https://learn.microsoft.com/purview/communication-compliance-configure",
+        "reachable": true,
+        "segments": [
+          "Communication Compliance",
+          "Settings",
+          "Communication Compliance",
+          "Privacy",
+          "Show anonymized versions of usernames"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether the unified audit log records activity for the organisation",
+        "docs": "https://learn.microsoft.com/purview/audit-log-enable-disable",
+        "reachable": true,
+        "segments": [
+          "Audit",
+          "Start recording user and admin activity"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether the unified audit log records activity for the organisation",
+        "docs": "https://learn.microsoft.com/purview/audit-log-enable-disable",
+        "reachable": true,
+        "token": "Set-AdminAuditLogConfig",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

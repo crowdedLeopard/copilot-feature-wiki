@@ -1,0 +1,904 @@
+{
+  "slug": "m365-copilot-people-skills-expanded-ai-inferencing-for-e3-e5-users",
+  "roadmapId": 548643,
+  "title": "Microsoft 365 Copilot: People Skills AI skill inferencing for Microsoft 365 E3 and E5 users",
+  "status": "verified-with-gaps",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 65,
+    "confirmed": 64,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 0,
+    "minor": 5
+  },
+  "summary": "The briefing passes: Microsoft supports the E3/E5 opt-in, licensing prerequisites, defaults and documented controls. Minor corrections should complete the routes to the policy settings and reconcile the AI-restricted-skills checklist instruction with the controls table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; What's changing",
+      "type": "record",
+      "claim": "People Skills expands AI-powered skill inferencing to Microsoft 365 E3 and E5 licensed users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "People Skills is expanding AI powered skill inferencing to include Microsoft 365 E3 and E5 licensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Before this expansion, AI-powered skill inferencing was available only to Microsoft 365 Copilot and Viva licensed users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Previously, AI powered skill inferencing was available only to Microsoft 365 Copilot and Microsoft Viva licensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Desktop\",\n    \"Web\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk and impact",
+      "type": "default",
+      "claim": "Inferencing for Microsoft 365 E3/E5 users is off by default and requires an administrator to opt in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library",
+      "quote": "AI-powered skill inferencing is turned on by default for Copilot and Viva users and turned off by default for Microsoft 365 E3/E5 licensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Scope",
+      "type": "default",
+      "claim": "AI-powered skill inferencing is on by default for Copilot and Viva users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library",
+      "quote": "AI-powered skill inferencing is turned on by default for Copilot and Viva users and turned off by default for Microsoft 365 E3/E5 licensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; licensing.notes; controls[0].note; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The E3/E5 control requires at least one Microsoft Copilot licence in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library",
+      "quote": "This control is only available to tenants with at least one Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].note; What's changing; Scope",
+      "type": "behaviour",
+      "claim": "People Skills must be set up in the tenant before enabling the E3/E5 control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library",
+      "quote": "People Skills must be set up in your tenant before you can turn on this control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "licensing.notes; What's changing; Cost and licensing; Scope; Governance guidance",
+      "type": "licensing",
+      "claim": "Microsoft 365 E3 and E5 licences, not Office 365 E3 and E5 licences, are eligible for this expansion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library",
+      "quote": "Please note that Microsoft 365 E3 and E5 is not the same as Office 365 E3 and E5. Only Microsoft 365 E3 and E5 licenses are eligible for inferencing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; controls[0].governs; What's changing; Why it matters; rationale: risk and impact",
+      "type": "applicability",
+      "claim": "Turning on the checkbox enables inferencing for all Microsoft 365 E3/E5 licensed users in the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library",
+      "quote": "When an Admin turns on AI-powered skill inferencing for Microsoft 365 E3/E5 licensed users, it turns on inferencing for all Microsoft 365 E3/E5 licensed users in the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].ui; Governance controls: row 1",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 admin center route is Copilot > Settings > Data access > People Skills in Microsoft Copilot > Settings > Manage skill inferencing by AI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library",
+      "quote": "On the Manage People Skills for your organization page, Select Settings\n2. Select Manage skill inferencing by AI\n3. Check the box to enable AI-powered inferencing for E3 and E5 licensed users, or uncheck the box if you'd like to turn disable it",
+      "severity": "minor",
+      "fix": "Complete controls[0].ui.path as 'Copilot > Settings > Data access > People Skills in Microsoft Copilot > Settings > Manage skill inferencing by AI > E3 and E5 licensed users checkbox'. The current route stops on the page holding the checkbox; retain the note explaining check and uncheck."
+    },
+    {
+      "n": 16,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no PowerShell or Microsoft Graph setting for the E3/E5 checkbox at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: People Skills E3 E5 checkbox Microsoft Graph peopleAdminSettings PowerShell inferencing setting. Read manage-skills-library, sharing-inferencing-controls and Graph peopleAdminSettings beta; documented policies do not expose the E3/E5 checkbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].ui; Governance controls: row 2",
+      "type": "admin-path",
+      "claim": "The Skills AI Inferencing policy route is Microsoft 365 admin center > Settings > Viva > Settings > Feature access management > People Skills > Add policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Select Feature access management\n5. Once you're in Feature access management, select People Skills\n6. Click on Add policy",
+      "severity": "minor",
+      "fix": "Complete controls[1].ui.path as 'Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services > People Skills > Feature > Skills AI Inferencing > Access setting'. The current route correctly reaches the policy creation page but stops before its documented choices."
+    },
+    {
+      "n": 18,
+      "where": "controls[1].api; Governance controls: row 2",
+      "type": "command",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId SkillsInferencing -Name <policy name> -IsFeatureEnabled $false -GroupIds <groups> disables inferencing for the selected groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId SkillsInferencing -Name HardDisable -IsFeatureEnabled $false -Everyone\n-GroupIds \"group1@contoso.com\",\"group2@contoso.com\" (specific groups)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].note; Why it matters; Governance guidance",
+      "type": "applicability",
+      "claim": "A Skills AI Inferencing policy set to Off hard-disables AI-generated skills for selected users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "If you don't want AI to infer or add skills to users' profiles, you can use the AI Inferencing Control to fully disable AI-generated skills across the selected users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "A policy can include up to 20 users or groups total.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "When assigned a policy to specific users or groups, you can include up to 20 users or groups total per policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2].ui; Governance controls: row 3",
+      "type": "admin-path",
+      "claim": "The Show AI-Inferred skills policy route is Microsoft 365 admin center > Settings > Viva > Settings > Feature access management > People Skills > Add policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Select Feature access management\n5. Once you're in Feature access management, select People Skills\n6. Click on Add policy",
+      "severity": "minor",
+      "fix": "Complete controls[2].ui.path as 'Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services > People Skills > Feature > Show AI-Inferred skills > Access setting'. The current route correctly reaches the policy creation page but stops before its documented choices."
+    },
+    {
+      "n": 22,
+      "where": "controls[2].api; Risk assessment; Governance guidance",
+      "type": "command",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId ShowAISkills -Name <policy name> -IsFeatureEnabled $false -Everyone hard-disables sharing of unconfirmed AI-generated skills across the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId ShowAISkills -Name  HardDisable -IsFeatureEnabled $false -Everyone",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "Show AI-Inferred skills is a child of Skills Profile Visibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "This control is a child to the Skills Profile Visibility control, and the People Skills user experiences control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[3].ui; Governance controls: row 4",
+      "type": "admin-path",
+      "claim": "The People Skills user experiences policy route is Microsoft 365 admin center > Settings > Viva > Settings > Feature access management > People Skills > Add policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Select the Feature* you'd like to configure, for example People Skills user experiences\n4. Select your Access setting*, for example Off",
+      "severity": "minor",
+      "fix": "Complete controls[3].ui.path as 'Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services > People Skills > Feature > People Skills user experiences > Access setting'. The current route correctly reaches the policy creation page but stops before its documented choices."
+    },
+    {
+      "n": 25,
+      "where": "controls[3].api; Governance controls: row 4",
+      "type": "command",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId SkillsUserExperienceControl -Name <policy name> -IsFeatureEnabled $false -GroupIds <groups> disables People Skills user experiences for selected groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId SkillsUserExperienceControl -Name MultipleGroups -IsFeatureEnabled $false -GroupIds group1@contoso.com,group2@contoso.com,57680382-61a5-4378-85ad-f72095d4e9c3",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[3].governs; Governance controls",
+      "type": "applicability",
+      "claim": "People Skills user experiences is the parent of all other People Skills admin controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "This control is a parent to all other admin controls. If this control is turned off, then all other controls are turned off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[3].note; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off People Skills user experiences permanently deletes affected users' confirmed, AI-inferred and imported skills data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Turning off People Skills permanently deletes all historical user-level data for the affected users, including confirmed skills, AI-inferred skills, and any imported skills.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Re-enabling People Skills user experiences does not restore lost skills data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Users can be re-enabled later but lost skills data isn't restored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[4].ui; Governance controls: row 5",
+      "type": "admin-path",
+      "claim": "The Viva Insights sharing route is Microsoft 365 admin center > Settings > Viva > Data management > People Skills > Settings > People Skills in Viva Insights > Allow skills in Viva Insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Select Viva\n3. Select Data management\n4. Select People Skills\n5. Select Settings\n6. Select People Skills in Viva Insights\n7. To enable, check (or uncheck to disable) Allow skills in Viva Insights",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[4].api; Governance controls: row 5",
+      "type": "absence",
+      "claim": "No automation for Allow skills in Viva Insights is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"People Skills\" \"Viva Insights\" sharing PowerShell Graph API. Read sharing-inferencing-controls and Graph peopleAdminSettings beta; results document UI sharing and other feature policies, not an automation operation for Allow skills in Viva Insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[4].governs; Risk assessment",
+      "type": "applicability",
+      "claim": "When Viva Insights sharing is enabled, People Skills data including unconfirmed AI-inferred skills is sent to Viva Insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "If enabled, People Skills data (including AI-Inferred Skills data that a user hasn't confirmed) is sent to Viva Insights to populate skills dashboards and workplace analytics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[4].note; Risk assessment",
+      "type": "behaviour",
+      "claim": "Historical data remains in Viva Insights after sharing is disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Any historical data still remains in Viva Insights even after disabling.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "People Skills is included with Microsoft Copilot or Viva licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-overview",
+      "quote": "People Skills comes with your Microsoft Copilot or Viva licenses and doesn't need a separate license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "People Skills does not require a separate licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-overview",
+      "quote": "People Skills comes with your Microsoft Copilot or Viva licenses and doesn't need a separate license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing table marks Skills inferencing as Opt-in available for the Microsoft 365 E3/E5 base SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-overview",
+      "quote": "| GA | Skills inferencing | Opt-in available2 | ✓ | ✓ | ✓ | ✓ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The People Skills licensing section names no meter or per-user charge for inferencing at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"People Skills\" licensing inferencing meter per user charge. Read overview Licensing and functionality-by-license table, setup and manage-skills-library; the licensing section lists plans and opt-in eligibility, not a meter or inferencing price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "The inference engine uses Microsoft Graph profile and activity signals, including documents, emails, chats, meetings and job titles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-ai-inferencing",
+      "quote": "Includes data from user profiles, job titles, collaboration signals, key phrases from emails, meetings, and documents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The engine matches profile and activity signals to the organisation's skills taxonomy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-ai-inferencing",
+      "quote": "The skills assigned to users are skills most closely matched in the taxonomy for the user profile and activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Risk assessment; rationale: impact",
+      "type": "behaviour",
+      "claim": "AI-generated skills appear in grey on Microsoft 365 profile cards and are visible to others in the organisation under the default visibility settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "These AI-generated skills show on the user's Microsoft 365 Live Profile Card (and are visible to others in the organization). When shown on the Microsoft 365 Live Profile Card, AI-generated skills appear as gray",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Users can confirm skills, which then appear in blue with a checkmark.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Skills that a user confirms appear in a blue box with a checkmark on their Microsoft 365 profiles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "date",
+      "claim": "Inferred skills may take up to 15 days to appear for E3/E5 users after inferencing is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library",
+      "quote": "Once AI-powered inferencing is turned on for Microsoft 365 E3/E5 licensed users, it may take up to 15 days for inferred skills to be added to their profiles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "The E3/E5 section says new inferred skills are typically refreshed every 180 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library",
+      "quote": "After the initial set of inferred Skills are added to Microsoft 365 E3/E5 licensed user's profiles, new inferred skills will be refreshed periodically, typically every 180 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "The inference engine page gives a general refresh cycle of typically every 30 days, differing from the E3/E5 section.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-ai-inferencing",
+      "quote": "People Skills inferencing follows a refresh cycle, typically every 30 days, to ensure that recent changes in a user's Microsoft 365 work activity are reflected in their inferred skills.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The inference engine does not consider user activity older than 90 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-ai-inferencing",
+      "quote": "The AI inferencing engine does not consider user activity older than 90 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Skills marked AI-restricted by an administrator are not added to user profiles by AI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-ai-inferencing",
+      "quote": "AI restricted skills aren't added by AI to user profiles in your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "Skills Profile Visibility is soft enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Skills profile visibility is soft enabled (default), and all Skills that a user has (AI-inferred, confirmed, and/or imported) show as visible to their colleagues within their organization on their Microsoft 365 Profile Cards",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Data exposure; controls[2].governs",
+      "type": "default",
+      "claim": "Show AI-inferred Skills is soft enabled by default, showing inferred skills to colleagues and sharing them with other Microsoft 365 applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "This means that Show AI-inferred Skills is soft enabled, and AI-generated skills are shown as visible to colleagues on a user's Microsoft 365 Live Profile Card and shared with other Microsoft 365 applications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "behaviour",
+      "claim": "Users can opt out of AI inferencing in their Microsoft 365 profile editor.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-ai-inferencing",
+      "quote": "Individual users can also opt out of using AI to generate skills within their Microsoft 365 profile editor settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Microsoft says inferred skills are not intended to comprehensively reflect a person's capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-ai-inferencing",
+      "quote": "They aren't intended to be a comprehensive reflection of a person's capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "AI administrator can set up People Skills.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-setup",
+      "quote": "The following roles have permission to set up People Skills:\n\n- AI administrator\n- Knowledge administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "Knowledge administrator can set up People Skills.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-setup",
+      "quote": "The following roles have permission to set up People Skills:\n\n- AI administrator\n- Knowledge administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Creating Feature access management policies requires Global Administrator or roles assigned at feature level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy",
+      "quote": "Currently, you need to be a member of the Global Administrators role or the roles that have been assigned at the feature level to run this cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: Roles; Open questions",
+      "type": "absence",
+      "claim": "The E3/E5 section of Manage your skills library names no admin role for the checkbox.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: People Skills E3 E5 inferencing checkbox SkillsInferencing policy interaction admin role disable removed skills. Read the complete Manage your skills library page and setup; named roles in the library page belong to removal and deletion, not its E3/E5 section.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The overview says People Skills is available in the Microsoft 365 commercial public cloud, excluding EDU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-overview",
+      "quote": "People skills are available in the Microsoft 365 commercial public cloud, excluding EDU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1-3].scope; Governance controls",
+      "type": "applicability",
+      "claim": "People Skills Feature access management controls can be scoped to the tenant, groups or individual users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "All controls can be scoped at either the entire tenant level, to specific user groups, or to individual users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "When multiple policies apply to a user, the most restrictive policy takes effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "When more than one policy applies to a user, the most restrictive policy always takes effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Group-level policies take priority over organisation-wide policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "This means that if a user is included in both a group-level and an organization-wide policy, the group-level policy takes priority.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Hard disable has priority over other conflicting policy modes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "When policy modes conflict, they follow the below order from highest to lowest priority:\n\n1. Hard disable\n2. Soft disable\n3. Soft enable\n4. Hard enable",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Soft Enable and Soft Disable require Exchange PowerShell version 3.8.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Soft Enable and Soft Disable require Exchange PowerShell version 3.8.0,",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls",
+      "type": "date",
+      "claim": "Feature access management changes take up to 24 hours to complete.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "Changes in Feature access management take up to 24 hours to complete",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "date",
+      "claim": "End-to-end Feature access management changes may take up to 72 hours to propagate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+      "quote": "end-to-end changes may take up to 72 hours to fully propagate across all experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not describe how the E3/E5 checkbox combines with Skills AI Inferencing policies.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: People Skills E3 E5 inferencing checkbox SkillsInferencing policy interaction admin role disable removed skills. Read manage-skills-library, sharing-inferencing-controls, setup and inference engine; none specifies checkbox interaction with soft policies or user opt-in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Unchecking the E3/E5 checkbox disables E3/E5 inferencing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library",
+      "quote": "Check the box to enable AI-powered inferencing for E3 and E5 licensed users, or uncheck the box if you'd like to turn disable it",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist's instruction to mark sensitive skills AI-restricted is represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Mark confidential or sensitive skills as AI-restricted in the skills library.' The five controls rows cover E3/E5 inferencing, Skills AI Inferencing, Show AI-inferred skills, People Skills user experiences and Viva Insights sharing, not AI restriction.",
+      "severity": "minor",
+      "fix": "Remove 'Mark confidential or sensitive skills as AI-restricted in the skills library' from Governance guidance: Before rollout because that checklist control has no table row. Retain the verified explanation of AI-restricted skills in Risk assessment."
+    },
+    {
+      "n": 65,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft describes expanded inferencing as improving skills coverage for workforce analytics and People queries in Copilot and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library",
+      "quote": "Expanding AI-powered skill inferencing to Microsoft 365 E3/E5 licensed users means your organization will have better coverage of Skills data, resulting in richer workforce analytics for leaders, more robust results in People queries in Copilot and Agents",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T05:19:53.050Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=548643",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/people-skills-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/people-skills-ai-inferencing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/people-skills-setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether AI skill inferencing is on for all Microsoft 365 E3/E5 licensed users",
+        "docs": "https://learn.microsoft.com/copilot/manage/people-skills-manage-skills-library",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Settings",
+          "Data access",
+          "People Skills in Microsoft Copilot",
+          "Settings",
+          "Manage skill inferencing by AI"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether AI can infer skills for selected users or groups (Skills AI Inferencing)",
+        "docs": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Settings",
+          "Feature access management",
+          "People Skills",
+          "Add policy"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether AI can infer skills for selected users or groups (Skills AI Inferencing)",
+        "docs": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+        "reachable": true,
+        "token": "Add-VivaModuleFeaturePolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether AI-inferred skills are shown to colleagues and shared with other Microsoft 365 apps",
+        "docs": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Settings",
+          "Feature access management",
+          "People Skills",
+          "Add policy"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether AI-inferred skills are shown to colleagues and shared with other Microsoft 365 apps",
+        "docs": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+        "reachable": true,
+        "token": "Add-VivaModuleFeaturePolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether People Skills user experiences are on for selected users (parent of all controls)",
+        "docs": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Settings",
+          "Feature access management",
+          "People Skills",
+          "Add policy"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether People Skills user experiences are on for selected users (parent of all controls)",
+        "docs": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+        "reachable": true,
+        "token": "Add-VivaModuleFeaturePolicy",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether People Skills data, including unconfirmed AI-inferred skills, is shared with Viva Insights",
+        "docs": "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Data management",
+          "People Skills",
+          "Settings",
+          "People Skills in Viva Insights",
+          "Allow skills in Viva Insights"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

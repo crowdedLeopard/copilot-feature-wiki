@@ -68,15 +68,17 @@ changes:
     note: "New briefing: Microsoft plans to cut the DLP policy sync status wait from up to 2 hours to 30 minutes in GCC, GCC High and DoD, targeted for December CY2026."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 45
+  claims: 49
+  confirmed: 48
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -174,9 +176,9 @@ cost: Low. The only cost the sources show is admin time to update runbooks; Endp
 impact: Low. Administrators who watch policy sync status notice it first; the roadmap item describes a shorter wait and no change to what users see or do.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls table / role: The advanced hunting route requires advanced hunting access. | Found: You need to be assigned permissions before you can run advanced hunting queries. | Fix: Add https://learn.microsoft.com/defender-xdr/advanced-hunting-overview to sources as 'Proactively hunt for threats with advanced hunting in Microsoft Defender' to support the access requirement. | Source: https://learn.microsoft.com/defender-xdr/advanced-hunting-overview
-- [contradicted, minor] Governance guidance: At rollout / consistency: The rollout checklist tells administrators to change a DLP policy, but the table contains only status viewing and the absent faster-sync switch. | Found: Change one DLP policy in a pilot scope and note how long Policy sync status takes to show Updated for a test device. Table: Per-device policy sync status for Endpoint DLP; Switch to turn the faster policy sync on or off. | Fix: Replace the At rollout bullet with 'Note how long Policy sync status takes to show Updated for a test device after a pilot policy change.' The policy-changing step has no controls-table row; do not add a row in this correction.
+- [supported, minor] controls[0].note; Governance controls table / role: The advanced hunting route requires advanced hunting access. | Found: You need to be assigned permissions before you can run advanced hunting queries. | Fix: Add https://learn.microsoft.com/defender-xdr/advanced-hunting-overview to sources with the title 'Proactively hunt for threats with advanced hunting in Microsoft Defender' to support the access requirement. | Source: https://learn.microsoft.com/defender-xdr/advanced-hunting-overview
+- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist instructs administrators to change a DLP policy, but the controls table has no policy-editing row. | Found: Change one DLP policy in a pilot scope and note how long Policy sync status takes to show Updated for a test device. Table: Per-device policy sync status for Endpoint DLP; Switch to turn the faster policy sync on or off. | Fix: Replace the At rollout bullet with 'Note how long Policy sync status takes to show Updated for a test device after a pilot policy change.' The policy-changing instruction has no controls-table row; do not add a row in this correction.
 -->

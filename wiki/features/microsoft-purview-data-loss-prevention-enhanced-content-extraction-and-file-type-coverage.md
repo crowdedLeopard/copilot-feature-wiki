@@ -46,6 +46,9 @@ sources:
   - title: "Set-PolicyConfig"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig"
     kind: "docs"
+  - title: "Disable Microsoft Purview data loss prevention scanning for some supported files and apply controls"
+    url: "https://learn.microsoft.com/purview/dlp-create-policy-disable-scan-supported-files"
+    kind: "learn"
 videos: []
 related: ["endpoint-dlp","microsoft-purview-compliance-portal-endpoint-data-loss-prevention-optical-character-recogn","microsoft-purview-data-loss-prevention-endpoint-dlp-now-detects-sensitivity-labels-on-file","sensitive-information-types","sensitivity-labels"]
 controls:
@@ -64,7 +67,7 @@ controls:
       path: "Data loss prevention > Overview > Data loss prevention settings > Endpoint settings > Disable classification"
       docs: "https://learn.microsoft.com/purview/dlp-configure-endpoint-settings"
     api: null
-    note: "Policy evaluation based on content stops for these extensions. The macOS support table does not list this setting; confirm it applies to Macs."
+    note: "For files on the Monitored files list, Endpoint DLP doesn't scan content in the configured extensions or perform policy evaluation based on their content."
   - governs: "Whether file activity on onboarded devices is audited without a policy match"
     scope: "tenant"
     ui:
@@ -82,19 +85,23 @@ changes:
     note: "New briefing: Mac file type expansion for Endpoint DLP, with the Endpoint settings that decide what Macs scan and audit, and the gap between the roadmap and Learn's macOS file list."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 61 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected how Endpoint DLP re-evaluates already classified files, the policy-scope note, the Data exposure bullet and the Disable classification note; removed three checklist steps with no matching control."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 56
-  unconfirmed: 2
-  contradicted: 3
-  attempts: 1
-  hash: "33d3fab105dba5ba6aa23437f70caa1a"
+  claims: 62
+  confirmed: 62
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "e54f1a2168dacdb79af2eec7a110a877"
 ---
 
 ## What's changing
@@ -103,7 +110,7 @@ Microsoft Purview Endpoint DLP (data loss prevention enforced on onboarded devic
 
 Microsoft Learn has not caught up with the roadmap. At the time of writing (November 2026), the [Learn about Endpoint data loss prevention](https://learn.microsoft.com/purview/endpoint-dlp-learn-about) page still gives a shorter monitored-file list for macOS than for Windows, and only the Windows list has a Protected Files (PFile) row. Learn does not yet describe metadata or PDF form scanning on Macs. What follows about the new behaviour is therefore the roadmap's description.
 
-The page does describe when Endpoint DLP classifies a file: every time a file is created or modified it is fully scanned for sensitive information types and labels, and when an already classified file is read, policies are re-evaluated but the text is not re-extracted. Microsoft has not stated whether the expansion is on for every tenant on arrival.
+The page does describe when Endpoint DLP classifies a file: every time a file is created or modified it is fully scanned for sensitive information types and labels, and when an already classified file is read, Endpoint DLP checks for changes to policies, rules or sensitive information types; if the DLP configuration has changed, it re-evaluates policies and rules without re-extracting text. Microsoft has not stated whether the expansion is on for every tenant on arrival.
 
 The roadmap item shows the feature as Launched, in General Availability, with a target of March CY2026. It lists the GCC, GCC High and DoD clouds and the Web platform.
 
@@ -116,7 +123,7 @@ Microsoft has not stated whether the wider coverage applies on arrival or needs 
 ## Risk assessment
 
 **Data exposure**
-- The change narrows exposure rather than adding it: file types and PDF form or metadata content that were not inspected on Macs are, per the roadmap, to be classified against existing rules.
+- The change is intended to narrow exposure: the roadmap describes wider Mac file type coverage and enhancements for detecting sensitive content in metadata and PDF forms.
 - Files in folders excluded under **File path exclusions for Mac**, including the recommended exclusions that are on by default, remain outside DLP monitoring whatever their type.
 
 **Security & identity**
@@ -147,7 +154,6 @@ No meter or charge specific to this change is published. The indirect cost is ad
 ## Governance guidance
 
 ### Before rollout
-- List the DLP policies that include the Devices location and target Mac users, and note which rules block or warn rather than audit.
 - Check **File path exclusions for Mac** in Endpoint settings so you know which Mac folders stay outside scanning.
 - Decide whether any newly scanned extension should be kept out of classification with **Disable classification**, and record why.
 - Brief the help desk and Mac users that DLP policy tips may appear on file types that did not trigger them before.
@@ -155,11 +161,9 @@ No meter or charge specific to this change is published. The indirect cost is ad
 ### At rollout
 - Test a policy match on an onboarded Mac with a file type from the Windows monitored list that is missing from the macOS list, such as a .gz archive, and confirm the result in Activity explorer.
 - Test a PDF form and a protected (pfile) file carrying a sensitivity label on a Mac, and confirm whether the rule matches.
-- Run new or changed Devices-location rules in simulation mode before enforcing them.
 
 ### After rollout
 - Compare DLP alert and block volumes from Mac devices with the weeks before the change.
-- Review rules that use **Apply restrictions to only unsupported file extensions** for Mac users and adjust any that relied on a type now being unscanned.
 - Check the Learn monitored-files list for macOS for the updated file types and update internal guidance.
 
 ## Governance controls
@@ -170,19 +174,19 @@ No meter or charge specific to this change is published. The indirect cost is ad
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Folders on Mac devices that Endpoint DLP does not monitor or enforce on</strong><br><small>Tenant</small><br><small class="controls__note">Includes the Include recommended file path exclusions for Mac toggle, which Microsoft recommends leaving On. Files in excluded locations aren't audited or enforced.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Overview › Data loss prevention settings › Endpoint settings › File path exclusions for Mac <a href="https://learn.microsoft.com/purview/dlp-configure-endpoint-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>File extensions Endpoint DLP does not scan for content</strong><br><small>Tenant</small><br><small class="controls__note">Policy evaluation based on content stops for these extensions. The macOS support table does not list this setting; confirm it applies to Macs.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Overview › Data loss prevention settings › Endpoint settings › Disable classification <a href="https://learn.microsoft.com/purview/dlp-configure-endpoint-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>File extensions Endpoint DLP does not scan for content</strong><br><small>Tenant</small><br><small class="controls__note">For files on the Monitored files list, Endpoint DLP doesn't scan content in the configured extensions or perform policy evaluation based on their content.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Overview › Data loss prevention settings › Endpoint settings › Disable classification <a href="https://learn.microsoft.com/purview/dlp-configure-endpoint-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether file activity on onboarded devices is audited without a policy match</strong><br><small>Tenant</small><br><small class="controls__note">Listed as supported on macOS. On by default for Office, PDF and CSV files on onboarded devices.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Overview › Data loss prevention settings › Endpoint settings › Always audit file activity for devices <a href="https://learn.microsoft.com/purview/endpoint-dlp-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-These are the existing Endpoint settings that decide what Endpoint DLP scans and logs; none is specific to the Mac expansion. They are central settings that apply to all DLP policies for devices. The [Set-PolicyConfig](https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig) reference documents an **EndpointDlpGlobalSettings** parameter whose example values include `PathExclusion` with Windows paths; it gives no value for macOS path exclusions, **Disable classification** or **Always audit file activity for devices** at the time of writing (November 2026). The support table on the Endpoint DLP page lists **File path exclusions for Mac** and **Always audit file activity for devices** as supported on macOS; it does not list **Disable classification** for either platform. Whether a Mac file is evaluated also depends on the policy scope: both the user and the device must be in scope.
+These are the existing Endpoint settings that decide what Endpoint DLP scans and logs; none is specific to the Mac expansion. They are central settings that apply to all DLP policies for devices. The [Set-PolicyConfig](https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig) reference documents an **EndpointDlpGlobalSettings** parameter whose example values include `PathExclusion` with Windows paths; it gives no value for macOS path exclusions, **Disable classification** or **Always audit file activity for devices** at the time of writing (November 2026). The support table on the Endpoint DLP page lists **File path exclusions for Mac** and **Always audit file activity for devices** as supported on macOS; it does not list **Disable classification** for either platform. For a DLP policy to be enforced on a Mac endpoint, both the user and the device must be included in the policy scope.
 
 ## Open questions
 
 - Does the wider Mac file type coverage apply to existing Devices-location policies on arrival, or does it need a setting or a minimum Endpoint DLP client version? Watch the Learn monitored-files page and Message center.
 - When will the macOS list on the Learn page show the 100+ file types and the Protected Files (PFile) row?
 - Are Mac files of newly supported types that were never classified scanned when they are next read, or only when created or modified?
-- Does **Disable classification** apply to Mac devices, and can it be scripted?
+- Can **Disable classification** be scripted?
 - How are metadata and PDF form matches shown in Activity explorer and alerts?
 
 <!-- rationale
@@ -191,15 +195,8 @@ cost: Low. Endpoint DLP is included in Microsoft 365 E5/A5/G5 and the Purview su
 impact: Medium. Mac users covered by a Devices-location DLP policy are the ones who notice, through new policy tips or blocked actions on file types that were not scanned before.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing / behaviour: Policies are re-evaluated whenever an already classified file is read. | Found: When an already classified file is read, Endpoint DLP checks for any changes to the policies, rules, or SITs. If there is a change in the DLP configuration, it re-evaluates the policies and rules | Fix: Replace the read-access clause with: 'when an already classified file is read, Endpoint DLP checks for changes to policies, rules or sensitive information types; if the DLP configuration has changed, it re-evaluates policies and rules without re-extracting text.' Source: https://learn.microsoft.com/purview/endpoint-dlp-learn-about. | Source: https://learn.microsoft.com/purview/endpoint-dlp-learn-about
-- [contradicted, blocker] Governance controls: final sentence / applicability: Whether a Mac file is evaluated depends on both the user and device being in policy scope. | Found: All devices that are onboarded into Purview are scanned regardless if the user is in scope. ... For a DLP policy to be enforced on an endpoint, both the user and the device must be included in the policy scope. | Fix: Replace the final sentence with: 'For a DLP policy to be enforced on a Mac endpoint, both the user and the device must be included in the policy scope.' Do not describe policy scope as preventing file scanning or evaluation. Source: https://learn.microsoft.com/purview/endpoint-dlp-learn-about. | Source: https://learn.microsoft.com/purview/endpoint-dlp-learn-about
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Metadata content was not inspected on Macs before this expansion. | Found: Searched: Endpoint DLP Mac file types metadata PDF; Endpoint DLP macOS enhanced content extraction 558289 metadata PDF forms pfile expanded file types. Read roadmap, Endpoint DLP overview and macOS onboarding; no statement of previous Mac metadata inspection behaviour. | Fix: Replace the first Data exposure bullet with: 'The change is intended to narrow exposure: the roadmap describes wider Mac file type coverage and enhancements for detecting sensitive content in metadata and PDF forms.' This avoids asserting undocumented historical behaviour.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: PDF form content was not inspected on Macs before this expansion. | Found: Searched: Endpoint DLP Mac file types metadata PDF; Endpoint DLP macOS enhanced content extraction 558289 metadata PDF forms pfile expanded file types. Read roadmap, Endpoint DLP overview and macOS onboarding; no statement of previous Mac PDF-form inspection behaviour. | Fix: Replace the first Data exposure bullet with: 'The change is intended to narrow exposure: the roadmap describes wider Mac file type coverage and enhancements for detecting sensitive content in metadata and PDF forms.' This avoids asserting undocumented historical behaviour.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Disable classification is under Microsoft Purview portal > Data loss prevention > Overview > Data loss prevention settings > Endpoint settings > Disable classification. | Found: To access these settings, from the Microsoft Purview portal, go to Data loss prevention > Overview > Data loss prevention settings > Endpoint settings. ... Disable classification ... Use this setting to exclude specific file extensions from Endpoint DLP classification. | Fix: Keep the supported path, but add https://learn.microsoft.com/purview/dlp-create-policy-disable-scan-supported-files to sources and note: 'The worked scenario gives an alternative route: Microsoft Purview portal > Settings > Data Loss Prevention > Endpoint DLP settings > Disable classification > Add or edit file extensions.' | Source: https://learn.microsoft.com/purview/dlp-configure-endpoint-settings
-- [supported, minor] controls[1].note; Open questions / applicability: The row asks administrators to confirm whether the general Disable classification setting applies to Macs. | Found: For files that are on the Monitored files list, you can disable classification through this setting. | Fix: Replace controls[1].note with: 'For files on the monitored-files list, Disable classification stops content scanning and content-based policy evaluation for the configured extensions.' Remove 'Does Disable classification apply to Mac devices' from the open question, retaining the question about scripting. The linked monitored-files list includes macOS. | Source: https://learn.microsoft.com/purview/dlp-configure-endpoint-settings
-- [contradicted, minor] Governance guidance: Before rollout, At rollout and After rollout / consistency: The checklist instructs review of Devices policy scope and actions, use of simulation mode, and review of unsupported-extension restrictions, but none has a controls-table row. | Found: List the DLP policies that include the Devices location ... Run new or changed Devices-location rules in simulation mode ... Review rules that use Apply restrictions to only unsupported file extensions ... Table: path exclusions, Disable classification, Always audit. | Fix: The Before rollout policy-inventory step, At rollout simulation-mode step and After rollout unsupported-extension restriction-review step have no table row. Remove those three checklist bullets to meet the table/checklist consistency rule without adding unverified controls.
+- [supported, minor] controls[1].ui / admin-path: Disable classification is at Microsoft Purview portal > Data loss prevention > Overview > Data loss prevention settings > Endpoint settings > Disable classification. | Found: from the Microsoft Purview portal, go to Data loss prevention > Overview > Data loss prevention settings > Endpoint settings. ... Disable classification ... Use this setting to exclude specific file extensions from Endpoint DLP classification. | Fix: Keep the cited path, and add to controls[1].note: 'The disable-scanning scenario documents an alternative route: Settings > Data Loss Prevention > Endpoint DLP settings > Disable classification (https://learn.microsoft.com/purview/dlp-create-policy-disable-scan-supported-files).' Both Microsoft pages were read and give different navigation routes. | Source: https://learn.microsoft.com/purview/dlp-configure-endpoint-settings
 -->

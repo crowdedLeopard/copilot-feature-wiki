@@ -77,15 +77,17 @@ changes:
     note: "Corrected per-regulation access: removing a regulation-based role does not remove an overall Compliance Manager role. Extended two control paths and the Settings route, added the counter's Get started name, and removed two checklist bullets with no control row."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -184,8 +186,8 @@ cost: Low. Compliance Manager is included with Office 365 and Microsoft 365 lice
 impact: Low. Only people holding a Compliance Manager role who build or maintain regulation templates are named by Learn as users of the capability.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Risk assessment: Data exposure / consistency: The instruction to review overall Compliance Manager roles is represented in the controls table. | Found: also review overall Compliance Manager roles ... (see the controls table). The table covers PDF creation, per-regulation access and a missing tenant switch; it has no overall-role management row. | Fix: Remove '; also review overall Compliance Manager roles, which removing a regulation-based role does not remove' from the At rollout checklist bullet. Remove '(see the controls table)' from the Data exposure paragraph's instruction to change the overall role. Keep the verified overall-role explanation in the prose; do not add a control row.
+- [contradicted, minor] Governance guidance: At rollout; Risk assessment: Data exposure / consistency: The instruction to review overall Compliance Manager roles is represented in the controls table. | Found: also review overall Compliance Manager roles ... (see the controls table). The table covers PDF creation, per-regulation access and an undocumented tenant switch, not overall-role management. | Fix: Remove '; also review overall Compliance Manager roles, which removing a regulation-based role does not remove' from the At rollout checklist bullet. Remove '(see the controls table)' from the Data exposure paragraph. Keep the verified explanation in the prose; do not add a control row.
 -->

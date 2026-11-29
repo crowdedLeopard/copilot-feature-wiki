@@ -1,0 +1,903 @@
+{
+  "slug": "microsoft-purview-ediscovery-tenant-level-process-report",
+  "roadmapId": 551164,
+  "title": "Microsoft Purview eDiscovery: tenant-level process report across cases",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "2 blocking findings (claims 42, 64)",
+      "3 major findings"
+    ]
+  },
+  "counts": {
+    "claims": 67,
+    "confirmed": 59,
+    "unconfirmed": 5,
+    "contradicted": 3,
+    "blocker": 2,
+    "major": 3,
+    "minor": 5
+  },
+  "summary": "Hold: the briefing presents the report as on by default and costing nothing, although the sources establish access and general eDiscovery licensing rather than those assurances. Its claims that the report cannot start or stop processes and exposes no content also go beyond the documentation.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-03-16T23:00:10.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-16T23:00:10\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "The tenant-level process report centralises eDiscovery processes across cases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The tenant-level process report provides eDiscovery administrators and managers with a centralized view of eDiscovery processes running across cases in the tenant—or across the cases they have access to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap says the report shows process type.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "It surfaces key details such as process type, status, duration, timestamps, and who initiated each process",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says the report shows process status.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "It surfaces key details such as process type, status, duration, timestamps, and who initiated each process",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says the report shows process duration.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "It surfaces key details such as process type, status, duration, timestamps, and who initiated each process",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap says the report shows process timestamps.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "It surfaces key details such as process type, status, duration, timestamps, and who initiated each process",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap says the report identifies who initiated each process.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "It surfaces key details such as process type, status, duration, timestamps, and who initiated each process",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Why it matters; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The organisation report lists processes counting towards eDiscovery concurrency and daily limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-process-report-use",
+      "quote": "eDiscovery includes Process reports that list all processes in your organization that count towards case process concurrency and daily limits in eDiscovery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Within eDiscovery, the report is reached through Dashboards > Process report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-process-report-use",
+      "quote": "eDiscovery administrators and eDiscovery Managers can access this report on the Dashboards > Process report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Process manager provides a list scoped to an individual case, search or hold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-features-components",
+      "quote": "Process managers help you view information that is automatically scoped to cases, searches, review sets, and holds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Processes are background activities triggered by user actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc#features-and-capabilities",
+      "quote": "Processes in eDiscovery typically involve long-running activities that user actions trigger, such as adding custodians to a case, adding content to a review set, running analytics, and creating search queries.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/purview/edisc to sources for the description of background, long-running activities."
+    },
+    {
+      "n": 18,
+      "where": "What's changing; summary",
+      "type": "behaviour",
+      "claim": "Generating search statistics is an eDiscovery process.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-process-report-use",
+      "quote": "Generate statistics | Search | After a user creates and runs or reruns a search estimate, the search tool searches the index for items that match the search query and prepares an estimate",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Generating a search sample is an eDiscovery process.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-process-report-use",
+      "quote": "Generate sample | Search | After a user creates and runs a new search estimate (or reruns an existing search estimate), the search tool prepares a sample subset of items",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Adding items to a review set is an eDiscovery process.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-process-report-use",
+      "quote": "Add to review | Review set | A user adds search results to a review set or adds items into the review set from another review set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; summary",
+      "type": "behaviour",
+      "claim": "Exporting search or review-set documents is an eDiscovery process.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-process-report-use",
+      "quote": "Export | Search Review set | A user exports documents from a search or a review set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; summary",
+      "type": "behaviour",
+      "claim": "Applying or updating a hold is an eDiscovery process.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-process-report-use",
+      "quote": "Applying or updating hold | Hold | A user places data sources on hold or updates a hold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Tagging review-set documents is an eDiscovery process.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-process-report-use",
+      "quote": "Tag | Review set | This process triggers when a user selects Start tagging process in the Tagging panel when reviewing documents in a review set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Redacting review-set documents is an eDiscovery process.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-process-report-use",
+      "quote": "Redact | Review set | After a user annotates a document in a review set and redacts a portion of it, they can choose to convert the redacted document to a PDF file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Running analytics is an eDiscovery process.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-process-report-use",
+      "quote": "Run analytics | Search | A user analyzes data in a review set by running eDiscovery analytics tools such as near duplicate detection, email threading analysis, and themes analysis.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Importing external data is an eDiscovery process.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-process-report-use",
+      "quote": "Import external data | Review set | A user uploads external data to a review set. The data is also indexed during this process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The documented process statuses are Abandoned, Canceled, Complete, Failed and In progress.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-process-report-use",
+      "quote": "Abandoned | The process was automatically stopped. ... Canceled | The user canceled the process. ... Complete | The process completed successfully. ... Failed | The process encountered an error ... In progress | The process is in progress.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Processes on the Process manager page cannot be deleted or removed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-process-report-use",
+      "quote": "You can't delete or remove processes listed on the Process manager page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Long-running processes automatically time out after seven days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-process-report-use",
+      "quote": "Long-running processes automatically time out after seven days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Why it matters; Risk assessment; Scope; controls[0]; rationale: risk",
+      "type": "role",
+      "claim": "eDiscovery Administrators can see processes across all cases and already have access to all cases.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "Access all cases that are listed on the eDiscovery area in the Microsoft Purview portal. ... Access process and hold reports scoped to all cases.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Risk assessment; Scope; controls[1]; Governance guidance; rationale: risk",
+      "type": "role",
+      "claim": "eDiscovery Managers see only processes for their assigned cases.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-process-report-use",
+      "quote": "eDiscovery Managers can only view processes for the cases to which they're assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Scope; Risk assessment: Change & support; Open questions",
+      "type": "availability",
+      "claim": "The features page marks eDiscovery Manager report access as preview, whereas the use page lists it without that qualification.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-features-components",
+      "quote": "eDiscovery administrators and eDiscovery Managers (preview) can access this report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "summary; Risk assessment: Security & identity; Governance controls; rationale: impact",
+      "type": "applicability",
+      "claim": "The eDiscovery Manager role group and its Administrator subgroup govern the documented report access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "The primary eDiscovery-related role group in Microsoft Purview portal is called eDiscovery Manager. This role group contains two subgroups: ... eDiscovery Manager ... eDiscovery Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap names no new role.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The tenant-level process report provides eDiscovery administrators and managers with a centralized view of eDiscovery processes running across cases in the tenant",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The report exposes process metadata but no content.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: eDiscovery tenant process report default enabled switch read only cancel processes; eDiscovery process report read-only. Read edisc-process-report-use, edisc-process-report, edisc-process-managers and the roadmap; no tenant-report content-exclusion statement.",
+      "severity": "major",
+      "fix": "Replace 'The report lists process metadata, not content' with 'The roadmap lists process type, status, duration, timestamps and who initiated each process.'"
+    },
+    {
+      "n": 36,
+      "where": "summary; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The tenant-level report is read-only in that it cannot start processes.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: eDiscovery tenant process report default enabled switch read only cancel processes; eDiscovery process report read-only. Read edisc-process-report-use and edisc-process-managers; neither explicitly excludes starting processes from the tenant report.",
+      "severity": "major",
+      "fix": "Remove 'read-only' from the summary and risk rationale. Replace the Autonomy & actions sentence with 'The report lists processes; Learn states that processes listed on the Process manager page cannot be deleted or removed.'"
+    },
+    {
+      "n": 37,
+      "where": "summary; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The tenant-level report cannot stop processes.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: eDiscovery tenant process report default enabled switch read only cancel processes; eDiscovery process report read-only. Read edisc-process-report-use: Generate statistics and generate sample can be canceled, but no tenant-report cancellation surface is specified.",
+      "severity": "major",
+      "fix": "Remove the claim that the tenant-level report cannot stop processes, together with the unqualified 'read-only' wording. Retain only the documented Process manager deletion restriction."
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure; Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft recommends limiting the number of eDiscovery Administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "And because eDiscovery Administrators can access potentially sensitive information in the results of a compliance search, you should limit the number of people who are eDiscovery Administrators.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Organisation-wide concurrent process limits are 50 for eDiscovery feature support and 200 for premium support.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-ref-limits",
+      "quote": "| Description of limit | eDiscovery feature support | Premium eDiscovery feature support | ... | Maximum number of concurrent processes in your organization. | 50 | 200 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Concurrent tenant-wide process limits are 5 for eDiscovery feature support and 50 for premium support.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-ref-limits",
+      "quote": "| Maximum number of concurrent tenant-wide processes (for example, tenant-wide searches) in your organization. | 5 | 50 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Organisation-wide daily job limits are 500 for eDiscovery feature support and 1,000 for premium support.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-ref-limits",
+      "quote": "| Maximum number of jobs per day in your organization. ^1^ | 500 | 1,000 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "The report is on by default and Learn says no administrator step is required.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: eDiscovery process report enable default; eDiscovery tenant process report switch disable PowerShell Set ProcessReport. Read roadmap, edisc-process-report-use, edisc-features-components and edisc-permissions; access is documented, automatic/default enablement is not.",
+      "severity": "blocker",
+      "fix": "Set defaultState to 'unknown'. Replace the no-admin-step assurances with 'Microsoft documents access for eDiscovery Administrators and eDiscovery Managers, but does not state what happens on arrival.'"
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The process-report view uses the existing eDiscovery licensing requirement rather than a separately published entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-features-components",
+      "quote": "Both admins and users working with eDiscovery cases require a Microsoft 365 Enterprise E3 or E5 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Admins and users working with eDiscovery cases require Microsoft 365 Enterprise E3 or E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-features-components",
+      "quote": "Both admins and users working with eDiscovery cases require a Microsoft 365 Enterprise E3 or E5 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Some eDiscovery capabilities require pay-as-you-go billing configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-features-components",
+      "quote": "Some eDiscovery capabilities also require pay-as-you-go billing configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "Microsoft has published no separate licence specific to this process-report view.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: eDiscovery process report licensing price meter pay as you go reports. Read edisc-features-components, edisc-process-report-use, edisc-process-report and edisc-billing; no separate process-view licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "Microsoft has published no meter specific to the tenant-level process report.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: eDiscovery process report licensing price meter pay as you go reports. Read edisc-billing, edisc-process-report-use, edisc-process-report and edisc-features-components; meters concern underlying data and API operations, not the tenant process view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate charge for the process report.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: eDiscovery process report licensing price meter pay as you go reports. Read edisc-billing, edisc-process-report-use, edisc-process-report and edisc-features-components; no separate charge for the tenant process view stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: Meters",
+      "type": "licensing",
+      "claim": "The process-report guidance says data is not exported or added to a review set without an active pay-as-you-go subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-process-report",
+      "quote": "If you don't have an active pay-as-you-go subscription, data isn't exported or added to a review set.",
+      "severity": "minor",
+      "fix": "After that sentence add: 'The billing page scopes portal export and review-set pay-as-you-go billing to non-Microsoft 365 AI data, and also requires pay-as-you-go for Microsoft Graph APIs in E3 tenants.' Cite https://learn.microsoft.com/purview/edisc-billing."
+    },
+    {
+      "n": 50,
+      "where": "Scope; controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "Assigning eDiscovery permissions in the portal requires Organization Management membership or the Role Management role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "You need to be a member of the Organization Management role group or be assigned the Role Management role to assign eDiscovery permissions in the Microsoft Purview portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "A user must first join the eDiscovery Manager role group before Add-eDiscoveryCaseAdmin makes them an Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-ediscoverycaseadmin",
+      "quote": "After the user is a member of the eDiscovery Manager role group, you can then use this cmdlet to add them to the list of eDiscovery Administrators.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Only individual users, not mail-enabled security groups, can be eDiscovery Administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "You can't make a mail-enabled security group an eDiscovery Administrator by using the Add-eDiscoveryCaseAdmin cmdlet ... You can only add individual users as eDiscovery Administrators.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "Mail-enabled security groups can be added to the eDiscovery Managers subgroup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "You can add a mail-enabled security group as a member of the eDiscovery Managers subgroup in the eDiscovery Manager role group by using the Add-RoleGroupMember cmdlet in Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The printed Settings > Role groups > Role groups for Microsoft Purview solutions > eDiscovery Manager > Edit > Manage eDiscovery Manager > Choose users route assigns Administrators when the second Choose users step in the note is used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "Go to Settings > Role groups. ... On Role groups for Microsoft Purview solutions, select eDiscovery Manager. ... Select Edit. ... On Manage eDiscovery Manager, select Choose users ... To assign users to the eDiscovery Administrator role group, select Choose users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Add-eDiscoveryCaseAdmin -User <String> adds an eDiscovery Administrator in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-ediscoverycaseadmin",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell. ... Add-eDiscoveryCaseAdmin -User <String> ... The User parameter specifies the user that you want to add to the list of eDiscovery Administrators.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Settings > Role groups > Role groups for Microsoft Purview solutions > eDiscovery Manager > Edit > Manage eDiscovery Manager > Choose users assigns eDiscovery Managers in the Purview portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "Go to Settings > Role groups. ... On Role groups for Microsoft Purview solutions, select eDiscovery Manager. ... Select Edit. ... On Manage eDiscovery Manager, select Choose users or Choose groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Add-RoleGroupMember \"eDiscoveryManager\" -Member <name of security group> adds a mail-enabled security group using Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-permissions",
+      "quote": "Add-RoleGroupMember \"eDiscoveryManager\" -Member <name of security group>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Audit > Search in the Microsoft Purview portal reaches audit search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Sign in to the Microsoft Purview portal. ... Select the Audit solution card. ... On the Search page, configure the following search criteria as applicable",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog searches the unified audit log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "The underlying cmdlet used to search the audit log is an Exchange Online cmdlet, which is Search-UnifiedAuditLog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[2].note",
+      "type": "role",
+      "claim": "Audit search requires Audit Logs or View-Only Audit Logs roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log. ... To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog must run in Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "You have to run this cmdlet in Exchange Online PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "eDiscovery activities are logged and can be searched in the audit log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-features-components",
+      "quote": "eDiscovery activities performed by admins, compliance officers, and other users are logged in the audit log. You can search for and review these activities to track actions taken across cases, searches, holds, and review sets.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "No switch specific to the tenant-level report is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: eDiscovery process report enable default; eDiscovery tenant process report switch disable PowerShell Set ProcessReport. Read edisc-process-report-use, edisc-features-components, edisc-permissions and edisc-process-managers; no report-specific availability switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The report's cost is none.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: eDiscovery process report licensing price meter pay as you go reports. Read edisc-features-components, edisc-process-report-use, edisc-process-report and edisc-billing. General licensing is stated; no affirmative report inclusion or no-charge passage found.",
+      "severity": "blocker",
+      "fix": "Set cost to 'low'. Replace the cost rationale with 'Low. The known cost is administrator time to review report access; Microsoft publishes no separate licence, meter or charge specific to the process report.' Retain the existing eDiscovery licence requirement."
+    },
+    {
+      "n": 65,
+      "where": "Governance controls: availability switch",
+      "type": "consistency",
+      "claim": "The prose states an absent report-specific switch, but the controls table has no row showing that gap.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "The report has no switch of its own; access to it follows the eDiscovery role groups. / The table contains only Administrator membership, Manager membership and audit search.",
+      "severity": "minor",
+      "fix": "Remove 'The report has no switch of its own' and retain 'Access to it follows the eDiscovery role groups.' Do not add a control row."
+    },
+    {
+      "n": 66,
+      "where": "Governance guidance: Before rollout",
+      "type": "consistency",
+      "claim": "The checklist tells administrators to confirm Manager case assignments, but the table has no case-membership control.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Confirm that eDiscovery Managers who need the report are assigned to the right cases / The table covers tenant role-group membership and audit search, not case assignments.",
+      "severity": "minor",
+      "fix": "Remove the Before rollout bullet beginning 'Confirm that eDiscovery Managers who need the report are assigned to the right cases'. Do not add a control row."
+    },
+    {
+      "n": 67,
+      "where": "Governance guidance: At rollout and After rollout",
+      "type": "consistency",
+      "claim": "The checklist directs process-report monitoring, but the table has no process-report monitoring row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Agree who in the eDiscovery team watches the report for Failed or Abandoned processes. / Use the report when searches or exports queue / The table contains role-group and audit controls only.",
+      "severity": "minor",
+      "fix": "Remove the At rollout bullet beginning 'Agree who in the eDiscovery team watches the report' and the After rollout bullet beginning 'Use the report when searches or exports queue'. Do not add a control row."
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T05:19:54.243Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=551164",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/edisc-process-report-use",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/edisc-process-report",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/edisc-features-components",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/edisc-ref-limits",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/edisc-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-search",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-ediscoverycaseadmin",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Who is an eDiscovery Administrator and sees processes across all cases",
+        "docs": "https://learn.microsoft.com/purview/edisc-permissions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Role groups",
+          "Role groups for Microsoft Purview solutions",
+          "eDiscovery Manager",
+          "Edit",
+          "Manage eDiscovery Manager",
+          "Choose users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Who is an eDiscovery Administrator and sees processes across all cases",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-ediscoverycaseadmin",
+        "reachable": true,
+        "token": "Add-eDiscoveryCaseAdmin -User",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Who is an eDiscovery Manager and sees processes for their assigned cases",
+        "docs": "https://learn.microsoft.com/purview/edisc-permissions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Role groups",
+          "Role groups for Microsoft Purview solutions",
+          "eDiscovery Manager",
+          "Edit",
+          "Manage eDiscovery Manager",
+          "Choose users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Who is an eDiscovery Manager and sees processes for their assigned cases",
+        "docs": "https://learn.microsoft.com/purview/edisc-permissions",
+        "reachable": true,
+        "token": "Add-RoleGroupMember",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Searching audit records of eDiscovery activities",
+        "docs": "https://learn.microsoft.com/purview/audit-search",
+        "reachable": true,
+        "segments": [
+          "Audit",
+          "Search"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Searching audit records of eDiscovery activities",
+        "docs": "https://learn.microsoft.com/purview/audit-search",
+        "reachable": true,
+        "token": "Search-UnifiedAuditLog",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

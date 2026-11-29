@@ -74,17 +74,19 @@ changes:
     note: "New briefing: planned eDiscovery (Premium) hold reports, roadmap target January CY2027, with Learn's public preview page as the nearest description."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 80 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
-  unconfirmed: 0
-  contradicted: 0
+  claims: 80
+  confirmed: 78
+  unconfirmed: 1
+  contradicted: 1
   attempts: 0
   hash: "85b26d2e432845bcc2bcd8473f53711e"
 ---
@@ -178,9 +180,11 @@ cost: Low. Learn's hold report page requires a subscription that supports premiu
 impact: Low. Only people with eDiscovery Administrator or eDiscovery Manager permissions are described as using the report; other users are not mentioned.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Why it matters / behaviour: The report reads holds and does not change them. | Found: Searched: Microsoft Purview hold report read-only change modify hold policies report actions. Read edisc-hold-report, edisc-features-components and edisc-hold-manage excerpts. These describe viewing and separate hold editing, but do not state an absolute guarantee of no hold changes. | Fix: Replace 'the report reads holds and does not change them' with 'Learn describes the report as showing hold information and supports viewing, sorting, filtering and downloading it', citing https://learn.microsoft.com/purview/edisc-hold-report.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The user-assignment route is Microsoft Purview portal > Settings > Role groups > Role groups for Microsoft Purview solutions > eDiscovery Manager > Edit > Choose users. | Found: Go to Settings > Role groups. On Role groups for Microsoft Purview solutions, select eDiscovery Manager. On the eDiscovery Manager pane ... Select Edit. On Manage eDiscovery Manager, select Choose users or Choose groups. | Fix: Set controls[0].ui.path and its rendered table path to 'Settings > Role groups > Role groups for Microsoft Purview solutions > eDiscovery Manager > Edit > Manage eDiscovery Manager > Choose users'. The cited page places Choose users under Manage eDiscovery Manager. | Source: https://learn.microsoft.com/purview/edisc-permissions
-- [supported, minor] summary / absence: No report-specific admin switch is described. | Found: Searched: eDiscovery hold report default enable disable admin switch general availability rollout. Opened learn.microsoft.com/purview/edisc-hold-report and edisc-settings-general; the documented premium toggle sets the licence level of new cases, not the hold report. | Fix: Remove '; no admin switch is described' from the summary. The schema requires a control gap stated in prose to be represented by a both-null controls row; removing this nonessential clause avoids adding an unchecked row.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: User assignment follows Settings > Role groups > Role groups for Microsoft Purview solutions > eDiscovery Manager > Edit > Choose users in the Microsoft Purview portal. | Found: Go to Settings > Role groups. On Role groups for Microsoft Purview solutions, select eDiscovery Manager. ... Select Edit. ... On Manage eDiscovery Manager, select Choose users or Choose groups. | Fix: Set controls[0].ui.path and the rendered table path to 'Settings > Role groups > Role groups for Microsoft Purview solutions > eDiscovery Manager > Edit > Manage eDiscovery Manager > Choose users'. This adds the documented heading, not a different control. | Source: https://learn.microsoft.com/purview/edisc-permissions
+- [contradicted, minor] summary; Governance controls / consistency: The summary states an admin-switch gap, but the controls table has no corresponding both-null row. | Found: Summary: 'no admin switch is described.' Controls rows: 'Who can view the hold report' and 'Viewing and downloading the hold report'; both have UI and automation sides. | Fix: Remove '; no admin switch is described' from the summary. This resolves the prose/table mismatch without adding a control row.
 -->

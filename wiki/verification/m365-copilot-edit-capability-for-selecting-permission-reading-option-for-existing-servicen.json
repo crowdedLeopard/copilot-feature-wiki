@@ -1,0 +1,666 @@
+{
+  "slug": "m365-copilot-edit-capability-for-selecting-permission-reading-option-for-existing-servicen",
+  "roadmapId": 505438,
+  "title": "Microsoft 365 Copilot connectors: switch an existing ServiceNow Knowledge or Catalog connection between Simple and Advanced permission flows",
+  "status": "verified-with-gaps",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 50,
+    "confirmed": 49,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "The briefing passes: the roadmap facts, permission flows, administrator requirements and licensing are supported. Minor corrections should finish the control path, acknowledge conflicting Microsoft guidance about the validation identifier, and align the prerequisite checklist with the controls table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Existing ServiceNow Knowledge and Catalog connections can be edited to switch between Simple and Advanced permission handling.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now, admins can easily edit their existing connections to switch between the permission handling option i.e. Simple vs Advanced to quickly adopt to the hierarchical permission feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "Previously, adopting hierarchical permissions required new connections because editing was unavailable.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Earlier admins had to create new connections to adopt to the hierarchical permissions for ServiceNow Knowledge & Catalog Copilot Connectors as the edit capability was missing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is December CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-02-12T00:15:53.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-12T00:15:53\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Advanced criteria for ServiceNow are editable on published Microsoft-built connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "| Edit a published connection | ✔️ Name and description ✔️ Connection settings ✔️ Property labels ✔️ Schema ✔️ Refresh schedule ✔️ Query string (ServiceNow) ✔️ Advanced criteria (ServiceNow) ✔️ User mapping (ServiceNow) | ✔️ Name ✔️ Description |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[0].ui; Governance controls; Governance guidance",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 admin center route is Copilot > Connectors > Your Connections > connection > Edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Go to **Copilot** > **Connectors** > **Your Connections**.\nSelect the connection that you want to modify.\nEdit a published connection",
+      "severity": "minor",
+      "fix": "The path reaches the edit surface but stops before the permission option. Use 'Copilot > Connectors > Your Connections > connection > Edit > permission handling option (Simple or Advanced)' in the front matter and table; the final step is documented at https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026."
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The permission-mode change is admin-opt-in: an administrator edits and saves a connection to apply it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026",
+      "quote": "Select an existing ServiceNow Knowledge or Catalog connection.\nChoose 'Edit' and switch the permission handling option between Simple and Advanced.\nSave changes to apply the new permission mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The release notes instruct administrators to select an existing connection, choose Edit, switch the permission option and save.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026",
+      "quote": "Select an existing ServiceNow Knowledge or Catalog connection.\nChoose 'Edit' and switch the permission handling option between Simple and Advanced.\nSave changes to apply the new permission mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The release notes list the feature under July 01, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026",
+      "quote": "## July 01, 2026\n### Microsoft 365 Copilot extensibility\n1. **Edit capability for selecting permission reading option for existing ServiceNow Knowledge & Catalog Connections** [Web]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment; controls[0].note; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Editing a connection might trigger a full crawl.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Editing a connection might trigger a full crawl, where applicable. However, during the initial full crawl, editing the connection doesn't trigger another full crawl.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "Simple is the default ServiceNow Knowledge connection flow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "The ServiceNow Knowledge connector supports two flows for user criteria permissions: **Simple** (default) and **Advanced**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "Simple is the default ServiceNow Catalog connection flow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-catalog-deployment",
+      "quote": "The default is **Simple**. In this flow, advanced script-based user criteria aren't considered while evaluating catalog item permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Both Knowledge flows evaluate knowledge-base parent and article child user criteria.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "Both flows evaluate knowledge base (parent)-level and article (child)-level user criteria.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; rationale: risk",
+      "type": "behaviour",
+      "claim": "The Knowledge Simple flow does not evaluate advanced script-based user criteria.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "The default is **Simple**. In this flow, advanced script-based user criteria aren't evaluated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; rationale: risk",
+      "type": "behaviour",
+      "claim": "The Catalog Simple flow does not consider advanced script-based user criteria when evaluating catalog-item permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-catalog-deployment",
+      "quote": "In this flow, advanced script-based user criteria aren't considered while evaluating catalog item permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Why it matters; Scope; controls[0].note",
+      "type": "behaviour",
+      "claim": "Knowledge Advanced evaluates script-based criteria through a ServiceNow scripted REST API that must be set up.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "This flow evaluates script-based user criteria by calling the Scripted REST API in ServiceNow, which ensures accurate permissions handling when content is ingested into Microsoft Graph. For the **Advanced** option to work properly, you need to [Set up REST API]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Scope; Governance controls; controls[0].note",
+      "type": "behaviour",
+      "claim": "Catalog Advanced requires the ServiceNow REST API setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-catalog-deployment",
+      "quote": "To use the **Advanced** option, you must [Set up the REST API](servicenow-catalog-admin-setup#set-up-rest-api).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Scope; controls[0].note; Governance controls; Governance guidance; rationale: impact",
+      "type": "role",
+      "claim": "An AI administrator role is required to access and manage Copilot connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Scope; Governance guidance; Cost and licensing",
+      "type": "role",
+      "claim": "The ServiceNow-side REST API configuration is a ServiceNow administrator task.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-catalog-admin-setup",
+      "quote": "| Set up REST API | ServiceNow admin |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Knowledge Simple skips script-based Can Read criteria, which might cause oversharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "the **Simple** flow can't evaluate the script to determine which users are allowed, so it skips that user criterion, which might result in oversharing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Knowledge Simple treats script-based Cannot Read criteria as deny all, hiding the affected content from every user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "the connector conservatively treats the criterion as *deny all*, so the affected knowledge base or article content is blocked for **all** users in Copilot and search results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "Advanced with the REST API setup is Microsoft's documented way to evaluate advanced script-based criteria correctly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "To evaluate advanced script-based user criteria correctly, use the **Advanced** flow and [Set up REST API](servicenow-knowledge-admin-setup#set-up-rest-api).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "For Knowledge in both flows, inability to read the required sys_properties values causes a restrictive fallback.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
+      "quote": "The `sys_properties` table is required for both Simple and Advanced flows. ... If the service account can't read these properties, the connector silently defaults to the most restrictive settings (`true` for both)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "The Knowledge sys_properties fallback shows no error in the admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
+      "quote": "No error is shown in the admin center when this happens.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment; Governance guidance",
+      "type": "role",
+      "claim": "For HR Service Delivery knowledge bases, missing sn_hr_core.content_reader or sn_hr_core.admin can expose HR-restricted articles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "verify that the service account has the `sn_hr_core.content_reader` or `sn_hr_core.admin` role. ... it might interpret HR-restricted articles as having no access restrictions and index them as accessible to all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Knowledge Advanced uses GetAllUserCriteriaV2 on the Microsoft Copilot scripted REST API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "If you're using the **Advanced** flow, enter the API namespace for the **Microsoft Copilot** scripted REST API that contains the `GetAllUserCriteriaV2` resource (`POST /user_criteria_v2`).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Catalog Advanced uses GetAllUserCriteriaV2 on the Microsoft Copilot scripted REST API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-catalog-deployment",
+      "quote": "If you're using the **Advanced** flow, enter the API namespace for the **Microsoft Copilot** scripted REST API that contains the `GetAllUserCriteriaV2` resource (`POST /user_criteria_v2`).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The scripted REST resource evaluates users against user criteria to determine access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
+      "quote": "This resource evaluates each user against only the user criteria applied to knowledge articles—the set that the connector sends in the request—and lets the connector evaluate multiple users in a single request.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.model; licensing.notes",
+      "type": "licensing",
+      "claim": "The edit option is included within the existing licensed synced-connector capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Your tenant must have Microsoft 365 licenses.\nIndexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.\nIf your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Any Microsoft 365 plan supports synced connectors for Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 (any plan) | ✅ | ❌ | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Microsoft 365 Copilot add-on or Microsoft 365 E7 supports synced-connector Copilot grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅ |\n| Microsoft 365 E7 | ✅ | ✅ | ✅ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "A Microsoft 365 plus Copilot Studio license supports synced-connector agents but not Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot pay-as-you-go supports synced-connector agents but not Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Synced-connector data indexing incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published a license specific to editing the ServiceNow permission flow.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'ServiceNow Simple Advanced edit license charge'; opened connectors/prerequisites, manage-connector and both ServiceNow deployment and admin-setup pages. These give general connector licensing and prerequisites, not an edit-specific license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published a charge specific to editing the ServiceNow permission flow.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'ServiceNow Simple Advanced edit license charge'; opened connectors/prerequisites, manage-connector and both ServiceNow deployment and admin-setup pages. No edit-specific charge was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No API or PowerShell operation for switching the Simple or Advanced flow is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'ServiceNow permission flow Microsoft Graph PowerShell update', 'Update externalConnection beta configuration'; opened Graph externalConnection update v1.0 and beta, manage-connector and ServiceNow deployment pages. No permission-flow update operation was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Graph externalConnection update reference lists configuration, description and name as the updatable properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0",
+      "quote": "The following properties can be updated.\n| configuration | [microsoft.graph.externalConnectors.configuration]\n| description | String | Description of the connection displayed in the Microsoft 365 admin center.\n| name | String | The display name of the connection",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Connection state is displayed on Your Connections, and Ready indicates there is no active crawl.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "You can view the connection state for your deployed connectors on the **Your Connections** tab in the admin center.\nReady - The connection is ready, and there's no active crawl running against it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The Knowledge deployment page says to validate article permissions with a knowledge article sys_id when the connection is Ready.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "When the connection status is **Ready**, you can validate the connection by providing the `sys_id` of any knowledge article and verifying its user permissions.",
+      "severity": "minor",
+      "fix": "Append to the validation bullet: 'Microsoft's indexed-content page instead lists the article number and the knowledge-base sys_id for ServiceNow KB, so its identifier guidance differs from the deployment page.' Both linked Microsoft pages were read; retain the deployment-page attribution rather than silently choosing one."
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Incremental identity sync is available for Advanced Knowledge connections that have set up user_changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "It's available for Advanced flow connections that set up the `user_changes` resource",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The default incremental identity sync frequency is every 30 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "The default frequency is every 30 minutes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The incremental identity sync frequency cannot be changed in the admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+      "quote": "Unlike the full crawl and incremental crawl, you can't change this frequency in the admin center. To change it, contact MicrosoftGraphConnectorsFeedback@service.microsoft.com.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "The Catalog deployment page does not specify whether Simple treats script-based Cannot Read criteria as deny all.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'ServiceNow Catalog Cannot Read Simple deny all'; searched the fetched Catalog deployment text for Simple, Cannot Read and Can Read, and read Catalog setup and troubleshooting excerpts. No Catalog-specific script-based deny-all rule was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist directs readers to configure or check ServiceNow prerequisite controls absent from the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Have the ServiceNow admin set up the scripted REST API with the `GetAllUserCriteriaV2` resource\nConfirm the service account can read the `sys_properties` table\nThe table contains only the Simple/Advanced connection-flow control.",
+      "severity": "minor",
+      "fix": "The REST API setup and the sys_properties/HR-role verification checklist steps have no corresponding control rows. Remove those two imperative bullets from Before rollout; retain the existing prerequisite statements in Scope and Risk assessment. Do not add control rows."
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T05:19:47.522Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=505438",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-deployment",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-catalog-deployment",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-knowledge-admin-setup#set-up-rest-api",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/servicenow-catalog-admin-setup#set-up-rest-api",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which user criteria flow (Simple or Advanced) an existing ServiceNow Knowledge or Catalog connection uses",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "connection",
+          "Edit"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

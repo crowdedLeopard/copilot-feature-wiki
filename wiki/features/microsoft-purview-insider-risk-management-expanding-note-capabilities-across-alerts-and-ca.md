@@ -77,15 +77,17 @@ changes:
     note: "First briefing: alert notes and system-generated notes for Insider Risk Management alerts and cases, launched on the roadmap but still labelled preview on Learn."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-11-22"
+  status: "verified-with-gaps"
+  date: "2026-11-29"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -188,4 +190,10 @@ Learn describes no tenant setting that turns alert notes or case notes on or off
 risk: Low. Notes sit inside existing alerts and cases, which Learn lists three role groups as able to investigate; the exposure to plan for is that saved notes can't be edited or deleted at this time.
 cost: Low. Learn's notes sections name no separate licence or meter, so the known cost is analyst time and guidance; Insider Risk Management itself needs a supported Microsoft 365 subscription.
 impact: Medium. Analysts and investigators who work alerts and cases see the Notes tab and the automatic entries; other users and admins outside those role groups are not described as affected.
+-->
+
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model; licensing.notes; rationale: cost / licensing: Notes are included within the licensing entitlement of the Insider Risk Management product. | Found: Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management | Insider Risk Management | Included | | Fix: Keep licensing.model as included. Add to licensing.notes and Cost and licensing: 'Supported subscriptions include Microsoft 365 E5/A5/G5; the Microsoft Purview service-description table lists Insider Risk Management as included.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description in sources. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 -->

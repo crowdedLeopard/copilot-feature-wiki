@@ -40,6 +40,9 @@ sources:
   - title: "Microsoft Teams Rooms licenses"
     url: "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing"
     kind: "learn"
+  - title: "Set-CalendarProcessing"
+    url: "https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing"
+    kind: "learn"
   - title: "Whether SIP and H.323 dialing, and so SIP join, is enabled in a video teleconferencing policy (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/teams/set-csteamsroomvideoteleconferencingpolicy"
     kind: "learn"
@@ -88,7 +91,7 @@ controls:
       kind: "powershell"
       call: "Set-CalendarProcessing <UserPrincipalName> -ProcessExternalMeetingMessages $True -DeleteComments $False"
       docs: "https://learn.microsoft.com/microsoftteams/rooms/third-party-join"
-    note: "Exchange Online PowerShell. Needed for third-party join buttons by SIP or Direct Guest Join."
+    note: "Exchange Online PowerShell. Needed for third-party join buttons by SIP or Direct Guest Join. DeleteComments applies only when the room mailbox has AutomateProcessing set to AutoAccept."
 confidence: "high"
 created: "2026-11-29"
 updated: "2026-11-29"
@@ -98,24 +101,28 @@ changes:
     note: "New briefing: SIP join for third-party meetings on Teams Rooms on Android, with the Teams PowerShell policy, provider and licence requirements."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 73 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected: noted that DeleteComments applies only to AutoAccept room mailboxes, removed an unsupported claim about how provider-plan prices are set, and dropped two checklist items with no matching control."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 73
-  confirmed: 69
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "13c1079398e1de732be107af8ba5341e"
+  confirmed: 73
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "3a165aa658311ba0547bbb8e2b3f8aea"
 ---
 
 ## What's changing
 
-Teams Rooms on Android devices can now join meetings hosted on other platforms (Zoom, Cisco Webex, Google Meet and others) over SIP (Session Initiation Protocol, the standard video-conferencing signalling protocol) rather than only through Direct Guest Join, the web-based (WebRTC) join that Android rooms otherwise use. Microsoft Learn calls this "Cross-Platform meetings via SIP join".
+Teams Rooms on Android devices can now join meetings hosted on other platforms (Zoom, Cisco Webex, Google Meet and others) over SIP (Session Initiation Protocol) rather than only through Direct Guest Join, the web-based (WebRTC) join that Android rooms otherwise use. Microsoft Learn calls this "Cross-Platform meetings via SIP join".
 
 Microsoft's [third-party meetings page](https://learn.microsoft.com/microsoftteams/rooms/third-party-join) says that once SIP calling is enabled on an Android room, it "automatically uses SIP instead of WebRTC to join the enabled third-party meetings", and falls back to Direct Guest Join when the invite has no SIP dial string. That fallback works from the calendar join button: if users join by ID and the meeting has no SIP capability, the call fails. If SIP calling is not enabled, Android rooms use only Direct Guest Join. The page's comparison table lists, for SIP join, video up to 1080p / 30 fps (720p for Direct Guest Join), HDMI content sharing, two front-of-room displays, no need for direct internet access, a paid SIP dialing plan and the Teams Rooms Pro licence.
 
@@ -133,7 +140,7 @@ If nobody acts, SIP dialing stays disabled, as the SIP page states, and Android 
 
 **Data exposure**
 - SIP and H.323 calls are "routed through the Microsoft 365 cloud to your plan provider", so room audio, video and shared content in a SIP-joined meeting pass to the CVI provider under your agreement with it. Assign the policy only to rooms where that is acceptable (Grant-CsTeamsRoomVideoTeleConferencingPolicy row).
-- Third-party join relies on the room mailbox keeping invite bodies and accepting externally created invites (Set-CalendarProcessing row). That applies to Direct Guest Join too, not only to SIP.
+- Third-party join relies on the room mailbox keeping invite bodies and accepting externally created invites (Set-CalendarProcessing row). That applies to Direct Guest Join too, not only to SIP. DeleteComments applies only when the room mailbox has AutomateProcessing set to AutoAccept.
 
 **Security & identity**
 - With ReceiveExternalCalls enabled, rooms accept calls from video teleconferencing devices outside the tenant. Microsoft's example policy enables it; set it to Disabled where rooms should only dial out.
@@ -153,7 +160,7 @@ If nobody acts, SIP dialing stays disabled, as the SIP page states, and Android 
 
 **Provider plan.** You need "an agreement with one of the certified Cloud Video Interop providers" that offer SIP and H.323 dialing, and the comparison table marks a SIP paid dialing plan as required. The provider supplies the AreaCode the policy needs.
 
-**Not yet published.** The [Teams Rooms licenses](https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing) page gives no price for Teams Rooms Pro; provider plan prices are set in your agreement with the provider.
+**Not yet published.** The [Teams Rooms licenses](https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing) page gives no price for Teams Rooms Pro. Confirm provider-plan pricing with your provider before budgeting.
 
 **Indirect costs.** Admin time for Teams PowerShell policy work and mailbox changes, and user communication about join by ID.
 
@@ -169,8 +176,7 @@ If nobody acts, SIP dialing stays disabled, as the SIP page states, and Android 
 
 ### Before rollout
 - Decide which Android rooms justify a Teams Rooms Pro licence and a CVI provider plan, and sign the provider agreement to obtain the AreaCode GUID.
-- Check that each room mailbox keeps invite bodies and accepts external invites with Set-CalendarProcessing in Exchange Online PowerShell.
-- Add third-party meeting domains to the URL rewrite exception list if you scan links with a product other than Defender for Office 365 Safe Links.
+- Check that each room mailbox keeps invite bodies and accepts external invites with Set-CalendarProcessing in Exchange Online PowerShell. DeleteComments applies only when the room mailbox has AutomateProcessing set to AutoAccept.
 - Confirm with your device maker when target devices receive the Android builds that carry SIP join and SIP/H.323 dialing.
 
 ### At rollout
@@ -181,7 +187,6 @@ If nobody acts, SIP dialing stays disabled, as the SIP page states, and Android 
 
 ### After rollout
 - Tell room users to join third-party meetings from the calendar button, since join by ID fails for meetings without SIP.
-- Check Settings Job History in the Pro Management portal to confirm platform changes reached each device.
 - Review policies with Get-CsTeamsRoomVideoTeleConferencingPolicy when rooms or providers change.
 
 ## Governance controls
@@ -195,7 +200,7 @@ If nobody acts, SIP dialing stays disabled, as the SIP page states, and Android 
 <tr><td data-label="Control"><strong>Which Teams Rooms resource accounts receive the SIP policy</strong><br><small class="controls__note">-Global applies to all rooms without an explicit assignment; -Group assigns to a group.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Grant-CsTeamsRoomVideoTeleConferencingPolicy -Identity &lt;room alias&gt; -PolicyName &lt;policy name&gt;</code> <a href="https://learn.microsoft.com/powershell/module/teams/grant-csteamsroomvideoteleconferencingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether rooms accept SIP and H.323 calls from devices outside the tenant</strong><br><small class="controls__note">Values: Enabled, Disabled. PlaceExternalCalls governs outbound calls to devices outside the tenant.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsRoomVideoTeleConferencingPolicy -Identity &lt;policy name&gt; -ReceiveExternalCalls Disabled</code> <a href="https://learn.microsoft.com/powershell/module/teams/set-csteamsroomvideoteleconferencingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which third-party meeting platforms a room can join</strong><br><small class="controls__note">Needs Rooms Management permissions in the portal. Bulk changes through Device settings jobs or templates. Also settable on the device.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Rooms › room › Settings › Meetings › meeting platforms <a href="https://learn.microsoft.com/microsoftteams/rooms/third-party-join" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether the room mailbox keeps invite bodies and accepts externally created meeting invites</strong><br><small class="controls__note">Exchange Online PowerShell. Needed for third-party join buttons by SIP or Direct Guest Join.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CalendarProcessing &lt;UserPrincipalName&gt; -ProcessExternalMeetingMessages $True -DeleteComments $False</code> <a href="https://learn.microsoft.com/microsoftteams/rooms/third-party-join" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the room mailbox keeps invite bodies and accepts externally created meeting invites</strong><br><small class="controls__note">Exchange Online PowerShell. Needed for third-party join buttons by SIP or Direct Guest Join. DeleteComments applies only when the room mailbox has AutomateProcessing set to AutoAccept.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CalendarProcessing &lt;UserPrincipalName&gt; -ProcessExternalMeetingMessages $True -DeleteComments $False</code> <a href="https://learn.microsoft.com/microsoftteams/rooms/third-party-join" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -216,14 +221,9 @@ cost: Medium. Each room's resource account needs a Teams Rooms Pro licence, and 
 impact: Low. Only people using Android rooms where an admin has enabled SIP notice it: third-party meetings join over SIP, and join by ID fails for meetings without SIP.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[4].governs, note; Risk assessment: Data exposure; Governance guidance: Before rollout / applicability: The printed mailbox command preserves invite bodies without any qualification about the mailbox's calendar-processing mode. | Found: The DeleteComments parameter specifies whether to remove or keep any text in the message body of incoming meeting requests. ... This parameter is used only on resource mailboxes where the AutomateProcessing parameter is set to AutoAccept. | Fix: Add to controls[4].note and the mailbox checklist item: 'DeleteComments applies only when the room mailbox has AutomateProcessing set to AutoAccept.' Cite https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing. Keep the existing command. | Source: https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing
-- [unsupported, blocker] Cost and licensing: Not yet published / cost: Provider-plan prices are set in the customer's agreement with the provider. | Found: Searched: Teams Rooms Pro price SIP H323 provider plan agreement pricing; "SIP" "Teams Rooms" "pricing" "provider". Read SIP dialing, third-party-join, licensing and cloud-video-interop; they require a plan/agreement but do not state how its price is set. | Fix: Remove 'provider plan prices are set in your agreement with the provider'. If advice is needed, replace it with 'Confirm provider-plan pricing with your provider before budgeting.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: SIP is a standard signalling protocol used for conferencing. | Found: standard protocols defined by the Internet Engineering Task Force's Requests for Comments (RFC). ... The SIP proxy for signaling. This component is the Internet-facing component of Direct Routing that handles SIP (TLS) connections between the SBCs and Direct Routing. | Fix: Narrow the parenthetical to 'Session Initiation Protocol', which the cited third-party meetings page explicitly defines; remove 'the standard video-conferencing signalling protocol' to avoid needing another reference. | Source: https://learn.microsoft.com/microsoftteams/direct-routing-protocols
-- [supported, minor] Scope: Builds / behaviour: The June release notes say settings for that release and later releases are managed only in the Pro Management portal. | Found: Management of settings related to features in this release and future releases is only available within the Teams Rooms Pro management portal | Fix: Add: 'The third-party meetings page also documents local Android meeting-platform toggles, while the SIP dialing page says its policy is configured only through Teams PowerShell; the release-note statement should not be read as excluding those routes.' Cite https://learn.microsoft.com/microsoftteams/rooms/third-party-join and https://learn.microsoft.com/microsoftteams/rooms/meetings-with-sip-h323-devices. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist instructs administrators to change URL rewrite exceptions, but the table has no corresponding control row. | Found: Add third-party meeting domains to the URL rewrite exception list if you scan links with a product other than Defender for Office 365 Safe Links. ... The controls table covers SIP policies, platform toggles and mailbox processing, not URL rewrite exceptions. | Fix: Remove the URL-rewrite checklist bullet; retain the sourced explanation of URL-scanning risk in Risk assessment. Do not add a control row.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist tells readers to check Settings Job History, but the table has no settings-job monitoring row. | Found: Check Settings Job History in the Pro Management portal to confirm platform changes reached each device. ... The controls table contains no Settings Job History row. | Fix: Remove the Settings Job History checklist bullet, or move the verified descriptive sentence 'Settings Job History shows the stage of settings changes' to the governance notes, citing https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings. Do not add a control row.
+- [supported, minor] controls[3].note; Governance controls table / behaviour: Settings templates are another bulk configuration option. | Found: Settings templates let you define a named, reusable configuration that is assigned to specific devices or device groups. Navigate to: Settings > Device settings page > Templates (Preview) tab | Fix: Change the note to 'Bulk changes through Device settings jobs or settings templates (Preview).' The Templates tab is labelled Preview at https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings. | Source: https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings
+- [supported, minor] Governance controls: local Android settings; controls[3].note / admin-path: Android platforms can also be configured locally at More > Settings > Teams admin settings > Meetings using device administrative credentials. | Found: select More. Select Settings. Open Teams admin settings. Enter the device administrative credentials. Select Meetings. Select the toggle next to the third-party meeting providers you want to enable. | Fix: Complete the local path as 'More > Settings > Teams admin settings > Meetings > third-party meeting provider toggle', retaining the device administrative credentials requirement, as documented at https://learn.microsoft.com/microsoftteams/rooms/third-party-join. | Source: https://learn.microsoft.com/microsoftteams/rooms/third-party-join
 -->

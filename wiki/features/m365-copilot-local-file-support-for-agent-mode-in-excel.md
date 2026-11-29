@@ -4,7 +4,7 @@ slug: "m365-copilot-local-file-support-for-agent-mode-in-excel"
 roadmapId: 557564
 topic: "m365-copilot"
 products: ["Excel","Microsoft Copilot (Microsoft 365)"]
-summary: "Microsoft plans to extend Copilot's multi-step workbook editing in Excel (Agent Mode) to files stored on the device, not only in the cloud. No admin action is documented, and no Learn page covers local files yet."
+summary: "Microsoft is extending Copilot's multi-step workbook editing in Excel (Agent Mode) to files stored on the device. Current Channel notes list it in Version 2601; the roadmap still says In development. No admin action is documented."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -61,6 +61,9 @@ sources:
   - title: "Assign Microsoft 365 licenses to user accounts with PowerShell"
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
     kind: "learn"
+  - title: "Release notes for Current Channel"
+    url: "https://learn.microsoft.com/officeupdates/current-channel"
+    kind: "learn"
 videos: []
 related: ["m365-copilot-excel-agent","cloud-policy"]
 controls:
@@ -93,7 +96,7 @@ controls:
     note: "No setting specific to this feature is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-11-29"
 roadmapModified: "2026-02-20T00:00:24"
 changes:
   - date: "2026-11-22"
@@ -106,32 +109,36 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-29"
+    note: "Corrected after verification: Microsoft's Current Channel release notes list local file support for Excel Agent Mode in Version 2601 (17 February 2026), replacing statements that Learn did not document it."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 51
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "0b69a8fafb68d2b0b139b393d3a110fc"
+  contradicted: 0
+  attempts: 0
+  hash: "c35e29c9f592f81114abfd8accc8dade"
 ---
 
 ## What's changing
 
 The roadmap item states that Microsoft is extending support for modern Excel workbooks stored on the user's device to Agent Mode in Excel, so that multi-step editing with Copilot in Excel works whether files are stored locally or in the cloud. The record lists the status as In development, a target of March CY2026, release phase General Availability, platforms Desktop and Mac, and the Worldwide (Standard Multi-Tenant) cloud. The record was created and last modified on 20 February 2026, and the target month has passed without a status change.
 
-Microsoft Learn does not describe local file support for Agent Mode yet, so what follows about behaviour is the roadmap's description. Microsoft's Copilot release notes for 10 March 2026 list "Edit with Copilot in Excel to enhance your productivity (formerly Agent Mode)" for Windows, Web and Mac, described as a way to build and change workbooks with tables, charts, PivotTables and formulas. A Business Central page also says the workbook-editing capabilities previously called Agent Mode are now part of the regular Copilot in Excel experience. This briefing treats Agent Mode and Edit with Copilot as the same capability on that basis; confirm it when Microsoft documents this item.
+The roadmap still lists In development with a March CY2026 target, but Microsoft's Current Channel release notes document local file support for Excel Agent Mode in Version 2601 (Build 19628.20214), dated 17 February 2026. Microsoft's Copilot release notes for 10 March 2026 list "Edit with Copilot in Excel to enhance your productivity (formerly Agent Mode)" for Windows, Web and Mac, described as a way to build and change workbooks with tables, charts, PivotTables and formulas. A Business Central page also says the workbook-editing capabilities previously called Agent Mode are now part of the regular Copilot in Excel experience. This briefing treats Agent Mode and Edit with Copilot as the same capability on that basis; confirm it before relying on it.
 
 The roadmap does not say whether local workbooks need to be saved in a particular place, how the files reach Copilot, or whether users see any prompt the first time. Those points are listed under open questions.
 
 ## Why it matters
 
-Local workbooks are where many users keep drafts and data extracts, so this change widens the set of files that Copilot's multi-step editing can reach. Microsoft has not stated what happens on arrival, and no source says existing behaviour changes. Expect users who already use Copilot in Excel to try it on local files, and plan communication and licensing around that rather than around a switch you can flip.
+Local workbooks are where many users keep drafts and data extracts, so this change widens the set of files that Copilot's multi-step editing can reach. Microsoft has not stated what happens on arrival. Expect users who already use Copilot in Excel to try it on local files, and plan communication and licensing around that rather than around a switch you can flip.
 
 The existing controls decide the outcome. The privacy control for connected experiences that analyse content decides whether Copilot features appear in Excel at all, and the licence assignment decides who has Copilot. No control specific to local file support is documented.
 
@@ -162,12 +169,12 @@ Microsoft's service description lists Edit with Copilot in Excel as a Microsoft 
 
 The roadmap lists the Worldwide (Standard Multi-Tenant) cloud, the Desktop and Mac platforms, and General Availability as the release phase. No other clouds are listed on the record.
 
-Copilot in desktop apps needs Microsoft 365 Apps deployed to users, and Microsoft's requirements page says the Office Feature Updates task must run on its regular schedule and reach the required network resources for core Copilot experiences in Excel. Licences are assigned by at least a License Administrator or User Administrator. Whether local file support has its own version, channel or platform prerequisite is not stated.
+Copilot in desktop apps needs Microsoft 365 Apps deployed to users, and Microsoft's requirements page says the Office Feature Updates task must run on its regular schedule and reach the required network resources for core Copilot experiences in Excel. Licences are assigned by at least a License Administrator or User Administrator. Microsoft's Current Channel notes list local file support for Excel Agent Mode in Version 2601 (Build 19628.20214), dated 17 February 2026.
 
 ## Governance guidance
 
 ### Before rollout
-- Check who holds a Microsoft Copilot licence, in Microsoft 365 admin center > Billing > Licenses, so you know who could use the capability once it ships.
+- Check who holds a Microsoft Copilot licence, in Microsoft 365 admin center > Billing > Licenses, so you know who could use the capability.
 - Confirm the state of the *Allow the use of connected experiences in Office that analyze content* policy, because turning it off removes Copilot features from Excel.
 - Watch roadmap item 557564 and the Copilot release notes for a status change.
 
@@ -176,7 +183,7 @@ Copilot in desktop apps needs Microsoft 365 Apps deployed to users, and Microsof
 - Show pilot users the Show Changes pane, where Microsoft says Copilot edits carry attribution.
 
 ### After rollout
-- Re-read the Copilot release notes for an entry on local files, and update this assessment when Microsoft documents behaviour, licence terms and any admin control.
+- Re-read the Copilot release notes, and update this assessment when Microsoft documents licence terms or an admin control for local files.
 - Re-check licence assignment if Microsoft states that a tier is excluded.
 
 ## Governance controls
@@ -201,18 +208,10 @@ The licence row decides who holds Copilot, and assigning licences needs at least
 - Will local file support have any additional licensing terms, meter or capacity requirement? Watch the Microsoft Copilot service description and the Copilot requirements page.
 - What is the default on arrival, and will an admin switch exist? Watch Message center and the roadmap item.
 - How is a workbook stored on the device read and processed? Watch the Microsoft Copilot privacy page.
-- Is this item's Agent Mode the capability the release notes now call Edit with Copilot, and will the roadmap status change now that the March CY2026 target has passed?
+- Is this item's Agent Mode the capability the release notes now call Edit with Copilot, and will the roadmap status change now that the Current Channel notes list local file support and the March CY2026 target has passed?
 
 <!-- rationale
 risk: Medium. Copilot would edit workbooks stored on the device, and Microsoft has not described how those files are processed; the connected-experiences policy that governs Copilot in Excel already exists.
 cost: Low. No separate licence, meter or price for this feature is published; Microsoft describes Copilot as an add-on plan, so the known cost is admin time and licences already planned.
 impact: Medium. Aimed at Excel users on Desktop and Mac who keep workbooks on their device and use Copilot; no admin setting is documented for it and admins are not asked to act.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary; What's changing; Governance guidance; Open questions / absence: Microsoft Learn does not yet describe local file support for Agent Mode in Excel. | Found: Local file support for Excel Agent Mode: Added support for Excel Agent Mode in modern Excel workbooks stored on your device, giving you the flexibility to query Copilot Chat no matter where your files are located. | Fix: Replace the documentation-absence statements with: 'The roadmap still lists In development with a March CY2026 target, but Microsoft's Current Channel release notes document local file support for Excel Agent Mode in Version 2601 (Build 19628.20214), dated 17 February 2026.' Cite https://learn.microsoft.com/officeupdates/current-channel#version-2601-february-17. Remove the instruction to wait for the first documentation of local support. | Source: https://learn.microsoft.com/officeupdates/current-channel
-- [contradicted, blocker] Why it matters / absence: No source says existing behaviour changes. | Found: Local file support for Excel Agent Mode: Added support for Excel Agent Mode in modern Excel workbooks stored on your device | Fix: Remove 'and no source says existing behaviour changes'. The Current Channel notes explicitly document added local-file support; this does not by itself establish automatic editing or a feature-specific default. | Source: https://learn.microsoft.com/officeupdates/current-channel
-- [contradicted, blocker] Scope / absence: Whether local file support has its own version, channel or platform prerequisite is not stated. | Found: ## Version 2601: February 17 Version 2601 (Build 19628.20214) ### Excel Local file support for Excel Agent Mode: Added support for Excel Agent Mode in modern Excel workbooks stored on your device | Fix: Replace the sentence with: 'Microsoft's Current Channel notes list local file support for Excel Agent Mode in Version 2601 (Build 19628.20214), dated 17 February 2026.' Cite https://learn.microsoft.com/officeupdates/current-channel#version-2601-february-17. Do not present this release entry as a universal minimum version for all platforms. | Source: https://learn.microsoft.com/officeupdates/current-channel
 -->

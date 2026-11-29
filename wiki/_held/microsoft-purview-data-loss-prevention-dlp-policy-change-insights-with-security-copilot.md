@@ -67,18 +67,20 @@ changes:
     note: "Correction: removed the unsupported 'optional' and read-only claims, stated that Security Copilot licensing applies and that SCU use is documented, and clarified the Purview source toggle."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-22"
+  status: "held"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "6834fc8acac5c484bd2c770aaa7b910e"
 ---
 
@@ -176,8 +178,10 @@ cost: Variable. The roadmap says it uses Security Copilot, which is metered in S
 impact: Low. The roadmap identifies compliance and security administrators as the intended audience for the explanations. End users are not described as affected.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Open questions: Where are the explanations stored? / absence: Microsoft has not described where Security Copilot's policy change explanations are stored. | Found: Security Copilot experiences across Microsoft Defender, Entra, Purview, and Intune use the default workspace. Customer Data storage location is the geography where customer's prompts, responses, and any Customer Data associated with a workspace are stored. | Fix: Replace the final Open questions bullet with 'Are the explanations kept as part of the policy's version history? Not yet described by Microsoft.' Add to Data exposure: 'Microsoft documents general Security Copilot storage rules for Customer Data, including responses. Purview experiences use the default workspace, whose Customer Data storage location determines the geography where its responses are stored.' Cite https://learn.microsoft.com/copilot/security/auto-provisioning-security-copilot and https://learn.microsoft.com/copilot/security/privacy-data-security. Keep the existing narrower statement that feature-specific policy-data handling is not described. | Source: https://learn.microsoft.com/copilot/security/auto-provisioning-security-copilot
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Prerequisites / absence: No prerequisites specific to policy-change explanations have been published, although the paragraph names related and general requirements. | Found: Searched: DLP policy change Copilot default role license prerequisites storage. Read DLP testing prerequisites and Purview Copilot overview. No feature-specific prerequisite list was found; the overview documents the Purview source requirement for standalone and embedded experiences. | Fix: Replace 'Prerequisites: none are published for this feature.' with 'Feature-specific prerequisites are not yet published.' Keep the following related-skill requirements and general Purview source prerequisite.
+- [supported, minor] Scope: Prerequisites / absence: No prerequisites are published for this feature, although the paragraph lists general and related-feature requirements. | Found: Searched: '"DLP" "policy change" "Security Copilot" default role license prerequisites storage version insights'. Read DLP testing and Purview Copilot overview. No feature-specific prerequisite list was found; the Purview source is a general prerequisite. | Fix: Replace 'Prerequisites: none are published for this feature.' with 'Feature-specific prerequisites are not yet published.' Keep the following related-skill requirements and general Purview source prerequisite.
 -->
