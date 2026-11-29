@@ -2,50 +2,88 @@
   "slug": "microsoft-purview-information-protection-email-attachment-preview-in-activity-explorer",
   "roadmapId": 543969,
   "title": "Microsoft Purview Activity explorer: preview Exchange email attachments in place (GCC, GCC High, DoD)",
-  "status": "held",
+  "status": "verified",
   "date": "2026-11-29",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-11-29",
-    "reasons": [
-      "1 blocking finding (claim 39)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 47,
-    "confirmed": 44,
-    "unconfirmed": 3,
+    "claims": 54,
+    "confirmed": 54,
+    "unconfirmed": 0,
     "contradicted": 0,
-    "blocker": 1,
-    "major": 2,
-    "minor": 1
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
   },
-  "summary": "Hold: the briefing treats permission to open Activity explorer as permission to preview attachments, although Microsoft has not documented that permission mapping. The roadmap facts, licensing requirement and role-management path and command are supported; advice to remove users should not depend on the unverified mapping.",
+  "summary": "The briefing accurately reports the government-cloud roadmap item and the documented controls for opening Activity explorer. Its licensing statement is supported, and it appropriately leaves attachment-preview permissions, limits and enablement unresolved rather than carrying them over from Content explorer.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; Scope: Content; Change & support; Governance guidance",
+      "where": "title; front matter: products",
       "type": "record",
-      "claim": "The update lets admins preview attachments on flagged Exchange Online emails directly in Activity explorer without downloading the email.",
+      "claim": "This is a Microsoft Purview feature.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "With this update, admins will be able to preview email attachments directly within Activity Explorer—without needing to download the email.",
+      "quote": "\"products\": [\"Microsoft Purview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "summary; What's changing; Scope: Content",
+      "type": "record",
+      "claim": "The update concerns attachments on flagged Exchange Online emails.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We're enhancing Activity Explorer to provide greater visibility into sensitive data flagged in Exchange Online.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "Admins will be able to preview email attachments directly within Activity explorer.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this update, admins will be able to preview email attachments directly within Activity Explorer",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "The preview removes the need to download the email to view its attachments.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "admins will be able to preview email attachments directly within Activity Explorer—without needing to download the email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap says previously only the message body was viewable, limiting insight into flagged Exchange Online content.",
+      "claim": "The roadmap says previously only the message body was viewable.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Previously, only the message body was viewable",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says the previous message-body-only view limited insight into flagged content.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Previously, only the message body was viewable, which limited insight into flagged content.",
@@ -53,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "title; summary; front matter: clouds; What's changing; Scope: Clouds",
+      "n": 7,
+      "where": "title; summary; front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Roadmap item 543969 lists GCC, GCC High and DoD.",
+      "claim": "Item 543969 lists GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
@@ -64,8 +102,8 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: platforms; What's changing; Scope: Platform",
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The listed platform is Web.",
       "status": "supported",
@@ -75,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 9,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "Roadmap item 543969 is Launched.",
+      "claim": "Item 543969 is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -86,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 10,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -97,7 +135,18 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 11,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The preview date is January CY2026.",
@@ -108,18 +157,7 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The target date is February CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"February CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
+      "n": 13,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap record was modified at 2026-02-26T23:45:10.",
@@ -130,65 +168,65 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "Roadmap item 527834 describes the same attachment-preview feature.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 527834, \"title\": \"Microsoft Purview: Information Protection-Email attachment Preview in Activity Explorer\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "Roadmap item 527834 lists Worldwide availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 527834; \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Roadmap item 527834 is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 527834; \"status\": \"Launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Roadmap item 527834 has a target of January CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 527834; \"targetDate\": \"January CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 14,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Activity explorer shows labelling and DLP activity in Microsoft Purview.",
+      "where": "What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "Microsoft lists the same attachment-preview feature for Worldwide under item 527834.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
-      "quote": "Activity explorer provides a historical view of activities on your labeled content. Additionally, Activity Explorer gathers DLP policy match events from Microsoft 365 workloads",
+      "source": "roadmap record",
+      "quote": "Item 527834: \"title\": \"Microsoft Purview: Information Protection-Email attachment Preview in Activity Explorer\"; \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
       "where": "What's changing",
+      "type": "record",
+      "claim": "The Worldwide item 527834 is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Item 527834: \"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The Worldwide item 527834 has a target of January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Item 527834: \"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Activity explorer data comes from the Microsoft 365 unified audit logs.",
+      "claim": "Activity explorer provides a view of labelling activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
+      "quote": "Activity explorer provides a historical view of activities on your labeled content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Activity explorer includes DLP activity, including Exchange DLP policy match events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
+      "quote": "Additionally, Activity Explorer gathers DLP policy match events from Microsoft 365 workloads such as Exchange, SharePoint, OneDrive, Teams chat and channels",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Activity explorer's activity information comes from the Microsoft 365 unified audit log.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
       "quote": "The activity information comes from the Microsoft 365 unified audit logs. It's transformed and then made available in the activity explorer UI.",
@@ -196,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Activity explorer reports on up to 30 days of data.",
@@ -207,21 +245,21 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 21,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn does not describe attachment preview in Activity explorer at the time of writing.",
+      "claim": "Microsoft Learn does not describe email attachment preview in Activity explorer at the time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Activity explorer\" email attachment preview permissions enable disable Content Viewer file types encrypted. Opened Get started with activity explorer and Content Explorer (classic); attachment-preview documentation was for Content explorer, not Activity explorer.",
+      "quote": "Searched: Microsoft Purview Activity explorer email attachment preview permissions licensing default tenant switch; read Get started with activity explorer and Content Explorer (classic). Preview documentation found concerns Content explorer or endpoint evidence, not Exchange attachment preview.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Content explorer (classic) previews Exchange email attachments without downloading the email.",
+      "claim": "Content explorer (classic) supports previewing Exchange email attachments without downloading the email.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-content-explorer",
       "quote": "For Exchange items, content explorer supports the preview of email attachments without the need to download the email.",
@@ -229,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Content explorer's supported attachment types include .docx, .xlsx, .pdf, .jpg and .eml.",
+      "claim": "Content explorer supports .docx attachment preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-content-explorer",
       "quote": "The following email attachment file types are supported: `.doc, .docx, .xlsx, .xls, .xlsm, .xlsb, .pptx, .pdf, .txt, .csv, .html, .xml, .json, .rtf, .cpp, .cs, .py, .jpg, .png, .jpeg, and .eml`",
@@ -240,7 +278,51 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Content explorer supports .xlsx attachment preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-classification-content-explorer",
+      "quote": "The following email attachment file types are supported: `.doc, .docx, .xlsx, .xls, .xlsm, .xlsb, .pptx, .pdf, .txt, .csv, .html, .xml, .json, .rtf, .cpp, .cs, .py, .jpg, .png, .jpeg, and .eml`",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Content explorer supports .pdf attachment preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-classification-content-explorer",
+      "quote": "The following email attachment file types are supported: `.doc, .docx, .xlsx, .xls, .xlsm, .xlsb, .pptx, .pdf, .txt, .csv, .html, .xml, .json, .rtf, .cpp, .cs, .py, .jpg, .png, .jpeg, and .eml`",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Content explorer supports .jpg attachment preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-classification-content-explorer",
+      "quote": "The following email attachment file types are supported: `.doc, .docx, .xlsx, .xls, .xlsm, .xlsb, .pptx, .pdf, .txt, .csv, .html, .xml, .json, .rtf, .cpp, .cs, .py, .jpg, .png, .jpeg, and .eml`",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Content explorer supports .eml attachment preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-classification-content-explorer",
+      "quote": "The following email attachment file types are supported: `.doc, .docx, .xlsx, .xls, .xlsm, .xlsb, .pptx, .pdf, .txt, .csv, .html, .xml, .json, .rtf, .cpp, .cs, .py, .jpg, .png, .jpeg, and .eml`",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Content explorer document preview supports Excel files up to 25 MB.",
@@ -251,54 +333,120 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "front matter: defaultState; What's changing; Why it matters",
+      "n": 29,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated whether attachment preview needs enabling or is available to every Activity explorer user on arrival.",
+      "claim": "Microsoft has not stated which file types or sizes Activity explorer attachment preview supports, or parity with Content explorer.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Activity explorer\" \"attachment preview\" \"enabled\" default; \"Activity explorer\" email attachment preview permissions enable disable Content Viewer file types encrypted. Read the roadmap and Activity explorer page; neither states the preview's default.",
+      "quote": "Searched: \"Activity explorer\" \"attachment\" \"preview\" permissions encrypted file types audit licensing; read Activity explorer and Content Explorer (classic). The file-type list and Excel limit describe Content explorer, not this feature.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Why it matters",
-      "type": "role",
-      "claim": "Content explorer uses the separate Content Explorer Content viewer role group to grant item-content access.",
+      "n": 30,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Attachment-preview enablement and availability to every Activity explorer user on arrival are not stated, so defaultState is unknown.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-classification-content-explorer",
-      "quote": "Content Explorer Content viewer: Membership in this role group allows you to view the contents of each item in the list.",
+      "source": null,
+      "quote": "Searched: \"Activity explorer\" \"attachment\" \"preview\" enable disable PowerShell tenant setting. Read the roadmap description, Activity explorer and Export-ActivityExplorerData; none states this feature's default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "controls[0].note; Risk assessment: Data exposure; Scope: Who sees it",
+      "n": 31,
+      "where": "Why it matters; Risk assessment; Governance controls; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not documented which Activity explorer roles permit Exchange attachment preview, including whether Content Viewer is required.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Activity explorer\" attachment preview \"Data Classification Content Viewer\". Read Activity explorer, Content Explorer (classic), scc-permissions and endpoint evidence preview excerpt. Content Viewer is stated for Content explorer and endpoint evidence, not Exchange attachments here.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note; Risk assessment; Scope",
       "type": "role",
-      "claim": "Activity explorer lists Information Protection, Investigators, Analysts, and both Information Protection Admins and Information Protection Readers role groups.",
+      "claim": "Information Protection is an Activity explorer access role group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
-      "quote": "Information Protection; Information Protection Investigators; Information Protection Analysts; Information Protection Admins & Information Protection Readers (both role groups needs to be assigned)",
+      "quote": "Microsoft Purview role groups\n- Information Protection",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Risk assessment: Data exposure; Scope: Who sees it; Governance guidance",
+      "n": 33,
+      "where": "controls[0].note; Risk assessment; Scope",
       "type": "role",
-      "claim": "The Activity explorer page lists Compliance Administrator, Security Administrator and Security Reader as Microsoft 365 role groups.",
+      "claim": "Information Protection Investigators is an Activity explorer access role group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
-      "quote": "Microsoft 365 role groups: Compliance Administrator; Security Administrator; Security Reader",
+      "quote": "Microsoft Purview role groups\n- Information Protection\n- Information Protection Investigators",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 34,
+      "where": "controls[0].note; Risk assessment; Scope",
+      "type": "role",
+      "claim": "Information Protection Analysts is an Activity explorer access role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
+      "quote": "Microsoft Purview role groups\n- Information Protection\n- Information Protection Investigators\n- Information Protection Analysts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note; Risk assessment; Scope",
+      "type": "role",
+      "claim": "Information Protection Admins requires Information Protection Readers alongside it for the listed Activity explorer access combination.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
+      "quote": "Information Protection Admins & Information Protection Readers (both role groups needs to be assigned)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Compliance Administrator is a Microsoft 365 role group listed for Activity explorer access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
+      "quote": "Microsoft 365 role groups\n- Compliance Administrator\n- Security Administrator\n- Security Reader",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Security Administrator is a Microsoft 365 role group listed for Activity explorer access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
+      "quote": "Microsoft 365 role groups\n- Compliance Administrator\n- Security Administrator\n- Security Reader",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Security Reader is a Microsoft 365 role group listed for Activity explorer access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
+      "quote": "Microsoft 365 role groups\n- Compliance Administrator\n- Security Administrator\n- Security Reader",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "role",
-      "claim": "An account must receive explicit Activity explorer role-group membership or an explicit role grant.",
+      "claim": "Activity explorer requires explicitly assigned role-group membership or an explicitly granted role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
       "quote": "An account must be explicitly assigned membership in any one of these role groups, or must be explicitly granted the role.",
@@ -306,18 +454,7 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Why it matters; Governance controls; Governance guidance; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not documented a separate role governing email-attachment preview in Activity explorer.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Activity explorer\" \"attachment\" \"Content Viewer\" role. Read Activity explorer and the scc-permissions role table; search results address Content explorer, AI interactions and endpoint evidence, not Exchange attachment-preview permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
+      "n": 40,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Content explorer does not preview encrypted documents.",
@@ -328,54 +465,87 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 41,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated how Activity explorer attachment preview handles encrypted or labelled attachments.",
+      "claim": "Microsoft has not stated how Activity explorer attachment preview handles encrypted or sensitivity-labelled attachments.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Activity explorer\" email attachment preview permissions enable disable Content Viewer file types encrypted. Read Activity explorer and Content Explorer (classic); the encryption restriction is documented for Content explorer only.",
+      "quote": "Searched: \"Activity explorer\" \"attachment\" \"preview\" permissions encrypted file types audit licensing. Read Activity explorer and Content Explorer (classic); encryption restriction is stated for Content explorer, not Activity explorer Exchange attachment preview.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Attachment preview makes no change to sign-in or identity.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"Activity explorer\" preview email attachments read only sign in identity no actions. Read Activity explorer and its permissions reference; neither describes the attachment-preview identity or sign-in mechanism.",
-      "severity": "major",
-      "fix": "Remove 'No change to sign-in or identity.' Keep the following sourced sentence about explicit role membership."
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The preview takes no action on the email or its attachments.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"Activity explorer\" preview email attachments read only sign in identity no actions. Read Activity explorer; the roadmap describes previewing attachments but neither source explicitly states that no actions occur.",
-      "severity": "major",
-      "fix": "Replace the bullet with 'The roadmap describes this update as previewing email attachments directly within Activity explorer without downloading the email.'"
-    },
-    {
-      "n": 31,
-      "where": "front matter: licensing.model; Cost and licensing",
-      "type": "licensing",
-      "claim": "The licensing model is included because attachment preview is an option inside the licensed Activity explorer interface.",
+      "n": 42,
+      "where": "Why it matters",
+      "type": "role",
+      "claim": "Content explorer item contents require the separate Content Explorer Content viewer permission, also assignable through a custom role group.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "While Data classification analytics (Content & Activity Explorer interfaces) requires E5/A5/G5 licensing",
+      "source": "https://learn.microsoft.com/purview/data-classification-content-explorer",
+      "quote": "Content Explorer Content viewer: Membership in this role group allows you to view the contents of each item in the list. ... You can also assign either or both of the roles to a custom role group to tailor access to content explorer.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope: Licence; rationale: cost",
+      "n": 43,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The Data Classification Content Viewer role is described as viewing in-place rendering of files in Content explorer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
+      "quote": "Data Classification Content Viewer | View in-place rendering of files in Content explorer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Purview role-group members are managed at Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Go to Settings > Roles and scopes ... Select Role groups. ... On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit on the control bar. ... On Edit members of the role group, select Choose users or Choose groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to a role group and grants that group's effective permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Add-RoleGroupMember [-Identity] <RoleGroupIdParameter> -Member <SecurityPrincipalIdParameter> ... When you add a member to a role group, the member is given the effective permissions provided by the management roles assigned to the role group. ... User ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Adding role-group members in the Purview portal requires the Role management role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Sign in to the Microsoft Purview portal by using credentials for an admin account assigned the Role management role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1]; summary; Why it matters; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no tenant-wide UI or API switch for Activity explorer Exchange attachment preview as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Activity explorer\" \"attachment\" \"preview\" enable disable PowerShell tenant setting. Read Activity explorer, Purview permissions and Export-ActivityExplorerData; no preview switch documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "The Purview service description states that Content and Activity Explorer interfaces require E5/A5/G5 licensing.",
+      "claim": "The Purview service description states that the Content and Activity Explorer interfaces require E5/A5/G5 licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "While Data classification analytics (Content & Activity Explorer interfaces) requires E5/A5/G5 licensing, the underlying data aggregation continues for E3/A3/G3 tenants to support analytics and compliance scenarios.",
@@ -383,7 +553,18 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 49,
+      "where": "front matter: licensing.model; Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing model is included because attachment preview is an option inside the licensed Activity explorer interface.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Feature | Microsoft 365 E5/A5/G5, Microsoft 365 E5/A5/G5 Compliance, Microsoft 365 E5/A5/G5 Information Protection & Governance | Office 365 E5 ... Data classification analytics | Included | Included",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Underlying data aggregation continues for E3/A3/G3 tenants.",
@@ -394,87 +575,32 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 51,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No licence specific to attachment preview is published.",
+      "claim": "No licence specific to attachment preview is published in the Purview service description or Activity explorer page.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Activity explorer\" attachment preview licensing meter price. Read Activity explorer and the Purview service description's Data classification analytics section; they publish interface licensing but no attachment-preview-specific licence.",
+      "quote": "Searched: Microsoft Purview Activity explorer email attachment preview permissions licensing default tenant switch. Read Purview service description and Activity explorer; only interface licensing is stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 52,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No meter specific to attachment preview is published.",
+      "claim": "No meter specific to attachment preview is published in the Purview service description or Activity explorer page.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Activity explorer\" attachment preview licensing meter price. Read Activity explorer and searched the Purview service description for attachment and meter; no attachment-preview meter is stated.",
+      "quote": "Searched: Microsoft Purview Activity explorer email attachment preview permissions licensing default tenant switch. Read Purview service description and Activity explorer; neither names a meter for this preview.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The printed Microsoft Purview portal path reaches the control for adding users to a built-in Purview role group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Go to Settings > Roles and scopes ... Select Role groups. On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit ... On Edit members of the role group, select Choose users or Choose groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds the specified user to the specified management role group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. The Identity parameter specifies the role group to add a member to. ... User ID or user principal name (UPN)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[0].note; Governance controls",
-      "type": "role",
-      "claim": "Adding members to Purview role groups in the portal requires Role management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Sign in to the Microsoft Purview portal by using credentials for an admin account assigned the Role management role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[0].governs; Scope: Who sees it; Risk assessment: Data exposure; Governance guidance; rationale: risk",
-      "type": "applicability",
-      "claim": "Permission to open Activity explorer establishes permission to preview attachments, so its role-group membership is the attachment-content control.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"Activity explorer\" \"attachment\" \"Content Viewer\" role; \"Activity explorer\" email attachment preview permissions enable disable Content Viewer file types encrypted. Activity explorer lists tool-access roles but does not map them to attachment-preview permission.",
-      "severity": "blocker",
-      "fix": "Rename controls[0].governs to 'Who can open Activity explorer (Purview role-group membership)'. Replace Scope's 'Who sees it' lead with 'Who can open Activity explorer'. Replace the Data exposure bullet's opening with 'The roadmap describes attachment-content preview for admins; Microsoft has not documented which Activity explorer roles can use it.' Replace the Before rollout removal bullet with 'Test attachment-preview access with an account from each Activity explorer role group before changing membership.' Replace the risk rationale with 'Medium. Attachment preview can expose flagged email content in the portal; Microsoft has not documented its content-access permissions or a separate switch.' Keep the verified role lists, path and command without claiming they establish preview permission."
-    },
-    {
-      "n": 40,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Data Classification Content Viewer is described as viewing in-place rendering of files in Content explorer.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "Data Classification Content Viewer | View in-place rendering of files in Content explorer.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
+      "n": 53,
       "where": "Governance controls",
       "type": "command",
-      "claim": "Export-ActivityExplorerData exports Activity explorer activities.",
+      "claim": "Export-ActivityExplorerData exports Activity explorer activities rather than setting a control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/export-activityexplorerdata",
       "quote": "Use the Export-ActivityExplorerData cmdlet to export activities from Data classification > Activity Explorer in the Microsoft 365 Purview compliance portal.",
@@ -482,7 +608,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 54,
       "where": "Governance controls",
       "type": "command",
       "claim": "Export-ActivityExplorerData is available in Security & Compliance PowerShell.",
@@ -491,65 +617,10 @@
       "quote": "This cmdlet is available only in Security & Compliance PowerShell.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "Export-ActivityExplorerData does not set an Activity explorer control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/export-activityexplorerdata",
-      "quote": "Use the Export-ActivityExplorerData cmdlet to export activities ... -EndTime <DateTime> -OutputFormat <String> -StartTime <DateTime>",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Governance guidance: Before rollout, first bullet",
-      "type": "admin-path",
-      "claim": "Microsoft Purview portal > Settings > Roles and scopes > Role groups is the place to list role-group members.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Select Role groups. On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit ... On Edit members of the role group",
-      "severity": "minor",
-      "fix": "Extend that bullet's path to 'Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group'."
-    },
-    {
-      "n": 45,
-      "where": "controls[1]; summary; Why it matters; rationale: risk; Open questions",
-      "type": "absence",
-      "claim": "No tenant-wide UI or API switch for Activity explorer attachment preview is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Activity explorer\" attachment preview Security Compliance PowerShell tenant setting; \"Activity explorer\" \"attachment preview\" \"enabled\" default. Read Activity explorer and Export-ActivityExplorerData; neither documents a preview switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "What's changing; Change & support; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated which file types Activity explorer previews or whether they match Content explorer's list.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Activity explorer\" email attachment preview permissions enable disable Content Viewer file types encrypted. Read Activity explorer and Content Explorer (classic); the supported preview file-type list is documented for Content explorer only.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Open questions",
-      "type": "absence",
-      "claim": "Activity explorer attachment-preview size limits are not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Activity explorer\" \"attachment preview\" file size limits supported types. Read Activity explorer and Content Explorer (classic); the Excel preview size limit is documented for Content explorer only.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-29T14:19:25.340Z",
+    "at": "2026-11-29T20:08:28.655Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -586,12 +657,12 @@
         "status": 200
       },
       {
-        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=527834",
+        "url": "https://learn.microsoft.com/purview/purview-permissions",
         "ok": true,
         "status": 200
       },
       {
-        "url": "https://learn.microsoft.com/purview/purview-permissions",
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=527834",
         "ok": true,
         "status": 200
       },
@@ -605,7 +676,7 @@
       {
         "index": 0,
         "side": "ui",
-        "governs": "Who can open Activity explorer, and so see previewed attachments (Purview role-group membership)",
+        "governs": "Who can open Activity explorer (Purview role-group membership)",
         "docs": "https://learn.microsoft.com/purview/purview-permissions",
         "reachable": true,
         "segments": [
@@ -623,7 +694,7 @@
       {
         "index": 0,
         "side": "api",
-        "governs": "Who can open Activity explorer, and so see previewed attachments (Purview role-group membership)",
+        "governs": "Who can open Activity explorer (Purview role-group membership)",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
         "reachable": true,
         "token": "Add-RoleGroupMember",
@@ -632,5 +703,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-11-29",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

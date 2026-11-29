@@ -1,48 +1,42 @@
 # Lint report
 
-Generated 2026-11-29T14:49:25.087Z. 1131 briefings, 54 concepts, 0 quarantined.
-Independent check: 314 verified, 871 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 27 held and not published.
+Generated 2026-11-29T20:30:30.876Z. 1143 briefings, 55 concepts, 0 quarantined.
+Independent check: 318 verified, 880 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 20 held and not published.
 
 ## Errors (0)
 
-## Warnings (35)
+## Warnings (29)
 - _held/agent-365-control-plane-for-agents.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 30, 71, 73, 75)
 - _held/copilot-studio-computer-use-for-web-browsing-on-microsoft-copilot-harness.md: held (parked since 2026-11-16, 6 attempts): 5 blocking findings (claims 28, 48, 64, 66, 73)
 - _held/copilot-studio-mcp-tools-in-agents.md: held (parked since 2026-11-16, 6 attempts): 6 blocking findings (claims 20, 50, 51, 52, 68, 72)
 - _held/dataverse-agent-users-entra-agent-identity.md: held (parked since 2026-11-16, 6 attempts): 2 blocking findings (claims 33, 49)
-- _held/enterprise-data-protection.md: held (failed since 2026-11-29, 2 attempts): 2 blocking findings (claims 4, 5)
 - _held/facilitator.md: held (parked since 2026-11-22, 4 attempts): 1 blocking finding (claim 14)
 - _held/m365-admin-center-cross-tenant-orchestrated-migration.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 25, 53, 59, 70)
-- _held/m365-copilot-copilot-search-helps-you-discover-people.md: held (failed since 2026-11-29, 1 attempt): 9 blocking findings (claims 25, 27, 37, 40, 41, 47, 48, 49, 55)
-- _held/m365-copilot-ticket-status-updates-more-frequently-in-servicenow-tickets-copilot-connector.md: held (failed since 2026-11-29, 3 attempts): 1 blocking finding (claim 64)
+- _held/m365-copilot-reference-an-email-with-work-iq-when-using-edit-with-copilot-in-powerp-555886.md: held (failed since 2026-11-29, 1 attempt): 1 blocking finding (claim 25)
+- _held/m365-copilot-simplifying-content-in-the-input-box.md: held (failed since 2026-11-29, 1 attempt): 1 blocking finding (claim 35); 3 major findings
 - _held/microsoft-copilot-studio-conversational-configuration-of-connectors-in-copilot-studio.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 28, 70)
-- _held/microsoft-defender-for-office-365-admins-can-block-external-users-in-microsoft-teams-from.md: held (failed since 2026-11-29, 1 attempt): 2 blocking findings (claims 29, 48); 3 major findings
-- _held/microsoft-defender-for-office-365-agentic-ai-phish-submission-analysis-and-response.md: held (failed since 2026-11-29, 1 attempt): 2 blocking findings (claims 50, 51)
-- _held/microsoft-edge-v-151-passkey-sync-for-enterprise-users.md: held (failed since 2026-11-29, 1 attempt): 3 blocking findings (claims 30, 34, 55)
-- _held/microsoft-purview-compliance-portal-ediscovery-generate-keyword-query-language-from-natura.md: held (failed since 2026-11-29, 1 attempt): 6 blocking findings (claims 16, 21, 48, 51, 66, 70)
-- _held/microsoft-purview-compliance-portal-insider-risk-management-adaptive-scopes.md: held (failed since 2026-11-29, 1 attempt): 1 blocking finding (claim 57)
-- _held/microsoft-purview-compliance-portal-insider-risk-management-administrative-units-support.md: held (failed since 2026-11-29, 1 attempt): 5 blocking findings (claims 10, 13, 48, 54, 56)
-- _held/microsoft-purview-data-security-investigations-introducing-new-purge-mitigation-action.md: held (failed since 2026-11-29, 2 attempts): 1 blocking finding (claim 46)
-- _held/microsoft-purview-endpoint-data-loss-prevention-show-customized-message-or-hyperlink-for-m.md: held (failed since 2026-11-29, 2 attempts): 1 blocking finding (claim 36)
-- _held/microsoft-purview-information-protection-email-attachment-preview-in-activity-explorer.md: held (failed since 2026-11-29, 1 attempt): 1 blocking finding (claim 39)
+- _held/microsoft-defender-for-office-365-agentic-ai-phish-submission-analysis-and-response.md: held (failed since 2026-11-29, 2 attempts): 1 blocking finding (claim 63)
+- _held/microsoft-entra-app-deactivation.md: held (failed since 2026-11-29, 1 attempt): 1 blocking finding (claim 7)
+- _held/microsoft-purview-compliance-portal-insider-risk-management-administrative-units-support.md: held (failed since 2026-11-29, 2 attempts): 2 blocking findings (claims 65, 67)
+- _held/microsoft-purview-data-loss-prevention-ux-improvements-to-the-dlp-alerts-in-purview-portal.md: held (failed since 2026-11-29, 1 attempt): 1 blocking finding (claim 12)
 - _held/microsoft-purview-integration-with-entra-gsa-internet-access-to-enable-sensitive-file-filt.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 68, 73)
-- _held/microsoft-teams-copilot-chat-for-chats-channels-calls-and-meetings-in-gcc-gcc-high-and-dod.md: held (failed since 2026-11-29, 1 attempt): 2 blocking findings (claims 10, 45)
-- _held/microsoft-teams-copilot-in-teams-meetings-responses-can-be-exported-to-word-and-excel.md: held (failed since 2026-11-29, 1 attempt): 2 blocking findings (claims 33, 44)
-- _held/microsoft-teams-voice-tethering.md: held (failed since 2026-11-29, 1 attempt): 1 blocking finding (claim 31)
-- _held/outlook-emails-marked-with-external-to-be-supported-as-rules-conditions.md: held (failed since 2026-11-29, 1 attempt): 3 blocking findings (claims 15, 16, 31)
+- _held/microsoft-teams-copilot-in-teams-meetings-responses-can-be-exported-to-word-and-excel.md: held (unverified since 2026-11-29, 1 attempt): Written but not yet checked against Microsoft Learn.
+- _held/microsoft-teams-report-external-users-for-security-concerns-in-teams.md: held (failed since 2026-11-29, 1 attempt): 1 blocking finding (claim 10)
+- _held/microsoft-teams-voice-tethering.md: held (failed since 2026-11-29, 2 attempts): 1 blocking finding (claim 55)
+- _held/outlook-emails-marked-with-external-to-be-supported-as-rules-conditions.md: held (failed since 2026-11-29, 2 attempts): 1 blocking finding (claim 12)
 - _held/power-apps-manage-model-driven-app-ai-features-from-consolidated-settings.md: held (parked since 2026-11-18, 6 attempts): 8 blocking findings (claims 24, 26, 27, 28, 29, 80, 81, 82)
 - _held/retention.md: held (parked since 2026-11-18, 4 attempts): 4 blocking findings (claims 71, 73, 77, 115)
-- _held/sharepoint-admin-policy-for-expiring-people-in-your-organization-links.md: held (failed since 2026-11-29, 1 attempt): 1 blocking finding (claim 57)
 - features/m365-copilot-copilot-in-sharepoint.md: status drift. Briefing says cancelled, roadmap says launched (queued for refresh)
 - concepts/app-management.md: body link to missing concepts/facilitator
 - concepts/backup-and-recovery.md: body link to missing concepts/retention
 - concepts/copilot-notebooks.md: body link to missing concepts/retention
 - concepts/ediscovery.md: body link to missing concepts/retention
+- concepts/enterprise-data-protection.md: body link to missing concepts/retention
 - concepts/intelligent-recap.md: body link to missing concepts/retention
 - concepts/meeting-transcripts.md: body link to missing concepts/retention
 - concepts/sensitivity-labels.md: body link to missing concepts/retention
 
-## Info (1034)
+## Info (1044)
 - features/access-rounded-corners-on-access-form-controls.md: control "Administrator switch for rounded corners on Access form controls" has neither an admin UI nor an API documented
 - features/access-rounded-corners-on-access-form-controls.md: low confidence, roadmap text only
 - features/access-zooming-for-continuous-forms-and-multiple-items-forms.md: control "Administrator switch or policy for zoom in Access continuous and pop-up forms" has neither an admin UI nor an API documented
@@ -111,6 +105,7 @@ Independent check: 314 verified, 871 verified with gaps, 0 awaiting correction (
 - features/m365-copilot-copilot-people-connectors-introduces-people-data-ingestions-with-differentiat.md: control "Scoping imported people data to specific individuals and groups" has neither an admin UI nor an API documented
 - features/m365-copilot-copilot-prompt-gallery-company-wide-prompt-publishing.md: control "Showing organisation prompts to only some users or groups" has neither an admin UI nor an API documented
 - features/m365-copilot-copilot-response-personalization-memory-citations.md: control "Separate switch for memory citations" has neither an admin UI nor an API documented
+- features/m365-copilot-copilot-search-helps-you-discover-people.md: control "Tenant-wide switch for people results in Copilot Search" has neither an admin UI nor an API documented
 - features/m365-copilot-copilot-workspaces-updated-workspace-memory.md: control "Whether workspace memory is available to users" has neither an admin UI nor an API documented
 - features/m365-copilot-copilot-workspaces-updated-workspace-memory.md: low confidence, roadmap text only
 - features/m365-copilot-copilot-workspaces-updates.md: control "Separate switch for Work IQ workspace suggestions or Copilot Workspaces team features" has neither an admin UI nor an API documented
@@ -272,6 +267,7 @@ Independent check: 314 verified, 871 verified with gaps, 0 awaiting correction (
 - features/microsoft-purview-data-security-investigations-introducing-new-custom-examination.md: control "A limit on compute units an examination or investigation can consume" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-security-investigations-introducing-new-personal-data-examination.md: control "A separate switch for the Personal data examination focus area" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-security-investigations-introducing-new-personal-data-examination.md: control "A limit on compute units an examination or investigation can consume" has neither an admin UI nor an API documented
+- features/microsoft-purview-data-security-investigations-introducing-new-purge-mitigation-action.md: control "Tenant-wide switch for purge in Data Security Investigations" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-security-investigations-introducing-new-soft-purge-mitigation-actio.md: control "Whether soft purge is available in the tenant" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-security-investigations-introducing-ocr-support.md: control "Whether Data Security Investigations runs OCR on images added to an investigation" has neither an admin UI nor an API documented
 - features/microsoft-purview-data-security-investigations-investigation-templates-for-common-data-sec.md: control "Tenant-wide switch for investigation templates" has neither an admin UI nor an API documented
@@ -293,12 +289,14 @@ Independent check: 314 verified, 871 verified with gaps, 0 awaiting correction (
 - features/microsoft-purview-endpoint-data-loss-prevention-policy-sync-and-device-healt-us-government.md: control "Tenant switch for the AI-powered policy sync and device health investigation" has neither an admin UI nor an API documented
 - features/microsoft-purview-endpoint-data-loss-prevention-policy-sync-and-device-health-ai-powered-i.md: control "Tenant switch for the AI-powered policy sync and device health skill" has neither an admin UI nor an API documented
 - features/microsoft-purview-endpoint-data-loss-prevention-protect-sensitive-data-across-agent-to-hum.md: control "Which local AI agents and interaction points an Endpoint DLP policy covers" has neither an admin UI nor an API documented
+- features/microsoft-purview-endpoint-data-loss-prevention-show-customized-message-or-hyperlink-for-m.md: control "Tenant-wide switch for the multiple-file notification layout" has neither an admin UI nor an API documented
 - features/microsoft-purview-endpoint-data-loss-prevention-source-context-based-file-protection-for-e.md: control "Rule condition or setting that protects files by the website or app they came from" has neither an admin UI nor an API documented
 - features/microsoft-purview-endpoint-data-loss-prevention-source-context-based-file-protection-for-e.md: low confidence, roadmap text only
 - features/microsoft-purview-endpoint-data-loss-prevention-view-only-access-to-device-onboarding-with.md: control "Switch that enables the View-Only Device Management role for the Devices page" has neither an admin UI nor an API documented
 - features/microsoft-purview-file-creation-modification-conditions-in-dlp-for-sharepoint-onedrive-and.md: control "Whether an auto-labeling policy for SharePoint or OneDrive matches files by creation or modification date" has neither an admin UI nor an API documented
 - features/microsoft-purview-information-protection-auto-labeling-scale-increase-for-sh-us-government.md: control "A tenant setting for the daily auto-labeling ceiling" has neither an admin UI nor an API documented
 - features/microsoft-purview-information-protection-content-explorer-enhanced-tag-sit-labels-filter-a.md: control "Tenant switch for the enhanced SIT and label filter, or a limit on which types and labels it shows" has neither an admin UI nor an API documented
+- features/microsoft-purview-information-protection-email-attachment-preview-in-activity-explorer.md: control "Tenant-wide switch for attachment preview in Activity explorer" has neither an admin UI nor an API documented
 - features/microsoft-purview-information-protection-improved-sensitive-information-types.md: control "Opting in to, opting out of or delaying the improved built-in SITs" has neither an admin UI nor an API documented
 - features/microsoft-purview-information-protection-rights-management-connector-certificate-based-aut.md: control "Certificate-based authentication for the connector and each workload" has neither an admin UI nor an API documented
 - features/microsoft-purview-information-protection-sensitivity-labels-for-microsoft-entra-security-g.md: control "Changing or removing a label once applied to a cloud security group" has neither an admin UI nor an API documented
@@ -679,6 +677,7 @@ Independent check: 314 verified, 871 verified with gaps, 0 awaiting correction (
 - features/m365-copilot-copilot-extensibility-simplified-people-resolution-for-custom-copilot-connect.md: orphan (no inbound related links)
 - features/m365-copilot-copilot-extensibility-view-index-browser-schema-and-errors-for-custom-connect.md: orphan (no inbound related links)
 - features/m365-copilot-copilot-prompt-gallery-company-wide-prompt-publishing.md: orphan (no inbound related links)
+- features/m365-copilot-copilot-search-helps-you-discover-people.md: orphan (no inbound related links)
 - features/m365-copilot-create-a-presentation-with-copilot-in-powerpoint-directly-from-the-pow-560536.md: orphan (no inbound related links)
 - features/m365-copilot-create-a-presentation-with-copilot-in-powerpoint-directly-from-the-powerpoint.md: orphan (no inbound related links)
 - features/m365-copilot-create-executive-summary-slides-with-agent-mode-in-powerpoint-555875.md: orphan (no inbound related links)
@@ -690,7 +689,6 @@ Independent check: 314 verified, 871 verified with gaps, 0 awaiting correction (
 - features/m365-copilot-deep-citations-in-copilot.md: orphan (no inbound related links)
 - features/m365-copilot-developers-building-agents-in-azure-ai-foundry-can-ground-their-agent-in-file.md: orphan (no inbound related links)
 - features/m365-copilot-easier-access-to-researcher-in-microsoft-word-497913.md: orphan (no inbound related links)
-- features/m365-copilot-edit-capability-for-selecting-permission-reading-option-for-existing-servicen.md: orphan (no inbound related links)
 - features/m365-copilot-education-create-multi-week-unit-plans-with-teach.md: orphan (no inbound related links)
 - features/m365-copilot-employee-self-service-agent-in-m365-copilot.md: orphan (no inbound related links)
 - features/m365-copilot-engage-customers-across-multiple-channels-web-voice-sms-and-email.md: orphan (no inbound related links)
@@ -705,11 +703,9 @@ Independent check: 314 verified, 871 verified with gaps, 0 awaiting correction (
 - features/m365-copilot-integrate-the-sales-development-agent-with-salesforce.md: orphan (no inbound related links)
 - features/m365-copilot-learning-agent-in-m365-copilot.md: orphan (no inbound related links)
 - features/m365-copilot-local-inferencing.md: orphan (no inbound related links)
-- features/m365-copilot-m365-copilot-search-supports-sharepoint-online-custom-properties-search.md: orphan (no inbound related links)
 - features/m365-copilot-makers-can-build-da-s-with-flexible-layouts-and-rich-ux-components.md: orphan (no inbound related links)
 - features/m365-copilot-microsoft-graph-apis-for-app-and-agent-inventory-and-details.md: orphan (no inbound related links)
 - features/m365-copilot-new-rich-answer-cards.md: orphan (no inbound related links)
-- features/m365-copilot-people-skills-expanded-ai-inferencing-for-e3-e5-users.md: orphan (no inbound related links)
 - features/m365-copilot-power-bi-reports-as-references-in-copilot-notebooks.md: orphan (no inbound related links)
 - features/m365-copilot-press-and-hold-win-c-or-copilot-key-to-activate-voice-on-the-m365-copilot-app.md: orphan (no inbound related links)
 - features/m365-copilot-reference-an-email-with-work-iq-when-using-edit-with-copilot-in-powerpoint-to.md: orphan (no inbound related links)
@@ -723,6 +719,7 @@ Independent check: 314 verified, 871 verified with gaps, 0 awaiting correction (
 - features/m365-copilot-summarize-email-with-copilot-chat-in-outlook.md: orphan (no inbound related links)
 - features/m365-copilot-support-for-refining-query-filters-for-confluence-copilot-connectors.md: orphan (no inbound related links)
 - features/m365-copilot-the-more-you-use-copilot-in-office-the-better-it-gets.md: orphan (no inbound related links)
+- features/m365-copilot-ticket-status-updates-more-frequently-in-servicenow-tickets-copilot-connector.md: orphan (no inbound related links)
 - features/m365-copilot-unified-plus-menu.md: orphan (no inbound related links)
 - features/m365-copilot-use-agent-365-agents-within-m365-copilot-chat-and-declarative-agents.md: orphan (no inbound related links)
 - features/m365-copilot-use-copilot-to-make-on-canvas-edits-on-pages.md: orphan (no inbound related links)
@@ -755,7 +752,7 @@ Independent check: 314 verified, 871 verified with gaps, 0 awaiting correction (
 - features/microsoft-dataverse-improved-enterprise-experiences-in-power-platform-improve-bulk-delete.md: orphan (no inbound related links)
 - features/microsoft-dataverse-prompt-column-values-in-bulk-for-existing-records-backfill.md: orphan (no inbound related links)
 - features/microsoft-defender-for-identity-unified-identity-timeline-on-the-identity-page.md: orphan (no inbound related links)
-- features/microsoft-defender-for-office-365-additional-actions-include-submit-allow-block-and-trigge.md: orphan (no inbound related links)
+- features/microsoft-defender-for-office-365-admins-can-block-external-users-in-microsoft-teams-from.md: orphan (no inbound related links)
 - features/microsoft-edge-adding-contextual-nudges-to-the-m365-copilot-chat-icon.md: orphan (no inbound related links)
 - features/microsoft-edge-commercial-journeys-ai-powered-task-completion-for-m365-copilot-users.md: orphan (no inbound related links)
 - features/microsoft-edge-improved-website-compatibility-with-site-troubleshooting-controls.md: orphan (no inbound related links)
@@ -765,6 +762,7 @@ Independent check: 314 verified, 871 verified with gaps, 0 awaiting correction (
 - features/microsoft-edge-simplified-energy-saver.md: orphan (no inbound related links)
 - features/microsoft-edge-smarter-and-faster-update-application.md: orphan (no inbound related links)
 - features/microsoft-edge-v-145-securely-enable-ai-generated-applications.md: orphan (no inbound related links)
+- features/microsoft-edge-v-151-passkey-sync-for-enterprise-users.md: orphan (no inbound related links)
 - features/microsoft-edge-v-153-changes-to-local-ip-address-detection-for-proxy-auto-config-pac-scrip.md: orphan (no inbound related links)
 - features/microsoft-edge-v-154-sign-in-to-edge-with-a-google-account.md: orphan (no inbound related links)
 - features/microsoft-edge-v-155-tab-organization-enhancements.md: orphan (no inbound related links)
@@ -796,7 +794,6 @@ Independent check: 314 verified, 871 verified with gaps, 0 awaiting correction (
 - features/microsoft-purview-compliance-manager-microsoft-defender-for-cloud-mdc-integration.md: orphan (no inbound related links)
 - features/microsoft-purview-compliance-portal-communication-compliance-advanced-trainable-classifier.md: orphan (no inbound related links)
 - features/microsoft-purview-compliance-portal-communication-compliance-recommended-policy-scope.md: orphan (no inbound related links)
-- features/microsoft-purview-compliance-portal-copilot-prompt-gallery-in-data-security-posture-manage.md: orphan (no inbound related links)
 - features/microsoft-purview-compliance-portal-data-lifecycle-management-bulk-replaceme-us-government.md: orphan (no inbound related links)
 - features/microsoft-purview-compliance-portal-data-lifecycle-management-introduction-o-us-government.md: orphan (no inbound related links)
 - features/microsoft-purview-compliance-portal-data-loss-prevention-ability-to-rename-the-policy-and.md: orphan (no inbound related links)
@@ -808,6 +805,7 @@ Independent check: 314 verified, 871 verified with gaps, 0 awaiting correction (
 - features/microsoft-purview-compliance-portal-data-loss-prevention-new-chatgpt-enterprise-connector.md: orphan (no inbound related links)
 - features/microsoft-purview-compliance-portal-data-loss-prevention-trigger-power-automate-workflows.md: orphan (no inbound related links)
 - features/microsoft-purview-compliance-portal-dlp-policy-tip-support-in-outlook-mobile-491016.md: orphan (no inbound related links)
+- features/microsoft-purview-compliance-portal-ediscovery-generate-keyword-query-language-from-natura.md: orphan (no inbound related links)
 - features/microsoft-purview-compliance-portal-endpoint-data-loss-prevention-always-on-diagnos-499431.md: orphan (no inbound related links)
 - features/microsoft-purview-compliance-portal-endpoint-data-loss-prevention-endpoint-dlp-supp-500895.md: orphan (no inbound related links)
 - features/microsoft-purview-compliance-portal-endpoint-data-loss-prevention-expand-protection-to-cop.md: orphan (no inbound related links)
@@ -818,6 +816,7 @@ Independent check: 314 verified, 871 verified with gaps, 0 awaiting correction (
 - features/microsoft-purview-compliance-portal-information-protection-scan-existing-files-in-sharepoi.md: orphan (no inbound related links)
 - features/microsoft-purview-compliance-portal-information-protection-sensitivity-label-groupi-386900.md: orphan (no inbound related links)
 - features/microsoft-purview-compliance-portal-information-protection-sensitivity-labels-prote-420331.md: orphan (no inbound related links)
+- features/microsoft-purview-compliance-portal-insider-risk-management-adaptive-scopes.md: orphan (no inbound related links)
 - features/microsoft-purview-compliance-portal-insider-risk-management-discovery-of-sensitive-data-sh.md: orphan (no inbound related links)
 - features/microsoft-purview-compliance-portal-insider-risk-management-introduction-of-pay-as-you-go.md: orphan (no inbound related links)
 - features/microsoft-purview-compliance-portal-insider-risk-management-multi-selectable-dlp-policies.md: orphan (no inbound related links)
@@ -854,7 +853,7 @@ Independent check: 314 verified, 871 verified with gaps, 0 awaiting correction (
 - features/microsoft-purview-data-loss-prevention-user-based-alert-aggregation.md: orphan (no inbound related links)
 - features/microsoft-purview-data-security-investigations-analyze-files-tied-to-audit-log-activities.md: orphan (no inbound related links)
 - features/microsoft-purview-data-security-investigations-introducing-new-personal-data-examination.md: orphan (no inbound related links)
-- features/microsoft-purview-data-security-investigations-introducing-new-soft-purge-mitigation-actio.md: orphan (no inbound related links)
+- features/microsoft-purview-data-security-investigations-introducing-new-purge-mitigation-action.md: orphan (no inbound related links)
 - features/microsoft-purview-data-security-investigations-investigation-templates-for-common-data-sec.md: orphan (no inbound related links)
 - features/microsoft-purview-data-security-posture-management-for-ai-fabric-integration-in-data-risk.md: orphan (no inbound related links)
 - features/microsoft-purview-data-security-triage-agent-in-dlp-is-generally-available-worldwide.md: orphan (no inbound related links)
@@ -866,10 +865,12 @@ Independent check: 314 verified, 871 verified with gaps, 0 awaiting correction (
 - features/microsoft-purview-endpoint-data-loss-prevention-add-control-to-include-or-exclude-default.md: orphan (no inbound related links)
 - features/microsoft-purview-endpoint-data-loss-prevention-add-support-of-hyperlinks-in-warn-a-558688.md: orphan (no inbound related links)
 - features/microsoft-purview-endpoint-data-loss-prevention-endpoint-dlp-device-status-api-542792.md: orphan (no inbound related links)
+- features/microsoft-purview-endpoint-data-loss-prevention-show-customized-message-or-hyperlink-for-m.md: orphan (no inbound related links)
 - features/microsoft-purview-endpoint-data-loss-prevention-source-context-based-file-protection-for-e.md: orphan (no inbound related links)
 - features/microsoft-purview-file-creation-modification-conditions-in-dlp-for-sharepoint-onedrive-and.md: orphan (no inbound related links)
 - features/microsoft-purview-information-protection-apply-default-sharepoint-library-labels-to-data-a.md: orphan (no inbound related links)
 - features/microsoft-purview-information-protection-content-explorer-enhanced-tag-sit-labels-filter-a.md: orphan (no inbound related links)
+- features/microsoft-purview-information-protection-email-attachment-preview-in-activity-explorer.md: orphan (no inbound related links)
 - features/microsoft-purview-information-protection-exclude-modern-groups-include-dynamic-security-gr.md: orphan (no inbound related links)
 - features/microsoft-purview-information-protection-override-manually-applied-labels-and-remove-label.md: orphan (no inbound related links)
 - features/microsoft-purview-information-protection-policy-sync-status-for-m365-label-publishing-poli.md: orphan (no inbound related links)
@@ -900,6 +901,7 @@ Independent check: 314 verified, 871 verified with gaps, 0 awaiting correction (
 - features/microsoft-teams-chat-panel-open-by-default-in-the-gallery-view-on-teams-rooms-on-android.md: orphan (no inbound related links)
 - features/microsoft-teams-clearer-text-highlighting-in-dark-mode-and-high-contrast-mode.md: orphan (no inbound related links)
 - features/microsoft-teams-collect-information-with-list-form-in-workflows.md: orphan (no inbound related links)
+- features/microsoft-teams-copilot-chat-for-chats-channels-calls-and-meetings-in-gcc-gcc-high-and-dod.md: orphan (no inbound related links)
 - features/microsoft-teams-copilot-in-teams-can-generate-an-audio-overview-of-your-meetings.md: orphan (no inbound related links)
 - features/microsoft-teams-decline-a-call-with-a-message-on-mobile.md: orphan (no inbound related links)
 - features/microsoft-teams-digital-signage-support-for-teams-panels.md: orphan (no inbound related links)
@@ -929,6 +931,7 @@ Independent check: 314 verified, 871 verified with gaps, 0 awaiting correction (
 - features/microsoft-teams-new-controls-for-quick-views-in-the-chat-list.md: orphan (no inbound related links)
 - features/microsoft-teams-new-vdi-solution-for-omnissa-on-mac.md: orphan (no inbound related links)
 - features/microsoft-teams-onboarding-workflow-for-new-team-members.md: orphan (no inbound related links)
+- features/microsoft-teams-one-time-email-passcodes-for-external-presenters-in-teams-events.md: orphan (no inbound related links)
 - features/microsoft-teams-open-and-collaborate-on-pages-in-teams.md: orphan (no inbound related links)
 - features/microsoft-teams-organization-evaluation-score-for-apps-and-agents.md: orphan (no inbound related links)
 - features/microsoft-teams-pop-out-calls-into-a-new-browser-window.md: orphan (no inbound related links)
@@ -1039,7 +1042,7 @@ Independent check: 314 verified, 871 verified with gaps, 0 awaiting correction (
 - features/powerpoint-customize-your-presenter-view-layout.md: orphan (no inbound related links)
 - features/powerpoint-present-with-confidence-on-a-single-screen-in-slide-show.md: orphan (no inbound related links)
 - features/powerpoint-skills-in-brand-kit.md: orphan (no inbound related links)
-- features/sharepoint-admin-center-detailed-report-on-everyone-except-external-user-permissions.md: orphan (no inbound related links)
+- features/sharepoint-admin-policy-for-expiring-people-in-your-organization-links.md: orphan (no inbound related links)
 - features/sharepoint-advanced-management-inactive-files-policy.md: orphan (no inbound related links)
 - features/sharepoint-ai-citations-analytics-for-documents-and-pages.md: orphan (no inbound related links)
 - features/sharepoint-authoritative-sites.md: orphan (no inbound related links)
@@ -1071,6 +1074,7 @@ Independent check: 314 verified, 871 verified with gaps, 0 awaiting correction (
 - concepts/backup-and-recovery.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/copilot-notebooks.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/ediscovery.md: related "retention" is held and not published (the link is dropped from the page until it returns)
+- concepts/enterprise-data-protection.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/insider-risk-management.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/intelligent-recap.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/meeting-transcripts.md: related "retention" is held and not published (the link is dropped from the page until it returns)

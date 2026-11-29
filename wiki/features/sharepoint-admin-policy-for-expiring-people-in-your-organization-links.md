@@ -4,7 +4,7 @@ slug: "sharepoint-admin-policy-for-expiring-people-in-your-organization-links"
 roadmapId: 553220
 topic: "modern-work"
 products: ["OneDrive","SharePoint"]
-summary: "Administrators can set a tenant-wide maximum lifetime, and a suggested lifetime, for \"People in your organization\" sharing links, separately for SharePoint sites and OneDrive. Optional; documented only as PowerShell parameters."
+summary: "Administrators can set a tenant-wide maximum lifetime, and a suggested lifetime, for \"People in your organization\" sharing links, separately for SharePoint sites and OneDrive. Initial state not stated; documented only as PowerShell parameters."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -42,6 +42,9 @@ sources:
     kind: "learn"
   - title: "SharePoint service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description"
+    kind: "learn"
+  - title: "Prerequisites for SharePoint Advanced Management"
+    url: "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites"
     kind: "learn"
 videos: []
 related: ["m365-expiration-for-access-on-sharing-main-links","m365-the-next-generation-of-file-and-folder-sharing","sharepoint-admin-center-detailed-report-on-everyone-except-external-user-permissions"]
@@ -103,19 +106,23 @@ changes:
     note: "New briefing: tenant and site PowerShell parameters for maximum and recommended expiry of organisation sharing links; no admin centre setting documented yet."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 60 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected the summary, scope and impact rationale so they no longer say users notice the policy only after an administrator sets it, since Microsoft has not stated its initial state; added the Management Shell source."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
-  unconfirmed: 1
+  claims: 71
+  confirmed: 71
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "f96b1326a77e7c1a7fd32f75c9136a6f"
+  attempts: 0
+  hash: "8416d902106441d3dcf44a5b7b2f0a38"
 ---
 
 ## What's changing
@@ -163,7 +170,7 @@ Microsoft has not stated what value the tenant has before an administrator sets 
 
 ## Scope
 
-- **Who it affects:** people who create **People in your organization** links in SharePoint sites and OneDrive, once a value is set. The tenant settings apply to all SharePoint sites (not including OneDrive sites) or to all OneDrive sites, and all geos inherit them.
+- **Who it affects:** people who create **People in your organization** links in SharePoint sites and OneDrive. The tenant settings apply to all SharePoint sites (not including OneDrive sites) or to all OneDrive sites, and all geos inherit them.
 - **Who configures it:** `Set-SPOTenant` requires a SharePoint Online administrator. `Set-SPOSite` requires a SharePoint Online administrator who is also a site collection administrator.
 - **Site overrides:** the `Set-SPOSite` reference lists the valid parameters for OneDrive site collections and for Groups site collections. Neither list includes the organisation-link expiry parameters, so whether overrides work on those sites is unclear.
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, as the roadmap record lists them.
@@ -221,13 +228,5 @@ The site override replaces both the tenant maximum and the recommended value on 
 <!-- rationale
 risk: Low. This is a new control that narrows internal sharing. Microsoft has not stated its default, so rated on today's behaviour: organisation links work only for signed-in members of the directory, and nothing new is exposed.
 cost: Low. Users need a licence that includes SharePoint; no licence or meter specific to this policy is published. The cost is admin time to script the settings and help-desk calls when links expire.
-impact: Low. Microsoft has not stated that anything changes on arrival. Users notice only once an administrator sets a maximum or recommended expiry, and then everyone who creates organisation links in the scope sees it.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] rationale: impact; summary: Optional; Scope: Who it affects / default: Users notice this policy only once an administrator sets a maximum or recommended expiry. | Found: Searched: SharePoint organization sharing link expiration policy default value before configuration existing links automatic enforcement. Read roadmap and both cmdlet expiry entries; they do not say enforcement or user-visible changes start only after administrator configuration. | Fix: Replace the impact rationale's second sentence with 'With the initial policy state not stated, this rating assumes today's behaviour continues.' Replace 'Optional;' in the summary with 'Initial state not stated;' and remove 'once a value is set' from Scope's Who it affects bullet. Keep defaultState as unknown.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: SharePoint Online Management Shell / command: The listed PowerShell controls belong to the SharePoint Online Management Shell. | Found: The SharePoint Online Management Shell is a Windows PowerShell module that you can use to manage SharePoint settings at the organization and site level. | Fix: Add https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites to sources for its SharePoint Online PowerShell module section; this citation supports the module identity, not a SAM licensing requirement for organisation-link expiry. | Source: https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites
+impact: Low. Microsoft has not stated that anything changes on arrival. With the initial policy state not stated, this rating assumes today's behaviour continues.
 -->

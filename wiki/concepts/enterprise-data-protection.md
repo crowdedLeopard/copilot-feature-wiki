@@ -2,10 +2,10 @@
 kind: "concept"
 title: "Enterprise data protection: which Copilot prompts and responses do Microsoft's enterprise terms cover?"
 slug: "enterprise-data-protection"
-summary: "Enterprise data protection (EDP) is Microsoft's name for the commitments and controls covering Copilot and Copilot Chat prompts and responses for work accounts. Web queries and agents with their own terms fall outside it; Anthropic subprocessor models remain under EDP but are outside regional processing commitments."
+summary: "Enterprise data protection (EDP) is Microsoft's name for the commitments and controls covering Copilot and Copilot Chat prompts and responses for work accounts. Web queries fall outside it; check each agent's privacy statement and terms to determine how it handles organisational data."
 created: "2026-11-29"
 updated: "2026-11-29"
-version: 2
+version: 3
 tags: ["enterprise-data-protection","copilot","copilot-chat","privacy","eu-data-boundary","web-search","anthropic","data-residency"]
 covers: []
 sources:
@@ -36,20 +36,8 @@ sources:
   - title: "copilotPackage: block"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
     kind: "learn"
-  - title: "Data, Privacy, and Security for Microsoft Copilot"
-    url: "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy"
-    kind: "learn"
-  - title: "Get started with Word, Excel, and PowerPoint Agents in Microsoft Copilot"
-    url: "https://learn.microsoft.com/copilot/manage/wordexcelppt-agents"
-    kind: "learn"
-  - title: "Licensing for agents powered by the standard harness"
-    url: "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing"
-    kind: "learn"
   - title: "Supported Copilot resources for Tenant Configuration Management (preview)"
     url: "https://learn.microsoft.com/graph/utcm-copilot-resources"
-    kind: "learn"
-  - title: "Supported resources for remediation and applyOnce (preview)"
-    url: "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources"
     kind: "learn"
 related: ["web-search","data-residency","sensitivity-labels","retention","auditing","m365-copilot-copilot-chat-in-outlook-expands-to-reason-over-inbox-calendar-and-ente-531910","m365-copilot-excel-agent","microsoft-edge-rewrite-by-copilot-in-edge-is-being-upgraded-to-include-enterprise-data-pro"]
 controls:
@@ -57,7 +45,7 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management > Create > Configure Settings > Allow web search in Copilot"
+      path: "Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot"
       docs: "https://learn.microsoft.com/copilot/plan/manage-public-web-access"
     api: null
     note: "Cloud Policy service; applies to users or groups; three options when enabled. Microsoft's TCM Graph preview supports this setting only in tenant-level policies and fails when it is set in a group-level policy."
@@ -99,23 +87,27 @@ changes:
     note: "Corrected: Anthropic subprocessor use is covered by EDP but outside regional processing commitments; removed unsupported meter, agent-publisher and green-shield claims; web-search control now cites its Learn page and the TCM Graph preview."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 86 statements contradicted, 2 unconfirmed; taken offline until corrected"
+  - date: "2026-11-29"
+    note: "Corrected: removed the unsupported statements that EDP is not a setting and has no on/off switch; the summary now says to check each agent's privacy statement and terms rather than that agents fall outside EDP; fuller web-search policy path; dropped an unmatched checklist item."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 83
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 2
-  hash: "bfcb18d148819ababe613210afa0637e"
+  claims: 93
+  confirmed: 93
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "9cfc721b7964e5e042833271e1f90262"
 ---
 
 ## What it is
 
-Enterprise data protection (EDP) is not a setting. It is Microsoft's label for the controls and commitments, under the Microsoft Products and Services Data Protection Addendum (DPA) and the Product Terms, that apply to customer data for users of Microsoft Copilot and Copilot Chat, with Microsoft acting as a data processor. In practice, prompts and responses are covered by the same contractual terms as email in Exchange and files in SharePoint.
+Enterprise data protection (EDP) is Microsoft's label for the controls and commitments, under the Microsoft Products and Services Data Protection Addendum (DPA) and the Product Terms, that apply to customer data for users of Microsoft Copilot and Copilot Chat, with Microsoft acting as a data processor. In practice, prompts and responses are covered by the same contractual terms as email in Exchange and files in SharePoint.
 
 ### What the commitment contains
 
@@ -161,14 +153,14 @@ Microsoft states that EDP is available in Copilot Chat at no extra cost. The Mic
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Copilot and Copilot Chat may send web search queries to Bing, outside EDP</strong><br><small>Group</small><br><small class="controls__note">Cloud Policy service; applies to users or groups; three options when enabled. Microsoft's TCM Graph preview supports this setting only in tenant-level policies and fails when it is set in a group-level policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Create › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/copilot/plan/manage-public-web-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot and Copilot Chat may send web search queries to Bing, outside EDP</strong><br><small>Group</small><br><small class="controls__note">Cloud Policy service; applies to users or groups; three options when enabled. Microsoft's TCM Graph preview supports this setting only in tenant-level policies and fails when it is set in a group-level policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Create › Start with the basics › Choose the scope › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/copilot/plan/manage-public-web-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether Anthropic models, which are outside the EU Data Boundary, are available to the tenant</strong><br><small>Tenant</small><br><small class="controls__note">AI Administrator or Global Administrator; off by default in the EU Data Boundary and the UK</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › AI providers operating as Microsoft subprocessors › Available subprocessors for your organization › Anthropic <a href="https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users or groups can use Anthropic models in Copilot</strong><br><small>Group</small><br><small class="controls__note">Enforced across Microsoft Copilot and Copilot Studio experiences</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › AI providers operating as Microsoft subprocessors › Choose who can access Anthropic models for Copilot and generative AI experiences <a href="https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether an agent, which may carry its own data terms, is blocked for the whole organisation</strong><br><small>Agent</small><br><small class="controls__note">Beta API; needs a Microsoft Agent 365 licence and CopilotPackages.ReadWrite.All. For SharePoint and Microsoft Foundry agents, blocking affects only availability in Copilot Chat.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-EDP itself has no on/off setting. These controls govern web queries outside the DPA, access to Anthropic models excluded from regional processing commitments, and access to agents. The **Allow web search in Copilot** policy is set in Cloud Policy service for Microsoft 365 and applies to both Microsoft Copilot and Copilot Chat. When it is enabled, admins choose one of three options, including disabling web search in Microsoft Copilot Work mode only. In GCC and DoD, web search stays off unless this policy is configured. Changing the Anthropic subprocessor setting requires the AI Administrator or Global Administrator role. User and group assignments for Anthropic apply across Microsoft Copilot and Copilot Studio. The Graph block call needs a Microsoft Agent 365 licence and the CopilotPackages.ReadWrite.All permission. It is a beta API. Retention and audit of Copilot interactions are covered on [retention](/concepts/retention/) and [auditing](/concepts/auditing/).
+These controls govern web queries outside the DPA, access to Anthropic models excluded from regional processing commitments, and access to agents. The **Allow web search in Copilot** policy is set in Cloud Policy service for Microsoft 365 and applies to both Microsoft Copilot and Copilot Chat. When it is enabled, admins choose one of three options, including disabling web search in Microsoft Copilot Work mode only. In GCC and DoD, web search stays off unless this policy is configured. Changing the Anthropic subprocessor setting requires the AI Administrator or Global Administrator role. User and group assignments for Anthropic apply across Microsoft Copilot and Copilot Studio. The Graph block call needs a Microsoft Agent 365 licence and the CopilotPackages.ReadWrite.All permission. It is a beta API. Retention and audit of Copilot interactions are covered on [retention](/concepts/retention/) and [auditing](/concepts/auditing/).
 
 ## What to check
 
@@ -176,7 +168,6 @@ EDP itself has no on/off setting. These controls govern web queries outside the 
 - Review the Allow web search in Copilot policy in Cloud Policy service, and decide which groups may send queries to Bing.
 - Check the AI providers operating as Microsoft subprocessors page, and record whether Anthropic is enabled and for whom.
 - Review the agents listed under Agents > All agents, read the terms of any third-party agent, and block those whose terms you have not accepted.
-- Review the retention and auditing concept pages for the controls available under your subscription plan.
 
 ## Open questions
 
@@ -184,12 +175,10 @@ EDP itself has no on/off setting. These controls govern web queries outside the 
 - Is there a Microsoft Graph or PowerShell way to set the Allow web search in Copilot policy for groups, or the Anthropic subprocessor setting? Microsoft documents tenant-level web-search configuration through the TCM Microsoft Graph beta preview using microsoft.copilot.allowwebsearch. It does not support this setting when configured in a group-level policy. No Graph or PowerShell operation for the Anthropic subprocessor setting is documented at the time of writing (November 2026).
 - How does an administrator see in audit records which Copilot interactions used Anthropic models or sent web queries?
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] What it is; Governance controls / absence: EDP is not a setting and has no on/off setting. | Found: Searched: Copilot EDP automatically enabled cannot turn off setting; enterprise data protection no configuration; enterprise data protection enabled by default. Read EDP, privacy-and-protections, copilot-overview and manage-windows-copilot; no explicit statement rules out a switch. | Fix: Remove 'Enterprise data protection (EDP) is not a setting.' and 'EDP itself has no on/off setting.' Keep the sourced definition of EDP as controls and commitments under the DPA and Product Terms.
-- [unsupported, blocker] summary / applicability: Agents with their own terms fall outside EDP. | Found: Searched: agents own terms enterprise data protection. Read enterprise-data-protection, copilot-overview and wordexcelppt-agents. Microsoft says to check each agent's terms; it does not establish that having an agent-specific terms statement itself excludes EDP. | Fix: Replace 'Web queries and agents with their own terms fall outside it' with 'Web queries fall outside it; check each agent's privacy statement and terms to determine how it handles organisational data'. This is the guidance at https://learn.microsoft.com/copilot/plan/enterprise-data-protection.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: The web-search policy is reached in Microsoft 365 Apps admin center through Customization > Policy Management > Create > Configure Settings > Allow web search in Copilot. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Configure Settings page, select the policies that you want to include in the policy configuration. | Fix: Use 'Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot'. The cited Cloud Policy source supplies the route, and https://learn.microsoft.com/copilot/plan/manage-public-web-access supplies the final policy label. The missing pre-check words are supported by the already-cited Cloud Policy page. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [contradicted, minor] What to check: final bullet; Governance controls table / consistency: Every control the checklist tells readers to review has a row in the controls table. | Found: Checklist: 'Review the retention and auditing concept pages for the controls available under your subscription plan.' The controls table contains only web search, Anthropic tenant access, Anthropic group access, and agent blocking. | Fix: Remove the final What to check bullet about reviewing retention and auditing controls. Keep the existing retention and auditing links in Governance controls; do not add control rows.
+- [supported, minor] Risks and limits: Anthropic; controls[1].note / default: Claude models are disabled by default for customers within the EU Data Boundary and in the UK. | Found: Customers within the EU Data Boundary and customers in the UK have Claude models disabled by default. | Fix: Report both Microsoft pages: 'The general Anthropic subprocessor page says Claude models are disabled by default within the EU Data Boundary and in the UK. However, Microsoft's apps-only guidance says the Anthropic subprocessor setting is enabled by default for EU, EFTA and UK tenants created after March 25, 2026, with All users for Microsoft 365 apps only selected. Check the tenant's actual setting.' Add https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps to sources and carry this qualification into controls[1].note. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [supported, minor] Risks and limits: Anthropic / applicability: The Excel agent needs Anthropic models enabled to function. | Found: These agents exclusively use Anthropic's AI models. This AI model must be enabled. These requirements are mandatory for Word, Excel, and PowerPoint Agents to function. | Fix: Add the missing Microsoft sources relied on for the agent dependency, agent processing exclusions, oversharing and Copilot Credit billing: https://learn.microsoft.com/copilot/manage/wordexcelppt-agents, https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing, and https://learn.microsoft.com/copilot/implement/copilot-capacity-packs. The separate default-disagreement finding also requires https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps. | Source: https://learn.microsoft.com/copilot/manage/wordexcelppt-agents
+- [supported, minor] controls[0].ui / admin-path: Web search is configured in Microsoft 365 Apps admin center through Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Start with the basics page | Fix: Add the omitted page heading to the front matter and rendered path: 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot'. The cited web-search page documents the final policy label, and the already-cited Cloud Policy overview documents the preceding route; the pre-check's missing words do not establish a wrong route. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

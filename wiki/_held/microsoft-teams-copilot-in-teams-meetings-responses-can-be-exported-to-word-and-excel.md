@@ -99,19 +99,9 @@ changes:
     note: "New briefing: export of Copilot meeting responses to Word and Excel, the copy restriction that gates it, and conflicting Purview guidance on label inheritance."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
-verification:
-  status: "held"
-  date: "2026-11-29"
-  version: 1
-  model: "gpt-6.1-sol"
-  engine: "copilot"
-  claims: 50
-  confirmed: 47
-  unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "2cb2cbd569e57693cab419f618575a75"
+  - date: "2026-11-29"
+    note: "Corrected the Copilot meeting-policy note (Off is a default organisers can change, not a block), narrowed the export-gate sentence in Why it matters, and removed an unbacked label or template step from the checklist."
+version: 2
 ---
 
 ## What's changing
@@ -126,7 +116,7 @@ The roadmap item is **Rolling out**, with a target of May CY2025, for General Av
 
 ## Why it matters
 
-Copilot's meeting answers summarise what people said, including in meetings where transcripts are tightly held. With this change a participant can turn one into a Word or Excel file, which can then be edited and shared like any other document; Microsoft has not documented where that file is saved. The roadmap item makes the meeting's copy and forward restriction the gate, so tenants that never use that restriction, or that let organisers ignore it, have no export barrier beyond the Copilot licence.
+Copilot's meeting answers summarise what people said, including in meetings where transcripts are tightly held. With this change a participant can turn one into a Word or Excel file, which can then be edited and shared like any other document; Microsoft has not documented where that file is saved. The roadmap item makes the meeting's copy and forward restriction the gate, so meetings where copying is allowed are not blocked from export by that restriction; users still need access to Copilot and a qualifying response.
 
 If nobody acts, the option reaches Copilot-licensed users as it rolls out; no admin switch specific to it is documented. The decision for service owners is whether sensitive meetings are already covered by a label or template that enforces the copy restriction, because the Teams admin policy alone cannot force organisers to use it.
 
@@ -167,7 +157,7 @@ If nobody acts, the option reaches Copilot-licensed users as it rolls out; no ad
 
 ### Before rollout
 - Check the **Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts** setting in each Teams meeting policy, so organisers of sensitive meetings keep the option to block copying and export.
-- Decide with the compliance team which meeting types need the restriction enforced, and set it in a Teams Premium sensitivity label or custom meeting template for those types.
+- Decide with the compliance team which meeting types need the restriction enforced.
 - Review the **Copilot** setting in Teams meeting policies for groups whose meetings should not use Copilot at all.
 - Confirm which users hold the add-on Microsoft Copilot licence, since they are the ones who see the option.
 
@@ -197,7 +187,7 @@ No setting specific to the export option is documented; it follows the meeting's
 
 - The Teams admin policy can allow or prevent organisers from using the copy restriction but, as Microsoft's page puts it, "can't enforce the use of the feature". To enforce it, use a sensitivity label with **Prevent copying and forwarding of meeting chat, live caption, and transcripts** ([Use sensitivity labels to protect calendar items, Teams meetings, and chat](https://learn.microsoft.com/purview/sensitivity-labels-meetings)) or a custom meeting template ([Create a custom meeting template](https://learn.microsoft.com/microsoftteams/create-custom-meeting-template)); both need Teams Premium.
 - Meetings with a sensitivity label that prevents copying chat content override the Teams admin policy.
-- The meeting policy **Copilot** setting sets the organiser's default; organisers can change it, so it is not a block on Copilot use. Licence assignment is what decides who can use Copilot in meetings.
+- Setting the meeting policy **Copilot** option to **Off** sets the organiser's default to **Off**, but organisers can change it; **Off** is therefore not an enforced block on Copilot use. Licence assignment is what decides who can use Copilot in meetings.
 
 ## Open questions
 
@@ -211,18 +201,4 @@ No setting specific to the export option is documented; it follows the meeting's
 risk: Medium. Copilot answers drawn from a meeting can leave the meeting as editable Word and Excel files; the roadmap ties export to the meeting's copy and forward restriction, which organisers set and admins can only enforce through labels or templates.
 cost: Low. Copilot in Teams meetings already needs the add-on Microsoft Copilot licence; Microsoft publishes no separate licence or meter for the export option, so the known cost is admin and communication time.
 impact: Medium. Copilot-licensed meeting participants on Teams desktop and Mac see the new option on qualifying responses; people without the licence and admins see nothing new.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: final bullet / applicability: The Copilot meeting-policy setting is generally a default that organisers can change. | Found: On with saved transcript required | EnabledWithTranscript | This is the default value. ... This option is enforced; organizers can't change this value. | Fix: Replace 'The meeting policy Copilot setting sets the organiser's default; organisers can change it, so it is not a block on Copilot use' with 'Setting the meeting policy Copilot option to Off sets the organiser's default to Off, but organisers can change it; Off is therefore not an enforced block on Copilot use.' Keep the controls[1] note unchanged. Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
-- [contradicted, blocker] Why it matters: first paragraph / applicability: Meetings without the copy restriction have no export barrier beyond the Copilot licence. | Found: Off | During and after the meeting | Licensed users can't interact with Copilot unless another participant with permission to transcribe turns on transcription for this meeting. | Fix: Replace 'so tenants that never use that restriction, or that let organisers ignore it, have no export barrier beyond the Copilot licence' with 'so meetings where copying is allowed are not blocked from export by that restriction; users still need access to Copilot and a qualifying response'. The Teams Copilot page also documents transcription-dependent availability and end-to-end-encryption exclusion: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; What's changing / record: Copilot meeting responses offer an 'edit in' export option for Word or Excel. | Found: Now, certain responses from Copilot in Teams meetings will have an option to ‘edit in’ Word or Excel. | Fix: Keep 'edit in' when quoting the roadmap, but describe the current buttons as 'Open in Word' and 'Open in Excel', as documented at https://support.microsoft.com/office/get-started-with-copilot-in-microsoft-teams-meetings-0bf9dd3c-96f7-44e2-8bb8-790bedf066b1. Add that page to sources.
-- [supported, minor] Why it matters; Cost and licensing; Governance controls; rationale: risk / applicability: A meeting template or sensitivity label can require organisers to prevent copying or forwarding. | Found: You can require organizers to prevent copying or forwarding of chat messages, live captions, and transcripts with a meeting template or sensitivity label. | Fix: Qualify the label-enforcement statement with: 'Configured label meeting options cannot be enforced for participants or organisers using Teams clients that do not meet Microsoft's client requirements.' Cite https://learn.microsoft.com/purview/sensitivity-labels-meetings#requirements. | Source: https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings
-- [supported, minor] front matter: licensing; Cost and licensing; Scope; controls[2].note; rationale: cost and impact / licensing: The export option is included within Copilot in Teams meetings, whose admin page requires an add-on Microsoft Copilot licence for intended users. | Found: Prerequisites: An add-on Microsoft Copilot license for intended users. | Fix: Keep model 'included' and the cited Teams prerequisite. Add to Cost and licensing: 'The general Microsoft Copilot overview also lists Teams meeting summarisation, transcription and action items under Microsoft 365 Copilot (Basic), described as access without the Copilot add-on; it does not specifically establish entitlement to this export option.' Cite https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps. Qualify exclusive statements about licence holders as the requirement stated by the Teams meetings admin page. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
-- [supported, minor] What's changing: first paragraph / absence: Microsoft Learn does not describe this export option, so the briefing attributes its behaviour to the roadmap. | Found: Searched: Teams edit in Word; Teams 1300 Copilot; Copilot Teams meetings edit in Word Excel export responses 1300 saved OneDrive. Read Teams admin pages and search excerpts; no Learn feature description found. Microsoft Support does describe Open in Word and Open in Excel. | Fix: Replace 'Microsoft Learn does not describe this option yet, so what follows about its behaviour is the roadmap item's description' with 'Microsoft Support documents Open in Word for responses over 1,300 characters and Open in Excel for table-formatted responses; the roadmap additionally says exports inherit the meeting label.' Cite https://support.microsoft.com/office/get-started-with-copilot-in-microsoft-teams-meetings-0bf9dd3c-96f7-44e2-8bb8-790bedf066b1.
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: The exported Word or Excel content can be edited and shared for collaboration. | Found: Edit Copilot's responses in Word or Excel. Copilot in Teams for meetings can help your team get started on important documents that can be exported to Word or Excel for further collaboration. | Fix: Add https://support.microsoft.com/office/get-started-with-copilot-in-microsoft-teams-meetings-0bf9dd3c-96f7-44e2-8bb8-790bedf066b1 to sources; it documents editing and collaboration for this export. | Source: https://support.microsoft.com/office/get-started-with-copilot-in-microsoft-teams-meetings-0bf9dd3c-96f7-44e2-8bb8-790bedf066b1
-- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: The checklist tells readers to enforce the copy restriction with a sensitivity label or custom meeting template, but neither enforcement control has a corresponding row. | Found: set it in a Teams Premium sensitivity label or custom meeting template for those types. The table instead lists organiser permission, Copilot policy, licence assignment and an absent export switch. | Fix: The 'Decide with the compliance team' checklist step names label or template enforcement without a corresponding controls-table row. Remove 'and set it in a Teams Premium sensitivity label or custom meeting template for those types' from that checklist step; retain the verified enforcement explanation under Governance controls.
 -->

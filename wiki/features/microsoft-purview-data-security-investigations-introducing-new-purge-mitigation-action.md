@@ -46,11 +46,11 @@ sources:
   - title: "Microsoft 365 Roadmap item 542930"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=542930"
     kind: "roadmap"
+  - title: "Search the audit log"
+    url: "https://learn.microsoft.com/purview/audit-search"
+    kind: "learn"
   - title: "Who can create and run purge queries in Data Security Investigations (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember"
-    kind: "learn"
-  - title: "Searching audit records of DSI purge jobs (Microsoft Purview portal)"
-    url: "https://learn.microsoft.com/purview/audit-search"
     kind: "learn"
   - title: "Searching audit records of DSI purge jobs (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog"
@@ -114,19 +114,23 @@ changes:
     note: "Corrected: removed the unsupported claim that soft purge came under a separate roadmap item, reworded the impact rationale to cover every role group that can purge, completed the purge-method path, dropped three checklist steps that had no control row, and added two source pages."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-29"
+    note: "Corrected: the audit-log search statement now names the Audit Logs or View-Only Audit Logs roles it requires, and Why it matters notes that the mitigation actions page names the DSI Admin or Investigator role groups as required to purge."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 65
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "00c86a4cd8a7fe958d558f1993248247"
+  contradicted: 0
+  attempts: 0
+  hash: "39ae2d6ebec01e976a86634b8fa842fe"
 ---
 
 ## What's changing
@@ -141,7 +145,7 @@ The roadmap item is **Launched**, with a preview date of January CY2026 and a ge
 
 ## Why it matters
 
-With purge, DSI can delete the Exchange mailbox items and Teams messages an investigation finds, not only analyse them. The safeguards are the role groups that grant purge, the holds and retention policies that keep purged items recoverable, and the audit record of each purge job. A tenant that has not reviewed who sits in the Compliance Administrator and Organization Management role groups has granted purge to them already, because both include the Data Security Investigation Admin role.
+With purge, DSI can delete the Exchange mailbox items and Teams messages an investigation finds, not only analyse them. The safeguards are the role groups that grant purge, the holds and retention policies that keep purged items recoverable, and the audit record of each purge job. A tenant that has not reviewed who sits in the Compliance Administrator and Organization Management role groups has granted purge to them already, because both include the Data Security Investigation Admin role. The permissions page grants these groups administrative access without a dedicated DSI-group assignment; the mitigation actions page instead names the Data Security Investigation Admin or Investigator role groups as required to purge.
 
 Nothing is deleted until someone runs a purge query, so leaving the feature alone changes nothing in the tenant. The risk is a well-meaning hard purge: Microsoft warns that a saved purge query run later can match substantially more items than its estimate, and hard purge cannot be reversed where no hold applies.
 
@@ -159,7 +163,7 @@ Nothing is deleted until someone runs a purge query, so leaving the feature alon
 - Litigation holds, eDiscovery holds and retention policies preserve purged items in the Recoverable Items folder until the hold is removed or the retention period expires. Content not covered by any of them has no recovery path after a hard purge.
 
 **Change & support**
-- Users may report missing email or chat messages after an investigation. Each purge job is recorded in the audit log as DSIPurgeStarted, which helpdesk and compliance staff can search.
+- Users may report missing email or chat messages after an investigation. Each purge job is recorded in the audit log as DSIPurgeStarted, which helpdesk and compliance staff assigned Audit Logs or View-Only Audit Logs in the Microsoft Purview portal can search; audit cmdlets require those roles in the Exchange admin center.
 
 ## Cost and licensing
 
@@ -222,12 +226,4 @@ The choice between soft and hard purge is made by the investigator on each run, 
 risk: Medium. Hard purge permanently deletes Exchange mailbox items and Teams messages with no recovery path, and the right to run it comes with the Compliance Administrator and Organization Management role groups as well as the dedicated investigator groups. Holds and retention policies still preserve items.
 cost: Variable. Purge processing is charged on the pay-as-you-go Data Security Investigations compute unit, billed through the Azure subscription linked to Data Security Investigations.
 impact: Low. Users with purge permissions run purges; mailbox owners and chat members may notice when their items are removed.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support / role: Helpdesk and compliance staff can search purge audit records without a stated audit-role qualification. | Found: You must be assigned the *Audit Logs* or *View-Only Audit Logs* roles in the Microsoft Purview portal to search the audit log. ... To access audit cmdlets, you must be assigned the *Audit Logs* or *View-Only Audit Logs* roles in the Exchange admin center. | Fix: Replace 'which helpdesk and compliance staff can search' with 'which helpdesk and compliance staff assigned Audit Logs or View-Only Audit Logs in the Microsoft Purview portal can search; audit cmdlets require those roles in the Exchange admin center', as stated at https://learn.microsoft.com/purview/audit-search. | Source: https://learn.microsoft.com/purview/audit-search
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Why it matters; Scope; rationale: risk / role: Compliance Administrator and Organization Management include the DSI Admin role and therefore grant administrative access without a dedicated DSI-group assignment. | Found: | Compliance Administrator | Data Security Investigation Admin | Full administrative access | ... Members of these role groups have Data Security Investigations access without needing explicit assignment to a Data Security Investigations-specific role group. | Fix: After the statement about these groups granting purge access, add: 'The permissions page grants these groups administrative access without a dedicated DSI-group assignment; the mitigation actions page instead names the Data Security Investigation Admin or Investigator role groups as required to purge.' Both pages are already cited. | Source: https://learn.microsoft.com/purview/data-security-investigations-permissions
 -->

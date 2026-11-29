@@ -46,6 +46,9 @@ sources:
   - title: "Help dynamically mitigate risks with Adaptive Protection"
     url: "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection"
     kind: "learn"
+  - title: "Add or update a user's profile information and settings in the Microsoft Entra admin center"
+    url: "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 409965"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=409965"
     kind: "roadmap"
@@ -65,10 +68,10 @@ controls:
     scope: "other"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Insider Risk Management > Policies > Create policy > Policy template > policy category > template > Users and groups > Include specific users and groups > Add or edit adaptive scopes"
+      path: "Insider Risk Management > Policies > Create policy > Policy template > policy category > template > Name and description > Admin units (where present) > Users and groups > Include specific users and groups > Add or edit adaptive scopes"
       docs: "https://learn.microsoft.com/purview/insider-risk-management-configure"
     api: null
-    note: "Name and description, and Admin units where they exist, come before Users and groups. Insider Risk Management or Insider Risk Management Admins role group."
+    note: "Insider Risk Management or Insider Risk Management Admins role group."
   - governs: "Which users an adaptive scope contains (its attribute query)"
     scope: "tenant"
     ui:
@@ -79,12 +82,12 @@ controls:
       kind: "powershell"
       call: "New-AdaptiveScope -Name \"<scope name>\" -LocationType User -RawQuery \"<OPATH filter>\""
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-adaptivescope"
-    note: "Needs a role group with the Scope Manager role. The query is built in the scope wizard; a scope can be reused by other compliance policies."
+    note: "Needs the Scope Manager role. Assign an administrative unit or keep Full directory, select Users as the scope type, then select attributes and enter their values to build the query. Reusable by other compliance policies."
   - governs: "Review of an adaptive scope's current and removed members"
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Settings > Roles and scopes > Adaptive scopes > scope > Scope details"
+      path: "Settings > Roles and scopes > Adaptive scopes > scope > Details > Scope details"
       docs: "https://learn.microsoft.com/purview/purview-adaptive-scopes"
     api:
       kind: "powershell"
@@ -106,10 +109,10 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Insider Risk Management > Insider risk audit log"
+      path: "Insider Risk Management > tab > Insider risk audit log"
       docs: "https://learn.microsoft.com/purview/insider-risk-management-audit-log"
     api: null
-    note: "Kept for 180 days; separate from the Microsoft 365 audit log. Insider Risk Management or Insider Risk Management Auditors role group to view and export."
+    note: "Link at the top right of any IRM tab. Kept for 180 days; separate from the Microsoft 365 audit log. Insider Risk Management or Insider Risk Management Auditors role group to view and export."
 confidence: "high"
 created: "2026-11-29"
 updated: "2026-11-29"
@@ -119,19 +122,23 @@ changes:
     note: "New briefing: adaptive scopes as a way to choose which users an Insider Risk Management policy covers, with the scope, membership, role and audit controls."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 60 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected the open question on when scoring stops for removed users, removed an unsupported 'no new data is read' claim, completed three admin paths and narrowed the attribute-editing point to the directory source of authority."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 56
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "3f51d47a97219d3f0f0e0b8aa7593445"
+  claims: 71
+  confirmed: 71
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "725d3a4e9f752567d5ccf5ed0be44fc6"
 ---
 
 ## What's changing
@@ -151,10 +158,10 @@ If nobody acts, nothing is applied: an adaptive scope reaches an IRM policy only
 ## Risk assessment
 
 **Data exposure**
-- No new data is read: the scope decides which users' activity an existing policy scores. A wrong query can bring people outside an agreed population into monitoring; check the scope's membership under **Scope details** before attaching it.
+- The scope decides which users' activity an existing policy scores. A wrong query can bring people outside an agreed population into monitoring; check the scope's membership under **Scope details** before attaching it.
 
 **Security & identity**
-- Membership follows Entra ID attributes such as **Department** and **Country or region**, so whoever can edit those attributes indirectly changes who a policy covers. That editing right is governed in Microsoft Entra, not in Purview.
+- Membership follows Entra ID attributes such as **Department** and **Country or region**, so whoever can edit those attributes indirectly changes who a policy covers. Manage attribute-editing permissions at the directory source of authority, not in Purview ([Add or update a user's profile information and settings in the Microsoft Entra admin center](https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info)).
 - Creating a scope needs the **Scope Manager** role. The built-in role groups the adaptive scopes page lists as holding it do not include the IRM role groups, so IRM policy owners may depend on another team to create scopes.
 
 **Autonomy & actions**
@@ -190,7 +197,6 @@ If nobody acts, nothing is applied: an adaptive scope reaches an IRM policy only
 ### At rollout
 - Create the scope under **Settings > Roles and scopes > Adaptive scopes**, then allow up to five days for it to populate before attaching it.
 - Compare **Scope details** or `Get-AdaptiveScopeMembers` output with the expected population before selecting the scope on the policy's **Users and groups** page.
-- Keep **Include all users and groups** on any policy where you rely on real-time analytics (preview) for threshold tuning.
 
 ### After rollout
 - Review each scope's **Removed** members after reorganisations or HR data changes, to see who has left a policy's population.
@@ -203,11 +209,11 @@ If nobody acts, nothing is applied: an adaptive scope reaches an IRM policy only
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users an Insider Risk Management policy covers through adaptive scopes</strong><br><small class="controls__note">Name and description, and Admin units where they exist, come before Users and groups. Insider Risk Management or Insider Risk Management Admins role group.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Policies › Create policy › Policy template › policy category › template › Users and groups › Include specific users and groups › Add or edit adaptive scopes <a href="https://learn.microsoft.com/purview/insider-risk-management-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users an adaptive scope contains (its attribute query)</strong><br><small>Tenant</small><br><small class="controls__note">Needs a role group with the Scope Manager role. The query is built in the scope wizard; a scope can be reused by other compliance policies.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and scopes › Adaptive scopes › + Create scope <a href="https://learn.microsoft.com/purview/purview-adaptive-scopes" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-AdaptiveScope -Name &quot;&lt;scope name&gt;&quot; -LocationType User -RawQuery &quot;&lt;OPATH filter&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-adaptivescope" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Review of an adaptive scope's current and removed members</strong><br><small>Tenant</small><br><small class="controls__note">Member details can take up to five days to reflect added or removed members. Use -State Removed for former members.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and scopes › Adaptive scopes › scope › Scope details <a href="https://learn.microsoft.com/purview/purview-adaptive-scopes" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Get-AdaptiveScopeMembers -Identity &quot;&lt;scope name&gt;&quot; -State Added</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/get-adaptivescopemembers" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users an Insider Risk Management policy covers through adaptive scopes</strong><br><small class="controls__note">Insider Risk Management or Insider Risk Management Admins role group.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Policies › Create policy › Policy template › policy category › template › Name and description › Admin units (where present) › Users and groups › Include specific users and groups › Add or edit adaptive scopes <a href="https://learn.microsoft.com/purview/insider-risk-management-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users an adaptive scope contains (its attribute query)</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Scope Manager role. Assign an administrative unit or keep Full directory, select Users as the scope type, then select attributes and enter their values to build the query. Reusable by other compliance policies.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and scopes › Adaptive scopes › + Create scope <a href="https://learn.microsoft.com/purview/purview-adaptive-scopes" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-AdaptiveScope -Name &quot;&lt;scope name&gt;&quot; -LocationType User -RawQuery &quot;&lt;OPATH filter&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-adaptivescope" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Review of an adaptive scope's current and removed members</strong><br><small>Tenant</small><br><small class="controls__note">Member details can take up to five days to reflect added or removed members. Use -State Removed for former members.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and scopes › Adaptive scopes › scope › Details › Scope details <a href="https://learn.microsoft.com/purview/purview-adaptive-scopes" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Get-AdaptiveScopeMembers -Identity &quot;&lt;scope name&gt;&quot; -State Added</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/get-adaptivescopemembers" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who can configure Insider Risk Management policies and settings</strong><br><small>Tenant</small><br><small class="controls__note">The Insider Risk Management Admins role group can also configure policies and settings. Permissions can take up to 30 minutes to apply.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and groups › Roles groups › Insider Risk Management › Edit › Choose users <a href="https://learn.microsoft.com/purview/insider-risk-management-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;Insider Risk Management&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Record of who created or edited Insider Risk Management policies</strong><br><small>Tenant</small><br><small class="controls__note">Kept for 180 days; separate from the Microsoft 365 audit log. Insider Risk Management or Insider Risk Management Auditors role group to view and export.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Insider risk audit log <a href="https://learn.microsoft.com/purview/insider-risk-management-audit-log" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Record of who created or edited Insider Risk Management policies</strong><br><small>Tenant</small><br><small class="controls__note">Link at the top right of any IRM tab. Kept for 180 days; separate from the Microsoft 365 audit log. Insider Risk Management or Insider Risk Management Auditors role group to view and export.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › tab › Insider risk audit log <a href="https://learn.microsoft.com/purview/insider-risk-management-audit-log" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -219,27 +225,18 @@ If nobody acts, nothing is applied: an adaptive scope reaches an IRM policy only
 ## Open questions
 
 - Which adaptive scope types does an IRM policy accept: **Users** only, or **Microsoft 365 Groups** as well? Watch [Get started with Insider Risk Management](https://learn.microsoft.com/purview/insider-risk-management-configure).
-- When a user stops matching an adaptive scope, does IRM stop scoring them at once, or at the end of their activation window as it does for users removed from an included security group?
+- When a user stops matching an adaptive scope, when does IRM stop scoring and alerting for them? For removal from an included security group, Microsoft says scoring and alerting stop once the service processes the removal, while activity monitoring continues for the remainder of the existing activation window ([Get started with Insider Risk Management](https://learn.microsoft.com/purview/insider-risk-management-configure)).
 - Is IRM, and so this option, available in GCC, GCC High and DoD, given that the roadmap lists them and the Adaptive Protection page says it isn't available for US Government cloud programs?
 - Does widening a policy through an adaptive scope change pay-as-you-go usage where pay-as-you-go indicators are turned on? Check the **Usage center** after attaching a scope.
 
 <!-- rationale
 risk: Low. The option applies only when an administrator selects an adaptive scope in a policy; the exposure is a badly written attribute query silently widening or narrowing who is monitored.
 cost: Low. It is an option inside Insider Risk Management, which the Purview service description lists as included in Microsoft 365 E5/A5/G5 and related plans; the cost shown is admin time to write and check queries.
-impact: Low. Compliance and insider risk administrators notice it; monitored users see no change in their own tools.
+impact: Low. Compliance and insider risk administrators notice it.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: No new data is read when adaptive scopes are used. | Found: Searched: 'Insider Risk Management adaptive scopes data read'. Read IRM configure, adaptive scopes and privacy pages and returned excerpts. They describe directory queries and policy targeting but do not state that no new data is read. | Fix: Remove 'No new data is read:' and retain 'The scope decides which users' activity an existing policy scores.'
-- [contradicted, blocker] Open questions: when a user stops matching / behaviour: IRM continues scoring users removed from an included security group until the end of their activation window. | Found: Once the service determines that the user is no longer included in the policy, scoring and alerting stop for that policy. Activity monitoring continues for the remainder of the user's existing activation window. | Fix: Replace the question with 'When a user stops matching an adaptive scope, when does IRM stop scoring and alerting for them? For removal from an included security group, Microsoft says scoring and alerting stop once the service processes the removal, while activity monitoring continues for the remainder of the existing activation window.' Cite https://learn.microsoft.com/purview/insider-risk-management-configure. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Purview route is Insider Risk Management > Policies > Create policy > Policy template > policy category > template > Users and groups > Include specific users and groups > Add or edit adaptive scopes. | Found: On the Policy template page, choose a policy category and then select the template for the new policy. ... On the Users and groups page ... Select Add or edit adaptive scopes to apply an adaptive scope to the policy. | Fix: Include the intervening wizard pages already mentioned in the note: 'Insider Risk Management > Policies > Create policy > Policy template > policy category > template > Name and description > Admin units (where present) > Users and groups > Include specific users and groups > Add or edit adaptive scopes'. The omitted pages are pass-through/name-entry or target-selection steps, not wrong navigation. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
-- [supported, minor] Risk assessment: Security & identity / applicability: The right to edit directory attributes is managed outside Purview through the directory, so editors can indirectly affect scope membership. | Found: Sign in to the Microsoft Entra admin center ... as at least a User Administrator. ... Job information: Add any job-related information, such as the user's job title, department, or manager. | Fix: Cite https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info for the directory attribute-management statement. Narrow its wording to 'Manage attribute-editing permissions at the directory source of authority, not in Purview'; the same page requires Windows Server Active Directory for synchronized identity, contact and job information. | Source: https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info
-- [supported, minor] controls[1].ui; Governance guidance: At rollout; Governance controls table / admin-path: The Purview route for creating the scope is Settings > Roles and scopes > Adaptive scopes > + Create scope. | Found: Sign in to the Microsoft Purview portal > Settings > Roles and scopes > Adaptive scopes. On the Adaptive scopes page, select + Create scope. | Fix: Keep the documented route and extend its note with the remaining documented wizard choices: 'Assign an administrative unit or keep Full directory, select Users as the scope type, then select attributes and enter their values to build the query.' The current route reaches the correct wizard but stops before the attribute-query control. | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
-- [supported, minor] controls[2].ui; Risk assessment: Data exposure; Governance controls table / admin-path: Scope membership is reached through Settings > Roles and scopes > Adaptive scopes > scope > Scope details. | Found: Select Settings > Roles and scopes > Adaptive scopes. Select an existing adaptive scope from the list. From the Details flyout pane, select Scope details. | Fix: Use 'Settings > Roles and scopes > Adaptive scopes > scope > Details > Scope details'. Details is an omitted flyout heading, not a missing navigation choice. | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
-- [supported, minor] controls[4].ui; Governance controls table / admin-path: The audit log is reached in the Purview portal through Insider Risk Management > Insider risk audit log. | Found: go to the Insider risk audit log link in the top-right area of any Insider Risk Management tab. | Fix: Use 'Insider Risk Management > tab > Insider risk audit log' and note that the link is at the top right of any IRM tab. Selecting a tab is an omitted item-selection step, not a wrong route. | Source: https://learn.microsoft.com/purview/insider-risk-management-audit-log
-- [unsupported, minor] rationale: impact / behaviour: Monitored users see no change in their own tools. | Found: Searched: 'Insider Risk Management monitored users experience tools notifications adaptive scopes'. Read configure and privacy pages and returned Adaptive Protection excerpts; none states that adaptive-scope monitoring leaves monitored users' tools unchanged. | Fix: Remove '; monitored users see no change in their own tools' from the impact rationale. Retain the low impact rating as the wiki's judgement about who notices the administrative option.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist instructs administrators to keep Include all users and groups, but the controls table omits that choice. | Found: Checklist: 'Keep Include all users and groups on any policy where you rely on real-time analytics (preview) for threshold tuning.' The table has only the adaptive-scope targeting route, not this all-users choice. | Fix: The 'Keep Include all users and groups' checklist step has no corresponding controls-table row. Remove that checklist bullet; retain the already documented limitation in Risk assessment rather than adding a new row.
+- [supported, minor] controls[1].ui; Governance guidance: At rollout; Governance controls table / admin-path: Settings > Roles and scopes > Adaptive scopes > + Create scope reaches scope creation in the Microsoft Purview portal. | Found: Sign in to the Microsoft Purview portal > Settings > Roles and scopes > Adaptive scopes. ... select + Create scope. ... Select the type of scope, and then select the attributes or properties you want to use to build the dynamic membership. | Fix: The route reaches the correct scope page but stops before query configuration. Extend controls[1].ui.path to 'Settings > Roles and scopes > Adaptive scopes > + Create scope > administrative unit or Full directory > Users > attributes'; retain the note about entering attribute values. In the At rollout bullet, append '> + Create scope' to its shorter route. See https://learn.microsoft.com/purview/purview-adaptive-scopes. | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
 -->

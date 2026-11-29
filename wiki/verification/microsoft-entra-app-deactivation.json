@@ -1,0 +1,870 @@
+{
+  "slug": "microsoft-entra-app-deactivation",
+  "roadmapId": 545894,
+  "title": "Microsoft Entra: deactivate an app registration to stop new tokens without deleting it",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "1 blocking finding (claim 7)"
+    ]
+  },
+  "counts": {
+    "claims": 63,
+    "confirmed": 59,
+    "unconfirmed": 2,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 1,
+    "minor": 3
+  },
+  "summary": "Hold: Microsoft documents how an administrator or owner deactivates an app, but does not state the rollout default claimed by this briefing. The controls and token-lifetime warning are supported; the beta API needs its production-use warning, and the claim that deactivation reads or moves no data should be narrowed.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The arrival default is user-opt-in, and nothing is deactivated until someone chooses to.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"app registration\" \"deactivation\" \"default\" \"isDisabled\"; Entra app deactivation tenant wide switch restrict owners disablement update enabled default. Read Deactivate an app registration and beta Update application: they describe manual changes, not the rollout default.",
+      "severity": "blocker",
+      "fix": "Set defaultState to unknown. Replace 'No source says existing apps change on arrival; nothing is deactivated until someone chooses to.' with 'Microsoft has not stated what happens on arrival; no source says existing apps change on arrival.' Do not infer a rollout default from the manual Deactivate procedure."
+    },
+    {
+      "n": 8,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published an entitlement specific to app registration deactivation, so its licensing model is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Entra app registration deactivation isDisabled licensing price meter Free P1. Opened Deactivate an app registration and Microsoft Entra licensing; neither states which licence covers deactivation. Published custom-role licensing is separate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[0].ui; What's changing; rendered controls table",
+      "type": "admin-path",
+      "claim": "The deactivation control is in Microsoft Entra admin center at App registrations > app > Deactivate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Browse to App registrations. Locate the app that needs deactivating from your list of registered apps. Once you have identified the app to deactivate, select the Deactivate button on its app registration page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[0].api; Scope; Governance controls; rendered controls table",
+      "type": "command",
+      "claim": "PATCH /beta/applications/{applicationObjectId} updates isDisabled to deactivate the application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/application-update?view=graph-rest-beta",
+      "quote": "PATCH /applications/{applicationObjectId}\nisDisabled | Boolean | Specifies whether the service principal of the app in a tenant or across tenants for multi-tenant apps can obtain new access tokens or access protected resources.",
+      "severity": "minor",
+      "fix": "Keep the call and isDisabled note. Add to the note: 'Microsoft Graph beta APIs are subject to change; use in production applications is not supported.' This warning appears at https://learn.microsoft.com/graph/api/application-update?view=graph-rest-beta."
+    },
+    {
+      "n": 11,
+      "where": "controls[1].ui; Governance guidance: At rollout; rendered controls table",
+      "type": "admin-path",
+      "claim": "Tenant-local sign-in is controlled at Entra ID > Enterprise apps > All applications > application > Properties > Enabled for users to sign-in? in Microsoft Entra admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal",
+      "quote": "Browse to Entra ID > Enterprise apps > All applications. Search for the application you want to disable a user from signing in, and select the application. Select Properties. Select No for Enabled for users to sign-in?.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[1].api; rendered controls table",
+      "type": "command",
+      "claim": "Microsoft Graph PowerShell can disable tenant-local sign-in using Update-MgServicePrincipal -ServicePrincipalId <id> -AccountEnabled:$false.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal",
+      "quote": "Disable user sign-in using Microsoft Graph PowerShell\nUpdate-MgServicePrincipal -ServicePrincipalId $servicePrincipal.Id -AccountEnabled:$false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[2].ui; Governance guidance: After rollout; rendered controls table",
+      "type": "admin-path",
+      "claim": "The tenant's deactivated apps are listed at App registrations > Deactivated applications in Microsoft Entra admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "View deactivated applications\nSign in to the Microsoft Entra admin center. Browse to App registrations. Select the Deactivated applications tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[2].api; controls[2].note; rendered controls table",
+      "type": "command",
+      "claim": "GET /beta/applications is the read-only list operation, with $filter=isDisabled eq true to list deactivated applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "List all deactivated applications\nGET https://graph.microsoft.com/beta/applications?$filter=isDisabled eq true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[3].ui; rendered controls table",
+      "type": "admin-path",
+      "claim": "Deactivation audit details are at Monitoring & health > Audit logs > Update application > Modified Properties in Microsoft Entra admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "In the Microsoft Entra admin center, you can find these events under Monitoring & health > Audit logs. When you select an Update application event, navigate to the Modified Properties tab in the Audit Log Details pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[3].api; rendered controls table",
+      "type": "command",
+      "claim": "GET /v1.0/auditLogs/directoryAudits lists Microsoft Entra directory audit events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/directoryaudit-list?view=graph-rest-1.0",
+      "quote": "Get a list of directoryAudit objects representing the audit logs generated by Microsoft Entra ID.\nGET https://graph.microsoft.com/v1.0/auditLogs/directoryAudits",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "title; summary; What's changing; Risk assessment; controls[0].governs",
+      "type": "behaviour",
+      "claim": "Deactivating an application immediately stops it receiving new access tokens.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "When you deactivate an application, it immediately stops receiving new access tokens, but existing tokens remain valid until they expire.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment; rationale: impact",
+      "type": "behaviour",
+      "claim": "Users cannot sign in to a deactivated application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "The application remains visible in your tenant's enterprise applications list, but users can't sign in and no new tokens are issued.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "title; What's changing",
+      "type": "behaviour",
+      "claim": "Deactivation does not delete the application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Deactivating an app registration provides a reversible way to prevent the application from accessing protected resources without permanently removing it from your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Deactivation preserves application metadata.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Unlike permanently deleting an application, deactivation preserves all application metadata, permissions, and configuration settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Deactivation preserves application permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Unlike permanently deleting an application, deactivation preserves all application metadata, permissions, and configuration settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Deactivation preserves configuration, including the settings and certificates available for investigation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "deactivation preserves all application metadata, permissions, and configuration settings\nWhen handling deactivated applications, conduct a thorough investigation by examining the application's configuration, including API permissions, authentication settings, certificates, and sign-in logs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "Deactivation is reversible and the application can be reactivated later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "deactivation preserves all application metadata, permissions, and configuration settings, making it easy to reactivate the application if needed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Existing access tokens remain valid until their configured lifetime expires.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Existing access tokens remain valid until their configured lifetime expires",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Scope; controls[0].governs",
+      "type": "applicability",
+      "claim": "App registration deactivation applies globally across all tenants using the app and its service principals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "| Deactivate | Blocked | Yes | Yes | Global (all tenants) |\nThe Deactivate operation applies to the app registration (application object), and its deactivated state is reflected on the enterprise application (service principal object).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; controls[1].note; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Disabling sign-in through accountEnabled affects only the service principal in a single tenant, not global app registration deactivation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal",
+      "quote": "The steps in this article disable user sign-in for a single tenant by setting the service principal's accountEnabled property to false.\nIf you need to disable an application across all tenants, see Deactivate an app registration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A deactivated app stays visible in Enterprise applications in tenants that have an instance of it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "It will still be visible in the Enterprise applications list for tenants that have an instance of it, but users won't be able to sign in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Risk assessment; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "A sign-in attempt to a deactivated app produces an error indicating that its owner disabled it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "When users attempt to sign in to a deactivated application, they receive an error message indicating the application has been disabled by its owner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The disabled-by-owner error differs from invalid-credentials and access-denied errors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "This is different from other error messages like invalid credentials or access denied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Scope; controls[0].note",
+      "type": "applicability",
+      "claim": "Reactivation is performed on the app registration in its home tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Reactivate the app registration in its home tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Deactivation sets isDisabled on the application object rather than accountEnabled on a service principal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "The Deactivate operation applies to the app registration (application object)\nisDisabled (deactivate) property is set on apps that have been disabled globally by the app owner or administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; controls[0].note",
+      "type": "behaviour",
+      "claim": "Confirming Deactivate sets isDisabled to true immediately, and Graph can make the same change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Deactivation takes place immediately and the isDisabled property for this application is set to true.\nPATCH https://graph.microsoft.com/beta/applications/{applicationObjectId}\n{\n    \"isDisabled\": true\n}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant-wide switch for this capability or separate tenant setting to restrict owners from using it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Entra app deactivation tenant wide switch restrict owners disablement update enabled default reads moves data. Opened Deactivate an app registration, Disable user sign-in, and beta Update application; results document owner removal, not a capability-wide switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Learn's comparison table marks deletion as not preserving configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "| Action | Token issuance | Configuration preserved | Reversible | Scope |\n| Delete | Blocked | No (30-day recycle bin) | Yes (30 days) | Global |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Learn's deletion comparison describes a 30-day recycle bin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "| Delete | Blocked | No (30-day recycle bin) | Yes (30 days) | Global |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "summary; Why it matters; Risk assessment; Scope; Governance guidance; rationale: risk",
+      "type": "role",
+      "claim": "An app owner or administrator can deactivate the app, including a multi-tenant app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "isDisabled (deactivate) property is set on apps that have been disabled globally by the app owner or administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters; Risk assessment; rationale: risk",
+      "type": "role",
+      "claim": "Remaining owners can reactivate a deactivated app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "To prevent others from reactivating the app, remove all other owners.\nBefore deactivating the application, remove all owners from the application. This ensures only users with at least the Cloud Application Administrator role or a custom role",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The Deactivate app registration pane shows assigned owners for review and removal before deactivation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "If the app has assigned owners, this information appears in the Deactivate app registration pane. Before deactivating, review the list of owners and decide whether to remove any of them. To prevent others from reactivating the app, remove all other owners.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity; Governance guidance: At rollout",
+      "type": "role",
+      "claim": "Removing all owners leaves reactivation to users with at least Cloud Application Administrator or a custom role with the disablement action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Before deactivating the application, remove all owners from the application. This ensures only users with at least the Cloud Application Administrator role or a custom role with the microsoft.directory/applications/disablement/update action can reactivate the application.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Existing access-token expiry or invalidation depends on default expiration time and token lifetime policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Expiration or invalidation of an access token depends on various factors such as default expiration time and token lifetime policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Deactivation reads or moves no data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"deactivation\" \"reads\" \"data\" Microsoft Entra. Read Deactivate an app registration and beta Update application. They state preservation and blocked new token requests, not that the operation reads or moves no data.",
+      "severity": "major",
+      "fix": "Remove 'No change: deactivation reads or moves no data.' Retain the following sentence about reducing exposure by stopping new tokens."
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "An enterprise app's Activation status can read Deactivated for tenant-local sign-in disablement, so it does not identify the cause alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Separately, disabling sign-in on the tenant-local service principal (accountEnabled=false) is sufficient for its Activation status to show Deactivated, even when the app registration isn't deactivated. The label alone doesn't identify the cause.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The deactivation Learn page's prerequisites list Entra roles and Graph permissions but no licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "One of the following Microsoft Entra roles:\nCloud Application Administrator\nApplication Administrator\nOR a custom role with the following action:\nmicrosoft.directory/applications/disablement/update\nThe following API permissions if using Microsoft Graph:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The Microsoft Entra licensing page does not list app registration deactivation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Entra app registration deactivation isDisabled licensing price meter Free P1. Read Microsoft Entra licensing in full; its resource-policy deactivation exception concerns assignments, not app registration deactivation, and it has no entry for this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Roles",
+      "type": "cost",
+      "claim": "Using built-in Entra roles such as Cloud Application Administrator is free.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/fundamentals/licensing",
+      "quote": "Using built-in roles in Microsoft Entra ID is free.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Using a custom role requires Microsoft Entra ID P1 for every user with a custom-role assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/fundamentals/licensing",
+      "quote": "Using custom roles require a Microsoft Entra ID P1 license for every user with a custom role assignment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope; controls[0].note; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Cloud Application Administrator is a supported role for deactivation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "To deactivate an application using Microsoft Graph API or Microsoft Entra admin center, you need at least a Cloud Application Administrator role",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Who can deactivate",
+      "type": "role",
+      "claim": "Application Administrator is a supported role for deactivation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "One of the following Microsoft Entra roles:\nCloud Application Administrator\nApplication Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope; controls[0].note; Cost and licensing; Governance guidance",
+      "type": "role",
+      "claim": "A custom role with microsoft.directory/applications/disablement/update can perform deactivation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "OR a custom role with the following action:\nmicrosoft.directory/applications/disablement/update",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Graph permissions",
+      "type": "role",
+      "claim": "Application.ReadWrite.All is documented for delegated or application Graph access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "The following API permissions if using Microsoft Graph:\nApplication.ReadWrite.All (delegated or application)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Graph permissions",
+      "type": "role",
+      "claim": "Application.ReadWrite.OwnedBy is an application permission for owned apps only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Application.ReadWrite.OwnedBy (application, for owned apps only)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope: API version; Open questions",
+      "type": "absence",
+      "claim": "The v1.0 Update application reference lists no isDisabled property at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: isDisabled throughout the fetched v1.0 Update application reference at https://learn.microsoft.com/graph/api/application-update?view=graph-rest-1.0. No match; read its request-body table from api through web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: API version",
+      "type": "command",
+      "claim": "The deactivation Learn page nevertheless uses a v1.0 request in its reactivation example.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Reactivate the application\nPATCH https://graph.microsoft.com/v1.0/applications(appId='{appId}')\nContent-Type: application/json\n{\n    \"isDisabled\": false\n}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Reactivating the application does not restore tenant-local sign-in when the service principal's accountEnabled remains false.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Reactivate the app registration in its home tenant. This doesn't enable tenant-local sign-in if a service principal's accountEnabled remains false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Enabling tenant-local sign-in does not override app registration deactivation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal",
+      "quote": "Enabling tenant-local sign-in doesn't override app registration deactivation or Microsoft disablement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].note; Governance controls; rendered controls table",
+      "type": "role",
+      "claim": "Cloud Application Administrator, Application Administrator, or the service principal owner can disable tenant-local sign-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal",
+      "quote": "To disable user sign-in, you need:\nOne of the following roles:\nCloud Application Administrator\nApplication Administrator\nowner of the service principal",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[3].note; Governance controls; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Both deactivation and reactivation generate Update application audit events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Whenever an application is deactivated or reactivated, there will be a Microsoft Entra audit log event with:\nActivity (activityDisplayName): \"Update application\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[3].note; Governance controls; rendered controls table",
+      "type": "behaviour",
+      "claim": "The audit event's service is Core Directory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Service: Core Directory",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[3].note; rendered controls table",
+      "type": "behaviour",
+      "claim": "The audit event's category is ApplicationManagement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Category: ApplicationManagement",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[3].note; Governance controls; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Modified Properties records the old and new isDisabled values for deactivation and reactivation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "You will see the Property Name isDisabled with Old Value and New Value, where \"true\" is deactivated and \"false\" or null is activated or reactivated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance guidance: Before rollout and At rollout",
+      "type": "consistency",
+      "claim": "The checklist's app-owner inventory and removal instructions have corresponding governance-control rows.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "List multi-tenant app registrations in your tenant and their owners\nRemove all other owners in the Deactivate app registration pane\nThe table covers deactivation, tenant-local sign-in, deactivated-app listing and audit records, not ownership management.",
+      "severity": "minor",
+      "fix": "The owner-inventory step under Before rollout and owner-removal step under At rollout have no ownership-management row. Remove these two checklist bullets; retain the supported owner-removal explanation in Why it matters and Risk assessment. Do not add an unverified row."
+    },
+    {
+      "n": 62,
+      "where": "What's changing; Governance controls",
+      "type": "consistency",
+      "claim": "The stated absence of a tenant-wide capability switch is represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Microsoft Learn documents no tenant-wide setting that switches the capability on or off\nThe controls table contains four populated rows and no null/null row for a tenant-wide capability switch.",
+      "severity": "minor",
+      "fix": "Remove the tenant-wide-switch absence clause from What's changing. The standard requires a null/null row for an absence stated in prose, but this correction should not add rows; retain the narrower future-facing question about restricting app owners."
+    },
+    {
+      "n": 63,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter for app registration deactivation is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Entra app registration deactivation isDisabled licensing price meter Free P1. Opened Deactivate an app registration and Microsoft Entra licensing; neither states a deactivation meter. The Workload ID subscription paragraph does not identify deactivation as a billed operation.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T20:08:14.844Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=545894",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/application-update?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/application-update?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/fundamentals/licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/directoryaudit-list?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether an app registration can obtain new tokens in any tenant (deactivation)",
+        "docs": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+        "reachable": true,
+        "segments": [
+          "App registrations",
+          "Deactivate"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether an app registration can obtain new tokens in any tenant (deactivation)",
+        "docs": "https://learn.microsoft.com/graph/api/application-update?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/applications",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether users in this tenant can sign in to an enterprise app (tenant-local alternative)",
+        "docs": "https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal",
+        "reachable": true,
+        "segments": [
+          "Entra ID",
+          "Enterprise apps",
+          "All applications",
+          "application",
+          "Properties",
+          "Enabled for users to sign-in?"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users in this tenant can sign in to an enterprise app (tenant-local alternative)",
+        "docs": "https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal",
+        "reachable": true,
+        "token": "Update-MgServicePrincipal",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which app registrations are currently deactivated",
+        "docs": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+        "reachable": true,
+        "segments": [
+          "App registrations",
+          "Deactivated applications"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which app registrations are currently deactivated",
+        "docs": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+        "reachable": true,
+        "token": "/beta/applications",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Audit record of each deactivation and reactivation",
+        "docs": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+        "reachable": true,
+        "segments": [
+          "Monitoring & health",
+          "Audit logs",
+          "Update application",
+          "Modified Properties"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Audit record of each deactivation and reactivation",
+        "docs": "https://learn.microsoft.com/graph/api/directoryaudit-list?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/auditLogs/directoryAudits",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

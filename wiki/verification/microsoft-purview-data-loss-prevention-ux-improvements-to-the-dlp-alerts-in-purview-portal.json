@@ -1,0 +1,636 @@
+{
+  "slug": "microsoft-purview-data-loss-prevention-ux-improvements-to-the-dlp-alerts-in-purview-portal",
+  "roadmapId": 537275,
+  "title": "Microsoft Purview DLP: alert events and new columns shown on the DLP Alerts page",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "1 blocking finding (claim 12)"
+    ]
+  },
+  "counts": {
+    "claims": 45,
+    "confirmed": 43,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "The roadmap supports the redesigned alerts view, and Microsoft documents the listed access controls and alert licensing. However, neither source states that the redesign arrives automatically without administrator action, so the asserted on-by-default state needs correction.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "record",
+      "claim": "The change redesigns the DLP Alerts page in the Microsoft Purview portal.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "UX improvements to the DLP Alerts Portal in Purview",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; changes",
+      "type": "record",
+      "claim": "Each alert's events are now available on the alerts page without opening a separate view.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Events related to each alert are now available directly on the alerts page — no need to switch to new tab or drill down.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "record",
+      "claim": "Event details, including impacted assets, can be reached in one click rather than the previous four.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Access event details (e.g. Impacted assets) with just 1 click on the main alerts page itself, compared to 4 clicks earlier",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Four columns are added: Location, DLP Rule name, DLP Policy name and Rule Action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We've added 4 new columns - Location, DLP Rule name, DLP Policy name, Rule Action",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; rationale: risk",
+      "type": "record",
+      "claim": "Cache improvements are intended to make the page load faster.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Cache improvements to ensure faster load times and a smoother experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record specifies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The record lists GCC, GCC High and DoD, and does not list Worldwide.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; Why it matters: get the improvement automatically",
+      "type": "default",
+      "claim": "The redesign is on by default and reaches Purview users automatically without administrator action.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Purview DLP alerts redesigned unified view 537275 disable old layout PowerShell setting automatically default; \"537275\" \"default\" \"automatically\". Read roadmap and dlp-alerts-dashboard-get-started; neither states automatic rollout or an on-by-default state.",
+      "severity": "blocker",
+      "fix": "Set defaultState to \"unknown\". Replace 'get the improvement automatically' with 'are the audience for this improvement; Microsoft has not stated what happens on arrival without administrator action'. Keep the launched status and the roadmap's description of the new view."
+    },
+    {
+      "n": 13,
+      "where": "What's changing: mentions no admin setting; summary",
+      "type": "record",
+      "claim": "The roadmap description does not name an administrator setting to enable the new view.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "What’s New: 1. Unified View: Events related to each alert are now available directly on the alerts page",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Open questions: updated Learn page",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this unified view and its four new columns.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DLP alerts redesigned unified view 537275 disable old layout PowerShell setting automatically default. Opened dlp-alerts-dashboard-get-started and dlp-alerts-get-started; the dashboard still documents View details and Events, not the four-column redesign.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Location is already documented for all alert events as the workload where the event was detected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "| Location | workload where the event was detected | all events |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The matched DLP policy name is already a property of all alert events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "| DLP policy matched | name of the matched DLP policy | all events |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The matched DLP rule name is already a property of all alert events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "| rule matched | name of the matched DLP policy rule | all events |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Actions taken is already a property of all alert events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "| actions taken | actions that were taken that caused the DLP policy match | all events |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "admin-path",
+      "claim": "The existing Learn procedure opens an alert, selects View details and then uses the Events tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
+      "quote": "Double-click an alert for more information about it. ... Select View details to open the Overview tab. ... The Events tab lists all of the events associated with the alert.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft recommends Defender XDR for investigating and managing DLP alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "The Microsoft Defender XDR dashboard is the recommended location for investigating and managing DLP alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft recommends the Purview portal for creating and editing DLP policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "The Microsoft Purview portal is the recommended location for creating and editing DLP policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Organisations lacking Defender XDR licensing are an example of organisations using the Purview alerts dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/anz/pspf-dlp-overview",
+      "quote": "The alerts dashboard is typically utilized by organizations that deploy Purview DLP solutions but are lacking Defender XDR licensing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; rationale: risk",
+      "type": "role",
+      "claim": "The dashboard is governed by role group membership, including Compliance Administrator, Security Operator and Information Protection Analyst.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
+      "quote": "you must be a member of one of these role groups: ... Compliance Administrator ... Security Operator ... Information Protection Analyst",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Security & identity; Scope: Administrative units",
+      "type": "role",
+      "claim": "Administrative unit restricted administrators see only their administrative unit's DLP alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-learn-about-dlp",
+      "quote": "If you're an administrative unit restricted admin, you'll only see the DLP alerts for your administrative unit.",
+      "severity": "minor",
+      "fix": "Add the qualification 'The Permissions in the Microsoft Purview portal page also states that overlapping Microsoft Entra roles take precedence over scoped Purview assignments and grant unscoped access' with https://learn.microsoft.com/purview/purview-permissions#role-precedence-and-scope-behavior."
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Risk assessment: Data exposure; Governance guidance",
+      "type": "role",
+      "claim": "Content preview and matched sensitive content require Content Explorer Content Viewer membership, with Data classification content viewer preassigned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
+      "quote": "To access the Content preview feature and the Matched sensitive content and context features, you must be a member of the Content Explorer Content Viewer role group, which has the Data classification content viewer role preassigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Dashboard access requires Manage alerts and either DLP Compliance Management or View-Only DLP Compliance Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
+      "quote": "To access the DLP alert management dashboard, you need the Manage alerts role and either of these two roles: DLP Compliance Management; View-Only DLP Compliance Management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "DLP alert entitlement is included in the documented DLP subscriptions, and all listed subscriptions can configure single-event alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "Single-event alert configuration: All organizations with a DLP subscription (E1, E3, E5, F1, G1, E3, G3, E5, G5) can configure policies to generate an alert for every time a triggering activity occurs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Aggregated alerts require A5, E5 or G5, or E1, F1, G1, E3 or G3 with Office 365 Advanced Threat Protection Plan 2, Microsoft Purview Suite or the eDiscovery and Audit add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "An A5 subscription; An E5 or G5 subscription; An E1, F1, or G1 subscription or an E3 or G3 subscription that includes ... Office 365 Advanced Threat Protection Plan 2 ... Microsoft Purview Suite ... Microsoft 365 eDiscovery and Audit add-on license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The dashboard page directs readers to Microsoft 365 Enterprise Plans and service descriptions for licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
+      "quote": "For information on licensing, see Microsoft 365 Enterprise Plans; Microsoft 365 Service Descriptions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing; licensing.notes; rationale: cost",
+      "type": "absence",
+      "claim": "No meter for the alerts page or licence, price or charge specific to this redesign is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DLP alerts single-event aggregated alerts licensing meter price redesigned alerts columns. Opened dlp-alerts-get-started and dlp-alerts-dashboard-get-started; these document subscription entitlement, not an alerts-page meter or redesign-specific charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope: Who sees it",
+      "type": "admin-path",
+      "claim": "The dashboard is reached in the Microsoft Purview portal through Data loss prevention > Alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
+      "quote": "Sign in to the Microsoft Purview portal > Data loss prevention. Select Alerts to view the DLP Alerts dashboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Scope: Workloads",
+      "type": "availability",
+      "claim": "The dashboard shows DLP alerts for Exchange, SharePoint, OneDrive, Teams, devices, instances, on-premises repositories, and Fabric and Power BI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
+      "quote": "shows alerts for DLP policies that are enforced on the following workloads: Exchange email; SharePoint sites; OneDrive accounts; Teams chat and channel messages; Devices; Instances; On-premises repositories; Fabric and Power BI",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Scope: Out of scope; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes Purview display and performance changes, not Defender incident-view changes, new data sources or new automated actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "1. Unified View ... 2. Faster Access ... 3. Enhanced Context ... 4. Performance Boost: Cache improvements",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].ui; rendered controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Dashboard role group membership is edited at Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Go to Settings > Roles and scopes ... Select Role groups. On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit ... On Edit members of the role group, select Choose users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].api; rendered controls table; Governance controls",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to a role group in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... -Identity ... -Member ... Applicable: ... Security & Compliance ... User ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].ui; rendered controls table",
+      "type": "admin-path",
+      "claim": "Content Explorer Content Viewer membership uses the same Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users path.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group you want to add users to. Select Edit on the control bar. On Edit members of the role group, select Choose users or Choose groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].api; rendered controls table",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" can add a user to Content Explorer Content Viewer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "When you add a member to a role group, the member is given the effective permissions provided by the management roles assigned to the role group. ... The Identity parameter specifies the role group to add a member to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2]; Governance controls",
+      "type": "absence",
+      "claim": "No UI or automation control is documented to disable this redesign or retain the old layout.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DLP alerts redesigned unified view 537275 disable old layout PowerShell setting automatically default; \"DLP\" \"alerts\" \"layout\" \"Set-Dlp\" \"disable\". Read dashboard and alert setup pages and Set-DlpComplianceRule/Set-ProtectionAlert search excerpts; no layout switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The documented dashboard view toggle selects the preview Alert Triage Agent rather than the old or redesigned layout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
+      "quote": "The DLP Alerts dashboard in standard view; The DLP Alerts dashboard in Alert Triage Agent (Preview) ... Set the Alerts page view toggle to Alert Triage Agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance guidance: At rollout; controls table",
+      "type": "consistency",
+      "claim": "The checklist tells analysts to use Customize columns but the controls table has no row for that setting.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Show analysts ... how to choose the columns they see with Customize columns. The table lists dashboard membership, content viewer membership and the absent layout switch, but not Customize columns.",
+      "severity": "minor",
+      "fix": "Remove 'and how to choose the columns they see with Customize columns' from the At rollout bullet; that checklist setting has no controls-table row."
+    },
+    {
+      "n": 41,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Viewing role groups requires Global Administrator or Role Management, and Role Management, assigned only to Organization Management, permits changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "users need to be a global administrator or need to be assigned the Role Management role (assigned only to the Organization Management role group). The Role Management role allows users to view, create, and modify role groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls: retention",
+      "type": "behaviour",
+      "claim": "Learn about data loss prevention says Purview dashboard alerts are available for 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-learn-about-dlp",
+      "quote": "DLP alerts are available in the Microsoft Defender portal for six months. They're only available in the Microsoft Purview DLP alerts dashboard for 30 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls: retention",
+      "type": "behaviour",
+      "claim": "The dashboard page instead says audit log retention policy configuration controls how long an alert remains visible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
+      "quote": "Your organization's audit log retention policy configuration controls how long an alert remains visible in the console.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance guidance: At rollout; Open questions",
+      "type": "admin-path",
+      "claim": "Customize columns on the DLP Alerts page lets an analyst choose the properties displayed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
+      "quote": "Sign in to the Microsoft Purview portal > Data loss prevention. Select Alerts to view the DLP Alerts dashboard. ... Choose Customize columns to list the properties you want to see.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: products; roadmapId; roadmapModified",
+      "type": "record",
+      "claim": "This is Microsoft Purview roadmap item 537275, modified on 2026-02-18T00:00:38.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 537275; \"modified\": \"2026-02-18T00:00:38\"; \"products\": [\"Microsoft Purview\"]",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T20:08:26.490Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=537275",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-learn-about-dlp",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/compliance/anz/pspf-dlp-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/purview-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Who can open the DLP alert management dashboard (Purview role group membership)",
+        "docs": "https://learn.microsoft.com/purview/purview-permissions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Roles and scopes",
+          "Role groups",
+          "Role groups for Microsoft Purview solutions",
+          "role group",
+          "Edit",
+          "Edit members of the role group",
+          "Choose users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Who can open the DLP alert management dashboard (Purview role group membership)",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "reachable": true,
+        "token": "Add-RoleGroupMember",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Who can see content preview and matched sensitive content in DLP alerts",
+        "docs": "https://learn.microsoft.com/purview/purview-permissions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Roles and scopes",
+          "Role groups",
+          "Role groups for Microsoft Purview solutions",
+          "role group",
+          "Edit",
+          "Edit members of the role group",
+          "Choose users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Who can see content preview and matched sensitive content in DLP alerts",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "reachable": true,
+        "token": "Add-RoleGroupMember",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

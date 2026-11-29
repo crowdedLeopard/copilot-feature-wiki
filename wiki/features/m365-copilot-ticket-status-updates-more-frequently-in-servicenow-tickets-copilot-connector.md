@@ -88,19 +88,23 @@ changes:
     note: "Corrected two admin paths: the query string is edited from the connection's pane under Your Connections, and access rules are set under Custom setup; cited the access permissions page for the Everyone option."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 81 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-11-29"
+    note: "Corrected the before-rollout checklist: the step to check each existing connection's access rules no longer names the Users tab as where they are reviewed."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 80
-  unconfirmed: 1
+  claims: 68
+  confirmed: 68
+  unconfirmed: 0
   contradicted: 0
-  attempts: 3
-  hash: "c8d33a5bad78c486a8e5bfeec19839b3"
+  attempts: 0
+  hash: "d02ab41457237ff47d0a83b067f6cb37"
 ---
 
 ## What's changing
@@ -157,7 +161,7 @@ Indirect costs: admin time to review filters and access rules, and a possible fu
 
 ### Before rollout
 - List existing ServiceNow Tickets connections under Copilot > Connectors > Your Connections and record each connection's current query string.
-- Check each connection's access rules on the Users tab, per indexed table, so that inactive tickets will only reach the users who should see them.
+- Check each connection's access rules, per indexed table, so that inactive tickets will only reach the users who should see them.
 - Decide with the ServiceNow owner whether closed and resolved tickets should be searchable, and for how far back.
 
 ### At rollout
@@ -195,8 +199,8 @@ cost: Low. Microsoft says indexing synced connector data incurs no extra cost fo
 impact: Medium. People who ask Copilot about ServiceNow tickets, mostly IT support staff and requesters checking their own tickets, see more up-to-date status; others notice nothing.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance guidance: Before rollout, second bullet / admin-path: Each existing connection's per-table access rules can be checked on the Users tab. | Found: Searched: "ServiceNow Tickets" "existing" "Users" "permissions". Read deployment, deployment overview, manage-connector, manage-access-permissions and troubleshooting results: Users is documented for setup, not this existing-connection review. | Fix: Remove 'on the Users tab' from the checklist bullet, leaving: 'Check each connection's access rules, per indexed table, so that inactive tickets will only reach the users who should see them.' Retain the documented creation-time Users-tab path in the controls table.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance / admin-path: Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection reaches the published connection's query-edit surface. | Found: Edit a published connection | ... Query string (ServiceNow) ... Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. | Fix: Add to controls[0].note: 'This path opens the connection pane; Microsoft documents Query string (ServiceNow) as editable but does not give the remaining query-edit navigation steps.' Keep the supported path and cited manage-connector URL unchanged. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
 -->

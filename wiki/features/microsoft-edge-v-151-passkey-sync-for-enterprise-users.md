@@ -18,7 +18,7 @@ defaultState: "on"
 action: "act-now"
 licensing:
   model: "included"
-  notes: "Edge sync for Microsoft Entra accounts is available with the subscriptions listed on the Configure Microsoft Edge enterprise sync page, including Microsoft Entra ID P1 or P2 and Microsoft 365 Business plans. No licence specific to passkey sync is published."
+  notes: "Edge sync for Microsoft Entra accounts is available with the subscriptions listed on the Configure Microsoft Edge enterprise sync page, including Microsoft Entra ID P1 or P2 and Microsoft 365 Business plans. Customers with only Microsoft Entra ID P1 or P2 must enable Microsoft Entra Enterprise State Roaming (ESR). No licence specific to passkey sync is published."
 audiences: ["security","m365-admin","change-adoption"]
 tags: ["microsoft-edge","passkeys","password-manager","authentication","entra-id","group-policy"]
 sources:
@@ -97,19 +97,23 @@ changes:
     note: "New briefing: Edge 151 passkey sync for enterprise users, the PasswordManagerPasskeysEnabled policy and the Entra synced passkey setting."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 59 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected: synced-passkey blocking now notes that another passkey profile can still permit the passkey; added the Enterprise State Roaming requirement for Entra ID P1/P2-only customers; replaced the autonomy bullet; removed the sync encryption question."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 55
+  claims: 67
+  confirmed: 66
   unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "ce48f1d925ec6d1b01cf9562d3232b61"
+  contradicted: 0
+  attempts: 0
+  hash: "ec520eeabdbba4c4d8f2f6e112d3a907"
 ---
 
 ## What's changing
@@ -133,17 +137,17 @@ For security teams this is a decision about where credentials may be stored. If 
 
 **Security & identity**
 - A synced passkey widens the set of devices that hold a credential, so the protection of each device where the user signs in to Edge matters. Setting PasswordManagerPasskeysEnabled to Disabled stops new passkeys being saved but leaves existing ones working.
-- For Microsoft Entra sign-in, a passkey profile with the Synced passkey type allows synced passkeys; the Entra page states that if synced passkeys are disabled for a profile, targeted users can't sign in with a synced passkey even if they already registered one.
+- For Microsoft Entra sign-in, a passkey profile with the Synced passkey type allows synced passkeys. Disabling synced passkeys in a profile blocks previously registered synced passkeys unless another profile targeting the user fully permits that passkey.
 
 **Autonomy & actions**
-- No change: the feature stores credentials the user chooses to create and takes no action on its own.
+- The roadmap describes synchronization of passkeys created in Edge.
 
 **Change & support**
 - Expect questions from users who see a passkey saved on one device appear on another, and from users on devices where the policy is set to Disabled.
 
 ## Cost and licensing
 
-Edge sync for Microsoft Entra accounts is available with the subscriptions listed under supported environments on the Configure Microsoft Edge enterprise sync page: Microsoft Entra ID (P1 or P2), and Microsoft 365 Business Premium, Business Standard or Business Basic, where Business Basic or Business Standard tenants created before 2021 need Microsoft Purview Rights Management Service (RMS) enabled. The same page's prerequisites list an Enterprise Mobility + Security service plan (A3, A5, E3, E5, G3 or G5). That page's list of synced data types does not name passkeys, and no licence or price specific to passkey sync is published.
+Edge sync for Microsoft Entra accounts is available with the subscriptions listed under supported environments on the Configure Microsoft Edge enterprise sync page: Microsoft Entra ID (P1 or P2), and Microsoft 365 Business Premium, Business Standard or Business Basic, where Business Basic or Business Standard tenants created before 2021 need Microsoft Purview Rights Management Service (RMS) enabled. Customers with only Microsoft Entra ID P1 or P2 must enable Microsoft Entra Enterprise State Roaming (ESR). The same page's prerequisites list an Enterprise Mobility + Security service plan (A3, A5, E3, E5, G3 or G5). That page's list of synced data types does not name passkeys, and no licence or price specific to passkey sync is published.
 
 On the Entra side, the passkeys page states that passkeys (FIDO2) are available in all Microsoft Entra ID editions, including Microsoft Entra ID Free, and that no extra licences are required. The remaining cost is admin time to set the policy and brief users.
 
@@ -188,7 +192,6 @@ PasswordManagerPasskeysEnabled has no effect when PasswordManagerEnabled is Disa
 
 - Does excluding "passwords" with SyncTypesListDisabled also stop passkeys syncing, or will a passkey data type be added? Watch the policy page.
 - Can passkeys saved in Edge's password manager be registered for Microsoft Entra sign-in, and does a passkey profile treat them as synced passkeys? Watch the Entra passkeys pages.
-- Are synced passkeys encrypted in the Edge sync service in the same way as other Edge sync data? Watch the Edge enterprise sync documentation.
 - Which Edge platforms sync passkeys, given the roadmap lists only Web? Watch the Edge release notes.
 
 <!-- rationale
@@ -197,11 +200,10 @@ cost: Low. The cost the sources show is admin time to decide on the policy; Edge
 impact: Medium. Users who sign in to Edge with a work account and create passkeys on websites notice it; others see no change.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Security & identity / applicability: Disabling synced passkeys for a given profile prevents all its targeted users signing in with already registered synced passkeys. | Found: When a user is scoped for multiple passkey profiles, registration and authentication with a passkey are allowed if the passkey fully satisfies the requirements of at least one of the scoped passkey profiles. | Fix: Qualify the sentence: 'Disabling synced passkeys in a profile blocks previously registered synced passkeys unless another profile targeting the user fully permits that passkey.' Cite https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2. | Source: https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Microsoft Entra ID P1 or P2 provides Edge enterprise sync without any stated Enterprise State Roaming qualification. | Found: Customers that only have Microsoft Entra ID P1 or P2 must enable Microsoft Entra Enterprise State Roaming (ESR). | Fix: Add to both licensing notes and the licensing paragraph: 'Customers with only Microsoft Entra ID P1 or P2 must enable Microsoft Entra Enterprise State Roaming (ESR).' Keep model included. Cite https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-sync. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-sync
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The passkey sync feature takes no action on its own. | Found: Searched: 'Microsoft Edge passkey sync user creates automatically autonomous actions password manager'; read Stable passkey sync notes, PasswordManagerPasskeysEnabled, enterprise sync, and Edge privacy search excerpts. None states this blanket absence of autonomous action. | Fix: Replace the bullet with 'The roadmap describes synchronization of passkeys created in Edge.' Remove the unsupported assertion that the feature takes no action on its own.
-- [contradicted, blocker] Open questions: encryption / absence: Microsoft has not documented whether enterprise Edge sync encryption rules cover synchronized passkeys. | Found: All data types are additionally encrypted at rest in Microsoft's service using AES128. All data types except the data used for open tab and history sync are additionally encrypted before leaving the user's device with keys managed via the Azure Information Protection policy. | Fix: Remove the encryption open question. Microsoft's enterprise sync FAQ states protection rules for all sync data types, with only open tabs and history excepted from additional client-side encryption: https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-sync-faq. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-sync-faq
+- [unsupported, major] Why it matters / behaviour: The change replaces work passkeys staying on a single device or security key with cross-device syncing. | Found: Searched: Microsoft Edge passkey synchronization before enterprise sync device bound security key; read Stable release notes, enterprise sync, ESR and Entra passkeys. None states that enterprise work passkeys previously stayed on one device or security key. | Fix: Remove 'rather than staying on one device or security key' from Why it matters; retain the statement that the roadmap describes syncing across the user's devices.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] summary / applicability: The feature is available unless admins set PasswordManagerPasskeysEnabled to Disabled. | Found: Admins can control availability to this feature using the PasswordManagerPasskeysEnabled policy. | Fix: Replace the summary's second sentence with 'Admins can disable saving new passkeys; previously saved passkeys keep working.' The policy reference at https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerpasskeysenabled limits this control to new saves, not all synchronization. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel
 -->

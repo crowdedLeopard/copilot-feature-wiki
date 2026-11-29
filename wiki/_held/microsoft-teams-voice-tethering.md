@@ -43,6 +43,9 @@ sources:
   - title: "Microsoft Teams service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description"
     kind: "learn"
+  - title: "Finding content in Microsoft Teams in eDiscovery"
+    url: "https://learn.microsoft.com/purview/edisc-search-teams"
+    kind: "learn"
 videos: []
 related: ["meeting-transcripts","meeting-policy","intelligent-recap","guest-access"]
 controls:
@@ -90,19 +93,23 @@ changes:
     note: "New briefing: voice tethering attributes interpreted speech to the signer; no admin setting is documented, with the caption, transcription and speaker identification policies listed."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 45 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected what the Disabled and DisabledUserOverride speaker identification values do, removed an unsupported claim about guest interpreters, narrowed the eDiscovery sentence and dropped a checklist step for a user setting."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 42
+  claims: 56
+  confirmed: 54
   unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "176aa03092996c6a62652aa55ca00514"
+  contradicted: 1
+  attempts: 2
+  hash: "d081620a2d8862e1021a2f8e33e78e46"
 ---
 
 ## What's changing
@@ -115,7 +122,7 @@ The roadmap item lists the feature as Launched, with a target date of March CY20
 
 ## Why it matters
 
-For a service owner this is an accuracy change to meeting records rather than a new data flow. Transcripts are stored together with meeting recordings in OneDrive and SharePoint, and the roadmap says the corrected attribution carries through to Copilot notes, summaries and action items. The name against a line in those records is what colleagues, reviewers and eDiscovery searches see, so after this change a line voiced by an interpreter carries the signer's name: closer to who contributed, and worth explaining to records and legal teams who read transcripts as evidence of who said what.
+For a service owner this is an accuracy change to meeting records rather than a new data flow. Transcripts are stored together with meeting recordings in OneDrive and SharePoint, and the roadmap says the corrected attribution carries through to Copilot notes, summaries and action items. Colleagues and reviewers see speaker attribution in transcripts, and meeting transcript content can be searched and reviewed with eDiscovery, so after this change a line voiced by an interpreter carries the signer's name: closer to who contributed, and worth explaining to records and legal teams who read transcripts as evidence of who said what.
 
 Microsoft has not stated what happens on arrival. The administrator's work is mostly communication with D/HH colleagues and the interpreters they book, plus a check that the meeting policies those people hold allow transcription, captions and speaker identification.
 
@@ -125,14 +132,14 @@ Microsoft has not stated what happens on arrival. The administrator's work is mo
 - No new data source is described: the roadmap describes a change to attribution inside captions and transcripts Teams already produces. Transcripts sit with meeting recordings in OneDrive and SharePoint, so the change affects the speaker name stored in those files.
 
 **Security & identity**
-- Interpreters often come from outside: Microsoft's accessibility guide says they likely don't work for your organisation and can be invited through guest access. With voice tethering, words spoken by that guest appear under an employee's name in the record. Microsoft has not described how a signer and interpreter are paired, so confirm how that happens before treating transcripts as evidence of attribution.
+- Interpreters often come from outside: Microsoft's accessibility guide says they likely don't work for your organisation and can be invited through guest access. Confirm whether voice tethering supports guest interpreters before relying on signer attribution in those meetings. Microsoft has not described how a signer and interpreter are paired, so confirm how that happens before treating transcripts as evidence of attribution.
 
 **Autonomy & actions**
 - No change: the roadmap describes no action taken on anyone's behalf. Copilot outputs change in whom they attribute content to.
 
 **Change & support**
 - Expect questions from signers, interpreters and organisers when attribution in captions, transcripts or Copilot recaps does not match what they expect, for example when an interpreter also speaks for themselves. Microsoft has not documented how such cases are handled.
-- The SpeakerAttributionMode meeting policy setting decides whether speakers are identified in transcription; with Disabled or DisabledUserOverride, speakers are not identified. How voice tethering behaves under those values is not documented.
+- The SpeakerAttributionMode meeting policy setting decides whether speakers are identified in transcription. Disabled prevents speaker identification in transcription. DisabledUserOverride leaves speakers unidentified by default, but users can override it and choose to be identified in their Teams profile settings. How voice tethering behaves under those values is not documented.
 
 ## Cost and licensing
 
@@ -153,12 +160,11 @@ Indirect cost is admin and accessibility-team time: checking the meeting policie
 ### Before rollout
 - Identify, with your accessibility lead, the D/HH colleagues who use Sign Language Mode and the interpreters, internal or guest, who voice for them.
 - Check that the meeting policies assigned to those signers and to the organisers of their meetings have Transcription on and Live captions not set to Off.
-- Check the SpeakerAttributionMode value of the same policies with Teams PowerShell; Disabled and DisabledUserOverride mean speakers are not identified in transcription.
+- Check the SpeakerAttributionMode value of the same policies with Teams PowerShell. Disabled prevents speaker identification in transcription. DisabledUserOverride leaves speakers unidentified by default, but users can override it and choose to be identified in their Teams profile settings.
 - Brief records management and eDiscovery owners that, per the roadmap, lines voiced by an interpreter appear under the signer's name in transcripts.
 
 ### At rollout
 - Run a pilot meeting with a signer and an interpreter, and compare live captions, the saved transcript and any Copilot recap for who each line is attributed to.
-- Ask signers to confirm that Settings > Captions and transcripts > Automatically identify me in meeting captions and transcripts is turned on in their Teams app.
 - Tell signers and interpreters how to report a misattributed line to your service desk.
 
 ### After rollout
@@ -200,11 +206,8 @@ impact: Low. Signers who use Sign Language Mode, their interpreters and the peop
 <!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: With voice tethering, words spoken by a guest interpreter appear under an employee's name. | Found: Searched: Teams "voice tethering" captions interpreter own speech guest SpeakerAttributionMode. Read roadmap record and accessibility-guide-admin; they describe signer attribution and guest admission separately but do not establish guest-interpreter voice tethering support. | Fix: Replace 'With voice tethering, words spoken by that guest appear under an employee's name in the record.' with 'Confirm whether voice tethering supports guest interpreters before relying on signer attribution in those meetings.'
-- [contradicted, blocker] Risk assessment: Change & support; Governance guidance: Before rollout / behaviour: Disabled and DisabledUserOverride mean speakers are not identified in transcription, without qualification. | Found: DisabledUserOverride: Speakers are not identified in transcription. If enabled, users can override this setting and choose to be identified in their Teams profile settings. | Fix: Replace this assertion in both locations with 'Disabled prevents speaker identification in transcription. DisabledUserOverride leaves speakers unidentified by default, but users can override it and choose to be identified in their Teams profile settings.' | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
+- [unsupported, blocker] Scope: Prerequisites / availability: Sign Language Mode is a required prerequisite for voice tethering, per the roadmap. | Found: Searched: 'Teams voice tethering prerequisites Sign Language Mode required'; read roadmap record and accessibility-guide-admin. The record says 'builds on' Sign Language Mode but does not state that users must enable it or that it is a required prerequisite. | Fix: Replace 'Sign Language Mode, per the roadmap.' with 'The roadmap says voice tethering builds on Sign Language Mode; it does not specify setup prerequisites.' Leave the separately supported transcription and live-caption requirements unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: eDiscovery searches / behaviour: Meeting transcript content is available to eDiscovery searches and review. | Found: The following table shows the Teams content types that you can search for using Microsoft eDiscovery tools: ... Meeting recordings and transcripts | Transcripts of the meeting audio are extracted and provided as a separate file. | Fix: Cite https://learn.microsoft.com/purview/edisc-search-teams in sources for the eDiscovery premise. Narrow the sentence to 'Colleagues and reviewers see speaker attribution in transcripts, and meeting transcript content can be searched and reviewed with eDiscovery.' | Source: https://learn.microsoft.com/purview/edisc-search-teams
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: Teams admin center > Meetings > Meeting policies > policy > Live captions reaches the live-caption control. | Found: In the left navigation of the Teams admin center, go to Meetings > Meeting policies. ... Select the policy that you want to edit or create a new one. ... From the drop-down for Live captions, select Not enabled, but users can enable(default value) or Off. | Fix: Include the section heading documented by the already cited accessibility guide: set controls[3].ui.path and the rendered table to 'Meetings > Meeting policies > policy > Recording & transcription > Live captions'. | Source: https://learn.microsoft.com/microsoftteams/meeting-transcription-captions
-- [supported, minor] controls[3].note; Governance controls table / default: The live-caption default is Not enabled, but users can enable, mapped to DisabledUserOverride. | Found: | Not enabled, but users can enable | DisabledUserOverride | This value is the default setting. Live captions are off by default, but users with this assigned policy can turn on live captions during meetings or events. | | Fix: Append to the note: 'The Teams settings and policies reference and accessibility guide instead label the default option "Off, but organizers and co-organizers can turn them on"; the cited transcription-and-captions page uses "Not enabled, but users can enable".' | Source: https://learn.microsoft.com/microsoftteams/meeting-transcription-captions
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist tells signers to check their app identification preference, but the controls table has no row for that user setting. | Found: Ask signers to confirm that Settings > Captions and transcripts > Automatically identify me in meeting captions and transcripts is turned on in their Teams app. ... Whether speakers are identified in transcription, and whether users can change it | Fix: Remove the checklist bullet asking signers to confirm Automatically identify me in meeting captions and transcripts; the table does not inventory this separate user control.
+- [supported, minor] controls[3].note; Governance controls table / default: The Live captions default is Not enabled, but users can enable, corresponding to DisabledUserOverride. | Found: | Not enabled, but users can enable | DisabledUserOverride | This value is the default setting. Live captions are off by default, but users with this assigned policy can turn on live captions during meetings or events. | | Fix: Add to the existing live-caption note: 'The transcription-and-captions page calls this Not enabled, but users can enable; the Teams settings and policies reference and accessibility guide instead use Off, but organizers and co-organizers can turn them on.' Both alternative sources are already cited. | Source: https://learn.microsoft.com/microsoftteams/meeting-transcription-captions
+- [contradicted, minor] front matter: action / consistency: The review action rating fits a briefing about a change to existing attribution that needs communication. | Found: action: "review"; "Voice tethering makes Teams attribute the words ... to the signer, not to the interpreter"; "The administrator's work is mostly communication". The standard assigns prepare to changes to existing behaviour needing communication, even when the default is unknown. | Fix: Change action from review to prepare: the briefing describes changed attribution in existing meeting outputs and recommends communication, not an optional admin-selected capability.
 -->

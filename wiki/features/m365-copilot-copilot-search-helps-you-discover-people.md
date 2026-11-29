@@ -81,18 +81,18 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Viva > Settings > Feature access management > People Skills > Add policy > Feature > Access setting"
+      path: "Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services > People Skills > Feature > Access setting"
       docs: "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls"
     api:
       kind: "powershell"
       call: "Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId SkillsProfileVisibility -Name SoftDisable -IsFeatureEnabled $true -IsUserControlEnabled $true -IsUserOptedInByDefault $false -Everyone"
       docs: "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls"
-    note: "Choose Skills Profile Visibility as the Feature. Default is on, users can opt out; soft disable only. Covers People Skills data, not SharePoint profile or connector skills."
+    note: "Choose Skills Profile Visibility as the Feature. Default is on, users can opt out; soft disable only."
   - governs: "Whether AI-inferred skills are shown to others and shared with Microsoft 365 experiences"
     scope: "user"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Viva > Settings > Feature access management > People Skills > Add policy > Feature > Access setting"
+      path: "Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services > People Skills > Feature > Access setting"
       docs: "https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls"
     api:
       kind: "powershell"
@@ -108,24 +108,28 @@ changes:
     note: "New briefing: skill-based people discovery and a name disambiguation carousel in Copilot Search, with the People Skills visibility controls that govern skills sharing."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 8 of 56 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected the People Skills admin paths, policy precedence, who appears in results, prerequisites and the reach of Skills Profile Visibility; removed two answered open questions."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 61 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 46
-  unconfirmed: 2
-  contradicted: 8
-  attempts: 1
-  hash: "f66167e42c43750026ab4d021d8cec8e"
+  claims: 61
+  confirmed: 60
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "6fa3f49a2973fb0e205d90947939cb30"
 ---
 
 ## What's changing
 
-Copilot Search can now return matching people for broader people queries, not only for an exact name. Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description.
+Copilot Search can now return matching people for broader people queries, not only for an exact name. Microsoft Learn describes Copilot Search people-data sources, but the carousel and skill-query enhancement described here are reported from the roadmap item.
 
 The roadmap item describes two parts. **Discover**: a user can search for people with a skill such as "Project leadership" or "Artificial Intelligence" and explore potential contacts through the People data source. **Disambiguate**: when several people match an exact name, email or alias, Copilot Search shows a new carousel of those people on the main results page, alongside other results.
 
@@ -142,15 +146,15 @@ If nobody acts, the feature is already live for Copilot-licensed users, and Peop
 ## Risk assessment
 
 **Data exposure**
-- Skill-based discovery exposes skills data to anyone with Copilot Search. People Skills' **Skills profile visibility** control decides whether skills are shared with other Microsoft 365 experiences such as Copilot; it is on by default and cannot be hard disabled (row 3).
+- Skill-based discovery makes accessible skills data easier to find; Copilot Search respects existing permissions and security boundaries. People Skills' **Skills profile visibility** control decides whether skills are shared with other Microsoft 365 experiences such as Copilot; it is on by default and cannot be hard disabled (row 3).
 - AI-inferred skills are shown by default, so people may be found for skills they never confirmed. The **Show AI-inferred skills** control can hard disable sharing of them (row 4).
-- Skills from other sources sit outside the People Skills controls: Microsoft documents that skills from people data connectors and SharePoint user profile skills still surface in people search and Copilot Chat.
+- When People Skills is deployed, Microsoft documents that connector skills and SharePoint user profile skills still surface in people search and Copilot Chat.
 
 **Security & identity**
 - No change to sign-in: Microsoft says Copilot Search follows the same data protection, privacy standards and security configurations as Microsoft Copilot.
 
 **Autonomy & actions**
-- No change: the roadmap describes search results only. The feature takes no action on anyone's behalf.
+- The roadmap description covers discovering and disambiguating people in search results; it does not describe autonomous actions.
 
 **Change & support**
 - Expect questions from users who find themselves listed under a skill, and requests to correct profile data. Properties brought in by people data connectors are read-only in Microsoft 365 and are corrected in the source system.
@@ -164,11 +168,11 @@ If nobody acts, the feature is already live for Copilot-licensed users, and Peop
 
 ## Scope
 
-- **Users:** those with an eligible Microsoft Copilot licence, in the Search module of the Microsoft Copilot app. Colleagues in the directory are the people who appear in results.
+- **Users:** those with an eligible Microsoft Copilot licence, in the Search module of the Microsoft Copilot app. Copilot Search provides a personalised view of Microsoft Entra ID users the searcher is allowed to look up.
 - **Platforms:** Web, as the roadmap item lists it.
 - **Clouds:** Worldwide (Standard Multi-Tenant) is the only cloud the roadmap item lists.
 - **Rollout:** listed as Launched, general availability, target February CY2026.
-- **Prerequisites:** none beyond the Copilot licence; Microsoft says no setup is needed for Copilot Search. The quality of results depends on the profile and skills data the tenant holds.
+- **Prerequisites:** Users need an eligible Microsoft Copilot licence and an Entra work or school account; Microsoft says admins and users need take no action to set up Copilot Search. The quality of results depends on the profile and skills data the tenant holds.
 
 ## Governance guidance
 
@@ -194,41 +198,30 @@ If nobody acts, the feature is already live for Copilot-licensed users, and Peop
 <tbody>
 <tr><td data-label="Control"><strong>Which users get Copilot Search, and so its people results (Microsoft Copilot licence assignment)</strong><br><small>User</small><br><small class="controls__note">Users without an eligible Microsoft Copilot licence see Microsoft Search instead of Copilot Search.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide switch for people results in Copilot Search</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether users' skills are shared with Copilot and other Microsoft 365 experiences (Skills Profile Visibility)</strong><br><small>User</small><br><small class="controls__note">Choose Skills Profile Visibility as the Feature. Default is on, users can opt out; soft disable only. Covers People Skills data, not SharePoint profile or connector skills.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Feature access management › People Skills › Add policy › Feature › Access setting <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId SkillsProfileVisibility -Name SoftDisable -IsFeatureEnabled $true -IsUserControlEnabled $true -IsUserOptedInByDefault $false -Everyone</code> <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether AI-inferred skills are shown to others and shared with Microsoft 365 experiences</strong><br><small>User</small><br><small class="controls__note">Choose Show AI-Inferred skills as the Feature. Default is on, users can opt out; can be hard disabled. Changes can take up to 72 hours to propagate.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Feature access management › People Skills › Add policy › Feature › Access setting <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId ShowAISkills -Name HardDisable -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users' skills are shared with Copilot and other Microsoft 365 experiences (Skills Profile Visibility)</strong><br><small>User</small><br><small class="controls__note">Choose Skills Profile Visibility as the Feature. Default is on, users can opt out; soft disable only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Feature access management › People Skills › Add policy › Apps and services › People Skills › Feature › Access setting <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId SkillsProfileVisibility -Name SoftDisable -IsFeatureEnabled $true -IsUserControlEnabled $true -IsUserOptedInByDefault $false -Everyone</code> <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether AI-inferred skills are shown to others and shared with Microsoft 365 experiences</strong><br><small>User</small><br><small class="controls__note">Choose Show AI-Inferred skills as the Feature. Default is on, users can opt out; can be hard disabled. Changes can take up to 72 hours to propagate.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Feature access management › People Skills › Add policy › Apps and services › People Skills › Feature › Access setting <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId ShowAISkills -Name HardDisable -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 - Microsoft Learn documents no admin setting or API that turns people results in Copilot Search off on their own at the time of writing (November 2026). The Copilot Search admin experience covers bookmarks, acronyms, results and filters, usage metrics and connectors.
-- The People Skills controls are configured through Feature access management and can be scoped to the tenant, groups or individual users. When more than one policy applies to a user, the most restrictive takes effect. Microsoft describes them as controlling sharing with Microsoft 365 experiences "such as Copilot"; it does not name Copilot Search's people results, and Microsoft documents that skills from people data connectors and SharePoint user profiles still surface in people search.
+- The People Skills controls are configured through Feature access management and can be scoped to the tenant, groups or individual users. Specific people or group policies take precedence over tenant-wide policies; when applicable policy modes conflict, hard disable takes precedence over soft disable, soft enable and hard enable. Skills Profile Visibility controls sharing People Skills data with other Microsoft 365 applications, including Copilot. When People Skills is deployed, Microsoft documents that connector skills and SharePoint user profile skills still surface in people search and Copilot Chat.
 - Skills Profile Visibility can only be soft disabled: a user can always opt back in from their own skills settings.
 
 ## Open questions
 
-- Which skills sources does Copilot Search match on when a user searches for a skill: People Skills, SharePoint user profile skills, people data connectors, or all of them? Watch the [Copilot Search page](https://learn.microsoft.com/copilot/manage/copilot-search-overview).
 - Do people results in Copilot Search leave out people hidden from address lists, as Microsoft documents for the Microsoft Search API?
-- Does a Skills Profile Visibility policy remove a user's skills from Copilot Search people results, or only from the profile card and other experiences?
 - Will Microsoft add an admin setting for people results in Copilot Search? Watch Message center and the Copilot Search admin experience page.
 
 <!-- rationale
-risk: Medium. Searching by skill makes profile and skills data, which can include AI-inferred skills, easier to find across the organisation; People Skills visibility controls exist but are on by default and their reach into Copilot Search is not spelled out.
+risk: Medium. Searching by skill makes profile and skills data, which can include AI-inferred skills, easier to find across the organisation; People Skills visibility controls exist but are on by default. Skills Profile Visibility controls sharing People Skills data with other Microsoft 365 applications, including Copilot.
 cost: None. Microsoft says Copilot Search is available to users with an eligible Microsoft Copilot licence at no extra cost; the only cost is admin time to review skills visibility.
-impact: Medium. Users with a Microsoft Copilot licence see new people results in Copilot Search, and anyone in the directory can appear in them.
+impact: Medium. Users with a Microsoft Copilot licence see new people results in Copilot Search, and Microsoft Entra ID users the searcher is allowed to look up can appear in them.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].ui; Governance controls: Skills Profile Visibility row / admin-path: Skills Profile Visibility is configured at Settings > Viva > Settings > Feature access management > People Skills > Add policy > Feature > Access setting. | Found: Select People Skills in Apps and services ... Select the Feature* you'd like to configure ... Select your Access setting* | Fix: Replace controls[2].ui.path with 'Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services > People Skills > Feature > Access setting'. Retain the note to choose Skills Profile Visibility. The cited page requires selecting People Skills in Apps and services before Feature. | Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls
-- [contradicted, blocker] controls[3].ui; Governance controls: Show AI-Inferred skills row / admin-path: Show AI-Inferred skills is configured at Settings > Viva > Settings > Feature access management > People Skills > Add policy > Feature > Access setting. | Found: Select People Skills in Apps and services ... Select the Feature* you'd like to configure ... Select your Access setting* | Fix: Replace controls[3].ui.path with 'Settings > Viva > Settings > Feature access management > People Skills > Add policy > Apps and services > People Skills > Feature > Access setting'. Retain the note to choose Show AI-Inferred skills. See https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls. | Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls
-- [contradicted, blocker] Governance controls: second bullet / behaviour: When more than one policy applies to a user, the most restrictive takes effect. | Found: if a user is included in both a group-level and an organization-wide policy, the group-level policy takes priority. | Fix: Replace the policy-precedence sentence with 'Specific people or group policies take precedence over tenant-wide policies; when applicable policy modes conflict, hard disable takes precedence over soft disable, soft enable and hard enable.' See the Policy precedence section at https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls. | Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls
-- [contradicted, blocker] Scope: Users; rationale: impact / availability: Anyone in the directory can appear in Copilot Search people results. | Found: providing a personalized view of all Microsoft Entra ID users you're allowed to look up | Fix: Replace 'anyone in the directory can appear in them' with 'Microsoft Entra ID users the searcher is allowed to look up can appear in them'. In Scope, replace the directory sentence with 'Copilot Search provides a personalised view of Microsoft Entra ID users the searcher is allowed to look up.' Cite https://learn.microsoft.com/graph/social-intel-concept-overview. | Source: https://learn.microsoft.com/graph/social-intel-concept-overview
-- [contradicted, blocker] Risk assessment: Data exposure, first bullet / applicability: Skill-based discovery exposes skills data to anyone with Copilot Search. | Found: Copilot only returns information that the user already has access to-respecting existing permissions and security boundaries. | Fix: Replace the first sentence with 'Skill-based discovery makes accessible skills data easier to find; Copilot Search respects existing permissions and security boundaries.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-faq. | Source: https://learn.microsoft.com/copilot/manage/copilot-search-faq
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action on anyone's behalf. | Found: Searched: Copilot Search discover people skills carousel disambiguate People data source; 555240 Copilot. Read roadmap description and Search overview/FAQ; they describe search and transitions to Chat but do not state this categorical no-action guarantee. | Fix: Replace the bullet with 'The roadmap description covers discovering and disambiguating people in search results; it does not describe autonomous actions.'
-- [contradicted, blocker] Scope: Prerequisites / licensing: There are no prerequisites beyond a Copilot licence. | Found: Users with Entra accounts (work or school) can use the app. | Fix: Replace 'none beyond the Copilot licence; Microsoft says no setup is needed for Copilot Search' with 'Users need an eligible Microsoft Copilot licence and an Entra work or school account; Microsoft says admins and users need take no action to set up Copilot Search.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-overview. | Source: https://learn.microsoft.com/copilot/manage/copilot-search-overview
-- [contradicted, blocker] Open questions: first bullet / absence: Microsoft has not documented which skills sources Copilot Search matches on. | Found: enabling Copilot Search to look up users based on all information in the people representation. | Fix: Remove the first Open questions bullet. The cited https://learn.microsoft.com/graph/social-intel-concept-overview states that Copilot Search uses all information in the people representation and lists its data sources, including People Skills, SharePoint and people connectors. | Source: https://learn.microsoft.com/graph/social-intel-concept-overview
-- [contradicted, blocker] Open questions: third bullet; Governance controls: second bullet; rationale: risk / absence: Microsoft has not confirmed that Skills Profile Visibility governs People Skills sharing with Copilot Search. | Found: Skills Profile Visibility ... Controls whether any of a user's skills (AI-inferred, Confirmed, or Imported) are shown on the user's Microsoft 365 Profile Card or shared with other Microsoft 365 applications. | Fix: Remove the third Open questions bullet. Replace the applicability caveat in Governance controls and the risk rationale with 'Skills Profile Visibility controls sharing People Skills data with other Microsoft 365 applications, including Copilot.' The control's documented reach covers the Search module of that app. Cite https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls. | Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls
-- [unsupported, blocker] controls[2].note; Risk assessment: Data exposure, third bullet / applicability: People Skills controls do not govern SharePoint profile skills or people-connector skills. | Found: Searched: People Skills controls connector skills visibility. Opened sharing-inferencing-controls, People Skills overview and peopleconnectors. They say legacy and connector skills still surface when People Skills is deployed, not how those skills behave when visibility policies are disabled. | Fix: Remove 'not SharePoint profile or connector skills' from controls[2].note. Replace 'Skills from other sources sit outside the People Skills controls' with 'When People Skills is deployed, Microsoft documents that connector skills and SharePoint user profile skills still surface in people search and Copilot Chat.' Cite https://learn.microsoft.com/graph/peopleconnectors and https://learn.microsoft.com/copilot/manage/people-skills-overview; do not infer a policy exemption from continued availability.
+- [unsupported, major] Risk assessment: Security & identity / behaviour: This change makes no change to sign-in. | Found: Searched: Copilot Search authentication sign in same Microsoft Copilot Entra account. Read Search overview and FAQ plus authentication search excerpts; the pages state common security configurations but do not expressly establish unchanged sign-in for this enhancement. | Fix: Remove 'No change to sign-in:' and retain 'Microsoft says Copilot Search follows the same data protection, privacy standards and security configurations as Microsoft Copilot.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: first paragraph / absence: Microsoft Learn does not yet describe this specific carousel and skill-query enhancement. | Found: Searched: 555240 Copilot; Copilot Search discover people skills carousel disambiguate People data source; Copilot Search skills carousel. Opened Search overview, FAQ and Graph social-intel-concept-overview; no item-specific carousel description found. | Fix: Replace 'Microsoft Learn does not describe this feature yet' with 'Microsoft Learn describes Copilot Search people-data sources, but the carousel and skill-query enhancement described here are reported from the roadmap item.'
+- [supported, minor] controls[2].governs; Risk assessment: Data exposure; Governance controls; rationale: risk / applicability: Skills Profile Visibility controls sharing People Skills data with Copilot and other Microsoft 365 experiences. | Found: whether skills data is shared with other Microsoft 365 experiences, such as Copilot and leader dashboards and analytics. ... This control doesn't impact whether Skills data is shared with Viva Learning | Fix: Add to the Skills Profile Visibility row note: 'This control does not stop sharing with Viva Learning when the tenant has a Viva Learning licence.' The same cited page confirms that the control covers Copilot; this qualification prevents reading 'other Microsoft 365 experiences' as every experience. | Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls
 -->

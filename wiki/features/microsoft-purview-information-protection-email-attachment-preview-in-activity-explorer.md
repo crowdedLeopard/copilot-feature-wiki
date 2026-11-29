@@ -37,19 +37,19 @@ sources:
   - title: "Export-ActivityExplorerData"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/export-activityexplorerdata"
     kind: "learn"
+  - title: "Permissions in the Microsoft Purview portal"
+    url: "https://learn.microsoft.com/purview/purview-permissions"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 527834"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=527834"
     kind: "roadmap"
-  - title: "Who can open Activity explorer, and so see previewed attachments (Purview role-group membership) (Microsoft Purview portal)"
-    url: "https://learn.microsoft.com/purview/purview-permissions"
-    kind: "learn"
-  - title: "Who can open Activity explorer, and so see previewed attachments (Purview role-group membership) (PowerShell)"
+  - title: "Who can open Activity explorer (Purview role-group membership) (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember"
     kind: "learn"
 videos: []
 related: ["role-groups","microsoft-purview-data-loss-prevention-enriched-audit-data-for-matched-rules","microsoft-purview-compliance-portal-endpoint-data-loss-prevention-endpoint-dlp-shows-full","sensitive-information-types"]
 controls:
-  - governs: "Who can open Activity explorer, and so see previewed attachments (Purview role-group membership)"
+  - governs: "Who can open Activity explorer (Purview role-group membership)"
     scope: "user"
     ui:
       surface: "Microsoft Purview portal"
@@ -74,19 +74,23 @@ changes:
     note: "New briefing: attachment preview in Activity explorer for GCC, GCC High and DoD, with the role groups that decide who sees it."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 47 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected: role-group membership is now described as who can open Activity explorer, not who can preview attachments; removed unsupported identity and no-action statements; full role-group path given."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 44
-  unconfirmed: 3
+  claims: 54
+  confirmed: 54
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "a6fd7aee1f0417a063415606db31397d"
+  attempts: 0
+  hash: "7b74c35167ab94571d545e13fee83a4a"
 ---
 
 ## What's changing
@@ -106,14 +110,14 @@ Microsoft has not stated whether the preview needs enabling. No source says exis
 ## Risk assessment
 
 **Data exposure**
-- The preview shows attachment content to Activity explorer users in the portal. Access to Activity explorer is granted through Purview role groups (Information Protection, Information Protection Investigators, Information Protection Analysts, and Information Protection Admins with Information Protection Readers) and the Compliance Administrator, Security Administrator and Security Reader role groups; membership of those is the control.
+- The roadmap describes attachment-content preview for admins; Microsoft has not documented which Activity explorer roles can use it. Access to Activity explorer is granted through Purview role groups (Information Protection, Information Protection Investigators, Information Protection Analysts, and Information Protection Admins with Information Protection Readers) and the Compliance Administrator, Security Administrator and Security Reader role groups.
 - Content explorer does not preview encrypted documents; Microsoft has not said how Activity explorer handles encrypted or labelled attachments.
 
 **Security & identity**
-- No change to sign-in or identity. The Activity explorer page states that an account must be explicitly assigned membership in one of its role groups or be explicitly granted the role.
+- The Activity explorer page states that an account must be explicitly assigned membership in one of its role groups or be explicitly granted the role.
 
 **Autonomy & actions**
-- No change: the preview displays content and takes no action on the email or its attachments.
+- The roadmap describes this update as previewing email attachments directly within Activity explorer without downloading the email.
 
 **Change & support**
 - Investigators who used to download flagged emails can review attachments in place, which reduces copies on admin workstations. Expect questions about unsupported file types until Microsoft documents which ones Activity explorer previews.
@@ -126,7 +130,7 @@ No meter or separate licence for attachment preview is published on that page or
 
 ## Scope
 
-- **Who sees it:** accounts that can open Activity explorer, through the role groups the Activity explorer page lists (Information Protection, Information Protection Investigators, Information Protection Analysts, Information Protection Admins with Information Protection Readers; Microsoft 365 role groups Compliance Administrator, Security Administrator and Security Reader).
+- **Who can open Activity explorer:** accounts in the role groups the Activity explorer page lists (Information Protection, Information Protection Investigators, Information Protection Analysts, Information Protection Admins with Information Protection Readers; Microsoft 365 role groups Compliance Administrator, Security Administrator and Security Reader).
 - **Content:** email attachments on Exchange Online events, as the roadmap describes.
 - **Clouds:** GCC, GCC High and DoD for this item; Worldwide is roadmap item 527834.
 - **Platform:** Web (Microsoft Purview portal).
@@ -135,8 +139,8 @@ No meter or separate licence for attachment preview is published on that page or
 ## Governance guidance
 
 ### Before rollout
-- List the members of each role group that opens Activity explorer in Microsoft Purview portal > Settings > Roles and scopes > Role groups, and note who holds Compliance Administrator, Security Administrator or Security Reader.
-- Remove from those role groups anyone who needs DLP event details but should not read attachment content, since Microsoft documents no separate role that gates the preview.
+- List the members of each role group that opens Activity explorer in Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group, and note who holds Compliance Administrator, Security Administrator or Security Reader.
+- Test attachment-preview access with an account from each Activity explorer role group before changing membership.
 - Tell investigators that attachments on Exchange Online events can be previewed in Activity explorer, so that they stop downloading flagged emails where a preview answers the question.
 
 ### At rollout
@@ -154,7 +158,7 @@ No meter or separate licence for attachment preview is published on that page or
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Who can open Activity explorer, and so see previewed attachments (Purview role-group membership)</strong><br><small>User</small><br><small class="controls__note">Role groups listed for Activity explorer: Information Protection, Information Protection Investigators, Information Protection Analysts, Information Protection Admins with Readers. Needs Role management.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and scopes › Role groups › Role groups for Microsoft Purview solutions › role group › Edit › Edit members of the role group › Choose users <a href="https://learn.microsoft.com/purview/purview-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;&lt;role-group&gt;&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who can open Activity explorer (Purview role-group membership)</strong><br><small>User</small><br><small class="controls__note">Role groups listed for Activity explorer: Information Protection, Information Protection Investigators, Information Protection Analysts, Information Protection Admins with Readers. Needs Role management.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and scopes › Role groups › Role groups for Microsoft Purview solutions › role group › Edit › Edit members of the role group › Choose users <a href="https://learn.microsoft.com/purview/purview-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;&lt;role-group&gt;&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide switch for attachment preview in Activity explorer</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting for this preview at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -170,17 +174,7 @@ The Activity explorer page states that "An account must be explicitly assigned m
 - Will Microsoft add a tenant setting to turn the preview off?
 
 <!-- rationale
-risk: Medium. Anyone who can open Activity explorer may now read attachment content in the portal, and Microsoft documents no separate content-viewer role or switch for this preview; Purview role-group membership is the control.
+risk: Medium. Attachment preview can expose flagged email content in the portal; Microsoft has not documented its content-access permissions or a separate switch.
 cost: Low. Activity explorer needs E5/A5/G5 licensing per Microsoft's Purview service description, and no separate licence or meter is published for attachment preview; the cost is admin time reviewing role groups.
 impact: Low. Only compliance and security staff who hold Activity explorer roles notice the change; end users see nothing.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: Attachment preview makes no change to sign-in or identity. | Found: Searched: "Activity explorer" preview email attachments read only sign in identity no actions. Read Activity explorer and its permissions reference; neither describes the attachment-preview identity or sign-in mechanism. | Fix: Remove 'No change to sign-in or identity.' Keep the following sourced sentence about explicit role membership.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The preview takes no action on the email or its attachments. | Found: Searched: "Activity explorer" preview email attachments read only sign in identity no actions. Read Activity explorer; the roadmap describes previewing attachments but neither source explicitly states that no actions occur. | Fix: Replace the bullet with 'The roadmap describes this update as previewing email attachments directly within Activity explorer without downloading the email.'
-- [unsupported, blocker] controls[0].governs; Scope: Who sees it; Risk assessment: Data exposure; Governance guidance; rationale: risk / applicability: Permission to open Activity explorer establishes permission to preview attachments, so its role-group membership is the attachment-content control. | Found: Searched: "Activity explorer" "attachment" "Content Viewer" role; "Activity explorer" email attachment preview permissions enable disable Content Viewer file types encrypted. Activity explorer lists tool-access roles but does not map them to attachment-preview permission. | Fix: Rename controls[0].governs to 'Who can open Activity explorer (Purview role-group membership)'. Replace Scope's 'Who sees it' lead with 'Who can open Activity explorer'. Replace the Data exposure bullet's opening with 'The roadmap describes attachment-content preview for admins; Microsoft has not documented which Activity explorer roles can use it.' Replace the Before rollout removal bullet with 'Test attachment-preview access with an account from each Activity explorer role group before changing membership.' Replace the risk rationale with 'Medium. Attachment preview can expose flagged email content in the portal; Microsoft has not documented its content-access permissions or a separate switch.' Keep the verified role lists, path and command without claiming they establish preview permission.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Microsoft Purview portal > Settings > Roles and scopes > Role groups is the place to list role-group members. | Found: Select Role groups. On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit ... On Edit members of the role group | Fix: Extend that bullet's path to 'Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group'. | Source: https://learn.microsoft.com/purview/purview-permissions
 -->
