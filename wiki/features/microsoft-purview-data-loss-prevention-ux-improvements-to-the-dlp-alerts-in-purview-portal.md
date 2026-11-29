@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "on"
+defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "included"
@@ -82,19 +82,23 @@ changes:
     note: "New briefing on the redesigned DLP Alerts page: inline events, four new columns, and the role groups that control who sees them."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 45 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Default state corrected to Not stated: Microsoft has not said the redesign reaches users automatically. Removed a Customize columns step that had no control row."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 43
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "8dc5f54a136593a8dd0f932a39845c98"
+  claims: 51
+  confirmed: 51
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "146552257213246ed025d04e3edf738d"
 ---
 
 ## What's changing
@@ -111,7 +115,7 @@ The roadmap item is marked Launched, general availability, with a January CY2026
 
 For a security or compliance team this is a workflow change, not a data or permission change. Analysts who triage DLP alerts in Purview will find the events, and the policy and rule that fired, on the main list, which should shorten triage. Written runbooks, training material and screenshots that walk through View details and the Events tab no longer match what analysts see.
 
-It also matters where your team triages. Microsoft's alerts documentation names the Microsoft Defender XDR dashboard as the recommended place to investigate and manage DLP alerts, and the Purview portal as the place to create and edit policies. Teams that already work DLP alerts in the Defender portal gain nothing from this change; teams that use the Purview page, for example because they lack Defender XDR licensing, get the improvement automatically.
+It also matters where your team triages. Microsoft's alerts documentation names the Microsoft Defender XDR dashboard as the recommended place to investigate and manage DLP alerts, and the Purview portal as the place to create and edit policies. Teams that already work DLP alerts in the Defender portal gain nothing from this change; teams that use the Purview page, for example because they lack Defender XDR licensing, are the audience for this improvement; Microsoft has not stated what happens on arrival without administrator action.
 
 ## Risk assessment
 
@@ -152,7 +156,7 @@ No meter is documented for the alerts page. A licence, price or charge specific 
 
 ### At rollout
 - Update triage runbooks and screenshots that send analysts through View details and the Events tab.
-- Show analysts the Location, DLP Rule name, DLP Policy name and Rule Action columns, and how to choose the columns they see with Customize columns.
+- Show analysts the Location, DLP Rule name, DLP Policy name and Rule Action columns.
 
 ### After rollout
 - Ask analysts after a few weeks whether triage time has fallen, and report slow loading or missing events through Microsoft support.
@@ -184,13 +188,4 @@ Microsoft Learn documents no setting to switch the redesigned layout off or to k
 risk: Low. The roadmap item describes a layout and performance change to an existing page; the four new columns are event properties Microsoft Learn already lists for DLP alert events, and access stays governed by Purview role groups.
 cost: Low. The only cost the sources show is analyst and admin time to update triage runbooks; the alerts page follows the licensing Microsoft publishes for DLP alerts, and nothing specific to this redesign is published.
 impact: Low. Only people who triage DLP alerts in the Microsoft Purview portal notice the new layout; end users see nothing.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; Why it matters: get the improvement automatically / default: The redesign is on by default and reaches Purview users automatically without administrator action. | Found: Searched: Purview DLP alerts redesigned unified view 537275 disable old layout PowerShell setting automatically default; "537275" "default" "automatically". Read roadmap and dlp-alerts-dashboard-get-started; neither states automatic rollout or an on-by-default state. | Fix: Set defaultState to "unknown". Replace 'get the improvement automatically' with 'are the audience for this improvement; Microsoft has not stated what happens on arrival without administrator action'. Keep the launched status and the roadmap's description of the new view.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity; Scope: Administrative units / role: Administrative unit restricted administrators see only their administrative unit's DLP alerts. | Found: If you're an administrative unit restricted admin, you'll only see the DLP alerts for your administrative unit. | Fix: Add the qualification 'The Permissions in the Microsoft Purview portal page also states that overlapping Microsoft Entra roles take precedence over scoped Purview assignments and grant unscoped access' with https://learn.microsoft.com/purview/purview-permissions#role-precedence-and-scope-behavior. | Source: https://learn.microsoft.com/purview/dlp-learn-about-dlp
-- [contradicted, minor] Governance guidance: At rollout; controls table / consistency: The checklist tells analysts to use Customize columns but the controls table has no row for that setting. | Found: Show analysts ... how to choose the columns they see with Customize columns. The table lists dashboard membership, content viewer membership and the absent layout switch, but not Customize columns. | Fix: Remove 'and how to choose the columns they see with Customize columns' from the At rollout bullet; that checklist setting has no controls-table row.
 -->

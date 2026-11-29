@@ -1,0 +1,1237 @@
+{
+  "slug": "oversharing",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "Oversharing: what can Copilot surface that people should not see, and how do you find and fix it?",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "3 blocking findings (claims 34, 44, 58)"
+    ]
+  },
+  "counts": {
+    "claims": 91,
+    "confirmed": 87,
+    "unconfirmed": 1,
+    "contradicted": 3,
+    "blocker": 3,
+    "major": 1,
+    "minor": 3
+  },
+  "summary": "Hold: the containment advice overstates what Restricted Content Discovery and restricted site access block. Microsoft documents an open-document exception for discovery restrictions and an external-participant exception for shared-channel access restrictions; the SAM licensing explanation also omits the required base subscription.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Organisation-level external sharing is configured in SharePoint admin center > Policies > Sharing > External sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+      "quote": "In the SharePoint admin center, expand Policies, and then select Sharing. Under External sharing, set your sharing level for SharePoint and OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Set-SPOTenant -SharingCapability <SharingCapabilities> sets the organisation's external sharing capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
+      "quote": "-SharingCapability: Determines what level of sharing is available for OneDrive and SharePoint sites. Type: Microsoft.Online.SharePoint.TenantManagement.SharingCapabilities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "OneDrive has its own -OneDriveSharingCapability parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
+      "quote": "-OneDriveSharingCapability: Determines what level of sharing is available for OneDrive sites. It corresponds to the SharingCapabilities for OneDrive sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "controls[0].note",
+      "type": "role",
+      "claim": "Set-SPOTenant requires a SharePoint Online administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
+      "quote": "You must be a SharePoint Online administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Tenant access restriction is enabled in SharePoint admin center > Policies > Access control > Site-level access restriction > Allow access restriction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "Expand Policies and select Access control. Select Site-level access restriction. Select Allow access restriction and then select Save.",
+      "severity": "minor",
+      "fix": "Keep the cited control-specific path. Add: 'The SharePoint readiness guide instead labels the option Enable site access restriction under Policies > Access control; the control-specific restricted-access-control page gives Site-level access restriction > Allow access restriction.' Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management for the differing labels."
+    },
+    {
+      "n": 6,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-SPOTenant -EnableRestrictedAccessControl $true enables site-level access restriction for the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "To enable site-level access restriction for your organization using PowerShell, run the following command: Set-SPOTenant -EnableRestrictedAccessControl $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "Site-level access restriction must be enabled for the organisation before individual sites can be restricted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "You must enable site-level access restriction for your organization before you can configure it for individual sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "Enabling organisation-level restricted access control can take up to one hour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "It might take up to one hour for the command to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Site restriction is configured in SharePoint admin center > Sites > Active sites > site > Settings > Restricted site access > Edit > Restrict SharePoint site access to only users in specified groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "expand Sites and select Active sites. Select the site you want to manage. In the Settings tab, select Edit in the Restricted site access section. Select the Restrict SharePoint site access to only users in specified groups check box.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site-url> -RestrictedAccessControl $true enables the site's group-based access restriction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps",
+      "quote": "-Identity: Specifies the URL of the site collection to update. -RestrictedAccessControl: Sets access restriction policy by group membership. PARAMVALUE: False | True",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "-RestrictedAccessControlGroups sets the site's restricted access control groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps",
+      "quote": "-RestrictedAccessControlGroups: Specifies the IDs of groups that have access under an access restriction policy. Type: System.Guid[]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "Restricted site access supports up to 10 groups per site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "For a site, you can configure up to 10 Microsoft Entra security groups or Microsoft 365 groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[2].note",
+      "type": "licensing",
+      "claim": "Restricted site access needs SharePoint Advanced Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "Prerequisites for restricted site access: See Prerequisites for SharePoint Advanced Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "The oversharing baseline report is reached through SharePoint admin center > Reports > Data access governance > View reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management",
+      "quote": "In the SharePoint admin center, expand Reports, and then select Data access governance. Under a category, select View reports.",
+      "severity": "minor",
+      "fix": "Include the report-category heading: 'Reports > Data access governance > Snapshot reports > View reports'. The Snapshot reports category is documented at https://learn.microsoft.com/sharepoint/data-access-governance-reports; retain the existing note that this row is the permissions baseline."
+    },
+    {
+      "n": 15,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Start-SPODataAccessGovernanceInsight with PermissionedUsers, SharePoint, Snapshot, Name and CountOfUsersMoreThan generates the permissions baseline.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps",
+      "quote": "Start-SPODataAccessGovernanceInsight -ReportEntity PermissionedUsers -Workload SharePoint -ReportType Snapshot -Name \"OversharingBaselineReport\" -CountOfUsersMoreThan 0",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[3].note",
+      "type": "licensing",
+      "claim": "The DAG report cmdlet requires a SAM licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps",
+      "quote": "SharePoint Advanced Management (SAM) license is required to run these reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[3].note",
+      "type": "role",
+      "claim": "DAG reporting is accessed with SharePoint administrator credentials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
+      "quote": "Sign in to the SharePoint admin center with the SharePoint administrator credentials for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "Custom item-level assessments are configured in Microsoft Purview portal > DSPM > Discover > Data risk assessments > Create custom assessment > Scan level > Item-level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Microsoft Purview portal > DSPM > Discover > Data risk assessments. To create your own custom data risk assessment, select Create custom assessment. Select Item-level on the Scan level page, and then Authenticate",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[4].api",
+      "type": "absence",
+      "claim": "Microsoft has not documented an API or cmdlet to create and run DSPM data risk assessments.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Purview DSPM data risk assessments create run API PowerShell cmdlet Microsoft Graph; \"data risk assessments\" \"PowerShell\" \"create\". Read oversharing, setup, permissions and Graph security-datasecurityandgovernance-overview; results document policies, not assessment creation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[4].note",
+      "type": "behaviour",
+      "claim": "Item-level scanning requires a registered Entra application authenticated on the Scan level page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "To specify the required settings, you must have a registered Entra application. Select Item-level on the Scan level page, and then Authenticate to specify the Entra application information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "summary",
+      "type": "behaviour",
+      "claim": "Oversharing is content accessible to a broader audience than needs it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
+      "quote": "It helps you identify sites with the broadest user access, such as sites with thousands of users, external guests, or \"Everyone except external users\" permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Everyone except external users is a built-in SharePoint group containing every internal user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
+      "quote": "EEEU is a built-in SharePoint group that automatically includes all internal users but excludes any external guests.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "An Anyone link can make a file broadly accessible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+      "quote": "Allow users to share files and folders by using links that anyone who has the link can access the files or folders without authenticating.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "summary",
+      "type": "behaviour",
+      "claim": "Copilot respects existing SharePoint and OneDrive permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "Copilot respects existing SharePoint and OneDrive permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "summary",
+      "type": "behaviour",
+      "claim": "Copilot can surface already overshared content to anyone with access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "If content is already overshared, Copilot can surface it to anyone who has access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Copilot does not create oversharing.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com \"Copilot\" \"does not\" \"oversharing\". Read architecture-data-protection-auditing and foundational deployment guidance; search excerpts cover existing access controls and indexing, not a general guarantee that Copilot cannot create oversharing.",
+      "severity": "major",
+      "fix": "Replace 'Copilot does not create it, but it finds it' with 'Copilot can surface content that is already overshared.' This is stated at https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing."
+    },
+    {
+      "n": 27,
+      "where": "What it is: How it works",
+      "type": "behaviour",
+      "claim": "Copilot grounds responses in data the user already has permission to access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/secure-govern-copilot-foundational-deployment-guidance",
+      "quote": "grounding responses in the data users already have permission to access",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What it is: How it works",
+      "type": "behaviour",
+      "claim": "Remediating oversharing is the first of the deployment blueprint's three pillars.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/secure-govern-copilot-foundational-deployment-guidance",
+      "quote": "This blueprint is organized into three pillars: Remediate oversharing; Set up guardrails; Meet regulations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What it is: How it works, Find row",
+      "type": "licensing",
+      "claim": "DAG reports are part of SharePoint Advanced Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-features-copilot-license",
+      "quote": "The following table lists the SharePoint Advanced Management features that are included in Microsoft Copilot licenses",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What it is: How it works, Find row",
+      "type": "behaviour",
+      "claim": "DAG provides per-site reports of permissions, sharing links and EEEU sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
+      "quote": "Site permissions report: Provides a comprehensive snapshot of the permission structure across all SharePoint and OneDrive sites. Sharing links reports: Identifies sites where users recently created the most sharing links",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What it is: How it works, Find row",
+      "type": "default",
+      "claim": "The DSPM default data risk assessment automatically runs weekly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "A default data risk assessment automatically runs weekly for the top 100 SharePoint sites based on usage in your organization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What it is: How it works, Find row",
+      "type": "behaviour",
+      "claim": "The SharePoint default assessment covers the top 100 sites by usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "A default data risk assessment automatically runs weekly for the top 100 SharePoint sites based on usage in your organization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What it is: How it works, Find row",
+      "type": "behaviour",
+      "claim": "DSPM provides custom data risk assessments, optionally with item-level scanning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Microsoft 365 custom assessments optionally support item-level scanning with remediation actions when you complete a one-time authentication process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What it is: How it works, Contain row",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery keeps a site out of Copilot.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery doesn't affect experiences that operate on content that's already in use by the user, such as summarizing an open document.",
+      "severity": "blocker",
+      "fix": "Replace 'Keep a site out of Copilot' with 'Limit a site's content in organisation-wide search and Copilot discovery; this does not prevent summarising an open document'. Cite https://learn.microsoft.com/sharepoint/restricted-content-discovery. The Copilot-licence SAM feature list also says 'unless a user had a recent interaction', while the control-specific page now includes recently interacted files; mention this documentation difference rather than promising complete exclusion."
+    },
+    {
+      "n": 35,
+      "where": "What it is: How it works, Contain row",
+      "type": "applicability",
+      "claim": "A DLP policy for Copilot can stop it summarising labelled files and emails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "A DLP policy for Copilot can keep Copilot from summarizing labeled files and emails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What it is: How it works, Fix row",
+      "type": "behaviour",
+      "claim": "Site access reviews let site owners correct permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/site-access-review",
+      "quote": "The Manage Access button provides a way for the site owner to take action by: Removing individual users; Modifying group memberships; Deleting links; Adjusting permissions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What it is: How it works, Fix row",
+      "type": "applicability",
+      "claim": "DSPM oversharing remediation includes applying sensitivity labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Create an auto-labeling policy: When sensitive information is found for unlabeled files, use Microsoft Purview Information Protection to create an auto-labeling policy to automatically apply a sensitivity label for sensitive data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What it is: How it works, Fix row",
+      "type": "applicability",
+      "claim": "DSPM oversharing remediation includes retention policies to delete old content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Create retention policies: When content hasn't been accessed for at least 3 years, use Microsoft Purview Data Lifecycle Management to automatically delete it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What it is: How it works",
+      "type": "behaviour",
+      "claim": "Microsoft describes SharePoint, OneDrive and Purview controls as limiting Copilot discovery without changing underlying user permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "SharePoint, OneDrive, and Microsoft Purview controls help limit what Copilot can discover and reference without changing the underlying user permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What it is: final paragraph",
+      "type": "behaviour",
+      "claim": "Shared Copilot Studio agents can run with credentials supplied by their maker rather than their user's identity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
+      "quote": "These embedded maker credentials are supplied at design time and can be used when the agent runs. If the agent is shared, another user might cause an action to run with the maker's access instead of their own.",
+      "severity": "minor",
+      "fix": "Add the Microsoft sources relied on but not cited: https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials for maker-credential sharing; https://learn.microsoft.com/microsoft-365/copilot/release-notes#april-7,-2026 for code interpreter on search results; and https://learn.microsoft.com/sharepoint/restricted-content-discovery for discovery scope and its open-document exception."
+    },
+    {
+      "n": 41,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Generative AI amplifies oversharing by proactively surfacing obsolete, over-permissioned or poorly governed content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Because of the power and speed AI can proactively surface content that might be obsolete, over-permissioned, or lack governance controls, generative AI amplifies the problem of oversharing data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Copilot code interpreter can analyse files found through enterprise search in Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#april-7,-2026",
+      "quote": "Copilot's code interpreter can now analyze files found via enterprise search in Chat, even if they weren't manually uploaded or linked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "The SharePoint readiness guidance says sharing settings default to the most permissive option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management",
+      "quote": "By default, SharePoint sets sharing settings to the most permissive option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: SharePoint Advanced Management",
+      "type": "licensing",
+      "claim": "Assigning at least one Microsoft Copilot licence is sufficient for an organisation to get SAM capabilities supporting Copilot deployment.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+      "quote": "Your organization must have one of the following base licenses: Office 365 E3, E5, or A5; Microsoft 365 E1, E3, E5, or A5; Microsoft 365 GCC, GCC-High, or DoD",
+      "severity": "blocker",
+      "fix": "Before the existing entitlement alternatives, add: 'The prerequisites also require a base licence: Office 365 E3, E5 or A5; Microsoft 365 E1, E3, E5 or A5; or Microsoft 365 GCC, GCC-High or DoD.' Keep the Copilot, Plan 1 and E7 alternatives conditional on these prerequisites, as documented at https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites."
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: SharePoint Advanced Management",
+      "type": "licensing",
+      "claim": "The SAM prerequisites list SharePoint K, P1 or P2 plus the SharePoint Advanced Management Plan 1 add-on as an entitlement route.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+      "quote": "Your subscription includes SharePoint K, P1, or P2, and your organization purchases the SharePoint Advanced Management Plan 1 add-on",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: SharePoint Advanced Management",
+      "type": "licensing",
+      "claim": "The SAM prerequisites list Microsoft 365 E7 as an entitlement route.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+      "quote": "Your organization has Microsoft 365 E7, also known as The Frontier Suite.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: SharePoint Advanced Management",
+      "type": "licensing",
+      "claim": "Some SAM features, including restricted site creation, require the Plan 1 add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+      "quote": "Some features, such as restricted site creation, require the SharePoint Advanced Management Plan 1 add-on",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: SharePoint Advanced Management",
+      "type": "licensing",
+      "claim": "The sensitivity label report in the Copilot-licence SAM feature list requires E5 or G5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-features-copilot-license",
+      "quote": "Sensitivity labels (Requires E5 or G5)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: SharePoint Advanced Management",
+      "type": "licensing",
+      "claim": "Microsoft 365 E5 administrators can access DAG reporting without other SAM features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
+      "quote": "IT administrators with Microsoft 365 E5 licensing can access Data access governance reporting, but can't view or use the other SharePoint Advanced Management features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: SharePoint Advanced Management",
+      "type": "licensing",
+      "claim": "E5-only DAG reporting does not provide snapshot reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
+      "quote": "The reports don't provide snapshot reports or remedial actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: SharePoint Advanced Management",
+      "type": "licensing",
+      "claim": "E5-only DAG reporting does not provide remedial actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
+      "quote": "The reports don't provide snapshot reports or remedial actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: SharePoint Advanced Management",
+      "type": "licensing",
+      "claim": "E5-only activity reports return up to 10,000 sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
+      "quote": "Activity reports are available but can return only up to 10,000 sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing: Data Security Posture Management",
+      "type": "licensing",
+      "claim": "The DSPM documentation refers licensing to the Microsoft Purview service description.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Microsoft Purview service description",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing: Data Security Posture Management",
+      "type": "cost",
+      "claim": "Some DSPM options require pay-as-you-go billing, with applicable configurations identified in the UI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-setup",
+      "quote": "For some options you must set up pay-as-you-go billing for your organization. When this billing model is applicable for specific configurations, you'll see notifications and instructions in the UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risks and limits: Containment leaves the item reachable",
+      "type": "behaviour",
+      "claim": "Copilot can return a link to an item whose summarisation a Copilot DLP policy blocks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "A DLP policy for Copilot can keep Copilot from summarizing labeled files and emails. Copilot can still return a link so the user can open the item outside Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risks and limits: Containment leaves the item reachable",
+      "type": "behaviour",
+      "claim": "The Copilot summarisation restriction leaves underlying user access permissions unchanged.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "controls help limit what Copilot can discover and reference without changing the underlying user permissions. Copilot can still return a link so the user can open the item outside Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risks and limits: Restricted site access needs both conditions",
+      "type": "behaviour",
+      "claim": "Restricted site access requires existing site or content permission as well as control-group membership; adding membership does not grant permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "For a user to access the content protected by this policy, the user needs both the site or content access permission and be a member of the restricted access control group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risks and limits: Restricted site access needs both conditions",
+      "type": "applicability",
+      "claim": "Users outside the configured groups cannot open a restricted site even with prior permissions or a link.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "For shared channel sites, restricted access control applies only to internal users in the resource tenant. External participants accessing the shared channel from another tenant aren't evaluated against the restricted access control policy.",
+      "severity": "blocker",
+      "fix": "Qualify the outside-group claim, including the controls[2] scope description, with: 'For shared channel sites, this restriction applies only to internal users in the resource tenant. External participants from another tenant are not evaluated against it; their access remains determined by shared-channel and associated SharePoint site permissions.' Cite https://learn.microsoft.com/sharepoint/restricted-access-control."
+    },
+    {
+      "n": 59,
+      "where": "controls[2].governs",
+      "type": "applicability",
+      "claim": "Copilot and organisation-wide search honour restricted site access policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "Restricted site access control policy is honored in organization-wide search experiences and Microsoft Copilot experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risks and limits: Teams channel sites are separate",
+      "type": "applicability",
+      "claim": "Restrictions on a team-connected site do not automatically apply to its shared or private channel sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "Restricted site access policies applied to a team-connected site don't automatically apply to its shared or private channel sites. Configure site access restriction separately for each shared or private channel site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risks and limits: The DSPM default assessment misses less-used sites",
+      "type": "behaviour",
+      "claim": "The first default assessment results have a four-day delay.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "The first time the default assessment is created there's a 4-day delay before results are displayed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Risks and limits: The DSPM default assessment misses less-used sites",
+      "type": "behaviour",
+      "claim": "Custom assessment results require a wait of at least 48 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "After a custom assessment has run, wait at least 48 hours to see the results that don't update again.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risks and limits: The DSPM default assessment misses less-used sites",
+      "type": "behaviour",
+      "claim": "Custom assessment results do not update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "You'll need a new assessment to see any changes in the results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risks and limits: The DSPM default assessment misses less-used sites",
+      "type": "behaviour",
+      "claim": "Custom assessment results expire after 30 days, with duplication used to obtain results again.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "To rerun a custom data risk assessment, and to see results after the 30-day expiration, use the duplicate option to create a new assessment with the same selections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Risks and limits: Item-level scanning is narrow",
+      "type": "applicability",
+      "claim": "Item-level scanning and remediation currently apply only to SharePoint sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Item-level scanning and remediation for items that are potentially overshared is applicable to Microsoft 365 only, and currently restricted to SharePoint sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Risks and limits: Item-level scanning is narrow",
+      "type": "behaviour",
+      "claim": "Item-level scanning supports a maximum of 10 SharePoint sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "A current maximum of 10 SharePoint sites for item-level scanning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Risks and limits: Item-level scanning is narrow",
+      "type": "applicability",
+      "claim": "OneDrive is not currently supported for item-level scanning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "OneDrive currently isn't supported for item-level scanning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Risks and limits: Item-level scanning is narrow",
+      "type": "behaviour",
+      "claim": "The item-level scan flags items with sharing links for external or anonymous users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "This scan identifies items as potentially overshared if they have a sharing link for external or anonymous users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Risks and limits: Item-level scanning is narrow",
+      "type": "behaviour",
+      "claim": "Data risk assessments have a maximum of 200,000 items per location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "A maximum of 200,000 items per location, which applies to both a custom data risk assessment and a default data risk assessment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Risks and limits: Removing a sharing link can block legitimate users",
+      "type": "behaviour",
+      "claim": "Microsoft advises using Remove sharing link sparingly because it can prevent legitimate access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "This is an action to be used sparingly because it could prevent people from accessing the item legitimately.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Risks and limits: Removing a sharing link can block legitimate users",
+      "type": "behaviour",
+      "claim": "After removing such a link, the owner must set a less permissive link for authorised users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "In this scenario, the site owner or item owner must then set a less permissive sharing link type for authorized users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Risks and limits: Site access reviews stop at SharePoint",
+      "type": "applicability",
+      "claim": "Site access reviews support SharePoint sites but not OneDrive accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/site-access-review",
+      "quote": "Site access review supports only SharePoint sites. It currently doesn't support OneDrive accounts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Risks and limits: Site access reviews stop at SharePoint",
+      "type": "behaviour",
+      "claim": "Site access reviews can be initiated for up to 100 sites at a time from the DAG report web view.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/site-access-review",
+      "quote": "You can initiate site access reviews for up to 100 sites directly from the web view of data access governance reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Risks and limits: Site access reviews stop at SharePoint",
+      "type": "availability",
+      "claim": "Site access reviews are unavailable in Microsoft 365 operated by 21Vianet.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/site-access-review",
+      "quote": "Microsoft 365 operated by 21Vianet doesn't support site access reviews, even if you have the required licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Risks and limits: Site access reviews stop at SharePoint",
+      "type": "availability",
+      "claim": "DAG reports are unavailable in Microsoft 365 operated by 21Vianet.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
+      "quote": "The reports are currently unavailable for Microsoft 365 operated by 21Vianet, even if you have the required licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "Set-SPOSite requires the SharePoint Online administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps",
+      "quote": "You must be a SharePoint Online administrator and be a site collection administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "The administrator running Set-SPOSite must also be a site collection administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps",
+      "quote": "You must be a SharePoint Online administrator and be a site collection administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "The Microsoft Entra Compliance Administrator role can view, create and edit in DSPM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-permissions",
+      "quote": "Roles and role groups that can view, create, and edit in Data Security Posture Management: Microsoft Entra Compliance Administrator role",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "The Microsoft Entra Global Administrator role can view, create and edit in DSPM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-permissions",
+      "quote": "Roles and role groups that can view, create, and edit in Data Security Posture Management: Microsoft Entra Global Administrator role",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "The Microsoft Purview Compliance Administrator role group can view, create and edit in DSPM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-permissions",
+      "quote": "Roles and role groups that can view, create, and edit in Data Security Posture Management: Microsoft Purview Compliance Administrator role group",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Governance controls: How the controls interact",
+      "type": "behaviour",
+      "claim": "Each site's sharing setting must be the same as or more restrictive than the organisation's.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+      "quote": "Each site has its own sharing setting that you can set independently, though it must be at the same or more restrictive setting as the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Governance controls: How the controls interact",
+      "type": "behaviour",
+      "claim": "OneDrive sharing can be more restrictive than SharePoint sharing but not more permissive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+      "quote": "The OneDrive setting can be more restrictive than the SharePoint setting, but not more permissive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Governance controls: How the controls interact",
+      "type": "default",
+      "claim": "Delegation of restricted access control management to site administrators is off by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "By default, the delegation is turned off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Governance controls: How the controls interact",
+      "type": "command",
+      "claim": "Set-SPOTenant -DelegateRestrictedAccessControlManagement $true enables delegation to site administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "If you decide to enable it, run the following command: Set-SPOTenant -DelegateRestrictedAccessControlManagement $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Governance controls: How the controls interact",
+      "type": "behaviour",
+      "claim": "Site administrators must justify changes to restricted site access policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "If they update the policy, they need to provide appropriate justification on why the policy is being updated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Governance controls: How the controls interact",
+      "type": "default",
+      "claim": "By default, sharing a site and its content does not follow the restricted site access policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "By default, sharing SharePoint sites and their content doesn't follow the restricted site access policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Governance controls: How the controls interact",
+      "type": "command",
+      "claim": "Set-SPOTenant -AllowSharingOutsideRestrictedAccessControlGroups $false restricts sharing outside the control groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "To restrict the sharing capability to users outside of the restricted access control group, run the following PowerShell command in SharePoint Online Management Shell as an administrator: Set-SPOTenant -AllowSharingOutsideRestrictedAccessControlGroups $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "Governance controls: Elsewhere",
+      "type": "behaviour",
+      "claim": "Applying site access restriction is logged as an audit event in Microsoft Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "The Microsoft Purview portal provides audit events that help you monitor site access restriction activities. The system logs audit events for the following activities: Applying site access restriction for a site",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Governance controls: Elsewhere",
+      "type": "behaviour",
+      "claim": "Removing site access restriction is logged as an audit event in Microsoft Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "The system logs audit events for the following activities: Removing site access restriction for a site",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "Governance controls: Elsewhere",
+      "type": "behaviour",
+      "claim": "Changing site access restriction groups is logged as an audit event in Microsoft Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "The system logs audit events for the following activities: Changing site access restriction groups for a site",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Governance controls: Elsewhere",
+      "type": "behaviour",
+      "claim": "Site administrators' justifications for updating site access restriction are logged as audit events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "The system logs audit events for the following activities: Site admin's justification for updating site access restriction",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T21:58:51.343Z",
+    "summary": {
+      "links": 15,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/secure-govern-copilot-foundational-deployment-guidance",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/data-security-posture-management-setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/data-security-posture-management-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/data-access-governance-reports",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-features-copilot-license",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/site-access-review",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Organisation-level external sharing level for SharePoint and OneDrive",
+        "docs": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+        "reachable": true,
+        "segments": [
+          "Policies",
+          "Sharing",
+          "External sharing"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Organisation-level external sharing level for SharePoint and OneDrive",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether site-level access restriction can be used in the organisation",
+        "docs": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+        "reachable": true,
+        "segments": [
+          "Policies",
+          "Access control",
+          "Site-level access restriction",
+          "Allow access restriction"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether site-level access restriction can be used in the organisation",
+        "docs": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which groups' members can open a given site, in Copilot and search as well",
+        "docs": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+        "reachable": true,
+        "segments": [
+          "Sites",
+          "Active sites",
+          "Settings",
+          "Restricted site access",
+          "Edit",
+          "Restrict SharePoint site access to only users in specified groups"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which groups' members can open a given site, in Copilot and search as well",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps",
+        "reachable": true,
+        "token": "Set-SPOSite",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Oversharing baseline: report of sites by number of permissioned users",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management",
+        "reachable": true,
+        "segments": [
+          "Reports",
+          "Data access governance",
+          "View reports"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Oversharing baseline: report of sites by number of permissioned users",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spodataaccessgovernanceinsight?view=sharepoint-ps",
+        "reachable": true,
+        "token": "Start-SPODataAccessGovernanceInsight",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Custom data risk assessments, including item-level scanning and remediation of overshared SharePoint items",
+        "docs": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+        "reachable": true,
+        "segments": [
+          "DSPM",
+          "Discover",
+          "Data risk assessments",
+          "Create custom assessment",
+          "Scan level",
+          "Item-level"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

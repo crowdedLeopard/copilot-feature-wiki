@@ -2,37 +2,757 @@
   "slug": "microsoft-teams-copilot-in-teams-meetings-responses-can-be-exported-to-word-and-excel",
   "roadmapId": 481352,
   "title": "Microsoft Teams: export Copilot meeting responses to Word and Excel",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-11-29",
   "version": 2,
-  "model": "none",
-  "engine": "manual",
-  "attempts": 1,
-  "hold": {
-    "reason": "unverified",
-    "since": "2026-11-29",
-    "reasons": [
-      "Written but not yet checked against Microsoft Learn."
-    ]
-  },
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [
+    "claim 50: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": null,
   "counts": {
-    "claims": 0,
-    "confirmed": 0,
-    "unconfirmed": 0,
+    "claims": 53,
+    "confirmed": 52,
+    "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 4
   },
-  "summary": "Written but not yet checked against Microsoft Learn.",
-  "claims": [],
-  "precheck": null,
+  "summary": "Pass: the administrator paths, licensing and export restrictions are supported. Cite Microsoft's export support instructions and acknowledge the narrower cmdlet reference; the assertion that administrators see nothing new is unconfirmed.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft Teams and Microsoft Copilot (Microsoft 365) as the products.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is May CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope; Open questions; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Mac, not web or mobile.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2025-05-01T23:15:57.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-05-01T23:15:57\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "Export is user-opt-in: an available option the user chooses on a response.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now, certain responses from Copilot in Teams meetings will have an option to ‘edit in’ Word or Excel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The export option is included within the licence required for Copilot in Teams meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "Prerequisites\n- An add-on Microsoft Copilot license for intended users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Copilot in Teams meetings requires an add-on Microsoft Copilot licence for intended users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "An add-on Microsoft Copilot license for intended users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance controls",
+      "type": "licensing",
+      "claim": "Meeting options in sensitivity labels and custom meeting templates require Teams Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "Meeting options in sensitivity labels and custom meeting templates require Teams Premium.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The copying control is in Teams admin center at Meetings > Meeting policies > policy > Content sharing > Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "In the Teams admin center, expand Meetings, and then select Meeting policies. Choose the policy that you want to update, or create a new one. In the Content sharing section, set Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts to Off",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -CopyRestriction $false sets the copying-policy control using MicrosoftTeams PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "This parameter enables a setting that controls a meeting option which allows users to disable right-click or Ctrl+C to copy, Copy link, Forward message, and Share to Outlook for meeting chat messages.\nType: Boolean",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].scope and governs; Governance controls",
+      "type": "applicability",
+      "claim": "The copying policy is a per-organizer control over whether organizers can restrict participants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "As an admin, you can choose whether organizers in your organization can restrict participants from copying or forwarding meeting chat messages, live captions, transcripts, and AI-generated insights in the meeting recaps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; Governance controls",
+      "type": "default",
+      "claim": "The administrator's per-organizer copying setting is On by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "By default, this per-organizer setting is set On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning the copying policy Off removes the organizer's restriction option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "When you use a policy to turn off this feature, organizers won't see the Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts setting in their meeting options or template.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Why it matters; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "The Teams administrator policy alone cannot enforce use of the copy restriction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "You can use the Teams admin policy to allow or prevent meeting organizers from using the Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts feature, but can't enforce the use of the feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The Copilot control is in Teams admin center at Meetings > Meeting policies > policy > Recording & transcription > Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select an existing policy or create a new one. Go to the Recording & transcription section and find the Copilot setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled sets the organizer's default Copilot option to Off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "To set the organizer's default Copilot option to Off and allow them to change it, use the following script:\nSet-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled",
+      "severity": "minor",
+      "fix": "Add to this row's note: 'The Teams guidance documents Disabled; the cmdlet reference currently lists only Enabled and EnabledWithTranscript under possible Copilot values.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy for that discrepancy."
+    },
+    {
+      "n": 21,
+      "where": "controls[1].note and governs; Governance controls",
+      "type": "behaviour",
+      "claim": "Policy Off is an organizer default, not an enforced block: organizers can change it to Only during the meeting or During and after the meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "When organizers with this policy create meetings and events, Copilot's default value in their meeting options is Off. Organizers can change this value to Only during the meeting or During and after the meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "User licence assignment is at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section, select the boxes for the licenses that you want to assign, then select Save changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[2].api; Governance controls",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns the selected licence to the user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].note; Scope; Governance controls; rationale: impact",
+      "type": "licensing",
+      "claim": "User licence assignment controls entitlement to Copilot in meetings, including the export option; unlicensed participants do not receive this option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "Each participant with a Microsoft Copilot license in a meeting or in an event with up to 1,000 attendees can ask prompts that are only visible to them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[3].ui and api; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No tenant or policy switch specific to Word and Excel response export is documented on either administrator UI or automation surfaces in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Copilot export Word Excel tenant policy switch Set-CsTeamsMeetingPolicy export CopyRestriction'; opened Set-CsTeamsMeetingPolicy, Manage Teams meeting transcription, Manage chat for sensitive Teams meetings and the Teams Copilot support page; no export-only switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "summary; What's changing; Risk assessment; Scope",
+      "type": "record",
+      "claim": "The roadmap's Word option appears for responses longer than 1,300 characters.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The ‘edit in’ option for Word will be available for Copilot responses that are long (more than 1300 characters)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes opening a Word document with the exported response written into it.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "will automatically open a Word document with the response written.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "summary; What's changing; Risk assessment; Scope",
+      "type": "record",
+      "claim": "The roadmap's Excel option appears for responses formatted as a table.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The ‘edit in’ option for Excel will be available for Copilot responses that are formatted in a table",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes opening an Excel file with the formatted response added.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "will automatically open an Excel file with the formatted response added.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Why it matters; Risk assessment; Scope; Governance guidance; Governance controls",
+      "type": "record",
+      "claim": "According to the roadmap, export requires copying or forwarding of meeting chat, live captions, transcript and Copilot responses to be allowed; the copy restriction blocks export.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot responses can only be exported if the meeting policy for the meeting is set to allow copying or forwarding of meeting chat, live captions, transcript, and Copilot responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "record",
+      "claim": "The roadmap says export inherits the meeting's sensitivity label, with meeting sensitivity labels available to Teams Premium users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The export capability will also inherit the sensitivity label of the meeting (sensitivity labels are available to Teams Premium users).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap presents export as a user-selected option on the user's Copilot response.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now, certain responses from Copilot in Teams meetings will have an option to ‘edit in’ Word or Excel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Risk assessment; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "Purview guidance says sensitivity labels protecting Teams meetings and chat are not currently recognized by Copilot and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-m365-copilot-considerations",
+      "quote": "Sensitivity labels that protect Teams meetings and chat aren't currently recognized by Copilot and agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Purview guidance says copying chat data cannot be prevented for a destination item in this Copilot label scenario.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-m365-copilot-considerations",
+      "quote": "For example, data returned from a meeting chat or channel chat won't display an associated sensitivity label, copying chat data can't be prevented for a destination item, and the sensitivity label can't be inherited.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Risk assessment; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "Purview guidance says those meeting and chat labels cannot be inherited, differing from the roadmap's export description.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-m365-copilot-considerations",
+      "quote": "For example, data returned from a meeting chat or channel chat won't display an associated sensitivity label, copying chat data can't be prevented for a destination item, and the sensitivity label can't be inherited.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot meeting responses summarize discussion, who said what, and follow-up tasks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "Participants and organizers can learn things like who said what and where people agree or disagree. Microsoft Copilot in Teams can also recommend follow-up tasks, all in real time during a meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The exported Word and Excel documents can be further edited and shared for collaboration.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/get-started-with-copilot-in-microsoft-teams-meetings-0bf9dd3c-96f7-44e2-8bb8-790bedf066b1",
+      "quote": "Edit Copilot's responses in Word or Excel\nCopilot in Teams for meetings can help your team get started on important documents that can be exported to Word or Excel for further collaboration.",
+      "severity": "minor",
+      "fix": "Add https://support.microsoft.com/office/get-started-with-copilot-in-microsoft-teams-meetings-0bf9dd3c-96f7-44e2-8bb8-790bedf066b1 to sources for the documented export and collaboration behavior."
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented the storage destination of this Word or Excel response export.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot in Teams Word Excel saved export' and 'Copilot Teams meetings export new Word document Excel file'; opened Catch up on meetings with Microsoft Copilot in Teams and Manage Teams meeting transcription. Neither specifies the export destination.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No sign-in change is described for the response export option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Copilot meeting responses export Word Excel sign-in permissions autonomous automatic user select admin experience'; read the roadmap, Catch up on meetings with Microsoft Copilot in Teams and Manage Teams meeting transcription; no export-specific sign-in change is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No permissions change is described for the response export option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Copilot meeting responses export Word Excel sign-in permissions autonomous automatic user select admin experience'; read the roadmap, Catch up on meetings with Microsoft Copilot in Teams and Manage Teams meeting transcription; no export-specific permissions change is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "No autonomous action is described for the response export option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Copilot meeting responses export Word Excel sign-in permissions autonomous automatic user select admin experience'; read the roadmap and Teams Copilot support page. Export is described as selecting Open in Word or Open in Excel, not an autonomous action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Depending on Purview retention policies, Copilot prompts and responses during meetings might be retained for compliance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "Depending on your organization's Microsoft Purview retention policies, Copilot prompts and responses during meetings might be retained for compliance purposes, even if recording and transcription are turned off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Change & support",
+      "type": "record",
+      "claim": "Export produces a document or file separate from the meeting response.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "will automatically open a Word document with the response written. The ‘edit in’ option for Excel will be available for Copilot responses that are formatted in a table, and will automatically open an Excel file with the formatted response added.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this export option, so the briefing attributes its behavior to the roadmap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Teams edit in' and 'Teams meetings Word Excel edit 481352'; read Manage Teams meeting transcription and Manage chat for sensitive Teams meetings. The export option is described on Microsoft Support, not those Learn pages.",
+      "severity": "minor",
+      "fix": "Replace the second sentence of What's changing with: 'Microsoft Support documents opening qualifying responses in Word or Excel; the roadmap additionally describes sensitivity-label inheritance.' Cite https://support.microsoft.com/office/get-started-with-copilot-in-microsoft-teams-meetings-0bf9dd3c-96f7-44e2-8bb8-790bedf066b1."
+    },
+    {
+      "n": 45,
+      "where": "summary; Why it matters; rationale: impact",
+      "type": "record",
+      "claim": "As the feature rolls out, qualifying Copilot meeting responses offer the export option without an export-specific administrator enablement step.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\"; Now, certain responses from Copilot in Teams meetings will have an option to ‘edit in’ Word or Excel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope: Out of scope",
+      "type": "availability",
+      "claim": "Copilot in Teams meetings is unavailable in end-to-end encrypted meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "Microsoft Copilot in Teams meetings and events isn't available in end-to-end encrypted meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls; Why it matters; Cost and licensing; rationale: risk",
+      "type": "applicability",
+      "claim": "A sensitivity label can enforce Prevent copying and forwarding of meeting chat, live caption, and transcripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "Any meeting settings applied by the label can't be changed directly in Teams.\nMeeting settings that you can apply with a sensitivity label:\nPrevent copying and forwarding of meeting chat, live caption, and transcripts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls; Why it matters; Cost and licensing; rationale: risk",
+      "type": "applicability",
+      "claim": "A custom meeting template can enforce the copying restriction by locking the option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/create-custom-meeting-template",
+      "quote": "To prevent the meeting organizer from changing an option, select the option and then select lock.\nOrganizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "A meeting sensitivity label preventing copying chat content overrides the Teams administrator policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "Meetings with a sensitivity label that prevents copying chat content to the clipboard override the Teams admin policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Administrators see nothing new from this feature.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Copilot meeting responses export Word Excel sign-in permissions autonomous automatic user select admin experience'; opened Manage Teams meeting transcription, Manage chat for sensitive Teams meetings and the Teams Copilot support page; no unchanged-admin-UX statement.",
+      "severity": "minor",
+      "fix": "Remove 'and admins' from the rationale's final clause, leaving 'people without the licence see nothing new'."
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence for this export option in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Teams meetings export Word Excel separate license price meter'; opened Manage Teams meeting transcription, License options for Microsoft Copilot, Microsoft Copilot service description and Catch up on meetings with Microsoft Copilot in Teams; no export-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price for this export option in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Teams meetings export Word Excel separate license price meter'; opened Manage Teams meeting transcription, License options for Microsoft Copilot, Microsoft Copilot service description and Catch up on meetings with Microsoft Copilot in Teams; no export-specific price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate meter for this export option in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Teams meetings export Word Excel separate license price meter'; opened Manage Teams meeting transcription, License options for Microsoft Copilot, Microsoft Copilot service description and Catch up on meetings with Microsoft Copilot in Teams; no export-specific meter.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T21:58:48.521Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/ai-m365-copilot-considerations",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/create-custom-meeting-template",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=481352",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether organisers can stop participants copying or forwarding meeting chat, captions and transcripts",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Content sharing",
+          "Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether organisers can stop participants copying or forwarding meeting chat, captions and transcripts",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Organisers' default Copilot option in meetings and events",
+        "docs": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Recording & transcription",
+          "Copilot"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Organisers' default Copilot option in meetings and events",
+        "docs": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which users hold the add-on Microsoft Copilot licence that Copilot in meetings needs",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "Active users",
+          "Licenses and Apps",
+          "Licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which users hold the add-on Microsoft Copilot licence that Copilot in meetings needs",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
   "history": [
     {
       "date": "2026-11-29",
       "status": "held",
       "version": 1,
       "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-29",
+      "status": "held",
+      "version": 2,
+      "model": "none"
     }
   ]
 }

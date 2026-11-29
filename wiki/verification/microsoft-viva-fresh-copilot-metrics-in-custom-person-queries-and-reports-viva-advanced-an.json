@@ -1,0 +1,698 @@
+{
+  "slug": "microsoft-viva-fresh-copilot-metrics-in-custom-person-queries-and-reports-viva-advanced-an",
+  "roadmapId": 562017,
+  "title": "Viva Insights advanced analysis: Microsoft 365 Copilot metrics two to three days old in custom person queries and reports",
+  "status": "verified-with-gaps",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 52,
+    "confirmed": 51,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 0,
+    "minor": 4
+  },
+  "summary": "The briefing passes: Microsoft supports the freshness timelines, analyst access control and advanced analysis licensing. Minor corrections should distinguish the dashboard's licensing threshold, remove an already answered scope question and align the time-bound assignment advice with the controls table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Copilot metrics in custom person queries and reports now reach two to three days before today.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metric-availability",
+      "quote": "Microsoft 365 Copilot metrics (except Copilot for Sales metrics) are available up to two to three days before the current date under normal circumstances.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is August CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap associates this item with Microsoft Viva and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Viva\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-09-21T23:04:49.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-21T23:04:49\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The fresher data is available within existing advanced analysis without a separate administrator opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-analysis-powershell",
+      "quote": "Advanced analysis is on by default, but users can't access advanced analysis until the Microsoft 365 global admin assigns the roles of Insights admin and Insights analyst.",
+      "severity": "minor",
+      "fix": "Keep defaultState as on and add https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-analysis-powershell to sources; it explicitly documents the surrounding advanced analysis default. The cited metric-availability page states that existing reports and queries produce output on the new timelines."
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.model; front matter: cost; rationale: cost",
+      "type": "licensing",
+      "claim": "Advanced analysis is included in the Microsoft Copilot licence already held by the employees being analysed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "Microsoft Copilot plans also include manager, leader, and advanced analysis for all employees who have an assigned Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Copilot plans include manager and leader insights as well as advanced analysis for employees assigned a Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "Microsoft Copilot plans also include manager, leader, and advanced analysis for all employees who have an assigned Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Advanced analysis requires at least 50 assigned Viva Insights licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The 50-licence threshold can combine Microsoft Copilot and Viva Insights licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "For example, 30 assigned Microsoft Copilot licenses (which include the Viva Insights service plan) + 20 assigned Viva Insights licenses = 50 assigned Viva Insights licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Environment requirements page also states a 50-licence minimum for the Microsoft Copilot Dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard.",
+      "severity": "minor",
+      "fix": "Remove 'and the Microsoft Copilot Dashboard' from the licence bullet. The dashboard's own page at https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard states: 'A minimum of 50 assigned Viva Insights licenses, or 1 assigned Copilot license (including the Viva Insights service plan), is required for data processing to kick off.' Keep this briefing's threshold statement about advanced analysis."
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licensing requirement for this freshness change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Insights advanced analysis Copilot metrics custom person queries licensing pricing consumption meter freshness 562017. Opened environment-requirements, metric-availability and introduction-to-templates; no separate freshness licence stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The Environment requirements page publishes no meter for advanced analysis queries in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Insights advanced analysis Copilot metrics custom person queries licensing pricing consumption meter freshness 562017. Read the full environment-requirements page, including Pricing; it names licence entitlement and account-team pricing, not a query meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing: Analysts; rationale: cost",
+      "type": "licensing",
+      "claim": "An employee needs only the Insights Analyst role to use analyst features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/introduction-to-templates",
+      "quote": "To use analyst features, an employee needs only to have the Insights Analyst role assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing: Analysts",
+      "type": "behaviour",
+      "claim": "The predefined report templates require Power BI Desktop.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/introduction-to-templates",
+      "quote": "The predefined templates available in the Analysis page require the use of the Power BI Desktop, December 2022 version or newer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing: Analysts",
+      "type": "licensing",
+      "claim": "Power BI Desktop needs no licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/introduction-to-templates",
+      "quote": "You don’t need a license for Power BI Desktop; you can download it for free",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Open questions: first question",
+      "type": "applicability",
+      "claim": "The freshness timelines apply to any report or query using Copilot metrics, including custom person queries and pre-existing templates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metric-availability",
+      "quote": "Any report or query that uses Copilot metrics, such as a custom person query or pre-existing report template, produces Copilot-related output data based on the timelines below for analyst users.",
+      "severity": "minor",
+      "fix": "Remove the first Open questions bullet asking whether the window applies beyond person queries and templates. The cited page explicitly says 'Any report or query that uses Copilot metrics', which the briefing already reports correctly."
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft qualifies the freshness timelines as applying under normal circumstances.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metric-availability",
+      "quote": "Microsoft 365 Copilot metrics (except Copilot for Sales metrics) are available up to two to three days before the current date under normal circumstances.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Why it matters; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The most recent allowed To date indicates the latest date with Copilot data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metric-availability",
+      "quote": "When you customize the time period for your query or report, the most recent allowed To date indicates the latest date for which Copilot data is available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing: timelines",
+      "type": "behaviour",
+      "claim": "Day-level queries and reports have Copilot data two to three days before the current date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metric-availability",
+      "quote": "Day-level queries and reports - The most recent Copilot data is available two to three days prior to the current date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing: timelines",
+      "type": "behaviour",
+      "claim": "Week-level grouping runs from Sunday to Saturday.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metric-availability",
+      "quote": "Week-level (Sunday to Saturday) queries and reports",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing: timelines",
+      "type": "behaviour",
+      "claim": "Copilot data for a completed week is available two to three days after the week ends.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metric-availability",
+      "quote": "The most recent Copilot data for the completed week is available two to three days after the week was completed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing: timelines",
+      "type": "behaviour",
+      "claim": "Copilot data for a completed month is available two to three days after the month ends.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metric-availability",
+      "quote": "The most recent Copilot data for the completed month is available two to three days after the month was completed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Copilot for Sales metrics are excluded from the two-to-three-day window and have data up to six days before today.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metric-availability",
+      "quote": "For the Copilot for Sales metrics, the most recent data is available up to six days before the current date under normal circumstances.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing: history",
+      "type": "behaviour",
+      "claim": "Copilot metrics have up to 13 months of historical data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metric-availability",
+      "quote": "Copilot metrics are available for up to 13 months of historical data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing: collaboration comparison",
+      "type": "behaviour",
+      "claim": "The custom person query page gives collaboration data freshness of up to two days before today.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/person-query",
+      "quote": "The most recent collaboration data is available up to two days prior to the current date",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "summary; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Day-level results for days inside the freshness window can contain zeroes or incomplete values when run too early.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metrics",
+      "quote": "some metrics will be populated with zeroes or incomplete values in the output for any days less than two to three days from the current date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Week-level results run before two to three days after week completion can contain incomplete values for the most recent week.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metrics",
+      "quote": "some metrics will be populated with zeroes or incomplete aggregated values in the output within the most recent week.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Scope: Who is measured",
+      "type": "licensing",
+      "claim": "Employees without a Microsoft 365 Copilot licence have NULL values rather than measurable Copilot activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metrics",
+      "quote": "\"NULL\" values indicate employees who don't have a Microsoft 365 Copilot license, and who therefore don't have measurable Copilot activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes fresher values for key existing Copilot metrics, rather than describing new metrics.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Key Microsoft 365 Copilot metrics in custom person queries and reports will have values up to 2-3 days old from the current date. This will provide fresher copilot usage analysis to analysts in Viva Advanced analysis.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "role",
+      "claim": "Insights Analysts can view de-identified individual-level organisational and Microsoft 365 data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/user-roles",
+      "quote": "View de-identified, individual-level data: Organizational data (HR fields, such as level or organization) and Microsoft 365 data (metrics about collaboration and relationships)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Providing personal data can let an analyst discern whose metrics are computed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/privacy/privacy",
+      "quote": "However, if you choose to provide personal data, the analyst can discern whose metrics are being computed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "The Insights Administrator uploads organisational attributes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/user-roles",
+      "quote": "Organizational data | Verify whether organizational data quality is high enough for analysis and upload custom organizational data files | X",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "An analyst can manually run a query.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/person-query",
+      "quote": "Select the Run button in the screen’s upper right to run the query.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "default",
+      "claim": "Auto-refresh for custom person queries is off by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/person-query",
+      "quote": "Auto-refresh is off by default and is available for any query in which the Time period is not set to \"Custom.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Queries can run automatically through auto-refresh.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/person-query",
+      "quote": "When turned on, your query runs automatically and refreshes whenever a new, complete set of data becomes available, based on the aggregation type",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].ui; Governance controls: table",
+      "type": "admin-path",
+      "claim": "Assign Insights Analyst access in Microsoft 365 admin center through Settings > Viva > Viva Insights > Add-on Plan > Insights Analyst > Add users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+      "quote": "Go to the Settings tab and select Viva, then Viva Insights. Under Add-on Plan, select the role you want to assign: Insights Admin or Insights Analyst. Select Add users or Add groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].api; controls[0].note; Governance controls: table",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns an Entra role using roleDefinitionId, principalId and directoryScopeId.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments\n\"principalId\": \"<Object ID of user or group>\",\n\"roleDefinitionId\": \"<ID of role definition>\",\n\"directoryScopeId\": \"/\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].note; Governance controls: first bullet",
+      "type": "role",
+      "claim": "The Viva page requires Microsoft 365 Global Administrator for its admin centre assignment steps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+      "quote": "These steps must be performed by the Microsoft 365 Global Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity; Governance controls: first bullet",
+      "type": "role",
+      "claim": "Privileged Role Administrator can assign Viva Insights roles through Microsoft Entra PIM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+      "quote": "In that case, your organization might choose to have the Privileged Role Administrator assign roles with Microsoft Entra PIM.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls: first bullet",
+      "type": "behaviour",
+      "claim": "PIM role assignments can be eligible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+      "quote": "Assignment type (eligible or active) and assignment duration (permanent or time-bound) are up to you.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls: first bullet; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "PIM role assignments can be time-bound.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+      "quote": "If you assign a time-bound duration, a user’s role access expires at the end of a specified timeframe. Permanent assignments don’t expire.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends assigning Insights Administrator and Insights Analyst to different people.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+      "quote": "it's a best practice to assign the admin and analyst roles to different people to prevent any misuse of or external linking of organizational data with collaboration metrics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance guidance: Before rollout, role review path",
+      "type": "admin-path",
+      "claim": "Existing Insights Analyst assignments can be checked under Microsoft 365 admin center > Settings > Viva > Viva Insights > Add-on Plan > Insights Analyst.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+      "quote": "To find out which roles are assigned for Viva Insights, in the Microsoft 365 admin center go to the Settings tab and select Viva, then Viva Insights. Under Add-on Plan, select which role you want to verify.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Why it matters; Scope; Governance controls: second bullet; rationale: impact",
+      "type": "role",
+      "claim": "Insights Analyst is an Entra built-in role that provides access to advanced analysis and custom queries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
+      "quote": "Insights Analyst | Access the analytical capabilities in Microsoft Viva Insights and run custom queries. | 25df335f-86eb-4119-b717-0ff02de207e9",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls: third bullet",
+      "type": "behaviour",
+      "claim": "Viva Insights logs all analyst-authored queries so they can be audited against organisational policies and DPIAs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/privacy/privacy",
+      "quote": "Viva Insights logs all queries that analysts author, which allows you to audit them for consistency with your organizational policies and any data protection impact assessments (DPIA) that you completed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "consistency",
+      "claim": "Every control the governance checklist tells readers to configure is represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'use time-bound assignments in Privileged Identity Management'. The sole row gives 'Add users' and 'POST /v1.0/roleManagement/directory/roleAssignments', not the PIM control for assignment duration.",
+      "severity": "minor",
+      "fix": "Remove ', and use time-bound assignments in Privileged Identity Management where your organisation uses it' from the final After rollout bullet. Keep 'Review Insights Analyst role assignments periodically.' No new control row is required."
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A query mixing metric families can have different freshness cut-offs for its metrics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metric-availability",
+      "quote": "Microsoft 365 Copilot metrics (except Copilot for Sales metrics) are available up to two to three days before the current date under normal circumstances. For the Copilot for Sales metrics, the most recent data is available up to six days before the current date under normal circumstances.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T21:59:01.165Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=562017",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/reference/metric-availability",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/reference/metrics",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/analyst/person-query",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/analyst/templates/introduction-to-templates",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/user-roles",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/privacy/privacy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which users or groups hold the Insights Analyst role and can run Copilot queries in advanced analysis",
+        "docs": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Viva Insights",
+          "Add-on Plan",
+          "Insights Analyst",
+          "Add users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which users or groups hold the Insights Analyst role and can run Copilot queries in advanced analysis",
+        "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "reachable": true,
+        "token": "/v1.0/roleManagement/directory",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

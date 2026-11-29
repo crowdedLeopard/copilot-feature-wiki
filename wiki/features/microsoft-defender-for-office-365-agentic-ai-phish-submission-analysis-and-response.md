@@ -56,7 +56,7 @@ controls:
       kind: "powershell"
       call: "Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -EnableReportToMicrosoft $false"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy"
-    note: "Covers user reports only. Reporting mailbox only also needs the Report*ToCustomizedAddress parameters set to $true. Security Administrator or Hygiene Management role group."
+    note: "Covers user reports only. For the built-in Report button, reporting mailbox only also needs the Report*ToCustomizedAddress parameters set to $true. Security Administrator or Hygiene Management role group."
   - governs: "Whether reported messages go through agentic AI grading or get AI-generated explanations"
     scope: "tenant"
     ui: null
@@ -75,19 +75,23 @@ changes:
     note: "Corrected the controls notes: Send reported items to also covers supported non-Microsoft reporting tools, the parameters that disable reporting in Outlook now include EnableThirdPartyAddress, and the unified RBAC permission is qualified as portal-only."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 73 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-29"
+    note: "Corrected: the Autonomy & actions risk no longer ties AI explanations to the agentic layer, the reporting-mailbox-only parameters are qualified to the built-in Report button, and the dispute checklist step was removed."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 73
-  confirmed: 70
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 2
-  hash: "9395e799cd9192874f69bc674d31592e"
+  confirmed: 73
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "2a06cb17c1ebc930180c08e4e00ebf04"
 ---
 
 ## What's changing
@@ -115,7 +119,7 @@ Learn describes agentic grading as available in Plan 2 and documents no setting 
 - Learn describes no new role or permission for this feature. Reading results on the Submissions page needs the Security Administrator or Security Reader role groups, the matching Microsoft Entra roles, or Defender XDR unified RBAC permissions.
 
 **Autonomy & actions**
-- Learn describes the agentic layer as producing the verdict and explanation shown as the submission result, not as changing anything in the tenant. The risk is a wrong verdict that an analyst trusts, for example a **No threats found** result leading to an allow entry. Admin email and URL submissions with **Threats found**, **No threats found**, **Spam** or **Bulk** results can be disputed once with **Dispute submission result**.
+- Learn describes agentic grading as additional analysis/response for submissions, and separately describes AI-powered Submissions Response as providing generative AI explanations. The risk is a wrong verdict that an analyst trusts, for example a **No threats found** result leading to an allow entry. Admin email and URL submissions with **Threats found**, **No threats found**, **Spam** or **Bulk** results can be disputed once with **Dispute submission result**.
 
 **Change & support**
 - Analysts will see AI-written explanations on email results but not on file, URL or Teams results, and the older explanation where the AI one is unavailable. Learn says grader feedback could take up to a day.
@@ -148,7 +152,6 @@ Learn describes agentic grading as available in Plan 2 and documents no setting 
 
 ### After rollout
 - Sample completed email submissions on the **Submissions** page and compare the AI explanation with your own analysis.
-- Use **Dispute submission result** on admin submissions whose verdict you disagree with, converting user submissions to admin submissions first.
 - Watch Message center and the Submission result definitions page for a setting that governs agentic grading.
 
 ## Governance controls
@@ -158,12 +161,12 @@ Learn describes agentic grading as available in Plan 2 and documents no setting 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether user reported messages are sent to Microsoft for analysis, and so to its grading</strong><br><small>Tenant</small><br><small class="controls__note">Covers user reports only. Reporting mailbox only also needs the Report*ToCustomizedAddress parameters set to $true. Security Administrator or Hygiene Management role group.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Settings › Email &amp; collaboration › User reported settings › Reported item destinations › Send reported items to <a href="https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -EnableReportToMicrosoft $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether user reported messages are sent to Microsoft for analysis, and so to its grading</strong><br><small>Tenant</small><br><small class="controls__note">Covers user reports only. For the built-in Report button, reporting mailbox only also needs the Report*ToCustomizedAddress parameters set to $true. Security Administrator or Hygiene Management role group.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Settings › Email &amp; collaboration › User reported settings › Reported item destinations › Send reported items to <a href="https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -EnableReportToMicrosoft $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether reported messages go through agentic AI grading or get AI-generated explanations</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting for either at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-The **Send reported items to** setting governs reports from the built-in Report button in Outlook and supported non-Microsoft reporting tools; each admin submission is a separate choice made on the Submissions page. In PowerShell, reporting mailbox only means `-EnableReportToMicrosoft $false` with the ReportJunkToCustomizedAddress, ReportNotJunkToCustomizedAddress and ReportPhishToCustomizedAddress parameters set to `$true`. Reporting in Outlook is disabled when EnableReportToMicrosoft, EnableThirdPartyAddress, ReportJunkToCustomizedAddress, ReportNotJunkToCustomizedAddress and ReportPhishToCustomizedAddress are all `$false` ([Set-ReportSubmissionPolicy](https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy)). Changing the setting needs membership in the Security Administrator or Hygiene Management role groups, the Global Administrator or Security Administrator Microsoft Entra role, or the Defender XDR unified RBAC permission **Security operations/Security data/Response (manage)** (in the Defender portal only, when **Email & collaboration** > **Exchange Online permissions** is Active; unified RBAC does not grant PowerShell access). Microsoft Learn documents no setting for agentic grading or AI explanations themselves at the time of writing (November 2026), so the only lever is what is submitted.
+The **Send reported items to** setting governs reports from the built-in Report button in Outlook and supported non-Microsoft reporting tools; each admin submission is a separate choice made on the Submissions page. For the built-in Report button in PowerShell, reporting mailbox only means `-EnableReportToMicrosoft $false` with the ReportJunkToCustomizedAddress, ReportNotJunkToCustomizedAddress and ReportPhishToCustomizedAddress parameters set to `$true`. Reporting in Outlook is disabled when EnableReportToMicrosoft, EnableThirdPartyAddress, ReportJunkToCustomizedAddress, ReportNotJunkToCustomizedAddress and ReportPhishToCustomizedAddress are all `$false` ([Set-ReportSubmissionPolicy](https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy)). Changing the setting needs membership in the Security Administrator or Hygiene Management role groups, the Global Administrator or Security Administrator Microsoft Entra role, or the Defender XDR unified RBAC permission **Security operations/Security data/Response (manage)** (in the Defender portal only, when **Email & collaboration** > **Exchange Online permissions** is Active; unified RBAC does not grant PowerShell access). Microsoft Learn documents no setting for agentic grading or AI explanations themselves at the time of writing (November 2026), so the only lever is what is submitted.
 
 ## Open questions
 
@@ -179,11 +182,8 @@ cost: Low. Learn ties agentic grading to Defender for Office 365 Plan 2 and publ
 impact: Low. Security analysts who read results on the Submissions page notice the change; Learn describes the explanations as written for admins.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The agentic grading layer produces the AI explanation shown as the submission result. | Found: Searched: Defender Office 365 agentic AI grading submissions automatic no admin action opt out permissions tenant changes. Read submissions-result-definitions and submissions-admin: grading and AI explanations are described separately, without assigning explanations to that layer. | Fix: Replace the first sentence under Autonomy & actions with: 'Learn describes agentic grading as additional analysis/response for submissions, and separately describes AI-powered Submissions Response as providing generative AI explanations.'
-- [contradicted, blocker] controls[0].note; Governance controls table and prose / command: Reporting mailbox only also requires the three Report*ToCustomizedAddress parameters to be $true, without distinguishing the reporting tool. | Found: Use a non-Microsoft add-in button ... My reporting mailbox only: -EnableReportToMicrosoft $false, -EnableUserEmailNotification $true, -ReportJunkToCustomizedAddress $false, -ReportNotJunkToCustomizedAddress $false, and -ReportPhishToCustomizedAddress $false are required. | Fix: In controls[0].note and its rendered table note, replace 'Reporting mailbox only also needs the Report*ToCustomizedAddress parameters set to $true.' with 'For the built-in Report button, reporting mailbox only also needs the Report*ToCustomizedAddress parameters set to $true.' In the prose, replace 'In PowerShell, reporting mailbox only means' with 'For the built-in Report button in PowerShell, reporting mailbox only means'. The cited page documents a different configuration for non-Microsoft add-ins. | Source: https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The governance checklist tells administrators to use Dispute submission result, but this control has no row in the controls table. | Found: Use Dispute submission result on admin submissions whose verdict you disagree with, converting user submissions to admin submissions first. The table contains only the report-destination control and the absent AI setting. | Fix: Remove the 'Use Dispute submission result' bullet from Governance guidance: After rollout to keep the checklist aligned with the existing controls table; retain the documented dispute explanation in Risk assessment.
+- [supported, minor] Why it matters: second paragraph / behaviour: Phishing reports reaching Microsoft from a Plan 2 tenant go through its grading without an administrator enabling the grading feature. | Found: If machine learning returns a verdict with high confidence, this verdict is shown for the submission result. If not, the message goes to agentic grading for additional analysis/response. | Fix: Replace 'so phishing reports that reach Microsoft from a Plan 2 tenant go through it without any admin action' with 'so phishing reports that reach Microsoft from a Plan 2 tenant enter the documented grading workflow; the agentic layer is used when machine learning does not return a high-confidence verdict'. This distinguishes the grading system from the conditional agentic layer, as described at https://learn.microsoft.com/defender-office-365/submissions-result-definitions. | Source: https://learn.microsoft.com/defender-office-365/submissions-result-definitions
 -->

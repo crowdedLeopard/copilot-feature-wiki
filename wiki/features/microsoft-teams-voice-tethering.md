@@ -15,7 +15,7 @@ risk: "low"
 cost: "low"
 impact: "low"
 defaultState: "unknown"
-action: "review"
+action: "prepare"
 licensing:
   model: "included"
   notes: "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU (Teams service description). Nothing specific to voice tethering is published at the time of writing (November 2026)."
@@ -97,19 +97,23 @@ changes:
     note: "Corrected what the Disabled and DisabledUserOverride speaker identification values do, removed an unsupported claim about guest interpreters, narrowed the eDiscovery sentence and dropped a checklist step for a user setting."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-29"
+    note: "Corrected the Scope prerequisite: the roadmap says voice tethering builds on Sign Language Mode but specifies no setup prerequisites. Action changed from review to prepare."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 54
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 2
-  hash: "d081620a2d8862e1021a2f8e33e78e46"
+  claims: 67
+  confirmed: 67
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "7ca31fe0ebee0a830e0ab5b1afc13caa"
 ---
 
 ## What's changing
@@ -153,7 +157,7 @@ Indirect cost is admin and accessibility-team time: checking the meeting policie
 - **Clouds:** Worldwide (Standard Multi-Tenant) and GCC on the roadmap item. GCC High and DoD are not listed.
 - **Platforms:** Desktop, Mac and Web.
 - **Release:** General Availability and Targeted Release; status Launched, target March CY2026.
-- **Prerequisites:** Sign Language Mode, per the roadmap. For a meeting to include a transcript, the organiser and the user who starts the transcript both need the Transcription meeting policy setting on. Users whose meeting policy sets Live captions to Off can't use live captions.
+- **Prerequisites:** The roadmap says voice tethering builds on Sign Language Mode; it does not specify setup prerequisites. For a meeting to include a transcript, the organiser and the user who starts the transcript both need the Transcription meeting policy setting on. Users whose meeting policy sets Live captions to Off can't use live captions.
 
 ## Governance guidance
 
@@ -203,11 +207,8 @@ cost: Low. Teams comes with qualifying Microsoft 365 offerings or a standalone S
 impact: Low. Signers who use Sign Language Mode, their interpreters and the people in their meetings notice it; other meetings are not described as changing.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Scope: Prerequisites / availability: Sign Language Mode is a required prerequisite for voice tethering, per the roadmap. | Found: Searched: 'Teams voice tethering prerequisites Sign Language Mode required'; read roadmap record and accessibility-guide-admin. The record says 'builds on' Sign Language Mode but does not state that users must enable it or that it is a required prerequisite. | Fix: Replace 'Sign Language Mode, per the roadmap.' with 'The roadmap says voice tethering builds on Sign Language Mode; it does not specify setup prerequisites.' Leave the separately supported transcription and live-caption requirements unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].note; Governance controls table / default: The Live captions default is Not enabled, but users can enable, corresponding to DisabledUserOverride. | Found: | Not enabled, but users can enable | DisabledUserOverride | This value is the default setting. Live captions are off by default, but users with this assigned policy can turn on live captions during meetings or events. | | Fix: Add to the existing live-caption note: 'The transcription-and-captions page calls this Not enabled, but users can enable; the Teams settings and policies reference and accessibility guide instead use Off, but organizers and co-organizers can turn them on.' Both alternative sources are already cited. | Source: https://learn.microsoft.com/microsoftteams/meeting-transcription-captions
-- [contradicted, minor] front matter: action / consistency: The review action rating fits a briefing about a change to existing attribution that needs communication. | Found: action: "review"; "Voice tethering makes Teams attribute the words ... to the signer, not to the interpreter"; "The administrator's work is mostly communication". The standard assigns prepare to changes to existing behaviour needing communication, even when the default is unknown. | Fix: Change action from review to prepare: the briefing describes changed attribution in existing meeting outputs and recommends communication, not an optional admin-selected capability.
+- [supported, minor] controls[3].note; Scope: Prerequisites; Governance guidance / default: Live captions defaults to Not enabled, but users can enable (DisabledUserOverride). | Found: | Not enabled, but users can enable | DisabledUserOverride | This value is the default setting. Live captions are off by default, but users with this assigned policy can turn on live captions during meetings or events. | | Fix: Add to Governance controls: 'The captions reference calls the enabled-with-user-choice option "Not enabled, but users can enable"; the accessibility guide instead says "Off, but organizers and co-organizers can turn them on" (https://learn.microsoft.com/microsoftteams/accessibility-guide-admin). Follow the captions reference for the policy values shown here.' | Source: https://learn.microsoft.com/microsoftteams/meeting-transcription-captions
 -->

@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "on"
 action: "prepare"
 licensing:
-  model: "mixed"
-  notes: "Learn describes Teams security reporting in organisations with Defender for Office 365 Plan 2 or Defender XDR (the Defender page says Plan 1 or Plan 2, or XDR). Plan 2 is included in subscriptions such as Microsoft 365 E5 or bought as an add-on. No licence is named for external-user reports on their own."
+  model: "included"
+  notes: "Each user in the organisation needs a Teams licence to use Teams, except for joining meetings anonymously. A licence requirement specific to external-user reporting is not yet published. Learn frames message, call and meeting reporting around Defender for Office 365 or Defender XDR, as background only."
 audiences: ["m365-admin","security","change-adoption"]
 tags: ["teams","threat-detection","admin-controls","defender-for-office-365","impersonation","privacy","policy","powershell"]
 sources:
@@ -39,6 +39,9 @@ sources:
     kind: "learn"
   - title: "Microsoft Defender for Office 365 overview"
     url: "https://learn.microsoft.com/defender-office-365/mdo-about"
+    kind: "learn"
+  - title: "Manage Teams licenses"
+    url: "https://learn.microsoft.com/microsoftteams/user-access"
     kind: "learn"
   - title: "IT Admins - Manage external meetings and chat with people and organizations using Microsoft identities"
     url: "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat"
@@ -65,7 +68,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMessagingPolicy -Identity <policy name> -AllowSecurityEndUserReporting $false"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy?view=teams-ps"
-    note: "On by default. Global Administrator or Teams Administrator. In the new experience, go to Settings & policies."
+    note: "On by default. Global Administrator or Teams Administrator. New experience: Settings & policies > Custom policies for users & groups > Messaging > policy > Report a security concern."
   - governs: "Which external users are blocked from chatting with anyone in the organisation"
     scope: "tenant"
     ui:
@@ -81,7 +84,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Teams admin center"
-      path: "Analytics & reports > Protection reports > View reports > Report > User reported security submissions"
+      path: "Analytics & reports > Protection reports > View reports > Report > User reported security submissions > Report category > User > Date range > Run report"
       docs: "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal"
     api: null
     note: "Choose the User report category. Several fields, including the reported user ID (MRI), appear only in the CSV export."
@@ -94,19 +97,23 @@ changes:
     note: "New briefing: users can report external users while blocking them; covers the on-by-default messaging policy setting, the admin report and the admin blocked users list."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 60 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected licensing to the Teams licence each user needs, with Defender as background only; added the new-experience path and the full report route; removed an unsupported domain-blocking step and an absence claim."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 62 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 57
+  claims: 62
+  confirmed: 61
   unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "cd6b536cdc78138e7667922a911ca5d8"
+  contradicted: 0
+  attempts: 2
+  hash: "34e32487638a8f83d34cebb716813311"
 ---
 
 ## What's changing
@@ -144,11 +151,13 @@ Because the policy setting is on by default, reports start arriving whether or n
 
 ## Cost and licensing
 
-Learn's feature page opens by describing reporting "in organizations with Microsoft Defender for Office 365 Plan 2 or Microsoft Defender XDR" ([End user reporting for Security](https://learn.microsoft.com/microsoftteams/end-user-reporting-security)). The Defender page [User reported settings in Microsoft Teams](https://learn.microsoft.com/defender-office-365/submissions-teams) lists Defender for Office 365 Plan 1 or Plan 2, or Defender XDR, for reporting messages, calls and meetings. The prerequisites on the admin center report page name no licence, only that **Report a security concern** is on in the user's messaging policy.
+Each user in the organisation needs a Teams licence to use Teams, except for joining meetings anonymously ([Manage Teams licenses](https://learn.microsoft.com/microsoftteams/user-access)). A licence requirement specific to external-user reporting is not yet published.
+
+As background on message, call and meeting reporting, rather than an entitlement established for this feature: Learn's feature page opens by describing reporting "in organizations with Microsoft Defender for Office 365 Plan 2 or Microsoft Defender XDR" ([End user reporting for Security](https://learn.microsoft.com/microsoftteams/end-user-reporting-security)). The Defender page [User reported settings in Microsoft Teams](https://learn.microsoft.com/defender-office-365/submissions-teams) lists Defender for Office 365 Plan 1 or Plan 2, or Defender XDR, for reporting messages, calls and meetings. The prerequisites on the admin center report page name no licence, only that **Report a security concern** is on in the user's messaging policy.
 
 According to the [Defender for Office 365 overview](https://learn.microsoft.com/defender-office-365/mdo-about), Plan 2 is included in some enterprise subscriptions (for example, Microsoft 365 A5/E5/G5) and Defender for Office 365 is also available as an add-on subscription.
 
-No meter is documented for this feature at the time of writing (November 2026). A licence requirement specific to reporting external users is not yet published. The indirect cost is admin time to triage the **User** report and to brief users.
+No meter is documented for this feature at the time of writing (November 2026). The indirect cost is admin time to triage the **User** report and to brief users.
 
 ## Scope
 
@@ -172,7 +181,7 @@ No meter is documented for this feature at the time of writing (November 2026). 
 ### After rollout
 - Run the User reported security submissions report for the **User** category and export the CSV to get each reported user's MRI.
 - Add confirmed malicious users to the blocked users list with **Block a user** or `Set-CsTeamsExternalAccessConfiguration -BlockedUsers`, and turn the list on if it is off.
-- Watch the blocked users list against its 200-user maximum, and block the domain instead where many reports come from one tenant.
+- Watch the blocked users list against its 200-user maximum.
 
 ## Governance controls
 
@@ -181,13 +190,13 @@ No meter is documented for this feature at the time of writing (November 2026). 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can report external users (and messages) as a security concern</strong><br><small>User</small><br><small class="controls__note">On by default. Global Administrator or Teams Administrator. In the new experience, go to Settings &amp; policies.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Messaging policies › policy › Report a security concern <a href="https://learn.microsoft.com/microsoftteams/end-user-reporting-security" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMessagingPolicy -Identity &lt;policy name&gt; -AllowSecurityEndUserReporting $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can report external users (and messages) as a security concern</strong><br><small>User</small><br><small class="controls__note">On by default. Global Administrator or Teams Administrator. New experience: Settings &amp; policies &gt; Custom policies for users &amp; groups &gt; Messaging &gt; policy &gt; Report a security concern.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Messaging policies › policy › Report a security concern <a href="https://learn.microsoft.com/microsoftteams/end-user-reporting-security" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMessagingPolicy -Identity &lt;policy name&gt; -AllowSecurityEndUserReporting $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which external users are blocked from chatting with anyone in the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Off by default; maximum 200 users. The list takes effect only with -BlockExternalAccessUserAccess $true.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Block specific users from communicating with people in my organization › Block a user <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers @(&quot;&lt;email or MRI&gt;&quot;)</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Where admins review and export reports of external users</strong><br><small>Tenant</small><br><small class="controls__note">Choose the User report category. Several fields, including the reported user ID (MRI), appear only in the CSV export.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Analytics &amp; reports › Protection reports › View reports › Report › User reported security submissions <a href="https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Where admins review and export reports of external users</strong><br><small>Tenant</small><br><small class="controls__note">Choose the User report category. Several fields, including the reported user ID (MRI), appear only in the CSV export.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Analytics &amp; reports › Protection reports › View reports › Report › User reported security submissions › Report category › User › Date range › Run report <a href="https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-**Report a security concern** is one messaging policy setting for both messages and external users; Learn documents no separate switch for external-user reports at the time of writing (November 2026). In the new Teams admin center experience, messaging policies sit under **Settings & policies**. Learn's Defender-side toggle for Teams reporting does not apply here, because Defender does not yet support external-user reports. The blocked users list only takes effect when `-BlockExternalAccessUserAccess` is `$true`; the list accepts an email address or an MRI, which matches the **Reported user ID** field in the report export.
+**Report a security concern** is one messaging policy setting for both messages and external users. In the new Teams admin center experience, messaging policies sit under **Settings & policies**. Learn's Defender-side toggle for Teams reporting does not apply here, because Defender does not yet support external-user reports. The blocked users list only takes effect when `-BlockExternalAccessUserAccess` is `$true`; the list accepts an email address or an MRI, which matches the **Reported user ID** field in the report export.
 
 ## Open questions
 
@@ -199,17 +208,12 @@ No meter is documented for this feature at the time of writing (November 2026). 
 
 <!-- rationale
 risk: Low. Users report external contacts they are already blocking, and the reports go to a Teams admin center report and to Microsoft for threat analysis; nothing is blocked tenant-wide until an admin acts.
-cost: Low. Learn frames Teams security reporting for organisations with Defender for Office 365 Plan 2 or Defender XDR; no separate charge for reporting external users is published. The visible cost is admin time to triage reports.
+cost: Low. Each Teams user already needs a Teams licence; no separate charge or licence for reporting external users is published. The visible cost is admin time to triage reports.
 impact: Medium. Users who block an external contact see a new Report this person option, and Teams or security admins get a new queue of reports to review.
 -->
 
 <!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: licensing.model / licensing: The licensing model for external-user reporting is mixed. | Found: Searched: Teams report external users security concern license licensing price meter Defender; Microsoft Teams each user must Teams license use Teams. Read end-user-reporting-security, end-user-reported-security-signal, submissions-teams, mdo-about and user-access; none establishes mixed entitlement | Fix: Set licensing.model to included for the underlying Microsoft Teams licence. Begin the notes and Cost and licensing with: 'Each user in the organisation needs a Teams licence to use Teams, except for joining meetings anonymously (https://learn.microsoft.com/microsoftteams/user-access). A licence requirement specific to external-user reporting is not yet published.' Keep the Defender passages explicitly as background about message, call and meeting reporting, not an established mixed entitlement for this feature; cite the Teams licensing page.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; controls[0].note; Governance controls; Governance guidance / admin-path: Messaging policies > policy > Report a security concern reaches the control, with Settings & policies used in the new experience. | Found: In the left navigation, select Messaging policies. Select a policy. Turn on the setting: Report a security concern. To access this policy in the new experience, go to Settings & policies. | Fix: Keep the cited legacy path, but replace the new-experience note with 'New experience: Settings & policies > Custom policies for users & groups > Messaging > policy > Report a security concern.' The other cited page, https://learn.microsoft.com/defender-office-365/submissions-teams, documents that route and alternatively the Global (Org-wide) default settings tab. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-security
-- [supported, minor] controls[2].ui / admin-path: Analytics & reports > Protection reports > View reports > Report > User reported security submissions reaches the report. | Found: In the left navigation of the Teams admin center, go to Analytics & reports > Protection reports. On the View reports tab, under Report, select User reported security submissions. | Fix: Extend controls[2].ui.path to 'Analytics & reports > Protection reports > View reports > Report > User reported security submissions > Report category > User > Date range > Run report', as documented at https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal. The existing route stops on the correct page before running the external-user report. | Source: https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal
-- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist tells readers to block a domain, but the controls table contains no domain-blocking row. | Found: Watch the blocked users list against its 200-user maximum, and block the domain instead where many reports come from one tenant. The table has reporting policy, blocked users and report review rows only. | Fix: Remove ', and block the domain instead where many reports come from one tenant' from the After rollout bullet; that checklist control has no table row.
-- [contradicted, minor] Governance controls; controls / consistency: The prose asserts absence of a separate external-user reporting switch, but no both-null row represents that absence. | Found: Learn documents no separate switch for external-user reports at the time of writing (November 2026). The controls table contains no both-null row for an external-user-only switch. | Fix: Remove '; Learn documents no separate switch for external-user reports at the time of writing (November 2026)' from Governance controls. Keep the supported statement that Report a security concern is one messaging-policy setting for messages and external users.
+- [unsupported, blocker] Why it matters; Risk assessment: Security & identity; rationale: risk / default: Reporting does not block the user for the organisation, and nothing is blocked tenant-wide until an administrator acts. | Found: Searched: Teams external user report security concern automatically block organization blocked users list. Opened end-user-reporting-security, end-user-reported-security-signal, trusted-organizations-external-meetings-chat and security-report-privacy; no explicit no-blocking assurance. | Fix: Replace 'A report does not block the user for the organisation.' with 'Administrators can use the reported user's MRI to block that user on the External Access page of the Teams admin center.' Replace 'nothing is blocked tenant-wide until an admin acts' in the risk rationale with 'the administrator-managed blocked users list is off by default'. Sources: https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal and https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat.
 -->

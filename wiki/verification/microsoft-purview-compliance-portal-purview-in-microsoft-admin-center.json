@@ -1,0 +1,853 @@
+{
+  "slug": "microsoft-purview-compliance-portal-purview-in-microsoft-admin-center",
+  "roadmapId": 523212,
+  "title": "Microsoft 365 admin center: Copilot security dashboard with Purview oversharing insights and DLP for Copilot",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "2 blocking findings (claims 2, 28)"
+    ]
+  },
+  "counts": {
+    "claims": 67,
+    "confirmed": 62,
+    "unconfirmed": 3,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 2,
+    "minor": 2
+  },
+  "summary": "Hold: the automation shown creates a policy container rather than the rule that restricts Copilot processing. The page also asserts that leaving the dashboard alone changes nothing, although Microsoft's documentation does not establish its arrival behaviour.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "The Microsoft 365 admin center Copilot security dashboard shows Microsoft Purview data protection, oversharing and compliance insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/security-microsoft-copilot",
+      "quote": "The Copilot security dashboard in the Microsoft 365 admin center focuses on Microsoft Copilot data protection, oversharing, and compliance insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; Why it matters; Risk assessment: Autonomy & actions; rationale: risk and impact",
+      "type": "default",
+      "claim": "The dashboard protects nothing until an administrator creates and turns on a policy, so leaving it alone preserves today's Copilot behaviour and exposure.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Copilot security dashboard automatically create DLP policy existing policies protections; \"Copilot security dashboard\" \"default\" \"enable\". Read Security for Microsoft Copilot and DLP for Copilot: neither specifies the dashboard's arrival behaviour.",
+      "severity": "blocker",
+      "fix": "Replace the summary's second sentence with 'Its remediation workflow uses Purview-based policies such as DLP.' Remove assertions in Why it matters, Autonomy & actions and the rationales that leaving the dashboard alone guarantees unchanged processing or no protection. Retain 'Microsoft has not stated what happens on arrival' and base the risk rationale on today's behaviour continuing as an assessment assumption, not a documented default."
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The general availability target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The preview date is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The record lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "The roadmap describes visibility of oversharing risks for AI and IT administrators.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "AI and IT admins in Microsoft Admin Center can 1) gain visibility around oversharing risks and drive remediations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes driving oversharing remediation from Microsoft Admin Center.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "gain visibility around oversharing risks and drive remediations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "The roadmap describes understanding how much of sensitive Copilot interactions is protected.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Understand how much of sensitive copilot interactions are protected",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap describes turning on Purview DLP for Microsoft 365 Copilot from Microsoft Admin Center.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "turn on Purview DLP for M365 Copilot right from there",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].ui; What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The dashboard is reached in Microsoft 365 admin center at Copilot > Overview > Security.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/security-microsoft-copilot",
+      "quote": "To view the dashboard in the Microsoft 365 admin center, select Copilot > Overview > Security.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No API for the dashboard view itself is documented at the time of writing in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph beta API Copilot security dashboard oversharing insights reports. Read Security for Microsoft Copilot and returned Graph/report excerpts; no API for this dashboard view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Global Reader is the documented role for viewing the Security section.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/security-microsoft-copilot",
+      "quote": "To display the Security section, you need the Global Reader role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; Why it matters; Risk assessment; Scope; rationale: risk",
+      "type": "role",
+      "claim": "AI Administrator is required to make changes from the dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/security-microsoft-copilot",
+      "quote": "To make changes, the AI administrator role is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "Learn lists the Copilot security dashboard as generally available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/security-microsoft-copilot",
+      "quote": "| Availability | Generally available | Public preview |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Learn does not describe the individual reports or specific oversharing remediation actions of the admin center dashboard.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot security dashboard\" \"reports\" \"remediation\". Read Security for Microsoft Copilot and returned excerpts: dashboard purposes and Purview-based policies, but no individual admin-center report or remediation procedure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Learn does not describe the steps the dashboard takes to create a DLP policy or its initial policy mode.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot security dashboard automatically create DLP policy existing policies protections; \"Copilot security dashboard\" \"default\" \"enable\". Read Security for Microsoft Copilot and DLP for Copilot: only the separate Purview portal creation workflow is given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The dashboard's arrival default is not stated, so defaultState is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot security dashboard\" \"default\" \"enable\"; Copilot security dashboard automatically create DLP policy existing policies protections. Read roadmap record and Security for Microsoft Copilot: access, roles and availability, but no arrival default or enablement requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is mixed because prompt DLP is broadly included while file and email DLP requires the specified higher-tier plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails | Not included | Not included | Not included | Included | Included |\n*Purview DLP for prompts is available to all users of Microsoft Copilot and Copilot Chat",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost; Open questions",
+      "type": "absence",
+      "claim": "A licence requirement specifically for the admin center security dashboard is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot security dashboard\" \"license\". Read Security for Microsoft Copilot, Purview service description and returned licensing excerpts: no entitlement specifically for this admin-center dashboard; other dashboards are distinct.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "DLP to safeguard prompts is included in every listed plan column and available to all users of Microsoft Copilot and Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| *Purview Data Loss Prevention (DLP) to safeguard prompts | Included* | Included* | Included* | Included* | Included* |\n*Purview DLP for prompts is available to all users of Microsoft Copilot and Copilot Chat",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "File and email DLP is included in Microsoft 365 E5/A5, Microsoft Purview Suite, Microsoft 365 E5/A5/F5 Information Protection and Governance, and Office 365 E5/A5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5, Microsoft Purview Suite/EDU/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5 Information Protection and Governance | Office 365 E5/A5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "File and email DLP is not included in the listed Microsoft 365 Business, Microsoft 365 E3 or Office 365 E3/E1 plan columns.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails | Not included | Not included | Not included | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter is documented for these Copilot-location DLP policies.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Purview DLP Copilot policies pricing pay as you go meter. Read DLP for Copilot, Purview service description and Purview billing-model search excerpts: meters cover other workloads or non-M365 AI interactions, not these DLP policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The Purview route is Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on.",
+      "severity": "minor",
+      "fix": "The printed route reaches the correct location selection but not the blocking action. Keep the route and add to controls[1].note: 'This path selects the policy location. To exclude labelled content, add a rule with Content contains > Sensitivity labels and the action Prevent Copilot and Cowork from processing content.' The condition and action are stated in Supported conditions and actions at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about."
+    },
+    {
+      "n": 28,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "New-DLPCompliancePolicy -Name \"Copilot Policy\" -Locations $loc -EnforcementPlanes @(\"CopilotExperiences\") is the operation that restricts what Copilot processes.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+      "quote": "The fourth command creates the DLP policy using the $loc variable for the value of the Locations parameter ... The last command creates the DLP rule with the name \"Copilot Rule\"",
+      "severity": "blocker",
+      "fix": "Replace controls[1].api.call with 'New-DLPComplianceRule -Policy <policy> -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})' and its docs with https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule. Replace the $loc note with 'Security & Compliance PowerShell. Creates the blocking rule in an existing Copilot-location policy; rule conditions and required naming parameters are supplied as documented in the reference.' The Copilot example at https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy demonstrates this rule action; retain that page in sources."
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The Copilot location used in $loc is 470f2276-e011-4e9d-a6ec-20768be3a4b0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+      "quote": "The third command stores the Microsoft 365 Copilot location (470f2276-e011-4e9d-a6ec-20768be3a4b0) in the variable named $loc.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The policy cmdlet is available in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Policy simulation mode is available for the Copilot location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Policy simulation mode is available for Microsoft 365 Copilot and Cowork.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].note; Governance guidance: At rollout",
+      "type": "availability",
+      "claim": "Administrative-unit scoping for this Copilot DLP location is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Administrative unit support for this location, including Cowork, is in preview and is rolling out. The option might not yet be available in your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "Microsoft Entra AI Admin can create or edit DLP policies for the Copilot location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy ... Microsoft Entra AI Admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Who can create Copilot DLP policies",
+      "type": "role",
+      "claim": "Purview Data Security AI Admin can create or edit Copilot DLP policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Purview Data Security AI Admin - Role for editing Data Loss Prevention policies related to Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Scope: Who can create Copilot DLP policies",
+      "type": "role",
+      "claim": "The Data Security AI Admins group grants Copilot DLP editing capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Purview Data Security AI Admins - Use this group to assign editing capabilities for Data Loss Prevention policies related to Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Who can create Copilot DLP policies",
+      "type": "role",
+      "claim": "Compliance Administrator can create or edit Copilot DLP policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy ... Purview Compliance Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Who can create Copilot DLP policies",
+      "type": "role",
+      "claim": "Compliance Data Administrator can create or edit Copilot DLP policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy ... Purview Compliance Data Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope: Who can create Copilot DLP policies",
+      "type": "role",
+      "claim": "Information Protection can create or edit Copilot DLP policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy ... Purview Information Protection",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope: Who can create Copilot DLP policies",
+      "type": "role",
+      "claim": "Information Protection Admin can create or edit Copilot DLP policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy ... Purview Information Protection Admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope: Who can create Copilot DLP policies",
+      "type": "role",
+      "claim": "Security Administrator can create or edit Copilot DLP policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy ... Purview Security Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Who can create Copilot DLP policies",
+      "type": "role",
+      "claim": "Global Admin can create or edit Copilot DLP policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy ... Microsoft Entra Global Admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot prompts run in the security context of the initiating user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "All Microsoft 365 Copilot prompts run in the security context of the user who initiates the prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Overshared content accessible to a user can affect that user's Copilot results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/security-microsoft-copilot",
+      "quote": "Microsoft Copilot operates within existing permissions and access controls. Overshared or poorly governed content can affect Copilot results and increase risk.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Data exposure; Cost and licensing; Governance controls",
+      "type": "applicability",
+      "claim": "Content contains > Sensitivity labels is the DLP condition used to exclude labelled items from Copilot content processing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "create DLP policies that use the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location with the Content contains > Sensitivity labels condition to exclude items from being processed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Excluded labelled items may still appear in response citations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Copilot and Cowork don't process the content of the item or use it in the response summary, but the item could be available in the citations of the response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "DLP does not scan files uploaded directly into prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "DLP can't scan the contents of files that you upload directly into prompts, so evaluation of the uploaded file for sensitive data doesn't occur.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: What DLP covers",
+      "type": "availability",
+      "claim": "Sensitive-information-type blocking in prompts is in preview and rolling out.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "This feature is in preview and is rolling out to all tenants with access to Microsoft 365 Copilot and Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Change & support; Cost and licensing; rationale: impact",
+      "type": "behaviour",
+      "claim": "A prompt-blocking DLP policy prevents a response when the prompt contains matching sensitive information types.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "This policy prevents Copilot and Cowork from returning a response when prompts contain sensitive data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "During preview, Word, Excel and PowerPoint may not clearly explain that policy caused the prompt block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "During preview, the user messaging in Word, Excel, PowerPoint might not clearly state that the interaction with Copilot in those products is blocked due to an organizational policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Policy updates can take up to four hours to reach the Copilot experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Updates to a DLP policy can take up to four hours to reflect in the Microsoft Copilot, Copilot Chat, and Copilot Cowork experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: What DLP covers",
+      "type": "applicability",
+      "claim": "Label-based DLP is available in Microsoft 365 Copilot, Copilot Chat, Cowork and Copilot in Word, Excel and PowerPoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "This feature is available in Microsoft 365 Copilot, Copilot Chat, Cowork, and Copilot in Word, Excel, and PowerPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope: Out of scope",
+      "type": "applicability",
+      "claim": "The admin center dashboard's AI asset coverage is Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/security-microsoft-copilot",
+      "quote": "| AI asset coverage | Microsoft Copilot | Microsoft Copilot, Copilot Studio agents, Microsoft Foundry apps and agents, and third-party models/apps/agents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: Out of scope",
+      "type": "applicability",
+      "claim": "The separate Microsoft Security Dashboard for AI covers Copilot Studio agents, Foundry apps and third-party AI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/security-microsoft-copilot",
+      "quote": "The Microsoft Security Dashboard for AI provides a cross-product view of AI risk that spans Microsoft Copilot, Copilot Studio agents, Microsoft Foundry apps and agents, and third-party AI apps and agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Out of scope",
+      "type": "availability",
+      "claim": "Microsoft Security Dashboard for AI is in public preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/security-microsoft-copilot",
+      "quote": "| Availability | Generally available | Public preview |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The Copilot policy-tip link can be configured to open the organisation's own help or policy page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "You can configure the rule so that the link opens an existing page that explains your organization's policies or tells users where to get help.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Microsoft Copilot, Copilot Chat, and Copilot Cowork location is available only in the Custom policy template.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "The Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location is only available in the Custom policy template.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Selecting the Copilot location disables all other locations for that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "When you select the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location, all other locations for that policy are disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The reference's Copilot blocking-rule example uses New-DLPComplianceRule with -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"}).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+      "quote": "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Sensitive-information-type and sensitivity-label conditions cannot be combined in one rule, but separate rules can share a policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "You can't use both content contains sensitive info types and content contains sensitivity labels conditions in the same rule. You can create a rule for each condition in the same policy, but not in the same rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Copilot DLP policy scope follows the prompt submitter, not the file or email owner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "DLP policy scoping for Microsoft 365 Copilot, Copilot Chat, and Cowork is based on the user who submits the prompt, not the owner of a file or email that the experience accesses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "DLP alerts are available for this Copilot DLP location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "DLP alerts and DLP notifications are supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Activity explorer provides visibility of Copilot DLP activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "DLP alerts and Activity explorer visibility follow the administrator's assigned administrative units and permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Copilot DLP policies can be scoped to selected users or groups for a pilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Select the Microsoft Copilot, Copilot Chat, and Copilot Cowork location and choose the users and groups to include or exclude within the selected administrative units.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The dashboard does not read anything new for Copilot.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Copilot security dashboard\" \"data\" \"reads\". Read Security for Microsoft Copilot and returned DSPM/data-security excerpts: aggregation of Purview signals is documented, but no statement establishes that nothing new is read.",
+      "severity": "major",
+      "fix": "Replace 'The dashboard reports on exposure rather than reading anything new for Copilot' with 'The dashboard aggregates Microsoft Purview signals for Copilot', as stated in the comparison table at https://learn.microsoft.com/copilot/plan/security-microsoft-copilot."
+    },
+    {
+      "n": 65,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The dashboard is not a separate policy engine and enforces the same Custom Copilot-location policy described for the Purview portal.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Copilot security dashboard automatically create DLP policy existing policies protections. Read Security for Microsoft Copilot and DLP for Copilot: Purview-based remediation is stated, not a dashboard engine or exact policy-creation mechanics.",
+      "severity": "major",
+      "fix": "Replace the first sentence of Governance controls with 'The dashboard's remediation workflow uses Purview-based policies such as DLP. In the Purview portal, the Microsoft Copilot, Copilot Chat, and Copilot Cowork location is only available in the Custom policy template and selecting it disables all other locations for that policy.' The two cited Learn pages state those facts without asserting an undocumented engine or equivalence."
+    },
+    {
+      "n": 66,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Microsoft describes the dashboard remediation workflow as Purview-based policies such as DLP.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/security-microsoft-copilot",
+      "quote": "| Remediation workflow | Purview-based policies (for example, DLP) | Tailored recommendations, task delegation, and Microsoft Teams integration |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance guidance; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist names role-assignment review, policy-tip URL configuration and DLP alerts/Activity explorer review without corresponding controls-table coverage.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Check who holds AI Administrator and Global Reader'; 'policy tip compliance URL'; 'Review DLP alerts and Activity explorer'. Table: only the dashboard entry point and Copilot DLP policy location.",
+      "severity": "minor",
+      "fix": "Remove the checklist bullets that direct role-assignment review, preparation of a policy-tip compliance URL and DLP alerts/Activity explorer review; alternatively narrow the latter to 'Compare the dashboard figures with the baseline.' These checklist controls have no table rows. Do not add new rows as part of this correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T21:58:56.076Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/security-microsoft-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=523212",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Where administrators view Copilot data protection and oversharing insights in the admin centre",
+        "docs": "https://learn.microsoft.com/copilot/plan/security-microsoft-copilot",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Overview",
+          "Security"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether a DLP policy restricts what Microsoft 365 Copilot, Copilot Chat and Cowork process",
+        "docs": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "reachable": true,
+        "segments": [
+          "Data Loss Prevention",
+          "Policies",
+          "+ Create policy",
+          "Custom",
+          "Custom policy",
+          "Locations",
+          "Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether a DLP policy restricts what Microsoft 365 Copilot, Copilot Chat and Cowork process",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+        "reachable": true,
+        "token": "New-DLPCompliancePolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

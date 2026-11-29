@@ -14,7 +14,7 @@ previewDate: "November CY2025"
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "user-opt-in"
+defaultState: "unknown"
 action: "review"
 licensing:
   model: "unknown"
@@ -99,19 +99,23 @@ changes:
     note: "New briefing: app registration deactivation, its global scope, owner reactivation risk, the beta Graph call and the tenant-local sign-in alternative."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 63 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected: default state is now Not stated; removed the unsupported 'reads or moves no data' claim, the tenant-wide switch absence and two owner checklist steps with no control row."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 63
-  confirmed: 59
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "1c15dcbcd95f4db42dfe1b7d31ae274f"
+  confirmed: 63
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "5680ca2f0eb4b561f771acbcc9cfe7b5"
 ---
 
 ## What's changing
@@ -120,7 +124,7 @@ Microsoft Entra ID can now deactivate an app registration: the app stops receivi
 
 Deactivation is set on the app registration (the application object) through the **isDisabled** property, and its scope is global: the Learn comparison table gives "Global (all tenants)" for deactivation, against "Single tenant only" for the older option of disabling sign-in on a tenant's service principal. The app stays visible in **Enterprise applications** in tenants that have an instance of it. Users who try to sign in get an error saying the application has been disabled by its owner. Reactivation is done in the app's home tenant.
 
-The Deactivate button sits on each app registration page in the Microsoft Entra admin center, and the same change can be made through Microsoft Graph. Deactivation happens when an administrator or owner selects **Deactivate** or sets **isDisabled** to true; Microsoft Learn documents no tenant-wide setting that switches the capability on or off at the time of writing (November 2026).
+The Deactivate button sits on each app registration page in the Microsoft Entra admin center, and the same change can be made through Microsoft Graph. Deactivation happens when an administrator or owner selects **Deactivate** or sets **isDisabled** to true.
 
 The roadmap item is **Rolling out**, with a preview date of November CY2025 and a target of February CY2026, for the Worldwide (Standard Multi-Tenant) cloud on Web.
 
@@ -128,12 +132,12 @@ The roadmap item is **Rolling out**, with a preview date of November CY2025 and 
 
 This gives incident responders a middle step between leaving a suspicious app running and deleting it. Learn's comparison table marks deletion as not preserving configuration, with a 30-day recycle bin; deactivation keeps the evidence (permissions, certificates, settings) in place while cutting off new tokens everywhere the app is used. Expect it to become the first move in app-compromise playbooks, with one caveat to plan around: tokens already issued keep working until they expire, so it is not an instant kill switch.
 
-The governance angle is ownership. The Learn page says deactivation is set by "the app owner or administrator", and tells administrators to remove other owners before deactivating if they want to stop someone else reactivating the app. In a tenant where many developers own app registrations, an owner can also deactivate a multi-tenant app that other organisations rely on. No source says existing apps change on arrival; nothing is deactivated until someone chooses to.
+The governance angle is ownership. The Learn page says deactivation is set by "the app owner or administrator", and tells administrators to remove other owners before deactivating if they want to stop someone else reactivating the app. In a tenant where many developers own app registrations, an owner can also deactivate a multi-tenant app that other organisations rely on. Microsoft has not stated what happens on arrival; no source says existing apps change on arrival.
 
 ## Risk assessment
 
 **Data exposure**
-- No change: deactivation reads or moves no data. It reduces exposure by stopping new tokens for an app's access to protected resources.
+- Deactivation reduces exposure by stopping new tokens for an app's access to protected resources.
 
 **Security & identity**
 - Existing access tokens remain valid until their lifetime expires; the page says expiry depends on the default expiration time and token lifetime policy. Responders should not treat a deactivated app as fully contained at the moment of deactivation.
@@ -166,10 +170,8 @@ The governance angle is ownership. The Learn page says deactivation is set by "t
 ### Before rollout
 - Decide which role your incident responders use to deactivate apps (Cloud Application Administrator, or a custom role with the disablement action, which needs Microsoft Entra ID P1 per assignee).
 - Add deactivation to the app-compromise playbook as the step before deletion, noting that issued tokens stay valid until they expire.
-- List multi-tenant app registrations in your tenant and their owners, since any owner can deactivate them for every tenant that uses them.
 
 ### At rollout
-- Remove all other owners in the **Deactivate app registration** pane before deactivating an app under investigation, so only administrators can reactivate it.
 - Brief the service desk on the "disabled by its owner" sign-in error and on the ambiguous **Activation status** label.
 - Use **Enabled for users to sign-in?** on the enterprise app instead when only your own tenant should be cut off from an app registered elsewhere.
 
@@ -206,13 +208,9 @@ cost: Low. The only cost the sources show is admin time; a licence for app deact
 impact: Low. Administrators and app owners use it; users notice only when an app they rely on is deactivated and sign-in fails with a 'disabled by its owner' error.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; Why it matters / default: The arrival default is user-opt-in, and nothing is deactivated until someone chooses to. | Found: Searched: "app registration" "deactivation" "default" "isDisabled"; Entra app deactivation tenant wide switch restrict owners disablement update enabled default. Read Deactivate an app registration and beta Update application: they describe manual changes, not the rollout default. | Fix: Set defaultState to unknown. Replace 'No source says existing apps change on arrival; nothing is deactivated until someone chooses to.' with 'Microsoft has not stated what happens on arrival; no source says existing apps change on arrival.' Do not infer a rollout default from the manual Deactivate procedure.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Deactivation reads or moves no data. | Found: Searched: "deactivation" "reads" "data" Microsoft Entra. Read Deactivate an app registration and beta Update application. They state preservation and blocked new token requests, not that the operation reads or moves no data. | Fix: Remove 'No change: deactivation reads or moves no data.' Retain the following sentence about reducing exposure by stopping new tokens.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Scope; Governance controls; rendered controls table / command: PATCH /beta/applications/{applicationObjectId} updates isDisabled to deactivate the application. | Found: PATCH /applications/{applicationObjectId} isDisabled | Boolean | Specifies whether the service principal of the app in a tenant or across tenants for multi-tenant apps can obtain new access tokens or access protected resources. | Fix: Keep the call and isDisabled note. Add to the note: 'Microsoft Graph beta APIs are subject to change; use in production applications is not supported.' This warning appears at https://learn.microsoft.com/graph/api/application-update?view=graph-rest-beta. | Source: https://learn.microsoft.com/graph/api/application-update?view=graph-rest-beta
-- [contradicted, minor] Governance guidance: Before rollout and At rollout / consistency: The checklist's app-owner inventory and removal instructions have corresponding governance-control rows. | Found: List multi-tenant app registrations in your tenant and their owners Remove all other owners in the Deactivate app registration pane The table covers deactivation, tenant-local sign-in, deactivated-app listing and audit records, not ownership management. | Fix: The owner-inventory step under Before rollout and owner-removal step under At rollout have no ownership-management row. Remove these two checklist bullets; retain the supported owner-removal explanation in Why it matters and Risk assessment. Do not add an unverified row.
-- [contradicted, minor] What's changing; Governance controls / consistency: The stated absence of a tenant-wide capability switch is represented in the controls table. | Found: Microsoft Learn documents no tenant-wide setting that switches the capability on or off The controls table contains four populated rows and no null/null row for a tenant-wide capability switch. | Fix: Remove the tenant-wide-switch absence clause from What's changing. The standard requires a null/null row for an absence stated in prose, but this correction should not add rows; retain the narrower future-facing question about restricting app owners.
+- [supported, minor] controls[0].api; controls[0].note; Scope; Governance controls table / command: PATCH /beta/applications/{applicationObjectId} sets deactivation through the isDisabled request-body property. | Found: PATCH /applications/{applicationObjectId}; isDisabled | Boolean ... true if the application is deactivated (disabled); otherwise false. APIs under the /beta version ... are subject to change. Use of these APIs in production applications is not supported. | Fix: Append to controls[0].note: 'The beta API is subject to change and its use in production applications is not supported.' The warning is at https://learn.microsoft.com/graph/api/application-update?view=graph-rest-beta. | Source: https://learn.microsoft.com/graph/api/application-update?view=graph-rest-beta
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: Audit details are reached through Monitoring & health > Audit logs > Update application > Modified Properties. | Found: under Monitoring & health > Audit logs. When you select an Update application event, navigate to the Modified Properties tab in the Audit Log Details pane. | Fix: Set controls[3].ui.path and the rendered table path to 'Monitoring & health > Audit logs > Update application > Audit Log Details > Modified Properties', adding the pane named at https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration. | Source: https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration
 -->

@@ -1,0 +1,751 @@
+{
+  "slug": "microsoft-purview-data-lifecycle-management-new-cmdlet-to-remove-retention-from-inactive-m",
+  "roadmapId": 537204,
+  "title": "Microsoft Purview: PowerShell removal of retention holds from items in inactive mailboxes",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "2 blocking findings (claims 38, 49)"
+    ]
+  },
+  "counts": {
+    "claims": 55,
+    "confirmed": 50,
+    "unconfirmed": 1,
+    "contradicted": 4,
+    "blocker": 2,
+    "major": 1,
+    "minor": 4
+  },
+  "summary": "Hold: the page incorrectly says there is no admin interface for checking inactive mailbox holds; Microsoft documents a portal view of Litigation Hold status. Its advice to restore mail before removal also omits the prohibition on restoring inactive mailboxes with auto-expanding archives. The roadmap facts and the six printed PowerShell calls are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is December CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Microsoft describes a PowerShell cmdlet for bulk removal of retention policies or labels from items in inactive mailboxes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now we are introducing a PowerShell cmdlet that enables retention policies or labels to be removed in bulk from these items.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap description says there previously was no bulk removal method for these retention policies or labels.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Today, there is not a way to remove retention policies or labels (called a hold in Exchange) from items in inactive mailboxes in bulk.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Risk assessment; Scope",
+      "type": "record",
+      "claim": "The removal described by the roadmap does not affect legal holds.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This removal will not affect legal holds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The documented removal is admin-opt-in: an administrator must run the removal command.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailbox",
+      "quote": "Set-Mailbox -Identity akia@contoso.com -InactiveMailbox -RemoveComplianceTagHoldApplied\nIn Exchange Online, this example removes compliance tag holds from the specified inactive mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; controls[0].note; Open questions",
+      "type": "absence",
+      "claim": "At the time of writing, Learn does not explicitly identify a cmdlet as the implementation of roadmap item 537204.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'inactive mailbox remove retention holds bulk 537204 cmdlet licensing meter admin portal view holds GetHoldRemovals'; opened Delete an inactive mailbox and Set-Mailbox, searched the reference for 537204.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].api; What's changing; Governance controls table",
+      "type": "command",
+      "claim": "Set-Mailbox -Identity <identity of inactive mailbox> -InactiveMailbox -RemoveComplianceTagHoldApplied removes compliance tag holds from an inactive mailbox in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailbox",
+      "quote": "Set-Mailbox -Identity akia@contoso.com -InactiveMailbox -RemoveComplianceTagHoldApplied\nIn Exchange Online, this example removes compliance tag holds from the specified inactive mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "command",
+      "claim": "ProvideConsent is not required for the inactive-mailbox example.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailbox",
+      "quote": "Because the mailbox is inactive, the ProvideConsent switch isn't required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment; Governance guidance; controls[0].note",
+      "type": "behaviour",
+      "claim": "Set-Mailbox operates on one mailbox at a time and supports bulk management by piping Get-Mailbox output into it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailbox",
+      "quote": "You can use this cmdlet for one mailbox at a time. To perform bulk management, you can pipeline the output of various Get- cmdlets (for example, the Get-Mailbox or Get-User cmdlets) and configure several mailboxes in a single-line command.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "Delete an inactive mailbox still says a retention-label hold cannot be removed, conflicting with the Set-Mailbox example.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+      "quote": "An exception is if the inactive mailbox has one or more retention labels configured to retain items. In this case, you can't remove the hold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "An inactive mailbox is a deleted mailbox retained because a hold applies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+      "quote": "An inactive mailbox (a mailbox on hold before it was deleted) will remain in a soft-deleted with hold state until the hold is removed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "A retain or retain-and-delete label on any folder or item sets ComplianceTagHoldApplied to True.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-hold-delete-recoverable-items",
+      "quote": "When a user applies a label that's configured to retain content or retain and then delete content to any folder or item in their mailbox, the ComplianceTagHoldApplied mailbox property is set to True.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "ComplianceTagHoldApplied does not automatically revert to False when no labelled items remain.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-hold-types-mailboxes",
+      "quote": "After it changes to True, it doesn't automatically change back to False, even when the mailbox no longer has labeled items.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "summary; Why it matters; Risk assessment; rationale: risk",
+      "type": "date",
+      "claim": "Once the last hold is removed, the formerly inactive mailbox has a 30-day soft-deleted retention period followed by permanent deletion and no recovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+      "quote": "Be aware that if you remove the final hold from an inactive mailbox the mailbox will be permanently deleted after the 30-day soft-deleted mailbox retention period expires. After the inactive mailbox is permanently deleted, it can't be recovered.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The operation grants no new access and reads nothing new.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Set-Mailbox RemoveComplianceTagHoldApplied inactive mailbox reads data new access policy holds independent'; opened Set-Mailbox and Delete an inactive mailbox. Neither describes the operation's read access.",
+      "severity": "major",
+      "fix": "Remove 'No new access: the operation removes retention and reads nothing new.' Keep the documented deletion risk that follows."
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Security & identity; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The Set-Mailbox reference does not name a required role specifically for RemoveComplianceTagHoldApplied.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'inactive mailbox RemoveComplianceTagHoldApplied role permissions admin center retention label hold remove'; searched Set-Mailbox text for RemoveComplianceTagHoldApplied, Compliance Administrator, Legal Hold role and Retention Management; no parameter-specific role stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Governance controls; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Set-Mailbox requires assigned permissions and refers readers to Find the permissions required to run any Exchange cmdlet for parameter-level permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailbox",
+      "quote": "To find the permissions required to run any cmdlet or parameter in your organization, see Find the permissions required to run any Exchange cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[3].note; Risk assessment; Governance controls",
+      "type": "role",
+      "claim": "Only Compliance Administrator can remove Exchange or SharePoint holds with Invoke-HoldRemovalAction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-holdremovalaction",
+      "quote": "Only Compliance Administrator can remove hold for Exchange or Sharepoint locations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "applicability",
+      "claim": "Litigation and eDiscovery holds independently preserve the inactive mailbox until removed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+      "quote": "When you no longer need to keep the contents of an inactive mailbox, you can permanently delete the mailbox by removing all holds on it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "A delay hold is automatically applied after another hold is removed and keeps a mailbox inactive while it applies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+      "quote": "After you remove any other type of hold, Microsoft 365 automatically applies a delay hold so that content isn't purged immediately. While a delay hold is applied, the mailbox is still treated as being on hold, so it remains an inactive mailbox and isn't marked for deletion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Change & support",
+      "type": "date",
+      "claim": "The delay hold can keep the mailbox listed as inactive for up to 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+      "quote": "A delay hold expires automatically after 30 days.",
+      "severity": "minor",
+      "fix": "Replace 'so a mailbox can stay listed as inactive for up to 30 days' with 'so a mailbox remains inactive until the delay hold is removed or expires'. Add: 'The hold-types page warns that a disabled user account prevents Managed Folder Assistant processing and the delay hold can remain beyond 30 days.' Cite https://learn.microsoft.com/purview/edisc-hold-types-mailboxes, which says: 'If the user account for the mailbox is disabled, the Managed Folder Assistant doesn't process the mailbox and the delay hold remains after the 30 days expire.'"
+    },
+    {
+      "n": 27,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "DelayHoldApplied and DelayReleaseHoldApplied are the mailbox properties used to check for delay holds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+      "quote": "A delay hold is applied by setting either of the following mailbox properties to True:\nDelayHoldApplied for Outlook content\nDelayReleaseHoldApplied for cloud content generated by non-Outlook apps such as Microsoft Teams",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Risk assessment; Scope",
+      "type": "applicability",
+      "claim": "An inactive mailbox cannot be removed from a retention policy with Preservation Lock applied.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+      "quote": "You won't be able to remove an inactive mailbox if the retention policy has Preservation Lock applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Inactive mailboxes do not require a usage licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Inactive mailboxes do not require a usage license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Users assigned Retention Management, Record Management and the listed related roles require a Data Lifecycle & Records Management licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Any user benefiting from the service requires a license.\nUsers with the following assigned roles found in the Microsoft Purview compliance portal: disposition management, Record Management, Retention Management, View-Only Record Management, View-Only Retention Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Licensing is unknown because no licence specific to this cmdlet is published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "For organization-wide, location-wide, or include/exclude retention policies, the following licenses provide user rights:\nMicrosoft 365 E5/A5/G5/E3/A3/G3, Business Premium",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included' for this new option in licensed Data Lifecycle Management. Add to the notes: 'Microsoft 365 E3 provides user rights for retention policies and retention label creation under the Microsoft Purview service description; users with the listed retention-management roles need a licence. No separate licence requirement for this cmdlet is published.' Keep the inactive-mailbox usage-licence exception."
+    },
+    {
+      "n": 32,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A separate licence requirement specific to this removal cmdlet is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'inactive mailbox remove retention holds bulk 537204 cmdlet licensing meter admin portal view holds GetHoldRemovals'; opened the Purview service description, Delete an inactive mailbox and Set-Mailbox. Found product requirements, not a cmdlet-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented for removing holds.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Invoke-HoldRemovalAction GetHoldRemovals Microsoft Purview audit portal removals Set-Mailbox retention holds meter price licensing'; opened the Purview service description and both command references. No hold-removal meter stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No admin-centre removal procedure is documented for compliance tag holds on an inactive mailbox.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'inactive mailbox RemoveComplianceTagHoldApplied role permissions admin center retention label hold remove'; opened Delete an inactive mailbox, Set-Mailbox and Create and manage inactive mailboxes. Removal is documented in PowerShell, not a portal procedure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No admin-centre procedure is documented for excluding an individual inactive mailbox from an organisation-wide static retention policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'inactive mailbox retention policy specific mailboxes organization wide remove admin center UI PowerShell'; opened Delete an inactive mailbox and Recoverable Items deletion guidance. The inactive-mailbox procedure uses Set-Mailbox; adaptive scopes are a different procedure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No admin-centre procedure is documented for removing an inactive mailbox from an explicit static retention policy using older retention locations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'inactive mailbox retention policy specific mailboxes organization wide remove admin center UI PowerShell'; opened Delete an inactive mailbox and Recoverable Items deletion guidance. The inactive-mailbox procedure specifies Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No UI equivalent is documented for the hold-ID removal of legacy eDiscovery or inactive case holds described in this row.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'inactive mailbox remove retention holds bulk 537204 cmdlet licensing meter admin portal view holds GetHoldRemovals'; opened Delete an inactive mailbox and Invoke-HoldRemovalAction. Legacy/inactive hold-ID removal uses the cmdlet; active case holds are distinguished.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[4].ui; Governance controls table and notes",
+      "type": "absence",
+      "claim": "No admin UI is documented for checking which holds apply to an inactive mailbox, so every row's UI side is absent.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/create-and-manage-inactive-mailboxes",
+      "quote": "The Inactive mailboxes page displays a list of inactive mailboxes. Select one to see details about that inactive mailbox. Details include the Exchange identifier for the mailbox and whether it's on Litigation Hold.",
+      "severity": "blocker",
+      "fix": "Set controls[4].ui to Microsoft Purview portal, path 'Solutions > Data Lifecycle Management > Policies > Retention policies > Inactive mailbox > mailbox', docs https://learn.microsoft.com/purview/create-and-manage-inactive-mailboxes. Qualify its note: 'The portal shows Litigation Hold status, not other hold types; use PowerShell for those. Requires a Compliance administrator account; the portal displays up to 5,000 inactive mailboxes.' Replace the blanket statement about every admin-centre side with 'The removal procedures shown here use PowerShell; the portal provides a limited Litigation Hold status view.' Add the source and keep the rendered table consistent."
+    },
+    {
+      "n": 39,
+      "where": "controls[5].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No UI equivalent is documented for the cmdlet-specific GetHoldRemovals history.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Invoke-HoldRemovalAction GetHoldRemovals Microsoft Purview audit portal removals Set-Mailbox retention holds meter price licensing'; opened Invoke-HoldRemovalAction and Create and manage inactive mailboxes. No portal view of this cmdlet-specific history stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-Mailbox <identity of inactive mailbox> -ExcludeFromOrgHolds <retention policy GUID without prefix or suffix> removes the mailbox from an organisation-wide static retention policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+      "quote": "Static scope: How to remove an inactive mailbox from a retention policy that's configured for the entire location\nSet-Mailbox <identity of inactive mailbox> -ExcludeFromOrgHolds <retention policy GUID without prefix or suffix>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-RetentionCompliancePolicy -Identity <retention policy GUID without prefix or suffix> -RemoveExchangeLocation <identity of inactive mailbox> removes the inactive mailbox from an explicit policy using older retention locations in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+      "quote": "For retention policies that use the older retention locations, such as Exchange mailboxes\nSet-RetentionCompliancePolicy -Identity <retention policy GUID without prefix or suffix> -RemoveExchangeLocation <identity of inactive mailbox>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "Invoke-HoldRemovalAction -Action RemoveHold -ExchangeLocation <email address of mailbox> -HoldId <hold ID> removes the specified hold using Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-holdremovalaction",
+      "quote": "Invoke-HoldRemovalAction -Action RemoveHold -ExchangeLocation \"KittyPetersen@contoso.onmicrosoft.com\" -HoldId \"UniHecbf89df-74fc-444a-a2dc-c0756c7d3503\"\nThe ExchangeLocation parameter specifies the email address of the mailbox that contains the holds to view or remove.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[4].api; Governance guidance: Before rollout; Governance controls table",
+      "type": "command",
+      "claim": "Get-Mailbox -InactiveMailbox -Identity <identity of inactive mailbox> | FL LitigationHoldEnabled,ComplianceTagHoldApplied,InPlaceHolds,*Delay* is a documented read-only hold check in Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+      "quote": "first confirm that no hold is still applied — including a delay hold, which is applied automatically after another hold is removed:\nGet-Mailbox -InactiveMailbox -Identity <identity of inactive mailbox> | FL LitigationHoldEnabled,ComplianceTagHoldApplied,InPlaceHolds,*Delay*",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[5].api and note; Governance guidance: After rollout; Governance controls table",
+      "type": "command",
+      "claim": "Invoke-HoldRemovalAction -Action GetHoldRemovals shows hold removals made using that cmdlet, rather than Set-Mailbox removals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-holdremovalaction",
+      "quote": "Invoke-HoldRemovalAction -Action GetHoldRemovals\nThis example displays all hold removals that have been done using this cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[3].note; Scope",
+      "type": "applicability",
+      "claim": "Microsoft documents Invoke-HoldRemovalAction for legacy eDiscovery and inactive case holds on inactive mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+      "quote": "The legacy eDiscovery holds or inactive case hold policy can be removed from the inactive mailbox by providing the HoldId:\nInvoke-HoldRemovalAction -Action RemoveHold -ExchangeLocation <identity of inactive mailbox> -HoldId <hold ID>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Invoke-HoldRemovalAction's Force switch can remove a hold while its policy is active, but Microsoft advises removing it from the case hold policy instead.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-holdremovalaction",
+      "quote": "You can use this switch to force remove the hold even when the policy is active. Instead, you should remove the hold from the case hold policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Removing a delay hold with the documented parameters requires the Legal Hold role in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+      "quote": "You must be assigned the Legal Hold role in Exchange Online to use the RemoveDelayHoldApplied or RemoveDelayReleaseHoldApplied parameters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Removing a compliance tag hold does not itself remove independent retention policies applying to the mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-hold-types-mailboxes",
+      "quote": "Because multiple holds (and different types of holds) can be placed on a single mailbox, you need to identify all holds placed on a mailbox if you want to remove or change a hold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Any mail still needed can be copied to another mailbox using Microsoft's Restore an inactive mailbox procedure before hold removal.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/restore-an-inactive-mailbox",
+      "quote": "You can't recover or restore an inactive mailbox that's configured with an auto-expanding archive.",
+      "severity": "blocker",
+      "fix": "Replace the bullet with: 'Copy mail still needed to another mailbox before removing the final hold, using the Restore an inactive mailbox procedure where supported. Microsoft does not support this restore procedure for inactive mailboxes configured with an auto-expanding archive.' Retain the link to https://learn.microsoft.com/purview/restore-an-inactive-mailbox."
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft advises using Distinguished Name or Exchange GUID instead of SMTP address to identify an inactive mailbox in these Set-Mailbox procedures.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+      "quote": "When the instructions require you to specify an identity for the inactive mailbox, the best way to do this is by using its Distinguished Name or Exchange GUID value. Using one of these values instead of the SMTP address helps prevent accidentally specifying the wrong mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: After rollout",
+      "type": "command",
+      "claim": "Get-Mailbox -SoftDeletedMailbox displays formerly inactive mailboxes after their holds are removed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+      "quote": "But you can display information about the mailbox by using the Get-Mailbox -SoftDeletedMailbox command.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance guidance: After rollout",
+      "type": "date",
+      "claim": "InactiveMailboxRetireTime identifies the transition to soft-deleted without holds and starts the 30-day retention period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+      "quote": "The InactiveMailboxRetireTime property is set when the mailbox transitions from being inactive (soft-deleted on hold) to no longer being inactive (soft-deleted with no holds). At that point, the InactiveMailboxRetireTime property is set to the current date when the transition occurred.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Inactive mailboxes retain former employees' email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/restore-an-inactive-mailbox",
+      "quote": "An inactive mailbox (which is a type of soft-deleted mailbox) is used to retain a former employee's email after they leave your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: Before rollout; controls",
+      "type": "consistency",
+      "claim": "The checklist tells readers to confirm and limit the parameter's role permissions, but the controls table has no permissions control row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Confirm which Exchange role carries the RemoveComplianceTagHoldApplied parameter, using Find the permissions required to run any Exchange cmdlet, and limit it to the records team.\nThe six control rows cover removals, hold checks and removal history, not role permissions.",
+      "severity": "minor",
+      "fix": "The Before rollout role-permissions step has no corresponding controls-table row. Remove that checklist bullet; retain the existing permissions caveat in Governance controls. Do not add a new row."
+    },
+    {
+      "n": 55,
+      "where": "Governance guidance: After rollout; controls",
+      "type": "consistency",
+      "claim": "The checklist tells readers to inspect soft-deleted mailbox retirement time, but the controls table has no corresponding monitoring row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Confirm which mailboxes became soft-deleted with Get-Mailbox -SoftDeletedMailbox, checking InactiveMailboxRetireTime, to know the 30-day point after which they cannot be recovered.\nNo control row covers soft-deleted mailbox retirement monitoring.",
+      "severity": "minor",
+      "fix": "The After rollout soft-deleted mailbox monitoring step has no controls-table row. Remove that checklist bullet rather than adding a row."
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T21:58:58.597Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 6,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=537204",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailbox",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-holdremovalaction",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/edisc-hold-types-mailboxes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/edisc-hold-delete-recoverable-items",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/restore-an-inactive-mailbox",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Removing retention label (compliance tag) holds from an inactive mailbox",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailbox",
+        "reachable": true,
+        "token": "Set-Mailbox",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Removing an inactive mailbox from an organisation-wide retention policy",
+        "docs": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+        "reachable": true,
+        "token": "Set-Mailbox",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Removing an inactive mailbox from a retention policy that includes specific mailboxes",
+        "docs": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+        "reachable": true,
+        "token": "Set-RetentionCompliancePolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Removing a specific hold from a mailbox by hold ID",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-holdremovalaction",
+        "reachable": true,
+        "token": "Invoke-HoldRemovalAction",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Which holds apply to an inactive mailbox",
+        "docs": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+        "reachable": true,
+        "token": "Get-Mailbox",
+        "found": true
+      },
+      {
+        "index": 5,
+        "side": "api",
+        "governs": "Record of hold removals made with Invoke-HoldRemovalAction",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-holdremovalaction",
+        "reachable": true,
+        "token": "Invoke-HoldRemovalAction",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

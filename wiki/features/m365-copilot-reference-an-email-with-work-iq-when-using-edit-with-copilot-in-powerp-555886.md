@@ -49,6 +49,9 @@ sources:
   - title: "copilotAdminSetting resource type"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotadminsetting"
     kind: "learn"
+  - title: "Considerations to manage Microsoft 365 Copilot and Channel Agent in Teams for security and compliance"
+    url: "https://learn.microsoft.com/purview/ai-m365-copilot-considerations"
+    kind: "learn"
   - title: "Which users hold a Microsoft Copilot licence (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
@@ -97,19 +100,23 @@ changes:
     note: "First briefing for the Mac roadmap item; Microsoft also lists the feature as Desktop (555888) and Web (555891), and the release notes cover Windows and Mac."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 59 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected Why it matters: labelled encrypted content without the EXTRACT usage right is also kept from Copilot summaries, not only content under a DLP policy."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 58
+  claims: 72
+  confirmed: 71
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "11dce344dca379e699e6b15e4a9b2921"
+  attempts: 0
+  hash: "144cc034447b2b2a80ae6b1c3a6a91bb"
 ---
 
 ## What's changing
@@ -124,7 +131,7 @@ This roadmap item covers the Mac platform. Microsoft lists the same feature unde
 
 Email becomes source material for slides. A thread a user can read can be turned into a deck that is then shared with a wider audience than the original message. Microsoft's privacy page says Copilot only surfaces organisational data to which individual users have at least view permissions, so the feature gives no new access; it makes existing access easier to repackage.
 
-Users choose to use it by referencing an email in a prompt, and Microsoft Learn documents no admin setting specific to it at the time of writing (November 2026). The controls that matter are the ones already in place: who holds a Microsoft Copilot licence, and whether a Microsoft Purview DLP policy keeps emails with particular sensitivity labels out of Copilot's processing. If your tenant has no such policy, labelled email a user can open is available to this feature like any other.
+Users choose to use it by referencing an email in a prompt, and Microsoft Learn documents no admin setting specific to it at the time of writing (November 2026). The controls that matter are the ones already in place: who holds a Microsoft Copilot licence, and whether a Microsoft Purview DLP policy keeps emails with particular sensitivity labels out of Copilot's processing. A label-based DLP policy is not the only restriction: for labelled encrypted content, VIEW without EXTRACT lets a user read the content but prevents Copilot from summarising it ([Considerations to manage Microsoft 365 Copilot for security and compliance](https://learn.microsoft.com/purview/ai-m365-copilot-considerations)).
 
 ## Risk assessment
 
@@ -205,8 +212,9 @@ cost: Medium. Microsoft Copilot comes with Microsoft 365 E7 or as an add-on, and
 impact: Medium. Presentation authors on PowerPoint for Mac notice it when they choose to reference an email in a Copilot prompt; nobody else sees a change.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters / applicability: If the tenant has no sensitivity-label DLP policy, labelled email a user can open is available to this feature like any other. | Found: If content grants a user VIEW usage rights but not EXTRACT: When a user has this content open in an app, they won't be able to use Copilot. Copilot won't summarize this content but can reference it with a link so the user can then open and view the content outside Copilot. | Fix: Replace the last sentence of Why it matters with: 'A label-based DLP policy is not the only restriction: for labelled encrypted content, VIEW without EXTRACT lets a user read the content but prevents Copilot from summarizing it.' Cite https://learn.microsoft.com/purview/ai-m365-copilot-considerations and add it to sources. | Source: https://learn.microsoft.com/purview/ai-m365-copilot-considerations
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The DLP exclusion route is Purview > Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the documented route, but clarify its stopping point in controls[1].note: 'The route ends at the policy location. To exclude labelled items, add a rule with Content contains > Sensitivity labels and the action Prevent Copilot and Cowork from processing content.' Retain the existing policy-creation command note. These remaining steps are documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist asks readers to review DLP alerts, but that monitoring control has no row in the controls table. | Found: Review DLP alerts for the Copilot location to see which labelled emails were excluded. The table contains licence assignment, sensitivity-label exclusion and a tenant-switch gap, but no DLP-alerts row. | Fix: Remove the checklist bullet 'Review DLP alerts for the Copilot location to see which labelled emails were excluded.' It names a monitoring control that has no table row; do not add a new row in this correction.
 -->

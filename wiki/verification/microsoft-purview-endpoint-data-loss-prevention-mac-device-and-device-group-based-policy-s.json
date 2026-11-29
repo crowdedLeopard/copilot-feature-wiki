@@ -1,0 +1,722 @@
+{
+  "slug": "microsoft-purview-endpoint-data-loss-prevention-mac-device-and-device-group-based-policy-s",
+  "roadmapId": 526792,
+  "title": "Microsoft Purview Endpoint DLP: scope policies to specific Mac devices and device groups",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 48: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "4 blocking findings (claims 21, 22, 42, 43)"
+    ]
+  },
+  "counts": {
+    "claims": 51,
+    "confirmed": 44,
+    "unconfirmed": 6,
+    "contradicted": 1,
+    "blocker": 4,
+    "major": 1,
+    "minor": 6
+  },
+  "summary": "Hold: the briefing turns unsupported device configurations into a definite claim that policies stop enforcing, which Microsoft does not state. It also sends administrators to the Purview device list to check build and Entra join information that the cited documentation does not establish is available there.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Purview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Purview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is December CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms",
+      "type": "record",
+      "claim": "The roadmap platform field is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-02-10T00:15:36.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-10T00:15:36\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing: first paragraph",
+      "type": "record",
+      "claim": "The roadmap describes different policies for the same user on different Mac devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can use this feature to achieve different policies for same user on different Mac devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Scope: Devices",
+      "type": "behaviour",
+      "claim": "Endpoint DLP policies can target devices and device groups as well as users, including Windows and macOS devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping",
+      "quote": "This scenario shows how to scope a Microsoft Purview Endpoint DLP policy to specific device groups. For example, you can enforce a policy only when Finance users access data from Windows devices while excluding macOS devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; summary; rationale: risk",
+      "type": "default",
+      "claim": "Device restrictions are admin-opt-in: the default does not narrow device scope until an administrator configures it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "All users on all onboarded devices | **All users and groups** | **All devices and device groups** | Use this for general enforcement of DLP policies on all devices in your organization. This is the default setting for DLP policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: second paragraph; controls[0].note",
+      "type": "default",
+      "claim": "The policy reference's default user scope is All users and groups, and the walkthrough accepts All users, groups, and adaptive scopes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping",
+      "quote": "Accept the default **All users, groups, and adaptive scopes**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: second paragraph; controls[0].note; rationale: risk",
+      "type": "default",
+      "claim": "The default device scope is All devices and device groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "All users on all onboarded devices | **All users and groups** | **All devices and device groups** | Use this for general enforcement of DLP policies on all devices in your organization. This is the default setting for DLP policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: second paragraph; Risk assessment; controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "A Devices-location DLP policy enforces only when both the user and the device are in scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "A policy is enforced on an endpoint only when *both* the user and the device are included in the policy scope. If a user is in scope but the device is not, the policy isn’t applied. Similarly, if a device is in scope but the user is not, the policy isn’t applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: second paragraph; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Specific devices and device groups selects devices to include in the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "**Specific devices and device groups** and add the devices to be included",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: second paragraph; Governance controls",
+      "type": "admin-path",
+      "claim": "All devices and device groups offers Exclude devices and device groups to exclude devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "**All devices and device groups** with **Exclude devices and device groups** and add the devices to be excluded",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: second paragraph; Security & identity; Scope",
+      "type": "behaviour",
+      "claim": "Device groups are commonly defined using dynamic device groups in Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping",
+      "quote": "Device groups are commonly defined using dynamic device groups in Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; What's changing; Change & support; Scope; changes",
+      "type": "availability",
+      "claim": "Mac device scoping for roadmap item 526792 requires build 101.25072 or newer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/device-onboarding-macos-overview",
+      "quote": "Device and Device group-based policy scoping support for Endpoint DLP (Roadmap ID 526792) | 101.25072 or newer build is required",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: third paragraph; Data exposure; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "Device scoping does not support Microsoft Entra registered devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "Device scoping does not support Microsoft Entra registered.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters: first paragraph",
+      "type": "applicability",
+      "claim": "With the default device scope, policies cover onboarded devices used by their in-scope users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "Specific users on all onboarded devices | either **All users and groups** with **Exclude users and groups** and add the users to be excluded or **Specific users and groups** and add the users to be included | **All devices and device groups**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters: second paragraph",
+      "type": "applicability",
+      "claim": "A Mac running an older build falls outside a device-scoped policy and is not covered by it.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Endpoint DLP device scoping older macOS build enforcement policy ignored'; read DLP policy reference, macOS onboarding overview and Endpoint DLP learn-about. They require build 101.25072 but do not state enforcement behavior on older builds.",
+      "severity": "blocker",
+      "fix": "Replace the older-build enforcement assertion with 'Device scoping on macOS requires build 101.25072 or newer.' Do not infer that an older build causes a policy to stop applying. Source: https://learn.microsoft.com/purview/device-onboarding-macos-overview."
+    },
+    {
+      "n": 22,
+      "where": "Why it matters: second paragraph",
+      "type": "applicability",
+      "claim": "A Mac that is only Entra registered falls outside a device-scoped policy and is not covered by it.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Endpoint DLP device scoping macOS older build 101.25072 policy enforcement Entra registered device build join status'; read DLP policy reference and device-scoping walkthrough. Unsupported registration is stated, but its runtime enforcement outcome is not.",
+      "severity": "blocker",
+      "fix": "Remove the assertion that Entra registration causes a policy to stop applying; retain only 'Device scoping does not support Microsoft Entra registered devices.' Source: https://learn.microsoft.com/purview/dlp-policy-reference."
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Data exposure; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "A device outside the group included by a device-scoped policy is not covered by that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "If a user is in scope but the device is not, the policy isn’t applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature takes no new action on files.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Endpoint DLP device scoping feature no new actions files'; read device-scoping walkthrough, DLP policy reference and Endpoint DLP learn-about. They describe scoping and existing protective actions, not an explicit guarantee of no new actions.",
+      "severity": "major",
+      "fix": "Replace the bullet with 'The feature adds device scope alongside user scope.' Source: https://learn.microsoft.com/purview/dlp-policy-reference."
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Policy updates generally take about an hour to synchronize across the service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "When a policy is updated in Microsoft Purview portal, it generally takes about an hour for those updates to be synchronized across the service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Endpoint DLP is included in Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Information Protection & Governance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance | Endpoint Data Loss Prevention (DLP) | Included",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licence specific to device scoping is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Endpoint DLP device scoping license pricing meter'; opened Microsoft Purview service description, device-scoping walkthrough and macOS onboarding overview. Found Endpoint DLP entitlement, but no separate device-scoping licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No price specific to device scoping is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Endpoint DLP device scoping license pricing meter'; opened Microsoft Purview service description, device-scoping walkthrough and macOS onboarding overview. No device-scoping price appeared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter specific to device scoping is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Endpoint DLP device scoping license pricing meter'; read service description and device-scoping walkthrough. Search also returned endpoint-scan billing, which concerns on-demand classification, not device scope. No device-scoping meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Scope: Who configures it",
+      "type": "role",
+      "claim": "The walkthrough is for an unrestricted admin creating a full directory policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping",
+      "quote": "This scenario is for an unrestricted admin creating a full directory policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "The walkthrough requires devices already onboarded and reporting into Activity explorer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping",
+      "quote": "This scenario requires that you already have devices onboarded and reporting into activity explorer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The device-group walkthrough assumes a dynamic device group has been created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping",
+      "quote": "You've created a dynamic device group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance guidance: At rollout",
+      "type": "default",
+      "claim": "The walkthrough accepts Run the policy in simulation mode as the default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping",
+      "quote": "Accept the default **Run the policy in simulation mode** value and choose **Show policy tips while in simulation mode**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Security & identity; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Microsoft advises excluding users or devices that fail the required onboarding criteria to avoid unintended enforcement behavior.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-getting-started",
+      "quote": "If a policy is scoped to devices where the signed-in users do not meet the required criteria, ensure those users or devices or both are explicitly excluded from the policy. Failure to do so may lead to unintended policy enforcement behavior.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The printed Purview policy-creation path reaches Specific devices and device groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping",
+      "quote": "Select the **Custom** from the **Categories** then **Custom policy** template from **Regulations**. ... Accept the default **Full directory** under **Admin units**. ... Select **Edit** on the **Devices** location. ... Select **Specific devices and device groups**",
+      "severity": "minor",
+      "fix": "Include the omitted headings: 'Data loss prevention > policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > Edit > Specific devices and device groups'. Source: https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping."
+    },
+    {
+      "n": 36,
+      "where": "controls[0].api; Governance controls: PowerShell absence; Open questions",
+      "type": "absence",
+      "claim": "No documented API or PowerShell parameter sets device or device-group policy scope.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Endpoint DLP device scoping device groups PowerShell Set-DlpCompliancePolicy New-DlpCompliancePolicy Graph API' and 'Endpoint DLP device device group scoping API Locations Inclusions device Set-DlpCompliancePolicy'; read both cmdlet references; no device-scope operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].ui; Risk assessment; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Settings > Device onboarding > Devices is the Purview page for per-device configuration, policy sync and valid-user information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "Sign in to the Microsoft Purview portal > **Settings** (gear icon in the upper right corner) > **Device onboarding** > **Devices**. ... Select a device to open the details pane for more information on the specific device attributes under **Device details**.",
+      "severity": "minor",
+      "fix": "Complete controls[1].ui.path as 'Settings > Device onboarding > Devices > device > Device details'. Source: https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync."
+    },
+    {
+      "n": 38,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "POST /v1.0/security/runHuntingQuery runs a read-only advanced-hunting query for device data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-security-runhuntingquery",
+      "quote": "POST https://graph.microsoft.com/v1.0/security/runHuntingQuery ... In the request body, provide a JSON object with the `Query` property, and optionally include the `Timespan` and `workspaceId` properties.",
+      "severity": "minor",
+      "fix": "Add to controls[1].note: 'The request body's Query property supplies the KQL query.' Keep the method and versioned path unchanged. Source: https://learn.microsoft.com/graph/api/security-security-runhuntingquery."
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note",
+      "type": "role",
+      "claim": "ThreatHunting.Read.All is the least-privileged permission for runHuntingQuery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-security-runhuntingquery",
+      "quote": "Delegated (work or school account) | ThreatHunting.Read.All | ThreatHunting.ReadWrite.All ... Application | ThreatHunting.Read.All | ThreatHunting.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].note; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Advanced hunting exposes Endpoint DLP device information through DeviceInfo.DlpInfo.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "Query the **`DeviceInfo`** table ... Expand the **`DlpInfo`** column to view Endpoint DLP device details",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance guidance: After rollout; controls[1].governs",
+      "type": "behaviour",
+      "claim": "Valid user indicates whether the logged-on user has an Entra account and is in scope of a Devices-targeted DLP policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+      "quote": "Valid user | This indicates if the currently logged on user has a corresponding Entra ID account and is in scope of a DLP policy that's targeted at Devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance guidance: Before rollout, second bullet",
+      "type": "admin-path",
+      "claim": "Administrators can check the Mac build against 101.25072 at Purview Settings > Device onboarding > Devices.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Purview Device onboarding Devices macOS build version Entra join status device scoping'; read dlp-edlp-tshoot-sync and macOS onboarding overview. Device details list Defender engine/client versions, but do not identify the field corresponding to build 101.25072.",
+      "severity": "blocker",
+      "fix": "Remove the claimed reporting location for the build check. Replace the second Before rollout bullet with 'Confirm that Macs meet the documented build 101.25072 prerequisite and that devices are not merely Microsoft Entra registered before using device scope.' Sources: https://learn.microsoft.com/purview/device-onboarding-macos-overview and https://learn.microsoft.com/purview/dlp-policy-reference."
+    },
+    {
+      "n": 43,
+      "where": "Governance guidance: Before rollout, second bullet",
+      "type": "admin-path",
+      "claim": "Administrators can check Entra join state at Purview Settings > Device onboarding > Devices.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Purview Devices list Entra join type device build version Device onboarding'; read dlp-edlp-tshoot-sync and Entra manage-device-identities search excerpts. Join type is documented in Entra's device list, not in the cited Purview device attributes.",
+      "severity": "blocker",
+      "fix": "Remove the assertion that Purview's device list reports Entra join state; use the narrowed Before rollout bullet specified for the build-location finding, without a reporting path."
+    },
+    {
+      "n": 44,
+      "where": "Governance controls: PowerShell paragraph",
+      "type": "command",
+      "claim": "New-DlpCompliancePolicy's EndpointDlpLocation and EndpointDlpLocationException parameters take user accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+      "quote": "The EndpointDLPLocation parameter specifies the user accounts to include in the DLP policy for Endpoint DLP when they are logged on to an onboarded device. You identify the account by name or email address.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls: PowerShell paragraph",
+      "type": "command",
+      "claim": "Set-DlpCompliancePolicy's Endpoint DLP location parameters add or remove user accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancepolicy",
+      "quote": "The AddEndpointDLPLocation parameter specifies the user accounts to add to the list of included accounts for Endpoint DLP if you used the value All for the EndpointDLPLocation parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls: final sentence",
+      "type": "role",
+      "claim": "Set-DlpCompliancePolicy's Endpoint DLP location parameters require Compliance Administrator or Compliance Data Administrator membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancepolicy",
+      "quote": "**Note**: This parameter requires membership in the Compliance Administrator or Compliance Data Administrator roles in Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Security & identity; Governance controls: first paragraph",
+      "type": "behaviour",
+      "claim": "Changing Entra dynamic group membership rules can change the devices a device-scoped policy covers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/users/groups-dynamic-membership",
+      "quote": "If users or devices satisfy a rule on a group, they're added as members of that group. If they no longer satisfy the rule, they're removed. You can't manually add or remove a member of a dynamic membership group.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/entra/identity/users/groups-dynamic-membership for the dynamic-membership premise. The effect on policy reach is the wiki's analysis based on the already-cited user-and-device scope rule."
+    },
+    {
+      "n": 48,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Only compliance and security admins see the new scoping option.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Purview Endpoint DLP device scoping administrator permissions view policy security reader compliance administrator'; read device-scoping walkthrough and DLP policy-reference permissions excerpts. No passage restricts visibility exclusively to these audiences.",
+      "severity": "minor",
+      "fix": "Replace the first sentence of the impact rationale with 'Low. The new scoping option is an administrator configuration control.' Keep the existing conditional statement about end-user impact. Source: https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping."
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance: Before rollout and After rollout",
+      "type": "consistency",
+      "claim": "The checklist asks administrators to create, restrict editing of and recheck Entra device groups, but the controls table has no group-management row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Create the Microsoft Entra ID dynamic device groups the policies will use, and restrict who can edit their membership rules. ... Recheck device group membership after Mac fleet changes ... The table lists only policy device scope and DLP device-status monitoring.",
+      "severity": "minor",
+      "fix": "The Entra group-management steps have no corresponding controls-table row. Remove those checklist steps or narrow them to advice to confirm group readiness without directing configuration of an unlisted control; do not add a new row as part of this correction."
+    },
+    {
+      "n": 50,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Endpoint DLP can apply USB-copy restrictions on macOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/device-onboarding-macos-overview",
+      "quote": "**Copy to a USB removable media** – When enforced, this action blocks, warns, or audits the copying or moving of protected files from an endpoint device to USB removable media.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Endpoint DLP can apply printing restrictions on macOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/device-onboarding-macos-overview",
+      "quote": "**Print** – When enforced, this action blocks, warns, or audits when protected files are printed from an endpoint device.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T21:59:02.331Z",
+    "summary": {
+      "links": 13,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=526792",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-policy-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/device-onboarding-macos-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/endpoint-dlp-getting-started",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancepolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/security-security-runhuntingquery",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-policy-reference#policy-scoping",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-data-loss-prevention-endpoint-data-loss-protection-dlp",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which devices and device groups an Endpoint DLP policy applies to",
+        "docs": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping",
+        "reachable": true,
+        "segments": [
+          "Data loss prevention",
+          "policies",
+          "Create policy",
+          "Enterprise applications & devices",
+          "Custom",
+          "Custom policy",
+          "Full directory",
+          "Devices",
+          "Edit",
+          "Specific devices and device groups"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Per-device configuration status, policy sync status and valid user for Endpoint DLP",
+        "docs": "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Device onboarding",
+          "Devices"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Per-device configuration status, policy sync status and valid user for Endpoint DLP",
+        "docs": "https://learn.microsoft.com/graph/api/security-security-runhuntingquery",
+        "reachable": true,
+        "token": "/v1.0/security/runHuntingQuery",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

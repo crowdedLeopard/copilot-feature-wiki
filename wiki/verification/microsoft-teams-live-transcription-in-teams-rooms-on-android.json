@@ -1,0 +1,758 @@
+{
+  "slug": "microsoft-teams-live-transcription-in-teams-rooms-on-android",
+  "roadmapId": 555234,
+  "title": "Microsoft Teams Rooms on Android: view and control live transcription from the room",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "2 blocking findings (claims 38, 49)"
+    ]
+  },
+  "counts": {
+    "claims": 53,
+    "confirmed": 49,
+    "unconfirmed": 2,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "Hold: Microsoft does not establish that this feature acts only after someone uses the room console. The description of named in-room speakers also omits identification prerequisites; the roadmap facts, licensing and listed administrative paths and commands are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC High\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Android is the platform listed for this item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "Users can view and control live transcription during a meeting from Teams Rooms on Android.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "View and control live transcription during a meeting from a Teams Rooms on Android device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The real-time transcript includes speaker names.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The real-time transcript includes speaker names and timestamps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The real-time transcript includes timestamps.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The real-time transcript includes speaker names and timestamps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Why it matters; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Room users can change the spoken language.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can adjust settings such as spoken language, translated language",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Governance guidance: At rollout; rationale: impact",
+      "type": "record",
+      "claim": "Room users can change the translated language.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can adjust settings such as spoken language, translated language",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Original and translated transcripts can be displayed side by side on the front-of-room display.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "whether both original and translated transcripts are displayed side by side on the front of room display.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Scope: Devices; Governance guidance: At rollout",
+      "type": "date",
+      "claim": "The Android live transcription entry is introduced in app version 1449/1.0.96.2026087210, dated April 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "### 1449/1.0.96.2026087210 (April 2026)\nIntroduced in this update:\n- **Live transcription**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Android live transcription release entry has the Pro icon, whose features require Teams Rooms Pro.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Features with ![](../media/mtr-pro-icon.png) are only available with Teams Rooms Pro license.\n- **Live transcription**![](../media/mtr-pro-icon.png)**:**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost; rationale: impact",
+      "type": "licensing",
+      "claim": "Live transcription is included in Teams Rooms Pro, not available to rooms licensed only with Basic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Features with ![](../media/mtr-pro-icon.png) are only available with Teams Rooms Pro license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope: Devices; Risk assessment: Change & support",
+      "type": "availability",
+      "claim": "Device make and model availability can lag Microsoft's release, depending on the manufacturer's update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "There can be a delay between when features are released by Microsoft and when they become available on a device make and model. If an update isn't available on your device, check with your device manufacturer",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated the new Android transcript panel's visibility or enabling default on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android live transcription panel default automatically device setting disable hide transcription PowerShell. Opened release notes, transcription admin page, device settings and Rooms Copilot overview; no panel default stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The shared room device uses a room resource account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
+      "quote": "#### Teams Rooms:\n- Teams Rooms on Windows or Teams Rooms on Android\n- Teams Room resource account with a Teams Room Pro license assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Risk assessment: Data exposure; Cost and licensing; rationale: risk",
+      "type": "behaviour",
+      "claim": "Meeting transcripts are stored with recordings in OneDrive and SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Transcripts are stored together with meeting recordings in OneDrive and SharePoint storage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; Scope: Policy; Governance controls",
+      "type": "applicability",
+      "claim": "The organiser must have Transcription enabled for a meeting to include transcripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Transcription is both a per-organizer and per-user policy setting. For meetings and events to include transcripts, the organizer must have this setting turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Scope: Policy; Why it matters; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "The account starting a transcript, including a room account, must have Transcription enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "The user who starts the recording or transcript must also have this setting turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Scope: Policy",
+      "type": "default",
+      "claim": "Transcription is On by default for new meeting policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Toggle Transcription On or Off. This setting is On by default for new policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Turning Transcription off also turns live translated transcription off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "To turn off Live translated transcription, set Transcription to Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].ui; Governance controls: table",
+      "type": "admin-path",
+      "claim": "The setting is at Teams admin center > Meetings > Meeting policies > policy > Transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy that you want to edit or create a new one. Toggle Transcription On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].api; Governance controls: table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true enables transcription in the named policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "To allow specific users in your organization to transcribe, run the following commands:\nSet-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowTranscription $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].ui; Governance controls: table",
+      "type": "admin-path",
+      "claim": "Policy assignment is at Teams admin center > Meetings > Meeting policies > policy > Manage users > Assign users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "go to Meetings > Meeting policies.\nTo specific users: Select your policy, select Manage users > Assign users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].api; Governance controls: table",
+      "type": "command",
+      "claim": "Grant-CsTeamsMeetingPolicy -Identity <user> -PolicyName <policy name> assigns a meeting policy to that account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Assign specific users the policy:\nGrant-CsTeamsMeetingPolicy -Identity \"user@contoso.onmicrosoft.com\" -PolicyName \"Your Policy Name\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Governance controls: table",
+      "type": "behaviour",
+      "claim": "Accounts without an existing meeting policy assignment get the Global policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "To apply changes to all users in your organization who don't have an existing policy assignment, use the Global policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].ui; Governance controls: table",
+      "type": "admin-path",
+      "claim": "Licence assignment is at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].api; Governance controls: table",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns the specified licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].note; Scope: Roles; Governance controls: table",
+      "type": "role",
+      "claim": "Licence assignment requires at least a License Administrator or User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[3].ui and controls[3].api; Risk assessment: Data exposure; Governance controls",
+      "type": "absence",
+      "claim": "No device-level UI or automation switch specifically hiding or disabling the Android live transcript panel is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android live transcription device configuration profile Graph PowerShell disable transcript panel. Opened device settings, Pro portal settings and release notes; no dedicated UI or automation switch documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[3].note; Governance controls: table; Open questions",
+      "type": "behaviour",
+      "claim": "The Pro portal's Android settings list documentation is marked coming soon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+      "quote": "# [Teams Android Devices](#tab/Android)\nThe full settings list documentation is coming soon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing: Meter and indirect costs",
+      "type": "absence",
+      "claim": "The release notes and Rooms licensing page publish no separate charge or meter for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android live transcription translation pricing meter charge Pro. Opened Rooms licensing and searched release notes for transcription; the live transcription entry names Pro, with no feature-specific meter or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "Microsoft advises avoiding OneDrive for Business licences on IT-managed room resource accounts to prevent content being saved on the room's OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "Avoid assigning Microsoft OneDrive for Business licenses to a Teams rooms account if the resource account is IT-managed. This can prevent user content, like recordings or transcripts, from being saved on the room's OneDrive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "A feature absent from the device's licence cannot be used on that device, so Basic rooms need Pro for this feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "If a feature isn't available for a license, that feature can't be used on Teams Rooms devices that have been assigned that license. To use a feature on a Teams Rooms device, assign the license in which that feature is available to that device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "behaviour",
+      "claim": "Naming in-room speakers in transcripts uses voice recognition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "Voice recognition: Uses an enrolled user's voice profile to identify who is speaking in the room.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Enrolled in-room users are named in transcripts, while others appear as Speaker.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
+      "quote": "People to be identified in the room, need to be enrolled with their voice profile and be invited to the scheduled meeting.\nIdentification features are supported only when the meeting organizer's mailbox is in Exchange Online.",
+      "severity": "blocker",
+      "fix": "Remove the clause ': enrolled users are named, others appear as Speaker', leaving 'Speaker names in the room depend on voice recognition.' Enrollment alone does not satisfy the identification prerequisites documented at https://learn.microsoft.com/microsoftteams/rooms/voice-recognition."
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Voice profiles are biometric data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "Voice and face recognition only works if end users have completed enrollment by creating their biometric profiles in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Voice recognition and enrollment settings, rather than the transcript-panel feature, govern use of those profiles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "Recognition in Teams Rooms can be configured through either device-level settings or a Teams Meeting policy.\nIT admins can manage enrollment permissions using the Teams AI Policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "Android Rooms support voice recognition configured through device settings or meeting policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "| Teams Rooms on Android | ✅ Supported | 🚫 Not supported | Device settings or meeting policy |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls: voice recognition command",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <PolicyName> -RoomAttributeUserOverride Attribute configures voice-based attribution.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/copilot-admin-mtr",
+      "quote": "Enabling people recognition requires you to set the configuration on the Teams Room device or in CsTeamsMeetingPolicy.\nSet-CsTeamsMeetingPolicy -Identity <PolicyName> -RoomAttributeUserOverride Attribute",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "date",
+      "claim": "A September 2026 Android build fixes the transcript panel appearing despite a disabled transcription policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "### 1449/1.0.96.2026249711 (September 2026)\nResolved an issue where meeting transcription panel was shown despite transcription policy being set to disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Not covered",
+      "type": "availability",
+      "claim": "Windows Rooms have their own live transcription release entry and are not the platform of this roadmap item.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Live transcription: Users can start or stop transcription and view the meeting transcript directly from Teams Rooms devices. Users can also change the meeting spoken language, translate the transcript to their desired language",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing: Translated transcripts; Open questions",
+      "type": "licensing",
+      "claim": "The transcription admin page requires the organiser to have Teams Premium for attendees to use live translated transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "The meeting or event organizer must have a Teams Premium license for attendees to use live translated transcription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Translated transcripts; Open questions",
+      "type": "availability",
+      "claim": "The Teams Premium platform table lists live translated transcripts as N/A for Teams Rooms on Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/enhanced-teams-experience",
+      "quote": "| Live translated transcripts | Yes | Yes | Yes | Yes | N/A | N/A | N/A | N/A | N/A | N/A | Yes | N/A | Yes | Yes | N/A |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Translated transcripts",
+      "type": "absence",
+      "claim": "The Android live transcription release entry does not mention a Teams Premium requirement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Pro Android translated transcription Teams Premium organizer required license. Read the complete April 2026 live transcription entry and its Pro-icon qualification in Rooms release notes; neither names Teams Premium.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Translated transcripts; Governance guidance: At rollout; Open questions; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft's differing descriptions leave room translation licensing uncertain.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/enhanced-teams-experience",
+      "quote": "| Live translated transcripts | Yes | Yes | Yes | Yes | N/A | N/A | N/A | N/A | N/A | N/A | Yes | N/A | Yes | Yes | N/A |",
+      "severity": "minor",
+      "fix": "Replace 'Microsoft's pages therefore disagree on whether translation from the room depends on the organiser's Teams Premium licence' with 'The release notes describe room translation, while the Teams Premium table lists it as N/A for Android Rooms; that is a platform-support discrepancy, not an explicit exemption from the organiser's Teams Premium requirement.' In the rationale say 'The transcription admin page requires Teams Premium for the organiser; the platform table and Rooms release notes differ on Android room support.' Change the test bullet to 'Test Android room translation and confirm its licensing with Microsoft before relying on it.' Change the first open question to 'How should the Android Rooms translation entry be reconciled with the Teams Premium platform table's N/A entry? Watch the Teams Premium admin overview.'"
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "default",
+      "claim": "The feature acts only when someone in the room uses the console.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android live transcription panel console show automatically view start transcript. Read release notes and Rooms Copilot overview; neither establishes local console action as the exclusive trigger.",
+      "severity": "blocker",
+      "fix": "Remove 'No change: the feature acts only when someone in the room uses the console.' Replace it with 'Microsoft has not stated whether the transcript panel appears automatically.' Keep defaultState as unknown; the release entry documents user controls, not a guarantee that nothing happens without local console action."
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The room translation display option is not described as initiating autonomous actions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android live transcription panel console show automatically view start transcript. Read Android live transcription entry in release notes and transcription admin page; these describe language and display choices, not autonomous actions initiated by translation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Basic licensing, Transcription off and a delayed device update are the usual causes of a missing panel or translation option.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android live transcription panel console show automatically view start transcript. Read release notes, Rooms licensing and transcription admin page; no source establishes usual incident causes.",
+      "severity": "major",
+      "fix": "Replace 'The usual causes are a Basic licence on the room, a meeting policy with Transcription off, or a device whose maker has not shipped the April 2026 build' with 'Check the room's Pro licence, Transcription meeting policy and installed app version when troubleshooting a missing panel or translation option.' This makes the checklist advice rather than a claim about incident frequency."
+    },
+    {
+      "n": 52,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The new Android live transcription panel is described only briefly in the release notes, rather than in a dedicated feature guide.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android live transcription panel console show automatically view start transcript. Opened release notes and surrounding Rooms, recognition and transcription documentation; no dedicated guide to the new panel found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance guidance: Before rollout; controls",
+      "type": "consistency",
+      "claim": "Every checklist control to review is represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check that IT-managed room resource accounts hold no OneDrive for Business licence, as Microsoft advises.\nThe licence row governs: Which room resource accounts hold a Teams Rooms Pro licence.",
+      "severity": "minor",
+      "fix": "The Before rollout step checking OneDrive for Business licence assignments has no matching control row: the existing licence row is specifically for Teams Rooms Pro. Remove that checklist step; retain the documented OneDrive advice in Risk assessment. Do not add a control row as part of this correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T21:58:53.638Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=555234",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/enhanced-teams-experience",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/copilot-admin-mtr",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users and room accounts can transcribe meetings (Transcription meeting policy)",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Transcription"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users and room accounts can transcribe meetings (Transcription meeting policy)",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which meeting policy a room's resource account receives",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Manage users",
+          "Assign users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which meeting policy a room's resource account receives",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "reachable": true,
+        "token": "Grant-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which room resource accounts hold a Teams Rooms Pro licence",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "Active users",
+          "Licenses and Apps",
+          "Licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which room resource accounts hold a Teams Rooms Pro licence",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}
