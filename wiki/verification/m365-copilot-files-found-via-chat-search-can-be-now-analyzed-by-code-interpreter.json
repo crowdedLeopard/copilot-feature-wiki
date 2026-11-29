@@ -1,0 +1,720 @@
+{
+  "slug": "m365-copilot-files-found-via-chat-search-can-be-now-analyzed-by-code-interpreter",
+  "roadmapId": 519570,
+  "title": "Microsoft 365 Copilot Chat: code interpreter analyses files found through enterprise search",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "3 blocking findings (claims 21, 31, 50)"
+    ]
+  },
+  "counts": {
+    "claims": 52,
+    "confirmed": 47,
+    "unconfirmed": 2,
+    "contradicted": 3,
+    "blocker": 3,
+    "major": 1,
+    "minor": 1
+  },
+  "summary": "The roadmap facts and the four published control paths and commands are supported. However, the briefing overstates which discovered files can be processed and treats an undocumented arrival default as confirmed. Its licensing checklist also overlooks organisational file access available to unlicensed Copilot Chat users in Outlook.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft Copilot (Microsoft 365) as the product.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-04-03T22:15:57.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-03T22:15:57\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; governance: At rollout; changes",
+      "type": "record",
+      "claim": "Code interpreter can analyse files found by Copilot Chat enterprise search without explicit linking, attachment or uploading.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Files that Copilot Chat finds via enterprise search can be now analyzed by code interpreter without the need to explicitly link or upload them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Previously, code interpreter only worked on explicitly uploaded or attached files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#april-7,-2026",
+      "quote": "Previously, code interpreter only worked on files explicitly uploaded or attached. Now, it can also analyze files surfaced through enterprise search in Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft suggests searching for a spreadsheet in Copilot Chat and asking code interpreter to summarise trends.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#april-7,-2026",
+      "quote": "Search for a spreadsheet in Copilot Chat and ask the code interpreter to summarize trends.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft suggests locating a CSV through enterprise search and requesting a data visualisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#april-7,-2026",
+      "quote": "Locate a CSV file via enterprise search and request a data visualization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Code interpreter writes and runs Python code to respond to user requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/code-interpreter",
+      "quote": "Code interpreter is an advanced tool designed to solve complex tasks via Python code. It uses the reasoning model to write and run code",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Microsoft's capability page describes Python execution in a sandboxed environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/code-interpreter",
+      "quote": "The code interpreter capability uses the reasoning model to allow declarative agents to write and run Python code in a sandboxed environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope: File types",
+      "type": "behaviour",
+      "claim": "The capability page lists Word, Excel, PowerPoint, PDF, CSV/TSV and TXT/UTF8 as supported formats.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/code-interpreter",
+      "quote": "The supported file formats are Word, Excel, PowerPoint, PDF, CSV/TSV, and TXT/UTF8.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Code interpreter returns results and generated code.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/code-interpreter",
+      "quote": "After the code runs, code interpreter outputs the results and the related code that it generates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment: Data exposure; governance: At rollout",
+      "type": "behaviour",
+      "claim": "Code interpreter can produce downloadable charts and files that users can save locally.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/code-interpreter",
+      "quote": "When code interpreter produces output files (such as images, charts, spreadsheets, or documents), Copilot automatically presents a download link in the response. Users can select the link to save the file locally.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Data exposure; governance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft's capability page says generated files are temporarily hosted and downloadable only during the active session.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/code-interpreter",
+      "quote": "Files generated by code interpreter are hosted temporarily and are available for download during the active session only. Files are not persisted after the session ends.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no page specific to this search-found-files change beyond the release note.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat code interpreter enterprise search pricing meter license charge. Read release notes and the declarative-agent code-interpreter page; no other page specific to this change was returned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope: Rollout",
+      "type": "behaviour",
+      "claim": "The release notes describe gradual rollout to a subset of users in a tenant before expansion across the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "This change is on by default, licensed users already have it without an admin enablement step, and other users see no change unless they request calculations.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"code interpreter\" \"Chat\" \"enterprise search\" \"default\". Read release notes, code-interpreter, configure-copilot-admin-center and copilotAdminSetting. Documented defaults concern agents, not this search-found-files change.",
+      "severity": "blocker",
+      "fix": "Set defaultState to unknown. Replace 'The feature has launched and Microsoft documents no admin step to turn it on, so licensed users already have it' with 'The feature has launched, but Microsoft has not stated its arrival default.' Remove 'other users see no change unless they ask Copilot to run calculations' from the impact rationale. General rollout wording and an absent switch do not establish this feature's default."
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The capability is included in the Microsoft 365 Copilot licence rather than requiring a separately named capability licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/code-interpreter",
+      "quote": "The code interpreter capability is available to users with a Microsoft 365 Copilot license and Copilot Chat users without metered usage enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The capability page makes code interpreter available to Microsoft 365 Copilot licensees and Copilot Chat users without metered usage enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/code-interpreter",
+      "quote": "The code interpreter capability is available to users with a Microsoft 365 Copilot license and Copilot Chat users without metered usage enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; controls[2].note",
+      "type": "licensing",
+      "claim": "Full work data through Work IQ and semantic indexing requires the Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "Access to full work data as part of Work IQ and semantic indexing is only available for users with the Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing: Licence; Scope: Users",
+      "type": "behaviour",
+      "claim": "The privacy page describes baseline Copilot Chat as web-grounded, with organisational content accessible in select circumstances rather than full work grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "Unlike Microsoft Copilot, Copilot Chat can only access organizational content in select circumstances. Users have four options to access content from their organization for Copilot Chat to use",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "The release-note entry itself names no licence for this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/microsoft-365/copilot/release-notes \"Previously, code interpreter\" enterprise search gradual. Read the complete April 7 entry for 519570: What changed, Why, Try this and Why this matters contain no licence requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "A separate price or meter for this Copilot Chat search-found-files change is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat code interpreter enterprise search pricing meter license charge. Read pay-as-you-go-meters, code-interpreter and the release-note entry. No separate rate for 519570 was stated; Copilot Studio and Azure code-interpreter rates concern different products.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The cited Copilot pay-as-you-go meters page lists one meter, Copilot Studio, for agent or custom Copilot usage and does not list code interpreter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/pay-as-you-go-meters",
+      "quote": "Copilot Studio | A billable Copilot Studio message is a request or message sent to the Copilot triggering an action or response. Any agent or custom Copilot usage is billed through Copilot Studio message meter. | $0.01 per message",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0]; summary; Risk assessment: Change & support; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No dedicated tenant UI switch or automation setting is documented for disabling code interpreter on Copilot Chat search-found files while retaining the rest of Chat.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat code interpreter enterprise search admin disable tenant switch Microsoft Graph codeInterpreter default enabled; \"code interpreter\" \"Copilot\" \"Graph\" \"settings\" disable. Read configure-copilot-admin-center and copilotAdminSetting; no setting for this change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note; Open questions",
+      "type": "behaviour",
+      "claim": "The Copilot actions settings table lists Copilot image generation but no code interpreter setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Copilot image generation | Allow or prevent supported image-generation experiences. | Copilot > Settings > Copilot actions > Copilot image generation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "applicability",
+      "claim": "Code interpreter can compute over any file that Copilot Chat enterprise search surfaces for the user.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Identified items still appear in the citations of the response, but Copilot and Cowork don't access or use the content of the item in the response.",
+      "severity": "blocker",
+      "fix": "Replace the first Data exposure sentence with 'Code interpreter can now analyse files found through Copilot Chat enterprise search without explicit linking or uploading. Microsoft Purview DLP can exclude sensitivity-labelled items from processing even when they appear in response citations.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. In the risk rationale, replace 'any file Copilot Chat's search can surface for the user' with 'files found through Copilot Chat enterprise search'."
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft documents no control specific to the files and charts generated by this code interpreter change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat code interpreter generated output files download controls DLP sensitivity labels. Read code-interpreter, Purview DLP and sensitivity-label excerpts. General input-processing and label protections are documented; no control specific to these generated outputs was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The release-note entry describes no new sign-in or identity mechanism.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/microsoft-365/copilot/release-notes \"Previously, code interpreter\" enterprise search gradual. Read the full 519570 entry, which describes discovered files, usability and examples but no sign-in or identity change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Copilot Chat prompts and responses are logged and stored in Exchange for auditing and eDiscovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "Before sending the response back to the user, both the prompt and response are logged and stored in Exchange for auditing/eDiscovery (Microsoft 365 tenant).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].governs; Why it matters; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery limits selected SharePoint sites' content in organisation-wide search and Microsoft Copilot discovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].note; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery applies to SharePoint sites, not OneDrive sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "You can only apply this feature to SharePoint sites. It's not supported for OneDrive sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Restricted Content Discovery does not change permissions or prevent direct access by users who already have access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery doesn't change existing permissions. Users who already have access to content can continue to access that content directly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Restricted Content Discovery does not affect experiences operating on content already in use, such as an open document.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery doesn't affect experiences that operate on content that's already in use by the user, such as summarizing an open document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "Restricted Content Discovery requires an organisation licensed for Copilot with SharePoint Advanced Management available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "You can configure Restricted Content Discovery if your organization is licensed for Copilot and has SharePoint Advanced Management available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Restricted Content Discovery updates can take more than a week for sites with over 500,000 items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "For sites with more than 500,000 items, an update to Restricted Content Discovery could take more than a week to fully process and reflect in search and Copilot experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "By default, only SharePoint administrators manage Restricted Content Discovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true lets site administrators manage Restricted Content Discovery on their own sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true\nWhen delegation is enabled, site administrators can manage Restricted Content Discovery for their sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance guidance: After rollout",
+      "type": "command",
+      "claim": "Start-SPORestrictedContentDiscoverabilityReport generates a report identifying sites where Restricted Content Discovery is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Administrators can use PowerShell to generate reports that identify sites where Restricted Content Discovery is enabled.\nStart-SPORestrictedContentDiscoverabilityReport",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance guidance: After rollout",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $false removes Restricted Content Discovery from a site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "To disable Restricted Content Discovery for a site, open PowerShell as an administrator and run the following command:\nSet-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot reaches the site discovery control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "In the SharePoint admin center, expand Sites and select Active sites.\nSelect the site you want to configure.\nOpen the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery on the specified site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Enable Restricted Content Discovery for a site\nUse PowerShell\nSet-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses reaches direct product licence assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Users > Active users page.\nSelect the row of the user that you want to assign a license to.\nIn the right pane, select Licenses and Apps.\nExpand the Licenses section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns the specified product licence through Microsoft Graph PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "Unassigning the Microsoft 365 Copilot product licence is a product-level action rather than a code-interpreter-only switch.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "When you use the Active users page to unassign licenses, you remove product licenses from users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot licensees are the users whose Copilot Chat searches organisational files.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "Copilot Chat in Outlook can access user data to provide relevant responses. The accessible user data includes their emails, calendar, meetings, chats, and files limited to the following boundaries",
+      "severity": "blocker",
+      "fix": "Replace 'Check which users hold a Microsoft 365 Copilot licence, since they are the users whose Copilot Chat searches organisational files' with 'Check which users hold a Microsoft 365 Copilot licence, since full work data through Work IQ and semantic indexing requires that licence.' The existing Open question can remain: the source does not establish whether this code interpreter change covers unlicensed Outlook users."
+    },
+    {
+      "n": 51,
+      "where": "Why it matters; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A single prompt or exchange can find a previously unviewed workbook and aggregate, chart or export its contents.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"code interpreter\" \"Copilot Chat\" \"single\" \"files\". Read the 519570 release-note entry and code-interpreter page. They document searching for files and requesting analysis or downloads, not a single-exchange guarantee or previously unviewed-workbook scenario.",
+      "severity": "major",
+      "fix": "Replace 'Now a prompt can find a workbook the user has never looked at, then aggregate, chart or export its contents in one exchange' with 'Users can search for a spreadsheet in Copilot Chat and ask code interpreter to summarise trends.' In At rollout, replace 'content they share broadly can now be found and analysed in a single Copilot prompt' with 'files found through Copilot Chat enterprise search can now be analysed without explicit linking or uploading'."
+    },
+    {
+      "n": 52,
+      "where": "Governance guidance: After rollout; Risk assessment: Data exposure; controls",
+      "type": "consistency",
+      "claim": "The controls table covers every checklist control and explicitly asserted missing control.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "After rollout: 'Run Start-SPORestrictedContentDiscoverabilityReport'. Data exposure: 'Microsoft documents no control specific to these outputs.' The table has only a tenant switch, site discovery restriction and direct licence assignment.",
+      "severity": "minor",
+      "fix": "The report-generation checklist step has no controls row, and the asserted absence of an output-specific control has no both-null row. Without adding rows, remove the report-generation checklist bullet and remove 'Microsoft documents no control specific to these outputs.'"
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T02:17:26.629Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=519570",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/code-interpreter",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/pay-as-you-go-meters",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotadminsetting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which SharePoint sites Microsoft Copilot can discover content from",
+        "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+        "reachable": true,
+        "segments": [
+          "Sites",
+          "Active sites",
+          "Settings",
+          "Restrict content from Microsoft Copilot"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which SharePoint sites Microsoft Copilot can discover content from",
+        "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+        "reachable": true,
+        "token": "Set-SPOSite",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which users hold a Microsoft 365 Copilot licence (direct assignment)",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "Active users",
+          "Licenses and Apps",
+          "Licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which users hold a Microsoft 365 Copilot licence (direct assignment)",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

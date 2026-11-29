@@ -82,7 +82,7 @@ controls:
     note: "Decides whether transcription can run; it does not decide whether apps receive the transcript."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-28"
+updated: "2026-11-29"
 roadmapModified: "2026-11-17T18:36:41"
 changes:
   - date: "2026-11-17"
@@ -107,19 +107,23 @@ changes:
     note: "Corrected the transcript cost statement: Microsoft publishes a Work IQ Tool API rate of 0.1 Copilot Credits per call; only a rate specific to live transcript streaming is unpublished."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 80 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-11-29"
+    note: "Corrected the transcript condition: the app's signed-in user must have joined the meeting or call and be in it while the app receives the transcript; being invited is not enough."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
+version: 5
 verification:
-  status: "held"
-  date: "2026-11-28"
-  version: 4
+  status: "verified"
+  date: "2026-11-29"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 79
+  claims: 81
+  confirmed: 81
   unconfirmed: 0
-  contradicted: 1
-  attempts: 3
-  hash: "d2c315bcc3fdc28a041d7296b0535d97"
+  contradicted: 0
+  attempts: 0
+  hash: "70fa71d707ce1cf8e00cb97b5156d233"
 ---
 
 ## What's changing
@@ -145,7 +149,7 @@ Work IQ access is off by default; Microsoft says organisations already receiving
 - The setting of the organisation that organised the meeting applies, not the setting of the app's organisation or the user the app acts for. Check the setting in every tenant whose users organise meetings.
 
 **Security & identity**
-- Learn says an app receives a transcript only if it acts on behalf of a signed-in user and has the permissions it needs in Microsoft Entra ID, and that Work IQ API uses delegated authentication and does not support application-only authentication. Review which apps hold those permissions before turning the setting on.
+- Learn says an app receives a transcript only if it acts on behalf of a signed-in user who has joined the meeting or call and remains in it while the app receives the transcript ([developer guide](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts)) and has the permissions it needs in Microsoft Entra ID, and that Work IQ API uses delegated authentication and does not support application-only authentication. Review which apps hold those permissions before turning the setting on.
 
 **Autonomy & actions**
 - The roadmap names workflow automation and action-item capture as uses, so an agent could act on what it hears in a meeting. Microsoft has not described what actions the transcript feed itself triggers; what an agent does is set by that agent's own design and tools.
@@ -166,7 +170,7 @@ The Learn page for enabling Work IQ lists these prerequisites: a usage-based bil
 
 The roadmap lists Worldwide (Standard Multi-Tenant) only, on desktop and web, for Microsoft Teams and Work IQ. It does not list the US Government clouds; that is a record fact and not a statement that the feature is unavailable there.
 
-Learn lists conditions for an app to receive a real-time transcript: AI is allowed in the meeting, transcription is running (Work IQ does not start transcription), the app acts on behalf of a signed-in user with the permissions it needs in Microsoft Entra ID, and Work IQ is enabled for that user's organisation. The Work IQ setup guide describes a one-time Global Administrator setup; the [Work IQ MCP overview](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview#authentication) says the Work IQ service principal is created automatically in the tenant when Work IQ is first used, and that in some corner cases it might not exist yet and tenant administrators can provision it.
+Learn lists conditions for an app to receive a real-time transcript: AI is allowed in the meeting, transcription is running (Work IQ does not start transcription), the app acts on behalf of a signed-in user who has joined the meeting or call and remains in it while the app receives the transcript ([developer guide](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts)), with the permissions it needs in Microsoft Entra ID, and Work IQ is enabled for that user's organisation. The Work IQ setup guide describes a one-time Global Administrator setup; the [Work IQ MCP overview](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview#authentication) says the Work IQ service principal is created automatically in the tenant when Work IQ is first used, and that in some corner cases it might not exist yet and tenant administrators can provision it.
 
 The Teams setting is a tenant-level setting in meeting settings. Learn does not describe a per-user or per-meeting switch for Work IQ access.
 
@@ -212,10 +216,4 @@ Per-app permissions in Microsoft Entra ID are a condition Learn gives for receiv
 risk: Medium. Live speech and speaker names can reach apps and agents, but Learn documents Work IQ access to real-time transcripts as off by default, with a Teams admin center switch.
 cost: Variable. Learn says Work IQ API usage is billed in Copilot Credits; no rate specific to transcripts is published, so cost depends on how much the apps and agents consume.
 impact: Low. New use requires an administrator to enable access, but existing Work IQ transcript integrations needed the setting enabled before 14 November 2026 to keep working.
--->
-
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Security & identity; Scope / applicability: The app receives real-time transcripts acting on behalf of a signed-in user with the permissions it needs in Microsoft Entra ID. | Found: The app acts on behalf of a signed-in user who has joined the meeting. Being invited isn't enough; the user must be in the meeting or call while your app receives the transcript. | Fix: In Risk assessment: Security & identity and Scope, replace 'acts on behalf of a signed-in user' with 'acts on behalf of a signed-in user who has joined the meeting or call and remains in it while the app receives the transcript'. Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts for this qualification. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/real-time-transcripts
 -->

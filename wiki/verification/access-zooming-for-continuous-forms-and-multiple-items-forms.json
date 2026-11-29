@@ -3,11 +3,11 @@
   "roadmapId": 561856,
   "title": "Access: zoom in continuous forms, multiple-items forms and pop-up forms",
   "status": "held",
-  "date": "2026-11-28",
-  "version": 1,
+  "date": "2026-11-29",
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
@@ -16,19 +16,19 @@
     "reason": "failed",
     "since": "2026-11-28",
     "reasons": [
-      "1 blocking finding (claim 55)"
+      "1 blocking finding (claim 53)"
     ]
   },
   "counts": {
     "claims": 56,
-    "confirmed": 52,
-    "unconfirmed": 3,
-    "contradicted": 1,
+    "confirmed": 55,
+    "unconfirmed": 1,
+    "contradicted": 0,
     "blocker": 1,
-    "major": 2,
-    "minor": 1
+    "major": 0,
+    "minor": 0
   },
-  "summary": "Hold: the unconditional statement that zoom changes nothing about spend is not established by Microsoft's published licensing information. The roadmap facts, zoom instructions and mouse-coordinate fixes are supported, but the data and identity assurances also need narrowing to what the sources describe.",
+  "summary": "Hold: the statement that no administrator role is involved in using zoom goes beyond Microsoft's published instructions. The roadmap facts, zoom controls, licensing model and mouse-coordinate fix are supported; replace the role assurance with the documented user-operated zoom behaviour.",
   "claims": [
     {
       "n": 1,
@@ -56,7 +56,7 @@
       "n": 3,
       "where": "title; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap item names zoom for multiple-items forms.",
+      "claim": "The roadmap item's title includes multiple-items forms.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Access: Zooming for Continuous Forms and Multiple-Items Forms",
@@ -67,32 +67,32 @@
       "n": 4,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes this as extending zoom already available in tables and queries.",
+      "claim": "The roadmap says zoom support was already available in tables.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Access extends zoom capabilities to continuous forms and pop-up forms, building on zoom support already available in tables and queries.",
+      "quote": "building on zoom support already available in tables and queries",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says zoom support was already available in queries.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "building on zoom support already available in tables and queries",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap preview date is July CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"July CY2026\"",
       "severity": null,
       "fix": null
     },
@@ -109,9 +109,20 @@
     },
     {
       "n": 8,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is July CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"July CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview as release phases.",
+      "claim": "General Availability is a roadmap release phase.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -119,10 +130,21 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "summary; front matter: platforms; What's changing; Scope; rationale: impact",
+      "n": 10,
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The feature is for the Access desktop platform.",
+      "claim": "Preview is a roadmap release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The feature is for Access on Desktop.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Access\"], \"platforms\": [\"Desktop\"]",
@@ -130,10 +152,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 12,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -141,8 +163,8 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "Scope",
+      "n": 13,
+      "where": "Scope: Platform and cloud",
       "type": "record",
       "claim": "The roadmap lists no US Government cloud.",
       "status": "supported",
@@ -152,7 +174,18 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 14,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "record",
+      "claim": "The roadmap gives a magnification range of 10 percent to 500 percent.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Adjust magnification from 10 percent to 500 percent using the slider in the lower-right corner or controls on the ribbon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap record was modified on 2026-09-14T23:03:47.",
@@ -163,84 +196,29 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "summary; What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Depending on the object, users can select a zoom percentage from the ribbon Zoom menu.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
-      "quote": "Depending on the type of object you’re viewing, you can: Select a percentage from the Zoom menu on the ribbon.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "summary; What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Depending on the object, users can zoom with the status bar slider.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
-      "quote": "Depending on the type of object you’re viewing, you can: [...] Drag the zoom slider on the status bar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "summary; What's changing; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Users can zoom with Ctrl+mouse wheel, including in pop-up forms.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
-      "quote": "Because popup forms do not use the standard status bar zoom control, you can zoom them with Ctrl+mouse wheel or the zoom keyboard shortcuts.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 16,
-      "where": "What's changing; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Ctrl+Alt+Plus zooms in.",
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The Access Blog post Zoom further in more Microsoft Access views is dated 4 September 2026.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
-      "quote": "Press Ctrl+Alt+Plus or Ctrl+Alt+Minus to zoom in or out.",
+      "quote": "Sep 04, 2026",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing; Risk assessment; Governance guidance",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Ctrl+Alt+Minus zooms out.",
+      "claim": "Zoom scales the repeating records and their controls together in a continuous form.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
-      "quote": "Press Ctrl+Alt+Plus or Ctrl+Alt+Minus to zoom in or out.",
+      "quote": "In a continuous form, zoom scales the repeating records and their controls together",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing; Governance guidance",
-      "type": "behaviour",
-      "claim": "Ctrl+Alt+0 returns zoom to 100%.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
-      "quote": "Press Ctrl+Alt+0 to return to 100%.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Zoom scales repeating records and their controls together in a continuous form.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
-      "quote": "In a continuous form, zoom scales the repeating records and their controls together, making it easier to read individual records or see more records at once.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Embedded continuous forms scale with their parent form.",
@@ -251,7 +229,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Pop-up forms can be zoomed without changing their underlying design.",
@@ -262,7 +240,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 20,
       "where": "What's changing; Risk assessment; Governance guidance",
       "type": "behaviour",
       "claim": "Pop-up forms do not use the standard status bar zoom control.",
@@ -273,10 +251,76 @@
       "fix": null
     },
     {
+      "n": 21,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Depending on the object, users can select a percentage from the Zoom menu on the ribbon.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+      "quote": "Select a percentage from the Zoom menu on the ribbon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Depending on the object, users can drag the zoom slider on the status bar.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+      "quote": "Drag the zoom slider on the status bar.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 23,
+      "where": "summary; What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Users can zoom pop-up forms with Ctrl+mouse wheel.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+      "quote": "you can zoom them with Ctrl+mouse wheel or the zoom keyboard shortcuts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Ctrl+Alt+Plus zooms in.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+      "quote": "Press Ctrl+Alt+Plus or Ctrl+Alt+Minus to zoom in or out.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Ctrl+Alt+Minus zooms out.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+      "quote": "Press Ctrl+Alt+Plus or Ctrl+Alt+Minus to zoom in or out.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Ctrl+Alt+0 returns zoom to 100%.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+      "quote": "Press Ctrl+Alt+0 to return to 100%.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
       "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "The Access Blog also announces zoom for reports in Report View.",
+      "claim": "The same Access Blog post announces zoom for reports in Report View.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
       "quote": "Zoom is now available for reports in Report View, bringing reports in line with forms, tables, and queries.",
@@ -284,65 +328,32 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The Access Blog zoom post is dated 4 September 2026.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
-      "quote": "Sep 04, 2026",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; Risk assessment; Open questions",
-      "type": "record",
-      "claim": "The roadmap gives a zoom range of 10 percent to 500 percent.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Adjust magnification from 10 percent to 500 percent using the slider in the lower-right corner or controls on the ribbon.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Risk assessment; Open questions",
-      "type": "behaviour",
-      "claim": "The Access Blog gives a zoom range of 10% to 1000% for supported views.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
-      "quote": "Supported Access views can now be zoomed anywhere from 10% to 1000%, expanding the previous range of 50% to 500%.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Access Blog describes the previous zoom range as 50% to 500%.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
-      "quote": "Supported Access views can now be zoomed anywhere from 10% to 1000%, expanding the previous range of 50% to 500%.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 28,
-      "where": "controls[0].note; What's changing; Scope; Governance guidance; Governance controls",
+      "where": "What's changing; Risk assessment; Open questions",
       "type": "behaviour",
-      "claim": "A database's default zoom level can be configured.",
+      "claim": "The Access Blog gives a range of 10% to 1000%, unlike the roadmap's 10 percent to 500 percent.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
-      "quote": "The expanded range is also available when configuring the default zoom level for a database.",
+      "quote": "Supported Access views can now be zoomed anywhere from 10% to 1000%, expanding the previous range of 50% to 500%.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "What's changing; Scope",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The expanded zoom range also applies to the database default zoom setting.",
+      "claim": "The blog says the previous range was 50% to 500%.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+      "quote": "expanding the previous range of 50% to 500%",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Scope; controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "A database's default zoom level can be configured using the expanded range.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
       "quote": "The expanded range is also available when configuring the default zoom level for a database.",
@@ -350,10 +361,87 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Why it matters; Risk assessment; Governance guidance",
+      "n": 31,
+      "where": "front matter: defaultState; summary; Why it matters; controls[0].note; rationale: risk and impact",
+      "type": "default",
+      "claim": "The default state is user-opt-in: the user chooses to apply zoom.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+      "quote": "Select a percentage from the Zoom menu on the ribbon. Drag the zoom slider on the status bar. Hold Ctrl and scroll the mouse wheel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].ui and controls[0].api; summary; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no administrator UI switch, policy or automation that enables or disables zoom in Access continuous and pop-up forms.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Access zoom Group Policy Cloud Policy enable disable; Access zoom policy administrator disable PowerShell registry. Opened Overview of Cloud Policy service and Set options from Visual Basic; neither documents an Access form-zoom switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Scope: Version; Open questions",
+      "type": "absence",
+      "claim": "The first Access version or build that includes continuous and pop-up form zoom is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Access continuous forms zoom version build release; Microsoft Access continuous forms popup forms zoom release version. Read both cited Access Blog posts and Current Channel release-note excerpts; no first build for this extension is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft's descriptions discuss display changes and mention no new data read or sent by zoom.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched the supplied roadmap description and both opened Access Blog posts for data access, reads, sends and display behaviour. They describe scaling and display fixes, not new data access or transmission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters; Risk assessment: Security & identity; rationale: risk",
+      "type": "absence",
+      "claim": "The sources mention no new sign-in or identity behaviour for zoom.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched the roadmap description and both opened Access Blog posts for sign-in and identity behaviour. The zoom descriptions contain no new sign-in or identity mechanism.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "absence",
+      "claim": "The sources mention no new permissions for zoom.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Access zoom continuous popup forms administrator role permissions. Read the roadmap description and both cited Access Blog posts; no new zoom permission is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "absence",
+      "claim": "The sources describe no automated action performed by zoom.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched the roadmap description and both opened Access Blog posts for automated actions. Zoom is described through user-operated display controls, not an automated action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Before the documented fix, zoomed forms passed incorrect X and Y coordinates to VBA mouse handlers while a mouse button was held.",
+      "claim": "Before the documented fix, X and Y coordinates supplied to MouseDown and MouseMove were wrong on zoomed forms while a mouse button was held.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/accessblog/fixes-in-microsoft-access-%E2%80%93-version-2607-build-16-0-20228-20110/4544081",
       "quote": "On a zoomed form (any zoom level other than 100%), the X and Y coordinates passed to mouse event handlers such as MouseDown and MouseMove reported incorrect values while a mouse button was held down.",
@@ -361,10 +449,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Why it matters; Risk assessment",
+      "n": 39,
+      "where": "Why it matters; Risk assessment; Governance guidance; rationale: impact",
       "type": "behaviour",
-      "claim": "The incorrect mouse coordinates broke drag-and-drop implemented in VBA.",
+      "claim": "The incorrect coordinates broke drag-and-drop implemented in VBA.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/accessblog/fixes-in-microsoft-access-%E2%80%93-version-2607-build-16-0-20228-20110/4544081",
       "quote": "This broke drag-and-drop and other mouse gestures that customer apps implement in VBA using those coordinates.",
@@ -372,10 +460,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment",
+      "n": 40,
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The Version 2607 fix makes mouse event coordinates report correctly at all zoom levels.",
+      "claim": "The Version 2607 Build 16.0.20228.20110 fix list says mouse event coordinates now report correctly at all zoom levels.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/accessblog/fixes-in-microsoft-access-%E2%80%93-version-2607-build-16-0-20228-20110/4544081",
       "quote": "Mouse event coordinates now report correctly at all zoom levels, including while a button is held.",
@@ -383,216 +471,29 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Why it matters; Risk assessment",
-      "type": "availability",
-      "claim": "The Access Blog identifies the mouse-coordinate fix with Version 2607, Build 16.0.20228.20110.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/accessblog/fixes-in-microsoft-access-%E2%80%93-version-2607-build-16-0-20228-20110/4544081",
-      "quote": "Fixes in Microsoft Access – Version 2607 (Build 16.0.20228.20110)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment",
+      "n": 41,
+      "where": "Risk assessment: Change & support",
       "type": "date",
-      "claim": "Current Channel's Version 2607 July 23 release notes record a fix for incorrectly positioned dragged items on zoomed forms.",
+      "claim": "The Current Channel release notes have a Version 2607 entry dated July 23.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/current-channel",
-      "quote": "Version 2607: July 23\nVersion 2607 (Build 20228.20110)\nResolved issues\nAccess\n[...] Fixed an issue where dragging items on zoomed forms could position them incorrectly.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Microsoft 365 Apps includes Access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
-      "quote": "It includes familiar apps like Access, Excel, OneDrive, OneNote, Outlook, PowerPoint, Publisher, Skype for Business, Teams, and Word.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "A user must have a Microsoft 365 account to use Microsoft 365 Apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
-      "quote": "To use Microsoft 365 Apps, a user must have a Microsoft 365 account and assigned a license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "A user must have an assigned licence to use Microsoft 365 Apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
-      "quote": "To use Microsoft 365 Apps, a user must have a Microsoft 365 account and assigned a license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "front matter: licensing.model; Cost and licensing",
-      "type": "licensing",
-      "claim": "Zoom, as an option within Access, is included under the Microsoft 365 Apps entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
-      "quote": "It includes familiar apps like Access [...] To use Microsoft 365 Apps, a user must have a Microsoft 365 account and assigned a license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate licence specific to zoom in Access forms as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Access continuous popup forms zoom licensing price meter additional licence'; '\"Microsoft Access\" \"zoom\" \"license\"'. Opened the cited About Microsoft 365 Apps licensing page and Access zoom blog; neither specifies a separate zoom licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter specific to zoom in Access forms as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Access continuous popup forms zoom licensing price meter additional licence'; '\"Access\" \"zoom\" \"meter\" \"price\"'. Opened About Microsoft 365 Apps and the Access zoom blog; no zoom meter is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no price specific to zoom in Access forms as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Access continuous popup forms zoom licensing price meter additional licence'; '\"Access\" \"zoom\" \"meter\" \"price\"'. Opened About Microsoft 365 Apps and the Access zoom blog; neither states a zoom-specific price.",
+      "quote": "Version 2607: July 23\nVersion 2607 (Build 20228.20110)",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "What's changing; Scope; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published the first version or build supporting zoom in continuous and pop-up forms.",
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "That Current Channel entry records a fix for dragging items on zoomed forms.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Access zoom continuous popup forms release version build 2026 first available'; 'site:learn.microsoft.com/officeupdates \"Access\" \"continuous\" \"zoom\"'. Opened Current Channel 2026 notes and Access zoom blog; fixes name builds, but no first-support build is stated.",
+      "source": "https://learn.microsoft.com/officeupdates/current-channel",
+      "quote": "Fixed an issue where dragging items on zoomed forms could position them incorrectly.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "controls[0] (ui and api null); summary; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no tenant administrator switch, policy or scripted control enabling or disabling this Access form zoom feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Access continuous popup forms zoom administrator disable Group Policy Cloud Policy zoom settings; Access forms zoom tenant control PowerShell Microsoft Graph VBA default zoom policy. Opened Cloud Policy overview and Set options from Visual Basic; neither documents this control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "front matter: defaultState; summary; controls[0].note; rationale: risk and impact",
-      "type": "default",
-      "claim": "The feature is user-opt-in: users choose to zoom, with no documented prerequisite admin switch.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Access continuous popup forms zoom administrator disable Group Policy Cloud Policy zoom settings; site:learn.microsoft.com \"Access\" \"zoom\" \"policy\". Opened Cloud Policy overview and Access zoom blog; the blog gives user gestures, and no prerequisite admin switch was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "Using the zoom feature is described as a viewer action rather than an administrator task.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
-      "quote": "Depending on the type of object you’re viewing, you can: [...] Hold Ctrl and scroll the mouse wheel. [...] Press Ctrl+Alt+0 to return to 100%.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Cloud Policy lets administrators search for policies by name in the Microsoft 365 Apps admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "To create or edit policy configurations you must sign into the Microsoft 365 Apps admin center. [...] You can search for the policy by name, or you can create a custom filter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The cited Cloud Policy overview names no Access zoom policy.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'site:learn.microsoft.com \"Access\" \"zoom\" \"policy\"'. Read the entire cited Cloud Policy overview, including Configure Settings and Additional information; it describes searching and filtering policies but names no Access zoom policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The Access Blog mentions database default zoom but gives no configuration path.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched the entire cited Access zoom blog for default-zoom configuration instructions. It says 'The expanded range is also available when configuring the default zoom level for a database' but supplies no navigation path.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "The feature descriptions mention no new data read or sent by the app.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Access\" \"zoom\" \"data\" \"permissions\"'. Read the roadmap and entire cited Access zoom blog; their feature descriptions concern displaying existing objects and do not describe new data reads or transfers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Risk assessment: Security & identity; rationale: risk",
-      "type": "absence",
-      "claim": "The sources mention no new permissions, sign-in or identity behaviour for zoom.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Access\" \"zoom\" \"data\" \"permissions\"'; '\"Access\" \"zoom\" \"administrator\" \"forms\"'. Read the roadmap, Access zoom blog and Access 2607 fixes; none describes new zoom-related permissions, sign-in or identity behaviour.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "absence",
-      "claim": "The sources describe no automated action by the zoom feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Access forms zoom tenant control PowerShell Microsoft Graph VBA default zoom policy. Read the roadmap and entire Access zoom blog; they describe user zoom gestures, scaling and a database default, not autonomous actions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Recent Access builds have carried several zoom fixes.",
@@ -603,52 +504,151 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Why it matters",
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Access is included among Microsoft 365 Apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
+      "quote": "It includes familiar apps like Access, Excel, OneDrive, OneNote, Outlook, PowerPoint, Publisher, Skype for Business, Teams, and Word.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "A user needs a Microsoft 365 account to use Microsoft 365 Apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
+      "quote": "To use Microsoft 365 Apps, a user must have a Microsoft 365 account and assigned a license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "A user needs an assigned licence to use Microsoft 365 Apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
+      "quote": "To use Microsoft 365 Apps, a user must have a Microsoft 365 account and assigned a license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.model; Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing model is included, using the Microsoft 365 Apps entitlement for this option inside Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
+      "quote": "It includes familiar apps like Access, Excel, OneDrive, OneNote, Outlook, PowerPoint, Publisher, Skype for Business, Teams, and Word.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence specific to zoom in Access forms at November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Access form zoom licensing cost; Access zoom forms licensing price meter subscription. Opened About Microsoft 365 Apps in the enterprise and the zoom Access Blog; found the product entitlement, not a separate zoom licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.notes; Why it matters; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no price specific to zoom in Access forms at November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Access form zoom licensing cost; Access zoom forms licensing price meter subscription. Opened About Microsoft 365 Apps in the enterprise and the zoom Access Blog; neither states a price for form zoom.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.notes; Why it matters; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter specific to zoom in Access forms at November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Access zoom forms licensing price meter subscription; Microsoft Access form zoom licensing cost. Opened About Microsoft 365 Apps in the enterprise and the zoom Access Blog; no zoom meter was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The change affects nothing about data.",
+      "claim": "Cloud Policy lets administrators search policies by name in the Microsoft 365 Apps admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "On the Configure Settings page, select the policies that you want to include in the policy configuration. You can search for the policy by name, or you can create a custom filter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The cited Access Blog mentions the default database zoom setting but gives no navigation path for it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Access default zoom database designer setting. Opened Zoom further in more Microsoft Access views in full; its default-zoom sentence gives neither a menu nor an options-page path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "No administrator role is involved in using the feature.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: '\"Access\" \"zoom\" \"data\" \"permissions\"'. Opened the Access zoom blog, Access 2607 fix list and About Microsoft 365 Apps. They describe display changes, but none states the unconditional claim that zoom changes nothing about data.",
-      "severity": "major",
-      "fix": "Replace 'It changes nothing about data, identity or spend.' with 'The sources describe display changes and mention no new data access or identity behaviour; no price or meter specific to zoom in forms is published.'"
+      "quote": "Searched: Access zoom continuous popup forms administrator role permissions. Opened the zoom Access Blog and Microsoft 365 Apps licensing page; they describe user controls and entitlement but do not explicitly state that no administrator role is involved.",
+      "severity": "blocker",
+      "fix": "Replace 'no administrator role is involved in using the feature' with 'Microsoft describes zoom as something users apply with the ribbon, status bar, mouse wheel or keyboard, depending on the object' and cite https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273. Keep the existing clause about the database's default zoom level."
     },
     {
       "n": 54,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "The change affects nothing about identity.",
-      "status": "unsupported",
+      "where": "Open questions: zoom persistence",
+      "type": "absence",
+      "claim": "Persistence of form zoom after reopening or across databases remains an open question.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Access\" \"zoom\" \"data\" \"permissions\"'; '\"Access\" \"zoom\" \"administrator\" \"forms\"'. Opened the Access zoom blog and About Microsoft 365 Apps; neither states that zoom changes nothing about identity.",
-      "severity": "major",
-      "fix": "Replace 'It changes nothing about data, identity or spend.' with 'The sources describe display changes and mention no new data access or identity behaviour; no price or meter specific to zoom in forms is published.'"
+      "quote": "Searched: Access form zoom level persistence closed reopened databases; Microsoft Access zoom forms saved zoom level persist LTSC Monthly Enterprise Channel. Read the zoom Access Blog; no persistence rule for continuous or pop-up forms was stated.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 55,
-      "where": "Why it matters",
-      "type": "cost",
-      "claim": "The change affects nothing about spend.",
-      "status": "unsupported",
+      "where": "Open questions: LTSC",
+      "type": "absence",
+      "claim": "Availability of the same form zoom support in Access LTSC remains an open question.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: 'Access continuous popup forms zoom licensing price meter additional licence'; '\"Access\" \"zoom\" \"meter\" \"price\"'. Opened About Microsoft 365 Apps and the Access zoom blog; neither states that zoom brings no charge or changes nothing about spend.",
-      "severity": "blocker",
-      "fix": "Replace 'It changes nothing about data, identity or spend.' with 'The sources describe display changes and mention no new data access or identity behaviour; no price or meter specific to zoom in forms is published.'"
+      "quote": "Searched: Access form zoom first version build 2026 Monthly Enterprise Channel Semi Annual LTSC; Microsoft Access zoom forms saved zoom level persist LTSC Monthly Enterprise Channel. Read the zoom Access Blog; no LTSC applicability statement was found.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 56,
-      "where": "Governance guidance: Before rollout; Governance controls",
-      "type": "consistency",
-      "claim": "The checklist asks readers to check database default zoom, but the controls table contains no row for that setting.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Confirm with database owners whether any database sets a default zoom level [...] Administrator switch or policy for zoom in Access continuous and pop-up forms",
-      "severity": "minor",
-      "fix": "Remove the Before rollout bullet 'Confirm with database owners whether any database sets a default zoom level, so that support staff know why a form might open larger or smaller than expected.' The database-default setting is mentioned in the notes but has no controls-table row."
+      "where": "Open questions: enterprise-channel rollout",
+      "type": "absence",
+      "claim": "The specific enterprise-channel rollout of continuous and pop-up form zoom remains an open question.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Access form zoom first version build 2026 Monthly Enterprise Channel Semi Annual LTSC. Read enterprise-channel release-note excerpts and both cited Access Blog posts; no rollout date specifically for continuous and pop-up form zoom was found.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-28T21:44:20.147Z",
+    "at": "2026-11-29T02:17:19.627Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -693,5 +693,12 @@
     "controlChecks": [],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-11-28",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

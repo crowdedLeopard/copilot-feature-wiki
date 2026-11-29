@@ -1,0 +1,814 @@
+{
+  "slug": "microsoft-purview-data-catalog-advanced-resource-sets",
+  "roadmapId": 554935,
+  "title": "Microsoft Purview Data Map: advanced resource sets and pattern rules for grouping data-lake files",
+  "status": "verified-with-gaps",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 63,
+    "confirmed": 60,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 0,
+    "major": 1,
+    "minor": 7
+  },
+  "summary": "The documented controls, API operations, billing basis and roadmap details support publication. Qualify the summary's default statement for new instances, report Microsoft's conflicting billing FAQ, and replace the unsupported assurance about reading no new data sources with the documented metadata-aggregation description.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap has no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Advanced resource sets require administrator enablement and are off by default, with the body specifying new accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "Advanced resource sets are off by default in all new Microsoft Purview instances. Only users with the Data Curator role at root collection can manage Advanced Resource Sets settings.",
+      "severity": "minor",
+      "fix": "Replace the summary's second sentence with: 'It is off by default in new Purview instances and billed per use on Azure; a Data Curator at the root collection manages the setting.' The source does not establish the current setting in existing instances."
+    },
+    {
+      "n": 8,
+      "where": "controls[0].note; Why it matters; Risk assessment; Scope; Governance controls",
+      "type": "role",
+      "claim": "Only users with Data Curator at the root collection can manage the Advanced Resource Sets setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "Only users with the Data Curator role at root collection can manage Advanced Resource Sets settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[0].ui; Governance guidance: At rollout; rendered controls table",
+      "type": "admin-path",
+      "claim": "The toggle is in Microsoft Purview portal > Settings > Account > Advanced Resources Sets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "To enable advanced resource sets, go to Microsoft Purview portal > Settings > Account, and select the toggle for Advanced Resources Sets",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[1].ui; Governance guidance: At rollout; rendered controls table",
+      "type": "admin-path",
+      "claim": "Pattern rule creation starts at Microsoft Purview portal > Data Map > Source management > Pattern rules > New.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-set-pattern-rules",
+      "quote": "Go to Data Map and select Source management, select Pattern rules, then select New to create a new rule set. ... To enter a rule for a configuration scope, select + New Rule.",
+      "severity": "minor",
+      "fix": "Extend controls[1].ui.path to 'Data Map > Source management > Pattern rules > New > + New Rule'. The existing path reaches the correct rule-set creation screen but stops before entering a rule; the intervening storage account and folder scope fields are filled in on that screen."
+    },
+    {
+      "n": 11,
+      "where": "controls[0].api; controls[0].note; Governance controls; rendered controls table",
+      "type": "command",
+      "claim": "The preview PUT operation sets advancedResourceSet, whose resourceSetProcessing allows Default or Advanced.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/purview/accountdataplane/resource-set-rules/create-or-update-resource-set-rule",
+      "quote": "PUT {endpoint}/resourceSetRuleConfigs/defaultResourceSetRuleConfig?api-version=2019-11-01-preview ... advancedResourceSet ... Gets or sets the advanced resource set property of the account. ... resourceSetProcessing ... Default ... Advanced",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Classic data governance and advanced resource sets use consumption-based pay-as-you-go pricing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-gov-classic-pricing",
+      "quote": "While the pricing for classic data governance solutions in Microsoft Purview is on a subscription-based Pay-As-You-Go model",
+      "severity": "minor",
+      "fix": "Keep the consumption model, but add to Cost and licensing: 'Microsoft's data governance billing FAQ gives a conflicting statement: \"The advanced resource set isn't offered as part of Microsoft Purview, so the meter is ineffective.\" Confirm which billing statement applies to your account before budgeting.' Cite https://learn.microsoft.com/purview/data-governance-billing-faq alongside the existing feature and classic pricing pages."
+    },
+    {
+      "n": 13,
+      "where": "controls[1].api; controls[1].note; Governance controls; rendered controls table",
+      "type": "command",
+      "claim": "The same PUT operation sets pathPatternConfig.scopedRules with bindingUrl and rules containing qualifiedName, displayName and isResourceSet.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/purview/accountdataplane/resource-set-rules/create-or-update-resource-set-rule",
+      "quote": "PUT {endpoint}/resourceSetRuleConfigs/defaultResourceSetRuleConfig?api-version=2019-11-01-preview ... pathPatternConfig ... scopedRules | ScopedRule[] ... bindingUrl | string ... rules | Rule[] ... displayName ... isResourceSet ... qualifiedName",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "Advanced resource sets enrich catalog resource sets and enable custom file grouping through pattern rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "Advanced resource sets allow Microsoft Purview to understand the underlying partitions of data ingested and enables the creation of resource set pattern rules that customize how Microsoft Purview groups resource sets during scanning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: resource set definition",
+      "type": "record",
+      "claim": "Resource sets logically group files with the same schema.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Logical grouping of files with same schema and are under the same folder into a single file known as resource set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: resource set definition",
+      "type": "behaviour",
+      "claim": "A resource set is one catalog object representing many storage assets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "A resource set is a single object in the catalog that represents a large number of assets in storage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "summary; What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Enabling advanced resource sets computes a sample file path.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "When Advanced Resource Sets are enabled, Microsoft Purview runs extra aggregations to compute ... A sample path from a file that comprises the resource set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; What's changing; Why it matters; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Enabling advanced resource sets computes the partition count of files in each set.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "A partition count that shows how many files make up the resource set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "summary; What's changing; Why it matters; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Enabling advanced resource sets computes total file size for each set.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "The total size of all files that comprise the resource set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The computed properties appear on the resource set asset details page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "These properties can be found on the asset details page of the resource set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing: built-in grouping",
+      "type": "behaviour",
+      "claim": "Built-in grouping matches path segments including GUIDs, numbers, dates and language codes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "Microsoft Purview looks at the path segments and determines if they match any built-in patterns. It has built-in patterns for GUIDs, numbers, date formats, localization codes (for example, en-us), and so on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing: pattern rules; Why it matters",
+      "type": "behaviour",
+      "claim": "Pattern rules can override the built-in resource set grouping.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-set-pattern-rules",
+      "quote": "Resource set pattern rules allow you to customize or override how Microsoft Purview detects which assets are grouped as resource sets and how they're displayed within the catalog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Governance guidance: At rollout and After rollout",
+      "type": "behaviour",
+      "claim": "Rule sets are scoped to a selected storage account and folder path.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-set-pattern-rules",
+      "quote": "Select your storage account type and the name of the storage account you wish to create a rule set on. Each set of rules is applied relative to a folder path scope specified in the Folder path field.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "A rule's qualified name combines text and replacers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-set-pattern-rules",
+      "quote": "Qualified name: A qualified path that uses a combination of text, dynamic replacers, and static replacers to match assets to the configuration rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "A rule's display name is optional.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-set-pattern-rules",
+      "quote": "Display name: The display name of the asset. This field is optional.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing: Do not group as resource set",
+      "type": "behaviour",
+      "claim": "The Do not group as resource set option prevents matched resources from being grouped into a resource set.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-set-pattern-rules",
+      "quote": "Do not group as resource set: If enabled, matched resource won't be grouped into a resource set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Pattern rules support Azure Data Lake Storage Gen2, Azure Blob Storage, Azure Files and Amazon S3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-set-pattern-rules",
+      "quote": "Pattern rules are currently supported in the following source types: Azure Data Lake Storage Gen2; Azure Blob Storage; Azure Files; Amazon S3",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Advanced resource sets must be enabled before pattern rules can be created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-set-pattern-rules",
+      "quote": "The Advanced resource set feature set must be enabled to create resource set pattern rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing: rule application",
+      "type": "behaviour",
+      "claim": "New scans apply created pattern rules during ingestion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-set-pattern-rules",
+      "quote": "After a pattern rule is created, all new scans will apply the rule during ingestion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing: existing assets",
+      "type": "behaviour",
+      "claim": "A background process updates existing catalog assets after a pattern rule is created and may take a few hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-set-pattern-rules",
+      "quote": "Existing assets in Unified Catalog will be updated via a background process which can take up to a few hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing: Learn rollout; Scope",
+      "type": "availability",
+      "claim": "Learn describes the capability as now rolling out and available to all Unified Catalog customers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "Now rolling out, the advanced resource sets capability is available to all customers in Microsoft Purview Unified Catalog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Why it matters; Governance guidance; Scope",
+      "type": "date",
+      "claim": "New Microsoft Purview data governance accounts can no longer be created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "New Microsoft Purview data governance accounts can no longer be created, and existing data governance capabilities will remain in maintenance mode through November 12, 2027.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Advanced resource sets read no new data sources.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Purview advanced resource sets aggregation metadata scans data source reads enrichment existing assets rescan'; opened Understanding resource sets and pattern rules; read glossary and scans/ingestion excerpts. They describe metadata aggregation, not an explicit no-new-source guarantee.",
+      "severity": "major",
+      "fix": "Remove 'No new data source is read.' and 'it reads no new data sources' from the risk bullet and rationale. Retain the documented statement that advanced resource sets compute extra aggregations on metadata."
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Advanced resource set enrichment operates through aggregations on metadata from ingested scans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-governance-glossary",
+      "quote": "Advanced resource sets ... when enabled, enrich resource set assets by computing extra aggregations on the metadata to provide information such as partition counts, total size, and schema counts.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/purview/data-governance-glossary to sources for the metadata-aggregation statement."
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Resource set schema and classifications come from sampled files, including basic resource sets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "A sample scan opens only a subset of the files ... Microsoft Purview then finds the newest resource among the opened resources and uses that resource's schema and classifications in the entry for the entire resource set in the catalog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Scans can delete resource set assets when advanced resource sets are enabled; when disabled, deletion is manual or through the API only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "By default, resource set assets will only be deleted by a scan if Advanced Resource sets are enabled. If this capability is off, resource set assets can only be deleted manually or via API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters; Risk assessment; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "Asset and classification insights update twice daily with advanced resource sets enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "Enabling advanced resource sets affects the refresh rate of asset and classification insights. When advanced resource sets are on, asset and classification insights update twice a day.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; Risk assessment; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Schema updates can take up to 12 hours after enabling advanced resource sets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "Also, when you enable advanced resource sets, it could take up to 12 hours to see schema updates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters; Governance guidance: Before rollout and After rollout",
+      "type": "cost",
+      "claim": "Purview charges are viewed on the Azure subscription tied to the Purview account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-governance-billing-faq",
+      "quote": "Costs can be viewed from January 6, 2025, in the Cost management section of the subscription tied to your Microsoft Purview tenant",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/purview/data-governance-billing-faq to sources for the subscription cost-reporting statement; also carry the conflicting advanced-resource-set statement as specified in the licensing finding."
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "More specific folder scopes take precedence, followed by the order of rules within a scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-set-pattern-rules",
+      "quote": "More specific scopes take priority if an asset matches to two rules. ... Order of rules within a specific scope. This can be edited in the UX.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing; licensing.notes; Why it matters; rationale: cost",
+      "type": "cost",
+      "claim": "Advanced resource sets bill the compute used by the offline tier to aggregate resource set information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-gov-classic-pricing-data-map",
+      "quote": "billing for Advanced Resource Sets is based on the compute used by the offline tier to aggregate resource set information and is dependent on the size/number of resource sets in your catalog",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Avoiding the charge; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The Data Map pricing page documents no spending limit for the advanced resource set meter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview advanced resource sets Resource Set meter spending limit cap Azure subscription billing'; opened Data Map pricing and classic pricing overview; read Azure spending-limit excerpt. The Data Map pricing page gives no meter spending limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Rollout; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "After enabling advanced resource sets, enrichment applies to newly ingested assets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "After enabling advanced resource sets, the extra enrichments will occur on all newly ingested assets.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance guidance: Before rollout",
+      "type": "consistency",
+      "claim": "The checklist tells readers to review root Data Curator assignments, but no controls row describes role-assignment review.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check who holds Data Curator at the root collection ... Controls rows: Whether advanced resource sets ... are on; How scanned files ... are grouped",
+      "severity": "minor",
+      "fix": "Remove the checklist bullet 'Check who holds Data Curator at the root collection, since that role controls the Advanced Resources Sets setting.' The documented role requirement remains in the existing setting row and Scope."
+    },
+    {
+      "n": 45,
+      "where": "Governance guidance: After rollout",
+      "type": "consistency",
+      "claim": "The checklist tells readers to track subscription charges, but no controls row describes cost monitoring.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Track Purview charges on the paying Azure subscription ... Controls rows: Whether advanced resource sets ... are on; How scanned files ... are grouped",
+      "severity": "minor",
+      "fix": "Remove the checklist bullet 'Track Purview charges on the paying Azure subscription, since billing grows with the number and size of resource sets.' Retain the billing basis in Cost and licensing."
+    },
+    {
+      "n": 46,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft is consolidating its data governance capabilities in Microsoft Fabric.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "Microsoft is consolidating its data governance capabilities in Microsoft Fabric.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing; Why it matters; Governance guidance: Before rollout",
+      "type": "date",
+      "claim": "Existing Purview data governance capabilities remain in maintenance mode through November 12, 2027.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "existing data governance capabilities will remain in maintenance mode through November 12, 2027.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Out of scope",
+      "type": "applicability",
+      "claim": "The retirement announcement does not affect Microsoft Purview data security and compliance capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-set-pattern-rules",
+      "quote": "Microsoft Purview data security and compliance capabilities are not affected by this announcement, and Microsoft will continue investing in them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What's changing: retirement notice",
+      "type": "behaviour",
+      "claim": "The feature's Learn pages carry a Purview data governance retirement notice.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-set-pattern-rules",
+      "quote": "Retirement of Microsoft Purview data governance capabilities only",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "licensing.notes; Cost and licensing: Licence",
+      "type": "cost",
+      "claim": "Advanced resource set pricing is consistent with existing classic data governance rates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "Pricing for advanced resource sets is consistent with existing rates for classic Microsoft Purview data governance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "licensing.notes; Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Advanced resource sets are one of three direct Data Map cost dimensions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-gov-classic-pricing-data-map",
+      "quote": "Direct costs impacting pricing for Data Map are based on the following three dimensions: Elastic data map; Automated scanning & classification; Advanced resource sets",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Avoiding the charge",
+      "type": "behaviour",
+      "claim": "When advanced resource sets are disabled, resource set assets remain in the catalog without aggregated properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-gov-classic-pricing-data-map",
+      "quote": "If Advanced Resource Set feature isn't enabled, Unified Catalog will still contain resource set assets, but without the aggregated properties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing: Avoiding the charge",
+      "type": "cost",
+      "claim": "No Resource Set meter is billed when advanced resource sets are disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-gov-classic-pricing-data-map",
+      "quote": "There will be no \"Resource Set\" meter billed to the customer in this case.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The Data Map pricing article points to the Microsoft Purview pricing page for specific prices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-gov-classic-pricing-data-map",
+      "quote": "For specific price details, see the Microsoft Purview (formerly Azure Purview) pricing page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: Avoiding the charge",
+      "type": "cost",
+      "claim": "The classic pricing overview points to Azure Cost Management budgets and alerts for monitoring spend.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-gov-classic-pricing",
+      "quote": "Cost Management Budgets & Alerts ... Automatically generated cost alerts are used in Azure to monitor Azure usage and spending based on when Azure resources are consumed ... Azure allows you to create and manage Azure budgets.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls; Open questions: pattern rule role",
+      "type": "absence",
+      "claim": "The pattern rules page names no role required for creating rules.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview resource set pattern rules create edit role permissions Data Curator'; opened the pattern rules page and resource sets page; read collection-role and classic permissions excerpts. The pattern rules page specifies enablement, steps and syntax but no creating role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Open questions: Microsoft Fabric migration",
+      "type": "absence",
+      "claim": "Migration treatment of advanced resource set settings and pattern rules remains unanswered.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Purview data governance retirement Fabric advanced resource sets pattern rules migration'; opened feature and pattern rules pages; read retirement and November 2026 announcement excerpts. No passage describes migration of these settings or rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Open questions: assets ingested before enablement",
+      "type": "absence",
+      "claim": "The documentation does not resolve whether pre-enable assets receive advanced enrichment without a full rescan.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview advanced resource sets aggregation metadata scans data source reads enrichment existing assets rescan'; opened resource sets and pattern rules pages; read scans/ingestion excerpts. Enrichment is stated for newly ingested assets; existing-asset background updates concern pattern rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Scope: Who",
+      "type": "availability",
+      "claim": "Basic resource set detection also supports ADLS Gen1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "Microsoft Purview supports detecting resource sets in Azure Blob Storage, ADLS Gen1, ADLS Gen2, Azure Files, and Amazon S3.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Rollout; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Advanced enrichments can take up to 12 hours to appear after ingestion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "These enrichments could take up to 12 hours to be available on your assets after ingestion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Scope: Rollout; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends waiting an hour after enabling advanced resource sets before scanning new data lake data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-map-resource-sets",
+      "quote": "The Microsoft Purview team recommends waiting an hour before scanning in new data lake data after toggling on the feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-04-09T23:15:51.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-09T23:15:51\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Why it matters; Cost and licensing: Meter; Governance guidance; rationale: cost",
+      "type": "cost",
+      "claim": "Advanced resource set billing depends on the size and number of resource sets in the catalog.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-gov-classic-pricing-data-map",
+      "quote": "billing for Advanced Resource Sets is based on the compute used by the offline tier to aggregate resource set information and is dependent on the size/number of resource sets in your catalog",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T02:17:20.122Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=554935",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/data-map-resource-sets",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/data-map-resource-set-pattern-rules",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/data-gov-classic-pricing-data-map",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/data-gov-classic-pricing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/rest/api/purview/accountdataplane/resource-set-rules/create-or-update-resource-set-rule",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether advanced resource sets (enrichment and pattern rules) are on for the Purview account",
+        "docs": "https://learn.microsoft.com/purview/data-map-resource-sets",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Account",
+          "Advanced Resources Sets"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether advanced resource sets (enrichment and pattern rules) are on for the Purview account",
+        "docs": "https://learn.microsoft.com/rest/api/purview/accountdataplane/resource-set-rules/create-or-update-resource-set-rule",
+        "reachable": true,
+        "token": "PUT {endpoint}/resourceSetRuleConfigs/defaultResourceSetRuleConfig?api-version=2019-11-01-preview",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "How scanned files in a storage account folder are grouped into resource sets (pattern rules)",
+        "docs": "https://learn.microsoft.com/purview/data-map-resource-set-pattern-rules",
+        "reachable": true,
+        "segments": [
+          "Data Map",
+          "Source management",
+          "Pattern rules",
+          "New"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "How scanned files in a storage account folder are grouped into resource sets (pattern rules)",
+        "docs": "https://learn.microsoft.com/rest/api/purview/accountdataplane/resource-set-rules/create-or-update-resource-set-rule",
+        "reachable": true,
+        "token": "PUT {endpoint}/resourceSetRuleConfigs/defaultResourceSetRuleConfig?api-version=2019-11-01-preview",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

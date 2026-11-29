@@ -91,15 +91,17 @@ changes:
     note: "Corrected the Manage messages note: the page lists cancellation and deletion without steps but does give steps for approving and copying; added Roles to the role-assignment path."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 74 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 75 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
+  claims: 75
+  confirmed: 74
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -198,10 +200,11 @@ cost: Low. The Learn page names no meter or charge for organizational messages; 
 impact: Low. Admins notice first, because they author and target messages; end users see something only when a message is scheduled for them on a Windows device.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Cost and licensing: first paragraph / behaviour: The organizational messages Learn page describes admin time as a cost. | Found: Searched: organizational messages admin time; read the full organizational messages main page and FAQ. They describe authoring, scheduling and configuration work, but do not state admin time as a cost. | Fix: Replace 'The cost it describes is licences for the advanced features and admin time.' with 'The page describes licence requirements for advanced features. Plan for admin time to configure delivery policies and author messages.' This separates documented licensing from the wiki's assessment.
+- [unsupported, major] Cost and licensing: first paragraph / behaviour: The Learn page describes admin time as a cost of organizational messages. | Found: Searched: organizational messages admin time cost configure author schedule. Read the full organizational messages page and FAQ and the enable-users search excerpt. They describe configuration and authoring work but do not state admin time as a cost. | Fix: Replace 'The cost it describes is licences for the advanced features and admin time.' with 'The page describes licence requirements for advanced features. Plan for admin time to configure delivery policies and author messages.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: row 1 / admin-path: The printed Intune route reaches Enable delivery of organizational messages (User) in a new Windows settings catalog policy. | Found: In the Configuration settings page, select + Add settings. ... Under Browse by category, select Experience from the list of categories. ... When the Settings name section appears: ... Enable delivery of organizational messages (User) | Fix: Include the omitted headings in controls[0].ui.path: 'Devices > Manage devices > Configuration > Policies > Create > New Policy > Platform > Windows 10 and later > Profile type > Settings catalog > Create > Basics > Configuration settings > Add settings > Settings picker > Browse by category > Experience > Settings name > Enable delivery of organizational messages (User)'. These are headings or wizard pages passed without a deciding choice; the existing note correctly explains setting Allow in Configuration settings. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365
+- [supported, minor] controls[0].ui; Governance controls: row 1 / admin-path: The printed Intune settings catalog route reaches Enable delivery of organizational messages (User). | Found: In the **Configuration settings** page, select **+ Add settings**. ... Under **Browse by category**, select **Experience** ... When the **Settings name** section appears: ... **Enable delivery of organizational messages (User)** | Fix: Set controls[0].ui.path and its rendered route to 'Devices > Manage devices > Configuration > Policies > Create > New Policy > Platform > Windows 10 and later > Profile type > Settings catalog > Create > Basics > Configuration settings > Add settings > Settings picker > Browse by category > Experience > Settings name > Enable delivery of organizational messages (User)'. The omitted labels are headings and non-deciding wizard stages, not missing choices. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365
+- [supported, minor] controls[1].ui; Governance controls: row 2 / admin-path: The printed Microsoft 365 admin center route reaches the Organizational Messages Writer role checkbox. | Found: In the user's details pane, select **Manage roles** under **Roles**. ... In the **Manage admin roles** pane, select **Admin center access**, and then select **Show all by category**. ... In the **Other** section, select the checkbox next to **Organizational Messages Writer** | Fix: Set controls[1].ui.path and its rendered route to 'Show all > Users > Active users > user > Roles > Manage roles > Manage admin roles > Admin center access > Show all by category > Other > Organizational Messages Writer'. The omitted Manage admin roles pane heading is not a missing selectable step. | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq
 -->

@@ -82,18 +82,20 @@ changes:
     note: "Corrected after verification: default state set to on and action to act-now for the automatic notebook-to-workspace conversion; Graph note now gives the applyOnce resource and values."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 85 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-22"
+  status: "held"
+  date: "2026-11-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 85
+  confirmed: 84
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "7b67f0263a5baa1322e299eaaffa49dc"
 ---
 
@@ -187,8 +189,11 @@ cost: Low. The sources show admin time and storage, with differing Microsoft gui
 impact: Medium. Users of Copilot Notebooks see them renamed and gain team features; people who do not use notebooks are not named as affected.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Autonomy & actions / absence: No autonomous behaviour is documented for Copilot Workspaces. | Found: As the evolution of Copilot Notebooks, it's where people and agents build on each other's work. An agent drafts a section of a document, and you review. You leave a comment, and an agent picks it up. Your Autopilot takes a task and checks with you before anything is final. | Fix: Replace the final sentence of Autonomy & actions with 'The roadmap description does not describe any action Copilot takes on its own.' This retains the verified roadmap-only observation and removes the broader claim that Microsoft documents no autonomous behaviour. | Source: https://www.microsoft.com/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Risk assessment: Change & support / behaviour: Microsoft uses a redirect where a notebook web address changes. | Found: If a web address changes, Microsoft will use a redirect when applicable. | Fix: Replace 'which says a redirect is used where a web address changes' with 'which says Microsoft will use a redirect when applicable if a web address changes'. | Source: https://support.microsoft.com/en-us/microsoft-365-copilot/copilot-notebooks-to-copilot-workspaces
+- [supported, minor] Scope / availability: The new collaborative experiences are in the Microsoft Copilot app. | Found: Copilot Workspaces is available in the Microsoft Copilot app with the latest collaborative experiences. | Fix: Add to this sentence: 'Microsoft's November 17 Ignite announcement describes Workspaces as available in Frontier.' Cite https://www.microsoft.com/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/; it states 'Workspaces is now available in Frontier.' | Source: https://support.microsoft.com/en-us/microsoft-365-copilot/copilot-notebooks-to-copilot-workspaces
 -->

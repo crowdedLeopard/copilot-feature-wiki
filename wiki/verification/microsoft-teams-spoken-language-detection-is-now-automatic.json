@@ -1,0 +1,795 @@
+{
+  "slug": "microsoft-teams-spoken-language-detection-is-now-automatic",
+  "roadmapId": 558543,
+  "title": "Microsoft Teams: automatic spoken language detection replaces manual selection for captions and transcripts",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "1 blocking finding (claim 52)"
+    ]
+  },
+  "counts": {
+    "claims": 60,
+    "confirmed": 59,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold: the Interpreter prerequisites omit the distinction between simultaneous and consecutive interpretation, potentially leading administrators to require Copilot licences for participants who do not need them. The roadmap facts and documented controls check out; the translated-caption and transcription licensing paragraph also needs to acknowledge conflicting Microsoft guidance.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026, which has passed by the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud the roadmap lists.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap names Microsoft Teams and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing: final paragraph",
+      "type": "record",
+      "claim": "The roadmap item was created in March 2026, after the December 2025 release note.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"created\": \"2026-03-12T23:00:54\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-04-06T23:15:32.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-06T23:15:32\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; Why it matters; Risk assessment",
+      "type": "record",
+      "claim": "Teams automatically detects each speaker's spoken language.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams will automatically detect each speaker’s spoken language",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "Teams updates the detected spoken language in real time as the conversation evolves.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "update it in real time as the conversation evolves.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "title; summary; What's changing; Why it matters; controls[0].note; Governance guidance",
+      "type": "record",
+      "claim": "Manual spoken language selection will no longer be available in the meetings in scope.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Manual spoken language selection will no longer be available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Risk assessment; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The change applies to live captions and transcripts when Interpreter is enabled.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This applies to both live captions and transcripts when Interpreter is enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; Risk assessment; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The change also applies to live captions and transcripts when multilingual speech recognition is turned on in meeting options.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "or when multilingual speech recognition is turned on in meeting options",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; summary: No admin action; Why it matters",
+      "type": "default",
+      "claim": "Automatic detection reaches the meetings in scope without administrators enabling this change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Spoken language detection is now fully automatic. Teams will automatically detect each speaker’s spoken language",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: Interpreter definition",
+      "type": "behaviour",
+      "claim": "Interpreter translates meeting speech into a participant's chosen listening language.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Interpreter agent acts as a translator in Microsoft Teams meetings, allowing participants with a Microsoft Copilot license to listen to the meeting in their chosen language.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: second paragraph",
+      "type": "date",
+      "claim": "The Teams admin release-note entry describing this improvement is dated December 11, 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "## December 11, 2025",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "Previously, Interpreter already automatically detected and updated its spoken language.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "Previously, Interpreter automatically detected and updated spoken language for Interpreter agent",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "Previously, live captions required users to configure their spoken language manually even in the same Interpreter meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "but Live Captions and Live Transcripts required users to manually configure their spoken language, even in the same meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "Previously, live transcripts required users to configure their spoken language manually even in the same Interpreter meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "but Live Captions and Live Transcripts required users to manually configure their spoken language, even in the same meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "The release note now documents consistent automatic spoken-language detection and updating across Interpreter, live captions and live transcripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "With this improvement, spoken language is now autodetected and autoupdated consistently across Interpreter, Live Captions, and Live Transcripts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing: second paragraph",
+      "type": "absence",
+      "claim": "That release-note entry does not mention multilingual speech recognition.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: multilingual speech in the fetched Teams admin release notes; read the December 11, 2025 Interpreter improvements entry. It names Interpreter, Live Captions and Live Transcripts, not multilingual speech recognition.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a change to spoken-language selection rather than new content capture.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Spoken language detection is now fully automatic. Teams will automatically detect each speaker’s spoken language and update it in real time as the conversation evolves.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new identity, permission or sign-in requirement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This applies to both live captions and transcripts when Interpreter is enabled or when multilingual speech recognition is turned on in meeting options",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters: second paragraph",
+      "type": "behaviour",
+      "claim": "Meeting transcripts remain available after a meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Participants can view the transcript after the meeting along with timestamps and speaker attribution.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Transcripts are stored with meeting recordings in OneDrive and SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Transcripts are stored together with meeting recordings in OneDrive and SharePoint storage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "behaviour",
+      "claim": "Intelligent recap features depend on transcript availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/recording-transcription-overview",
+      "quote": "Intelligent recap: AI-generated meeting or call recap features that depend on transcript availability and licensing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].ui and .api; Risk assessment; Governance guidance; Governance controls",
+      "type": "absence",
+      "claim": "No documented tenant UI control or automation restores manual selection in the meetings affected by this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams spoken language detection manual setting PowerShell Graph. Read Set-CsTeamsMeetingPolicy, Interpreter and captions admin pages, and Support meeting-language guidance; no tenant restoration control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].ui; Governance controls",
+      "type": "absence",
+      "claim": "Interpreter has no documented Teams admin center setting and must be managed using PowerShell.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Interpreter AIInterpreter Teams admin center setting PowerShell required. Opened Manage Interpreter agent for your organization: 'You must use PowerShell to manage Interpreter for your entire organization.' No Teams admin center control is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].api; rendered controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AIInterpreter Disabled turns Interpreter off for the meeting policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "To turn off Interpreter for your entire organization, use the following script: Set-CsTeamsMeetingPolicy -Identity <policy name> -AIInterpreter Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].note; rendered controls table",
+      "type": "default",
+      "claim": "The AIInterpreter policy parameter is enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "This parameter is enabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].note; Governance controls; Governance guidance",
+      "type": "applicability",
+      "claim": "AIInterpreter controls whether users can use either simultaneous or consecutive interpretation in meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "The org-wide -AIInterpreter parameter controls whether your users can use simultaneous or consecutive interpretation during meetings in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].ui; rendered controls table",
+      "type": "admin-path",
+      "claim": "The live captions control is at Teams admin center > Meetings > Meeting policies > policy > Live captions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "go to Meetings > Meeting policies. ... Select the policy that you want to edit or create a new one. ... From the drop-down for Live captions, select Not enabled, but users can enable(default value) or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].api; rendered controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -LiveCaptionsEnabledType Disabled prevents live captions for users with that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "To turn off live captions for users with this policy, run the following script: Set-CsTeamsMeetingPolicy -Identity <policy name> -LiveCaptionsEnabledType Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].note; rendered controls table",
+      "type": "default",
+      "claim": "The live captions policy defaults to Not enabled, but users can enable, corresponding to DisabledUserOverride.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Not enabled, but users can enable | DisabledUserOverride | This value is the default setting. Live captions are off by default, but users with this assigned policy can turn on live captions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].scope; Governance controls",
+      "type": "applicability",
+      "claim": "Live captions is a per-user policy setting governing the option to turn captions on in meetings the user attends.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "This setting is a per-user policy and applies during a meeting. This setting controls whether the Turn on live captions option is available for the user",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[3].ui; rendered controls table",
+      "type": "admin-path",
+      "claim": "The transcription control is at Teams admin center > Meetings > Meeting policies > policy > Transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "go to Meetings > Meeting policies. ... Select the policy that you want to edit or create a new one. ... Toggle Transcription On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[3].api; rendered controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true allows transcription under that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "To allow specific users in your organization to transcribe, run the following commands: ... Set-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowTranscription $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[3].note; rendered controls table",
+      "type": "default",
+      "claim": "Transcription is On by default for new meeting policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "This setting is On by default for new policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[3].note; Governance guidance",
+      "type": "command",
+      "claim": "Setting AllowTranscription to $false prohibits transcription under that meeting policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Determines whether post-meeting captions and transcriptions are allowed in a user's meetings. Set this to TRUE to allow. Set this to FALSE to prohibit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[3].scope; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Meeting transcription is governed by both per-organizer and per-user policy settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Transcription is both a per-organizer and per-user policy setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls: final paragraph",
+      "type": "applicability",
+      "claim": "Both the organizer and the user starting the recording or transcript must have transcription allowed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "For meetings and events to include transcripts, the organizer must have this setting turned on. The user who starts the recording or transcript must also have this setting turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1-3].note; Risk assessment: Change & support; Governance controls",
+      "type": "absence",
+      "claim": "The documented Interpreter, captions and transcription switches do not provide a spoken-language detection setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams automatic spoken language detection restore manual selection policy PowerShell; read Interpreter, transcription and captions admin pages and searched Set-CsTeamsMeetingPolicy for spoken, multilingual and language. These switches enable or prohibit features, not language detection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.model and notes",
+      "type": "licensing",
+      "claim": "The automatic-detection change is an option inside already licensed features, classified as included rather than a separately licensed capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Interpreter agent is available as part of the Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "record",
+      "claim": "The roadmap names no licence or charge for the automatic-detection change itself.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Spoken language detection is now fully automatic. ... This applies to both live captions and transcripts when Interpreter is enabled or when multilingual speech recognition is turned on in meeting options",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing: Multilingual speech recognition",
+      "type": "record",
+      "claim": "The roadmap does not identify the licence needed for the multilingual speech recognition meeting option.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "or when multilingual speech recognition is turned on in meeting options",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Interpreter; rationale: cost",
+      "type": "licensing",
+      "claim": "Interpreter's simultaneous interpretation is available as part of the Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "### Simultaneous interpretation ... Interpreter agent is available as part of the Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Interpreter",
+      "type": "cost",
+      "claim": "The Microsoft Copilot licence includes 20 hours of simultaneous interpretation per user per month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "20 hours of interpretation is included per user per month with a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: Interpreter",
+      "type": "cost",
+      "claim": "Consecutive interpretation is charged through the eligible organizer's applicable spending policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "The experience is activated by a meeting organizer, who requires Microsoft Copilot (Premium) as a prerequisite, with Copilot Credits usage-based billing enabled through the applicable spending policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: Live translated captions and transcription",
+      "type": "licensing",
+      "claim": "The transcription and captions admin page requires the organizer to have Teams Premium for attendees to use live translated captions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "The meeting or event organizer must have a Teams Premium license for attendees to use live translated captions.",
+      "severity": "minor",
+      "fix": "Replace the captions part of the bullet with: 'The transcription and captions admin page requires the organiser to have Teams Premium for live translated captions. Microsoft Support also documents access through an organiser's Teams Premium or Microsoft Copilot licence, or for individually licensed participants.' Cite https://support.microsoft.com/office/use-live-captions-in-microsoft-teams-meetings-4be2d304-f675-4b57-8347-cbd000a21260 alongside the existing admin page."
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: Live translated captions and transcription",
+      "type": "licensing",
+      "claim": "The transcription and captions admin page requires the organizer to have Teams Premium for attendees to use live translated transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "The meeting or event organizer must have a Teams Premium license for attendees to use live translated transcription.",
+      "severity": "minor",
+      "fix": "Replace the transcription part of the bullet with: 'The transcription and captions admin page requires the organiser to have Teams Premium for live translated transcription. Microsoft Support also says translated transcription is available through an organiser's Teams Premium or Microsoft Copilot licence, or for individually licensed participants.' Cite https://support.microsoft.com/office/use-live-captions-in-microsoft-teams-meetings-4be2d304-f675-4b57-8347-cbd000a21260 alongside the existing admin page."
+    },
+    {
+      "n": 52,
+      "where": "Scope: Interpreter prerequisites",
+      "type": "licensing",
+      "claim": "A Microsoft Copilot licence is a general user prerequisite for Interpreter, without distinguishing interpretation modes.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Once activated by an eligible meeting organizer, consecutive interpretation provides interpreted audio for all meeting participants regardless of whether they have a Microsoft Copilot license.",
+      "severity": "blocker",
+      "fix": "Change the label 'Interpreter prerequisites' to 'Simultaneous interpretation prerequisites' so the listed user and Teams Rooms licence requirements are not applied to consecutive interpretation. The existing Cost and licensing paragraph already distinguishes consecutive interpretation. Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams."
+    },
+    {
+      "n": 53,
+      "where": "Scope: Interpreter prerequisites",
+      "type": "availability",
+      "claim": "Interpreter is not supported in Teams events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Interpreter isn't supported on the following platforms and clients: ... Teams events",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Interpreter prerequisites",
+      "type": "availability",
+      "claim": "Interpreter is not supported on Microsoft Teams Rooms on Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Interpreter isn't supported on the following platforms and clients: ... Microsoft Teams Rooms on Android",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Scope: Interpreter prerequisites",
+      "type": "availability",
+      "claim": "Interpreter is not supported in Microsoft Teams free.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Interpreter isn't supported on the following platforms and clients: ... Microsoft Teams free",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: Interpreter",
+      "type": "cost",
+      "claim": "Consecutive interpretation is billed separately from simultaneous interpretation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Consecutive interpretation is a distinct mode from simultaneous interpretation and is billed separately.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: Interpreter",
+      "type": "cost",
+      "claim": "Consecutive interpretation uses Copilot Credits usage-based billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Consecutive interpretation is a usage-based billing experience that consumes Copilot Credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Scope: Interpreter prerequisites",
+      "type": "licensing",
+      "claim": "Interpreter's published prerequisites include an eligible Microsoft 365 base licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "An eligible Microsoft 365 base license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Scope: Interpreter prerequisites",
+      "type": "licensing",
+      "claim": "Interpreter's published prerequisites include an eligible Teams licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "An eligible Microsoft Teams license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Interpreter prerequisites",
+      "type": "licensing",
+      "claim": "Teams Rooms devices require Teams Rooms Pro in place of the Microsoft Copilot licence for simultaneous interpretation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "For Teams Rooms devices, a Teams Rooms Pro license is required in place of the Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T02:17:28.723Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=558543",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/teams-admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/recording-transcription-overview",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users can use Interpreter in meetings",
+        "docs": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether users can turn on live captions in meetings",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Live captions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users can turn on live captions in meetings",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether users can transcribe meetings",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Transcription"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether users can transcribe meetings",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

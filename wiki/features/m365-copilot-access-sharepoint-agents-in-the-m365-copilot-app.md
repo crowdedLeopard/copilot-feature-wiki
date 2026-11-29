@@ -77,15 +77,17 @@ changes:
     note: "First briefing: roadmap-only description of the feature, with the existing SharePoint agent controls and the .agent upgrade timeline that surrounds it."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 58
+  claims: 65
+  confirmed: 64
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -184,9 +186,10 @@ cost: Low. No charge specific to this feature is published; SharePoint agents al
 impact: Low. The roadmap lists the web platform only, and the change helps users who have already used SharePoint agents get back to them without opening the SharePoint site.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: At rollout / admin-path: An agent can be blocked through Microsoft 365 admin center > Agents > All agents > agent > Block. | Found: Select **Agents** > **All agents**. In the **All agents** page, select an agent from the list of agents. In the agent details pane that opens, immediately under the agent's name, select **Block** or **Unblock**. | Fix: Keep the path, but add: 'The current agent-actions page documents Block; the December 23, 2025 release notes instead describe replacing block/unblock with delete.' Cite https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#december-23,-2025 alongside the existing source. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist asks readers to review file permissions, licence assignment and billing-policy connections, but those controls have no table rows. | Found: Before rollout: 'Review which sites hold .agent files and which users can open them'; 'Check who holds a Microsoft Copilot licence, and whether a pay-as-you-go billing policy is connected'. The table contains only agent blocking and Restricted Content Discovery. | Fix: The first and third Before rollout bullets name controls missing from the table. Remove those two checklist bullets to reconcile the checklist with the existing table; do not add control rows in this correction.
+- [supported, minor] title; summary; body / behaviour: The briefing calls the application the Microsoft 365 Copilot app. | Found: The Microsoft 365 Copilot app is now called Microsoft Copilot. | Fix: Change the title to 'Microsoft Copilot app: return to recently used SharePoint agents' and use 'Microsoft Copilot app' in the briefing's own prose. Preserve the roadmap's quoted name and source titles. Cite https://learn.microsoft.com/copilot/plan/copilot-app-overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-app-overview
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: At rollout / admin-path: An agent can be blocked through Microsoft 365 admin center > Agents > All agents > agent > Block. | Found: Select **Agents** > **All agents**. In the **All agents** page, select an agent from the list of agents. In the agent details pane that opens, immediately under the agent's name, select **Block** or **Unblock**. | Fix: Keep the path and add: 'The current agent-actions page documents Block; the December 23, 2025 release notes instead describe replacing the SharePoint agent block/unblock workflow with delete.' Cite https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#december-23,-2025, which says 'replaces the previous block/unblock workflow with a clear, simplified delete option'. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist asks readers to review agent-file permissions, licence assignments and billing-policy connections, but those controls have no table rows. | Found: Before rollout: 'Review which sites hold .agent files and which users can open them'; 'Check who holds a Microsoft Copilot licence, and whether a pay-as-you-go billing policy is connected'. The table contains only agent blocking and Restricted Content Discovery. | Fix: Remove the first and third Before rollout bullets, which ask readers to review file permissions, licence assignment and billing-policy connections without corresponding control rows. Do not add rows in this correction.
 -->

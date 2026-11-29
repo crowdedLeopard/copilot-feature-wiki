@@ -93,15 +93,17 @@ changes:
     note: "Corrected after verification: the agent permissions review now sits before finishing deployment, not before choosing the audience; the Block note and open question about Agents SDK coverage were narrowed."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 71
+  claims: 70
+  confirmed: 69
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -195,10 +197,10 @@ cost: Variable. Microsoft's cost page tells builders to budget for their own orc
 impact: Low. Developers and the admins who publish agents notice first; end users are affected only when a custom engine agent is made available to them. No source says the SDK changes existing Copilot behaviour.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: Data sent to the agent's own external models or hosting is handled by those services. | Found: Data processed by non-Microsoft services isn't subject to Microsoft agreements. Review the terms provided by non-Microsoft agent and plugin publishers | Fix: Add https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings to sources for the external-service data-handling statement. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings
-- [supported, minor] Governance guidance: Before rollout / applicability: Learn describes org-wide custom app settings as contributing to control of user uploads. | Found: To allow all users to upload custom apps, use the custom app setting in Org-wide app settings. | Fix: Replace the first Before rollout bullet with: 'Decide who may upload custom apps: review Upload custom apps in the Teams admin center app setup policy. Also review Let users interact with custom apps in preview for user-uploaded packages; Microsoft's documentation also describes the org-wide setting as affecting upload availability.' The cited page's distribution table distinguishes this preview-access setting from catalogue access. | Source: https://learn.microsoft.com/microsoftteams/teams-custom-app-policies-and-settings
-- [contradicted, minor] Governance guidance; Governance controls / consistency: The governance checklist directs readers to review controls not represented in the controls table. | Found: Checklist: review Upload custom apps and org-wide settings; choose a small upload audience; use Content Search or Microsoft Purview. Table: only publishing a package and blocking an agent. | Fix: The Before rollout upload-policy and org-wide-settings review, At rollout Microsoft 365 upload audience and permissions review, and After rollout stored-data review have no corresponding table rows. Remove those checklist instructions rather than adding unverified control rows.
+- [supported, minor] Risk assessment: Data exposure / behaviour: Data sent to the agent's external models or hosting is handled under that service's terms. | Found: Data processed by non-Microsoft services isn't subject to Microsoft agreements. Review the terms provided by non-Microsoft agent and plugin publishers | Fix: Add https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings to sources for the external-service data-handling statement. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings
+- [supported, minor] Governance guidance: Before rollout / applicability: Learn describes org-wide custom-app settings as contributing to control of user uploads. | Found: To allow all users to upload custom apps, use the custom app setting in Org-wide app settings. | Fix: Replace the first Before rollout bullet with: 'Decide who may upload custom apps: review Upload custom apps in the Teams admin center app setup policy. Also review Let users interact with custom apps in preview for user-uploaded packages; this preview-access setting does not govern packages already in the organisation's catalogue.' The cited page's distribution table distinguishes those routes. | Source: https://learn.microsoft.com/microsoftteams/teams-custom-app-policies-and-settings
+- [contradicted, minor] Governance guidance; Governance controls / consistency: The governance checklist includes controls not represented by rows in the controls table. | Found: Checklist: review Upload custom apps and org-wide settings; choose Just me or a test group; review permissions; use Content Search or Microsoft Purview. Table: publishing a package and blocking an agent only. | Fix: Remove the Before rollout upload-policy/org-wide-settings review, the At rollout Microsoft 365 upload-audience and permissions-review bullet, and the After rollout stored-data-review bullet from the checklist: they have no corresponding control rows. Do not add rows.
 -->

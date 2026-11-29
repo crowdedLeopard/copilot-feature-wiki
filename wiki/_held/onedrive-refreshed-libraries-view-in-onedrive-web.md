@@ -47,26 +47,30 @@ controls:
     note: "Microsoft documents no setting for this view at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-11-28"
+updated: "2026-11-29"
 roadmapModified: "2026-09-11T22:10:10"
 changes:
   - date: "2026-11-28"
     note: "New briefing: OneDrive on the web replaces More places with a Libraries view; no admin setting is documented."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 40 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected three statements the check could not confirm: removed the claims that My sites does not change what users can open, that the view takes no action on content, and that the filter finds libraries by name."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 43 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
-  date: "2026-11-28"
-  version: 1
+  date: "2026-11-29"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 37
-  unconfirmed: 3
+  claims: 43
+  confirmed: 42
+  unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "f8ae5fee03fffc61aa676226372fb3e4"
+  attempts: 2
+  hash: "39e14a94cc8bfe777fb7fd2f6d60792e"
 ---
 
 ## What's changing
@@ -81,7 +85,7 @@ The roadmap item describes the Libraries view as a replacement for More places r
 
 This is a user-facing change with almost nothing for an administrator to configure. Its cost is in support: help desk scripts, training material and intranet guides that tell people to use More places in OneDrive on the web now describe something users no longer see, and users who relied on it will look for it.
 
-The My sites list also makes membership more visible. A user who was added to a site long ago and never visited it will now see that site listed. That does not change what they can open, but it may prompt questions to site owners and the help desk about why a site appears, which is a reasonable moment to tidy site membership.
+The My sites list also makes membership more visible. A user who was added to a site long ago and never visited it will now see that site listed. That may prompt questions to site owners and the help desk about why a site appears, which is a reasonable moment to tidy site membership.
 
 ## Risk assessment
 
@@ -92,7 +96,7 @@ The My sites list also makes membership more visible. A user who was added to a 
 - No change described: Microsoft describes no new sign-in, permission or identity for this view.
 
 **Autonomy & actions**
-- No change: the view is navigation, filtering and sorting, and takes no action on content by itself.
+- The roadmap describes navigation, filtering, sorting and view options.
 
 **Change & support**
 - Users who look for More places will find Libraries in the left pane instead. Guidance that names More places goes out of date, and Microsoft documents no tenant setting to delay or reverse the change.
@@ -118,7 +122,7 @@ The My sites list also makes membership more visible. A user who was added to a 
 - Brief the help desk that My sites lists every site a user is a member or owner of, including sites they have not visited, so a long-forgotten site appearing there is expected.
 
 ### At rollout
-- Tell OneDrive web users that Libraries replaces More places, and show them the filter control for finding a library by name.
+- Tell OneDrive web users that Libraries replaces More places, and show them the filter control for finding a library.
 - Give site owners a short answer for users who ask why a site appears under My sites: it lists sites where the user is a member or owner.
 
 ### After rollout
@@ -149,10 +153,8 @@ cost: Low. Web features are part of every OneDrive plan in the service descripti
 impact: High. It replaces More places, an existing part of OneDrive on the web, so anyone who browses to shared libraries from OneDrive in a browser meets the new view.
 -->
 
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: The My sites list does not change what a user can open. | Found: Searched: "OneDrive" "Libraries view" "permissions"; OneDrive Libraries view My sites membership permissions identity automatic actions filter library name. Read OneDrive blog and overview; membership-based listing is stated, unchanged access is not. | Fix: Replace 'That does not change what they can open, but it may prompt questions to site owners and the help desk about why a site appears' with 'That may prompt questions to site owners and the help desk about why a site appears'. Keep the narrower sourced absence in Data exposure.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The view takes no action on content by itself. | Found: Searched: "OneDrive" "Libraries view" "actions"; OneDrive Libraries view My sites membership permissions identity automatic actions filter library name. Read roadmap and OneDrive blog Libraries section; no statement excluding autonomous content actions found. | Fix: Replace the Autonomy & actions bullet with 'The roadmap describes navigation, filtering, sorting and view options.'
-- [unsupported, major] Governance guidance: At rollout / behaviour: The filter control finds a library by name. | Found: Searched: "OneDrive" "Libraries view" "filter"; OneDrive Libraries view My sites membership permissions identity automatic actions filter library name. Read OneDrive blog: it says the filter finds the exact library, but does not specify filtering by name. | Fix: Remove 'by name' from 'show them the filter control for finding a library by name'. The cited blog says 'Use the filter control to quickly find the exact library you need.'
+- [unsupported, blocker] front matter: defaultState / default: The Libraries view reaches its intended users without administrator action, with defaultState on. | Found: Searched: OneDrive refreshed Libraries view replacement More places on by default automatic rollout enable. Read roadmap record, OneDrive upgrade blog, OneDrive overview and search excerpts; replacement is stated, but default and activation requirements are not. | Fix: Set defaultState to 'unknown'. Add to What's changing: 'Microsoft has not stated the default state or whether an administrator must enable the Libraries view.' Retain the supported replacement description and Launched status.
 -->

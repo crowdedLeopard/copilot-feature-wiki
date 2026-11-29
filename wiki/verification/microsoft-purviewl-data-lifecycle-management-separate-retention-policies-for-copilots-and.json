@@ -2,50 +2,33 @@
   "slug": "microsoft-purviewl-data-lifecycle-management-separate-retention-policies-for-copilots-and",
   "roadmapId": 520388,
   "title": "Microsoft Purview: separate retention policy locations for Copilot and AI app interactions",
-  "status": "held",
-  "date": "2026-11-28",
-  "version": 1,
+  "status": "verified-with-gaps",
+  "date": "2026-11-29",
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-11-28",
-    "reasons": [
-      "2 blocking findings (claims 31, 56)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 58,
-    "confirmed": 55,
-    "unconfirmed": 1,
-    "contradicted": 2,
-    "blocker": 2,
+    "claims": 69,
+    "confirmed": 69,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 3
+    "minor": 4
   },
-  "summary": "Hold: the consumption-only licensing description omits Microsoft's published user licensing requirements for Copilot retention. The Usage center documents pausing a feature, but does not establish the briefing's stronger claim that this pauses billing. The January 2027 transition, roadmap facts and both PowerShell calls are supported.",
+  "summary": "The briefing correctly identifies the January 2027 loss of Copilot coverage in legacy Teams policies and the licensing and billing requirements for replacement policies. Its commands are supported by the cited configuration guide, but the PowerShell references disagree about accepted application values and still mark the new locations as preview; these differences should be disclosed.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
-      "type": "behaviour",
-      "claim": "Copilot and AI app retention has separate policy locations from Teams chats.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
-      "quote": "Retention policies for Microsoft 365 Copilot and Microsoft 365 Copilot Chat are now separate from Teams chats, and newly created retention policies support the following locations:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "Roadmap item 520388 is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -53,18 +36,18 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is March CY2026.",
@@ -75,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -86,43 +69,76 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists GCC High as its cloud.",
+      "claim": "The roadmap lists GCC High.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC High\"]",
+      "quote": "\"clouds\": [ \"GCC High\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Web\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "front matter: platforms; Scope",
+      "where": "title; front matter: products",
       "type": "record",
-      "claim": "The roadmap lists Web as its platform.",
+      "claim": "The feature belongs to Microsoft Purview.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "\"products\": [ \"Microsoft Purview\" ]; Enable admins to configure retention policies for various Copilots and AI Apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "What's changing: previous combined location",
+      "where": "summary; What's changing: opening",
       "type": "behaviour",
-      "claim": "Microsoft 365 Copilot and Copilot Chat messages were previously automatically included in Teams chats and Copilot interactions.",
+      "claim": "New retention policies have separate locations for Copilot experiences, enterprise AI apps and other AI apps rather than the combined Teams location.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
-      "quote": "Previously, messages from Microsoft 365 Copilot and Microsoft 365 Copilot Chat were automatically included in the retention policy location named Teams chats and Copilot interactions because they were retained and deleted by using the same mechanisms.",
+      "quote": "Retention policies for Microsoft 365 Copilot and Microsoft 365 Copilot Chat are now separate from Teams chats, and newly created retention policies support the following locations:",
+      "severity": "minor",
+      "fix": "Add after the locations list: 'The roadmap lists General Availability and the retention guidance describes these locations as available, but the Set-AppRetentionCompliancePolicy reference still marks Microsoft Copilot experiences, Enterprise AI apps and Other AI apps as preview.' Cite https://learn.microsoft.com/powershell/module/exchange/set-appretentioncompliancepolicy."
+    },
+    {
+      "n": 9,
+      "where": "What's changing: previous behaviour",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Copilot and Microsoft 365 Copilot Chat messages were previously automatically included in Teams chats and Copilot interactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
+      "quote": "Previously, messages from Microsoft 365 Copilot and Microsoft 365 Copilot Chat were automatically included in the retention policy location named Teams chats and Copilot interactions",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing: Microsoft Copilot experiences; Scope: Apps",
+      "n": 10,
+      "where": "What's changing: Microsoft Copilot experiences",
       "type": "applicability",
-      "claim": "Microsoft Copilot experiences includes Microsoft 365 Copilot, Security Copilot, Copilot in Fabric and Copilot Studio.",
+      "claim": "Microsoft Copilot experiences includes Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
+      "quote": "Microsoft Copilot experiences - Microsoft 365 Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: Microsoft Copilot experiences",
+      "type": "applicability",
+      "claim": "Microsoft Copilot experiences includes Security Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-retention-policies",
       "quote": "Microsoft Copilot experiences: For built-in and custom Copilot experiences, all user prompts responses. Includes Microsoft 365 Copilot, Security Copilot, Copilot in Fabric, Copilot Studio.",
@@ -130,32 +146,65 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing: Enterprise AI apps",
+      "n": 12,
+      "where": "What's changing: Microsoft Copilot experiences",
       "type": "applicability",
-      "claim": "Enterprise AI apps includes Entra-registered AI apps, ChatGPT Enterprise and Microsoft Foundry.",
+      "claim": "Microsoft Copilot experiences includes Copilot in Fabric.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-retention-policies",
-      "quote": "Enterprise AI apps: For non-Copilot Enterprise AI apps onboarded or connected to your org using methods like Entra registration or data connectors, all user prompts and responses. Includes Entra-registered AI apps, ChatGPT Enterprise, Microsoft Foundry.",
+      "quote": "Includes Microsoft 365 Copilot, Security Copilot, Copilot in Fabric, Copilot Studio.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 13,
+      "where": "What's changing: Microsoft Copilot experiences",
+      "type": "applicability",
+      "claim": "Microsoft Copilot experiences includes Copilot Studio.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "Includes Microsoft 365 Copilot, Security Copilot, Copilot in Fabric, Copilot Studio.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: Enterprise AI apps",
+      "type": "applicability",
+      "claim": "Enterprise AI apps includes Entra-registered AI apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "Includes Entra-registered AI apps, ChatGPT Enterprise, Microsoft Foundry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: Enterprise AI apps",
+      "type": "applicability",
+      "claim": "Enterprise AI apps includes ChatGPT Enterprise.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "Includes Entra-registered AI apps, ChatGPT Enterprise, Microsoft Foundry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: Enterprise AI apps",
+      "type": "applicability",
+      "claim": "Enterprise AI apps includes Microsoft Foundry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "Includes Entra-registered AI apps, ChatGPT Enterprise, Microsoft Foundry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "What's changing: Other AI apps",
       "type": "applicability",
-      "claim": "The retention overview lists ChatGPT, Google Gemini, consumer Microsoft Copilot and DeepSeek under Other AI apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
-      "quote": "Other AI apps\n- ChatGPT\n- Google Gemini\n- Microsoft Copilot (consumer version)\n- DeepSeek",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing: differing lists; Open questions",
-      "type": "behaviour",
-      "claim": "The policy creation page lists Microsoft Bing instead of consumer Microsoft Copilot.",
+      "claim": "Other AI apps includes ChatGPT.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-retention-policies",
       "quote": "Other AI Apps: For other supported AI apps, all user prompts and responses. includes ChatGPT, Google Gemini, Microsoft Bing, DeepSeek.",
@@ -163,10 +212,54 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 18,
+      "where": "What's changing: Other AI apps",
+      "type": "applicability",
+      "claim": "Other AI apps includes Google Gemini.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "includes ChatGPT, Google Gemini, Microsoft Bing, DeepSeek.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: Other AI apps",
+      "type": "applicability",
+      "claim": "Other AI apps includes DeepSeek.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "includes ChatGPT, Google Gemini, Microsoft Bing, DeepSeek.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: Other AI apps",
+      "type": "applicability",
+      "claim": "The Copilot retention article lists consumer Microsoft Copilot in Other AI apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
+      "quote": "Other AI apps - ChatGPT - Google Gemini - Microsoft Copilot (consumer version) - DeepSeek",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing: Other AI apps; Open questions",
+      "type": "behaviour",
+      "claim": "The policy creation page instead lists Microsoft Bing, so the two cited lists differ.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "Other AI Apps: For other supported AI apps, all user prompts and responses. includes ChatGPT, Google Gemini, Microsoft Bing, DeepSeek.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "What's changing: policy content",
       "type": "behaviour",
-      "claim": "Retention policies cover user prompts and responses.",
+      "claim": "The policies retain or delete user prompts and responses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
       "quote": "Retention policies for AI apps include user prompts and responses for Microsoft 365 Copilot and Copilot Studio",
@@ -174,21 +267,21 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Scope: Apps",
+      "n": 23,
+      "where": "What's changing: capture; Scope",
       "type": "behaviour",
-      "claim": "Microsoft 365 Copilot and Copilot Studio do not require the additional collection policy setup.",
+      "claim": "Microsoft 365 Copilot and Copilot Studio do not require the additional collection-policy setup to retain their prompts and responses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-retention-policies",
-      "quote": "To retain prompts and responses for AI apps other than Microsoft 365 Copilot and Copilot Studio, you must first have a collection policy for these AI apps, and that policy includes the setting to capture content.",
+      "quote": "To retain prompts and responses for AI apps other than Microsoft 365 Copilot and Copilot Studio, you must first have a collection policy for these AI apps",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Cost and licensing; Scope; Governance guidance: At rollout",
+      "n": 24,
+      "where": "What's changing: capture; Cost and licensing; Scope",
       "type": "applicability",
-      "claim": "Other Copilots and AI apps require a collection policy that captures content before their prompts and responses can be retained.",
+      "claim": "Other Copilots and AI apps require a collection policy with content capture enabled before their prompts and responses can be retained.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-retention-policies",
       "quote": "To retain prompts and responses for AI apps other than Microsoft 365 Copilot and Copilot Studio, you must first have a collection policy for these AI apps, and that policy includes the setting to capture content.",
@@ -196,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 25,
+      "where": "What's changing: storage; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "AI message data is copied into a hidden folder in the user's Exchange Online mailbox.",
+      "claim": "Interaction data is copied into a hidden folder in the AI app user's Exchange Online mailbox.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
       "quote": "Behind the scenes, Exchange mailboxes are used to store data copied from these messages. Data from generative AI messages is stored in a hidden folder in the mailbox of the user who runs the AI app.",
@@ -207,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 26,
+      "where": "What's changing: eDiscovery; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Messages in the hidden mailbox folders remain searchable with eDiscovery until permanently deleted.",
+      "claim": "The mailbox data remains searchable with eDiscovery until permanent deletion.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
       "quote": "Messages stored in mailboxes, including the hidden folders, are searchable by eDiscovery tools. Until messages are permanently deleted from the SubstrateHolds folder, they remain searchable by eDiscovery tools.",
@@ -218,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "summary; What's changing; Why it matters; controls[1].note; rationale: risk",
+      "n": 27,
+      "where": "summary; What's changing; controls[1].note; rationale: risk",
       "type": "date",
-      "claim": "Beginning 15 January 2027, Purview treats legacy Teams chats and Copilot interactions policies as Teams-only.",
+      "claim": "Beginning 15 January 2027, Purview will treat legacy Teams chats and Copilot interactions policies as Teams-only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-retention-policies",
       "quote": "Beginning 15th January, 2027, Microsoft Purview will treat 'Teams chats and Copilot interactions\" policy as Teams-only policies.",
@@ -229,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "summary; What's changing; Why it matters; rationale: risk",
-      "type": "applicability",
-      "claim": "After that transition, the legacy policies no longer retain or delete Microsoft 365 Copilot interactions.",
+      "n": 28,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Legacy Teams policies will then no longer retain or delete Microsoft 365 Copilot interactions, requiring a Copilot policy for that coverage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-retention-policies",
       "quote": "Microsoft 365 Copilot interactions will no longer be retained or deleted through these legacy Teams policies.",
@@ -240,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 29,
       "where": "What's changing; Why it matters; rationale: risk",
-      "type": "applicability",
-      "claim": "The loss of legacy policy coverage applies to previously retained and new Copilot interactions.",
+      "type": "behaviour",
+      "claim": "The loss of legacy policy coverage affects previously retained and new Copilot interactions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-retention-policies",
       "quote": "This change applies to both previously retained Copilot interactions and new Copilot interactions.",
@@ -251,65 +344,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 30,
       "where": "front matter: defaultState; Why it matters",
       "type": "default",
-      "claim": "The new retention control is admin-opt-in: an administrator must configure a policy for the new Copilot location.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/create-retention-policies",
-      "quote": "Create a new retention policy explicitly configured for Copilot by selecting \"Microsoft Copilot Experiences\" location to maintain the required retention coverage for Copilot interactions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Why it matters: different retention periods",
-      "type": "behaviour",
-      "claim": "Separate locations let compliance teams configure different retention periods for the AI categories.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/create-retention-policies",
-      "quote": "You can create a retention policy that just retains content without deleting, retains and then deletes after a specified period of time, or just deletes content after a specified period of time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Why it matters; Governance guidance: After rollout; rationale: impact",
-      "type": "behaviour",
-      "claim": "Visible AI app messages do not accurately reflect compliance retention or permanent deletion.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
-      "quote": "Messages visible in your AI apps are not an accurate reflection of whether they are retained or permanently deleted for compliance requirements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "When a departing user's account is deleted, retained AI messages are stored in an inactive mailbox and remain available to eDiscovery.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
-      "quote": "their Copilot and other AI app messages that are subject to retention are stored in an inactive mailbox. The messages remain subject to any retention policy that was placed on the user before their mailbox was made inactive, and the contents are available to an eDiscovery search.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "Administrative units are not supported for this policy; authors should keep Full directory.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/create-retention-policies",
-      "quote": "For the Assign admin units page, keep the default of Full directory. Currently, admin units aren't supported for this policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "An Exchange timer job processes deletion of retained AI messages.",
+      "claim": "The new retention controls are admin-opt-in: administrators must configure a policy using the new locations for it to enforce retention.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
       "quote": "After a retention policy is configured for AI app interactions, a timer job from the Exchange service periodically evaluates items in the hidden mailbox folder where these messages are stored.",
@@ -317,10 +355,87 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 31,
+      "where": "Why it matters: separate periods",
+      "type": "behaviour",
+      "claim": "The separate locations allow compliance teams to configure different retention periods for Copilot, enterprise AI apps and other AI apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "On the Choose locations to apply the policy page, select one or more locations: ... For Decide if you want to retain content, delete it, or both page, specify the configuration options for retaining and deleting content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters: user visibility; rationale: impact",
+      "type": "behaviour",
+      "claim": "Microsoft says visible AI app messages do not accurately reflect compliance retention or deletion and recommends verification with eDiscovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
+      "quote": "Messages visible in your AI apps are not an accurate reflection of whether they are retained or permanently deleted for compliance requirements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "When a departing user's account is deleted, retained AI messages are stored in an inactive mailbox and remain searchable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
+      "quote": "If a user leaves your organization and their Microsoft 365 account is deleted, their Copilot and other AI app messages that are subject to retention are stored in an inactive mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls; Open questions",
+      "type": "applicability",
+      "claim": "Administrative units are not supported for this policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "For the Assign admin units page, keep the default of Full directory. Currently, admin units aren't supported for this policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity",
+      "type": "admin-path",
+      "claim": "The creation guidance says to keep Full directory on Assign admin units.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "For the Assign admin units page, keep the default of Full directory.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "An admin-unit-restricted role group cannot use administrative units to scope this policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "Currently, admin units aren't supported for this policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Microsoft's one-day delete example can take 16 days before the message no longer appears in eDiscovery.",
+      "claim": "Deletion is performed through an Exchange timer job.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
+      "quote": "Messages remain in the SubstrateHolds folder for at least 1 day, and then if they're eligible for deletion, the timer job permanently deletes them the next time it runs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Microsoft's example says a delete-after-one-day setting can take 16 days to remove a message from eDiscovery results.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
       "quote": "a delete action after 1 day could take 16 days before the message is permanently deleted so that it's no longer returned in eDiscovery searches.",
@@ -328,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 39,
       "where": "Risk assessment: Autonomy & actions",
       "type": "applicability",
-      "claim": "Another retention policy for the same location, Litigation Hold, delay hold or mailbox eDiscovery hold suspends permanent deletion.",
+      "claim": "Another retention policy for the same location, Litigation Hold, delay hold or an eDiscovery hold suspends permanent deletion.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
       "quote": "permanent deletion from the SubstrateHolds folder is always suspended if the mailbox is affected by another retention policy for the same location, Litigation Hold, delay hold, or if an eDiscovery hold is applied to the mailbox",
@@ -339,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 40,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Legacy policy Get output can still show MicrosoftTeams although processing covers Teams interactions only.",
+      "claim": "Get output for legacy policies still shows MicrosoftTeams even though processing covers only Teams interactions after the change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-retention-policies",
       "quote": "doing a Get command on 'Teams chats and Copilot interactions' policies from cmdlet will still show the policy covering teams+copilot i.e. MicrosoftTeams and NOT TeamsChatUserInteractions but while processing; they will ONLY cover Teams Interactions.",
@@ -350,10 +465,43 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "licensing.notes; controls[0].note; Cost and licensing; Scope; rationale: cost",
+      "n": 41,
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Pay-as-you-go setup is required to create retention policies using any of the three new AI locations.",
+      "claim": "The getting-started page directs readers to the Microsoft Purview service description for feature-level licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/get-started-with-data-lifecycle-management",
+      "quote": "see the Microsoft Purview Data Lifecycle Management & Records Management section for feature-level licensing requirements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Copilot interaction retention user rights are provided by the three Microsoft 365 Copilot licence combinations listed in the briefing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E3/E5 + Microsoft 365 Copilot; Microsoft 365 E3 + Microsoft Purview Suite + Microsoft 365 Copilot; Microsoft 365 E3 + Microsoft E5 Information Protection and Governance + Microsoft 365 Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: adaptive scope licences",
+      "type": "licensing",
+      "claim": "Adaptive Copilot retention scopes require one of the three higher-tier licence combinations listed in the briefing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5 + Microsoft 365 Copilot; Microsoft 365 E3 + Microsoft Purview Suite + Microsoft 365 Copilot; Microsoft 365 E3 + Microsoft 365 E5 Information Protection and Governance + Microsoft 365 Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; controls[0].note; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Pay-as-you-go billing must be set up to create policies with any of the three Copilot and AI locations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/get-started-with-data-lifecycle-management",
       "quote": "You must set up pay-as-you-go billing to create retention policies that include the locations Microsoft Copilot experiences, Enterprise AI apps, and Other AI apps.",
@@ -361,32 +509,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "front matter: licensing.model and notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Consumption billing alone describes entitlement to these retention policies; no user licence requirement is stated.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "If the retention policy applies to Microsoft Copilot interactions, the following licenses provide user rights:\n- Microsoft 365 E3/E5 + Microsoft 365 Copilot",
-      "severity": "blocker",
-      "fix": "Set licensing.model to mixed. Add to licensing.notes and Cost and licensing: 'For Microsoft Copilot interaction retention, the service description lists Microsoft 365 E3/E5 + Microsoft 365 Copilot, Microsoft 365 E3 + Microsoft Purview Suite + Microsoft 365 Copilot, or Microsoft 365 E3 + Microsoft E5 Information Protection and Governance + Microsoft 365 Copilot. Adaptive scopes for Microsoft 365 Copilot interaction retention require Microsoft 365 E5 + Microsoft 365 Copilot, Microsoft 365 E3 + Microsoft Purview Suite + Microsoft 365 Copilot, or Microsoft 365 E3 + Microsoft 365 E5 Information Protection and Governance + Microsoft 365 Copilot.' Keep the separately documented pay-as-you-go requirement and no-charge statement. Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description."
-    },
-    {
-      "n": 32,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The getting-started page refers readers to the Purview service description for feature-level licensing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/get-started-with-data-lifecycle-management",
-      "quote": "For the features listed on this page, see the Microsoft Purview Data Lifecycle Management & Records Management section for feature-level licensing requirements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
       "type": "cost",
-      "claim": "Microsoft 365 Copilot interactions incur no retention interaction charge.",
+      "claim": "Microsoft 365 Copilot interactions are not charged.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/get-started-with-data-lifecycle-management",
       "quote": "There's no charge for Microsoft 365 Copilot interactions.",
@@ -394,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "front matter: cost; licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "n": 46,
+      "where": "front matter: licensing.notes; Why it matters; Cost and licensing: Meter; rationale: cost",
       "type": "cost",
-      "claim": "The Data Lifecycle Management meter counts non-Microsoft 365 Copilot or AI app interactions under a retention policy.",
+      "claim": "The Data Lifecycle Management meter counts non-Microsoft 365 Copilot or AI app interactions under retention policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "Data Lifecycle Management | Retention policies for AI interactions | Number of non-Microsoft 365 Copilot or AI App interactions (prompts and responses) under a retention policy",
@@ -405,21 +531,21 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
       "type": "cost",
-      "claim": "Each non-Microsoft 365 generative AI prompt and response counts as a separate interaction.",
+      "claim": "Each non-Microsoft 365 generative AI prompt and response counts as a separate metered interaction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
-      "quote": "Each non-Microsoft 365 generative AI prompt and response count as a separate interaction and is retained and deleted according to the retention policy settings you configure in Microsoft Purview.",
+      "quote": "Each non-Microsoft 365 generative AI prompt and response count as a separate interaction",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "licensing.notes; Cost and licensing: Meter; Scope: Prerequisite; rationale: cost",
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; Scope; rationale: cost",
       "type": "cost",
-      "claim": "Azure-based pay-as-you-go billing requires associating the tenant with an active Azure subscription.",
+      "claim": "Pay-as-you-go billing is Azure-based and requires an active Azure subscription associated with the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "The billing mechanisms are Azure based, so you must associate your Microsoft 365 tenant with an active Azure subscription.",
@@ -427,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 49,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "An Azure bill is generated monthly for pay-as-you-go usage.",
+      "claim": "An Azure bill is generated monthly for pay-as-you-go charges.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "An Azure bill is generated at the end of the month for the total number of pay-as-you-go charges across all Microsoft solutions.",
@@ -438,18 +564,18 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Cost and licensing: Meter; Open questions: price",
+      "n": 50,
+      "where": "Cost and licensing: Meter; Open questions: interaction price",
       "type": "absence",
-      "claim": "The Learn billing models page gives the interaction unit but no price per interaction.",
+      "claim": "The Learn billing models page gives the DLM unit of measure but no price per interaction.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Purview Data Lifecycle Management AI interaction retention price per interaction licensing Copilot experiences; site:azure.microsoft.com/pricing/details/purview retention interactions. Read purview-billing-models: units and pricing links, no interaction price.",
+      "quote": "Searched: Purview billing models Data Lifecycle Management price per interaction prompts responses. Opened purview-billing-models in full: DLM units are listed; pricing is linked to Azure, with no per-interaction price on this Learn page.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 51,
       "where": "Cost and licensing: Spend visibility",
       "type": "behaviour",
       "claim": "Usage center is in preview.",
@@ -460,7 +586,7 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 52,
       "where": "Cost and licensing: Spend visibility",
       "type": "behaviour",
       "claim": "Usage center shows pay-as-you-go usage by feature.",
@@ -471,29 +597,29 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Cost and licensing: Spend visibility",
+      "n": 53,
+      "where": "Cost and licensing: Spend visibility; Governance controls",
       "type": "behaviour",
-      "claim": "Usage center lets an administrator toggle Data lifecycle management between paused and active states.",
+      "claim": "Usage center lets administrators toggle Data lifecycle management between paused and active.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-usage",
-      "quote": "The pay-as-you-go usage page also lets you toggle the features listed between paused and active states.\nData lifecycle management | Yes | Yes",
+      "quote": "The pay-as-you-go usage page also lets you toggle the features listed between paused and active states. ... Data lifecycle management | Yes | Yes",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 54,
       "where": "Cost and licensing: Spend visibility; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Learn does not describe what pausing Data lifecycle management does to already-running AI retention policies.",
+      "claim": "Learn does not describe what pausing DLM does to existing AI retention policies.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview Data lifecycle management pause usage center existing retention policies AI interactions effect; Data lifecycle management paused; Purview Usage center pause Data lifecycle management billing retention effect policies. Read purview-billing-usage and purview-billing-models.",
+      "quote": "Searched: Purview Usage center pause Data lifecycle management existing retention policies effects paused. Opened purview-billing-usage, purview-billing-models, create-retention-policies and retention-policies-copilot; none describes that effect.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 55,
       "where": "Scope: Who is covered",
       "type": "default",
       "claim": "A new static policy selects all users by default.",
@@ -504,10 +630,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 56,
       "where": "Scope: Who is covered; Risk assessment: Data exposure",
       "type": "admin-path",
-      "claim": "Choose and Exclude let administrators narrow the selected users on the locations page.",
+      "claim": "Choose and Exclude narrow the users covered by the selected location.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-retention-policies",
       "quote": "By default, all teams and all users are selected, but you can refine this by selecting the Choose and Exclude options.",
@@ -515,32 +641,54 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 57,
       "where": "Scope: Who is covered",
       "type": "behaviour",
-      "claim": "Adaptive policy scopes are supported.",
+      "claim": "Adaptive scopes are supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-retention-policies",
-      "quote": "For the Choose the type of retention policy to create page, select Adaptive or Static, depending on the choice you made from the Before you begin instructions.",
+      "quote": "For the Choose the type of retention policy to create page, select Adaptive or Static",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 58,
       "where": "Scope: Apps",
-      "type": "applicability",
-      "claim": "Learn restricts Other AI apps retention to Edge for ChatGPT, consumer Copilot, Google Gemini and DeepSeek.",
+      "type": "availability",
+      "claim": "The Other AI apps guidance restricts browser retention support to Edge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-other-apps",
-      "quote": "Support restricted to the Edge browser, for ChatGPT, Microsoft Chat (consumer version), Google Gemini, and DeepSeek.\nUse network data security to retain prompts and responses at the network layer.",
-      "severity": "minor",
-      "fix": "Replace the Scope sentence with: 'The Other AI apps guidance restricts browser support to Edge and names ChatGPT, Microsoft Chat (consumer version), Google Gemini and DeepSeek; it also describes retaining prompts and responses at the network layer through network data security.' Cite https://learn.microsoft.com/purview/ai-other-apps. Keep the separate observation that retention-policies-copilot lists Microsoft Copilot (consumer version)."
+      "quote": "Retention is supported only for the Edge browser, and for ChatGPT, Microsoft Chat (consumer version), Google Gemini, and DeepSeek.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 47,
-      "where": "Scope: Roles; Governance guidance: Before rollout; Governance controls",
+      "n": 59,
+      "where": "Scope: Apps",
+      "type": "availability",
+      "claim": "The Other AI apps guidance names ChatGPT, Microsoft Chat (consumer version), Google Gemini and DeepSeek for retention.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-other-apps",
+      "quote": "Support restricted to the Edge browser, for ChatGPT, Microsoft Chat (consumer version), Google Gemini, and DeepSeek.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Apps",
+      "type": "behaviour",
+      "claim": "The Other AI apps guidance describes retaining prompts and responses at the network layer using network data security.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-other-apps",
+      "quote": "Use network data security to retain prompts and responses at the network layer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Scope: Roles; Governance controls",
       "type": "role",
-      "claim": "Microsoft recommends Compliance Administrator or a custom role group with Retention Management for retention policy authors.",
+      "claim": "Microsoft recommends Compliance Administrator or a custom role group with Retention Management for creating and managing retention policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/get-started-with-data-lifecycle-management",
       "quote": "we recommend that you add users to the Compliance Administrator admin role group. Alternatively to using this default role, you can create a new role group and add the Retention Management role to this group.",
@@ -548,131 +696,98 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Governance controls: Usage center permissions",
+      "n": 62,
+      "where": "Governance controls: Usage center roles",
       "type": "role",
-      "claim": "Access to Usage center requires Global Reader, Security Reader or Global Admin.",
+      "claim": "Viewing Usage center requires Global Reader, Security Reader or Global Admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-usage",
-      "quote": "To access the Usage center > Pay-as-you-go and Usage center > Premium usage pages, the account you use must have one of the following roles:\n- Global Reader\n- Security Reader\n- Global Admin",
+      "quote": "To access the Usage center > Pay-as-you-go and Usage center > Premium usage pages, the account you use must have one of the following roles: Global Reader; Security Reader; Global Admin",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Governance controls: newer-location cmdlets",
-      "type": "command",
-      "claim": "New-AppRetentionCompliancePolicy and Set-AppRetentionCompliancePolicy are documented for the new Copilot and AI app locations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention-cmdlets",
-      "quote": "New-AppRetentionCompliancePolicy\nSet-AppRetentionCompliancePolicy | View, create, delete, configure retention policies | Teams private channel messages Viva Engage user messages Viva Engage community messages Teams chats Teams call logs Microsoft Copilot experiences Enterprise AI apps Other AI apps",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Governance controls: overlapping policies",
-      "type": "applicability",
-      "claim": "The principles of retention determine the outcome when several retention policies apply.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "The outcome isn't which single retention policy or single retention label wins, but how long an item is retained (if applicable) and when an item is deleted (if applicable). These two actions are calculated independently from each other, from all the retention settings applied to an item.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[0].ui; Governance controls: first table row",
+      "n": 63,
+      "where": "controls[0].ui; Governance controls: table",
       "type": "admin-path",
-      "claim": "The printed Purview portal path reaches Microsoft Copilot experiences in the static retention policy wizard.",
+      "claim": "The Purview portal route through Solutions, Data Lifecycle Management, Policies, Retention policies, New retention policy, Static and Choose locations reaches Microsoft Copilot experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-retention-policies",
-      "quote": "Solutions > Data Lifecycle Management > Policies > Retention policies.\nSelect New retention policy\nFor the Choose the type of retention policy to create page, select Adaptive or Static\nIf you chose Static: On the Choose locations to apply the policy page\nMicrosoft Copilot experiences",
+      "quote": "Solutions > Data Lifecycle Management > Policies > Retention policies. ... For the Assign admin units page, keep the default of Full directory. ... If you chose Static: On the Choose locations to apply the policy page, select one or more locations:",
       "severity": "minor",
-      "fix": "Use 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Microsoft Copilot experiences > Decide if you want to retain content, delete it, or both'. The present path is in the right wizard but omits its default admin-unit page and type-page heading and stops before the retention-action page. Update both front matter and rendered row."
+      "fix": "Use the fuller path 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Microsoft Copilot experiences > Decide if you want to retain content, delete it, or both'. The printed route reaches the correct location but omits the default admin-units page and stops before the retention-action page."
     },
     {
-      "n": 52,
-      "where": "controls[0].api; controls[0].note; Governance controls: first table row",
+      "n": 64,
+      "where": "controls[0].api; controls[0].note; Governance controls: table",
       "type": "command",
       "claim": "Set-AppRetentionCompliancePolicy -Identity \"<policy name>\" -Applications \"User:M365Copilot\" adds Microsoft 365 Copilot interactions to an existing newer-location policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-retention-policies",
-      "quote": "To add Microsoft 365 Copilot interactions to an existing retention policy for newer locations, such as Teams private channel messages and Viva Engage:\nSet-AppRetentionCompliancePolicy -Identity “<policy name>” -Applications \"User:M365Copilot\"",
-      "severity": null,
-      "fix": null
+      "quote": "To add Microsoft 365 Copilot interactions to an existing retention policy for newer locations ... Set-AppRetentionCompliancePolicy -Identity “<policy name>” -Applications \"User:M365Copilot\"",
+      "severity": "minor",
+      "fix": "Keep the call supported by the cited guide, and append to controls[0].note: 'The configuration guide gives User:M365Copilot alone; the Set-AppRetentionCompliancePolicy reference instead requires all of User:M365Copilot,CopilotForSecurity,CopilotinFabricPowerBI,CopilotStudio,CopilotinBusinessApplicationplatformsSales,SQLCopilot together. Microsoft documents conflicting parameter guidance.' Cite https://learn.microsoft.com/powershell/module/exchange/set-appretentioncompliancepolicy. Do not silently substitute the broader value."
     },
     {
-      "n": 53,
-      "where": "controls[1].ui; Governance controls: second table row",
+      "n": 65,
+      "where": "controls[1].ui; Governance controls: table",
       "type": "absence",
-      "claim": "Microsoft does not document a portal operation to convert the legacy combined policy to Teams-only.",
+      "claim": "Microsoft has not documented a UI operation to convert a legacy combined Teams/Copilot policy to Teams chats only.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview separate existing Teams chats Copilot interactions policy Teams only portal UI. Read create-retention-policies, retention-policies-copilot and retention-cmdlets. The legacy separation instructions document PowerShell conversion, not a portal conversion.",
+      "quote": "Searched: Purview legacy Teams chats Copilot interactions separate Teams only policy portal UI User:TeamsChatUserInteractions. Opened create-retention-policies and retention-cmdlets; separation is documented through PowerShell, not a UI conversion.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[1].api; Governance guidance: At rollout; Governance controls: second table row",
+      "n": 66,
+      "where": "controls[1].api; Governance guidance: At rollout; Governance controls: table",
       "type": "command",
-      "claim": "Set-RetentionCompliancePolicy -Identity \"<policy name>\" -Applications \"User:TeamsChatUserInteractions\" makes an existing older-location policy Teams-chat-only.",
+      "claim": "Set-RetentionCompliancePolicy -Identity \"<policy name>\" -Applications \"User:TeamsChatUserInteractions\" makes the legacy policy Teams chats only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-retention-policies",
-      "quote": "To make your existing retention policy for the older locations a Teams chat only policy:\nSet-RetentionCompliancePolicy -Identity \"<policy name>\" -Applications \"User:TeamsChatUserInteractions\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Governance guidance versus controls table",
-      "type": "consistency",
-      "claim": "The checklist instructs administrators to configure or check controls that have no corresponding table row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Set up Purview pay-as-you-go billing ... Assign policy authors ... Create collection policies ... Verify retention with an eDiscovery search ... Check Data lifecycle management usage ... Table rows: Copilot retention policy; legacy Teams-only conversion.",
+      "quote": "To make your existing retention policy for the older locations a Teams chat only policy: Set-RetentionCompliancePolicy -Identity \"<policy name>\" -Applications \"User:TeamsChatUserInteractions\"",
       "severity": "minor",
-      "fix": "The billing setup, role assignment, collection-policy creation, eDiscovery verification and Usage center checks have no controls-table row. Remove those checklist instructions or recast them as planning advice without directing configuration or checks of those controls; do not add unverified rows."
+      "fix": "Keep the call supported by the configuration guide, and append to controls[1].note: 'The configuration guide documents User:TeamsChatUserInteractions, but the Set-RetentionCompliancePolicy reference lists only Microsoft 365 Group targets for -Applications; the two pages disagree.' Cite https://learn.microsoft.com/powershell/module/exchange/set-retentioncompliancepolicy."
     },
     {
-      "n": 56,
-      "where": "Governance controls: 'can pause Data lifecycle management billing'",
-      "type": "cost",
-      "claim": "The Usage center can pause Data lifecycle management billing.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Purview pause billing Data lifecycle management; Purview Usage center pause Data lifecycle management billing retention effect policies. Read purview-billing-usage and purview-billing-models. They document paused/active feature states, not the resulting billing treatment.",
-      "severity": "blocker",
-      "fix": "Replace 'The Usage center can pause Data lifecycle management billing but Learn does not describe its effect on retention' with 'The Usage center can toggle the Data lifecycle management feature between paused and active states, but Learn does not describe its effect on retention.' This is what https://learn.microsoft.com/purview/purview-billing-usage states."
-    },
-    {
-      "n": 57,
-      "where": "Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "Usage center > Pay-as-you-go is the Purview portal page for viewing pay-as-you-go usage.",
+      "n": 67,
+      "where": "Governance controls: newer-location cmdlets",
+      "type": "command",
+      "claim": "The retention cmdlets page lists New-AppRetentionCompliancePolicy and Set-AppRetentionCompliancePolicy for Enterprise AI apps and Other AI apps.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
-      "quote": "The Usage center in the Microsoft Purview portal helps you understand and manage your usage for both billing models.\nTo access the Usage center > Pay-as-you-go and Usage center > Premium usage pages",
+      "source": "https://learn.microsoft.com/purview/retention-cmdlets",
+      "quote": "Get-AppRetentionCompliancePolicy New-AppRetentionCompliancePolicy Remove-AppRetentionCompliancePolicy Set-AppRetentionCompliancePolicy | View, create, delete, configure retention policies | ... Microsoft Copilot experiences Enterprise AI apps Other AI apps",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Governance guidance: After rollout",
+      "n": 68,
+      "where": "Governance controls: overlapping policies",
       "type": "applicability",
-      "claim": "An eDiscovery search of a user's mailbox can retrieve Copilot activity for retention verification.",
+      "claim": "The principles of retention determine the outcome when several policies apply to the same AI interactions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-other-apps",
-      "quote": "select and retrieve this data from the source mailbox by selecting from the query builder Add condition > Type > Contains any of > Edit > Copilot activity. This query condition includes all Copilot and other AI application activity.",
+      "quote": "As with all retention policies and holds, if more than one policy for the same location applies to a user, the principles of retention resolve any conflicts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, combining per-user entitlement with pay-as-you-go for non-Microsoft 365 AI interactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "The pay-as-you-go billing model builds on the per-user licensing model. The two are complementary, not mutually exclusive.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-28T21:44:33.469Z",
+    "at": "2026-11-29T02:17:34.134Z",
     "summary": {
-      "links": 9,
+      "links": 10,
       "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
@@ -722,6 +837,11 @@
         "status": 200
       },
       {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
         "url": "https://learn.microsoft.com/purview/retention#the-principles-of-retention-or-what-takes-precedence",
         "ok": true,
         "status": 200
@@ -740,6 +860,7 @@
           "Policies",
           "Retention policies",
           "New retention policy",
+          "Choose the type of retention policy to create",
           "Static",
           "Choose locations to apply the policy",
           "Microsoft Copilot experiences"
@@ -767,5 +888,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-11-28",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

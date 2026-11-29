@@ -50,26 +50,30 @@ controls:
     note: "Not documented on Microsoft Learn at the time of writing (November 2026). Each user chooses to zoom; database designers can set a database's default zoom level."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-11-28"
+updated: "2026-11-29"
 roadmapModified: "2026-09-14T23:03:47"
 changes:
   - date: "2026-11-28"
     note: "New briefing: zoom for continuous and pop-up forms in Access desktop, with the roadmap and Access Blog zoom ranges compared and the VBA mouse-coordinate fix noted."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected: replaced the claim that zoom changes nothing about data, identity or spend with what the sources describe, and removed the default zoom level checklist step, which had no control row."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 56 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
-  date: "2026-11-28"
-  version: 1
+  date: "2026-11-29"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 56
-  confirmed: 52
-  unconfirmed: 3
-  contradicted: 1
-  attempts: 1
-  hash: "72bbfd60f706de5962cbc0b4825e177d"
+  confirmed: 55
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 2
+  hash: "3a490e072820b5e37a150701dafcf35f"
 ---
 
 ## What's changing
@@ -84,7 +88,7 @@ The roadmap item's status is Launched, with a preview date of July CY2026 and a 
 
 ## Why it matters
 
-For most tenants this is a usability change, and a helpful one for people who need larger text on dense forms. It changes nothing about data, identity or spend. The sources describe zoom as something each user applies, from the ribbon, the status bar slider, the mouse wheel or the keyboard.
+For most tenants this is a usability change, and a helpful one for people who need larger text on dense forms. The sources describe display changes and mention no new data access or identity behaviour; no price or meter specific to zoom in forms is published. The sources describe zoom as something each user applies, from the ribbon, the status bar slider, the mouse wheel or the keyboard.
 
 The part worth a service owner's attention is custom Access applications. Microsoft's fix list for Access Version 2607 (Build 16.0.20228.20110) records that, on a zoomed form, the X and Y coordinates passed to VBA mouse event handlers such as MouseDown and MouseMove were wrong while a mouse button was held, which broke drag-and-drop built in VBA. Databases that position things from mouse coordinates are the ones to test at zoom levels other than 100%, on the build your users run.
 
@@ -124,7 +128,6 @@ The part worth a service owner's attention is custom Access applications. Micros
 
 ### Before rollout
 - Identify Access databases whose forms use VBA mouse event handlers such as MouseDown and MouseMove, and ask their owners to test them at zoom levels other than 100%.
-- Confirm with database owners whether any database sets a default zoom level, so that support staff know why a form might open larger or smaller than expected.
 
 ### At rollout
 - Tell Access users how to zoom pop-up forms with Ctrl+mouse wheel, Ctrl+Alt+Plus or Ctrl+Alt+Minus, and how to return to 100% with Ctrl+Alt+0.
@@ -161,12 +164,8 @@ cost: Low. Access comes with Microsoft 365 Apps, which needs an assigned licence
 impact: Low. Only Access desktop users who open continuous or pop-up forms and choose to zoom notice it, plus the owners of Access databases whose VBA code reacts to the mouse.
 -->
 
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: The change affects nothing about data. | Found: Searched: '"Access" "zoom" "data" "permissions"'. Opened the Access zoom blog, Access 2607 fix list and About Microsoft 365 Apps. They describe display changes, but none states the unconditional claim that zoom changes nothing about data. | Fix: Replace 'It changes nothing about data, identity or spend.' with 'The sources describe display changes and mention no new data access or identity behaviour; no price or meter specific to zoom in forms is published.'
-- [unsupported, major] Why it matters / behaviour: The change affects nothing about identity. | Found: Searched: '"Access" "zoom" "data" "permissions"'; '"Access" "zoom" "administrator" "forms"'. Opened the Access zoom blog and About Microsoft 365 Apps; neither states that zoom changes nothing about identity. | Fix: Replace 'It changes nothing about data, identity or spend.' with 'The sources describe display changes and mention no new data access or identity behaviour; no price or meter specific to zoom in forms is published.'
-- [unsupported, blocker] Why it matters / cost: The change affects nothing about spend. | Found: Searched: 'Access continuous popup forms zoom licensing price meter additional licence'; '"Access" "zoom" "meter" "price"'. Opened About Microsoft 365 Apps and the Access zoom blog; neither states that zoom brings no charge or changes nothing about spend. | Fix: Replace 'It changes nothing about data, identity or spend.' with 'The sources describe display changes and mention no new data access or identity behaviour; no price or meter specific to zoom in forms is published.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks readers to check database default zoom, but the controls table contains no row for that setting. | Found: Confirm with database owners whether any database sets a default zoom level [...] Administrator switch or policy for zoom in Access continuous and pop-up forms | Fix: Remove the Before rollout bullet 'Confirm with database owners whether any database sets a default zoom level, so that support staff know why a form might open larger or smaller than expected.' The database-default setting is mentioned in the notes but has no controls-table row.
+- [unsupported, blocker] Scope: Roles / role: No administrator role is involved in using the feature. | Found: Searched: Access zoom continuous popup forms administrator role permissions. Opened the zoom Access Blog and Microsoft 365 Apps licensing page; they describe user controls and entitlement but do not explicitly state that no administrator role is involved. | Fix: Replace 'no administrator role is involved in using the feature' with 'Microsoft describes zoom as something users apply with the ribbon, status bar, mouse wheel or keyboard, depending on the object' and cite https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273. Keep the existing clause about the database's default zoom level.
 -->

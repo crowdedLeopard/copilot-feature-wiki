@@ -81,15 +81,17 @@ changes:
     note: "Correction: removed unsupported read-only and policy-input statements, added the current government-cloud restriction on Security Copilot and the plugin-enable PowerShell cmdlet, and trimmed two checklist items."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -185,8 +187,8 @@ cost: Variable. Security Copilot is metered in Security Compute Units (SCUs); Mi
 impact: Low. The documented preview skill is embedded in the DLP policy page and requires the Information protection admin role, so the direct audience is DLP administrators.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Owner > Plugin settings in Microsoft Security Copilot reaches the page for preinstalled plugin availability. | Found: On the left navigation, navigate to Owner. Select Plugin settings. ... Choose to manage preinstalled plugin availability and restrict access. | Fix: Extend controls[1].ui.path and the rendered table to 'Owner > Plugin settings > preinstalled plugin > All users or Owners only'. The existing path stops on the correct page; retain the note about managing preinstalled plugin availability. Source: https://learn.microsoft.com/copilot/security/manage-plugins. | Source: https://learn.microsoft.com/copilot/security/manage-plugins
+- [supported, minor] controls[1].ui; rendered controls table / admin-path: Microsoft Security Copilot > Owner > Plugin settings reaches the page for preinstalled plugin availability. | Found: On the left navigation, navigate to Owner. Select Plugin settings. ... Choose to manage preinstalled plugin availability and restrict access. ... All users ... Owners only | Fix: Extend controls[1].ui.path and the rendered table to 'Owner > Plugin settings > preinstalled plugin > All users or Owners only'. The cited page https://learn.microsoft.com/copilot/security/manage-plugins documents these availability choices; retain the note explaining preinstalled plugin availability. | Source: https://learn.microsoft.com/copilot/security/manage-plugins
 -->

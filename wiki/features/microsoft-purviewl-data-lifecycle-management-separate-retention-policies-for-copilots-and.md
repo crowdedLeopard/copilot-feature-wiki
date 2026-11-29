@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "admin-opt-in"
 action: "act-now"
 licensing:
-  model: "consumption"
-  notes: "Pay-as-you-go billing (an Azure subscription linked to the tenant) is required to create policies with these locations. Microsoft 365 Copilot interactions are not charged; other AI interactions are metered per prompt and response."
+  model: "mixed"
+  notes: "Microsoft Copilot interaction retention needs Microsoft 365 E3/E5 + Microsoft 365 Copilot or a listed equivalent. Pay-as-you-go billing (an Azure subscription linked to the tenant) is required to create policies with these locations. Microsoft 365 Copilot interactions are not charged; other AI interactions are metered per prompt and response."
 audiences: ["compliance","m365-admin","finops"]
 tags: ["purview","data-lifecycle-management","retention","m365-copilot","copilot-studio","security-copilot","pay-as-you-go","collection-policies","ediscovery","gcc-high"]
 sources:
@@ -46,6 +46,9 @@ sources:
   - title: "Use Microsoft Purview to manage data security & compliance for other AI apps"
     url: "https://learn.microsoft.com/purview/ai-other-apps"
     kind: "learn"
+  - title: "Microsoft Purview service description"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description"
+    kind: "learn"
 videos: []
 related: ["microsoft-purview-data-lifecycle-management-legacy-teams-retention-policies-covering-copil","microsoft-purview-data-lifecycle-management-dlm-meter-change","microsoft-purview-data-lifecycle-management-retention-for-copilot-memory","ediscovery","role-groups"]
 controls:
@@ -53,7 +56,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Static > Choose locations to apply the policy > Microsoft Copilot experiences"
+      path: "Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Microsoft Copilot experiences"
       docs: "https://learn.microsoft.com/purview/create-retention-policies"
     api:
       kind: "powershell"
@@ -70,26 +73,30 @@ controls:
     note: "From 15 January 2027 Purview treats these policies as Teams-only regardless."
 confidence: "high"
 created: "2026-11-28"
-updated: "2026-11-28"
+updated: "2026-11-29"
 roadmapModified: "2026-04-13T23:15:13"
 changes:
   - date: "2026-11-28"
     note: "New briefing on separate retention policy locations for Copilot and AI apps, and the 15 January 2027 end of Copilot coverage in legacy Teams policies."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 58 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected licensing to mixed with the service description's Copilot retention licences, reworded the Usage center pause statement and Other AI apps scope, completed the portal path, and removed checklist steps that had no control row."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-11-28"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-11-29"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 55
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "a02deb0e11681900f3b4ccc4f182563b"
+  claims: 69
+  confirmed: 69
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "4f1b8d3cb51d9c97bda698f9d278f937"
 ---
 
 ## What's changing
@@ -127,7 +134,7 @@ The split also lets compliance teams set different retention periods for Copilot
 
 ## Cost and licensing
 
-**Licence.** The data lifecycle management getting-started page sends readers to the Microsoft Purview service description for feature-level licensing, and states that pay-as-you-go billing must be set up to create retention policies that include **Microsoft Copilot experiences**, **Enterprise AI apps** or **Other AI apps**.
+**Licence.** The data lifecycle management getting-started page sends readers to the Microsoft Purview service description for feature-level licensing, and states that pay-as-you-go billing must be set up to create retention policies that include **Microsoft Copilot experiences**, **Enterprise AI apps** or **Other AI apps**. For retention policies that apply to Microsoft Copilot interactions, the [Microsoft Purview service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description) lists Microsoft 365 E3/E5 + Microsoft 365 Copilot, Microsoft 365 E3 + Microsoft Purview Suite + Microsoft 365 Copilot, or Microsoft 365 E3 + Microsoft E5 Information Protection and Governance + Microsoft 365 Copilot. Adaptive scopes for Microsoft 365 Copilot interaction retention policies require Microsoft 365 E5 + Microsoft 365 Copilot, Microsoft 365 E3 + Microsoft Purview Suite + Microsoft 365 Copilot, or Microsoft 365 E3 + Microsoft 365 E5 Information Protection and Governance + Microsoft 365 Copilot.
 
 **Meter.** Microsoft 365 Copilot interactions are not charged. For other AI interactions, the Data Lifecycle Management meter counts non-Microsoft 365 Copilot or AI app interactions under a retention policy, each prompt and each response counting separately. Pay-as-you-go is billed through Azure: the tenant must be associated with an active Azure subscription, and an Azure bill is generated monthly. Learn's billing models page gives the unit of measure but no price per interaction. See also [the meter change briefing](/features/microsoft-purview-data-lifecycle-management-dlm-meter-change/).
 
@@ -138,7 +145,7 @@ The split also lets compliance teams set different retention periods for Copilot
 ## Scope
 
 - **Who is covered:** by default a new policy selects all users; **Choose** and **Exclude** narrow it. Adaptive scopes are also supported.
-- **Apps:** Microsoft 365 Copilot and Copilot Studio without further setup; Security Copilot, Copilot in Fabric, enterprise AI apps and other AI apps need a collection policy that captures content. For other AI apps, Learn states retention is supported only for the Edge browser and for ChatGPT, consumer Copilot, Google Gemini and DeepSeek.
+- **Apps:** Microsoft 365 Copilot and Copilot Studio without further setup; Security Copilot, Copilot in Fabric, enterprise AI apps and other AI apps need a collection policy that captures content. The [Other AI apps guidance](https://learn.microsoft.com/purview/ai-other-apps) restricts browser support to Edge and names ChatGPT, Microsoft Chat (consumer version), Google Gemini and DeepSeek; it also describes retaining prompts and responses at the network layer through network data security.
 - **Roles:** Microsoft recommends the **Compliance Administrator** role group, or a custom role group with the **Retention Management** role.
 - **Clouds and platform:** the roadmap record lists GCC High and Web.
 - **Prerequisite:** pay-as-you-go billing linked to an Azure subscription.
@@ -148,17 +155,12 @@ The split also lets compliance teams set different retention periods for Copilot
 ### Before rollout
 - List every retention policy that uses the **Teams chats and Copilot interactions** location and note which ones are relied on for Copilot retention or deletion.
 - Confirm with legal which Copilot interactions are under a hold or a retention obligation that rests only on those legacy policies.
-- Set up Purview pay-as-you-go billing against an Azure subscription, and agree a budget owner for the AI interactions meter.
-- Assign policy authors to **Compliance Administrator** or a role group with **Retention Management**.
 
 ### At rollout
 - Create a retention policy with the **Microsoft Copilot experiences** location before 15 January 2027, matching the retention period the legacy policy applied.
 - Convert legacy policies to Teams chats only with Set-RetentionCompliancePolicy and the User:TeamsChatUserInteractions value, so their scope is explicit.
-- Create collection policies that capture content before adding **Enterprise AI apps** or **Other AI apps** locations.
 
 ### After rollout
-- Verify retention with an eDiscovery search of user mailboxes for Copilot activity, not by what users see in Copilot.
-- Check Data lifecycle management usage in **Usage center** > **Pay-as-you-go** each month.
 - Review the policy's user inclusions when people leave, since their messages move to inactive mailboxes.
 
 ## Governance controls
@@ -168,12 +170,12 @@ The split also lets compliance teams set different retention periods for Copilot
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a retention policy retains or deletes Microsoft 365 Copilot and other Copilot experience interactions</strong><br><small>Tenant</small><br><small class="controls__note">The cmdlet adds Microsoft 365 Copilot interactions to an existing policy for newer locations. Requires pay-as-you-go billing. Admin units are not supported.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Policies › Retention policies › New retention policy › Static › Choose locations to apply the policy › Microsoft Copilot experiences <a href="https://learn.microsoft.com/purview/create-retention-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AppRetentionCompliancePolicy -Identity &quot;&lt;policy name&gt;&quot; -Applications &quot;User:M365Copilot&quot;</code> <a href="https://learn.microsoft.com/purview/create-retention-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a retention policy retains or deletes Microsoft 365 Copilot and other Copilot experience interactions</strong><br><small>Tenant</small><br><small class="controls__note">The cmdlet adds Microsoft 365 Copilot interactions to an existing policy for newer locations. Requires pay-as-you-go billing. Admin units are not supported.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Policies › Retention policies › New retention policy › Choose the type of retention policy to create › Static › Choose locations to apply the policy › Microsoft Copilot experiences <a href="https://learn.microsoft.com/purview/create-retention-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AppRetentionCompliancePolicy -Identity &quot;&lt;policy name&gt;&quot; -Applications &quot;User:M365Copilot&quot;</code> <a href="https://learn.microsoft.com/purview/create-retention-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a legacy 'Teams chats and Copilot interactions' policy is made Teams chats only</strong><br><small>Tenant</small><br><small class="controls__note">From 15 January 2027 Purview treats these policies as Teams-only regardless.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-RetentionCompliancePolicy -Identity &quot;&lt;policy name&gt;&quot; -Applications &quot;User:TeamsChatUserInteractions&quot;</code> <a href="https://learn.microsoft.com/purview/create-retention-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Policy authors need the **Compliance Administrator** role group or the **Retention Management** role; viewing the Usage center needs Global Reader, Security Reader or Global Admin. Admin units are not supported for this policy. The Usage center can pause Data lifecycle management billing but Learn does not describe its effect on retention. The **Enterprise AI apps** and **Other AI apps** locations sit on the same **Choose locations to apply the policy** page, and the retention cmdlets page lists the New-AppRetentionCompliancePolicy and Set-AppRetentionCompliancePolicy cmdlets for them. Where several policies apply, the [principles of retention](https://learn.microsoft.com/purview/retention#the-principles-of-retention-or-what-takes-precedence) decide the outcome.
+Policy authors need the **Compliance Administrator** role group or the **Retention Management** role; viewing the Usage center needs Global Reader, Security Reader or Global Admin. Admin units are not supported for this policy. The Usage center can toggle the Data lifecycle management feature between paused and active states, but Learn does not describe its effect on retention. The **Enterprise AI apps** and **Other AI apps** locations sit on the same **Choose locations to apply the policy** page, and the retention cmdlets page lists the New-AppRetentionCompliancePolicy and Set-AppRetentionCompliancePolicy cmdlets for them. Where several policies apply, the [principles of retention](https://learn.microsoft.com/purview/retention#the-principles-of-retention-or-what-takes-precedence) decide the outcome.
 
 ## Open questions
 
@@ -188,13 +190,11 @@ cost: Variable. Pay-as-you-go billing must be set up to use these locations. Mic
 impact: Medium. Compliance, records and eDiscovery teams notice: what is kept and for how long changes. Microsoft states that what users see in their AI apps does not reflect retention.
 -->
 
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.model and notes; Cost and licensing: Licence / licensing: Consumption billing alone describes entitlement to these retention policies; no user licence requirement is stated. | Found: If the retention policy applies to Microsoft Copilot interactions, the following licenses provide user rights: - Microsoft 365 E3/E5 + Microsoft 365 Copilot | Fix: Set licensing.model to mixed. Add to licensing.notes and Cost and licensing: 'For Microsoft Copilot interaction retention, the service description lists Microsoft 365 E3/E5 + Microsoft 365 Copilot, Microsoft 365 E3 + Microsoft Purview Suite + Microsoft 365 Copilot, or Microsoft 365 E3 + Microsoft E5 Information Protection and Governance + Microsoft 365 Copilot. Adaptive scopes for Microsoft 365 Copilot interaction retention require Microsoft 365 E5 + Microsoft 365 Copilot, Microsoft 365 E3 + Microsoft Purview Suite + Microsoft 365 Copilot, or Microsoft 365 E3 + Microsoft 365 E5 Information Protection and Governance + Microsoft 365 Copilot.' Keep the separately documented pay-as-you-go requirement and no-charge statement. Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
-- [unsupported, blocker] Governance controls: 'can pause Data lifecycle management billing' / cost: The Usage center can pause Data lifecycle management billing. | Found: Searched: Purview pause billing Data lifecycle management; Purview Usage center pause Data lifecycle management billing retention effect policies. Read purview-billing-usage and purview-billing-models. They document paused/active feature states, not the resulting billing treatment. | Fix: Replace 'The Usage center can pause Data lifecycle management billing but Learn does not describe its effect on retention' with 'The Usage center can toggle the Data lifecycle management feature between paused and active states, but Learn does not describe its effect on retention.' This is what https://learn.microsoft.com/purview/purview-billing-usage states.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Apps / applicability: Learn restricts Other AI apps retention to Edge for ChatGPT, consumer Copilot, Google Gemini and DeepSeek. | Found: Support restricted to the Edge browser, for ChatGPT, Microsoft Chat (consumer version), Google Gemini, and DeepSeek. Use network data security to retain prompts and responses at the network layer. | Fix: Replace the Scope sentence with: 'The Other AI apps guidance restricts browser support to Edge and names ChatGPT, Microsoft Chat (consumer version), Google Gemini and DeepSeek; it also describes retaining prompts and responses at the network layer through network data security.' Cite https://learn.microsoft.com/purview/ai-other-apps. Keep the separate observation that retention-policies-copilot lists Microsoft Copilot (consumer version). | Source: https://learn.microsoft.com/purview/ai-other-apps
-- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: The printed Purview portal path reaches Microsoft Copilot experiences in the static retention policy wizard. | Found: Solutions > Data Lifecycle Management > Policies > Retention policies. Select New retention policy For the Choose the type of retention policy to create page, select Adaptive or Static If you chose Static: On the Choose locations to apply the policy page Microsoft Copilot experiences | Fix: Use 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Microsoft Copilot experiences > Decide if you want to retain content, delete it, or both'. The present path is in the right wizard but omits its default admin-unit page and type-page heading and stops before the retention-action page. Update both front matter and rendered row. | Source: https://learn.microsoft.com/purview/create-retention-policies
-- [contradicted, minor] Governance guidance versus controls table / consistency: The checklist instructs administrators to configure or check controls that have no corresponding table row. | Found: Set up Purview pay-as-you-go billing ... Assign policy authors ... Create collection policies ... Verify retention with an eDiscovery search ... Check Data lifecycle management usage ... Table rows: Copilot retention policy; legacy Teams-only conversion. | Fix: The billing setup, role assignment, collection-policy creation, eDiscovery verification and Usage center checks have no controls-table row. Remove those checklist instructions or recast them as planning advice without directing configuration or checks of those controls; do not add unverified rows.
+- [supported, minor] summary; What's changing: opening / behaviour: New retention policies have separate locations for Copilot experiences, enterprise AI apps and other AI apps rather than the combined Teams location. | Found: Retention policies for Microsoft 365 Copilot and Microsoft 365 Copilot Chat are now separate from Teams chats, and newly created retention policies support the following locations: | Fix: Add after the locations list: 'The roadmap lists General Availability and the retention guidance describes these locations as available, but the Set-AppRetentionCompliancePolicy reference still marks Microsoft Copilot experiences, Enterprise AI apps and Other AI apps as preview.' Cite https://learn.microsoft.com/powershell/module/exchange/set-appretentioncompliancepolicy. | Source: https://learn.microsoft.com/purview/retention-policies-copilot
+- [supported, minor] controls[0].ui; Governance controls: table / admin-path: The Purview portal route through Solutions, Data Lifecycle Management, Policies, Retention policies, New retention policy, Static and Choose locations reaches Microsoft Copilot experiences. | Found: Solutions > Data Lifecycle Management > Policies > Retention policies. ... For the Assign admin units page, keep the default of Full directory. ... If you chose Static: On the Choose locations to apply the policy page, select one or more locations: | Fix: Use the fuller path 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Microsoft Copilot experiences > Decide if you want to retain content, delete it, or both'. The printed route reaches the correct location but omits the default admin-units page and stops before the retention-action page. | Source: https://learn.microsoft.com/purview/create-retention-policies
+- [supported, minor] controls[0].api; controls[0].note; Governance controls: table / command: Set-AppRetentionCompliancePolicy -Identity "<policy name>" -Applications "User:M365Copilot" adds Microsoft 365 Copilot interactions to an existing newer-location policy. | Found: To add Microsoft 365 Copilot interactions to an existing retention policy for newer locations ... Set-AppRetentionCompliancePolicy -Identity “<policy name>” -Applications "User:M365Copilot" | Fix: Keep the call supported by the cited guide, and append to controls[0].note: 'The configuration guide gives User:M365Copilot alone; the Set-AppRetentionCompliancePolicy reference instead requires all of User:M365Copilot,CopilotForSecurity,CopilotinFabricPowerBI,CopilotStudio,CopilotinBusinessApplicationplatformsSales,SQLCopilot together. Microsoft documents conflicting parameter guidance.' Cite https://learn.microsoft.com/powershell/module/exchange/set-appretentioncompliancepolicy. Do not silently substitute the broader value. | Source: https://learn.microsoft.com/purview/create-retention-policies
+- [supported, minor] controls[1].api; Governance guidance: At rollout; Governance controls: table / command: Set-RetentionCompliancePolicy -Identity "<policy name>" -Applications "User:TeamsChatUserInteractions" makes the legacy policy Teams chats only. | Found: To make your existing retention policy for the older locations a Teams chat only policy: Set-RetentionCompliancePolicy -Identity "<policy name>" -Applications "User:TeamsChatUserInteractions" | Fix: Keep the call supported by the configuration guide, and append to controls[1].note: 'The configuration guide documents User:TeamsChatUserInteractions, but the Set-RetentionCompliancePolicy reference lists only Microsoft 365 Group targets for -Applications; the two pages disagree.' Cite https://learn.microsoft.com/powershell/module/exchange/set-retentioncompliancepolicy. | Source: https://learn.microsoft.com/purview/create-retention-policies
 -->

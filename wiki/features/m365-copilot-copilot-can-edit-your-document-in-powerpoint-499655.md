@@ -18,7 +18,7 @@ defaultState: "on"
 action: "act-now"
 licensing:
   model: "included"
-  notes: "Included in the Microsoft 365 Copilot licence: the Copilot service description lists Edit with Copilot in PowerPoint as a Premium feature for which that licence is required. Microsoft 365 Copilot is an add-on plan with its own licensing prerequisites."
+  notes: "Included in the Microsoft 365 Copilot licence: the Copilot service description lists Edit with Copilot in PowerPoint as a Premium feature for which that licence is required. The service description describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites; the licensing page also lists Microsoft 365 E7 as including Copilot."
 audiences: ["m365-admin","service-owner","compliance","change-adoption"]
 tags: ["powerpoint","m365-copilot","brand-kits","licensing","sensitivity-labels","cloud-policy","microsoft-365-apps","sharepoint"]
 sources:
@@ -28,8 +28,20 @@ sources:
   - title: "Microsoft 365 Roadmap item 557277"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=557277"
     kind: "roadmap"
+  - title: "Microsoft 365 Roadmap item 548520"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=548520"
+    kind: "roadmap"
+  - title: "Microsoft 365 Roadmap item 557177"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=557177"
+    kind: "roadmap"
   - title: "Microsoft Copilot (service description)"
     url: "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"
+    kind: "learn"
+  - title: "License options for Microsoft Copilot"
+    url: "https://learn.microsoft.com/copilot/plan/copilot-license-options"
+    kind: "learn"
+  - title: "Understand usage-based billing and cost management for Copilot Credits"
+    url: "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits"
     kind: "learn"
   - title: "Configure brand kit governance and organizational assets"
     url: "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets"
@@ -42,6 +54,9 @@ sources:
     kind: "learn"
   - title: "Microsoft 365 Copilot release notes"
     url: "https://learn.microsoft.com/microsoft-365/copilot/release-notes"
+    kind: "learn"
+  - title: "Enable Claude models only for Copilot experiences in Microsoft 365 apps"
+    url: "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps"
     kind: "learn"
   - title: "Which users hold a Microsoft 365 Copilot licence, which Edit with Copilot requires (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
@@ -106,7 +121,7 @@ controls:
       path: "Customization > Policy Management > policy > Start with the basics > Choose the scope > Configure Settings > Restrict brand kit creation"
       docs: "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets"
     api: null
-    note: "Set Configuration setting to Enabled and give a security group's email address; users outside the group don't see the option to create a brand kit."
+    note: "Set Configuration setting to Enabled and give a mail-enabled security group's email address; users outside the group don't see the option to create a brand kit."
   - governs: "Which SharePoint image library PowerPoint and Copilot can draw organisation images from"
     scope: "site"
     ui: null
@@ -117,26 +132,30 @@ controls:
     note: "SharePoint Administrator or higher. Up to 24 hours to appear in the desktop apps."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-11-28"
+updated: "2026-11-29"
 roadmapModified: "2026-04-07T23:15:03"
 changes:
   - date: "2026-11-28"
     note: "New briefing for desktop roadmap item 499655, the Microsoft 365 Copilot-licensed listing of Edit with Copilot in PowerPoint, with brand kit controls."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 82 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected: the personal brand kit policy needs a mail-enabled security group; Security & identity now notes the roadmap's brand kit connection; meter and licence wording tightened (E7 noted); removed checklist items with no control row."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-11-28"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-11-29"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 78
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
-  contradicted: 4
-  attempts: 1
-  hash: "b906214f389de03171f4c754be5b3001"
+  contradicted: 0
+  attempts: 0
+  hash: "0850379fb4909ff74c8fd21a197d2666"
 ---
 
 ## What's changing
@@ -160,7 +179,7 @@ The brand features are where admin work sits. Organisation-approved images reach
 - Images in an organisation assets library connected for PowerPoint become searchable from PowerPoint and usable by Copilot. Users need at least read permission on the organisation's root site for the library to appear in the desktop apps, so put only approved images in it.
 
 **Security & identity**
-- No change to report: the roadmap describes Copilot editing the user's open presentation and names no new identity, permission or connection.
+- The roadmap describes Copilot editing the user's open presentation and connecting to the user's brand kit; it does not specify an identity or permission mechanism.
 
 **Autonomy & actions**
 - Copilot changes slides, text, layout and design in the open file at the user's request. Microsoft's privacy page says generative AI responses aren't guaranteed to be 100% factual, so users should review edits before the deck goes out.
@@ -171,8 +190,8 @@ The brand features are where admin work sits. Organisation-approved images reach
 
 ## Cost and licensing
 
-- **Licence.** A Microsoft 365 Copilot licence. The [Copilot service description](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot) marks Edit with Copilot in Word, Excel, PowerPoint and OneNote as a Premium feature and says a Microsoft 365 Copilot licence is required to access it; the same page describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites. The roadmap item agrees.
-- **Meter.** Microsoft publishes no meter for this feature; it comes with the per-user licence.
+- **Licence.** A Microsoft 365 Copilot licence. The [Copilot service description](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot) marks Edit with Copilot in Word, Excel, PowerPoint and OneNote as a Premium feature and says a Microsoft 365 Copilot licence is required to access it. The service description describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites; the [licensing page](https://learn.microsoft.com/copilot/plan/copilot-license-options) also lists Microsoft 365 E7 as including Copilot. The roadmap item agrees.
+- **Meter.** The service description ties Edit with Copilot to the Microsoft 365 Copilot licence and publishes no separate feature-specific meter. The [usage-based billing overview](https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits) separately lists Models with usage-based billing in Copilot Chat and Office.
 - **Indirect costs.** Brand managers' time to build and publish brand kits, SharePoint administrator time to connect an image library, and user communication about reviewing Copilot edits.
 
 ## Scope
@@ -191,13 +210,12 @@ The brand features are where admin work sits. Organisation-approved images reach
 - Identify sensitivity labels whose content must stay out of Copilot in PowerPoint, and set BlockContentAnalysisServices on them with Set-Label in Security & Compliance PowerShell.
 
 ### At rollout
-- Create a mail-enabled security group for brand managers and enable Elevated role for Brand Managers in a tenant-level Cloud Policy configuration with priority 0.
-- Enable Restrict brand kit creation with a security group, if personal brand kits should be limited to named staff.
+- Enable Elevated role for Brand Managers in a tenant-level Cloud Policy configuration with priority 0.
+- Enable Restrict brand kit creation with a mail-enabled security group, if personal brand kits should be limited to named staff.
 - Connect an approved image library with Add-SPOOrgAssetsLibrary, after checking that it holds only images cleared for use.
 - Tell users that Copilot edits change the open file and that slides need review before sharing.
 
 ### After rollout
-- Search the audit log for Cloud Policy changes to the brand kit policies.
 - Review the Edit with Copilot row of the Copilot service description for changes to its licence footnote or cloud availability.
 
 ## Governance controls
@@ -211,7 +229,7 @@ The brand features are where admin work sits. Organisation-approved images reach
 <tr><td data-label="Control"><strong>Whether Copilot features, editing included, are available in PowerPoint and the other Office apps</strong><br><small>User</small><br><small class="controls__note">Also settable through Cloud Policy. Turning it off removes Copilot features from Excel, OneNote, Outlook, PowerPoint and Word. Unconfigured, these experiences stay available.</small></td><td data-label="Admin UI"><strong>Group Policy Management</strong><br>User Configuration › Policies › Administrative Templates › Microsoft Office 2016 › Privacy › Trust Center › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value UserContentDisabled set to 2 (Disabled) under HKEY_CURRENT_USER\Software\Policies\Microsoft\office\16.0\common\privacy</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether content under a sensitivity label is excluded from Microsoft 365 Copilot in PowerPoint</strong><br><small class="controls__note">Security &amp; Compliance PowerShell. Support differs by client and app. Labelled content stays available to Copilot in Teams and Copilot Chat.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;label GUID&gt; -AdvancedSettings @{BlockContentAnalysisServices=&quot;True&quot;}</code> <a href="https://learn.microsoft.com/purview/sensitivity-labels-office-apps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who can publish, edit and manage official brand kits</strong><br><small>Tenant</small><br><small class="controls__note">Not configured by default. Set to Enabled with the brand manager security group's email address, in a tenant-scope policy at priority 0.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy › Policies › Elevated role for Brand Managers <a href="https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Who can create and edit personal brand kits</strong><br><small>Tenant</small><br><small class="controls__note">Set Configuration setting to Enabled and give a security group's email address; users outside the group don't see the option to create a brand kit.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy › Start with the basics › Choose the scope › Configure Settings › Restrict brand kit creation <a href="https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Who can create and edit personal brand kits</strong><br><small>Tenant</small><br><small class="controls__note">Set Configuration setting to Enabled and give a mail-enabled security group's email address; users outside the group don't see the option to create a brand kit.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy › Start with the basics › Choose the scope › Configure Settings › Restrict brand kit creation <a href="https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which SharePoint image library PowerPoint and Copilot can draw organisation images from</strong><br><small>Site</small><br><small class="controls__note">SharePoint Administrator or higher. Up to 24 hours to appear in the desktop apps.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-SPOOrgAssetsLibrary -LibraryUrl &lt;URL&gt; -OrgAssetType ImageDocumentLibrary</code> <a href="https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -229,21 +247,12 @@ The two brand kit policies are independent: a user needs both to create a kit an
 
 <!-- rationale
 risk: Medium. Copilot rewrites slides in licensed users' open presentations and can pull images from connected organisational asset libraries; the Office privacy policy, sensitivity label exclusions and brand kit policies cover it but need configuring.
-cost: Low. Microsoft's service description ties Edit with Copilot to the Microsoft 365 Copilot licence the users already need; the new cost is admin time to set up brand kits, asset libraries and user communication.
+cost: Low. Microsoft's service description ties Edit with Copilot to the Microsoft 365 Copilot licence the users already need; the known set-up cost is admin time to set up brand kits, asset libraries and user communication.
 impact: Medium. PowerPoint desktop users who hold a Microsoft 365 Copilot licence notice it when they open Copilot; brand managers and SharePoint administrators have set-up work.
 -->
 
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[4].note; Governance guidance: At rollout, personal brand kits; Governance controls table / behaviour: Restrict brand kit creation can be enabled by supplying an unspecified security group's email address. | Found: Before you configure this policy, create a mail-enabled security group that includes the users who can create and edit personal brand kits. | Fix: Replace controls[4].note with 'Set Configuration setting to Enabled and give a mail-enabled security group's email address; users outside the group don't see the option to create a brand kit.' Make the same qualification in the rendered note. Replace the At rollout bullet with 'Enable Restrict brand kit creation with a mail-enabled security group, if personal brand kits should be limited to named staff.' | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
-- [contradicted, blocker] Risk assessment: Security & identity / record: The roadmap names no new connection. | Found: Copilot connects to your brand kit so you can apply branded templates, insert brand-approved images, and check for brand compliance. | Fix: Replace the Security & identity bullet with 'The roadmap describes Copilot editing the user's open presentation and connecting to the user's brand kit; it does not specify an identity or permission mechanism.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] licensing.notes; Cost and licensing: Licence / licensing: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Replace the general add-on sentence with: 'The service description describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites; the licensing page also lists Microsoft 365 E7 as including Copilot.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, which says 'Microsoft Copilot is available with Microsoft 365 E7 or as an add-on'. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-- [supported, minor] What's changing; Scope: Platform / record: The web version has a separate roadmap listing. | Found: Item 548520: "title": "Microsoft Copilot (Microsoft 365): Copilot can edit your document in PowerPoint"; "platforms": ["Web"] | Fix: Cite https://www.microsoft.com/microsoft-365/roadmap?id=548520 for the statement that web is a separate item.
-- [supported, minor] What's changing; Scope: Platform / record: The Mac version has a separate roadmap listing. | Found: Item 557177: "title": "Microsoft Copilot (Microsoft 365): Copilot can edit your document in PowerPoint"; "platforms": ["Mac"] | Fix: Cite https://www.microsoft.com/microsoft-365/roadmap?id=557177 for the statement that Mac is a separate item.
-- [supported, minor] Governance controls: model-choice cross-reference / behaviour: Anthropic models are available in Copilot experiences in PowerPoint. | Found: When this setting is enabled and the All users for Microsoft 365 apps only option is selected, Claude models from Anthropic are available only in Copilot experiences in the following Microsoft 365 apps: Excel; PowerPoint; Word. | Fix: Add https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps as a Microsoft reference for the Anthropic-model statement; another wiki briefing is not evidence. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
-- [supported, minor] Cost and licensing: Meter; rationale: cost / absence: Microsoft publishes no meter specifically named for Edit with Copilot in PowerPoint. | Found: Searched: 'Edit with Copilot PowerPoint separate admin disable switch default enabled meter credits billing', 'Edit with Copilot in PowerPoint license meter consumption price billing'; read service description, licence options, billing overview and Copilot overview. No feature-specific meter found. | Fix: Replace the Meter bullet with: 'The service description ties Edit with Copilot to the Microsoft 365 Copilot licence and publishes no separate feature-specific meter. The usage-based billing overview separately lists Models with usage-based billing in Copilot Chat and Office.' Cite https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits. In the cost rationale, change 'the new cost is admin time' to 'the known set-up cost is admin time' so it does not imply all model use in Office is covered by the licence.
-- [contradicted, minor] Governance guidance: At rollout, brand manager group / consistency: The checklist tells administrators to create a brand manager group, but the controls table has no group-creation row. | Found: Create a mail-enabled security group for brand managers and enable Elevated role for Brand Managers ...; controls[3] documents the policy, not the group-creation control. | Fix: Remove the group-creation instruction from the checklist bullet, leaving 'Enable Elevated role for Brand Managers in a tenant-level Cloud Policy configuration with priority 0.' Do not add a control row as part of this correction.
-- [contradicted, minor] Governance guidance: After rollout, audit log / consistency: The checklist tells administrators to search the audit log, but no audit-search control appears in the controls table. | Found: Search the audit log for Cloud Policy changes to the brand kit policies.; the six control rows cover licensing, connected experiences, label exclusions, brand kit policies and organisation image libraries, not audit search. | Fix: Remove 'Search the audit log for Cloud Policy changes to the brand kit policies' from the checklist. Keep the verified audit capability statement in Governance controls; do not add a control row as part of this correction.
+- [supported, minor] front matter: defaultState; Why it matters / default: Editing with Copilot in PowerPoint is on by default. | Found: It can be accessed by opening Copilot Chat using the Copilot icon at the bottom-right corner of the screen. It is on by default in the prompt box. | Fix: Keep defaultState as on and add https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7, titled 'Edit with Copilot in PowerPoint', to sources; cite it for the default in Why it matters. | Source: https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
 -->

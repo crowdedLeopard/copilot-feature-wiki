@@ -75,15 +75,17 @@ changes:
     note: "Corrected after verification: added the preview Graph TCM call for the Pages creation setting, qualified where older Pages are stored, removed 'only' claims about admin controls, set impact to high and removed OneDrive licensing from a checklist step."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 55 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 62 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 54
+  claims: 62
+  confirmed: 61
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -177,11 +179,11 @@ cost: Low. The only cost the sources show is admin and communication time; Micro
 impact: High. The roadmap describes a change to default behaviour: edits made with Copilot on the web are planned to be highlighted without users choosing it.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Governance guidance: Before rollout, second bullet / behaviour: Checking the Cloud Policy creation setting identifies who uses Copilot Pages. | Found: Searched: Copilot Pages Cloud Policy identify users usage reports creation setting; Copilot Pages Cloud Policy usage identify active users policy configuration. Read cpcn-admin-configuration and Cloud Policy overview; neither documents identification of actual Pages users. | Fix: Replace the bullet with: 'Identify who is allowed to create Copilot Pages by checking the Cloud Policy setting Create and view Copilot Pages and Copilot Notebooks (see the controls table).' The policy page documents availability to targeted users, not their actual use.
+- [unsupported, major] Governance guidance: Before rollout, second bullet / behaviour: Checking the Cloud Policy creation setting identifies who uses Copilot Pages. | Found: Searched: Copilot Pages Cloud Policy creation setting identify active users usage. Read cpcn-admin-configuration and Cloud Policy overview; read Microsoft Copilot usage-report search excerpts. No passage documents the creation setting as identifying actual Pages users. | Fix: Replace the bullet with: 'Identify who is allowed to create Copilot Pages by checking the Cloud Policy setting Create and view Copilot Pages and Copilot Notebooks (see the controls table).' The policy documents availability to targeted users, not actual usage.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; Cost and licensing / behaviour: The storage page places Pages created since November 2025 in OneDrive for Business. | Found: Pages and Notebooks are stored in OneDrive for Business: the same visible file system where Word, Excel, and PowerPoint files live. ... Copilot Pages and Copilot Notebooks created before November 2025 continue to be stored in the user-owned SharePoint Embedded container. | Fix: Add after the storage statement: 'The admin-policy and requirements pages still describe Pages generally as stored in SharePoint Embedded, whereas the storage page distinguishes legacy Pages from newer OneDrive files.' These are the already-cited cpcn-admin-configuration, cpcn-requirements and cpcn-storage pages. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
-- [supported, minor] controls[0].api; Governance controls table and text / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the Pages creation setting through an applyOnce baseline. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... applies a desired-state baseline once in applyOnce mode. | Fix: Append to controls[0].note and the matching rendered table note: 'The baseline resource sets properties.value ("0" disables, "1" enables).' The body already gives the resource type and applyOnce mode; the deciding property should also appear in the row note. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[0].api; Governance controls table and API paragraph / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the Pages creation setting through an applyOnce baseline. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... applies a desired-state baseline once in `applyOnce` mode. | Fix: Append to controls[0].note and its matching rendered table note: 'The baseline resource sets properties.value ("0" disables, "1" enables).' The deciding property and values are documented at https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type, already cited by the briefing. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] Risk assessment: Data exposure; Cost and licensing: second paragraph / behaviour: The storage page places Pages created since November 2025 in OneDrive for Business. | Found: Pages and Notebooks are stored in OneDrive for Business ... Copilot Pages and Copilot Notebooks created *before November 2025* continue to be stored in the user-owned SharePoint Embedded container. | Fix: Add after the storage statement: 'The admin-policy and requirements pages still describe Pages generally as stored in SharePoint Embedded, whereas the storage page distinguishes legacy Pages from newer OneDrive files.' All three pages are already cited. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
 -->

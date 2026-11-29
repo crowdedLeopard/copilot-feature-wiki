@@ -113,26 +113,30 @@ controls:
     note: "The Microsoft Purview Compliance Administrator role group can create assessments. View-only groups such as Data Security Viewers can view them. Needs the Role Management role."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-11-28"
+updated: "2026-11-29"
 roadmapModified: "2026-04-17T22:15:50"
 changes:
   - date: "2026-11-28"
     note: "New briefing: Fabric tab in DSPM data risk assessments, its Entra app and Fabric admin API prerequisites, and the controls that gate it."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 75 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected: removed the claims that this is Purview's first Fabric view, that credential or membership changes break the connection, and that turning off either tenant setting closes access; narrowed two checklist items and the impact rationale."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-11-28"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-11-29"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 69
-  unconfirmed: 3
-  contradicted: 3
-  attempts: 1
-  hash: "831af2304a568afa76d1c5de769d5cc2"
+  claims: 80
+  confirmed: 79
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "ffdc12042dd5089bae938f093b402b94"
 ---
 
 ## What's changing
@@ -147,7 +151,7 @@ The roadmap item is **Launched**, with an April CY2026 target and a General Avai
 
 ## Why it matters
 
-This gives Purview teams their first view inside Fabric for oversharing, using the same assessment model they already run for SharePoint. Report and lakehouse owners may hear about it first when a DLP policy or label change follows a finding. The price is a standing, highly privileged identity. Microsoft's Fabric documentation says a service principal in the allowed group gets read-only access to all information available through admin APIs, now and in future, including user names and emails. The updates setting gives full access to that information. Treat the app's credential like a Fabric administrator's.
+This gives Purview teams a view of potential oversharing in Fabric workspaces, using the same assessment model they already run for SharePoint. Report and lakehouse owners may hear about it first when a DLP policy or label change follows a finding. The price is a standing, highly privileged identity. Microsoft's Fabric documentation says a service principal in the allowed group gets read-only access to all information available through admin APIs, now and in future, including user names and emails. The updates setting gives full access to that information. Treat the app's credential like a Fabric administrator's.
 
 If nobody acts, nothing changes. The Fabric tab shows no results until the setup is complete, so the decision is whether the visibility is worth the identity, and who owns it.
 
@@ -165,7 +169,7 @@ If nobody acts, nothing changes. The Fabric tab shows no results until the setup
 - The default assessment rescans weekly without further action once configured. Remediation from the **Protect** tab creates DLP policies or default labels that an administrator chooses. Microsoft does not document Fabric remediation that DSPM applies by itself.
 
 **Change & support**
-- Three teams take part: Entra app administrators, Fabric administrators and Purview compliance administrators. A credential that expires or a group membership that changes will break the connection with no notice documented by Microsoft.
+- Three teams take part: Entra app administrators, Fabric administrators and Purview compliance administrators. Plan to maintain the app credential and its membership in the allowed security group.
 
 ## Cost and licensing
 
@@ -191,7 +195,6 @@ If nobody acts, nothing changes. The Fabric tab shows no results until the setup
 
 ### Before rollout
 - Decide with the Fabric administrator whether an Entra app may hold read access to everything Fabric's admin APIs return, including user names and emails.
-- Create a dedicated security group that contains only the DSPM app, so no other service principal gains admin API access through these tenant settings.
 - Choose federated credentials over a client secret. If a secret is used, record its expiry and who rotates it.
 - Confirm which staff need to create assessments and add them to the Microsoft Purview Compliance Administrator role group. Use a view-only role group for staff who only read results.
 
@@ -202,8 +205,8 @@ If nobody acts, nothing changes. The Fabric tab shows no results until the setup
 
 ### After rollout
 - Review the weekly default assessment for items accessible to the whole organisation or externally, and agree remediation with workspace owners.
-- Estimate pay-as-you-go asset counts before you scope a DLP policy to Fabric workspaces from the **Protect** tab.
-- Check the membership of the security group and the scope of both tenant settings on a schedule, so the group never grows beyond the DSPM app.
+- Estimate potential remediation costs using the Fabric asset-counting example in Cost and licensing.
+- Check the scope of both tenant settings on a schedule, so they remain restricted to the dedicated DSPM group.
 
 ## Governance controls
 
@@ -219,7 +222,7 @@ If nobody acts, nothing changes. The Fabric tab shows no results until the setup
 </tbody>
 </table>
 
-- The two Fabric tenant settings are the real gate. Without them, **Set config** cannot connect, and turning either off closes DSPM's access. They are tenant-wide Fabric settings, so check what else depends on the same group before you change them.
+- The two Fabric tenant settings are the real gate. Microsoft documents both settings as prerequisites for Fabric data risk assessments. They are tenant-wide Fabric settings, so check what else depends on the same group before you change them.
 - Fabric's own documentation places tenant settings under **OneLake catalog** > **Govern** > **Configurations** > **Tenant settings**. During the regional rollout of that route, use **Settings** (gear) > **Admin portal** > **Tenant settings**. The Purview page gives the route as Fabric admin portal > Tenant settings > Admin API settings.
 - The Fabric Update Tenant Setting API needs a Fabric administrator or a service principal. It is limited to 25 requests per minute.
 - Microsoft Learn documents no API or PowerShell for creating data risk assessments or for the **Set config** connection at the time of writing (November 2026).
@@ -235,17 +238,11 @@ If nobody acts, nothing changes. The Fabric tab shows no results until the setup
 <!-- rationale
 risk: Medium. Setting it up gives an Entra app read access to everything Fabric's admin APIs return, including user names and emails, plus the admin APIs used for updates. Nothing is scanned until an administrator does this.
 cost: Low. The known cost is admin time across Purview, Entra and Fabric. Microsoft publishes no licence or meter for this feature. DLP policies created as remediation can add pay-as-you-go charges for Fabric items.
-impact: Low. Only compliance, security and Fabric administrators see the Fabric tab. Fabric users notice only if remediation changes labels or access.
+impact: Low. The impact is concentrated on staff who create or view assessments. Fabric users notice only if remediation changes labels or access.
 -->
 
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: This gives Purview teams their first view inside Fabric for oversharing. | Found: Searched: 'Purview Fabric data risk assessments first oversharing visibility history'; read the oversharing page and classic DSPM for AI excerpts. They describe Fabric assessments, not an absence of all earlier Fabric oversharing visibility. | Fix: Replace 'This gives Purview teams their first view inside Fabric for oversharing' with 'This gives Purview teams a view of potential oversharing in Fabric workspaces'.
-- [unsupported, major] Risk assessment: Change & support / behaviour: A credential that expires or a group membership that changes will break the connection. | Found: Searched: 'Fabric DSPM data risk assessment disable updates tenant setting expired secret notification alert automatic remediation'; read prerequisites and oversharing. Neither specifies connection-failure behaviour, and not every membership change removes the app's access. | Fix: Replace the sentence with 'Plan to maintain the app credential and its membership in the allowed security group.' Keep the question about expiry and removal in Open questions.
-- [unsupported, blocker] Governance controls: first bullet / applicability: Turning either Fabric tenant setting off closes DSPM's access. | Found: Searched: 'Fabric DSPM data risk assessment disable updates tenant setting expired secret notification alert automatic remediation'; read Admin API tenant settings, prerequisites and oversharing. These state prerequisites, not complete access revocation by either setting. | Fix: Replace 'Without them, Set config cannot connect, and turning either off closes DSPM's access' with 'Microsoft documents both settings as prerequisites for Fabric data risk assessments'. Do not promise that disabling one revokes access granted through the other.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] rationale: impact / role: Only compliance, security and Fabric administrators see the Fabric tab. | Found: Roles and role groups that can view-only in Data Security Posture Management: ... Data Security Viewers role group and Data Security Viewer role ... AI Administrator role from Entra ... View data risk assessments | ✓ | ✓ | ✓ | ✓ | ✓ | Fix: Replace 'Only compliance, security and Fabric administrators see the Fabric tab' with 'The impact is concentrated on staff who create or view assessments'. The documented viewers include view-only roles, not just administrators. | Source: https://learn.microsoft.com/purview/data-security-posture-management-permissions
-- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The security-group membership control named in the checklist is represented in the controls table. | Found: Create a dedicated security group that contains only the DSPM app ... Check the membership of the security group ... The table has Fabric tenant-setting scope rows, but no Entra group-membership row. | Fix: The Before rollout group-creation bullet and After rollout group-membership check have no Entra membership row. Remove the group-creation checklist bullet and narrow the After rollout bullet to 'Check the scope of both tenant settings on a schedule, so they remain restricted to the dedicated DSPM group'. Keep the group prerequisite in What's changing.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The Fabric DLP policy scoping control named in the checklist is represented in the controls table. | Found: Estimate pay-as-you-go asset counts before you scope a DLP policy to Fabric workspaces from the Protect tab. ... The table has no DLP policy row. | Fix: Narrow the checklist bullet to 'Estimate potential remediation costs using the Fabric asset-counting example in Cost and licensing'. Do not add a control row without independently verified paths and automation.
+- [contradicted, minor] rationale: impact / behaviour: Fabric users notice only if remediation changes labels or access. | Found: If you enable user notification in the policy, Fabric marks the item with an icon that indicates a DLP policy detected an issue with the item. When you hover over the icon, a hover card appears that provides an option to see the full details in a side panel. | Fix: Replace 'Fabric users notice only if remediation changes labels or access.' with 'Fabric users may notice remediation through DLP policy tips or changes to labels or access.' The Fabric assessment page also explicitly recommends policy tips as a possible DLP action; keep the Low impact judgement. | Source: https://learn.microsoft.com/purview/dlp-powerbi-get-started
 -->

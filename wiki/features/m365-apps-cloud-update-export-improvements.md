@@ -58,15 +58,17 @@ changes:
     note: "Corrected after verification: removed unsupported claims about configuration, device-side effects and role inheritance on CSV files; action set to prepare; removed the role-holder checklist step."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -166,8 +168,8 @@ cost: Low. The only cost the sources show is admin time; the Inventory page list
 impact: Low. The roadmap describes export improvements for administrators using Inventory and Cloud Update device views.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Open questions: cloud update audit log / behaviour: Microsoft has a cloud update Purview auditing page that readers can watch for export-auditing guidance. | Found: Cloud update supports Microsoft Purview Audit so you can review admin activity for cloud update in Microsoft 365 Apps admin center. | Fix: Add the source 'Audit cloud update activity with Microsoft Purview' at https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview. Keep export auditing as an open question; the documented activities do not state that export is audited. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview
+- [supported, minor] Open questions: Microsoft Purview auditing page / behaviour: Microsoft has a cloud update Purview auditing page to watch for export-auditing guidance. | Found: Cloud update supports Microsoft Purview Audit so you can review admin activity for cloud update in Microsoft 365 Apps admin center. | Fix: Add the source 'Audit cloud update activity with Microsoft Purview' at https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview. Keep export auditing as an open question; the documented activities do not state that exports are audited. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview
 -->

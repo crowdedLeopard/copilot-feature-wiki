@@ -87,15 +87,17 @@ changes:
     note: "Corrected the role statement (AI Administrator), the reject request body's version wording and the product-level licensing entitlement."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -195,9 +197,9 @@ cost: Low. The only cost the sources show is admin time spent reviewing agent re
 impact: Medium. The roadmap aims the control at agent makers who build in the toolkit and at the admins who approve their agents, not at end users.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: Advanced package uploads is reached in Microsoft 365 admin center through Copilot > Settings > All settings > Advanced package uploads. | Found: select Copilot > Settings > All settings > Advanced package uploads. The Advanced package uploads pane is displayed. | Fix: Extend the path to 'Copilot > Settings > All settings > Advanced package uploads > All users / No users / Specific users or groups', as documented at https://learn.microsoft.com/copilot/manage/configure-copilot-advanced-package-uploads; the current path correctly reaches the setting pane. | Source: https://learn.microsoft.com/copilot/manage/configure-copilot-advanced-package-uploads
-- [supported, minor] controls[1].ui; Governance guidance: At rollout / admin-path: Microsoft 365 admin center > Agents > All agents > Requests > agent exposes Publish to store and Reject submission. | Found: Select Agents > All agents > Requests. ... select Publish to store within the agent details pane to view the agent publishing wizard. ... Reject submission - After reviewing a requested agent's details, select this action | Fix: Keep the documented rejection route. Extend the publishing route to 'Agents > All agents > Requests > agent > Publish to store > users or groups > policy template > existing template / default template / custom template > Review permissions > Publish' at https://learn.microsoft.com/microsoft-agent-365/admin/agent-requests; Publish to store starts, rather than completes, publishing. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-requests
+- [supported, minor] controls[0].ui / admin-path: Microsoft 365 admin center > Copilot > Settings > All settings > Advanced package uploads reaches the upload control's pane. | Found: select Copilot > Settings > All settings > Advanced package uploads. The Advanced package uploads pane is displayed. | Fix: Extend controls[0].ui.path and the rendered path to 'Copilot > Settings > All settings > Advanced package uploads > All users / No users / Specific users or groups', as documented at https://learn.microsoft.com/copilot/manage/configure-copilot-advanced-package-uploads. The existing path correctly reaches the setting pane. | Source: https://learn.microsoft.com/copilot/manage/configure-copilot-advanced-package-uploads
+- [supported, minor] controls[1].ui; Governance guidance: At rollout / admin-path: Microsoft 365 admin center > Agents > All agents > Requests > agent exposes Publish to store and Reject submission. | Found: Select Agents > All agents > Requests. ... select Publish to store within the agent details pane to view the agent publishing wizard. ... Reject submission - After reviewing a requested agent's details, select this action | Fix: Keep the rejection route. Extend the publishing route to 'Agents > All agents > Requests > agent > Publish to store > users or groups > policy template > existing template / default template / custom template > Review permissions > Publish', following https://learn.microsoft.com/microsoft-agent-365/admin/agent-requests. Publish to store starts the wizard; it does not complete publication. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-requests
 -->

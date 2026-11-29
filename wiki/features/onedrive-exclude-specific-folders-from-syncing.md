@@ -92,26 +92,30 @@ controls:
     note: "Work or school accounts only. Sync app restart required."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-11-28"
+updated: "2026-11-29"
 roadmapModified: "2026-09-15T23:00:36"
 changes:
   - date: "2026-11-28"
     note: "New briefing: folder exclusion for the OneDrive sync app on Windows and Mac, with the Group Policy and Mac preference settings and the settings that lock user exclusions."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 65 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected Why it matters and Risk assessment: exclusion stops the sync app uploading new folders and files but does not remove existing cloud content; removed unsupported claims about developer folders, version history and Purview."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-11-28"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-11-29"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 60
-  unconfirmed: 2
-  contradicted: 3
-  attempts: 1
-  hash: "6b936be29bb10162ce4b142e39d4530b"
+  claims: 71
+  confirmed: 70
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "7e2e8cfd98525d3915131593a82bfed5"
 ---
 
 ## What's changing
@@ -126,14 +130,14 @@ The roadmap item lists the change as Launched, General Availability, targeted fo
 
 ## Why it matters
 
-Developer folders such as node modules hold many small, regenerable files that add sync load and clutter OneDrive. Keeping them local is the purpose here. The trade-off is that anything in an excluded folder has no copy in OneDrive or SharePoint, so a broad rule, or a user excluding a folder that holds real work, leaves files on one disk, outside OneDrive version history and outside Microsoft Purview policies that act on OneDrive and SharePoint content.
+The roadmap identifies node modules and other developer tooling folders as examples of folders intended to stay local. The trade-off is that new folders and new files skipped by the exclusion rule are not uploaded by the sync app; existing cloud content is not removed. So a broad rule, or a user excluding a folder that holds real work, keeps new work in that folder on the device.
 
 If nobody acts, no folder is excluded by administrator policy: Microsoft's reference says that if the setting isn't configured, the sync app uploads all supported folders. Users can add and remove their own exclusions in OneDrive settings unless an administrator enables the setting that locks them, so the decision for most tenants is whether to leave exclusions to users or keep them under administrator control.
 
 ## Risk assessment
 
 **Data exposure**
-- No new exposure: excluded folders stay on the device. The concern is the reverse: content in an excluded folder is not uploaded, so OneDrive holds no copy of it if the device is lost.
+- No new exposure: excluded folders stay on the device. The concern is the reverse: new folders and new files skipped by the exclusion rule are not uploaded by the sync app; existing cloud content is not removed.
 - Removing a name from the folder rule can cause matching local content to begin uploading, as Microsoft's reference warns. Review that content before removing a rule.
 
 **Security & identity**
@@ -210,12 +214,9 @@ cost: Low. The OneDrive service description lists sync and IT admin features in 
 impact: Low. Only users who exclude folders, or devices given a folder rule, notice a change; developers with tool folders inside OneDrive are the main group.
 -->
 
-<!-- verifier-findings (2026-11-28, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Risk assessment: Data exposure / behaviour: Anything in an excluded folder has no copy in OneDrive or SharePoint. | Found: This setting doesn't retroactively remove a folder or its existing content from OneDrive or SharePoint. | Fix: Replace the blanket no-copy statements in Why it matters and Risk assessment with 'New folders and new files skipped by the exclusion rule are not uploaded by the sync app; existing cloud content is not removed.' | Source: https://learn.microsoft.com/sharepoint/use-group-policy
-- [contradicted, blocker] Why it matters / behaviour: Anything in an excluded folder is outside OneDrive version history. | Found: This setting doesn't retroactively remove a folder or its existing content from OneDrive or SharePoint. | Fix: Remove 'outside OneDrive version history' from the blanket description of excluded-folder content; existing cloud content is unaffected. | Source: https://learn.microsoft.com/sharepoint/use-group-policy
-- [contradicted, blocker] Why it matters / applicability: Anything in an excluded folder is outside Microsoft Purview policies that act on OneDrive and SharePoint content. | Found: All files stored in SharePoint (and SharePoint Embedded) or OneDrive sites can be retained by applying a retention policy or retention label. | Fix: Remove 'and outside Microsoft Purview policies that act on OneDrive and SharePoint content' from the blanket statement: exclusion does not remove previously synced files from cloud retention scope. | Source: https://learn.microsoft.com/purview/retention-policies-sharepoint
-- [unsupported, major] Why it matters / behaviour: Developer folders such as node modules hold many small files. | Found: Searched: OneDrive developer node modules folders many small files regenerated sync performance. Read roadmap and returned sync troubleshooting material; no Microsoft product passage states this characteristic of node modules. | Fix: Replace the opening sentence with 'The roadmap identifies node modules and other developer tooling folders as examples of folders intended to stay local.'
-- [unsupported, major] Why it matters / behaviour: The files in those developer folders are regenerable. | Found: Searched: OneDrive developer node modules folders many small files regenerated sync performance. Read roadmap and returned sync troubleshooting material; no Microsoft product passage establishes that these files are regenerable. | Fix: Remove 'regenerable' from the developer-folder description, or use the replacement opening sentence given for the small-file claim.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing; Cost and licensing; rationale: cost / licensing: Folder exclusion is an included option inside the licensed OneDrive product. | Found: OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan. ... Sync features | Yes | Yes | Yes | Yes | Yes | Yes | Fix: Keep model included. Prepend to the licensing notes and Cost and licensing: 'OneDrive is included in Microsoft 365 and Office 365 plans and SharePoint plans, and can also be purchased as a standalone plan.' Keep the existing narrower statement about no folder-exclusion-specific terms. | Source: https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits this optional folder-exclusion capability. | Found: action: prepare; defaultState: user-opt-in. Assessment scale: review is 'an optional capability, or a new control, that changes nothing until an admin or maker chooses it. Check fit.' | Fix: Change action from prepare to review: this low-risk optional capability offers a configuration decision, rather than requiring tenants to prepare for changed existing syncing behaviour.
 -->

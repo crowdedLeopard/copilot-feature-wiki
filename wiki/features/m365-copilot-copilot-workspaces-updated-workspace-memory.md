@@ -58,15 +58,17 @@ changes:
     note: "Corrected after the independent check: eDiscovery coverage of Copilot memory now distinguishes custom instructions, the controls note no longer says enhanced personalization covers Copilot memory only, and the arrival date is framed as a roadmap target."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -166,8 +168,8 @@ cost: Low. The only cost the sources show is admin time; no licence, meter or cr
 impact: Medium. People who use Copilot Workspaces on desktop or the web would see Copilot reuse saved context; the roadmap does not say how many users have workspaces or whether the memory is on by default.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; Scope / licensing: Workspace-memory-specific licensing is not published, so the licensing model is unknown. | Found: Searched: "Copilot Workspaces" licensing pricing Copilot Credits workspace memory. Opened Copilot service description and Work IQ overview; read License options for Microsoft Copilot excerpt. Product entitlement is published, but no workspace-specific licence stated. | Fix: Set licensing.model to included. Replace licensing.notes with: 'Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education subscription plans. Microsoft has not published a licence requirement specific to workspace memory.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. In Cost and licensing, replace the sentence ending 'so the licensing model stays "Not yet published"' with those same two sentences; retain the narrower unpublished workspace-memory meter and rate statement.
+- [supported, minor] front matter: licensing.model, licensing.notes; summary; Cost and licensing; Scope; rationale: cost / licensing: Workspace-memory-specific licensing is unpublished, so the briefing records its licensing model as unknown. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education subscription plans. | Fix: Set licensing.model to included. Set licensing.notes to 'Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education subscription plans. Microsoft has not published a licence requirement specific to workspace memory.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. In Cost and licensing, replace the sentence ending 'so the licensing model stays "Not yet published"' with those same two sentences. Retain the narrower unpublished workspace-memory meter and rate statements. Targeted searches for "Copilot Workspaces" licensing pricing "Copilot Credits" workspace memory and "Copilot Workspaces" license users roles opt-in Work IQ returned no workspace-specific entitlement; opened the service description and license-options page and read Work IQ pricing excerpts. The published product entitlement makes unknown an understatement under the standard, not a contradiction. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
 -->
