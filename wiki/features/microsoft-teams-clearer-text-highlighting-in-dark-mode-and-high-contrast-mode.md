@@ -57,19 +57,23 @@ changes:
     note: "New briefing: visual change to highlighted text in the Teams compose box in dark and high contrast modes, rolling out per MC1462470."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 30 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected the Teams licence sentence to Microsoft's wording, including the anonymous meeting-join exception, and reworded the service desk step to describe MC1462470's scheduled rollout."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 37 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 30
-  confirmed: 29
+  claims: 37
+  confirmed: 37
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "2c5eb3faf3de80eace581757fd23f5b6"
+  contradicted: 0
+  attempts: 0
+  hash: "90dc7c7545d69222cdc7602695cec26f"
 ---
 
 ## What's changing
@@ -103,7 +107,7 @@ The practical effect for a service owner is on support: a user who notices highl
 
 ## Cost and licensing
 
-Users need a Teams licence to use Teams at all: the **Manage Teams licenses** page states that when a Teams licence is removed from a user, Teams is disabled for that user. This change is part of composing messages in Teams, and neither the roadmap item nor MC1462470 names any further licence, add-on or charge for it.
+Except for joining Teams meetings anonymously, each user in your organisation must have a Teams licence before they can use Teams: the **Manage Teams licenses** page states this, and that when a Teams licence is removed from a user, Teams is disabled for that user. This change is part of composing messages in Teams, and neither the roadmap item nor MC1462470 names any further licence, add-on or charge for it.
 
 The indirect cost the notice points to is communication: MC1462470 suggests informing users if your organisation communicates Microsoft 365 experience updates to end users.
 
@@ -122,7 +126,7 @@ The indirect cost the notice points to is communication: MC1462470 suggests info
 - Decide whether to include the change in your end-user update communications; MC1462470 says no action is required and suggests telling users only if your organisation communicates Microsoft 365 experience updates.
 
 ### At rollout
-- Tell service desk staff that, from late September 2026, highlighted text in the Teams compose box looks different in dark mode and high contrast mode, and that this is Microsoft's visual change rather than a client fault.
+- Tell service desk staff that MC1462470 scheduled the visual change to highlighted text in dark mode and high contrast mode from late September 2026; the notice says existing text-highlighting functionality and user workflows do not change.
 - Check MC1462470 in Message center for any update to the rollout window, which Microsoft expected to complete by early October 2026.
 
 ### After rollout
@@ -152,12 +156,4 @@ Microsoft Learn documents no tenant, policy or PowerShell setting for this chang
 risk: Low. Microsoft's notice MC1462470 describes a visual enhancement only that does not change text-highlighting functionality or user workflows, so no new data or permissions are involved.
 cost: Low. Neither the roadmap item nor MC1462470 names a licence, add-on or meter for this change; the cost that follows is the optional user communication Microsoft suggests.
 impact: Low. Only users who compose messages in dark mode or high contrast mode and use text highlighting notice it, and Microsoft says their workflows do not change.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: first sentence / licensing: Users need a Teams licence to use Teams at all. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Replace "Users need a Teams licence to use Teams at all" with "Except for joining Teams meetings anonymously, each user in your organisation must have a Teams licence before they can use Teams", retaining the citation to https://learn.microsoft.com/microsoftteams/user-access. | Source: https://learn.microsoft.com/microsoftteams/user-access
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Governance guidance: At rollout / record: General Availability for Worldwide, GCC, GCC High and DoD is scheduled from late September 2026, with completion expected by early October 2026. | Found: General Availability (Worldwide, GCC, GCC High, DoD): Rollout will begin in late September 2026 and is expected to be complete by early October 2026. | Fix: Replace the first At rollout bullet with: "Tell service desk staff that MC1462470 scheduled the visual change to highlighted text in dark mode and high contrast mode from late September 2026; the notice says existing text-highlighting functionality and user workflows do not change." The notice gives a schedule, not confirmation that the change reached every user on that date.
 -->

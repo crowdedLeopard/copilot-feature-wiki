@@ -101,15 +101,17 @@ changes:
     note: "Corrected the licence wording: the summary, cost and scope text and cost rationale now say only that no feature-specific licence requirement is published, consistent with the included Microsoft 365 Copilot entitlement."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
   contradicted: 0
   attempts: 0

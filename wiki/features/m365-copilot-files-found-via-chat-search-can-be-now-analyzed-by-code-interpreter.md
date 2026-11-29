@@ -14,8 +14,8 @@ previewDate: null
 risk: "medium"
 cost: "low"
 impact: "medium"
-defaultState: "on"
-action: "act-now"
+defaultState: "unknown"
+action: "prepare"
 licensing:
   model: "included"
   notes: "Microsoft's code interpreter page says the capability is available to users with a Microsoft 365 Copilot license and Copilot Chat users without metered usage enabled. Full work data in Copilot Chat is only available with the Microsoft Copilot licence. No separate price is published."
@@ -45,6 +45,9 @@ sources:
     kind: "docs"
   - title: "Restrict discovery of SharePoint sites and content"
     url: "https://learn.microsoft.com/sharepoint/restricted-content-discovery"
+    kind: "learn"
+  - title: "Learn about using Microsoft Purview Data Loss Prevention to protect interactions with Microsoft 365 Copilot, Copilot Chat, and Cowork"
+    url: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
     kind: "learn"
   - title: "Which users hold a Microsoft 365 Copilot licence (direct assignment) (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
@@ -91,19 +94,23 @@ changes:
     note: "New briefing: code interpreter in Copilot Chat now works on files found through enterprise search; no dedicated admin switch is documented."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 52 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected after the independent check: default state now Not stated (action moved to prepare), data-exposure wording narrowed with Purview DLP for labelled files, licence-check and example wording aligned to Microsoft's text."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 47
-  unconfirmed: 2
-  contradicted: 3
-  attempts: 1
-  hash: "4c360f633d10ac72c501ef45fb3dff6d"
+  claims: 55
+  confirmed: 55
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "e0b5bd6a7ef340ef8cf7e02e024db99c"
 ---
 
 ## What's changing
@@ -116,15 +123,15 @@ The roadmap item (519570) is **Launched**, with a target of November CY2025, Gen
 
 ## Why it matters
 
-This change removes a step that used to act as a small brake: a user had to know where a file was and attach it before Copilot could compute over it. Now a prompt can find a workbook the user has never looked at, then aggregate, chart or export its contents in one exchange. Any spreadsheet that is shared more widely than intended (a salary list on a site open to everyone, say) is now easier to find and analyse.
+This change removes a step that used to act as a small brake: a user had to know where a file was and attach it before Copilot could compute over it. Users can search for a spreadsheet in Copilot Chat and ask code interpreter to summarise trends. Any spreadsheet that is shared more widely than intended (a salary list on a site open to everyone, say) is now easier to find and analyse.
 
-The feature has launched and Microsoft documents no admin step to turn it on, so licensed users already have it. The controls that matter are the ones that decide what enterprise search can surface: SharePoint permissions and Restricted Content Discovery on sites still under review.
+The feature has launched, but Microsoft has not stated its arrival default. The controls that matter are the ones that decide what enterprise search can surface: SharePoint permissions and Restricted Content Discovery on sites still under review.
 
 ## Risk assessment
 
 **Data exposure**
-- Code interpreter can now compute over any file Copilot Chat's enterprise search returns to the user, for the user. Restricted Content Discovery keeps chosen SharePoint sites out of Microsoft Copilot discovery; it does not apply to OneDrive sites.
-- Generated charts and files can be downloaded during the session, according to Microsoft's code interpreter page, so derived extracts of overshared data can leave Microsoft 365 as new files. Microsoft documents no control specific to these outputs.
+- Code interpreter can now analyse files found through Copilot Chat enterprise search without explicit linking or uploading. Microsoft Purview DLP can exclude sensitivity-labelled items from processing even when they appear in response citations ([Microsoft Purview DLP for Copilot](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about)). Restricted Content Discovery keeps chosen SharePoint sites out of Microsoft Copilot discovery; it does not apply to OneDrive sites.
+- Generated charts and files can be downloaded during the session, according to Microsoft's code interpreter page, so derived extracts of overshared data can leave Microsoft 365 as new files.
 
 **Security & identity**
 - The release note describes no new sign-in or identity; the files are those enterprise search surfaces for the user. Microsoft's Copilot Chat privacy page says Copilot Chat prompts and responses are logged and stored in Exchange for auditing and eDiscovery.
@@ -156,14 +163,13 @@ The feature has launched and Microsoft documents no admin step to turn it on, so
 ### Before rollout
 - Identify SharePoint sites that hold spreadsheets and data exports shared more widely than intended, starting with finance and HR sites.
 - Apply Restricted Content Discovery to those sites while their owners review permissions, allowing time for it to propagate (more than a week for sites with over 500,000 items).
-- Check which users hold a Microsoft 365 Copilot licence, since they are the users whose Copilot Chat searches organisational files.
+- Check which users hold a Microsoft 365 Copilot licence, since full work data through Work IQ and semantic indexing requires that licence.
 
 ### At rollout
 - Tell licensed users that Copilot Chat can now analyse files it finds by search, and that charts and files it produces are downloadable during the session.
-- Brief data owners that content they share broadly can now be found and analysed in a single Copilot prompt.
+- Brief data owners that files found through Copilot Chat enterprise search can now be analysed without explicit linking or uploading.
 
 ### After rollout
-- Run Start-SPORestrictedContentDiscoverabilityReport to list the sites that still have Restricted Content Discovery applied.
 - Remove Restricted Content Discovery from each site once its permissions review is done, with Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $false.
 - Watch the Microsoft 365 Copilot release notes and Message center for a setting that governs code interpreter in Copilot Chat.
 
@@ -190,18 +196,7 @@ Microsoft documents no setting that turns off code interpreter's access to searc
 - Does the audit record for a Copilot Chat interaction list the search-found files that code interpreter processed? Watch the Microsoft Purview audit documentation for Copilot.
 
 <!-- rationale
-risk: Medium. Python analysis now reaches any file Copilot Chat's search can surface for the user, so overshared spreadsheets become easier to mine, and Microsoft documents no setting that turns this behaviour off on its own.
+risk: Medium. Python analysis now reaches files found through Copilot Chat enterprise search, so overshared spreadsheets become easier to mine, and Microsoft documents no setting that turns this behaviour off on its own.
 cost: Low. Microsoft's code interpreter page says the capability is available to users with a Microsoft 365 Copilot licence; no meter or price for this change is published, so the cost is admin time on oversharing review.
-impact: Medium. Licensed users who analyse data in Copilot Chat, such as analysts and finance staff, notice it; other users see no change unless they ask Copilot to run calculations.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; Why it matters; rationale: impact / default: This change is on by default, licensed users already have it without an admin enablement step, and other users see no change unless they request calculations. | Found: Searched: "code interpreter" "Chat" "enterprise search" "default". Read release notes, code-interpreter, configure-copilot-admin-center and copilotAdminSetting. Documented defaults concern agents, not this search-found-files change. | Fix: Set defaultState to unknown. Replace 'The feature has launched and Microsoft documents no admin step to turn it on, so licensed users already have it' with 'The feature has launched, but Microsoft has not stated its arrival default.' Remove 'other users see no change unless they ask Copilot to run calculations' from the impact rationale. General rollout wording and an absent switch do not establish this feature's default.
-- [contradicted, blocker] Risk assessment: Data exposure; rationale: risk / applicability: Code interpreter can compute over any file that Copilot Chat enterprise search surfaces for the user. | Found: Identified items still appear in the citations of the response, but Copilot and Cowork don't access or use the content of the item in the response. | Fix: Replace the first Data exposure sentence with 'Code interpreter can now analyse files found through Copilot Chat enterprise search without explicit linking or uploading. Microsoft Purview DLP can exclude sensitivity-labelled items from processing even when they appear in response citations.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. In the risk rationale, replace 'any file Copilot Chat's search can surface for the user' with 'files found through Copilot Chat enterprise search'. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [contradicted, blocker] Governance guidance: Before rollout / licensing: Microsoft 365 Copilot licensees are the users whose Copilot Chat searches organisational files. | Found: Copilot Chat in Outlook can access user data to provide relevant responses. The accessible user data includes their emails, calendar, meetings, chats, and files limited to the following boundaries | Fix: Replace 'Check which users hold a Microsoft 365 Copilot licence, since they are the users whose Copilot Chat searches organisational files' with 'Check which users hold a Microsoft 365 Copilot licence, since full work data through Work IQ and semantic indexing requires that licence.' The existing Open question can remain: the source does not establish whether this code interpreter change covers unlicensed Outlook users. | Source: https://learn.microsoft.com/copilot/plan/privacy-and-protections
-- [unsupported, major] Why it matters; Governance guidance: At rollout / behaviour: A single prompt or exchange can find a previously unviewed workbook and aggregate, chart or export its contents. | Found: Searched: "code interpreter" "Copilot Chat" "single" "files". Read the 519570 release-note entry and code-interpreter page. They document searching for files and requesting analysis or downloads, not a single-exchange guarantee or previously unviewed-workbook scenario. | Fix: Replace 'Now a prompt can find a workbook the user has never looked at, then aggregate, chart or export its contents in one exchange' with 'Users can search for a spreadsheet in Copilot Chat and ask code interpreter to summarise trends.' In At rollout, replace 'content they share broadly can now be found and analysed in a single Copilot prompt' with 'files found through Copilot Chat enterprise search can now be analysed without explicit linking or uploading'.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Risk assessment: Data exposure; controls / consistency: The controls table covers every checklist control and explicitly asserted missing control. | Found: After rollout: 'Run Start-SPORestrictedContentDiscoverabilityReport'. Data exposure: 'Microsoft documents no control specific to these outputs.' The table has only a tenant switch, site discovery restriction and direct licence assignment. | Fix: The report-generation checklist step has no controls row, and the asserted absence of an output-specific control has no both-null row. Without adding rows, remove the report-generation checklist bullet and remove 'Microsoft documents no control specific to these outputs.'
+impact: Medium. Licensed users who analyse data in Copilot Chat, such as analysts and finance staff, notice it.
 -->

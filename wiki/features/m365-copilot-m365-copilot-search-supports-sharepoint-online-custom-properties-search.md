@@ -86,15 +86,17 @@ changes:
     note: "Corrected the SharePoint admin center path in the inventory step to include Open and People, as the Learn page gives it."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
   contradicted: 0
   attempts: 0

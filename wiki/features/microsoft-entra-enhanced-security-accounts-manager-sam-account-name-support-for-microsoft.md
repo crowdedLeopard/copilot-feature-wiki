@@ -83,15 +83,17 @@ changes:
     note: "Correction: the controls table now gives the preview Python SDK update call for the setting and the Enable option in the portal path; removed the SKU checklist step, which has no control row."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 43
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0

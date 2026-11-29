@@ -78,15 +78,17 @@ changes:
     note: "Corrected after the independent check: replaced the claim that autonomous previews are not described with what Microsoft's Autopilot (Frontier) application card says, removed 'as Learn suggests' from the pilot-group step, and corrected the impact rationale on who sees Frontier agents."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 87
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -191,8 +193,8 @@ cost: Low. Users do not need a Microsoft Copilot licence to be enrolled, but nee
 impact: Medium. Enrolled users receive eligible expanded previews; Frontier agents published before March 29, 2026 remain accessible to all users with a Microsoft Copilot licence. Enrolling all users exposes the whole tenant to preview behaviour in Teams, Outlook, OneDrive, SharePoint and Copilot, which helpdesks will not recognise from documentation.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Autopilot can complete tasks without asking at each step. | Found: Autopilot can complete tasks without asking at each step. ... Actions that match the owner's request run; others show an approval card. Payments and sensitive browser steps always need approval. | Fix: Append: 'An automated review system reviews actions that send, share, delete or change content, or create or change an automation; actions matching the owner's request run, others show an approval card, and payments and sensitive browser steps always need approval.' Keep the existing application-card citation. | Source: https://learn.microsoft.com/copilot/autopilot/microsoft-autopilot-application-card
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Autopilot can complete tasks without asking at each step. | Found: Autopilot can complete tasks without asking at each step. ... Actions that match the owner's request run; others show an approval card. Payments and sensitive browser steps always need approval. | Fix: Append: 'An automated review system reviews actions that send, share, delete or change content, or create or change an automation; actions matching the owner's request run, others show an approval card, and payments and sensitive browser steps always need approval.' Keep the application-card citation. | Source: https://learn.microsoft.com/copilot/autopilot/microsoft-autopilot-application-card
 -->

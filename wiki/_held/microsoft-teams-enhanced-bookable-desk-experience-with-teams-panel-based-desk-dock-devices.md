@@ -49,11 +49,11 @@ sources:
   - title: "Setting up Bookable Desks in Microsoft Teams"
     url: "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks"
     kind: "learn"
+  - title: "Bring Your Own Device Rooms in Teams Pro Management portal"
+    url: "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device"
+    kind: "learn"
   - title: "Whether a desk can be reserved through the hub at all (desk mode: Reservable, Drop-in, Assigned, Unavailable) (PowerShell)"
     url: "https://learn.microsoft.com/microsoft-365/places/powershell/set-placev3"
-    kind: "learn"
-  - title: "Whether peripheral data from Teams clients flows to the service for bookable desks (Teams Rooms Pro Management portal)"
-    url: "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device"
     kind: "learn"
 videos: []
 related: ["microsoft-teams-analytics-for-desk-utilization-on-teams-pro-management-portal","licensing","teams-premium"]
@@ -73,7 +73,7 @@ controls:
     scope: "other"
     ui:
       surface: "Places management web app"
-      path: "place > ellipsis (...) > Edit reservation settings"
+      path: "place > ellipsis (...) > Edit reservation settings > Restrict reservation to specific users or groups"
       docs: "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app"
     api:
       kind: "powershell"
@@ -105,19 +105,23 @@ changes:
     note: "New briefing: desk booking and guest reservations on Teams desk hubs, the per-device Shared Space licence, and the Places and data collection controls."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 65 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected: added the limited-time Teams Premium exception to the desk licence rule, removed an unsupported 'previously' claim and an over-broad reservation statement, extended the reservation-restriction path, updated the portal licence name, dropped the usage-review step."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 61
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "1a01a213e019ac90d6f5374e1d2f76a3"
+  claims: 72
+  confirmed: 71
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 2
+  hash: "75991ca5db6ffaa70a21bc9672d017e4"
 ---
 
 ## What's changing
@@ -132,7 +136,7 @@ The roadmap item lists this as Launched, General Availability, with an August CY
 
 ## Why it matters
 
-This turns a desk dock into a shared booking device, so the decision for a service owner is mostly about money and desk policy. Each hub is a licensed device, and visitors can now hold desks that previously only tenant users could reserve by plugging in. Microsoft's page says the organisation must configure the desk and the device before the hub can be used, so nothing reaches a tenant that has not deployed hubs.
+This turns a desk dock into a shared booking device, so the decision for a service owner is mostly about money and desk policy. Each hub is a licensed device, and visitors can reserve desks directly on the hub. Microsoft's page says the organisation must configure the desk and the device before the hub can be used, so nothing reaches a tenant that has not deployed hubs.
 
 Where hubs are deployed, expect two support questions: why a desk shows **Reserved** with no name (a guest booking), and why the hub offers no check-in button when a reservation requires check-in. Microsoft documents both behaviours, so tell facilities and help desk staff before hubs go live.
 
@@ -147,7 +151,7 @@ Where hubs are deployed, expect two support questions: why a desk shows **Reserv
 - Which account the hub itself signs in with is not described on the desk hub pages; see Open questions.
 
 **Autonomy & actions**
-- No change: the hub makes reservations only when a person connects a laptop or taps the screen.
+- Microsoft documents reservations by connecting a laptop running Teams, or by selecting **Reserve as guest** on the hub.
 
 **Change & support**
 - Desks set to **Assigned** or **Unavailable** in Microsoft Places can't be reserved through the hub, and the hub does not show those statuses; users find out through a Teams notification when they connect.
@@ -161,7 +165,7 @@ Where hubs are deployed, expect two support questions: why a desk shows **Reserv
 
 **No free desk licences from a hub.** A Shared Space licence bought for desks or BYOD rooms unlocks three extra $0 Single Space licences, but the page says that when the licence is used for a device it can't be used to acquire those extra licences.
 
-**The desk itself.** Microsoft Places says individual desk booking requires desks to be backed by a space licence. Microsoft has not said whether the hub's licence also counts as the desk's space licence (see Open questions).
+**The desk itself.** Microsoft Places says individual desk booking requires desks to be backed by a space licence. For a limited time, users with a Teams Premium licence can also book desks without a space licence. Microsoft has not said whether the hub's licence also counts as the desk's space licence (see Open questions).
 
 **Indirect costs.** The hub hardware, installation, and admin time to set up desks in Places.
 
@@ -187,7 +191,6 @@ Where hubs are deployed, expect two support questions: why a desk shows **Reserv
 - Check the `DeviceDataCollection` policy and the Pro Management portal data setting are enabled for users of hub desks.
 
 ### After rollout
-- Review desk usage in the Teams Rooms Pro Management portal or the Places management web app (see [/features/microsoft-teams-analytics-for-desk-utilization-on-teams-pro-management-portal/](/features/microsoft-teams-analytics-for-desk-utilization-on-teams-pro-management-portal/)).
 - Reconcile Shared Space licence counts against hubs in service.
 - Set desks under maintenance to Unavailable so the hub stops accepting reservations.
 
@@ -199,14 +202,14 @@ Where hubs are deployed, expect two support questions: why a desk shows **Reserv
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether a desk can be reserved through the hub at all (desk mode: Reservable, Drop-in, Assigned, Unavailable)</strong><br><small class="controls__note">Per desk. Assigned or Unavailable desks can't be reserved through the Teams desk hub. Places, Building or Desk Admin.</small></td><td data-label="Admin UI"><strong>Places management web app</strong><br>desk › ellipsis (...) › Edit properties › Mode <a href="https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PlaceV3 -Identity &lt;DeskOrWorkspacePlaceId&gt; -Mode @{Name='DropIn'}</code> <a href="https://learn.microsoft.com/microsoft-365/places/powershell/set-placev3" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users or groups can reserve a desk</strong><br><small class="controls__note">The web app option is 'Restrict reservation to specific users or groups'. Effect on guest reservations made on the hub is not documented.</small></td><td data-label="Admin UI"><strong>Places management web app</strong><br>place › ellipsis (...) › Edit reservation settings <a href="https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CalendarProcessing &lt;desk_mailbox_alias&gt; -BookInPolicy &lt;BookableGroupDL&gt;</code> <a href="https://learn.microsoft.com/microsoft-365/places/room-desk-booking/desks" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users or groups can reserve a desk</strong><br><small class="controls__note">The web app option is 'Restrict reservation to specific users or groups'. Effect on guest reservations made on the hub is not documented.</small></td><td data-label="Admin UI"><strong>Places management web app</strong><br>place › ellipsis (...) › Edit reservation settings › Restrict reservation to specific users or groups <a href="https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CalendarProcessing &lt;desk_mailbox_alias&gt; -BookInPolicy &lt;BookableGroupDL&gt;</code> <a href="https://learn.microsoft.com/microsoft-365/places/room-desk-booking/desks" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether visitors can use Reserve as guest on a desk hub</strong><br><small class="controls__note">Microsoft Learn documents no setting for guest reservations at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether peripheral data from Teams clients flows to the service for bookable desks</strong><br><small>Tenant</small><br><small class="controls__note">Portal setting is tenant-wide and enabled by default; the PowerShell policy applies to users. Turning either off stops desk reports.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Settings › General › BYOD Rooms and Desk management <a href="https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsBYODAndDesksPolicy -Identity &lt;policy name&gt; -DeviceDataCollection Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 - **Roles.** The Places management web app is for Places, Building and Desk Admins. The `EnablePlacesWebApp` setting must be enabled for the tenant, and the admin account needs an Exchange licence and a mailbox.
-- **Pro Management portal access** needs at least one Pro, Premium or Teams Shared Device licence in the tenant.
+- **Pro Management portal access** needs at least one Pro, Premium or Teams Shared Space licence (called Teams Shared Device in the portal documentation) in the tenant.
 - **Guest bookings.** Microsoft Learn documents no setting that turns off **Reserve as guest** at the time of writing (November 2026). Desk mode is the documented way to stop all hub reservations at a desk: Assigned and Unavailable desks can't be reserved through the hub.
 - **Reservation settings** can't be changed while a desk is in Assigned or Unavailable mode. How booking restrictions apply to guest reservations made on the hub is not documented.
 - **Data collection.** The per-user `DeviceDataCollection` policy and the tenant-wide Pro Management portal setting both govern peripheral data. Microsoft warns that turning the policy off for users stops BYOD and desk information flowing to the service.
@@ -228,15 +231,7 @@ impact: Low. Only people who sit at desks fitted with a Teams desk hub, and the 
 <!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first paragraph / behaviour: Previously, only tenant users could reserve these desks by plugging in. | Found: Searched: Teams desk hub previous tenant users reserve automatically app updates guest reservations. Opened devices-release-notes, bookable-desks and desk hub support; none establishes the previous tenant-only restriction. | Fix: Replace 'visitors can now hold desks that previously only tenant users could reserve by plugging in' with 'visitors can reserve desks directly on the hub'.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: There is no change in autonomy, and the hub makes reservations only when someone connects a laptop or taps its screen. | Found: Searched: Teams desk hub only reservations laptop touchscreen. Opened desk hub support, bookable-desks and devices-release-notes; they describe these workflows but do not state an exhaustive restriction or establish unchanged autonomy. | Fix: Replace the bullet with 'Microsoft documents reservations by connecting a laptop running Teams, or by selecting Reserve as guest on the hub.'
-- [contradicted, blocker] Cost and licensing: The desk itself / licensing: Individual desk booking requires desks to be backed by a space licence, without an exception. | Found: Individual desk booking is a premium feature that requires desks to be backed by a space license. For a limited time, users with a Teams Premium license can also book desks that aren't backed by a space license. | Fix: Add immediately after the requirement: 'For a limited time, users with a Teams Premium licence can also book desks without a space licence. Microsoft's Places licence requirements page says customers with active Teams Premium subscriptions retain premium features until renewal.' Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements. | Source: https://learn.microsoft.com/microsoft-365/places/room-desk-booking/desks
+- [contradicted, blocker] controls[1].api; Governance guidance: At rollout / command: Set-CalendarProcessing <desk_mailbox_alias> -BookInPolicy <BookableGroupDL> restricts which users or groups can reserve a desk. | Found: The AllBookInPolicy parameter specifies whether to automatically approve in-policy requests from all users ... $true: In-policy requests from all users are automatically approved. This value is the default. | Fix: Add the deciding parameter: 'Set-CalendarProcessing <desk_mailbox_alias> -BookInPolicy <BookableGroupDL> -AllBookInPolicy $false'. Add to the note: 'BookInPolicy lists users or groups whose in-policy requests are automatically approved; AllBookInPolicy must be false to disable automatic approval for everyone. Existing delegate-approval policies remain separate.' Cite https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing. Keep the caveat and test concerning guest bookings. | Source: https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Price / admin-path: Shared Space is purchased at Microsoft 365 admin center > Billing > Purchase services. | Found: In the Microsoft 365 admin center, go to Billing > Purchase services. | Fix: Retain this as the route given by the cited licensing page, but add: 'Microsoft's desk licensing purchase guide instead gives Marketplace for MCA purchases and the Volume Licensing Center for Enterprise Agreements.' Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license
-- [supported, minor] Cost and licensing: No free desk licences from a hub / licensing: A Shared Space licence for desks or BYOD rooms unlocks three additional $0 Single Space licences. | Found: When a Teams Shared Space license is provisioned for a bookable desk or BYOD room, the admin will see three additional $0 Microsoft Teams Shared Space - Single Space licenses | Fix: Add: 'These are an entitlement, not automatically provisioned licences: administrators must acquire them separately. The desk purchase guide gives MCA Marketplace and Enterprise Agreement Volume Licensing routes.' Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks, which explicitly says they are not generated automatically and differs from the general page. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Reservation restrictions are at Places management web app > place > ellipsis (...) > Edit reservation settings. | Found: Restrict reservation to specific users or groups ... In the Places management web app, find the place you want to configure. Select the ellipsis (...) next to it, then select Edit reservation settings. | Fix: Extend controls[1].ui.path and the rendered table path to 'place > ellipsis (...) > Edit reservation settings > Restrict reservation to specific users or groups'. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app
-- [supported, minor] controls[1].api; Governance controls table; Governance guidance: At rollout / command: Set-CalendarProcessing <desk_mailbox_alias> -BookInPolicy <BookableGroupDL> applies a desk booking policy. | Found: You can use the Exchange PowerShell Set-CalendarProcessing cmdlet to apply booking policies. ... Set-CalendarProcessing <desk_mailbox_alias> -BookInPolicy <BookableGroupDL> | Fix: The desk page gives this call, but the Exchange resource-mailbox guidance says AllBookInPolicy defaults to true and scoped booking requires it to be false. Use 'Set-CalendarProcessing -Identity <desk_mailbox_alias> -AutomateProcessing AutoAccept -AllBookInPolicy $false -AllRequestInPolicy $false -BookInPolicy <BookableGroupDL>' and cite https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes#appendix-common-booking-and-delegation-scenarios and https://learn.microsoft.com/powershell/module/exchangepowershell/set-calendarprocessing. Preserve the guest-booking caveat. | Source: https://learn.microsoft.com/microsoft-365/places/room-desk-booking/desks
-- [supported, minor] Governance controls: Pro Management portal access / licensing: Portal access requires at least one Pro, Premium or Teams Shared Device licence in the tenant. | Found: To have access to the portal, you'll need at least one pro, premium, or Teams Shared Device (TSD) license. | Fix: Change 'Teams Shared Device licence' to 'Teams Shared Space licence (called Teams Shared Device in the portal documentation)' to agree with the current licence name documented at https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license. | Source: https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device
-- [supported, minor] Governance guidance: After rollout / behaviour: Desk usage analytics can be viewed in the Teams Rooms Pro Management portal and Places management web app. | Found: IT admins can view usage analytics for bookable desks on the Teams Rooms Pro Management portal as well as the Places Management Web app. | Fix: Add to the usage-review bullet: 'The Bookable Desks setup page still describes its usage reports as preview and says they do not require a licence to access; the licensing page associates desk usage analytics with space licensing.' Both pages are already cited. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist tells administrators to review desk usage analytics, but the controls table has no analytics-access row. | Found: Checklist: 'Review desk usage in the Teams Rooms Pro Management portal or the Places management web app'. Table: desk modes, reservation restrictions, guest-switch absence and peripheral data collection only. | Fix: The After rollout usage-review step has no corresponding controls-table row. Remove that checklist bullet if retaining the current table; do not add an unverified row.
+- [supported, minor] Cost and licensing: Price / admin-path: The licence is bought in Microsoft 365 admin center under Billing > Purchase services. | Found: In the Microsoft 365 admin center, go to Billing > Purchase services. ... select View products. ... Collaboration and communication ... Microsoft Teams Shared Space ... Details. | Fix: Give the rest of the cited route: 'Billing > Purchase services > View products > Collaboration and communication > Microsoft Teams Shared Space > Details'. Add: 'For MCA purchases, the Places purchasing guide instead gives Marketplace > Microsoft Teams Shared Space > Details > Select a plan > Microsoft Teams Shared Space.' Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks, which documents that alternative. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license
 -->

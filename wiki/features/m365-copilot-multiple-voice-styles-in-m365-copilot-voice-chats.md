@@ -55,15 +55,17 @@ changes:
     note: "Correction after verification: licensing model set to included, summary reworded as a plan, and unsupported claims about group-level switching and usage-report identification removed."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-22"
+  status: "verified-with-gaps"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 44
+  confirmed: 44
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -162,4 +164,10 @@ The same Windows page says web grounding can be disabled by turning off optional
 risk: Low. The roadmap describes a choice of voice style inside voice chat, and Microsoft Learn says voice chats follow the same data protection commitments as text and store no audio.
 cost: Low. Plan for indirect admin and help-desk time for communication. No separate voice-style price or meter is published; the product licence requirements are documented, but voice-style-specific eligibility is not yet published.
 impact: Low. Only users who start voice chats will notice a new choice of voice, and the roadmap lists no change to what voice chat can reach or do.
+-->
+
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Data exposure; rationale: risk / behaviour: No user or Copilot audio is stored. | Found: No user or Copilot audio is stored. | Fix: Qualify the audio-storage sentence and risk rationale: 'The Windows page says no user or Copilot audio is stored. Microsoft's voice FAQ qualifies this: if feedback is turned on, conversation audio is temporarily stored for feedback and deleted after 48 hours.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64, which states: 'If feedback is turned on, conversation audio is temporarily stored for users to provide feedback to Microsoft' and 'After 48 hours, this audio data is deleted.' | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
 -->

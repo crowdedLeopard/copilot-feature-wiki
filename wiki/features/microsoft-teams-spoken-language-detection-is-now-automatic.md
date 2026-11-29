@@ -87,19 +87,23 @@ changes:
     note: "New briefing: automatic spoken language detection replaces manual selection in Interpreter and multilingual speech recognition meetings."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected the Scope section: the listed licence prerequisites are now labelled as those for simultaneous interpretation, since consecutive interpretation reaches participants without a Microsoft Copilot licence."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "0aa17d75683b87e7c7c369e7616516ec"
+  contradicted: 0
+  attempts: 0
+  hash: "01619039a16be156bfd61c1b6536f4c5"
 ---
 
 ## What's changing
@@ -143,7 +147,7 @@ The indirect cost is communication to multilingual teams and help-desk time.
 ## Scope
 
 - **Who:** participants in Teams meetings where Interpreter is enabled or multilingual speech recognition is turned on in meeting options, as the roadmap item describes.
-- **Interpreter prerequisites:** an eligible Microsoft 365 base licence, an eligible Teams licence and a Microsoft Copilot licence, or a Teams Rooms Pro licence for Teams Rooms devices. Interpreter is not supported in Teams events, on Microsoft Teams Rooms on Android or in Microsoft Teams free.
+- **Simultaneous interpretation prerequisites:** an eligible Microsoft 365 base licence, an eligible Teams licence and a Microsoft Copilot licence, or a Teams Rooms Pro licence for Teams Rooms devices. Interpreter is not supported in Teams events, on Microsoft Teams Rooms on Android or in Microsoft Teams free.
 - **Clouds:** Worldwide (Standard Multi-Tenant) is the only cloud the roadmap item lists.
 - **Platforms:** Android, Desktop, iOS, Mac and Web.
 - **Rollout:** General Availability and Targeted Release; status Rolling out, target April CY2026.
@@ -191,13 +195,4 @@ No row in the table changes how Teams detects the spoken language. The Interpret
 risk: Low. The change alters how the spoken language is chosen, not what Teams captures or where transcripts are stored; the main exposure is inaccurate text where detection misjudges a language.
 cost: Low. The roadmap item names no licence or charge for the change; the cost is communication and help-desk time. Interpreter keeps its Microsoft Copilot licence requirement.
 impact: Medium. People who hold meetings with Interpreter or multilingual speech recognition lose the manual spoken language choice; other meetings are not named in the roadmap item.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Interpreter prerequisites / licensing: A Microsoft Copilot licence is a general user prerequisite for Interpreter, without distinguishing interpretation modes. | Found: Once activated by an eligible meeting organizer, consecutive interpretation provides interpreted audio for all meeting participants regardless of whether they have a Microsoft Copilot license. | Fix: Change the label 'Interpreter prerequisites' to 'Simultaneous interpretation prerequisites' so the listed user and Teams Rooms licence requirements are not applied to consecutive interpretation. The existing Cost and licensing paragraph already distinguishes consecutive interpretation. Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Live translated captions and transcription / licensing: The transcription and captions admin page requires the organizer to have Teams Premium for attendees to use live translated captions. | Found: The meeting or event organizer must have a Teams Premium license for attendees to use live translated captions. | Fix: Replace the captions part of the bullet with: 'The transcription and captions admin page requires the organiser to have Teams Premium for live translated captions. Microsoft Support also documents access through an organiser's Teams Premium or Microsoft Copilot licence, or for individually licensed participants.' Cite https://support.microsoft.com/office/use-live-captions-in-microsoft-teams-meetings-4be2d304-f675-4b57-8347-cbd000a21260 alongside the existing admin page. | Source: https://learn.microsoft.com/microsoftteams/meeting-transcription-captions
-- [supported, minor] Cost and licensing: Live translated captions and transcription / licensing: The transcription and captions admin page requires the organizer to have Teams Premium for attendees to use live translated transcription. | Found: The meeting or event organizer must have a Teams Premium license for attendees to use live translated transcription. | Fix: Replace the transcription part of the bullet with: 'The transcription and captions admin page requires the organiser to have Teams Premium for live translated transcription. Microsoft Support also says translated transcription is available through an organiser's Teams Premium or Microsoft Copilot licence, or for individually licensed participants.' Cite https://support.microsoft.com/office/use-live-captions-in-microsoft-teams-meetings-4be2d304-f675-4b57-8347-cbd000a21260 alongside the existing admin page. | Source: https://learn.microsoft.com/microsoftteams/meeting-transcription-captions
 -->

@@ -104,18 +104,20 @@ changes:
     note: "Corrected after verification: local-file labels and encryption are honoured per Microsoft's data-protection page, the service description gives the licence for Edit with Copilot in Excel, and two unsupported checklist items were removed."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-22"
+  status: "held"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 52
+  claims: 54
+  confirmed: 51
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "0b69a8fafb68d2b0b139b393d3a110fc"
 ---
 
@@ -205,4 +207,12 @@ The licence row decides who holds Copilot, and assigning licences needs at least
 risk: Medium. Copilot would edit workbooks stored on the device, and Microsoft has not described how those files are processed; the connected-experiences policy that governs Copilot in Excel already exists.
 cost: Low. No separate licence, meter or price for this feature is published; Microsoft describes Copilot as an add-on plan, so the known cost is admin time and licences already planned.
 impact: Medium. Aimed at Excel users on Desktop and Mac who keep workbooks on their device and use Copilot; no admin setting is documented for it and admins are not asked to act.
+-->
+
+<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] summary; What's changing; Governance guidance; Open questions / absence: Microsoft Learn does not yet describe local file support for Agent Mode in Excel. | Found: Local file support for Excel Agent Mode: Added support for Excel Agent Mode in modern Excel workbooks stored on your device, giving you the flexibility to query Copilot Chat no matter where your files are located. | Fix: Replace the documentation-absence statements with: 'The roadmap still lists In development with a March CY2026 target, but Microsoft's Current Channel release notes document local file support for Excel Agent Mode in Version 2601 (Build 19628.20214), dated 17 February 2026.' Cite https://learn.microsoft.com/officeupdates/current-channel#version-2601-february-17. Remove the instruction to wait for the first documentation of local support. | Source: https://learn.microsoft.com/officeupdates/current-channel
+- [contradicted, blocker] Why it matters / absence: No source says existing behaviour changes. | Found: Local file support for Excel Agent Mode: Added support for Excel Agent Mode in modern Excel workbooks stored on your device | Fix: Remove 'and no source says existing behaviour changes'. The Current Channel notes explicitly document added local-file support; this does not by itself establish automatic editing or a feature-specific default. | Source: https://learn.microsoft.com/officeupdates/current-channel
+- [contradicted, blocker] Scope / absence: Whether local file support has its own version, channel or platform prerequisite is not stated. | Found: ## Version 2601: February 17 Version 2601 (Build 19628.20214) ### Excel Local file support for Excel Agent Mode: Added support for Excel Agent Mode in modern Excel workbooks stored on your device | Fix: Replace the sentence with: 'Microsoft's Current Channel notes list local file support for Excel Agent Mode in Version 2601 (Build 19628.20214), dated 17 February 2026.' Cite https://learn.microsoft.com/officeupdates/current-channel#version-2601-february-17. Do not present this release entry as a universal minimum version for all platforms. | Source: https://learn.microsoft.com/officeupdates/current-channel
 -->

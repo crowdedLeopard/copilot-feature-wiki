@@ -1,0 +1,984 @@
+{
+  "slug": "microsoft-purview-dspm-data-risk-assessments-item-level-investigation-and-remediati-523202",
+  "roadmapId": 523202,
+  "title": "Microsoft Purview DSPM: item-level investigation and remediation of overshared SharePoint items in data risk assessments (Worldwide)",
+  "status": "verified-with-gaps",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 71,
+    "confirmed": 71,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "The briefing's feature behaviour, prerequisites, controls and roadmap facts are supported. Minor corrections should distinguish app registration from consent permissions, mention the documented file-count accuracy caveat, and cite the separate government-cloud roadmap item.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "Roadmap item 523202 is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The record lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Scope: Clouds and platform",
+      "type": "record",
+      "claim": "The same capability is listed for GCC, GCC High and DoD under roadmap item 557557.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "557557: \"title\": \"Microsoft Purview: DSPM data risk assessments: item-level investigation & remediation\"; \"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": "minor",
+      "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=557557 to sources as a roadmap source for the government-cloud statement and its April CY2026 target."
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Roadmap item 557557 has a target of April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "557557: \"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The cited data risk assessments Learn page does not distinguish between clouds.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview data-security-posture-management-oversharing item-level Worldwide GCC clouds availability; opened data-security-posture-management-oversharing in full, which gives no cloud-specific distinction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; What's changing; Why it matters; Governance controls; rationale: risk",
+      "type": "default",
+      "claim": "Item-level scanning and remediation require an administrator to register an app and complete authentication, supporting admin-opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Microsoft 365 custom assessments optionally support item-level scanning with remediation actions when you complete a one-time authentication process. To specify the required settings, you must have a registered Entra application.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Item-level scanning is a custom-assessment option rather than part of the default weekly assessment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "A default data risk assessment automatically runs weekly for the top 100 SharePoint sites based on usage in your organization. ... Microsoft 365 custom assessments optionally support item-level scanning with remediation actions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Items with sharing links for external or anonymous users are flagged as potentially overshared.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "This scan identifies items as potentially overshared if they have a sharing link for external or anonymous users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Item-level insights show any applied sensitivity label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "and also shows any applied sensitivity label and the owner of each item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Item-level insights show the owner of each item.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "and also shows any applied sensitivity label and the owner of each item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "Opening the completed custom assessment exposes item-level insights on the Potentially overshared items tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "When the scan is complete, open the custom assessment and view item-level insights from the Potentially overshared items tab",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Resolve is an available action for selected items deemed not at risk.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Resolve, for example if you decide the item isn't at risk of oversharing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Administrators can apply or change a sensitivity label on identified items from the assessment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Apply sensitivity label for items that are identified as currently unlabeled or should have a different sensitivity label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; What's changing; Risk assessment: Change & support; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "Notify sends an email notification to the site owner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Notify the site owner with an email notification (not customizable).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The notification email cannot be customised.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Notify the site owner with an email notification (not customizable).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The notification provides a route to the SharePoint site to manage access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "It also contains options for them to go to the SharePoint site to manage access to the items from there",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The notification provides a read-only view of item-level results in the Microsoft Purview portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "or to the Microsoft Purview portal for a read-only view of the item-level scan results",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "That read-only view shows only items and sites the recipient owns.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "a read-only view of the item-level scan results that only show items and sites that they own.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationales: risk and impact",
+      "type": "behaviour",
+      "claim": "Remove sharing link deletes an existing link so it can no longer provide access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Remove sharing link to remove the existing sharing link so it can no longer be used to access the item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft advises using Remove sharing link sparingly because it could prevent legitimate access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "This is an action to be used sparingly because it could prevent people from accessing the item legitimately.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Autonomy & actions and Change & support",
+      "type": "behaviour",
+      "claim": "After removal, the site or item owner must set a less permissive sharing link for authorised users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "In this scenario, the site owner or item owner must then set a less permissive sharing link type for authorized users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Assessment results can be exported as Excel, CSV, JSON or TSV files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Both the default and custom data risk assessments provide an Export option that let you save and customize the data into a choice of file formats (Excel, CSV, JSON, TSV).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope: Prerequisite",
+      "type": "behaviour",
+      "claim": "The Entra app is registered for accounts in this organisational directory only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+      "quote": "Supported account types: Accounts in this organizational directory only",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Prerequisite; Risk assessment: Security & identity; Governance guidance",
+      "type": "applicability",
+      "claim": "Application.Read.All is one of the app's six required Microsoft Graph application permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+      "quote": "API permissions: Microsoft APIs > Microsoft Graph > Application permissions ... Application: Application.Read.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope: Prerequisite",
+      "type": "applicability",
+      "claim": "The app requires the Microsoft Graph application permission Directory.Read.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+      "quote": "Directory: Directory.Read.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "summary; Why it matters; Risk assessment; Scope; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "The app requires the Microsoft Graph application permission Files.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+      "quote": "Files: Files.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope: Prerequisite",
+      "type": "applicability",
+      "claim": "The app requires the Microsoft Graph application permission SensitivityLabels.Read.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+      "quote": "SensitivityLabels: SensitivityLabels.Read.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "summary; Why it matters; Risk assessment; Scope; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "The app requires the Microsoft Graph application permission Sites.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+      "quote": "Sites: Sites.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Scope: Prerequisite",
+      "type": "applicability",
+      "claim": "The app requires the Microsoft Graph application permission User.Read.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+      "quote": "User: User.Read.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity; Scope: Prerequisite; Governance guidance",
+      "type": "behaviour",
+      "claim": "The item-level app requires tenant admin consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+      "quote": "Grant admin consent for your tenant",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters; Risk assessment; Scope: Prerequisite; rationale: risk",
+      "type": "behaviour",
+      "claim": "The documented item-level app setup requires a client secret.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+      "quote": "Now create a client secret for this app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The client secret value is shown only once.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+      "quote": "Copy and securely save the value immediately. It will only be shown once.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note; Risk assessment: Security & identity; Governance guidance",
+      "type": "role",
+      "claim": "The prerequisite page names Cloud Application Administrator, Application Administrator or Privileged Role Administrator for creating and configuring the registered app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+      "quote": "You must have one of the following Entra roles to create and configure the required registered app: Cloud Application Administrator; Application Administrator; Privileged Role Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance guidance: Before rollout, Register the Entra app",
+      "type": "role",
+      "claim": "The setup instruction associates those three roles with configuring the six permissions and granting admin consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+      "quote": "You must have one of the following Entra roles to create and configure the required registered app ... Cloud Application Administrator ... Application Administrator ... Privileged Role Administrator ... Grant admin consent for your tenant",
+      "severity": "minor",
+      "fix": "Retain the app-registration role list, but add: 'The DSPM prerequisite page lists those three roles for setup; Entra's consent guidance separately excludes Microsoft Graph application permissions from Cloud Application Administrator and Application Administrator consent powers. Use Privileged Role Administrator for granting these permissions.' Cite https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent, which states that exclusion and the Privileged Role Administrator requirement."
+    },
+    {
+      "n": 39,
+      "where": "Scope: Content; controls[1].note",
+      "type": "availability",
+      "claim": "Item-level scanning and remediation apply to Microsoft 365 and are currently restricted to SharePoint sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Item-level scanning and remediation for items that are potentially overshared is applicable to Microsoft 365 only, and currently restricted to SharePoint sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope: Content; Open questions",
+      "type": "availability",
+      "claim": "OneDrive is not currently supported for item-level scanning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "OneDrive currently isn't supported for item-level scanning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Limits; Why it matters; Risk assessment; controls[1].note; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "Item-level scanning currently permits a maximum of 10 SharePoint sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "A current maximum of 10 SharePoint sites for item-level scanning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Limits",
+      "type": "behaviour",
+      "claim": "The maximum is 200,000 items per location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "A maximum of 200,000 items per location, which applies to both a custom data risk assessment and a default data risk assessment. The count of files reported might not be accurate when there are more than 100,000 files per location.",
+      "severity": "minor",
+      "fix": "Add to the 200,000-item limit sentence: 'The count of files reported might not be accurate when there are more than 100,000 files per location.' The qualification is on https://learn.microsoft.com/purview/data-security-posture-management-oversharing."
+    },
+    {
+      "n": 43,
+      "where": "Scope: Limits",
+      "type": "behaviour",
+      "claim": "Microsoft instructs administrators to wait at least 48 hours after a custom assessment runs to see results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "After a custom assessment has run, wait at least 48 hours to see the results that don't update again.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Limits; Cost and licensing: Indirect costs; Governance guidance",
+      "type": "behaviour",
+      "claim": "Custom assessment results expire after 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "To rerun a custom data risk assessment, and to see results after the 30-day expiration, use the duplicate option",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Limits; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Duplicating the assessment creates a new assessment with the same selections to rerun it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "use the duplicate option to create a new assessment with the same selections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope: Roles; controls[2].note",
+      "type": "role",
+      "claim": "Microsoft Entra Compliance Administrator can create data risk assessments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-permissions",
+      "quote": "| Create data risk assessments | ✓ | ✓ | ✓ | ✕ | ✕ | Not applicable |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: Roles; controls[2].note",
+      "type": "role",
+      "claim": "Microsoft Entra Global Administrator can create data risk assessments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-permissions",
+      "quote": "| Create data risk assessments | ✓ | ✓ | ✓ | ✕ | ✕ | Not applicable |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Roles; controls[2].governs; Governance guidance; rationale: impact",
+      "type": "role",
+      "claim": "The Microsoft Purview Compliance Administrator role group can create data risk assessments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-permissions",
+      "quote": "| Create data risk assessments | ✓ | ✓ | ✓ | ✕ | ✕ | Not applicable |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Roles; Risk assessment: Data exposure; controls[3].note; Governance guidance",
+      "type": "role",
+      "claim": "Viewing file details requires the additional Content Explorer Content Viewer or Content Explorer List Viewer role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-permissions",
+      "quote": "| View file details for data risk assessments | ✕ | ✕ | ✕ | ✕ | ✕ | Content Explorer Content Viewer  Content Explorer List Viewer |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Microsoft Entra admin center route is Entra ID > App registrations > app > API permissions > Add a permission > Microsoft Graph > Application permissions > Select permissions > permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity-platform/quickstart-configure-app-access-web-apis",
+      "quote": "Browse to Entra ID > App registrations, and then select your client application. ... Select API permissions > Add a permission > Microsoft Graph > Application permissions. ... All permissions exposed by Microsoft Graph are shown under Select permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].api; controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/servicePrincipals/{id}/appRoleAssignedTo grants application permissions, using appRoleId, principalId for the DSPM client service principal, and resourceId in the body.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/serviceprincipal-post-approleassignedto",
+      "quote": "POST /servicePrincipals/{id}/appRoleAssignedTo ... App roles that are assigned to service principals are also known as application permissions. ... principalId ... resourceId ... appRoleId ... POST https://graph.microsoft.com/v1.0/servicePrincipals/",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].ui; controls[1].note; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The Purview route to the scan-level choice is DSPM > Discover > Data risk assessments > Create custom assessment > Scan level > Item-level, followed by Authenticate to supply the app details.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Microsoft Purview portal > DSPM > Discover > Data risk assessments ... select Create custom assessment ... Select Item-level on the Scan level page, and then Authenticate to specify the Entra application information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].api; Governance controls table and notes",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph operation for running DSPM data risk assessments is documented as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DSPM data risk assessments PowerShell Microsoft Graph API create run item-level assessment; opened oversharing, prerequisites and Graph appRoleAssignedTo pages. Results cover portal assessments, unrelated threat assessments and AI collection policies, not an assessment operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Compliance Administrator role-group members are added in Purview at Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Go to Settings > Roles and scopes ... Select Role groups. ... On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit on the control bar. ... On Edit members of the role group, select Choose users or Choose groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds the specified user to a role group in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Add-RoleGroupMember [-Identity] <RoleGroupIdParameter> -Member <SecurityPrincipalIdParameter> ... Applicable: ... Security & Compliance ... The Member parameter specifies who you want to add to the role group. ... User ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Content Explorer role-group members are added in Purview at Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Go to Settings > Roles and scopes ... Select Role groups. ... On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit on the control bar. ... On Edit members of the role group, select Choose users or Choose groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds the specified user to a Content Explorer role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... The Member parameter specifies who you want to add ... User ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[4].ui and controls[4].api; Governance controls table and notes",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant setting to disable individual DSPM item-remediation actions, on either the UI or automation surface, as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DSPM item-level remediation disable Remove sharing link action permissions setting; opened oversharing, DSPM permissions and Purview permissions pages. Results describe actions and general role controls, not per-action disabling.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls: final note",
+      "type": "role",
+      "claim": "The documented portal procedure for adding role-group members uses an admin account assigned Role management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Sign in to the Microsoft Purview portal by using credentials for an admin account assigned the Role management role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "front matter: licensing.model and notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "The classic DSPM get-started page names Microsoft 365 E5 or Microsoft Purview Suite as the licence needed to access DSPM, supporting included licensing for an option inside that product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
+      "quote": "To access and use DSPM, you need a Microsoft 365 E5 or Microsoft Purview Suite (formerly known as Microsoft 365 E5 Compliance) license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The current DSPM prerequisite page requires a supporting licence and points to the Purview service description.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-considerations",
+      "quote": "You have a supporting license for this Microsoft Purview solution, and your region is supported. For more information, see the Microsoft Purview service description.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Purview service description requires a licence for any user benefiting from the service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Any user benefiting from the service requires a license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Users assigned a Purview role for use in the portal are an example of users benefiting from the service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Users with a Purview role assigned for use in the Microsoft Purview portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "SharePoint site owners and members need the required licence when a Purview policy or feature is used on their site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "For shared locations, such as SharePoint sites, Microsoft 365 Groups, and Teams channel messages, users with the owner or member role must have the required license assigned when a Purview policy or feature is used on the site, mailbox, or Team.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "The Purview billing models page does not list data risk assessments among pay-as-you-go capabilities as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DSPM item-level scanning investigation remediation license price billing meter; opened purview-billing-models in full. Its capability tables name on-demand classification and Data Security Investigations, but not data risk assessments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "A licence specific to item-level investigation and remediation is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DSPM item-level scanning investigation remediation license price billing meter; opened classic get-started, current considerations, service description and billing models. Found product-level licensing, not a distinct item-level entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published; rationale: cost",
+      "type": "absence",
+      "claim": "A price or meter specific to item-level investigation and remediation is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DSPM item-level scanning investigation remediation license price billing meter; opened billing models, current considerations, service description and oversharing. Results name neighbouring investigation and classification meters, not an item-level assessment price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "On-demand classification of SharePoint and OneDrive content is a separately listed pay-as-you-go capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Other Microsoft Purview solutions that use pay-as-you-go pricing ... On-demand classification | Applies when you run a scan to identify and classify sensitive content in data stored in SharePoint and OneDrive | Asset, based on the number classified per scan",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Cost and licensing: Meter",
+      "type": "behaviour",
+      "claim": "The default assessment's Identify tab offers an optional on-demand classification scan, distinct from choosing item-level scanning in a custom assessment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "Use the Identify tab to identify how much data has been scanned or not scanned for sensitive information types, with an option to initiate an on-demand classification scan as needed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls: permissions note; Open questions: remediation roles",
+      "type": "absence",
+      "claim": "The DSPM permissions page does not enumerate item-remediation actions separately or explicitly say whether a view-only role can take them.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview data risk assessments item-level remediation view-only roles permissions; opened DSPM permissions and oversharing. The activities table lists Create data risk assessments, View data risk assessments and View file details, not individual item-remediation activities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Open questions: authentication",
+      "type": "behaviour",
+      "claim": "Fabric assessments support Federated Credentials authentication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+      "quote": "In the Configure Fabric Settings box, enter the authentication values using Federated Credentials (recommended, more secure) or Client Secret.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T03:48:21.545Z",
+    "summary": {
+      "links": 12,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dspm-for-ai-considerations",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/data-security-posture-management-considerations",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/data-security-posture-management-get-started",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/data-security-posture-management-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/purview-billing-models",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity-platform/quickstart-configure-app-access-web-apis",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=523202",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/serviceprincipal-post-approleassignedto",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/purview-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether item-level scanning and remediation can run: the Graph application permissions of the DSPM app",
+        "docs": "https://learn.microsoft.com/entra/identity-platform/quickstart-configure-app-access-web-apis",
+        "reachable": true,
+        "segments": [
+          "Entra ID",
+          "App registrations",
+          "API permissions",
+          "Add a permission",
+          "Microsoft Graph",
+          "Application permissions",
+          "Select permissions",
+          "permission"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether item-level scanning and remediation can run: the Graph application permissions of the DSPM app",
+        "docs": "https://learn.microsoft.com/graph/api/serviceprincipal-post-approleassignedto",
+        "reachable": true,
+        "token": "/v1.0/servicePrincipals/appRoleAssignedTo",
+        "found": false
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Running an item-level scan in a custom data risk assessment",
+        "docs": "https://learn.microsoft.com/purview/data-security-posture-management-oversharing",
+        "reachable": true,
+        "segments": [
+          "DSPM",
+          "Discover",
+          "Data risk assessments",
+          "Create custom assessment",
+          "Scan level",
+          "Item-level"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Who can create data risk assessments (Compliance Administrator role group membership)",
+        "docs": "https://learn.microsoft.com/purview/purview-permissions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Roles and scopes",
+          "Role groups",
+          "Role groups for Microsoft Purview solutions",
+          "role group",
+          "Edit",
+          "Edit members of the role group",
+          "Choose users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Who can create data risk assessments (Compliance Administrator role group membership)",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "reachable": true,
+        "token": "Add-RoleGroupMember",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Who can view file details in data risk assessments (Content Explorer role groups)",
+        "docs": "https://learn.microsoft.com/purview/purview-permissions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Roles and scopes",
+          "Role groups",
+          "Role groups for Microsoft Purview solutions",
+          "role group",
+          "Edit",
+          "Edit members of the role group",
+          "Choose users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Who can view file details in data risk assessments (Content Explorer role groups)",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "reachable": true,
+        "token": "Add-RoleGroupMember",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

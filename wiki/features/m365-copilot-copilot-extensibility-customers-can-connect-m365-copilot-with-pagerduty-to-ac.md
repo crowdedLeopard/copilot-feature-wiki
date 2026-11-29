@@ -101,7 +101,7 @@ controls:
     note: "ExternalConnection.ReadWrite.OwnedBy restricts the app to authorised connections; ExternalConnection.ReadWrite.All allows the app to read and write all external connections."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-11-29"
 roadmapModified: "2025-10-23T23:00:40"
 changes:
   - date: "2026-11-22"
@@ -114,19 +114,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 90 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-29"
+    note: "Corrected after verification: replaced the unsupported statement about Graph deletion scope with the documented permissions, attributed PagerDuty OAuth setup to the Schedules deployment guide, and trimmed checklist items with no matching control."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 88
+  claims: 94
+  confirmed: 94
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "52da66e2cba58ad234e145e3415e5232"
+  contradicted: 0
+  attempts: 0
+  hash: "fc8e7cf2de239dc35b3455a014b8b5db"
 ---
 
 ## What's changing
@@ -172,7 +176,7 @@ On the PagerDuty side, a PagerDuty Business or Enterprise plan licence is requir
 
 ## Scope
 
-The roadmap record lists Worldwide (Standard Multi-Tenant) and the Web platform. Learn's connector prerequisites page says that configuring and deploying Copilot connectors requires the AI administrator role in the Microsoft 365 admin center, and that a PagerDuty admin must complete the OAuth setup. The deployment guide itself says "You must be a Microsoft 365 admin".
+The roadmap record lists Worldwide (Standard Multi-Tenant) and the Web platform. Learn's connector prerequisites page says that configuring and deploying Copilot connectors requires the AI administrator role in the Microsoft 365 admin center. The PagerDuty Schedules deployment guide assigns OAuth prerequisite setup to a PagerDuty admin ([schedules deployment guide](https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-schedules-deployment)). The deployment guide itself says "You must be a Microsoft 365 admin".
 
 Prerequisites on the PagerDuty side are an account with administrator permission, API access, and an OAuth 2.0 app registered with Scoped OAuth. The Instance REST API URL depends on the PagerDuty service region: US or EU. Escalation policies are visible to all users in the organisation by default; schedules default to only people with access to the content in the data source. Staged rollout can limit results to up to 100 users and 15 Microsoft 365 groups, subject to access permissions ([schedules deployment guide](https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-schedules-deployment)).
 
@@ -180,21 +184,17 @@ Prerequisites on the PagerDuty side are an account with administrator permission
 
 ### Before rollout
 
-- Decide who may read escalation policies and schedules, and choose between visible to everyone and only people with access to the data source before creating the connection.
-- Confirm with the PagerDuty admin whether Advanced Permissions is enabled, because the connector honours it only when it is.
-- Ask the PagerDuty admin to register the OAuth app with the read scopes the deployment guide lists, and agree who stores the Client Secret.
+- Decide who may read escalation policies, and choose between visible to everyone and only people with access to the data source before creating the connection.
 - Check that the AI administrator role holder is available, as that role is needed to deploy.
 
 ### At rollout
 
 - Create the connection from the Gallery tab, using Custom setup when the default access setting is not wanted.
 - Use **Rollout to limited audience** for a first group of users and groups before opening the connection to the organisation.
-- Check the connection state on the Your Connections tab after the first crawl.
 
 ### After rollout
 
 - Review the access permissions shown for the connection in its details pane, and delete and recreate it if they do not match the intended visibility.
-- Watch for Failed connection states and the service health notifications Learn describes for permanent crawl failures.
 - Re-read the roadmap item and the Learn pages when the status changes from In development.
 
 ## Governance controls
@@ -213,7 +213,7 @@ Prerequisites on the PagerDuty side are an account with administrator permission
 
 All four rows below are admin centre settings. Learn's connector prerequisites page names the AI administrator role for deploying and managing connectors. The access setting is chosen at creation and the page states that updating it afterwards is not supported, so the route to change it is the delete row.
 
-Staged rollout limits who sees connector data in Search and Copilot results; it does not change the access permissions. The Copilot Visibility toggle is described on Learn for partner data sources, and the page read does not say whether it covers these connectors. Microsoft Learn documents the Graph delete operation for connections an app created or was authorised to manage, and does not say whether it covers connections created from the admin center gallery.
+Staged rollout limits who sees connector data in Search and Copilot results; it does not change the access permissions. The Copilot Visibility toggle is described on Learn for partner data sources, and the page read does not say whether it covers these connectors. Microsoft Graph documents deletion of external connections; ExternalConnection.ReadWrite.OwnedBy restricts the app to authorised connections, while ExternalConnection.ReadWrite.All permits management of all external connections.
 
 ## Open questions
 
@@ -226,13 +226,4 @@ Staged rollout limits who sees connector data in Search and Copilot results; it 
 risk: Medium. Once a connection is created, all users in the organisation can access indexed escalation policies by default, and access permissions cannot be updated after creation, so the choice needs making before deployment.
 cost: Low. Learn states that indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences, and Copilot grounding needs a Microsoft 365 Copilot licence; the visible cost is admin time and PagerDuty-side plan needs.
 impact: Low. Admins and PagerDuty admins set it up; users notice only when Copilot answers on-call or escalation questions after an admin has deployed a connection.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls / absence: Microsoft does not say whether Graph deletion covers connections created from the admin center gallery. | Found: ExternalConnection.ReadWrite.All ... Allows the app to read and write all external connections without a signed-in user. | Fix: Remove 'and does not say whether it covers connections created from the admin center gallery'. Replace the final sentence with: 'Microsoft Graph documents deletion of external connections; ExternalConnection.ReadWrite.OwnedBy restricts the app to authorised connections, while ExternalConnection.ReadWrite.All permits management of all external connections.' The delete reference lists both permissions: https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete. | Source: https://learn.microsoft.com/graph/permissions-reference
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope / role: A PagerDuty admin must complete OAuth prerequisite setup, attributed to the connector prerequisites page. | Found: Set up OAuth prerequisites | PagerDuty admin | Fix: Replace the attribution with: 'The PagerDuty Schedules deployment guide assigns OAuth prerequisite setup to a PagerDuty admin.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-schedules-deployment. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-schedules-deployment
-- [contradicted, minor] Governance guidance: Before rollout and At rollout / consistency: Every control the governance checklist asks the reader to check or configure is represented in the controls table. | Found: Checklist: 'Decide who may read escalation policies and schedules'; 'Confirm ... Advanced Permissions'; 'register the OAuth app'; 'Check the connection state'. Table: escalation-policy access, staged rollout, Copilot Visibility, delete. | Fix: The schedules access setting, PagerDuty Advanced Permissions and OAuth app settings, and connection-state monitoring have no corresponding controls row. Narrow the first checklist instruction to escalation policies and remove the checklist instructions to confirm Advanced Permissions, register the OAuth app and check connection states; do not add rows in this correction.
 -->

@@ -76,15 +76,17 @@ changes:
     note: "Correction: added the SharePoint billing-policy qualification to licensing, narrowed the Copilot Chat eligibility wording, fixed the dates wording, reworded the risk rationale and removed checklist steps that had no controls-table row."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -175,8 +177,9 @@ cost: Low. The roadmap names no licence or meter for this change, so the known c
 impact: Medium. Users who build agents in Microsoft Copilot would notice a changed first-run flow; people who only use agents see nothing in the roadmap description.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Governance guidance: At rollout / behaviour: Users can create an agent by describing it in natural language. | Found: The natural language experience is only available when you set your Microsoft 365 language to one of the available languages. If natural language isn't supported in your preferred language, you can configure your agent manually. | Fix: Add to the natural-language pilot bullet: 'The natural-language experience is available only when your Microsoft 365 language is one of the supported languages; otherwise configure the agent manually.' Source: https://learn.microsoft.com/plugins/agent-builder-build-agents. | Source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+- [supported, minor] What's changing; Governance guidance: At rollout / behaviour: Users can build an agent by describing it in natural language. | Found: The natural language experience is only available when you set your Microsoft 365 language to one of the available languages. If natural language isn't supported in your preferred language, you can configure your agent manually. | Fix: Add to the natural-language pilot bullet: 'The natural-language experience is available only when your Microsoft 365 language is one of the supported languages; otherwise configure the agent manually.' Source: https://learn.microsoft.com/plugins/agent-builder-build-agents. | Source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Microsoft 365 Copilot Chat is available to users with an eligible Microsoft 365 subscription. | Found: Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription. Microsoft 365 Copilot is now named Microsoft Copilot, and Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat. | Fix: In background prose and licensing notes, use 'Microsoft Copilot Chat' instead of 'Microsoft 365 Copilot Chat' and 'Microsoft Copilot' instead of 'Microsoft 365 Copilot'. The eligibility sentence should read: 'Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.' Keep names quoted from the roadmap and source titles unchanged. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
 -->

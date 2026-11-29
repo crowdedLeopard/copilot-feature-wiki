@@ -1,0 +1,1084 @@
+{
+  "slug": "microsoft-purview-role-group-changes-in-purview",
+  "roadmapId": 551147,
+  "title": "Microsoft Purview: Purview Agent Deployment role added to built-in analyst and admin role groups",
+  "status": "held",
+  "date": "2026-11-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 76: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-29",
+    "reasons": [
+      "2 blocking findings (claims 37, 49)"
+    ]
+  },
+  "counts": {
+    "claims": 78,
+    "confirmed": 74,
+    "unconfirmed": 2,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 0,
+    "minor": 5
+  },
+  "summary": "Hold: the statement that the role itself costs nothing has no supporting Microsoft passage. The Teams reminder description also omits the Needs Attention restriction and the requirement that Teams permit the app; the roadmap facts and the control rows are otherwise supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "Microsoft added Purview Agent Deployment to existing built-in analyst and admin role groups.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are introducing a new Microsoft Purview RBAC role—Purview Agent Deployment—and adding it to various existing built in role groups used by analysts and admins across Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "role",
+      "claim": "The role reference describes Purview Agent Deployment as Deploy Purview Agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
+      "quote": "Purview Agent Deployment | Deploy Purview Agents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Scope; rationale: risk",
+      "type": "role",
+      "claim": "The role has the nine default role group assignments listed in the briefing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
+      "quote": "Compliance Administrator  Data Security Management  Information Protection  Information Protection Analysts  Information Protection Investigators  Insider Risk Management  Insider Risk Management Analysts  Insider Risk Management Investigators  Purview Agent Management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "role",
+      "claim": "Purview Agent Deployment is not assigned to Organization Management by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
+      "quote": "Roles that aren't assigned to the Organization Management role group by default are marked with ^\\*^",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The role-group change is on by default, expanding deployment permissions without tenant action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This change enables users who use built-in role analyst groups to deploy Security Copilot Agents in Purview without needing any additional roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The role change does not alter default data access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This update does not change default data access or expand visibility into customer content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The role change does not expand visibility into customer content.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This update does not change default data access or expand visibility into customer content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Other permissions within the affected role groups remain unchanged.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "All other permissions within each role group remain unchanged.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Change & support; Scope",
+      "type": "record",
+      "claim": "Custom analyst role groups do not grant agent deployment unless Purview Agent Deployment is explicitly added.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Analysts who are assigned to custom role groups will not be able to deploy agents unless the Purview Agent Deployment role is explicitly added to those custom groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; What's changing; Why it matters; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "The roadmap's route to limiting analyst deployment is assigning a custom role group without Purview Agent Deployment.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "you can create a custom role group that does not include the Purview Agent Deployment role and assign that custom role group to analysts who should not be able to deploy agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Microsoft recommends reviewing and updating RBAC documentation, internal processes or onboarding guides.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We recommend reviewing and updating your organization’s RBAC documentation, internal processes, or onboarding guides to reflect these changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Purview offers a Security Copilot agent that triages DLP alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-agents-overview",
+      "quote": "Microsoft Purview Data Loss Prevention (DLP) triage agent",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Purview offers a Security Copilot agent that triages Insider Risk Management alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-agents-overview",
+      "quote": "Microsoft Purview Insider Risk Management triage agent",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Posture agents help discover sensitive data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-agents-overview",
+      "quote": "The agent's primary role is to help you discover sensitive data across your data estate by using a simple natural language-based search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "role",
+      "claim": "DLP triage setup requires analysts to have one role from each of three groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "For analysts (any one from each group):",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "role",
+      "claim": "Purview Agent Deployment appears in the second analyst permission group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "Group B\n\n| Role | Role Groups containing the role |\n| --- | --- |\n| Purview Agent Deployment | Included in multiple role groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "role",
+      "claim": "The third analyst group permits Security Copilot Contributor or Purview Copilot Workspace Contributor.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "Group C\n\n| Role | Role Groups containing the role |\n| --- | --- |\n| Security Copilot Contributor | (Managed in Security Copilot) |\n| Purview Copilot Workspace Contributor | Included in multiple role groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Cost and licensing: Meter; Governance guidance: Before rollout",
+      "type": "cost",
+      "claim": "Purview agents run on Security Compute Units and need SCU capacity provisioned to run.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-agents-overview",
+      "quote": "Microsoft Purview agents run on Security Compute Units (SCU). Your organization must have SCUs provisioned for the agents to run.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "DLP triage SCU consumption depends on the number and type of alerts processed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "The number of SCUs consumed depends on the number and type of alerts that are processed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "The DLP triage agent's default is alerts from all DLP policies generated in the past 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "By default, the agent processes alerts from all DLP policies generated in the past 30 days. You can modify this behavior at any time by updating the agent’s settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The DLP triage agent can run automatically on a Microsoft-set schedule that organisations cannot configure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "Choose to Run automatically based on a set schedule. If you don't choose this option, you must run the agent manually one at a time. Microsoft sets the schedule and it isn't configurable by organizations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The DLP triage agent starts running within 30 to 60 minutes after setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "After setup is complete, the agent starts running within 30–60 minutes and begins triaging DLP alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Using an agent identity assigns the DLP triage agent Information Protection Analyst.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "These roles are assigned to the Triage agent in DLP when agent identity is used:\n\n- Information Protection Analyst",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Using an agent identity assigns the DLP triage agent Purview content Analyst.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "These roles are assigned to the Triage agent in DLP when agent identity is used:\n\n- Information Protection Analyst\n- Purview content Analyst",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Using an agent identity assigns the DLP triage agent Data classification content viewer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "Data classification content viewer (needed to get the contextual summary)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The DLP triage agent reads content associated with alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "When a DLP alert is associated with fewer than 10 files, the agent scans all the files and uses them to generate the content summary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Creating a separate Microsoft Entra agent identity is a recommended setup option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-agents-overview",
+      "quote": "Create and use agent identity (recommended): Create a separate Microsoft Entra agent identity for the agent. Associate all agent activities with this agent identity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Assign and use my identity associates the agent's activities with the deploying user's identity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-agents-overview",
+      "quote": "Assign and use my identity: Set up the agent by using the identity of the user or admin who sets up the agent. Associate all activities with the user's identity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft recommends migrating DLP triage agents from a user's identity to an agent identity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "Regarding an agent that that was set up using a user's identity, migration to the agent identity in agent settings is recommended.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "There can be only one instance of each agent in a tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "There can be only one instance of each agent in a tenant, regardless of the portal in which it was deployed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Turning on remediation reminders sends a Teams chat to the last modifier of a SharePoint or OneDrive file in an alert.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "This is applicable only for the alerts categorized as \"Needs Attention\".\nIf your organization's settings for Microsoft Teams do not allow the deployment of new Microsoft Teams apps, the Remediation reminders will not be sent to users in your organization.",
+      "severity": "blocker",
+      "fix": "Replace the sentence with: 'With remediation reminders (preview) turned on, the DLP triage agent sends a Teams chat to the last modifier of a SharePoint or OneDrive file for alerts categorised as Needs Attention, provided the organisation's Teams settings allow deployment of the app.' Cite https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started."
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "availability",
+      "claim": "Remediation reminders are in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "Remediation reminder (Preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity; Scope; Governance controls: Entra roles",
+      "type": "role",
+      "claim": "The Entra Compliance Administrator role maps to the Purview Compliance Administrator role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "For more information, see [Compliance Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#compliance-administrator). | Compliance Administrator |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity; Governance controls: Entra roles",
+      "type": "role",
+      "claim": "Entra role membership is managed in Microsoft Entra ID rather than as Purview role-group membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "To manage members of a Microsoft Entra role, select Manage members in Microsoft Entra ID. This choice redirects you to the Azure management portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].note; Scope; Governance controls: Roles required",
+      "type": "role",
+      "claim": "Viewing and managing Purview role groups requires Global Administrator or Role Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "users need to be a global administrator or need to be assigned the Role Management role (assigned only to the Organization Management role group). The Role Management role allows users to view, create, and modify role groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope; Governance controls: Roles required",
+      "type": "role",
+      "claim": "The permissions page says Role Management is assigned only to Organization Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Role Management role (assigned only to the Organization Management role group)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope; Governance controls: Roles required",
+      "type": "role",
+      "claim": "The role reference also lists Role Management in Purview Administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
+      "quote": "| Role Management | Manage role group membership and create or delete custom role groups. | Organization Management  Purview Administrators |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, with per-seat solution licensing and pay-as-you-go SCUs for agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "This agent requires both the standard per seat licensing model and the pay-as-you-go billing model.",
+      "severity": "minor",
+      "fix": "Keep mixed, but qualify licensing.notes and the Licence paragraph with: 'The DLP triage setup page describes per-seat DLP licensing plus pay-as-you-go SCUs. The Security Copilot inclusion page also documents an included monthly SCU allocation for eligible Microsoft 365 E5 and E7 customers, so SCU use does not always mean a separate charge.' Both source pages are already cited."
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The organisation must be licensed for Microsoft Data Loss Prevention to use the DLP triage agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "Your organization must be licensed for:\n\n- Microsoft Data Loss Prevention (DLP) to use the DLP triage agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The DLP triage setup page says the agent requires both standard per-seat licensing and pay-as-you-go billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "This agent requires both the standard per seat licensing model and the pay-as-you-go billing model.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Meter",
+      "type": "licensing",
+      "claim": "Microsoft 365 E5 and E7 Security Copilot inclusion covers agentic scenarios across Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Core Experiences: All chat, promptbook, and agentic scenarios across Microsoft Entra, Microsoft Intune, Microsoft Purview, Microsoft Defender, and the standalone Security Copilot portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Licence",
+      "type": "record",
+      "claim": "The roadmap describes the role as added to existing role groups and names no licence for it.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are introducing a new Microsoft Purview RBAC role—Purview Agent Deployment—and adding it to various existing built in role groups used by analysts and admins across Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "rationale: cost",
+      "type": "cost",
+      "claim": "The role costs nothing itself.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Purview Agent Deployment role licensing price no additional cost; \"Purview Agent Deployment\" \"cost\" \"license\". Read scc-permissions, purview-permissions, DLP triage setup, Security Copilot inclusion and purview-billing-models; none states that the role itself is free.",
+      "severity": "blocker",
+      "fix": "Delete 'The role costs nothing itself, but' and start the cost rationale: 'Variable. The agents that this role lets people deploy run on Security Compute Units (SCUs), and consumption depends on the number and type of alerts processed.'"
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: Tracking",
+      "type": "admin-path",
+      "claim": "DLP triage SCU consumption is tracked in Purview at Agents > Explore agents > View agent > Edit agent > Usage monitoring.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "In the left hand navigation pane, select Agents.\nSelect Explore agents.\nSelect View agent for agent you want to edit.\nSelect Edit agent.\nSelect Usage monitoring.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "DLP triage requires the tenant to be onboarded to Microsoft Security Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "Your tenant must be onboarded to Microsoft Security Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "DLP triage requires Microsoft 365 data sharing to be enabled in Security Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "You must enable Microsoft 365 data sharing in Security Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "DLP triage requires the Microsoft Purview plug-in to be enabled in Security Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "You must enable the Microsoft Purview plug-in in Microsoft Security Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The printed Purview path through Settings, Roles and scopes, Role groups, the selected role group and Edit reaches Remove members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Go to Settings > Roles and scopes\nSelect Role groups.\nOn Role groups for Microsoft Purview solutions, select a Microsoft Purview role group\nSelect Edit on the control bar.\nOn Edit members of the role group\nSelect Remove members",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].api; controls[0].note; Governance controls: PowerShell",
+      "type": "command",
+      "claim": "Remove-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" removes a member and applies in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/remove-rolegroupmember",
+      "quote": "Remove-RoleGroupMember\n    [-Identity] <RoleGroupIdParameter>\n    -Member <SecurityPrincipalIdParameter>\nUser ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The printed Purview path through Create role group, Name the role group and Add roles to the role group reaches Choose roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "On Role groups for Microsoft Purview solutions, select Create role group.\nOn Name the role group, enter a name for the custom role group in the Name field.\nOn Add roles to the role group, select Choose roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[1].api; controls[1].note; Governance controls: PowerShell",
+      "type": "command",
+      "claim": "New-RoleGroup -Name \"<role-group-name>\" -Roles \"<role>\",\"<role>\" assigns the selected roles at creation in Security & Compliance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-rolegroup",
+      "quote": "The Roles parameter specifies the management roles to assign to the role group when it's created. If a role name contains spaces, enclose the name in quotation marks (\"). If you want to assign more that one role, separate the role names with commas.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The printed Purview role-group editing path reaches Edit members of the role group > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group you want to add users to. Select Edit on the control bar.\nOn Edit members of the role group, select Choose users or Choose groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[2].api; Governance controls: PowerShell",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"Purview Agent Management\" -Member \"<user-UPN>\" adds a member in Security & Compliance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group.\nAdd-RoleGroupMember\n    [-Identity] <RoleGroupIdParameter>\n    -Member <SecurityPrincipalIdParameter>\nUser ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[2].governs; Why it matters; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Purview Agent Management exists to enable, set up and manage Purview agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
+      "quote": "| Purview Agent Management | To enable, setup and manage the AI agents within Purview | Purview Agent Deployment  Purview Content Analyst |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[2].note",
+      "type": "role",
+      "claim": "Purview Agent Management holds Purview Agent Deployment and Purview Content Analyst.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
+      "quote": "| Purview Agent Management | To enable, setup and manage the AI agents within Purview | Purview Agent Deployment  Purview Content Analyst |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[3].ui; controls[3].governs; Risk assessment: Autonomy & actions",
+      "type": "admin-path",
+      "claim": "Agents > Explore agents > Go to agent > Edit agent > Agent configuration reaches the listed DLP triage settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "Select Agents.\nSelect Explore agents.\nSelect Go to agent for agent you want to edit.\nSelect Edit agent.\nSelect Agent configuration for editing and configuring settings like Trigger, alert timeframe, remediation reminders, reminder duration, and policy scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[3].api",
+      "type": "absence",
+      "claim": "No API or PowerShell operation is documented for changing these deployed Purview DLP triage agent settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Triage Agent DLP agent configuration API PowerShell Microsoft Graph update triggers policy scope; \"Purview\" \"agent\" \"configuration\" \"PowerShell\" \"API\". Read DLP triage setup and search excerpts from Graph data security APIs and Exchange feature-configuration references.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[3].note; Governance controls: Agent settings",
+      "type": "behaviour",
+      "claim": "DLP triage agent settings can only be edited in the Purview portal, including after deployment from Defender XDR.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "Agent settings can only be edited from the Microsoft Purview portal even if it was deployed from the Defender XDR portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[3].note",
+      "type": "admin-path",
+      "claim": "Deactivate agent and Remove agent are available on the same agent overview page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "select the ellipses (three dots) that are located next to the Edit agent button.\nSelect Deactivate agent.\nSelect Remove agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "The Purview Audit solution opens the Search page for audit searches.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Select the Audit solution card. If the Audit solution card isn't displayed, select View all solutions and then select Audit from the Core section.\nOn the Search page, configure the following search criteria as applicable:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog is the PowerShell operation for searching the audit log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "The underlying cmdlet used to search the audit log is an Exchange Online cmdlet, which is Search-UnifiedAuditLog. That means you can use this cmdlet to search the audit log instead of using the search tool on the Audit page in the Microsoft Purview portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[4].note; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "UpdateRBACRoleGroupDefinition audits Purview role-group definition updates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Update RBAC role group definition | UpdateRBACRoleGroupDefinition | An RBAC role group definition is updated. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[4].note",
+      "type": "applicability",
+      "claim": "CreateRBACRoleGroupDefinition audits Purview role-group definition creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Create RBAC role group definition | CreateRBACRoleGroupDefinition | An RBAC role group definition is created. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[4].note; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "GrantPermissionsAsync audits user assignments added to Purview role groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Add user assignments to role group | GrantPermissionsAsync | User assignments to an RBAC role group are added. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[4].note; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "DeletePermissionAsync audits user assignments removed from Purview role groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Remove user assignments to role group | DeletePermissionAsync | User assignments to an RBAC role group are removed. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance guidance: At rollout; Governance controls: Role groups add up",
+      "type": "behaviour",
+      "claim": "Removing role-group membership removes a feature permission only when that membership was the user's only means of access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/remove-rolegroupmember",
+      "quote": "When you remove a member from a role group, that member can no longer manage the features made available by the role group if the role group is the only means by which the member is granted access to the feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls: Adding the role to a custom group",
+      "type": "admin-path",
+      "claim": "The linked custom-role-group update procedure uses Edit roles of the role group > Choose roles to add a role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "On Edit roles of the role group, select Choose roles to add roles to update the roles assigned to the role group.",
+      "severity": "minor",
+      "fix": "Expand the parenthetical route to 'Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Name the role group > Edit roles of the role group > Choose roles', as given by the already-linked update procedure."
+    },
+    {
+      "n": 74,
+      "where": "Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Settings > Roles and scopes > Role groups is the starting page for inspecting affected role-group membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Go to Settings > Roles and scopes to view and manage compliance and governance roles in your organization.\nSelect Role groups.\nOn Role groups for Microsoft Purview solutions, select a Microsoft Purview role group",
+      "severity": "minor",
+      "fix": "Use the full row 1 route in this checklist item: 'Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group'. Stop there when reviewing rather than removing members."
+    },
+    {
+      "n": 75,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The agent's deployment configurations tab on Explore agents exposes the choice between an agent identity and a user's identity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "These settings can be changed anytime by visiting the deployment configurations tab for the agent in Explore agents page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "End users see nothing unless an agent's Teams reminders are turned on.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Purview Triage Agent DLP end users notifications reminders Needs Attention Teams app allowed. Read DLP triage setup and agents overview. These document reminders, not the exhaustive absence of other end-user effects across all Purview agents.",
+      "severity": "minor",
+      "fix": "Delete '; end users see nothing unless an agent's Teams reminders are turned on'. Keep: 'Medium. Data security and insider risk analysts and admins in the affected role groups gain a new ability.'"
+    },
+    {
+      "n": 77,
+      "where": "Governance guidance: Before rollout and After rollout; controls",
+      "type": "consistency",
+      "claim": "All controls the governance checklist tells readers to review are represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Confirm whether the tenant is onboarded to Security Copilot and has SCUs provisioned\ncheck ... whether its deployment configurations tab shows an agent identity or a user's identity.\nThe table has membership, role selection, agent configuration and audit rows, but no onboarding/SCU or identity row.",
+      "severity": "minor",
+      "fix": "The Before rollout onboarding/SCU check and After rollout identity-choice check have no corresponding control rows. Remove those checklist clauses; retain their already-documented facts in Scope and Risk assessment. Do not add control rows during correction."
+    },
+    {
+      "n": 78,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "Variable is the cost classification for the documented SCU consumption associated with deploying agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "The agent consumes security compute units (SCUs) as it performs its tasks. You must have SCUs provisioned for the triage agent to work. The number of SCUs consumed depends on the number and type of alerts that are processed.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-29T03:48:26.188Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=551147",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/scc-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/purview-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/copilot-in-purview-agents-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-log-activities",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/remove-rolegroupmember",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-rolegroup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-search",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Removing analysts from built-in role groups that carry Purview Agent Deployment",
+        "docs": "https://learn.microsoft.com/purview/purview-permissions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Roles and scopes",
+          "Role groups",
+          "Role groups for Microsoft Purview solutions",
+          "role group",
+          "Edit",
+          "Edit members of the role group",
+          "Remove members"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Removing analysts from built-in role groups that carry Purview Agent Deployment",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/remove-rolegroupmember",
+        "reachable": true,
+        "token": "Remove-RoleGroupMember",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which roles a new custom role group holds, so analysts can work without Purview Agent Deployment",
+        "docs": "https://learn.microsoft.com/purview/purview-permissions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Roles and scopes",
+          "Role groups",
+          "Role groups for Microsoft Purview solutions",
+          "Create role group",
+          "Name the role group",
+          "Add roles to the role group",
+          "Choose roles"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which roles a new custom role group holds, so analysts can work without Purview Agent Deployment",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-rolegroup",
+        "reachable": true,
+        "token": "New-RoleGroup",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Who is in the Purview Agent Management role group, which exists to enable, set up and manage Purview agents",
+        "docs": "https://learn.microsoft.com/purview/purview-permissions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Roles and scopes",
+          "Role groups",
+          "Role groups for Microsoft Purview solutions",
+          "role group",
+          "Edit",
+          "Edit members of the role group",
+          "Choose users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Who is in the Purview Agent Management role group, which exists to enable, set up and manage Purview agents",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "reachable": true,
+        "token": "Add-RoleGroupMember",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Deployed Triage Agent in DLP: triggers, alert timeframe, remediation reminders and policy scope",
+        "docs": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+        "reachable": true,
+        "segments": [
+          "Agents",
+          "Explore agents",
+          "Go to agent",
+          "Edit agent",
+          "Agent configuration"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Audit trail of role group definition and membership changes",
+        "docs": "https://learn.microsoft.com/purview/audit-search",
+        "reachable": true,
+        "segments": [
+          "Audit",
+          "Search"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Audit trail of role group definition and membership changes",
+        "docs": "https://learn.microsoft.com/purview/audit-search",
+        "reachable": true,
+        "token": "Search-UnifiedAuditLog",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

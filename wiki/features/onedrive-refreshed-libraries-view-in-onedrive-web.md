@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "high"
-defaultState: "on"
+defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "included"
@@ -58,19 +58,23 @@ changes:
     note: "Corrected three statements the check could not confirm: removed the claims that My sites does not change what users can open, that the view takes no action on content, and that the filter finds libraries by name."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 43 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-29"
+    note: "Corrected the default state to Not stated: Microsoft has not said whether the Libraries view is on by default or needs an administrator to enable it."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 43
-  confirmed: 42
-  unconfirmed: 1
+  confirmed: 43
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "39e14a94cc8bfe777fb7fd2f6d60792e"
+  attempts: 0
+  hash: "9b345fe7eabdc32ce3ed2c26a7c95294"
 ---
 
 ## What's changing
@@ -79,7 +83,7 @@ OneDrive on the web is replacing its **More places** experience with a refreshed
 
 Microsoft Learn does not describe this view yet. Microsoft's OneDrive blog of 20 October 2026 describes it as a way to get to the SharePoint libraries people use most from OneDrive: users open **Libraries** from the left pane, browse recent, Teams and favourite libraries, use a filter control to find a library, and can open **My sites** to see every site they are a member or owner of, including ones they have not visited recently.
 
-The roadmap item describes the Libraries view as a replacement for More places rather than an option, and Microsoft documents no setting to keep the old experience. The item's status is Launched, with a target of July CY2026, for General Availability and Targeted Release, on the web.
+The roadmap item describes the Libraries view as a replacement for More places rather than an option, and Microsoft documents no setting to keep the old experience. Microsoft has not stated the default state or whether an administrator must enable the Libraries view. The item's status is Launched, with a target of July CY2026, for General Availability and Targeted Release, on the web.
 
 ## Why it matters
 
@@ -151,10 +155,4 @@ Microsoft Learn documents no tenant-wide or per-user setting for the Libraries v
 risk: Low. It is a navigation redesign: Microsoft describes it as a quicker way to reach libraries users have visited, belong to or favourited, and no source says it changes who can open a library.
 cost: Low. Web features are part of every OneDrive plan in the service description, and no separate price is published; the only cost is updating user guidance and help desk scripts.
 impact: High. It replaces More places, an existing part of OneDrive on the web, so anyone who browses to shared libraries from OneDrive in a browser meets the new view.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState / default: The Libraries view reaches its intended users without administrator action, with defaultState on. | Found: Searched: OneDrive refreshed Libraries view replacement More places on by default automatic rollout enable. Read roadmap record, OneDrive upgrade blog, OneDrive overview and search excerpts; replacement is stated, but default and activation requirements are not. | Fix: Set defaultState to 'unknown'. Add to What's changing: 'Microsoft has not stated the default state or whether an administrator must enable the Libraries view.' Retain the supported replacement description and Launched status.
 -->

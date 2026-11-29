@@ -47,15 +47,15 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Settings > Insider Risk Management > Insider risk settings > Global exclusions > Keywords > Individual keywords > Exclude these keywords"
+      path: "Settings > Insider Risk Management > Insider risk settings > Global exclusions > Type > Keywords > Individual keywords > Exclude these keywords"
       docs: "https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions"
     api: null
-    note: "Up to 500 keywords. Applies to all IRM policies. The roadmap says matching now covers source and target paths and requires all email attachments to match."
+    note: "Up to 500 keywords. Applies to all IRM policies. The roadmap says matching now covers source and target paths; an email is excluded when all attachments match the keyword exclusions or its subject matches them."
   - governs: "Which file paths, now including removable media on the roadmap's description, are excluded from scoring"
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Settings > Insider Risk Management > Insider risk settings > Global exclusions > File paths > Individual file paths > Add file paths to exclude"
+      path: "Settings > Insider Risk Management > Insider risk settings > Global exclusions > Type > File paths > Individual file paths > Add file paths to exclude"
       docs: "https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions"
     api: null
     note: "Up to 500 file paths. Default exclusions cover the AppData folders and can be cleared."
@@ -63,7 +63,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Settings > Insider Risk Management > Insider risk settings > Global exclusions > Domains > Individual domains > Add domains"
+      path: "Settings > Insider Risk Management > Insider risk settings > Global exclusions > Type > Domains > Individual domains > Add domains"
       docs: "https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions"
     api: null
     note: "Wildcards match one subdomain level unless Include multi-level subdomains is selected."
@@ -71,7 +71,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Settings > Insider Risk Management > Insider risk settings > Global exclusions > Email signature attachments > Ignore email signature attachments (preview)"
+      path: "Settings > Insider Risk Management > Insider risk settings > Global exclusions > Type > Email signature attachments > Ignore email signature attachments (preview)"
       docs: "https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions"
     api: null
     note: "Preview. Excludes only the sender's signature attachment; signatures of people on To, CC or BCC are still scored."
@@ -95,19 +95,23 @@ changes:
     note: "New briefing on the launched changes to Insider Risk Management global exclusions, with the portal paths for each exclusion type and who can change them."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 60 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected the email keyword example and the keyword control note to match the roadmap's rule, limited detection groups to keyword, file path and domain exclusions, reworded the cost rationale and added the Type panel to the exclusion paths."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 54
-  unconfirmed: 3
-  contradicted: 3
-  attempts: 1
-  hash: "d6d94a015a3c419066e5fd86318857b6"
+  claims: 64
+  confirmed: 63
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 2
+  hash: "ffec1e87e102be3fd7e72510fd286aca"
 ---
 
 ## What's changing
@@ -125,7 +129,7 @@ The roadmap record lists the item as Launched, General Availability, with a targ
 
 ## Why it matters
 
-Global exclusions apply to every IRM policy, so a change to how they match changes what every policy scores. Two of the changes work in opposite directions on lists an administrator has already built. The email change narrows keyword exclusions: an email whose signature image matched an excluded keyword, but which also carries other attachments, is scored. The path change widens them: a keyword that appears in a removable-media destination path now excludes that copy as well. Microsoft has not stated whether these changes needed any action to take effect, or whether the earlier matching can be kept.
+Global exclusions apply to every IRM policy, so a change to how they match changes what every policy scores. Under the roadmap's matching rule, a matching signature image alone does not exclude an email when another attachment does not match and the subject does not match the keyword exclusions. The path change widens keyword exclusions: a keyword that appears in a removable-media destination path now excludes that copy as well. Microsoft has not stated whether these changes needed any action to take effect, or whether the earlier matching can be kept.
 
 The practical effect is on alert volume and blind spots, not on data. Expect a different mix of email and USB alerts against existing lists, and treat the new removable media and browsing exclusions as a way to suppress whole categories of activity, which IRM role group members can now do for every user in scope.
 
@@ -138,7 +142,7 @@ The practical effect is on alert volume and blind spots, not on data. Expect a d
 - Global exclusions are part of IRM settings. The permissions page gives *Configure policies and settings* to the *Insider Risk Management* and *Insider Risk Management Admins* role groups, and lists *Configure global settings* as unrestricted for those two groups when admin units are in use. Any member can therefore add an exclusion that affects every user in scope.
 
 **Autonomy & actions**
-- No change: exclusions take no action on users or content.
+- The documented purpose of global exclusions is to exclude items from IRM risk scoring.
 
 **Change & support**
 - Keyword lists tuned for the earlier email behaviour may now let more email through to scoring, raising alert volume for the *Sending email with attachments to recipients outside the organization* indicator. A separate setting, **Ignore email signature attachments (preview)**, targets signature images directly; the page says it excludes only the sender's signature attachment.
@@ -182,15 +186,15 @@ The practical effect is on alert volume and blind spots, not on data. Expect a d
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which keywords exclude files, file paths and email subjects from IRM risk scoring</strong><br><small>Tenant</small><br><small class="controls__note">Up to 500 keywords. Applies to all IRM policies. The roadmap says matching now covers source and target paths and requires all email attachments to match.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Insider Risk Management › Insider risk settings › Global exclusions › Keywords › Individual keywords › Exclude these keywords <a href="https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which file paths, now including removable media on the roadmap's description, are excluded from scoring</strong><br><small>Tenant</small><br><small class="controls__note">Up to 500 file paths. Default exclusions cover the AppData folders and can be cleared.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Insider Risk Management › Insider risk settings › Global exclusions › File paths › Individual file paths › Add file paths to exclude <a href="https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which domains, now including browsing indicators on the roadmap's description, are excluded from scoring</strong><br><small>Tenant</small><br><small class="controls__note">Wildcards match one subdomain level unless Include multi-level subdomains is selected.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Insider Risk Management › Insider risk settings › Global exclusions › Domains › Individual domains › Add domains <a href="https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether the sender's email signature images are excluded from scoring</strong><br><small>Tenant</small><br><small class="controls__note">Preview. Excludes only the sender's signature attachment; signatures of people on To, CC or BCC are still scored.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Insider Risk Management › Insider risk settings › Global exclusions › Email signature attachments › Ignore email signature attachments (preview) <a href="https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which keywords exclude files, file paths and email subjects from IRM risk scoring</strong><br><small>Tenant</small><br><small class="controls__note">Up to 500 keywords. Applies to all IRM policies. The roadmap says matching now covers source and target paths; an email is excluded when all attachments match the keyword exclusions or its subject matches them.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Insider Risk Management › Insider risk settings › Global exclusions › Type › Keywords › Individual keywords › Exclude these keywords <a href="https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which file paths, now including removable media on the roadmap's description, are excluded from scoring</strong><br><small>Tenant</small><br><small class="controls__note">Up to 500 file paths. Default exclusions cover the AppData folders and can be cleared.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Insider Risk Management › Insider risk settings › Global exclusions › Type › File paths › Individual file paths › Add file paths to exclude <a href="https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which domains, now including browsing indicators on the roadmap's description, are excluded from scoring</strong><br><small>Tenant</small><br><small class="controls__note">Wildcards match one subdomain level unless Include multi-level subdomains is selected.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Insider Risk Management › Insider risk settings › Global exclusions › Type › Domains › Individual domains › Add domains <a href="https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether the sender's email signature images are excluded from scoring</strong><br><small>Tenant</small><br><small class="controls__note">Preview. Excludes only the sender's signature attachment; signatures of people on To, CC or BCC are still scored.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Insider Risk Management › Insider risk settings › Global exclusions › Type › Email signature attachments › Ignore email signature attachments (preview) <a href="https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who can configure Insider Risk Management policies and settings, including global exclusions</strong><br><small>Tenant</small><br><small class="controls__note">Insider Risk Management Admins also has Configure policies and settings. Permissions can take up to 30 minutes to apply.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and groups › Roles groups › Insider Risk Management › Edit › Choose users <a href="https://learn.microsoft.com/purview/insider-risk-management-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;Insider Risk Management&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-All exclusion settings sit under one tenant-wide **Global exclusions** page and apply to every IRM policy; each exclusion type can also take detection groups created in advance. On the roadmap's description, removable-media paths and browsing domains are added through the existing file path and domain settings. Microsoft Learn documents no PowerShell cmdlet or Microsoft Graph operation for IRM global exclusions at the time of writing (November 2026). Role group membership decides who can change the lists; when admin units are assigned, the permissions page lists global settings as unrestricted for both IRM configuring role groups.
+All exclusion settings sit under one tenant-wide **Global exclusions** page and apply to every IRM policy; the keyword, file path and domain exclusions can also use detection groups created in advance. On the roadmap's description, removable-media paths and browsing domains are added through the existing file path and domain settings. Microsoft Learn documents no PowerShell cmdlet or Microsoft Graph operation for IRM global exclusions at the time of writing (November 2026). Role group membership decides who can change the lists; when admin units are assigned, the permissions page lists global settings as unrestricted for both IRM configuring role groups.
 
 ## Open questions
 
@@ -201,22 +205,14 @@ All exclusion settings sit under one tenant-wide **Global exclusions** page and 
 
 <!-- rationale
 risk: Low. Exclusions only remove activity from risk scoring; the exposure is that a broad keyword or path now matching removable-media copies or browsing hides activity an analyst would want to see.
-cost: Low. Insider Risk Management is included in the plans the Microsoft Purview service description lists, such as Microsoft 365 E5; the only new cost is admin time to review exclusion lists.
+cost: Low. Insider Risk Management is included in the plans the Microsoft Purview service description lists, such as Microsoft 365 E5; reviewing exclusion lists is an indirect administrative cost, and Microsoft has not published a separate price or meter for these exclusions.
 impact: Low. Only Insider Risk Management administrators and the analysts who triage its alerts notice the change, through which activities are scored and alerted.
 -->
 
 <!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: first paragraph / behaviour: An email whose signature image matches an excluded keyword but which carries other attachments is scored. | Found: An email will be excluded from scoring only when all the attachments match the keyword exclusions or email subject matches the keyword exclusions. | Fix: Replace the sentence with: 'Under the roadmap's matching rule, a matching signature image alone does not exclude an email when another attachment does not match and the subject does not match the keyword exclusions.'
-- [unsupported, major] Why it matters: first paragraph / behaviour: Previously, matching a signature image was sufficient to exclude an email, so the change narrows prior keyword exclusions. | Found: Searched: Insider Risk Management global exclusions email signature attachments detection groups previous keyword matching all attachments. Read roadmap, global exclusions and detection groups; no source states the former email keyword matching rule. | Fix: Remove 'Two of the changes work in opposite directions on lists an administrator has already built. The email change narrows keyword exclusions:' and retain only the corrected example of the roadmap's current matching rule. Neither source specifies the former email rule.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Exclusions take no action on users or content. | Found: Searched: Microsoft Purview Insider Risk Management global exclusions settings keywords file paths domains permissions licensing. Read global exclusions and IRM configure; neither explicitly guarantees no actions on users or content. | Fix: Replace 'No change: exclusions take no action on users or content.' with 'The documented purpose of global exclusions is to exclude items from IRM risk scoring.'
-- [contradicted, blocker] Governance controls: first paragraph / applicability: Each exclusion type can take detection groups created in advance. | Found: Insider Risk Management currently supports seven detection types: Domains; File paths; File types; Keywords; Sensitive info types; SharePoint sites; Trainable classifiers. | Fix: Replace 'each exclusion type can also take detection groups created in advance' with 'the keyword, file path and domain exclusions can also use detection groups created in advance'. The existing global exclusions source documents these three group selectors; the email signature attachment setting is a switch, not a group selector. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-detection-groups
-- [unsupported, blocker] rationale: cost / cost: The only new cost is administrator time to review exclusion lists. | Found: Searched: Microsoft Purview Insider Risk Management global exclusions licensing price meter charge. Opened global exclusions, service description, IRM configure and Purview billing models; none guarantees that admin time is the only new cost. | Fix: Replace the cost rationale with: 'Low. Insider Risk Management is included in the plans the Microsoft Purview service description lists, such as Microsoft 365 E5; reviewing exclusion lists is an indirect administrative cost, and Microsoft has not published a separate price or meter for these exclusions.'
-- [contradicted, blocker] controls[0].note; rendered controls table / record: The roadmap requires all email attachments to match for exclusion. | Found: An email will be excluded from scoring only when all the attachments match the keyword exclusions or email subject matches the keyword exclusions. | Fix: Replace controls[0].note with: 'Up to 500 keywords. Applies to all IRM policies. The roadmap says matching now covers source and target paths; an email is excluded when all attachments match the keyword exclusions or its subject matches them.' Apply the same replacement to its rendered table note.
+- [contradicted, blocker] What's changing / applicability: Domain exclusions cover files uploaded to external domains without a browser qualification. | Found: Files uploaded to external domains (using the Microsoft Edge browser). | Fix: Replace 'files uploaded to external domains' with 'files uploaded to external domains using the Microsoft Edge browser', preserving the qualification at https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: The keyword control is at Microsoft Purview portal > Settings > Insider Risk Management > Insider risk settings > Global exclusions > Keywords > Individual keywords > Exclude these keywords. | Found: Under Insider risk settings, select Global exclusions. ... In the Type panel to the right, select Keywords. ... Individual keywords. To add keywords one at a time, enter a keyword in the Exclude these keywords field | Fix: Include the omitted Type panel heading: Settings > Insider Risk Management > Insider risk settings > Global exclusions > Type > Keywords > Individual keywords > Exclude these keywords. Keep Microsoft Purview portal as the surface and the existing docs URL. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions
-- [supported, minor] controls[1].ui / admin-path: The file path control is at Microsoft Purview portal > Settings > Insider Risk Management > Insider risk settings > Global exclusions > File paths > Individual file paths > Add file paths to exclude. | Found: In the Type panel to the right, select File paths. ... Individual file paths. To add an individual file path, select Add file paths to exclude | Fix: Include the omitted Type panel heading: Settings > Insider Risk Management > Insider risk settings > Global exclusions > Type > File paths > Individual file paths > Add file paths to exclude. Keep Microsoft Purview portal as the surface and the existing docs URL. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions
-- [supported, minor] controls[2].ui / admin-path: The domain control is at Microsoft Purview portal > Settings > Insider Risk Management > Insider risk settings > Global exclusions > Domains > Individual domains > Add domains. | Found: In the Type panel to the right, select Domains. ... Individual domains. To add domains one at a time: Select Add domains | Fix: Include the omitted Type panel heading: Settings > Insider Risk Management > Insider risk settings > Global exclusions > Type > Domains > Individual domains > Add domains. Keep Microsoft Purview portal as the surface and the existing docs URL. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions
-- [supported, minor] controls[3].ui / admin-path: The signature control is at Microsoft Purview portal > Settings > Insider Risk Management > Insider risk settings > Global exclusions > Email signature attachments > Ignore email signature attachments (preview). | Found: In the Type panel to the right, select Email signature attachments. In the Ignore email signature attachments (preview) panel to the right, turn the setting On. | Fix: Include the omitted Type panel heading: Settings > Insider Risk Management > Insider risk settings > Global exclusions > Type > Email signature attachments > Ignore email signature attachments (preview). Keep Microsoft Purview portal as the surface and the existing docs URL. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions
+- [supported, minor] Risk assessment: Data exposure; Why it matters / behaviour: Matching file path exclusions suppress alerts for activity at those locations. | Found: When you exclude file paths, user activities that map to specific indicators and that occur in those file path locations don't generate policy alerts. | Fix: Replace the absolute sentence about activity generating no alerts with 'For supported indicators, matching file path and domain exclusions suppress policy alerts; Microsoft also documents that an excluded event can remain in a sequence when it is part of an obfuscation activity.' Cite https://learn.microsoft.com/purview/insider-risk-management-policies#sequence-detection, which states that such an event is included in the sequence. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions
 -->

@@ -13,9 +13,9 @@ targetDate: "December CY2025"
 previewDate: null
 risk: "low"
 cost: "none"
-impact: "medium"
+impact: "high"
 defaultState: "on"
-action: "review"
+action: "prepare"
 licensing:
   model: "included"
   notes: "Copilot Search is included in the Microsoft Copilot licence at no additional cost, according to the Copilot Search FAQ; it is not included with Microsoft Copilot Chat. Nothing specific to the filters is published."
@@ -36,6 +36,9 @@ sources:
     kind: "learn"
   - title: "Manage filters"
     url: "https://learn.microsoft.com/microsoftsearch/custom-filters"
+    kind: "learn"
+  - title: "Set up administrative search answers for users in an organization"
+    url: "https://learn.microsoft.com/graph/search-concept-answers"
     kind: "learn"
   - title: "Microsoft 365 Roadmap item 502534"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=502534"
@@ -77,26 +80,30 @@ changes:
     note: "New briefing: data-source filters in Copilot Search, launched; admin steps to add or delete filters not yet documented."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 50 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected the Restricted Content Discovery statement to include its recent-interaction exception, removed an unsupported claim about filter actions, cited the Graph search answers page, and set impact to high and action to prepare."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 46
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "a503b98b2e47dc06ee387b874d7b8afc"
+  claims: 56
+  confirmed: 55
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "65048f7696c32bc69de153d283b1f3b0"
 ---
 
 ## What's changing
 
 Copilot Search (the search module in the Microsoft Copilot app) now shows filters that depend on the data source a user selects. Microsoft's release notes for this roadmap item, dated February 24, 2026, say that when users select a source such as Outlook, SharePoint, Teams, Azure DevOps, Google Drive, Jira or Confluence, relevant filters automatically appear in the right rail, without any admin setup or changes to existing policies. Some connector pages list the filter they add: the Google Drive connector, for example, includes a **Folder** filter for Copilot Search.
 
-The roadmap item describes a different emphasis: it plans to let IT admins customise filters at data source level and add or delete a filter for a data source. The release notes headline repeats that IT admins can customise filters for data sources in Copilot Search without additional development work, but neither the release notes nor the Copilot Search admin pages give steps for adding or deleting a filter. The Copilot Search admin experience page lists "Customize search results and filters" among what admins can do under **Copilot > Search** in the Microsoft 365 admin center, while the Copilot Search FAQ says Copilot Search is designed to work without the need for complex customisation. The sources disagree on how much admins can change, and this page reports both.
+The roadmap item describes a different emphasis: it plans to let IT admins customise filters at data source level and add or delete a filter for a data source. The release notes headline repeats that IT admins can customise filters for data sources in Copilot Search without additional development work, but neither the release notes nor the Copilot Search admin pages give steps for adding or deleting a filter. The Copilot Search admin experience page lists "Customize search results and filters" among what admins can do under **Copilot > Search** in the Microsoft 365 admin center, while the Copilot Search FAQ says Copilot Search is designed to work without the need for complex customisation. The sources describe admin customisation but do not give steps for editing data-source filters.
 
 The roadmap item is **Launched**, General Availability, with a target of December CY2025, for the Web platform in Worldwide (Standard Multi-Tenant).
 
@@ -109,13 +116,13 @@ Expect questions from users who previously relied on Microsoft Search verticals 
 ## Risk assessment
 
 **Data exposure**
-- No change: filters narrow the results a user already gets. Microsoft states that Copilot Search only returns information the user already has access to, respecting existing permissions. The Copilot Search FAQ names Restricted Content Discovery as a way to keep SharePoint sites from surfacing in organisation-wide search and Copilot.
+- No change: filters narrow the results a user already gets. Microsoft states that Copilot Search only returns information the user already has access to, respecting existing permissions. The Copilot Search FAQ says enabling Restricted Content Discovery for each site prevents the sites from surfacing in organisation-wide search and Microsoft Copilot Business Chat, unless a user had a recent interaction.
 
 **Security & identity**
 - No change: the release notes describe no new permission, identity or sign-in for the filters.
 
 **Autonomy & actions**
-- No change: filters refine a list of results and take no action.
+- No change: filters refine a list of results.
 
 **Change & support**
 - Users with an eligible Microsoft Copilot licence see filters change as they switch data source in the right rail; brief the service desk so the behaviour is not reported as a fault.
@@ -174,17 +181,11 @@ Microsoft Learn documents the entry point to the Copilot Search admin experience
 <!-- rationale
 risk: Low. The filters narrow results a user can already see; Microsoft states Copilot Search only returns information the user already has access to.
 cost: None. Microsoft states there is no additional cost for Copilot Search, which is included in the Microsoft Copilot licence; connectors that feed it may cost extra.
-impact: Medium. Users with an eligible Microsoft Copilot licence see new filters in the right rail of Copilot Search; unlicensed users keep Microsoft Search.
+impact: High. Users with an eligible Microsoft Copilot licence see new filters automatically in the right rail of Copilot Search; unlicensed users keep Microsoft Search.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure / applicability: Restricted Content Discovery keeps SharePoint sites from surfacing in organisation-wide search and Copilot, without mentioning an exception. | Found: Enabling Restricted Content Discovery for each site prevents the sites from surfacing in organization-wide search and Microsoft Copilot Business Chat, unless a user had a recent interaction. | Fix: Replace the Restricted Content Discovery sentence with: 'The Copilot Search FAQ says enabling Restricted Content Discovery for each site prevents the sites from surfacing in organisation-wide search and Microsoft Copilot Business Chat, unless a user had a recent interaction.' Retain the FAQ citation. | Source: https://learn.microsoft.com/copilot/manage/copilot-search-faq
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The filters take no action. | Found: Searched: "Copilot Search" "filters" "actions". Read the FAQ data-source filter passage and release-notes entry 502534, which describe narrowing results; neither explicitly states that filters take no action. | Fix: Remove 'and take no action'; retain 'No change: filters refine a list of results.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: sources disagree / behaviour: The admin documentation and FAQ give different emphases on customisation. | Found: Currently, Copilot Search is designed to deliver a seamless and intuitive experience without the need for complex customization. | Fix: Replace 'The sources disagree on how much admins can change, and this page reports both.' with 'The sources describe admin customisation but do not give steps for editing data-source filters.' Avoid treating 'no need for complex customization' as a denial of admin customisation. | Source: https://learn.microsoft.com/copilot/manage/copilot-search-faq
-- [supported, minor] Governance controls; Open questions: Graph / behaviour: Microsoft Graph's administrative search answers API manages acronyms, bookmarks and Q&As rather than filter configuration. | Found: available search answer resource types: acronym, bookmark, and qna resources | Fix: Add 'https://learn.microsoft.com/graph/search-concept-answers' to sources as the citation for the administrative search answers API statement. | Source: https://learn.microsoft.com/graph/search-concept-answers
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: Impact medium conflicts with the scale's high category for a change to default behaviour. | Found: impact: "medium"; defaultState: "on"; Users with an eligible Microsoft Copilot licence see new filters in the right rail of Copilot Search. | Fix: Set impact to 'high' and change the impact rationale to 'High. Users with an eligible Microsoft Copilot licence see new filters automatically in the right rail of Copilot Search; unlicensed users keep Microsoft Search.' The scale classifies changes to default behaviour as high.
-- [contradicted, minor] front matter: action; Governance guidance / consistency: Action review conflicts with the scale because the page describes an automatic change that calls for communication. | Found: action: "review"; relevant filters automatically appear in the right rail; brief the service desk so the behaviour is not reported as a fault. | Fix: Set action to 'prepare': the documented filters arrive automatically, and the page calls for user and service-desk communication. The scale reserves review for changes that do nothing until an administrator or maker chooses them.
+- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist asks administrators to inventory deployed Copilot connectors, but the controls table has no connector-management row. | Found: List the Copilot connectors deployed in the tenant, because third-party sources such as Jira or Confluence bring their own filters. Controls rows: Which filters Copilot Search shows for each data source; Which users get Copilot Search, through an eligible Microsoft Copilot licence. | Fix: Remove the Before rollout bullet 'List the Copilot connectors deployed in the tenant, because third-party sources such as Jira or Confluence bring their own filters.' It instructs readers to take stock of a control that has no table row.
 -->

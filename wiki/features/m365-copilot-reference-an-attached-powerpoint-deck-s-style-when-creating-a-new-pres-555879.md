@@ -78,15 +78,17 @@ changes:
     note: "Corrected after verification: the licence statement now cites Microsoft's service description (Microsoft 365 Copilot licence required for Edit with Copilot in PowerPoint), Agent Mode naming is qualified, and repeated admin-setting gap statements were removed."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0

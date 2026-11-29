@@ -82,18 +82,20 @@ changes:
     note: "Corrected after verification: the Graph call now notes that Tenant Configuration Management supports the setting only in tenant-level policies, the opening claim about chat is reworded, and the Notebooks licence note is added."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-22"
+  status: "held"
+  date: "2026-11-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "f6f31ad5af0742e5be741e0f6c6b2a71"
 ---
 
@@ -188,4 +190,10 @@ The Graph row is a preview Tenant Configuration Management call. Learn lists a C
 risk: Medium. Copilot would change a shared Page when asked in a comment; the existing Cloud Policy creation setting does not stop every route to editing existing Pages.
 cost: Low. The only licence Learn names for Copilot Pages is a OneDrive licence with an active OneDrive site, and Pages keep working if the licence is later removed. No licence or meter specific to this feature is published, so the known cost is admin time.
 impact: Medium. People who already use Copilot Pages on the web would notice a new way to work with Copilot; users who do not use Pages would not.
+-->
+
+<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Data exposure / applicability: Page access follows the file's sharing and not a separate Copilot setting. | Found: When disabled, Copilot Chat doesn't provide live access to view or edit shared Loop files | Fix: Remove the sentence 'Page access therefore follows the file's sharing and not a separate Copilot setting.' The preceding sharing description is supported; access through Copilot Chat is additionally affected by the existing policy, as the Governance controls section already states. | Source: https://learn.microsoft.com/graph/utcm-copilot-resources
 -->

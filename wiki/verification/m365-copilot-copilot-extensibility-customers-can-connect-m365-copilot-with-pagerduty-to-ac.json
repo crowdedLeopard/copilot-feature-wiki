@@ -2,39 +2,33 @@
   "slug": "m365-copilot-copilot-extensibility-customers-can-connect-m365-copilot-with-pagerduty-to-ac",
   "roadmapId": 515161,
   "title": "Microsoft 365 Copilot: PagerDuty connectors for escalation policies and on-call schedules",
-  "status": "held",
+  "status": "verified",
   "date": "2026-11-29",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-11-29",
-    "reasons": [
-      "1 blocking finding (claim 83)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 90,
-    "confirmed": 88,
+    "claims": 94,
+    "confirmed": 94,
     "unconfirmed": 0,
-    "contradicted": 2,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 2
+    "minor": 0
   },
-  "summary": "Hold: the briefing unnecessarily casts doubt on Graph deletion of gallery-created connections, although the documented delete permission covers all external connections. The roadmap facts, licensing, default state and control paths are supported; the OAuth-role attribution and checklist/table alignment also need small corrections.",
+  "summary": "The briefing passes: its roadmap facts, licensing, access settings and documented control paths are supported. It correctly distinguishes the roadmap's overdue target from the available documentation and reports Microsoft's conflicting statements about editing access permissions.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "What's changing; title",
       "type": "record",
-      "claim": "The roadmap plans a Copilot connector for accessing PagerDuty escalation policies and on-call schedules.",
+      "claim": "The roadmap plans a Copilot connector connecting Microsoft 365 Copilot to PagerDuty escalation policies and on-call schedules.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Customers can connect M365 Copilot with PagerDuty to access escalation policies and on-call schedules with Copilot Connector.",
@@ -43,6 +37,17 @@
     },
     {
       "n": 2,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The listed product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap status remains In development.",
@@ -53,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap target is December CY2025.",
@@ -64,10 +69,21 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -75,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists the Web platform.",
+      "claim": "The roadmap lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -86,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -97,43 +113,32 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The record gives no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The product is Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 9,
-      "where": "What's changing; Open questions",
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The target month has passed while the supplied record still says In development.",
+      "claim": "The roadmap modification timestamp is 2025-10-23T23:00:40.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"targetDate\": \"December CY2025\"",
+      "quote": "\"modified\": \"2025-10-23T23:00:40\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The target month has passed as of the November 29, 2026 run, while the supplied record still shows In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"; \"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap does not give either connector's individual product name.",
+      "claim": "The roadmap does not identify the two connectors by their individual names.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Customers can connect M365 Copilot with PagerDuty to access escalation policies and on-call schedules with Copilot Connector.",
@@ -141,10 +146,21 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "summary; What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "The escalation-policy connector indexes PagerDuty policies for Copilot, Copilot Search and Microsoft Search.",
+      "claim": "The Escalation Policies connector indexes PagerDuty escalation policies for Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-overview",
+      "quote": "The PagerDuty Escalation Policies Microsoft 365 Copilot connector enables your organization to index PagerDuty escalation policy data to make it available to Microsoft 365 Copilot and Microsoft Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Indexed escalation policies are available through Microsoft Search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-overview",
       "quote": "The connector indexes escalation policy content and associated metadata to make it searchable and accessible through Copilot, Copilot Search, and Microsoft Search within Microsoft 365 apps.",
@@ -152,32 +168,43 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "title; summary; What's changing; Why it matters",
+      "n": 14,
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "The schedules connector integrates PagerDuty schedules into Microsoft 365 for Copilot and search.",
+      "claim": "Indexed escalation policies are available through Copilot Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-overview",
+      "quote": "The connector indexes escalation policy content and associated metadata to make it searchable and accessible through Copilot, Copilot Search, and Microsoft Search within Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "The PagerDuty Schedules connector integrates PagerDuty schedule data into Microsoft 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-schedules-overview",
-      "quote": "The PagerDuty Schedules Microsoft 365 Copilot connector integrates PagerDuty schedule data into Microsoft 365. By using this connector, Copilot, Copilot Search, and Microsoft Search can surface schedule information",
+      "quote": "The PagerDuty Schedules Microsoft 365 Copilot connector integrates PagerDuty schedule data into Microsoft 365.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing",
+      "n": 16,
+      "where": "summary; Why it matters",
       "type": "behaviour",
-      "claim": "Learn already documents deployment of connectors for both data types, unlike the record's In development status.",
+      "claim": "Indexed schedule data can be surfaced in Microsoft 365 Copilot, Copilot Search and Microsoft Search.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-schedules-deployment",
-      "quote": "To deploy the connector, choose Create in the Microsoft 365 admin center. The PagerDuty Schedules Copilot connector starts indexing schedules from your PagerDuty account right away.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-schedules-overview",
+      "quote": "When you configure the PagerDuty Schedules connector for your organization and index data from PagerDuty, users can search for schedule information in Microsoft Search, Microsoft 365 Copilot, and Copilot Search.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
+      "n": 17,
       "where": "What's changing",
       "type": "availability",
-      "claim": "The schedules connector is currently in preview.",
+      "claim": "Learn describes the Schedules connector as currently in preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-schedules-overview",
       "quote": "Preview status – This connector is currently in preview and might have limited availability. Preview features are subject to change.",
@@ -185,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 18,
       "where": "What's changing",
       "type": "availability",
-      "claim": "The schedules preview might have limited availability.",
+      "claim": "The Schedules preview might have limited availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-schedules-overview",
       "quote": "This connector is currently in preview and might have limited availability.",
@@ -196,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The schedules preview is subject to change.",
+      "claim": "The Schedules preview is subject to change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-schedules-overview",
       "quote": "Preview features are subject to change.",
@@ -207,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Escalation-policy metadata is indexed.",
+      "claim": "The Escalation Policies connector indexes policy metadata.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-overview",
       "quote": "Escalation policy metadata: Policy ID, name, summary, description, and URLs.",
@@ -218,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 21,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Indexed rule details include minutes before an unacknowledged incident escalates.",
+      "claim": "Indexed rule details include the minutes before an unacknowledged incident escalates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
       "quote": "This property is a list of entries in the escalation policy, including the number of minutes before an unacknowledged incident escalates away from this rule",
@@ -229,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 22,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Indexed rule details include incident assignment targets.",
+      "claim": "Indexed rule details include the incident assignment targets.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
       "quote": "the targets an incident should be assigned to upon reaching the rule.",
@@ -240,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 23,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Services using each escalation policy are indexed.",
+      "claim": "The connector indexes services associated with escalation policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-overview",
       "quote": "Service associations: Services that use each escalation policy.",
@@ -251,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 24,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Teams linked to escalation policies are indexed.",
+      "claim": "The connector indexes teams linked to escalation policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-overview",
       "quote": "Team relationships: Teams linked to escalation policies (for Advanced Permissions).",
@@ -262,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 25,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The escalation-policy connector supports only full crawl.",
+      "claim": "The Escalation Policies connector supports only full crawl.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
       "quote": "The PagerDuty Escalation Policies connector only supports full crawl.",
@@ -273,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 26,
       "where": "What's changing",
       "type": "default",
-      "claim": "The escalation-policy connector's default full crawl schedule is daily.",
+      "claim": "The Escalation Policies full crawl runs daily by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
       "quote": "The default schedule of the full crawl is set for every day.",
@@ -284,10 +311,32 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 27,
       "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
       "type": "default",
-      "claim": "The connectors require admin creation of a connection before they start indexing, supporting admin-opt-in.",
+      "claim": "The feature is admin-opt-in: an administrator must create the connection before its data is indexed for users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
+      "quote": "You must be a Microsoft 365 admin. ... Select Create to deploy the connection. The PagerDuty Escalation Policies connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "An administrator deploys the connections in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-schedules-deployment",
+      "quote": "Deploy the connector in the Microsoft 365 admin center | Microsoft 365 admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The Escalation Policies connector starts indexing immediately after creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
       "quote": "Select Create to deploy the connection. The PagerDuty Escalation Policies connector starts indexing content right away.",
@@ -295,21 +344,21 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "Microsoft does not document automatic deployment of either PagerDuty connector without admin creation.",
+      "n": 30,
+      "where": "Why it matters; summary",
+      "type": "behaviour",
+      "claim": "The Schedules connector starts indexing after the administrator creates it.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: PagerDuty Copilot connectors deployment access permissions prerequisites. Opened both deployment guides, both overviews and Prerequisites for deploying connectors; both deployment guides require an admin to choose Create.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-schedules-deployment",
+      "quote": "To deploy the connector, choose Create in the Microsoft 365 admin center. The PagerDuty Schedules Copilot connector starts indexing schedules from your PagerDuty account right away.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 31,
       "where": "summary; controls[0].note; Why it matters; Risk assessment; Governance controls; rationale: risk",
       "type": "behaviour",
-      "claim": "The access-permissions setting cannot currently be updated after creation.",
+      "claim": "The Manage access permissions page says updating access permissions after connection creation is not currently supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
       "quote": "Updating access permissions after you create the connection isn't currently supported.",
@@ -317,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 32,
       "where": "controls[0].note; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Access permissions offer everyone or only people with source access.",
+      "claim": "At creation, administrators can choose organisation-wide visibility or access restricted to users with source permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
       "quote": "Choose whether indexed data is visible to everyone in the organization or only to users who have access to the data source.",
@@ -328,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 33,
       "where": "Risk assessment: Data exposure; Scope; rationale: risk",
       "type": "default",
-      "claim": "By default all organisation users can access indexed escalation policies.",
+      "claim": "All users in the organisation can access indexed escalation policies by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
       "quote": "Users | All users in the organization can access indexed escalation policies",
@@ -339,21 +388,32 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 34,
       "where": "Risk assessment: Data exposure",
       "type": "default",
-      "claim": "Rule detail and linked services are among properties indexed by default.",
+      "claim": "Escalation rule detail is indexed by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
-      "quote": "The following properties are indexed by default. ... ruleDetail ... usedByServices",
+      "quote": "The following properties are indexed by default. ... ruleDetail",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "n": 35,
+      "where": "Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "Services associated with escalation policies are indexed by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
+      "quote": "The following properties are indexed by default. ... usedByServices | Not applicable | The services associated with the escalation policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "When PagerDuty Advanced Permissions is enabled, only linked-team members can find that escalation policy in Search and Copilot.",
+      "claim": "With PagerDuty Advanced Permissions enabled, only members of linked teams can access and search for an escalation policy in Microsoft Search and Microsoft 365 Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
       "quote": "When you enable Advanced Permissions in PagerDuty, only members of the teams linked to a specific escalation policy can access and search for that escalation policy in Microsoft Search and Microsoft 365 Copilot.",
@@ -361,21 +421,21 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "The same linked-team restriction is documented for schedules when Advanced Permissions is enabled.",
+      "claim": "With PagerDuty Advanced Permissions enabled, the same linked-team restriction applies to schedules.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-schedules-overview",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-schedules-deployment",
       "quote": "When Advanced Permissions is enabled in PagerDuty, only members of the teams linked to a specific schedule can access and search for that schedule in Microsoft Search and Microsoft 365 Copilot.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 38,
       "where": "Risk assessment: Data exposure",
       "type": "default",
-      "claim": "The escalation-policy audit fields are indexed by default.",
+      "claim": "Escalation policy audit properties labelled createdBy, createdDateTime, lastModifiedBy and lastModifiedDateTime are indexed by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
       "quote": "The following properties are indexed by default. ... createdBy ... createdTime | createdDateTime ... lastModifiedBy ... lastModifiedTime | lastModifiedDateTime",
@@ -383,32 +443,32 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 39,
       "where": "Risk assessment: Data exposure; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Indexing createdBy, createdDateTime, lastModifiedBy and lastModifiedDateTime requires PagerDuty Business or Enterprise.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-overview",
-      "quote": "A PagerDuty Business or Enterprise plan license is required to index the following data properties: createdBy, createdDateTime, lastModifiedBy, and lastModifiedDateTime.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Security & identity; Scope",
-      "type": "behaviour",
-      "claim": "The connector authenticates using a registered PagerDuty OAuth 2.0 application.",
+      "claim": "A PagerDuty Business or Enterprise plan licence is required to index escalation policy audit properties.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
-      "quote": "In PagerDuty, add a new app with OAuth 2.0 functionality enabled.",
+      "quote": "For advanced features, a PagerDuty Business or Enterprise plan license is required to index audit-related properties (createdBy, createdDateTime, lastModifiedBy, lastModifiedDateTime).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The admin enters the OAuth application's Client ID and Client Secret.",
+      "claim": "The Escalation Policies connector authenticates using PagerDuty OAuth 2.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
+      "quote": "OAuth 2.0 (recommended): Secure and scalable authentication by using PagerDuty's OAuth flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The administrator enters the OAuth application's Client ID and Client Secret.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
       "quote": "To use PagerDuty OAuth for authentication, enter the Client ID and Client Secret you obtained from your PagerDuty app registration settings in the prerequisites section.",
@@ -416,21 +476,21 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 42,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The deployment guide requires Audit records Read Access.",
+      "claim": "The deployment guide requests Audit records Read Access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
-      "quote": "Audit records – Read Access",
+      "quote": "Select the following scopes in the PagerDuty new app registration setting page: ... Audit records – Read Access",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 43,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The deployment guide requires Escalation Policies Read Access.",
+      "claim": "The deployment guide requests Escalation Policies Read Access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
       "quote": "Escalation Policies – Read Access",
@@ -438,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 44,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The deployment guide requires Teams Read Access.",
+      "claim": "The deployment guide requests Teams Read Access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
       "quote": "Teams – Read Access",
@@ -449,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 45,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The deployment guide requires Users Read Access.",
+      "claim": "The deployment guide requests Users Read Access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
       "quote": "Users – Read Access",
@@ -460,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 46,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Developers can use the connector as a knowledge source in declarative agents.",
+      "claim": "Developers can use the connector as a knowledge source for declarative agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-overview",
       "quote": "Developers can use this connector as a knowledge source in declarative agents",
@@ -471,54 +531,43 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 47,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Those declarative agents can be built with Copilot Studio.",
+      "claim": "Learn lists Copilot Studio as a tool for building those declarative agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-overview",
-      "quote": "Developers can use this connector as a knowledge source in declarative agents they build with the Copilot Studio, Agent Builder, or the Microsoft 365 Agents Toolkit.",
+      "quote": "declarative agents they build with the Copilot Studio, Agent Builder, or the Microsoft 365 Agents Toolkit.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 48,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Those declarative agents can be built with Agent Builder.",
+      "claim": "Learn lists Agent Builder as a tool for building those declarative agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-overview",
-      "quote": "Developers can use this connector as a knowledge source in declarative agents they build with the Copilot Studio, Agent Builder, or the Microsoft 365 Agents Toolkit.",
+      "quote": "declarative agents they build with the Copilot Studio, Agent Builder, or the Microsoft 365 Agents Toolkit.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 49,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Those declarative agents can be built with Microsoft 365 Agents Toolkit.",
+      "claim": "Learn lists the Microsoft 365 Agents Toolkit as a tool for building those declarative agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-overview",
-      "quote": "Developers can use this connector as a knowledge source in declarative agents they build with the Copilot Studio, Agent Builder, or the Microsoft 365 Agents Toolkit.",
+      "quote": "declarative agents they build with the Copilot Studio, Agent Builder, or the Microsoft 365 Agents Toolkit.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The documentation describes search and retrieval of indexed data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-overview",
-      "quote": "Semantic search – Access PagerDuty escalation policies in Copilot by using the power of semantic search.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
+      "n": 50,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The escalation-policy overview says access permissions can be customized later, conflicting with the access-permissions page.",
+      "claim": "The Escalation Policies overview says access permissions can be customized later, conflicting with the Manage access permissions page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-overview",
       "quote": "Admins can configure the access permissions during connector deployment or customize them later through the connector settings in the Microsoft 365 admin center.",
@@ -526,10 +575,21 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 51,
+      "where": "controls[0].note; Risk assessment; Governance guidance: After rollout; Open questions",
+      "type": "behaviour",
+      "claim": "The Manage access permissions page instructs administrators to delete and recreate a connection with Custom setup to change its visibility model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "In the connector pane, choose Delete to delete the existing connection. ... Recreate the connection using the Custom setup flow and explicitly configure access permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Items not rediscovered for 28 days are removed from the index when connection failures prevent reliable delete detection.",
+      "claim": "If connection failures prevent reliable delete detection, items not rediscovered during crawls for 28 days are automatically removed from the index.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "If connection failures prevent delete detection from running reliably, items that aren't rediscovered during crawls for 28 days are automatically removed from the Microsoft 365 index to maintain compliance.",
@@ -537,18 +597,7 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Connector grounding is included in the Microsoft 365 Copilot entitlement rather than requiring a separate connector licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
+      "n": 53,
       "where": "Cost and licensing; rationale: cost",
       "type": "cost",
       "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences.",
@@ -559,43 +608,54 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 54,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Connector grounding is included in the Microsoft 365 Copilot entitlement rather than needing a separate connector add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 Copilot is an add-on to Microsoft 365. If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Microsoft 365 plus the Microsoft 365 Copilot add-on supports synced connector grounding and agents.",
+      "claim": "The licensing table allows synced connector Copilot grounding and agents with Microsoft 365 plus the Microsoft 365 Copilot add-on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅",
+      "quote": "License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors ... Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 56,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 E7 supports synced connector grounding and agents.",
+      "claim": "The same table allows synced connector Copilot grounding and agents with Microsoft 365 E7.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 E7 | ✅ | ✅ | ✅",
+      "quote": "License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors ... Microsoft 365 E7 | ✅ | ✅ | ✅",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 57,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The prerequisites table supports Microsoft Search, but not synced connector Copilot grounding and agents, with Microsoft 365 alone.",
+      "claim": "Microsoft 365 alone supports synced connector Microsoft Search but not Copilot grounding and agents in the table.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 (any plan) | ✅ | ❌ | ❌",
+      "quote": "License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors ... Microsoft 365 (any plan) | ✅ | ❌ | ❌",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 58,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Copilot Studio licensing row supports agents only, with no Copilot grounding.",
+      "claim": "For the Copilot Studio licence row, the table supports synced connector agents but not Copilot grounding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌",
@@ -603,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 59,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Microsoft 365 Copilot pay-as-you-go row supports agents only, with no Copilot grounding.",
+      "claim": "For Microsoft 365 Copilot pay-as-you-go, the table supports synced connector agents but not Copilot grounding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌",
@@ -614,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 60,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "With Microsoft 365 Copilot licences, connector grounding incurs no extra charges.",
+      "claim": "No extra charges apply to connector grounding in Copilot for Microsoft 365 Copilot licensed organisations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
@@ -625,21 +685,21 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 61,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "No separate price or meter specific to these PagerDuty connectors is published on the cited pages.",
+      "claim": "The pages read publish no price or meter specific to these PagerDuty Copilot connectors at the time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: PagerDuty Microsoft 365 Copilot synced connectors pricing billing meter. Opened connector prerequisites, PagerDuty overviews and deployment guides, and schedules-connector; no PagerDuty-specific price or meter. Search also returned general Copilot pay-as-you-go meters, not connector ingestion.",
+      "quote": "Searched: 'PagerDuty connector price license'; 'PagerDuty Copilot pricing'. Read both PagerDuty overviews and deployment guides and connector prerequisites; results included general Copilot billing rates and Retrieval API billing, not a PagerDuty-specific price or meter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 62,
       "where": "Scope; Governance guidance: Before rollout; Governance controls",
       "type": "role",
-      "claim": "The AI administrator role is required to configure, deploy and manage Copilot connectors.",
+      "claim": "An AI administrator role is required to configure and deploy Copilot connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
@@ -647,21 +707,32 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Scope",
+      "n": 63,
+      "where": "Governance controls",
       "type": "role",
-      "claim": "A PagerDuty admin must complete OAuth prerequisite setup, attributed to the connector prerequisites page.",
+      "claim": "Managing deployed Copilot connector connections requires an AI administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Scope; rationale: impact",
+      "type": "role",
+      "claim": "The Schedules deployment guide assigns OAuth prerequisite setup to a PagerDuty admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-schedules-deployment",
       "quote": "Set up OAuth prerequisites | PagerDuty admin",
-      "severity": "minor",
-      "fix": "Replace the attribution with: 'The PagerDuty Schedules deployment guide assigns OAuth prerequisite setup to a PagerDuty admin.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-schedules-deployment."
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 58,
+      "n": 65,
       "where": "Scope",
       "type": "role",
-      "claim": "The escalation-policy deployment guide itself says the deployer must be a Microsoft 365 admin.",
+      "claim": "The Escalation Policies deployment guide states that the deployer must be a Microsoft 365 admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
       "quote": "You must be a Microsoft 365 admin.",
@@ -669,10 +740,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 66,
       "where": "Scope",
       "type": "role",
-      "claim": "A PagerDuty account with administrator permission is required.",
+      "claim": "A PagerDuty account with administrator permission is a deployment prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
       "quote": "You have a PagerDuty account with administrator permission in the PagerDuty app.",
@@ -680,7 +751,7 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 67,
       "where": "Scope",
       "type": "behaviour",
       "claim": "The PagerDuty environment must allow API access.",
@@ -691,10 +762,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 68,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "OAuth registration uses Scoped OAuth.",
+      "claim": "The OAuth application registration uses Scoped OAuth.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
       "quote": "Select Scoped OAuth in the PagerDuty new app registration setting page.",
@@ -702,21 +773,21 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 69,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "The instance REST API URL depends on whether the PagerDuty service region is US or EU.",
+      "claim": "The Instance REST API URL depends on whether the PagerDuty service region is US or EU.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
-      "quote": "For the US service region: https://api.pagerduty.com\nFor the EU service region: https://api.eu.pagerduty.com",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-schedules-deployment",
+      "quote": "For the US service region: https://api.pagerduty.com ... For the EU service region: https://api.eu.pagerduty.com",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
+      "n": 70,
       "where": "Scope",
       "type": "default",
-      "claim": "Schedules default to only people with access to source content.",
+      "claim": "The Schedules connector defaults to access restricted to people with access to the content in the data source.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-schedules-deployment",
       "quote": "Users | Access permissions | Only people with access to the content in the data source",
@@ -724,10 +795,10 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 71,
       "where": "controls[1].note; Scope",
       "type": "behaviour",
-      "claim": "Staged rollout allows up to 100 users.",
+      "claim": "Staged rollout supports up to 100 users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
       "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
@@ -735,10 +806,10 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 72,
       "where": "controls[1].note; Scope",
       "type": "behaviour",
-      "claim": "Staged rollout allows up to 15 Microsoft 365 groups.",
+      "claim": "Staged rollout supports up to 15 Microsoft 365 groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
       "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
@@ -746,10 +817,21 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "controls[1].note; Governance controls",
+      "n": 73,
+      "where": "controls[1].note",
+      "type": "role",
+      "claim": "Staged rollout requires the AI administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You must be an AI administrator to access this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "controls[1].governs; controls[1].note; Governance controls",
       "type": "applicability",
-      "claim": "Staged rollout applies to all Search and Copilot experiences.",
+      "claim": "Staged rollout limits connector visibility across Search and Copilot experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
       "quote": "Staged rollout settings are applicable to all Search and Copilot experiences.",
@@ -757,10 +839,10 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 75,
       "where": "Scope; Governance controls",
       "type": "behaviour",
-      "claim": "Staged rollout restricts results subject to existing access permissions rather than changing those permissions.",
+      "claim": "Staged rollout narrows the audience without replacing the underlying access permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
       "quote": "When the rollout finishes, only the users and groups you specified see connector data in results, depending on their permissions.",
@@ -768,241 +850,10 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Escalation-policy access permissions are at Microsoft 365 admin center > Copilot > Connectors > Gallery > PagerDuty Escalation Policies > Custom setup > Customize user settings > Access permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
-      "quote": "select Copilot > Connectors. ... Select the Gallery tab. ... select PagerDuty Escalation Policies. ... select Custom setup. ... Customize user settings ... Access permissions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[0].api; Governance controls table",
-      "type": "absence",
-      "claim": "No API for the gallery connector's everyone-versus-source-access setting is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PagerDuty Copilot connector access permissions configuration Microsoft Graph API PowerShell everyone data source. Opened Manage access permissions and externalConnection v1.0/beta references; no setting property or operation. Item ACL APIs do not configure this gallery setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Staged rollout is edited at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Staged Rollout > Edit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "go to Copilot > Connectors > Your Connections. ... Find the connector that you want to modify. ... In the Staged Rollout column, next to Staged, choose Edit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "controls[1].api; Governance controls table",
-      "type": "absence",
-      "claim": "No automation operation for staged-rollout audience configuration is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot connectors staged rollout API Microsoft Graph externalConnection users groups. Opened Staged rollout, externalConnection v1.0/beta and beta Update connection. No staged audience property; externalGroup APIs govern item ACLs, not rollout.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Copilot Visibility is at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Copilot Visibility.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Go to Copilot > Connectors > Your Connections. ... Select the connection that you want to modify. ... Under Copilot Visibility, select the toggle to turn the connector on or off",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "controls[2].api; Governance controls table",
-      "type": "absence",
-      "claim": "No documented API sets the Copilot Visibility toggle.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Visibility connector toggle Microsoft Graph API enabledContentExperiences partner PagerDuty; externalConnection Copilot visibility stagedRollout accessPermissions. Opened Manage connector, externalConnection v1.0/beta, beta Update connection; no documented visibility setter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "controls[2].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "A connection can still crawl with Copilot Visibility off.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "If the connection is off, it can still crawl the data source, but the data isn't used for search results.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "controls[2].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "Copilot Visibility off excludes the connection from Copilot Search and Copilot Chat results and responses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 76,
-      "where": "controls[2].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "Visibility changes can take up to 30 minutes to propagate.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "After you update the visibility settings at the connection level, allow up to 30 minutes for the changes to propagate across all Copilot experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "controls[2].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The Copilot Visibility documentation describes partner connectors without explicitly confirming these Microsoft-built PagerDuty connectors.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Visibility connector toggle Microsoft Graph API enabledContentExperiences partner PagerDuty. Opened Manage connector and PagerDuty overviews/deployment guides. Visibility section says partner connectors; PagerDuty guides do not mention the toggle.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "controls[3].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Delete is at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Delete.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
-      "quote": "go to Copilot > Connectors > Your Connections. ... Select the connector you want to review to open the details pane. ... In the connector pane, choose Delete to delete the existing connection.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "controls[3].api; Governance controls table",
-      "type": "command",
-      "claim": "DELETE /v1.0/external/connections/{connectionsId} deletes an externalConnection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete",
-      "quote": "Deletes an externalConnection object. ... DELETE /external/connections/{connectionsId} ... DELETE https://graph.microsoft.com/v1.0/external/connections/contosohr",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "controls[3].note; Governance controls table",
-      "type": "applicability",
-      "claim": "ExternalConnection.ReadWrite.OwnedBy restricts the app to connections it is authorised to manage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/permissions-reference",
-      "quote": "The app can only read and write external connections that it is authorized to, or it can create new external connections.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "controls[3].note; Governance controls table",
-      "type": "applicability",
-      "claim": "ExternalConnection.ReadWrite.All permits reading and writing all external connections.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/permissions-reference",
-      "quote": "Allows the app to read and write all external connections without a signed-in user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Graph documents management of connections the app created or was authorised to manage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
-      "quote": "You can only view and manage the connections that you created or were explicitly authorized to manage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "Microsoft does not say whether Graph deletion covers connections created from the admin center gallery.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/graph/permissions-reference",
-      "quote": "ExternalConnection.ReadWrite.All ... Allows the app to read and write all external connections without a signed-in user.",
-      "severity": "blocker",
-      "fix": "Remove 'and does not say whether it covers connections created from the admin center gallery'. Replace the final sentence with: 'Microsoft Graph documents deletion of external connections; ExternalConnection.ReadWrite.OwnedBy restricts the app to authorised connections, while ExternalConnection.ReadWrite.All permits management of all external connections.' The delete reference lists both permissions: https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete."
-    },
-    {
-      "n": 84,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Connection state is visible on the Your Connections tab.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "You can view the connection state for your deployed connectors on the Your Connections tab in the admin center. The state shows in the Connection state column.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Failed is a documented connection state requiring admin intervention.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Failed - The connection had a critical failure. This error requires manual intervention.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Permanent crawl failures produce service health notifications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "If a permanent failure occurs, the connection is marked as Failed, and notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The details pane displays the connection's access permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
-      "quote": "Select the connector you want to review to open the details pane. ... Under Permissions, you can view the permissions set for the connector.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
-      "where": "controls[0].note; Risk assessment: Change & support; Governance guidance; Governance controls",
-      "type": "behaviour",
-      "claim": "The documented route to change access permissions is deletion and recreation using Custom setup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
-      "quote": "In the connector pane, choose Delete to delete the existing connection. ... Recreate the connection using the Custom setup flow and explicitly configure access permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
       "where": "Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "Rollout to limited audience is the toggle for selecting the initial users and groups during connector creation.",
+      "claim": "The new-connection setup exposes a Rollout to limited audience toggle for selecting the initial users and groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
       "quote": "To roll out to a limited audience, select the toggle next to Rollout to limited audience and specify the users and groups to roll the connector out to.",
@@ -1010,19 +861,206 @@
       "fix": null
     },
     {
+      "n": 77,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Administrators can review a connection's access permissions in its details pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "Select the connector you want to review to open the details pane. ... Under Permissions, you can view the permissions set for the connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The access control is reached in the Microsoft 365 admin center through Copilot > Connectors > Gallery > PagerDuty Escalation Policies > Custom setup > Customize user settings > Access permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/pagerduty-escalation-policies-deployment",
+      "quote": "In the Microsoft 365 admin center ... Copilot > Connectors. ... Gallery ... PagerDuty Escalation Policies ... select Custom setup. ... Customize user settings ... Access permissions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation is documented for setting this Microsoft-built connector's connection-level access choice.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'PagerDuty Escalation Policies access permissions API'; 'Microsoft Graph externalConnection access permissions everyone staged rollout Copilot Visibility API PowerShell'. Read access-permissions guidance and Graph connection resource/update references, v1.0 and beta; no setting operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Staged rollout is edited in the Microsoft 365 admin center through Copilot > Connectors > Your Connections > connection > Staged Rollout > Edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "go to Copilot > Connectors > Your Connections. ... Find the connector that you want to modify. ... In the Staged Rollout column, next to Staged, choose Edit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation is documented for this connector's staged-rollout audience setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'connectors staged rollout API'; 'Microsoft Graph externalConnection access permissions everyone staged rollout Copilot Visibility API PowerShell'. Read staged-rollout guidance and externalConnection resource/update references (v1.0 and beta); no staged-rollout property or operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The documented partner-connector visibility setting is reached through Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Copilot Visibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Go to Copilot > Connectors > Your Connections. ... Select the connection that you want to modify. ... Under Copilot Visibility, select the toggle to turn the connector on or off, and choose Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation is documented for the Copilot Visibility toggle.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Visibility API'; 'Microsoft Graph externalConnection access permissions everyone staged rollout Copilot Visibility API PowerShell'. Read Manage connector connections and externalConnection resource/update references, v1.0 and beta; no visibility-setting operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "controls[2].note; Governance controls; Open questions",
+      "type": "applicability",
+      "claim": "Learn introduces the Copilot Visibility toggle as a control for partner data sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Manage visibility of partner data sources in Copilot ... Admins can control the visibility of partner connectors in Copilot and Copilot Search via a simple toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "controls[2].governs; controls[2].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Turning the documented visibility toggle off excludes the connection from Copilot Search and Copilot Chat results and responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "controls[2].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "A connection with visibility turned off can continue crawling its data source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If the connection is off, it can still crawl the data source, but the data isn't used for search results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "controls[2].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Visibility changes may take up to 30 minutes to propagate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "After you update the visibility settings at the connection level, allow up to 30 minutes for the changes to propagate across all Copilot experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The read documentation does not confirm that the partner Copilot Visibility toggle covers these PagerDuty connectors.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'PagerDuty Copilot Visibility'; 'Copilot Visibility API'. Read Manage connector connections, both PagerDuty overviews and deployment guides. Visibility guidance specifies partner connectors; PagerDuty guidance does not state applicability of this toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "controls[3].ui; Governance controls table; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Connection deletion is reached through Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Delete.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "go to Copilot > Connectors > Your Connections. ... Select the connector you want to review to open the details pane. ... In the connector pane, choose Delete to delete the existing connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 90,
-      "where": "Governance guidance: Before rollout and At rollout",
-      "type": "consistency",
-      "claim": "Every control the governance checklist asks the reader to check or configure is represented in the controls table.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Checklist: 'Decide who may read escalation policies and schedules'; 'Confirm ... Advanced Permissions'; 'register the OAuth app'; 'Check the connection state'. Table: escalation-policy access, staged rollout, Copilot Visibility, delete.",
-      "severity": "minor",
-      "fix": "The schedules access setting, PagerDuty Advanced Permissions and OAuth app settings, and connection-state monitoring have no corresponding controls row. Narrow the first checklist instruction to escalation policies and remove the checklist instructions to confirm Advanced Permissions, register the OAuth app and check connection states; do not add rows in this correction."
+      "where": "controls[3].api; Governance controls table; Governance controls",
+      "type": "command",
+      "claim": "Microsoft Graph documents DELETE /v1.0/external/connections/{connectionsId} for deleting an external connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete",
+      "quote": "Deletes an externalConnection object. ... DELETE /external/connections/{connectionsId} ... DELETE https://graph.microsoft.com/v1.0/external/connections/contosohr",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "controls[3].governs; Governance controls table",
+      "type": "behaviour",
+      "claim": "Deleting a connection removes the items indexed through it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
+      "quote": "To remove all items that were indexed via a connection, you can delete a connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "controls[3].note; Governance controls table; Governance controls",
+      "type": "applicability",
+      "claim": "ExternalConnection.ReadWrite.OwnedBy restricts the app's reading and writing to connections it is authorised to manage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/permissions-reference",
+      "quote": "The app can only read and write external connections that it is authorized to, or it can create new external connections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "controls[3].note; Governance controls table; Governance controls",
+      "type": "applicability",
+      "claim": "ExternalConnection.ReadWrite.All permits the application to read and write all external connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/permissions-reference",
+      "quote": "Allows the app to read and write all external connections without a signed-in user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "The pages read do not describe either indexed PagerDuty connector arriving without administrator connection creation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'PagerDuty connector automatically deployment'. Read both PagerDuty deployment guides and overviews and connector prerequisites. Both deploy through administrator creation; automatic availability results concerned federated connectors, not these indexed connectors.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-29T02:17:41.966Z",
+    "at": "2026-11-29T03:48:15.244Z",
     "summary": {
       "links": 13,
       "unreachable": 0,
@@ -1185,6 +1223,12 @@
     {
       "date": "2026-11-22",
       "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-29",
+      "status": "held",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

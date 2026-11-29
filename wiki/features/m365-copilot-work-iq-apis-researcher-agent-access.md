@@ -104,15 +104,17 @@ changes:
     note: "Correction: Researcher described by name only; spending limits now stated as removing access at the limit; billingInstrument requirement added to the spending policy update; Researcher billing question narrowed to the credit rate."
   - date: "2026-11-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-22"
+  date: "2026-11-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 77
+  claims: 84
+  confirmed: 83
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -223,9 +225,9 @@ cost: Variable. Learn says Work IQ API use is paid through a usage-based model t
 impact: Low. Developers and the administrators who enable Work IQ and billing notice it first; end users meet it only through apps that developers build.
 -->
 
-<!-- verifier-findings (2026-11-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: final paragraph / absence: Learn documents no control specific to Researcher, in the context of this planned Work IQ access. | Found: Searched: "Researcher" agent admin controls block API Work IQ default. Read agent-actions, Work IQ API overview and A2A quickstart. Researcher tenant blocking is documented for Copilot, but its effect on Researcher API invocation is not stated. | Fix: Replace 'Learn documents no control specific to Researcher' with 'Learn does not yet document a control specific to Researcher access through Work IQ'. This keeps the API qualification explicit; https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions documents tenant-wide Researcher blocking in Microsoft Copilot.
-- [contradicted, minor] Governance guidance: After rollout; controls[0] / consistency: The first controls row supplies the consumption-monitoring control referenced by the after-rollout checklist. | Found: Review the Consumption view in Cost management ... (first controls row). controls[0].ui: Copilot > Cost Management > Configuration > spending policy > Spending limits | Fix: Remove '(first controls row)' from the Consumption checklist bullet. That bullet names a monitoring control with no corresponding table row; the existing row edits spending limits, not consumption reporting. Do not add a control row in this correction.
+- [supported, minor] Governance controls: final paragraph / absence: Learn documents no control specific to Researcher, in the paragraph discussing its planned Work IQ access. | Found: Searched: Researcher Work IQ API default enabled rollout web access admin block controls. Read agent-actions, API overview and A2A quickstart. Researcher tenant blocking is documented, but its effect on Researcher API invocation is not stated. | Fix: Replace 'Learn documents no control specific to Researcher' with 'Learn does not yet document a control specific to Researcher access through Work IQ'. This explicitly excludes Researcher tenant blocking documented at https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions.
+- [contradicted, minor] Governance guidance: After rollout; controls[0] / consistency: The first controls row supplies the Consumption monitoring control named by the after-rollout checklist. | Found: Review the Consumption view in Cost management ... (first controls row). controls[0].ui: Copilot > Cost Management > Configuration > spending policy > Spending limits | Fix: Remove '(first controls row)' from the Consumption checklist bullet. The checklist names a monitoring control without a corresponding table row; the existing row edits spending limits. Do not add a row in this correction.
 -->

@@ -61,19 +61,23 @@ changes:
     note: "Corrected: replaced the claim that zoom changes nothing about data, identity or spend with what the sources describe, and removed the default zoom level checklist step, which had no control row."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 56 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-29"
+    note: "Corrected: replaced the statement that no administrator role is involved with Microsoft's description of how users apply zoom, citing the Access Blog."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 55
-  unconfirmed: 1
+  claims: 52
+  confirmed: 52
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "3a490e072820b5e37a150701dafcf35f"
+  attempts: 0
+  hash: "dac88e34465fed02ac0394ebdc1c3af6"
 ---
 
 ## What's changing
@@ -121,7 +125,7 @@ The part worth a service owner's attention is custom Access applications. Micros
 - **Users:** people who use the Access desktop app and open continuous, multiple-items or pop-up forms. The same Access Blog post also covers reports in Report View.
 - **Platform and cloud:** the roadmap item lists Desktop and Worldwide (Standard Multi-Tenant). It lists no US Government cloud.
 - **Release phases:** General Availability and Preview, per the roadmap item.
-- **Roles:** no administrator role is involved in using the feature; database designers can set a database's default zoom level, which the Access Blog says now accepts the wider range.
+- **Roles:** Microsoft describes zoom as something users apply with the ribbon, status bar, mouse wheel or keyboard, depending on the object ([Access Blog](https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273)); database designers can set a database's default zoom level, which the Access Blog says now accepts the wider range.
 - **Version:** the Access version or build that first includes this zoom support is not yet published.
 
 ## Governance guidance
@@ -162,10 +166,4 @@ Microsoft Learn documents no administrator policy, admin centre setting or scrip
 risk: Low. Microsoft describes a display change inside the Access desktop app that each user applies when they choose to; the sources describe no new data access, permissions or automated actions.
 cost: Low. Access comes with Microsoft 365 Apps, which needs an assigned licence; nothing separate is published for this feature. The only cost the sources show is time to test custom forms and brief users.
 impact: Low. Only Access desktop users who open continuous or pop-up forms and choose to zoom notice it, plus the owners of Access databases whose VBA code reacts to the mouse.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Scope: Roles / role: No administrator role is involved in using the feature. | Found: Searched: Access zoom continuous popup forms administrator role permissions. Opened the zoom Access Blog and Microsoft 365 Apps licensing page; they describe user controls and entitlement but do not explicitly state that no administrator role is involved. | Fix: Replace 'no administrator role is involved in using the feature' with 'Microsoft describes zoom as something users apply with the ribbon, status bar, mouse wheel or keyboard, depending on the object' and cite https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273. Keep the existing clause about the database's default zoom level.
 -->

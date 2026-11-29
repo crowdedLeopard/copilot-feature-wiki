@@ -3,7 +3,7 @@
   "roadmapId": 555878,
   "title": "PowerPoint on Mac: reference an attached deck's style when editing with Copilot",
   "status": "verified",
-  "date": "2026-11-22",
+  "date": "2026-11-29",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 48,
-    "confirmed": 48,
+    "claims": 56,
+    "confirmed": 56,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: Microsoft's release notes support the attached-deck styling workflow, and the licence assignment path and PowerShell call match the documentation. The Microsoft 365 Copilot licence requirement is correctly stated, and the briefing distinguishes roadmap scope from the broader release-notes entry.",
+  "summary": "The briefing passes: the roadmap facts, documented behaviour, licensing requirement and licence-assignment controls are supported. It correctly distinguishes the Mac roadmap item from the wider release-notes coverage and limits its statements about unpublished charges and settings to this feature.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "Roadmap item 555878 lists Mac as its platform.",
+      "claim": "The roadmap lists PowerPoint and Microsoft Copilot (Microsoft 365) as the products.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"PowerPoint\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; front matter: platforms; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "Roadmap item 555878 covers Mac only.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Mac\"]",
@@ -36,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap cloud is Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -47,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -58,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -69,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is June CY2026.",
@@ -80,24 +91,13 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record has no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap products are PowerPoint and Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"PowerPoint\", \"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
@@ -114,20 +114,9 @@
     },
     {
       "n": 9,
-      "where": "What's changing",
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing",
       "type": "record",
-      "claim": "The description retains a June 5, 2026 development note promising a mid-June rollout, despite the Launched status.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Updated June 5, 2026: This feature is still in development and will begin rolling out mid-June 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing; Cost and licensing; front matter: licensing.notes",
-      "type": "record",
-      "claim": "The roadmap describes the capability as referencing a PowerPoint file when creating a presentation using Agent Mode.",
+      "claim": "The roadmap describes referencing an existing PowerPoint file when creating a presentation using Agent Mode.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When creating a presentation with Copilot in PowerPoint using Agent Mode, you can reference an existing PowerPoint file",
@@ -135,10 +124,43 @@
       "fix": null
     },
     {
+      "n": 10,
+      "where": "What's changing: roadmap description note",
+      "type": "record",
+      "claim": "The roadmap description retains a June 5, 2026 update note.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Updated June 5, 2026:",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 11,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Scope",
+      "where": "What's changing: roadmap description note",
+      "type": "record",
+      "claim": "The retained description says the feature is still in development, unlike the Launched status.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature is still in development and will begin rolling out mid-June 2026. | \"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: roadmap description note",
+      "type": "record",
+      "claim": "The retained June 5 note says rollout would begin in mid-June 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Updated June 5, 2026: This feature is still in development and will begin rolling out mid-June 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "Users can attach an existing PowerPoint deck to a presentation-creation request.",
+      "claim": "Users can attach an existing PowerPoint deck when creating a new presentation with Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Copilot in PowerPoint now supports attaching an existing presentation when creating and editing a new one.",
@@ -146,8 +168,8 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "n": 14,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
       "claim": "Copilot applies the attached deck's theme to the new presentation.",
       "status": "supported",
@@ -157,8 +179,8 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "n": 15,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
       "claim": "Copilot applies the attached deck's styles to the new presentation.",
       "status": "supported",
@@ -168,21 +190,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "title; What's changing; Cost and licensing; front matter: licensing.notes",
+      "n": 16,
+      "where": "What's changing: release-notes quotation",
       "type": "behaviour",
-      "claim": "Microsoft now calls the previously marketed Agent Mode experience editing with Copilot.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office",
-      "quote": "In previous releases, this was marketed as \"Agent Mode\" but is now integrated into the regular Copilot experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The release notes describe attaching an existing presentation when both creating and editing a new one.",
+      "claim": "The release notes describe attachment support for both creating and editing a new presentation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Copilot in PowerPoint now supports attaching an existing presentation when creating and editing a new one.",
@@ -190,8 +201,8 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing",
+      "n": 17,
+      "where": "What's changing: release-notes quotation",
       "type": "behaviour",
       "claim": "The release notes say new presentations previously used default themes.",
       "status": "supported",
@@ -201,10 +212,21 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Governance guidance: At rollout",
+      "n": 18,
+      "where": "title; licensing.notes; What's changing; Cost and licensing",
       "type": "behaviour",
-      "claim": "Microsoft's first workflow step is to create a new presentation with Copilot in PowerPoint.",
+      "claim": "Microsoft now calls the previously marketed Agent Mode experience editing with Copilot.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office",
+      "quote": "In previous releases, this was marketed as \"Agent Mode\" but is now integrated into the regular Copilot experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: steps; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft's first usage step is to open PowerPoint and create a new presentation with Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Open PowerPoint and create a new presentation with Copilot.",
@@ -212,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Governance guidance: At rollout",
+      "n": 20,
+      "where": "What's changing: steps; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Microsoft tells users to select the reference deck using Attach file.",
+      "claim": "Microsoft tells users to use Attach file to select an existing PowerPoint deck.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Use the 'Attach file' feature to select an existing PowerPoint deck.",
@@ -223,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Governance guidance: At rollout; Risk assessment: Autonomy & actions",
+      "n": 21,
+      "where": "What's changing: steps; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Users ask Copilot to generate slides using the attached deck's style.",
+      "claim": "Microsoft tells users to request slides using the attached deck's style.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Request Copilot to generate slides using the attached deck’s style.",
@@ -234,21 +256,32 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing",
+      "n": 22,
+      "where": "What's changing: release-notes coverage window",
       "type": "date",
-      "claim": "The relevant release-notes entry covers updates released between October 28, 2026 and November 3, 2026.",
+      "claim": "The relevant release-notes entry covers updates starting October 28, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "November 4, 2026\nUpdates released between October 28, 2026 and November 3, 2026.",
+      "quote": "November 4, 2026: Updates released between October 28, 2026 and November 3, 2026.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
+      "where": "What's changing: release-notes coverage window",
+      "type": "date",
+      "claim": "The relevant release-notes entry covers updates through November 3, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "November 4, 2026: Updates released between October 28, 2026 and November 3, 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "What's changing; Scope; Open questions",
       "type": "availability",
-      "claim": "That release-notes entry lists Windows and Mac.",
+      "claim": "The relevant release-notes entry lists Windows and Mac, unlike the Mac-only roadmap record.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Reference an attached PowerPoint deck’s style when creating a new presentation in PowerPoint [Windows, Mac]",
@@ -256,51 +289,51 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing",
+      "n": 25,
+      "where": "What's changing: release-notes roadmap identifiers",
       "type": "behaviour",
-      "claim": "That release-notes entry names roadmap items 555878 and 555880.",
+      "claim": "The Windows and Mac release-notes entry names roadmap items 555878 and 555880.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Roadmap ID:\n555878\n555880",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; Scope; Risk assessment: Change & support; rationale: impact",
-      "type": "record",
-      "claim": "Roadmap item 555879 tracks the same feature for Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 555879; \"title\": \"Microsoft Copilot (Microsoft 365): Reference an attached PowerPoint deck’s style when creating a new presentation with Agent Mode in PowerPoint\"; \"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing; Scope; Risk assessment: Change & support; rationale: impact",
-      "type": "record",
-      "claim": "Roadmap item 555880 tracks the same feature for Desktop.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 555880; \"title\": \"Microsoft Copilot (Microsoft 365): Reference an attached PowerPoint deck’s style when creating a new presentation with Agent Mode in PowerPoint\"; \"platforms\": [\"Desktop\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "No separate Microsoft Learn page for this attached-deck style feature was found as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint reference attached deck style 555879 555880 Mac Desktop Web documentation; 555878 PowerPoint theme. Opened Microsoft 365 Copilot release notes; searches found release notes and unrelated theme documentation, not a dedicated feature page.",
+      "quote": "Roadmap ID: 555878; 555880",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
+      "where": "What's changing; Risk assessment: Change & support; Scope; rationale: impact",
+      "type": "record",
+      "claim": "Microsoft tracks the Web version under roadmap item 555879.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Record 555879: \"title\": \"Microsoft Copilot (Microsoft 365): Reference an attached PowerPoint deck’s style when creating a new presentation with Agent Mode in PowerPoint\"; \"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Risk assessment: Change & support; Scope; rationale: impact",
+      "type": "record",
+      "claim": "Microsoft tracks the Desktop version under roadmap item 555880.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Record 555880: \"title\": \"Microsoft Copilot (Microsoft 365): Reference an attached PowerPoint deck’s style when creating a new presentation with Agent Mode in PowerPoint\"; \"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing: documentation availability",
+      "type": "absence",
+      "claim": "Microsoft Learn has no separate page for this specific attached-deck style feature as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot PowerPoint reference attached presentation style 555878 admin control policy; PowerPoint theme and styles. Read release-notes entries for 555878/555880 and 555879; results also describe neighbouring reuse-content features, not a separate Learn page for this item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "The release notes present the feature as reducing manual formatting.",
@@ -311,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 30,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "The release notes present the feature as helping maintain consistent branding.",
@@ -322,87 +355,109 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Why it matters; Scope; Risk assessment: Change & support",
-      "type": "availability",
-      "claim": "Copilot features roll out gradually to a subset of users within a tenant before expanding across the organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Why it matters",
-      "type": "availability",
-      "claim": "The release notes describe generally available features in Current Channel builds of Microsoft 365 apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "It includes changes that are generally available (Current Channel for Microsoft 365 apps) and specific to each platform.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The attached-deck styling release-notes entry describes no new sign-in requirement.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint attached deck theme styles reference presentation admin setting disable policy 555878. Read the complete November 4 PowerPoint styling entry in Microsoft 365 Copilot release notes; it gives attach-and-prompt steps, with no new sign-in.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 31,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The attached-deck styling release-notes entry describes no new permission.",
+      "where": "Why it matters; Risk assessment: Change & support; Scope",
+      "type": "availability",
+      "claim": "Copilot features roll out gradually to a subset of users within a tenant.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint attached deck theme styles reference presentation admin setting disable policy 555878. Read the complete November 4 PowerPoint styling entry in Microsoft 365 Copilot release notes; it names no new permission.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Risk assessment: Security & identity; rationale: risk",
-      "type": "absence",
-      "claim": "The attached-deck styling release-notes entry describes no new connector.",
+      "where": "Why it matters; Scope",
+      "type": "availability",
+      "claim": "Copilot feature rollout subsequently expands across the organisation.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint attached deck theme styles reference presentation admin setting disable policy 555878. Read the complete November 4 PowerPoint styling entry in Microsoft 365 Copilot release notes; it describes a file attachment and names no connector.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "gradually rolling out to a subset of users within a tenant before expanding across the organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "rationale: risk",
-      "type": "absence",
-      "claim": "The attached-deck styling release-notes entry describes no new autonomous action.",
+      "where": "front matter: defaultState; summary; Risk assessment; Scope; rationale: impact",
+      "type": "default",
+      "claim": "The feature is user-opt-in: each user chooses to attach a deck and request its style.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint attached deck theme styles reference presentation admin setting disable policy 555878. Read the complete November 4 PowerPoint styling entry in Microsoft 365 Copilot release notes; slide generation follows the user's attach-and-prompt request.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Use the 'Attach file' feature to select an existing PowerPoint deck. Request Copilot to generate slides using the attached deck’s style. Searched: Copilot PowerPoint reference attached presentation style 555878 admin control policy; read Copilot settings; no feature-specific enabling switch found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "The service description identifies Edit with Copilot in PowerPoint as a Premium feature requiring a Microsoft 365 Copilot licence.",
+      "where": "summary; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no feature-specific admin setting or required administrative action for this feature as of November 2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote^2^\n^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
+      "source": null,
+      "quote": "Searched: Copilot PowerPoint reference attached presentation style 555878 admin control policy; PowerPoint Agent Mode policy. Read learn.microsoft.com/copilot/implement/configure-copilot-admin-center, Copilot controls overview and the feature's release-notes entry; no feature-specific setting found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Cost and licensing",
+      "where": "Cost and licensing: first sentence",
+      "type": "absence",
+      "claim": "The feature's release-notes entry names no licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: licence requirements in the complete 555878/555880 entry at https://learn.microsoft.com/microsoft-365/copilot/release-notes. Read the description, What changed, Why, Try this and impact paragraphs; none names a licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Microsoft 365 Copilot Basic users lack the Copilot add-on licence but can use Copilot in Word, Excel, PowerPoint and OneNote.",
+      "claim": "Microsoft's service description identifies Edit with Copilot in PowerPoint as a Microsoft 365 Copilot (Premium) feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote^2^ | ^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "licensing.notes; Risk assessment: Security & identity; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Access to this Edit with Copilot capability requires a Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote^2^ | ^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The capability is included within the Microsoft 365 Copilot licence required for Edit with Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote^2^ | ^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Basic tier",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Basic) users do not have the Microsoft 365 Copilot add-on licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Basic tier",
+      "type": "licensing",
+      "claim": "The Basic tier permits Copilot use in Word, Excel, PowerPoint and OneNote.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "You don't have the Microsoft 365 Copilot add-on license but can use Copilot in Word, Excel, PowerPoint, and OneNote.",
@@ -410,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 41,
       "where": "Cost and licensing; Governance controls",
       "type": "licensing",
-      "claim": "Users with the Microsoft 365 Copilot add-on licence get the full Copilot experience in those apps.",
+      "claim": "Users with the add-on licence have the full Copilot experience in those Microsoft 365 apps, distinguishing Premium from Basic.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "You have the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
@@ -421,8 +476,8 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Cost and licensing",
+      "n": 42,
+      "where": "Cost and licensing: fair use",
       "type": "licensing",
       "claim": "Some Copilot features are subject to fair use limits.",
       "status": "supported",
@@ -432,76 +487,76 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The release-notes entry itself names no licence for this feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Copilot attach existing presentation style theme price charge credits meter license. Read the complete November 4 styling entry in Microsoft 365 Copilot release notes and the service description; the entry names no licence, while the service description names Premium.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
+      "n": 43,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No meter specific to the attached-deck style feature is published at the time of writing.",
+      "claim": "Microsoft publishes no meter specific to this attached-deck style feature as of November 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: PowerPoint Copilot attach existing presentation style theme price charge credits meter license; reference presentation theme style feature specific billing pricing meter. Opened Copilot service description, Copilot overview and release notes; no feature-specific meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No credit rate specific to the attached-deck style feature is published at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Copilot attach existing presentation style theme price charge credits meter license; reference presentation theme style feature specific billing pricing meter. Opened Copilot service description, Copilot overview and release notes; no feature-specific credit rate found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "summary; front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate charge specific to the attached-deck style feature at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Copilot attach existing presentation style theme price charge credits meter license; reference presentation theme style feature specific billing pricing meter. Opened Copilot service description, Copilot overview and release notes; no feature-specific charge found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls",
-      "type": "admin-path",
-      "claim": "Per-user licence assignments are available in Microsoft 365 admin center at Users > Active users > user > Licenses and Apps > Licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "Microsoft Graph PowerShell assigns a licence using Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @().",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "quote": "Searched: Copilot PowerPoint attached deck theme style pricing meter credits. Read release notes, Copilot overview, service description, licence options and learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits; no meter specific to attached-deck styling found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "controls[0].note; Governance controls",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no credit rate specific to this feature as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot PowerPoint attached deck theme style pricing meter credits. Read release notes, Copilot overview, service description, licence options and learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits; no feature-specific credit rate found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "summary; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate charge specific to this feature as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot PowerPoint attached deck theme style pricing meter credits. Read release notes, Copilot overview, service description, licence options and learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits; no separate charge for attached-deck styling found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "User licence assignments are reached in the Microsoft 365 admin center through Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section, select the boxes for the licenses that you want to assign",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].api; Cost and licensing; Governance controls table",
+      "type": "command",
+      "claim": "Microsoft Graph PowerShell assigns the selected licence with Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @().",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].governs; controls[0].scope; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "The existing licence-assignment control governs which individual users hold the Copilot entitlement needed for this capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You can assign or unassign licenses for users in the Microsoft 365 admin center on either the Active users page, or on the Licenses page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].note; Governance controls table and closing paragraph",
       "type": "role",
-      "claim": "Assigning licences needs at least the License Administrator or User Administrator role.",
+      "claim": "Assigning licences requires at least the License Administrator or User Administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "You must be at least a License or User Administrator to assign licenses.",
@@ -509,52 +564,85 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[0].governs; Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "Licence assignment governs which users hold the Microsoft 365 Copilot licence required for Edit with Copilot in PowerPoint, rather than toggling deck styling separately.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote^2^\n^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "front matter: defaultState; summary; Why it matters; Scope; rationale: impact",
-      "type": "default",
-      "claim": "The capability is user-opt-in: eligible users choose an attached style deck per request without a documented feature-specific admin enablement step.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot PowerPoint attach existing deck style disable admin switch policy. Opened Configure Microsoft Copilot settings in the Microsoft 365 admin center and release notes; no styling switch found. Notes say use Attach file and request slides using the attached deck's style.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "summary; Governance controls; Open questions",
+      "n": 50,
+      "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Microsoft Learn documents no admin setting specific to this attached-deck style feature as of November 2026.",
+      "claim": "The feature's release-notes entry describes no new sign-in requirement.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot PowerPoint attach existing deck style disable admin switch policy. Opened Microsoft 365 Copilot release notes and Configure Microsoft Copilot settings in the Microsoft 365 admin center; neither documents an attached-deck styling switch.",
+      "quote": "Searched: new sign-in requirements in the complete 555878/555880 entry at https://learn.microsoft.com/microsoft-365/copilot/release-notes. Read its description and usage steps; no new sign-in requirement is described.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The style-reference option is included within the Microsoft 365 Copilot licensed Edit with Copilot experience; it is not described as a separately licensed product.",
+      "n": 51,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The feature's release-notes entry describes no new permission.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote^2^\n^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
+      "source": null,
+      "quote": "Searched: new permissions in the complete 555878/555880 entry at https://learn.microsoft.com/microsoft-365/copilot/release-notes. Read its description and usage steps; no new permission is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "absence",
+      "claim": "The feature's release-notes entry describes no new connector.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new connectors in the complete 555878/555880 entry at https://learn.microsoft.com/microsoft-365/copilot/release-notes. Read its description and usage steps; no new connector is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The output is a presentation generated in response to the user's request.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Open PowerPoint and create a new presentation with Copilot. Request Copilot to generate slides using the attached deck’s style.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "rationale: risk",
+      "type": "absence",
+      "claim": "The feature's release-notes entry describes no autonomous action beyond the user-requested presentation workflow.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: autonomous actions in the complete 555878/555880 entry at https://learn.microsoft.com/microsoft-365/copilot/release-notes. Read its description and usage steps; these describe the user's request to generate slides, not autonomous action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "Licence assignment is an existing entitlement control rather than a documented separate on/off switch for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot PowerPoint reference attached presentation style 555878 admin control policy. Read licence-assignment guidance, service description, release notes and learn.microsoft.com/copilot/implement/configure-copilot-admin-center; no separate feature toggle found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Why it matters: If nobody acts",
+      "type": "default",
+      "claim": "Licensed users on a current build can begin using the optional capability without a documented feature-specific admin configuration, subject to gradual rollout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "It includes changes that are generally available (Current Channel for Microsoft 365 apps) and specific to each platform. Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-22T02:58:58.711Z",
+    "at": "2026-11-29T03:48:32.867Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -639,6 +727,12 @@
       "date": "2026-11-22",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-22",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

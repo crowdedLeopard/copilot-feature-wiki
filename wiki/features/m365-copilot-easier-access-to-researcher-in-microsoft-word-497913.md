@@ -22,9 +22,6 @@ licensing:
 audiences: ["m365-admin","change-adoption","compliance"]
 tags: ["researcher","word","m365-copilot","web-search","cloud-policy","licensing"]
 sources:
-  - title: "Microsoft 365 Roadmap item 497913"
-    url: "https://www.microsoft.com/microsoft-365/roadmap?id=497913"
-    kind: "roadmap"
   - title: "Microsoft 365 Roadmap item 497914"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=497914"
     kind: "roadmap"
@@ -43,6 +40,12 @@ sources:
   - title: "Overview of Cloud Policy service for Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
     kind: "learn"
+  - title: "Supported Copilot resources for Tenant Configuration Management (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-copilot-resources"
+    kind: "learn"
+  - title: "Supported resources for remediation and applyOnce (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources"
+    kind: "learn"
   - title: "Whether Researcher is available to anyone in the organisation (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions"
     kind: "learn"
@@ -54,6 +57,9 @@ sources:
     kind: "learn"
   - title: "Which users hold the Microsoft 365 Copilot licence that brings Researcher (PowerShell)"
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
+    kind: "learn"
+  - title: "Whether Copilot, including Researcher, can use web search (Microsoft Graph)"
+    url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
     kind: "learn"
 videos: []
 related: ["m365-copilot-easier-access-to-researcher-in-microsoft-word","m365-copilot-researcher-is-in-microsoft-word","web-search","agent-registry","cloud-policy"]
@@ -86,8 +92,11 @@ controls:
       surface: "Microsoft 365 Apps admin center"
       path: "Customization > Policy Management > Policy configurations > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot"
       docs: "https://learn.microsoft.com/copilot/plan/manage-public-web-access"
-    api: null
-    note: "Applies to users or groups. The policy is available only in Cloud Policy service; Office Apps Administrator is the recommended role."
+    api:
+      kind: "graph"
+      call: "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors"
+      docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    note: "UI: users or groups; Office Apps Administrator recommended. Graph: preview, tenant-level only; the request body sets mode to applyOnce with a microsoft.copilot.allowwebsearch baseline resource. See the notes below."
   - governs: "Separate switch for Researcher entry points in Word"
     scope: "tenant"
     ui: null
@@ -102,19 +111,23 @@ changes:
     note: "New briefing for the Word on the web roadmap item: Researcher licensing and query limit, the tenant-wide block, licence assignment and the web search policy."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-29"
+    note: "Corrected the web search row: added its Graph automation (preview applyOnce configuration monitor, tenant-level only) in place of 'Not yet documented', and narrowed the FAQ statement on website controls."
+  - date: "2026-11-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "6ff37c6f9ac6d7a88f2278f502e3396d"
+  contradicted: 0
+  attempts: 0
+  hash: "55ebcafa5235dde4a5db73048f4c2f04"
 ---
 
 ## What's changing
@@ -185,7 +198,7 @@ Neither page names a meter or a separate charge for Researcher, and nothing spec
 <tbody>
 <tr><td data-label="Control"><strong>Whether Researcher is available to anyone in the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Tenant-wide only for Researcher: the Edit users panel is disabled. The Graph call is beta and requires a Microsoft Agent 365 licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users hold the Microsoft 365 Copilot licence that brings Researcher</strong><br><small>User</small><br><small class="controls__note">At least License or User Administrator. Researcher is available to Microsoft 365 Copilot licence holders.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot, including Researcher, can use web search</strong><br><small>Group</small><br><small class="controls__note">Applies to users or groups. The policy is available only in Cloud Policy service; Office Apps Administrator is the recommended role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › policy configuration › Choose the scope › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/copilot/plan/manage-public-web-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot, including Researcher, can use web search</strong><br><small>Group</small><br><small class="controls__note">UI: users or groups; Office Apps Administrator recommended. Graph: preview, tenant-level only; the request body sets mode to applyOnce with a microsoft.copilot.allowwebsearch baseline resource. See the notes below.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › policy configuration › Choose the scope › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/copilot/plan/manage-public-web-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for Researcher entry points in Word</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no Word-specific or per-app setting for Researcher at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -193,7 +206,8 @@ Neither page names a meter or a separate charge for Researcher, and nothing spec
 - Researcher can't be scoped to some users from agent management: Microsoft says the **Edit users** panel is disabled for Researcher and Analyst, and their availability is managed by blocking the agent for the entire tenant. The Microsoft 365 Copilot licence (row 2) is therefore the per-user route.
 - Disabling Copilot agents for users does not remove Researcher: the FAQ says it remains accessible in Microsoft Copilot Chat under **Tools** even when Copilot agents are disabled for some or all users. Use **Block** (row 1).
 - The Graph block call is a `/beta` API, needs the delegated permission CopilotPackages.ReadWrite.All, and requires a Microsoft Agent 365 licence.
-- If **Allow web search in Copilot** is not configured, web search is available unless **Allow the use of additional optional connected experiences in Office** is set to **Disabled**. Choosing **Disabled in Microsoft Copilot Work mode; Enabled in Microsoft Copilot Web mode and Microsoft Copilot Chat** disables web search in Researcher. The FAQ says this is the only admin control over web content: no setting blocks or allows specific websites.
+- If **Allow web search in Copilot** is not configured, web search is available unless **Allow the use of additional optional connected experiences in Office** is set to **Disabled**. Choosing **Disabled in Microsoft Copilot Work mode; Enabled in Microsoft Copilot Web mode and Microsoft Copilot Chat** disables web search in Researcher. For Researcher web search, the FAQ documents the global web search toggle and no granular website allow/block setting.
+- The web search policy in the Microsoft 365 Apps admin center applies to users or groups; the Graph call (row 3) is tenant-level only. It creates an `applyOnce` monitor whose baseline resource has resourceType `microsoft.copilot.allowwebsearch`, resourceVersion 1 and a value of "0" (enables web search in Microsoft 365 Copilot and Microsoft 365 Copilot Chat), "1" (disables it in both) or "2" (disables it in Work mode, enables it in Web mode and Copilot Chat). It fails if the setting is configured in any group-level policy. The calling app needs delegated ConfigurationMonitoring.ReadWrite.All, the TCM (Tenant Configuration Management) service principal needs delegated CopilotPolicySettings.ReadWrite, and the signed-in user needs AI Administrator. TCM is available only in the global service.
 
 ## Open questions
 
@@ -208,10 +222,8 @@ cost: None. Microsoft says Researcher is available to everyone with a Microsoft 
 impact: Medium. Noticed by Microsoft 365 Copilot licence holders who write in Word on the web; other users and platforms are not covered by this item.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].api; Governance controls table / absence: No automation is documented for Allow web search in Copilot. | Found: Tenant Configuration Management (TCM) drift remediation and applyOnce monitors change workload configuration on behalf of the signed-in administrator. ... microsoft.copilot.allowwebsearch | CopilotPolicySettings.ReadWrite | AI Administrator | Fix: Replace controls[2].api null with kind graph, call 'POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors', docs 'https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta'. Append to the row note: 'Preview automation is tenant-wide only: set mode to applyOnce and supply a baseline resource with resourceType microsoft.copilot.allowwebsearch, resourceVersion 1 and properties.value "0" (enable both), "1" (disable both) or "2" (disable Work mode, including Researcher). It fails if this setting is configured in any group-level policy. The calling app needs delegated ConfigurationMonitoring.ReadWrite.All; the TCM service principal needs delegated CopilotPolicySettings.ReadWrite; the signed-in user needs AI Administrator. TCM is available only in the global service.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Retain the UI's user/group scope and make the API's narrower tenant scope explicit. | Source: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / applicability: The FAQ says the global web search toggle is the only admin control over web content and no granular website allow/block setting exists. | Found: No. There isn't a granular setting to block or allow specific websites. The only admin control over web content is the global web search toggle. | Fix: Replace the last sentence with: 'For Researcher web search, the FAQ documents the global web search toggle and no granular website allow/block setting.' This avoids extending the FAQ's statement to Computer Use: https://learn.microsoft.com/copilot/manage/researcher-agent-computer-use separately documents 'Allow specific URLs or domains only' and 'Exclude specific URLs or domains' for websites the virtual device can access. | Source: https://learn.microsoft.com/copilot/manage/faq-researcher
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The web search UI route is Customization > Policy Management > Policy configurations > policy configuration > Choose the scope > Configure Settings > Allow web search in Copilot. | Found: Select Customization from the left pane. ... Select Policy Management. ... Create a new policy configuration or edit an existing one. ... From the Choose the scope dropdown list ... In Configure Settings | Fix: Keep the existing path and docs link, and add https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide to sources. Its 'Settings management in Cloud Policy' steps explicitly confirm the edit-existing-policy route through Choose the scope and Configure Settings; the already-cited overview supplies Policy configurations and the web search page supplies the final policy label. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide
 -->
