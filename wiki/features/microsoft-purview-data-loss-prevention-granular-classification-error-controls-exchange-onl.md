@@ -60,10 +60,12 @@ changes:
     note: "First briefing for the Worldwide roadmap item: Exchange Online DLP rules can act on timeout, throttling and other classification failures once detection is enabled."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 51 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 51 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -165,9 +167,9 @@ cost: Low. The feature page names no licence or meter; the cost is admin time to
 impact: Low. Administrators and DLP rule authors make the change. Senders notice only if a rule they trigger blocks or flags a message whose attachment failed to scan.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Senders notice the change only if a rule they trigger blocks or flags a message whose attachment failed to scan. | Found: Searched: Exchange DLP classification failure detection sender impact notifications audit only. Read feature page and Exchange conditions/actions reference; they document configurable actions but do not establish blocking or flagging as the only sender-visible outcomes. | Fix: Remove 'only': replace the sentence with 'Senders may notice the change if a rule they trigger blocks or flags a message whose attachment failed to scan.'
-- [contradicted, minor] Governance guidance: Before rollout and At rollout; controls / consistency: Every rule control the governance checklist tells administrators to review or configure appears in the controls table. | Found: Checklist: 'Plan rule priority so content-detection rules sit above scan-failure rules' and 'Add rules that combine DocumentScanFailures with one of the two scan conditions using AND.' Table: 'Whether Exchange Online DLP detects classification failures' only. | Fix: The checklist steps that review scan-condition rules, choose per-failure-type actions, set rule priority and add DocumentScanFailures rules have no corresponding controls row. Do not add rows as part of this correction.
+- [unsupported, minor] rationale: impact / behaviour: Senders notice the change only if a rule they trigger blocks or flags a message whose attachment failed to scan. | Found: Searched: Exchange DLP classification failure detection sender impact notifications detection disabled message outcome. Read the feature page, Exchange conditions/actions reference and DLP policy search excerpts; none establishes blocking or flagging as the only sender-visible outcomes. | Fix: Remove the exclusivity claim: replace the sentence with 'Senders may notice the change if a rule they trigger blocks or flags a message whose attachment failed to scan.'
+- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls / consistency: Every control the governance checklist asks readers to review or configure appears in the controls table. | Found: Checklist: 'Plan rule priority so content-detection rules sit above scan-failure rules' and 'Add rules that combine DocumentScanFailures with one of the two scan conditions using AND.' Table: 'Whether Exchange Online DLP detects classification failures' only. | Fix: The checklist steps that list existing scan-condition rules, choose failure-type actions, plan rule priority and add DocumentScanFailures rules have no corresponding controls-table row. Do not add rows as part of this correction.
 -->

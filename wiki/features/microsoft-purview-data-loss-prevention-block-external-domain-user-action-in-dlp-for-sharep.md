@@ -47,13 +47,13 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Data loss prevention > Policies > Create policy > Enterprise applications & devices > Custom > Create rule > Actions > Restrict access or encrypt the content in Microsoft 365 locations > Block access for specific external domains or users"
+      path: "Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories: Custom > Regulations: Custom > Define policy settings > Customize advanced DLP rules > Create rule > Actions"
       docs: "https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external"
     api: null
-    note: "Public preview on Learn. Rule action sits under Block users from receiving email or accessing shared SharePoint, OneDrive. SharePoint sites and OneDrive accounts only. Domain IS, User IS and IS NOT entries are set in the rule."
+    note: "Under Actions, select Restrict access or encrypt the content in Microsoft 365 locations, then Block access for specific external domains or users. Public preview on Learn. SharePoint sites and OneDrive accounts only."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-11-30"
 roadmapModified: "2026-08-10T22:43:02"
 changes:
   - date: "2026-11-23"
@@ -66,19 +66,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 52 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-30"
+    note: "Corrected the admin path to show both Custom selections and the wizard pages, removed an unsupported claim about alternate addresses, and trimmed checklist items that named controls without a table row."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 49
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "b6f2febd6859e035afa670d5a40a649c"
+  claims: 61
+  confirmed: 61
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "7899d1dbbe2fb4808ec26aece5ad2928"
 ---
 
 ## What's changing
@@ -104,7 +108,7 @@ The roadmap describes an option that admins configure in DLP policies. If nobody
 - Only external domains and users can be listed. Learn says internal users and domains can't be blocked with this sub-option, so internal restrictions stay on **Block everyone**.
 
 **Security & identity**
-- Blocking is by domain or user SMTP address. A person using a different address or a different domain is not covered by an entry for the original one; the wiki's reading is that the list needs maintaining as partners and guests change.
+- Blocking is by domain or user SMTP address; the wiki's reading is that the list needs maintaining as partners and guests change.
 - Where an address is on both an allow entry and a block entry, Learn says the block takes effect.
 
 **Autonomy & actions**
@@ -133,17 +137,14 @@ The Learn scenario builds the rule as a custom policy under **Enterprise applica
 ## Governance guidance
 
 ### Before rollout
-- List the external domains and guest addresses to block, and the allow entries that must override a block entry.
-- Decide which content the rule covers by choosing sensitive information types or sensitivity labels, as the Learn scenario does with Social Security numbers, credit card numbers and the Confidential label.
-- Check whether image files matter for your data, and keep a broader block for any content where the preview gap is unacceptable.
+- List the external domains and guest addresses to block, and any proposed allow entries; test overlaps because Learn says block wins when an entry is in both lists.
+- Check whether image files matter for your data.
 
 ### At rollout
 - Create the rule with the sub-option in a test policy first, following the Learn procedure that leaves the policy off while it is built.
 - Confirm which domains and users the rule blocks by testing a file that matches it with a listed and an unlisted external user, particularly where allow and block entries overlap.
-- Turn on alerts to admins for the rule, since Learn says alerting is supported and user notification is not.
 
 ### After rollout
-- Review DLP alerts and audit records for blocked-user activity, bearing in mind that duplicate records can occur.
 - Update the domain and user lists when partners or guests change.
 - Watch the Learn pages for the sub-option leaving public preview and for the image-file limitation being lifted.
 
@@ -154,7 +155,7 @@ The Learn scenario builds the rule as a custom policy under **Enterprise applica
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which external domains or users a DLP rule blocks from SharePoint and OneDrive files</strong><br><small>Tenant</small><br><small class="controls__note">Public preview on Learn. Rule action sits under Block users from receiving email or accessing shared SharePoint, OneDrive. SharePoint sites and OneDrive accounts only. Domain IS, User IS and IS NOT entries are set in the rule.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Policies › Create policy › Enterprise applications &amp; devices › Custom › Create rule › Actions › Restrict access or encrypt the content in Microsoft 365 locations › Block access for specific external domains or users <a href="https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which external domains or users a DLP rule blocks from SharePoint and OneDrive files</strong><br><small>Tenant</small><br><small class="controls__note">Under Actions, select Restrict access or encrypt the content in Microsoft 365 locations, then Block access for specific external domains or users. Public preview on Learn. SharePoint sites and OneDrive accounts only.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Policies › Create policy › Enterprise applications &amp; devices › Categories: Custom › Regulations: Custom › Define policy settings › Customize advanced DLP rules › Create rule › Actions <a href="https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -175,12 +176,8 @@ cost: Low. The only cost the sources show is admin time to build and test rules;
 impact: Low. Compliance admins configure it. External collaborators can notice when a matching file stops opening; Learn notes that users in neither list are also blocked by default when a file matches both an allow rule and a block rule. User notifications are not supported.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].ui; Governance controls table / admin-path: The printed route reaches the action through a single Custom step followed by Create rule in the Microsoft Purview policy wizard. | Found: Select Custom from both the Categories list and the Regulations list. On the Customize advanced DLP rules page, select + Create rule. | Fix: Replace the path in both places with 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories: Custom > Regulations: Custom > Assign admin units > Choose where to apply the policy > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > Actions > Restrict access or encrypt the content in Microsoft 365 locations > Block access for specific external domains or users'. The cited procedure requires two separate Custom selections, not one; the other added steps make the wizard route explicit. Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
-- [unsupported, major] Risk assessment: Security & identity / behaviour: A person using a different address or domain is not covered by an entry for the original address or domain. | Found: Searched: Purview SharePoint OneDrive DLP block specific external user domain SMTP different address alternate identity matching. Read dlp-policy-reference and dlp-create-policy-spo-odb-external; neither states this generalization about alternate identities. | Fix: Remove 'A person using a different address or a different domain is not covered by an entry for the original one;' and retain the advice to maintain the list as partners and guests change.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Governance guidance: Before rollout / behaviour: Domain IS NOT or User IS NOT can add allow entries for domains or users that would otherwise match a block entry. | Found: (Optional) Use Domain IS NOT or User IS NOT to add allow entries that override a block entry. if a user or domain appears in both allow and block lists, the block takes effect (most restrictive wins). | Fix: Replace the first Before rollout bullet with 'List the external domains and guest addresses to block, and any proposed allow entries; test overlaps because Learn says block wins when an entry is in both lists.' This retains the documented allow-list capability without implying that allow entries always override blocks. Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
-- [contradicted, minor] Governance guidance; Governance controls / consistency: Every control the governance checklist asks the reader to configure or review has a controls-table row. | Found: Checklist: 'Turn on alerts to admins for the rule'; 'Review DLP alerts and audit records'. The only controls row is 'Which external domains or users a DLP rule blocks from SharePoint and OneDrive files'. | Fix: Remove the Before rollout bullet beginning 'Decide which content the rule covers', remove 'and keep a broader block for any content where the preview gap is unacceptable' from the following bullet, remove the At rollout bullet beginning 'Turn on alerts to admins', and remove the After rollout bullet beginning 'Review DLP alerts and audit records'. These name controls without rows. Retain the supported explanations in the body; do not add rows.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Microsoft Purview portal route through both Custom selections, Define policy settings, Customize advanced DLP rules and Create rule reaches Actions. | Found: Select Custom from both the Categories list and the Regulations list. On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. On the Customize advanced DLP rules page, select + Create rule. | Fix: Extend the supported route to the control and include the intervening heading/default option: 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories: Custom > Regulations: Custom > Assign admin units > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > Actions > Restrict access or encrypt the content in Microsoft 365 locations > Block access for specific external domains or users'. Keep the existing prose instructing readers to choose SharePoint sites and/or OneDrive accounts on the way. The cited procedure confirms both Custom selections; the pre-check's missing-word warning is not a wrong-label finding. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
 -->

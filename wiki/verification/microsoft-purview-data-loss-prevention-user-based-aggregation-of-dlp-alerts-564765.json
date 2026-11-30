@@ -3,7 +3,7 @@
   "roadmapId": 564765,
   "title": "Microsoft Purview DLP: aggregate alerts by user (Worldwide)",
   "status": "verified-with-gaps",
-  "date": "2026-11-23",
+  "date": "2026-11-30",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 59,
-    "confirmed": 57,
+    "claims": 63,
+    "confirmed": 61,
     "unconfirmed": 0,
     "contradicted": 2,
     "blocker": 0,
     "major": 0,
-    "minor": 2
+    "minor": 3
   },
-  "summary": "The briefing passes: its roadmap facts, alert settings, licensing and documented behaviour are supported, and it explicitly reports the differences between the roadmap and Learn. Two checklist items refer to controls missing from the controls table; these are minor completeness findings.",
+  "summary": "The roadmap facts, documented controls and licensing statements are supported, and the briefing explains the disagreement between the roadmap and Learn. Two checklist steps lack corresponding control rows, and the government-cloud roadmap facts need their own citation. Instructions in the historical findings comment were ignored.",
   "claims": [
     {
       "n": 1,
       "where": "summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes consolidating related DLP alert events for a common user into one alert object.",
+      "claim": "The roadmap describes consolidating related DLP alert events for a user into one alert, even when multiple rules match.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enable aggregation of DLP alerts based on common entities user even when multiple rules are matched. This feature should consolidate related alert events into a single alert object",
@@ -37,20 +37,9 @@
     },
     {
       "n": 2,
-      "where": "What's changing; Governance guidance; Open questions",
-      "type": "record",
-      "claim": "The roadmap describes user-based aggregation even when multiple rules match.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enable aggregation of DLP alerts based on common entities user even when multiple rules are matched.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap expects aggregation to reduce alert noise.",
+      "claim": "The roadmap expects the feature to reduce alert noise.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Reduce alert noise",
@@ -58,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap expects aggregation to simplify investigation workflows.",
+      "claim": "The roadmap expects the feature to simplify investigation workflows.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "simplify investigation workflows",
@@ -69,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap expects aggregation to enhance contextual understanding of violations.",
+      "claim": "The roadmap expects richer context about violations.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "enhance contextual understanding of violations.",
@@ -80,19 +69,8 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: status; summary; What's changing; Open questions",
-      "type": "record",
-      "claim": "Roadmap item 564765 is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 564765, \"status\": \"Launched\", \"statusKey\": \"launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "title; front matter: clouds; summary; What's changing; Scope",
+      "n": 5,
+      "where": "title; front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "Roadmap item 564765 lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
@@ -102,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "Roadmap item 564765 lists Web as its platform.",
@@ -113,7 +91,18 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 7,
+      "where": "front matter: status; summary; What's changing; Open questions",
+      "type": "record",
+      "claim": "Roadmap item 564765 has status Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is July CY2026.",
@@ -124,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 9,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is August CY2026.",
@@ -135,10 +124,21 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "front matter: releasePhase; What's changing; Open questions",
       "type": "record",
-      "claim": "General Availability is a release phase in the roadmap record.",
+      "claim": "General Availability is a release phase in the record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "Preview is also a release phase in the record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -147,34 +147,34 @@
     },
     {
       "n": 12,
-      "where": "front matter: releasePhase; What's changing",
+      "where": "What's changing: separate government-cloud roadmap item; Scope",
       "type": "record",
-      "claim": "Preview is also a release phase in the roadmap record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Roadmap item 567010 describes the same user-based DLP alert aggregation feature.",
+      "claim": "Microsoft lists the same feature as roadmap item 567010.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"id\": 567010, \"title\": \"Microsoft Purview: Data Loss Prevention - User Based Aggregation of DLP Alerts\"",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "Add a roadmap source titled 'Microsoft 365 Roadmap item 567010' with URL https://www.microsoft.com/microsoft-365/roadmap?id=567010 for the government-cloud item facts; the linked wiki briefing is not their primary source."
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "What's changing; Scope",
       "type": "record",
       "claim": "The separate roadmap item 567010 lists GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 567010, \"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "quote": "\"id\": 567010; \"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Roadmap item 567010 is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 567010; \"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
@@ -182,26 +182,15 @@
       "n": 15,
       "where": "What's changing",
       "type": "record",
-      "claim": "Roadmap item 567010 is In development.",
+      "claim": "Roadmap item 567010 targets January CY2027.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 567010, \"status\": \"In development\"",
+      "quote": "\"id\": 567010; \"targetDate\": \"January CY2027\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Roadmap item 567010 targets January CY2027.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 567010, \"targetDate\": \"January CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
       "where": "summary; What's changing; Open questions",
       "type": "behaviour",
       "claim": "Learn still labels user and rule based alert aggregation as preview.",
@@ -212,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Scope; Governance guidance; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "Enabling user-based aggregation in tenant-level DLP settings aggregates single-event alerts by user.",
+      "n": 17,
+      "where": "What's changing; Scope; Governance controls",
+      "type": "behaviour",
+      "claim": "Learn describes enabling user based alert aggregation through a tenant-level DLP setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "When you enable user based alert aggration in DLP setting at the tenant level, single event alerts are aggregated based on users.",
@@ -223,24 +212,35 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Governance guidance",
+      "n": 18,
+      "where": "What's changing; Cost and licensing; rationale: cost",
       "type": "behaviour",
-      "claim": "Rule matches must occur within an admin-configurable tenant-level window of 15, 30, 45 or 60 minutes.",
+      "claim": "User-based aggregation modifies single-event alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
-      "quote": "The rule match events must occur within the configurable time window (15, 30, 45 and 60 minutes). This time window is configurable by the admin at the tenant level.",
+      "quote": "In preview, single-event alerts can be aggregated on per rule per user basis. This is called user and rule-based alert aggregation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The configurable aggregation window permits 15, 30, 45 or 60 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "The rule match events must occur within the configurable time window (15, 30, 45 and 60 minutes).",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing; Governance guidance; Open questions",
+      "where": "What's changing; Governance guidance: After rollout; Open questions",
       "type": "behaviour",
-      "claim": "Learn describes alert generation per rule match event per user, unlike the roadmap's cross-rule description.",
+      "claim": "Learn describes the aggregation as per rule per user, unlike the roadmap's cross-rule description.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
-      "quote": "Alerts are generated per rule match event per user.",
+      "quote": "In preview, single-event alerts can be aggregated on per rule per user basis.",
       "severity": null,
       "fix": null
     },
@@ -248,7 +248,7 @@
       "n": 21,
       "where": "What's changing; Open questions",
       "type": "default",
-      "claim": "Without user-based aggregation, the documented E5 single-rule aggregation window is one minute.",
+      "claim": "Without user-based aggregation, the documented default single-rule aggregation window is one minute for E5.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "By default when events from a single rule occur in a one minute window of each other they are aggregated for E5 license and 15 mins for E3 license.",
@@ -259,10 +259,10 @@
       "n": 22,
       "where": "What's changing; Open questions",
       "type": "default",
-      "claim": "Without user-based aggregation, the documented E3 single-rule aggregation window is 15 minutes.",
+      "claim": "Without user-based aggregation, the documented default single-rule aggregation window is 15 minutes for E3.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
-      "quote": "These windows are not configurable by the admin-E5: 60 seconds-E3: 15 minutes",
+      "quote": "By default when events from a single rule occur in a one minute window of each other they are aggregated for E5 license and 15 mins for E3 license.",
       "severity": null,
       "fix": null
     },
@@ -279,9 +279,31 @@
     },
     {
       "n": 24,
-      "where": "Why it matters",
+      "where": "Risk assessment: Security & identity; Governance guidance: At rollout and After rollout",
       "type": "behaviour",
-      "claim": "Learn says to expect increased alert volume for the single-user-per-rule option.",
+      "claim": "If an alert is closed within the aggregation window, a new match for the same user and rule is added to that same alert.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "If the alert is closed within the aggregation time window and a new match occurs for the same user and rule, then the new rule match will be aggregated into the same alert.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: defaultState; summary; Why it matters; Open questions; rationale: risk",
+      "type": "default",
+      "claim": "Neither the roadmap nor Learn states whether user-based aggregation is enabled on arrival or changes existing alert behaviour automatically.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview user based alert aggregation default enabled tenant DLP settings navigation IsUserBaseDlpAlertAggregationEnabled; read roadmap, https://learn.microsoft.com/purview/dlp-alerts-get-started and Set-PolicyConfig. On/Off comparison cases are not rollout defaults.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; summary; rationale: impact",
+      "type": "behaviour",
+      "claim": "Learn's single-user-per-rule comparison warns of increased alert volume when user-based aggregation is on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "For single user per rule. - Expect an increase in alert volume.",
@@ -289,32 +311,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "front matter: defaultState; summary; Why it matters; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not stated the arrival default or a GA change to the documented aggregation defaults.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"user based alert aggregation\" default enabled tenant DLP settings navigation. Read roadmap, dlp-alerts-get-started, Set-PolicyConfig and dlp-create-deploy-policy; On/Off comparison cases do not specify an arrival default or GA change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment: Data exposure; Governance guidance",
-      "type": "role",
-      "claim": "Content preview requires membership of the Content Explorer Content Viewer role group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
-      "quote": "To access the Content preview feature and the Matched sensitive content and context features, you must be a member of the Content Explorer Content Viewer role group",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 27,
-      "where": "Risk assessment: Data exposure",
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "role",
-      "claim": "Matched sensitive content and context requires membership of the Content Explorer Content Viewer role group.",
+      "claim": "Access to Content preview requires membership of the Content Explorer Content Viewer role group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "To access the Content preview feature and the Matched sensitive content and context features, you must be a member of the Content Explorer Content Viewer role group",
@@ -323,6 +323,17 @@
     },
     {
       "n": 28,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Access to Matched sensitive content and context requires membership of the Content Explorer Content Viewer role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "To access the Content preview feature and the Matched sensitive content and context features, you must be a member of the Content Explorer Content Viewer role group",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Learn says audit log retention policy configuration controls how long an alert remains visible in the console.",
@@ -333,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The other cited Learn page states that DLP alerts are available in Defender for six months.",
+      "claim": "The other cited Learn page states that DLP alerts are available in Microsoft Defender for six months.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-learn-about-dlp",
       "quote": "DLP alerts are available in the Microsoft Defender portal for six months.",
@@ -344,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 31,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The other cited Learn page states that DLP alerts are available in the Purview DLP alerts dashboard for 30 days.",
@@ -355,21 +366,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment: Security & identity; Governance guidance",
-      "type": "behaviour",
-      "claim": "A new match for the same user and rule within the aggregation window is added to the same alert even if it was closed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
-      "quote": "If the alert is closed within the aggregation time window and a new match occurs for the same user and rule, then the new rule match will be aggregated into the same alert.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 32,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The supplied description presents aggregation as grouping alert events, not as an action on users or content.",
+      "claim": "The supplied roadmap describes grouping alert events, not a new action on users or content.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature should consolidate related alert events into a single alert object to: Reduce alert noise, simplify investigation workflows, enhance contextual understanding of violations.",
@@ -378,9 +378,9 @@
     },
     {
       "n": 33,
-      "where": "Risk assessment: Change & support; Governance guidance",
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Alert generation can take up to three hours after alert configuration changes in a DLP policy.",
+      "claim": "Generating alerts after configuring or modifying DLP policy alerts may take up to three hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "It may take up to 3 hours to generate alerts after you configure or modify existing alerts in a DLP policy.",
@@ -391,7 +391,7 @@
       "n": 34,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Microsoft recommends the Defender XDR dashboard for investigating DLP alerts.",
+      "claim": "Learn recommends the Microsoft Defender XDR dashboard for investigating DLP alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "The Microsoft Defender XDR dashboard is the recommended location for investigating and managing DLP alerts.",
@@ -400,9 +400,9 @@
     },
     {
       "n": 35,
-      "where": "Risk assessment: Change & support; Governance guidance",
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "date",
-      "claim": "A built-in Defender XDR alert tuning rule for DLP signals took effect in early October 2026.",
+      "claim": "The built-in alert tuning rule for DLP signals took effect in early October 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender",
       "quote": "A built-in alert tuning rule for DLP signals took effect in early October 2026.",
@@ -413,7 +413,18 @@
       "n": 36,
       "where": "Risk assessment: Change & support; Open questions",
       "type": "default",
-      "claim": "The built-in rule sets DLP signals as behaviours rather than alerts in Defender XDR.",
+      "claim": "The built-in rule sets DLP signals as behaviours instead of alerts in Defender XDR.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender",
+      "quote": "In Microsoft Defender XDR, the rule sets these signals as behaviors instead of alerts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Change & support; Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "DLP signals do not generate alerts or appear in the Defender XDR incident queue while that built-in rule is active.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender",
       "quote": "In Microsoft Defender XDR, the rule sets these signals as behaviors instead of alerts, so they don't generate alerts or appear in the incident queue.",
@@ -421,32 +432,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "behaviour",
-      "claim": "With the built-in tuning rule active, DLP signals do not generate alerts or appear in the incident queue.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender",
-      "quote": "the rule sets these signals as behaviors instead of alerts, so they don't generate alerts or appear in the incident queue.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 38,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Organisations with a DLP subscription in the listed E1, E3, E5, F1, G1, G3 and G5 plans can configure single-event alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
-      "quote": "Single-event alert configuration: All organizations with a DLP subscription (E1, E3, E5, F1, G1, E3, G3, E5, G5) can configure policies to generate an alert for every time a triggering activity occurs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "front matter: licensing.model; Cost and licensing",
-      "type": "licensing",
-      "claim": "The included licensing model rests on user-based aggregation being an option on licensed single-event alerts.",
+      "claim": "The briefing treats this new single-event alert option as included in the DLP subscription already required, rather than a separately licensed feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "All organizations with a DLP subscription (E1, E3, E5, F1, G1, E3, G3, E5, G5) can configure policies to generate an alert for every time a triggering activity occurs. In preview, single-event alerts can be aggregated on per rule per user basis.",
@@ -454,13 +443,24 @@
       "fix": null
     },
     {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "All organisations with a DLP subscription in the listed E1, E3, E5, F1, G1, G3 or G5 plans can configure single-event alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "Single-event alert configuration: All organizations with a DLP subscription (E1, E3, E5, F1, G1, E3, G3, E5, G5) can configure policies to generate an alert for every time a triggering activity occurs.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 40,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No licence specific to user-based aggregation is published.",
+      "claim": "Microsoft publishes no licence requirement specific to user-based alert aggregation beyond the documented alert configuration licensing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"user based\" \"aggregation\" DLP licensing price meter; Microsoft Purview DLP user rule based alert aggregation licensing pricing pay as you go. Read dlp-alerts-get-started and Purview billing/service-description search excerpts; no separate aggregation licence found.",
+      "quote": "Searched: Purview user rule based alert aggregation licensing price meter; Microsoft Purview data loss prevention user based alert aggregation licensing pay as you go pricing. Read dlp-alerts-get-started and purview-billing-models on learn.microsoft.com/purview; no distinct aggregation licence.",
       "severity": null,
       "fix": null
     },
@@ -468,10 +468,10 @@
       "n": 41,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No price specific to user-based aggregation is published.",
+      "claim": "Microsoft publishes no price specific to user-based DLP alert aggregation.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"user based\" \"aggregation\" DLP licensing price meter; Microsoft Purview DLP user rule based alert aggregation licensing pricing pay as you go. Read dlp-alerts-get-started and Purview billing-models search excerpts; no aggregation-specific price found.",
+      "quote": "Searched: Purview user rule based alert aggregation licensing price meter; Microsoft Purview data loss prevention user based alert aggregation licensing pay as you go pricing. Read learn.microsoft.com/purview/dlp-alerts-get-started and purview-billing-models; no aggregation-specific price.",
       "severity": null,
       "fix": null
     },
@@ -479,10 +479,10 @@
       "n": 42,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Threshold-based aggregate alert configuration requires A5, E5 or G5, or a listed lower-tier subscription with an eligible add-on.",
+      "claim": "An A5 subscription qualifies for threshold-based aggregated alert configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
-      "quote": "To configure aggregate alert policies based on a threshold, you must have either of the following configurations: An A5 subscription; An E5 or G5 subscription; An E1, F1, or G1 subscription or an E3 or G3 subscription that includes one of the following features:",
+      "quote": "To configure aggregate alert policies based on a threshold, you must have either of the following configurations: An A5 subscription",
       "severity": null,
       "fix": null
     },
@@ -490,29 +490,95 @@
       "n": 43,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Investigating DLP incidents in Defender requires one of the specified Office 365 or Microsoft 365 E5/A5 subscriptions or compliance/governance licences.",
+      "claim": "An E5 or G5 subscription qualifies for threshold-based aggregated alert configuration.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender",
-      "quote": "you need a license from one of the following subscriptions: Microsoft Office 365 E5/A5; Microsoft 365 E5/A5; Microsoft 365 E5/A5 Compliance; Microsoft 365 E5/A5 Information Protection and Governance",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "An E5 or G5 subscription",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
       "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Learn documents no meter for user-based alert aggregation.",
+      "type": "licensing",
+      "claim": "E1, F1, G1, E3 or G3 qualifies for threshold-based aggregated alert configuration with one of the eligible add-ons listed by Learn.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"user based\" \"aggregation\" DLP licensing price meter; Microsoft Purview DLP user rule based alert aggregation licensing pricing pay as you go. Read dlp-alerts-get-started and Purview billing-models meter-table search excerpts; none meters alert aggregation.",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "An E1, F1, or G1 subscription or an E3 or G3 subscription that includes one of the following features: Office 365 Advanced Threat Protection Plan 2; Microsoft Purview Suite (formerly known as Microsoft 365 E5 Compliance); Microsoft 365 eDiscovery and Audit add-on license",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Scope; Governance controls",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Investigating DLP incidents in Defender requires Office 365 E5/A5, Microsoft 365 E5/A5, Microsoft 365 E5/A5 Compliance or Microsoft 365 E5/A5 Information Protection and Governance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender",
+      "quote": "To investigate Microsoft Purview Data Loss Prevention incidents in the Microsoft Defender portal, you need a license from one of the following subscriptions: Microsoft Office 365 E5/A5; Microsoft 365 E5/A5; Microsoft 365 E5/A5 Compliance; Microsoft 365 E5/A5 Information Protection and Governance",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Learn documents no meter for user-based alert aggregation itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview user rule based alert aggregation licensing price meter; Microsoft Purview data loss prevention user based alert aggregation licensing pay as you go pricing. Read learn.microsoft.com/purview/dlp-alerts-get-started and purview-billing-models; no aggregation meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Microsoft Purview portal path reaches the rule-level Send an alert to admins when a rule match occurs control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-detect-pii-data-exposure",
+      "quote": "Scroll down to the Incident reports section and toggle Send an alert to admins when a rule match occurs to On. Email alerts are automatically sent to the administrator and anyone else you add to the list of recipients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-DlpComplianceRule -Identity <ComplianceRuleIdParameter> -GenerateAlert <MultiValuedProperty> modifies the rule's alert notification action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "[-GenerateAlert <MultiValuedProperty>] The GenerateAlert parameter specifies an action for the DLP rule that notifies the specified users when the conditions of the rule are met. The Identity parameter specifies the DLP rule that you want to modify.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The rule cmdlet is available in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The table's existing rule-level alert setting supplies alerts for aggregation but is not the tenant-level aggregation switch.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "User based alert aggregation is set to On at the tenant level. - Single event alert aggregation configured at the rule level.-Aggregate DLP rule matches by single user into one alert.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope",
       "type": "role",
-      "claim": "Learn lists the eight stated role groups for viewing the DLP dashboard or editing policy alert configuration.",
+      "claim": "Viewing the DLP alert management dashboard requires membership of one of the eight role groups listed in Scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "Compliance Administrator; Compliance Data Administrator; Security Administrator; Security Operator; Security Reader; Information Protection Admin; Information Protection Analyst; Information Protection Investigator",
@@ -520,10 +586,21 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Scope; Governance guidance",
+      "n": 52,
+      "where": "Scope; Governance controls",
       "type": "role",
-      "claim": "Dashboard access requires the Manage alerts role.",
+      "claim": "Editing DLP policy alert configuration requires membership of one of those eight role groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
+      "quote": "If you want to view the DLP alert management dashboard or to edit the alert configuration options in a DLP policy, you must be a member of one of these role groups:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Access to the DLP alert management dashboard requires the Manage alerts role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
       "quote": "To access the DLP alert management dashboard, you need the Manage alerts role and either of these two roles:",
@@ -531,8 +608,8 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Scope; Governance guidance",
+      "n": 54,
+      "where": "Scope; Governance guidance: Before rollout",
       "type": "role",
       "claim": "Dashboard access also requires DLP Compliance Management or View-Only DLP Compliance Management.",
       "status": "supported",
@@ -542,54 +619,21 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The printed Purview path reaches the rule's Send an alert to admins when a rule match occurs control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-detect-pii-data-exposure",
-      "quote": "Scroll down to the Incident reports section and toggle Send an alert to admins when a rule match occurs to On. Email alerts are automatically sent to the administrator and anyone else you add to the list of recipients.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-DlpComplianceRule with Identity and GenerateAlert configures rule-match notifications in Security & Compliance PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
-      "quote": "The GenerateAlert parameter specifies an action for the DLP rule that notifies the specified users when the conditions of the rule are met. Valid values are: An email address. SiteAdmin. Type: MultiValuedProperty. The Identity parameter specifies the DLP rule that you want to modify.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "The rule-level alert setting supplies alerts for aggregation and is not the tenant-level aggregation switch.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-alerts-get-started",
-      "quote": "User based alert aggregation is set to On at the tenant level. - Single event alert aggregation configured at the rule level.-Aggregate DLP rule matches by single user into one alert.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Governance guidance; Governance controls; Open questions",
+      "n": 55,
+      "where": "Governance guidance: At rollout; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Learn gives no navigation path for the tenant-level user-based aggregation setting.",
+      "claim": "Learn gives no navigation path to the tenant-level user-based aggregation setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"user based alert aggregation\" default enabled tenant DLP settings navigation; Purview DLP user based alert aggregation settings portal configuration path. Read dlp-alerts-get-started and dlp-create-deploy-policy; search excerpts describe the tenant setting without its path.",
+      "quote": "Searched: Purview user based alert aggregation default enabled tenant DLP settings navigation IsUserBaseDlpAlertAggregationEnabled; Purview \"user based\" \"aggregation\" \"navigation\" \"settings\". Read dlp-alerts-get-started and purview-portal excerpts; no route to this specific setting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 56,
       "where": "Governance controls",
       "type": "command",
-      "claim": "Set-PolicyConfig syntax lists IsUserBaseDlpAlertAggregationEnabled.",
+      "claim": "Set-PolicyConfig syntax lists the IsUserBaseDlpAlertAggregationEnabled Boolean parameter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig",
       "quote": "[-IsUserBaseDlpAlertAggregationEnabled <Boolean>]",
@@ -597,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 57,
       "where": "Governance controls",
       "type": "command",
-      "claim": "Set-PolicyConfig syntax lists AggregationTimeWindowForDlpAlerts.",
+      "claim": "Set-PolicyConfig syntax lists the AggregationTimeWindowForDlpAlerts parameter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig",
       "quote": "[-AggregationTimeWindowForDlpAlerts <System.UInt32>]",
@@ -608,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 58,
       "where": "Governance controls; Open questions",
       "type": "behaviour",
-      "claim": "The IsUserBaseDlpAlertAggregationEnabled parameter description is an unfilled placeholder.",
+      "claim": "The Set-PolicyConfig description for IsUserBaseDlpAlertAggregationEnabled is an unfilled placeholder.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig",
       "quote": "{{ Fill IsUserBaseDlpAlertAggregationEnabled Description }}",
@@ -619,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 59,
       "where": "Governance controls; Open questions",
       "type": "behaviour",
-      "claim": "The AggregationTimeWindowForDlpAlerts parameter description is an unfilled placeholder.",
+      "claim": "The Set-PolicyConfig description for AggregationTimeWindowForDlpAlerts is an unfilled placeholder.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig",
       "quote": "{{ Fill AggregationTimeWindowForDlpAlerts Description }}",
@@ -630,21 +674,21 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 60,
       "where": "Governance controls; Open questions",
       "type": "absence",
-      "claim": "The reference does not describe what the aggregation-related parameters do, so the briefing does not assert a verified scripting switch.",
+      "claim": "The reference does not describe which cmdlet parameter sets the feature's tenant switch, so the briefing does not assert that mapping from parameter names alone.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Set-PolicyConfig IsUserBaseDlpAlertAggregationEnabled AggregationTimeWindowForDlpAlerts description. Opened Set-PolicyConfig and read both parameter sections; search returned syntax and property tables but no operational descriptions.",
+      "quote": "Searched: \"IsUserBaseDlpAlertAggregationEnabled\" \"AggregationTimeWindowForDlpAlerts\" DLP. Read https://learn.microsoft.com/powershell/module/exchangepowershell/set-policyconfig and dlp-alerts-get-started; syntax exists but the parameter effects are not described.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
+      "n": 61,
       "where": "Governance controls",
       "type": "admin-path",
-      "claim": "The built-in DLP tuning rule can be disabled at Defender XDR Settings > Microsoft Defender XDR > Alert tuning to keep DLP signals as alerts.",
+      "claim": "The built-in DLP alert tuning rule can be disabled in Defender XDR through Settings > Microsoft Defender XDR > Alert tuning.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender",
       "quote": "To continue seeing DLP signals as alerts in Microsoft Defender XDR, disable the rule in Settings > Microsoft Defender XDR > Alert tuning.",
@@ -652,30 +696,30 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 62,
       "where": "Governance guidance: Before rollout, analyst permissions",
       "type": "consistency",
-      "claim": "Every control the checklist asks readers to check appears in the controls table.",
+      "claim": "The analyst-permissions control that the checklist asks readers to check has a corresponding controls-table row.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Confirm which analysts hold the Manage alerts role and DLP Compliance Management or View-Only DLP Compliance Management, and who holds the Content Explorer Content Viewer role group. The table contains only Whether a DLP rule sends an alert to admins when it matches.",
+      "quote": "Confirm which analysts hold the Manage alerts role and DLP Compliance Management or View-Only DLP Compliance Management, and who holds the Content Explorer Content Viewer role group. The only table row is Whether a DLP rule sends an alert to admins when it matches.",
       "severity": "minor",
-      "fix": "The Before rollout step checking analyst permissions has no controls-table row. Remove that checklist bullet; retain the verified role requirements in Scope and Risk assessment."
+      "fix": "Remove the Before rollout bullet beginning 'Confirm which analysts hold the Manage alerts role'; retain the verified role requirements in Scope and Risk assessment. The checklist step has no corresponding controls-table row."
     },
     {
-      "n": 59,
+      "n": 63,
       "where": "Governance guidance: At rollout, tenant aggregation setting",
       "type": "consistency",
-      "claim": "The tenant-level aggregation control the checklist asks readers to check appears in the controls table.",
+      "claim": "The tenant-level aggregation control that the checklist asks readers to check has a corresponding controls-table row.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Ask the DLP administrator whether user based alert aggregation is enabled for the tenant. The table contains only Whether a DLP rule sends an alert to admins when it matches, with a note that it does not enable aggregation.",
+      "quote": "Ask the DLP administrator whether user based alert aggregation is enabled for the tenant. The only table row is Whether a DLP rule sends an alert to admins when it matches, whose note says it does not enable aggregation.",
       "severity": "minor",
-      "fix": "The At rollout step checking the tenant-level aggregation setting has no controls-table row. Remove that checklist bullet; retain the existing explanation of the setting and documentation gap in Governance controls."
+      "fix": "Remove the At rollout bullet beginning 'Ask the DLP administrator whether user based alert aggregation is enabled for the tenant'; retain the existing explanation of the tenant setting and documentation gap in Governance controls. The checklist step has no corresponding controls-table row."
     }
   ],
   "precheck": {
-    "at": "2026-11-23T06:06:29.802Z",
+    "at": "2026-11-30T05:20:14.677Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -756,6 +800,12 @@
       "date": "2026-11-23",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-23",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -4,10 +4,10 @@
   "title": "Microsoft Purview DLP: set policy tips and email notifications separately for SharePoint and OneDrive rules (Worldwide)",
   "status": "held",
   "date": "2026-11-30",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
@@ -16,47 +16,36 @@
     "reason": "failed",
     "since": "2026-11-30",
     "reasons": [
-      "2 blocking findings (claims 45, 47)"
+      "1 blocking finding (claim 22)"
     ]
   },
   "counts": {
-    "claims": 50,
-    "confirmed": 48,
+    "claims": 60,
+    "confirmed": 59,
     "unconfirmed": 0,
-    "contradicted": 2,
-    "blocker": 2,
+    "contradicted": 1,
+    "blocker": 1,
     "major": 0,
     "minor": 3
   },
-  "summary": "Hold: both portal routes omit the required Custom selection in the Regulations list, so they do not give the complete sequence of policy-template choices. The roadmap facts, licensing and PowerShell operations are supported. Microsoft documentation disagrees about email notifications on edited files, and the briefing should acknowledge that disagreement.",
+  "summary": "Hold: the briefing says the Learn pages do not describe the separate notification combinations, although its cited PowerShell reference lists them. The roadmap facts, licensing and printed commands are supported; the portal paths need minor completion.",
   "claims": [
     {
       "n": 1,
-      "where": "title; Scope; What's changing",
+      "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The feature concerns Microsoft Purview DLP rules for SharePoint and OneDrive.",
+      "claim": "The change separates policy tips and email notifications in Microsoft Purview DLP rules for SharePoint and OneDrive.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Microsoft Purview compliance portal: Data Loss Prevention - Decoupling of Policy tips and Email notifications while configuring rules on Data Loss Prevention for Sharepoint and Onedrive",
+      "quote": "Data Loss Prevention - Decoupling of Policy tips and Email notifications while configuring rules on Data Loss Prevention for Sharepoint and Onedrive",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Why it matters",
-      "type": "record",
-      "claim": "Administrators can configure policy tips and email notifications independently.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "with this decoupling the admin can configure the following: 1) None of policy tips or email notification 2) Only policy tips 3) Only Email Notifications 4) Both Email Notifications and Policy tips",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap describes the previous requirement to enable policy tips when enabling email notifications.",
+      "claim": "At the time the roadmap description was written, enabling email notifications required policy tips to be enabled.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "As of today, whenever the user wants to enable email notifications the policy tips also need to be enabled",
@@ -64,10 +53,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap describes the previous requirement to enable email notifications when enabling policy tips.",
+      "claim": "At the time the roadmap description was written, enabling policy tips also required email notifications.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "whenever the user wants to enable email notifications the policy tips also need to be enabled and vice versa",
@@ -75,21 +64,21 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "What's changing; Governance guidance",
+      "n": 4,
+      "where": "What's changing; controls[0].governs; Governance guidance",
       "type": "record",
       "claim": "An administrator can configure neither policy tips nor email notifications.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "1) None of policy tips or email notification",
+      "quote": "the admin can configure the following: 1) None of policy tips or email notification",
       "severity": null,
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "n": 5,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; controls[0].governs",
       "type": "record",
-      "claim": "An administrator can configure only policy tips, without an email notification.",
+      "claim": "An administrator can configure policy tips only, without email notifications.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "2) Only policy tips",
@@ -97,10 +86,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "n": 6,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; controls[0].governs",
       "type": "record",
-      "claim": "An administrator can configure only email notifications, without policy tips.",
+      "claim": "An administrator can configure email notifications only, without policy tips.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "3) Only Email Notifications",
@@ -108,8 +97,8 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What's changing; Governance guidance",
+      "n": 7,
+      "where": "What's changing; controls[0].governs; Governance guidance",
       "type": "record",
       "claim": "An administrator can configure both email notifications and policy tips.",
       "status": "supported",
@@ -119,10 +108,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "Roadmap item 394279 is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -130,10 +119,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 9,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is July CY2026.",
+      "claim": "The roadmap target date is July CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"July CY2026\"",
@@ -141,7 +130,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is February CY2026.",
@@ -152,13 +141,24 @@
       "fix": null
     },
     {
+      "n": 11,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "General Availability is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 12,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview as release phases.",
+      "claim": "Preview is a listed release phase.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
       "severity": null,
       "fix": null
     },
@@ -166,21 +166,21 @@
       "n": 13,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "Web is the roadmap platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "\"platforms\": [ \"Web\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: clouds; title; summary; What's changing; Scope",
+      "where": "title; front matter: clouds; summary; What's changing; Scope",
       "type": "record",
-      "claim": "This roadmap item lists Worldwide (Standard Multi-Tenant).",
+      "claim": "Roadmap item 394279 lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
       "severity": null,
       "fix": null
     },
@@ -188,27 +188,16 @@
       "n": 15,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "Roadmap item 396575 describes the same decoupling feature.",
+      "claim": "Separate roadmap item 396575 lists this decoupling feature for GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "396575: with this decoupling the admin can configure the following: 1) None of policy tips or email notification 2) Only policy tips 3) Only Email Notifications 4) Both Email Notifications and Policy tips",
-      "severity": null,
-      "fix": null
+      "quote": "396575: \"clouds\": [ \"GCC\", \"GCC High\", \"DoD\" ]; \"description\": \"...2) Only policy tips 3) Only Email Notifications 4) Both Email Notifications and Policy tips\"",
+      "severity": "minor",
+      "fix": "Add a roadmap source titled 'Microsoft 365 Roadmap item 396575' at https://www.microsoft.com/microsoft-365/roadmap?id=396575 for the government-cloud comparison."
     },
     {
       "n": 16,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "The separate roadmap item 396575 lists GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "396575: \"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
+      "where": "What's changing: government-cloud comparison",
       "type": "record",
       "claim": "Roadmap item 396575 is Launched.",
       "status": "supported",
@@ -218,8 +207,8 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing",
+      "n": 17,
+      "where": "What's changing: government-cloud comparison",
       "type": "record",
       "claim": "Roadmap item 396575 has a target of August CY2026.",
       "status": "supported",
@@ -229,10 +218,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 18,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "A policy tip for a document in SharePoint or OneDrive appears as a warning icon on the item.",
+      "claim": "For a document in OneDrive or SharePoint, Learn describes a policy tip as a warning icon on the item.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
       "quote": "For documents in a OneDrive account or SharePoint site, the policy tip shows as a warning icon that appears on the item.",
@@ -240,10 +229,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance",
+      "n": 19,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Email notifications are sent to the people selected in the rule.",
+      "claim": "An email notification goes to the people chosen in the rule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
       "quote": "For each rule in a DLP policy, you can: Send the notification to the people you choose.",
@@ -251,54 +240,87 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; controls[0].note; Governance controls",
+      "n": 20,
+      "where": "What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "Email notifications and policy tips are configured per DLP rule.",
+      "claim": "Policy tips are configured per DLP rule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
-      "quote": "For each rule in a DLP policy, you can configure policy tips to:",
+      "quote": "For each rule in a DLP policy, you can configure policy tips to: Notify the person that the content conflicts with a DLP policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Email notifications are configured per DLP rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
+      "quote": "For each rule in a DLP policy, you can: Send the notification to the people you choose.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "front matter: defaultState; summary; Why it matters; Open questions; rationales: risk and impact",
+      "where": "What's changing: final paragraph",
       "type": "absence",
-      "claim": "Microsoft has not stated the decoupling default or what happens to existing rules on arrival.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview DLP decoupling policy tips email notifications existing rules default licensing; read roadmap 394279, dlp-use-notifications-and-policy-tips, dlp-policy-reference, dlp-create-policy-spo-odb-external and Set-DlpComplianceRule. No migration/default statement for decoupling.",
-      "severity": null,
-      "fix": null
+      "claim": "The Learn pages read for the briefing do not describe the decoupled notification combinations.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "The NotifyUserType parameter specifies the type of notification that's used for the rule. Valid values are: NotSet; Email; PolicyTip; Email,PolicyTip",
+      "severity": "blocker",
+      "fix": "Replace the final paragraph's first sentence with: 'At the time of writing (November 2026), the portal walkthrough documents the policy-tip option but does not show the four decoupled choices; the PowerShell reference lists NotSet, Email, PolicyTip and Email,PolicyTip.' Keep both existing Learn citations."
     },
     {
       "n": 23,
       "where": "What's changing; controls[0].note; Open questions",
       "type": "absence",
-      "claim": "The cited Learn pages do not describe the four decoupled portal combinations.",
+      "claim": "The cited portal walkthrough does not show how to select all four decoupled combinations.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: DLP decoupling policy tips email notifications; read dlp-use-notifications-and-policy-tips, dlp-policy-reference and dlp-create-policy-spo-odb-external. They describe policy tips and notifications, but not the four-option decoupled portal design.",
+      "quote": "Searched: DLP decoupling policy tips SharePoint OneDrive portal; opened dlp-create-policy-spo-odb-external, dlp-policy-reference and dlp-use-notifications-and-policy-tips. The walkthrough gives User Notifications On and the policy-tip selection, not four choices.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes a notification change, not new data access.",
+      "where": "front matter: defaultState; Why it matters; Open questions; rationale: risk",
+      "type": "default",
+      "claim": "Microsoft has not stated the decoupled control's default state on arrival.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "1) None of policy tips or email notification 2) Only policy tips 3) Only Email Notifications 4) Both Email Notifications and Policy tips",
+      "source": null,
+      "quote": "Searched: DLP decoupling policy tips SharePoint OneDrive existing rules default; read roadmap 394279, notifications page, policy reference, portal walkthrough and NotifyUserType reference. No passage states this change's arrival default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
+      "where": "summary; Why it matters; Open questions; rationale: risk and impact",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the change alters existing rules or preserves both notification choices.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DLP decoupling policy tips email notifications existing rules migration default; read roadmap 394279, notifications page, policy reference, create-and-deploy page and NotifyUserType reference. No migration behaviour for existing rules is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "No new data access is described for this notification-decoupling change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DLP decoupling policy tips email notifications SharePoint OneDrive new data access; read roadmap 394279, notifications page and policy reference. They describe notification choices, not new data access for this change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Notification emails are sent unprotected.",
+      "claim": "Learn states that notification emails are sent unprotected.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
       "quote": "Notification emails are sent unprotected.",
@@ -306,10 +328,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 28,
       "where": "Risk assessment: Security & identity; controls[1].note; Governance guidance; Governance controls",
       "type": "applicability",
-      "claim": "Learn says user overrides are enabled only when the policy-tip notification option is enabled.",
+      "claim": "Learn states that user overrides are enabled only when Notify users in Office 365 services with a policy tip is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
       "quote": "User overrides are enabled only when Notify users in Office 365 services with a policy tip is enabled, so user overrides go hand-in-hand with Notifications and Policy tips.",
@@ -317,21 +339,21 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 29,
       "where": "Risk assessment: Security & identity; Open questions",
       "type": "absence",
-      "claim": "The pages do not explain override behaviour specifically for the new email-only decoupled configuration.",
+      "claim": "The documentation does not explain a changed override dependency specifically for the new email-only decoupled design.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: NotifyUserType SharePoint PolicyTip; read dlp-policy-reference and dlp-use-notifications-and-policy-tips, including actionable email notifications. General overrides and preview email actions are described, but not overrides with policy tips disabled in the decoupled design.",
+      "quote": "Searched: Purview DLP SharePoint OneDrive email only policy tips disabled user overrides decoupling; read policy reference and notifications page. The existing policy-tip dependency and preview actionable email override are documented, but no decoupling-specific change is stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 30,
       "where": "Risk assessment: Autonomy & actions; Governance controls",
       "type": "behaviour",
-      "claim": "Learn describes actions, user notifications and user overrides as separate rule components.",
+      "claim": "Learn lists actions, user notifications and user overrides as separate rule components.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
       "quote": "### Actions; ### User notifications and policy tips; ### User overrides",
@@ -339,32 +361,54 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 31,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Learn says only new content triggers an email notification.",
+      "claim": "The notifications page states that only new content triggers an email notification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
       "quote": "Only new content triggers an email notification.",
-      "severity": "minor",
-      "fix": "After the existing-content warning, add: 'For the external-sharing rule configured to block only people outside your organization, Learn's DLP policy reference instead says user notification emails are sent when a file is uploaded or sensitive information is added to the file. These pages disagree; test your rule.' Cite https://learn.microsoft.com/purview/dlp-policy-reference#blocking-and-notifications-in-sharepoint-in-microsoft-365-and-onedrive."
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 30,
+      "n": 32,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Learn says editing existing content triggers policy tips but not email notifications.",
+      "claim": "The notifications page states that editing existing content triggers policy tips.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
       "quote": "Editing existing content triggers policy tips, but not email notifications.",
-      "severity": "minor",
-      "fix": "Qualify the existing-content warning with: 'For the external-sharing rule configured to block only people outside your organization, Learn's DLP policy reference instead says user notification emails are sent when a file is uploaded or sensitive information is added to the file. These pages disagree; test your rule.' Cite https://learn.microsoft.com/purview/dlp-policy-reference#blocking-and-notifications-in-sharepoint-in-microsoft-365-and-onedrive. Add this qualification once for both notification-trigger statements."
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 31,
+      "n": 33,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The notifications page states that editing existing content does not trigger email notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
+      "quote": "Editing existing content triggers policy tips, but not email notifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support: external-sharing comparison",
+      "type": "behaviour",
+      "claim": "For the external-sharing rule with Block only people outside your organization, the policy reference instead states emails are sent on upload or addition of sensitive information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "User notification emails, policy tips, DLP alerts, and incident reports are sent when a file is uploaded or sensitive information is added to the file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Risk assessment: Change & support; Governance guidance; Governance controls",
       "type": "behaviour",
-      "claim": "Email notification recipients must be individuals, not groups or distribution lists.",
+      "claim": "Email notifications support individual recipients, not groups or distribution lists.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
       "quote": "You can send email notifications only to individual recipients, not to groups or distribution lists.",
@@ -372,10 +416,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "front matter: licensing.model and notes; Cost and licensing; Scope",
+      "n": 36,
+      "where": "front matter: licensing.model; Cost and licensing; Scope",
       "type": "licensing",
-      "claim": "This option is included under the existing licensing for DLP for Exchange Online, SharePoint Online and OneDrive for Business.",
+      "claim": "The option is inside the DLP service covered by its existing product licences, so the licensing model is included.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "Which licenses provide the rights for a user to benefit from the service? Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
@@ -383,68 +427,24 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Cost and licensing; front matter: licensing.notes; Scope",
-      "type": "licensing",
-      "claim": "The service description lists Microsoft 365 E5/A5/G5/E3/A3/G3 as qualifying licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "The service description lists Microsoft 365 Business Premium as a qualifying licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 Business Premium",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "The service description lists SharePoint Online Plan 2 as a qualifying licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "SharePoint Online Plan 2",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "The service description lists OneDrive for Business (Plan 2) as a qualifying licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "OneDrive for Business (Plan 2)",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 37,
-      "where": "Cost and licensing; Scope",
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
       "type": "licensing",
-      "claim": "The service description lists Exchange Online Plan 2 as a qualifying licence.",
+      "claim": "Microsoft 365 E5/A5/G5/E3/A3/G3 provides user rights to DLP for Exchange Online, SharePoint Online and OneDrive for Business.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Exchange Online Plan 2",
+      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Cost and licensing; front matter: licensing.notes; Scope",
+      "where": "Cost and licensing; Scope",
       "type": "licensing",
-      "claim": "The service description lists Office 365 E5/A5/G5/E3/A3/G3 as qualifying licences.",
+      "claim": "Microsoft 365 Business Premium is listed as providing rights to this DLP service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Office 365 E5/A5/G5/E3/A3/G3",
+      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
       "severity": null,
       "fix": null
     },
@@ -452,7 +452,51 @@
       "n": 39,
       "where": "Cost and licensing; Scope",
       "type": "licensing",
-      "claim": "The service description lists Microsoft Purview Suite and related suites as qualifying licences.",
+      "claim": "SharePoint Online Plan 2 is listed as providing rights to this DLP service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "OneDrive for Business (Plan 2) is listed as providing rights to this DLP service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Exchange Online Plan 2 is listed as providing rights to this DLP service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Office 365 E5/A5/G5/E3/A3/G3 is listed as providing rights to this DLP service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Office 365 E5/A5/G5/E3/A3/G3",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Microsoft Purview Suite and related suites are listed as providing rights to this DLP service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW",
@@ -460,51 +504,40 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Cost and licensing",
-      "type": "record",
-      "claim": "Decoupling is an option configured inside DLP rules rather than a separate product.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Decoupling of Policy tips and Email notifications while configuring rules on Data Loss Prevention for Sharepoint and Onedrive",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The Microsoft pages describe no meter for policy tips or email notifications.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview DLP policy tips email notifications decoupling separate price meter license; read dlp-use-notifications-and-policy-tips and the Purview service description's SharePoint/OneDrive DLP licensing section. No notification meter was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
+      "n": 44,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not published a licence specific to the decoupled option.",
+      "claim": "A licence specific to the decoupled notification option is not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview DLP policy tips email notifications decoupling separate price meter license; read roadmap 394279, dlp-use-notifications-and-policy-tips and the Purview service description. Product-level DLP licences are listed; no decoupling-specific licence is listed.",
+      "quote": "Searched: Purview SharePoint OneDrive policy tips email notifications decoupling licensing; read Purview service description's workload DLP section, notifications page and create-and-deploy licensing section. Product licensing is stated, not a decoupling-specific licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 45,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft has not published a price specific to the decoupled option.",
+      "claim": "A price specific to the decoupled notification option is not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview DLP policy tips email notifications decoupling separate price meter license; read roadmap 394279, dlp-use-notifications-and-policy-tips and the Purview service description. No decoupling-specific price was documented.",
+      "quote": "Searched: Purview SharePoint OneDrive policy tips email notifications decoupling price meter; read Purview service description, notifications page, policy reference and portal walkthrough. No separate price for decoupling is stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 46,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "The pages document no meter for policy tips or email notifications.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview SharePoint OneDrive policy tips email notifications decoupling price meter; read Purview service description, notifications page, policy reference and Set-DlpComplianceRule. No notification consumption meter is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
       "where": "Scope; Governance controls",
       "type": "role",
       "claim": "The account creating and deploying DLP policies must belong to a role group listed on the create-and-deploy page.",
@@ -515,76 +548,153 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 48,
       "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "The printed portal route gives the required choices leading to the policy-tip option.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external",
-      "quote": "Select Custom from both the Categories list and the Regulations list.",
-      "severity": "blocker",
-      "fix": "Replace the path in front matter and the rendered table with 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom > Assign admin units > Full directory > Choose where to apply the policy > SharePoint sites > OneDrive accounts > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > User Notifications > Notify users in Office 365 services with a policy tip'. The existing route collapses two required template selections into one Custom step. Retain the qualification that this documents the policy-tip option, not all four combinations; add 'Set User Notifications to On.' Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external."
-    },
-    {
-      "n": 46,
-      "where": "controls[0].api; controls[0].note; Governance controls; Open questions",
-      "type": "command",
-      "claim": "Set-DlpComplianceRule -Identity <rule> -NotifyUserType Email,PolicyTip sets a rule's notification type.",
+      "claim": "The printed Microsoft Purview portal route reaches the rule's User Notifications control.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
-      "quote": "The NotifyUserType parameter specifies the type of notification that's used for the rule. Valid values are: NotSet; Email; PolicyTip; Email,PolicyTip",
+      "source": "https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external",
+      "quote": "Select Custom from both the Categories list and the Regulations list. On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. Set the User Notifications toggle to On.",
       "severity": "minor",
-      "fix": "Replace the caveat about the reference not tying the operation to this roadmap item, and the corresponding Open questions bullet, with 'NotifyUserType sets the notification type for a DLP rule; documented values are NotSet, Email, PolicyTip and Email,PolicyTip.' The reference describes DLP rules generally and covers this rule setting. Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule."
-    },
-    {
-      "n": 47,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "The printed portal route gives the required choices leading to Allow override from M365 services.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external",
-      "quote": "Select Custom from both the Categories list and the Regulations list. Under User overrides, make sure that Allow override from M365 services is NOT selected.",
-      "severity": "blocker",
-      "fix": "Replace the path in front matter and the rendered table with 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom > Assign admin units > Full directory > Choose where to apply the policy > SharePoint sites > OneDrive accounts > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > User overrides > Allow override from M365 services'. The existing route omits the second required Custom template selection. Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external."
-    },
-    {
-      "n": 48,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "Set-DlpComplianceRule -Identity <rule> -NotifyAllowOverride WithJustification configures a rule to allow overrides with justification.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
-      "quote": "The NotifyAllowOverride parameter specifies the notification override options when the conditions of the rule are met. WithJustification: Allows overrides with justification.",
-      "severity": null,
-      "fix": null
+      "fix": "Expand the path to 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom > Assign admin units > Full directory > SharePoint sites > OneDrive accounts > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > User Notifications'. These omitted pages/default selections are passed without a new choice in the cited walkthrough. Retain the note's policy-tip selection and its caveat about the walkthrough, at https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external."
     },
     {
       "n": 49,
-      "where": "controls[1].note",
+      "where": "controls[0].api",
       "type": "command",
-      "claim": "NotifyAllowOverride accepts FalsePositive, WithAcknowledgement (Exchange only), WithoutJustification and WithJustification.",
+      "claim": "Set-DlpComplianceRule -Identity <rule> -NotifyUserType Email,PolicyTip sets the rule's notification type using a documented value.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
-      "quote": "FalsePositive: Allows overrides in the case of false positives. WithAcknowledgement: Allows overrides with explicit user acknowledgement. (Exchange only) WithoutJustification: Allows overrides without justification. WithJustification: Allows overrides with justification.",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell. The Identity parameter specifies the DLP rule that you want to modify. The NotifyUserType parameter specifies the type of notification that's used for the rule. Valid values are: NotSet; Email; PolicyTip; Email,PolicyTip",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "The Set-DlpComplianceRule reference does not explicitly identify roadmap item 394279.",
+      "where": "controls[0].note",
+      "type": "admin-path",
+      "claim": "The portal walkthrough instructs setting User Notifications to On.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: NotifyUserType SharePoint PolicyTip; read Set-DlpComplianceRule's syntax, Identity, NotifyUserType and NotifyAllowOverride sections. The reference documents the notification type operation but does not explicitly name roadmap item 394279.",
+      "source": "https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external",
+      "quote": "Set the User Notifications toggle to On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].note",
+      "type": "admin-path",
+      "claim": "After enabling User Notifications, the walkthrough selects Notify users in Office 365 services with a policy tip.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external",
+      "quote": "Select Notify users in Office 365 services with a policy tip and then select Notify the user who sent, shared, or last modified the content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The printed Microsoft Purview portal route reaches the rule's User overrides section.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external",
+      "quote": "On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. Under User overrides, make sure that Allow override from M365 services is NOT selected.",
+      "severity": "minor",
+      "fix": "Expand the path to 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom > Assign admin units > Full directory > SharePoint sites > OneDrive accounts > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > User overrides > Allow override from M365 services'. The route passes omitted default pages and currently stops at the section holding the control; the full labels are on https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external."
+    },
+    {
+      "n": 53,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-DlpComplianceRule -Identity <rule> -NotifyAllowOverride WithJustification configures a documented rule override option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "The Identity parameter specifies the DLP rule that you want to modify. The NotifyAllowOverride parameter specifies the notification override options when the conditions of the rule are met. WithJustification: Allows overrides with justification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[1].note; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The override setting is labelled Allow override from M365 services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external",
+      "quote": "Under User overrides, make sure that Allow override from M365 services is NOT selected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "NotifyUserType specifies the notification type used for a DLP rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "The NotifyUserType parameter specifies the type of notification that's used for the rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "NotifyUserType has documented values NotSet, Email, PolicyTip and Email,PolicyTip.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "The NotifyUserType parameter specifies the type of notification that's used for the rule. Valid values are: NotSet; Email; PolicyTip; Email,PolicyTip",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "FalsePositive is a documented NotifyAllowOverride value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "FalsePositive: Allows overrides in the case of false positives.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "WithAcknowledgement is a documented NotifyAllowOverride value limited to Exchange.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "WithAcknowledgement: Allows overrides with explicit user acknowledgement. (Exchange only)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "WithoutJustification is a documented NotifyAllowOverride value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "WithoutJustification: Allows overrides without justification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "WithJustification is a documented NotifyAllowOverride value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "WithJustification: Allows overrides with justification.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-30T03:44:28.484Z",
+    "at": "2026-11-30T05:19:59.058Z",
     "summary": {
-      "links": 7,
+      "links": 8,
       "unreachable": 0,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 0,
@@ -627,6 +737,11 @@
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
         "ok": true,
         "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-policy-reference#blocking-and-notifications-in-sharepoint-in-microsoft-365-and-onedrive",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -641,12 +756,15 @@
           "Policies",
           "Create policy",
           "Enterprise applications & devices",
+          "Categories",
           "Custom",
-          "Define policy settings",
+          "Regulations",
+          "Custom",
+          "SharePoint sites",
+          "OneDrive accounts",
           "Customize advanced DLP rules",
           "Create rule",
-          "User Notifications",
-          "Notify users in Office 365 services with a policy tip"
+          "User Notifications"
         ],
         "missing": []
       },
@@ -670,12 +788,15 @@
           "Policies",
           "Create policy",
           "Enterprise applications & devices",
+          "Categories",
           "Custom",
-          "Define policy settings",
+          "Regulations",
+          "Custom",
+          "SharePoint sites",
+          "OneDrive accounts",
           "Customize advanced DLP rules",
           "Create rule",
-          "User overrides",
-          "Allow override from M365 services"
+          "User overrides"
         ],
         "missing": []
       },
@@ -701,6 +822,12 @@
     {
       "date": "2026-11-23",
       "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-30",
+      "status": "held",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

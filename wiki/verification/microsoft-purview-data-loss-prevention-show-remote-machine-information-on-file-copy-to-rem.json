@@ -3,7 +3,7 @@
   "roadmapId": 526791,
   "title": "Microsoft Purview DLP: show remote machine information for file copies to Remote Desktop",
   "status": "verified-with-gaps",
-  "date": "2026-11-23",
+  "date": "2026-11-30",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -12,7 +12,7 @@
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
   "notes": [
-    "claim 55: severity blocker on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page",
+    "claim 54: severity blocker on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page",
     "the verifier wrote \"hold\" but listed no blocker and fewer than three majors; the claims decide, so the page is not held"
   ],
   "hold": null,
@@ -25,13 +25,13 @@
     "major": 0,
     "minor": 4
   },
-  "summary": "The briefing is held because its impact rationale says the roadmap does not mention end users, although the description explicitly mentions an end-user file copy. The roadmap facts, licensing and audit controls otherwise check out; the RDP policy path and Windows Server qualification need small clarifications.",
+  "summary": "The briefing is held because its impact rationale says the roadmap does not mention end users, although the description explicitly describes an end user's file copy. The control paths and audit command are supported; the RDP policy path needs omitted scope steps, and Windows Server support needs its classification qualification.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: risk and impact",
+      "where": "title; summary; What's changing; Why it matters; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes administrators seeing destination machine information when an end user copies a sensitive file through RDP.",
+      "claim": "The roadmap describes administrators seeing destination machine information when an end user copies a sensitive file to a remote machine through RDP.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Admin should be able to see destination machine information when end-user copy a sensitive file to a remote machine through RDP.",
@@ -40,9 +40,9 @@
     },
     {
       "n": 2,
-      "where": "What's changing",
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The roadmap does not name the screen where the information appears.",
+      "claim": "The roadmap description names no screen or field where the information appears.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Admin should be able to see destination machine information when end-user copy a sensitive file to a remote machine through RDP.",
@@ -53,7 +53,7 @@
       "n": 3,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap does not name a field for the information.",
+      "claim": "The roadmap description names no policy setting.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Admin should be able to see destination machine information when end-user copy a sensitive file to a remote machine through RDP.",
@@ -62,9 +62,9 @@
     },
     {
       "n": 4,
-      "where": "What's changing",
+      "where": "What's changing; Cost and licensing",
       "type": "record",
-      "claim": "The roadmap names no policy setting for the information.",
+      "claim": "The roadmap record gives no licence or price for this item.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Admin should be able to see destination machine information when end-user copy a sensitive file to a remote machine through RDP.",
@@ -73,139 +73,7 @@
     },
     {
       "n": 5,
-      "where": "What's changing; Cost and licensing",
-      "type": "record",
-      "claim": "The roadmap names no licence for this item.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Admin should be able to see destination machine information when end-user copy a sensitive file to a remote machine through RDP.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; summary; changes",
-      "type": "absence",
-      "claim": "Microsoft Learn does not describe this item's remote machine information or where it appears as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Endpoint DLP \"remote machine information\"; Endpoint DLP \"destination machine\" information Activity explorer. Read Endpoint DLP overview, policy reference, activity explorer and DLP Alerts dashboard; results describe existing activity and USB metadata, not this information.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "RDP stands for Remote Desktop Protocol.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows/win32/termserv/remote-desktop-protocol",
-      "quote": "The Microsoft Remote Desktop Protocol (RDP) provides remote display and input capabilities over network connections for Windows-based applications running on a server.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/windows/win32/termserv/remote-desktop-protocol to sources for the expansion of RDP as Remote Desktop Protocol."
-    },
-    {
-      "n": 8,
-      "where": "What's changing; rationale: risk",
-      "type": "behaviour",
-      "claim": "Endpoint DLP's Copy or move using RDP detects an attempted copy to a remote desktop session.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
-      "quote": "| Copy or move using RDP | Detects when a user attempts to copy an item to a remote desktop session. | Supported | Supported | Not supported | Auditable and restrictable |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "The documented RDP activity supports onboarded Windows 10 devices.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
-      "quote": "Windows 10 (21H2, 22H2), Windows 11 (21H2, 22H2), Windows Server 2019 and later versions for Endpoints (X64) ... Copy or move using RDP ... Supported",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "The documented RDP activity supports onboarded Windows 11 devices.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
-      "quote": "| Copy or move using RDP | Detects when a user attempts to copy an item to a remote desktop session. | Supported | Supported | Not supported | Auditable and restrictable |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "The documented RDP activity supports Windows Server 2019 and later.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
-      "quote": "Endpoint DLP allows you to onboard devices running Windows Server 2019 and later versions. ... Installing the supported Windows Server KBs disables the Classification feature on the server.",
-      "severity": "minor",
-      "fix": "After the Windows Server qualification in What's changing and Scope, add: 'Installing the supported Windows Server KBs disables classification; Endpoint DLP still protects files classified before those KBs were installed, with Microsoft Defender version 4.18.23100 or later.' Source: https://learn.microsoft.com/purview/endpoint-dlp-learn-about."
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "Copy or move using RDP is not supported on macOS.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
-      "quote": "| Copy or move using RDP | Detects when a user attempts to copy an item to a remote desktop session. | Supported | Supported | Not supported | Auditable and restrictable |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Scope",
-      "type": "default",
-      "claim": "Windows servers require Enable Endpoint DLP for Windows Servers after onboarding.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
-      "quote": "By default, Endpoint DLP isn't enabled for Windows servers when they're initially onboarded. Before you can see Endpoint DLP events for your servers in Activity Explorer, you must first Enable Endpoint DLP for Windows Servers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "Endpoint DLP does not support Windows Server Domain Controllers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
-      "quote": "Endpoint DLP is not supported on Windows Servers configured as Domain Controllers or Windows Servers with the Core Server option selected during installation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "Endpoint DLP does not support Server Core installations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
-      "quote": "Endpoint DLP is not supported on Windows Servers configured as Domain Controllers or Windows Servers with the Core Server option selected during installation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap does not name the existing Copy or move using RDP activity.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Admin should be able to see destination machine information when end-user copy a sensitive file to a remote machine through RDP.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: status; What's changing; changes",
+      "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
@@ -215,7 +83,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 6,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is December CY2025.",
@@ -226,7 +94,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 7,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is January CY2026.",
@@ -237,7 +105,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap lists General Availability and Preview as release phases.",
@@ -248,7 +116,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant).",
@@ -259,10 +127,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 10,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -270,10 +138,21 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 11,
+      "where": "Scope",
+      "type": "record",
+      "claim": "GCC, GCC High and DoD are not listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The record does not assign release phases to particular parts of the information.",
+      "claim": "The record does not say which part of the feature each release phase applies to.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -281,32 +160,153 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 13,
       "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
       "type": "default",
-      "claim": "The arrival default of the new remote machine information is not stated.",
+      "claim": "The default state of the remote machine information is not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview DLP RDP destination machine information permissions roles supported devices default on enable switch price meter license. Read roadmap, Endpoint DLP overview, endpoint settings, activity explorer and Alerts dashboard; no default for this information is stated.",
+      "quote": "Searched: Purview RDP destination machine information enable disable admin setting default; opened Endpoint DLP learn-about, getting-started, settings, activity explorer, DLP alerts and the roadmap; none states this information's default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not document where this item's remote machine information appears.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DLP remote machine destination information RDP activity explorer enable; Purview remote machine information; opened Endpoint DLP learn-about, policy reference, activity explorer and DLP alerts; no passage locates this item's information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Learn documents the surrounding Endpoint DLP product but does not describe this roadmap item itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Endpoint DLP remote destination machine information RDP copy default enable license price; Purview remote machine information; opened Endpoint DLP learn-about, getting-started, policy reference, settings, activity explorer and DLP alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "RDP stands for Remote Desktop Protocol.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/win32/termserv/remote-desktop-protocol",
+      "quote": "The Microsoft Remote Desktop Protocol (RDP) provides remote display and input capabilities over network connections for Windows-based applications running on a server.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/windows/win32/termserv/remote-desktop-protocol to sources for the expansion of RDP."
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Endpoint DLP's Copy or move using RDP activity detects attempts to copy an item to a remote desktop session.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "| Copy or move using RDP | Detects when a user attempts to copy an item to a remote desktop session. | Supported | Supported | Not supported | Auditable and restrictable |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The documented RDP activity supports Windows 10.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "Windows 10 (21H2, 22H2), Windows 11 (21H2, 22H2), Windows Server 2019 and later versions for Endpoints (X64) ... Copy or move using RDP ... Supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The documented RDP activity supports Windows 11.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "Windows 11 (21H2, 22H2) for Endpoints (ARM64) ... Copy or move using RDP ... Supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The documented RDP activity supports Windows Server 2019 and later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "Endpoint DLP allows you to onboard devices running Windows Server 2019 and later versions. ... Installing the supported Windows Server KBs disables the Classification feature on the server.",
+      "severity": "minor",
+      "fix": "After the Windows Server qualification in What's changing and Scope, add: 'Installing the supported Windows Server KBs disables classification; Endpoint DLP still protects files classified before those KBs were installed, with Microsoft Defender version 4.18.23100 or later.' Source: https://learn.microsoft.com/purview/endpoint-dlp-learn-about."
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The RDP activity is not supported on macOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "| Copy or move using RDP | Detects when users copy or move protected files from an onboarded Windows device to another location using RDP. This isn't supported for macOS. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "The documented Endpoint DLP activity applies to onboarded devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference",
+      "quote": "Detects when users copy or move protected files from an onboarded Windows device to another location using RDP.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Windows servers require Enable Endpoint DLP for Windows Servers after onboarding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "By default, Endpoint DLP isn't enabled for Windows servers when they're initially onboarded. Before you can see Endpoint DLP events for your servers in Activity Explorer, you must first Enable Endpoint DLP for Windows Servers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Endpoint DLP does not support Windows servers configured as Domain Controllers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "Endpoint DLP is not supported on Windows Servers configured as Domain Controllers or Windows Servers with the Core Server option selected during installation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "Why it matters; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes added visibility rather than a new enforcement action or changed blocking behaviour.",
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Endpoint DLP does not support Server Core installations.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Admin should be able to see destination machine information when end-user copy a sensitive file to a remote machine through RDP.",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "Endpoint DLP is not supported on Windows Servers configured as Domain Controllers or Windows Servers with the Core Server option selected during installation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Risk assessment: Autonomy & actions",
+      "where": "What's changing",
       "type": "record",
-      "claim": "No autonomous behaviour is described in the roadmap.",
+      "claim": "The roadmap item does not name the Copy or move using RDP activity.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Admin should be able to see destination machine information when end-user copy a sensitive file to a remote machine through RDP.",
@@ -315,20 +315,31 @@
     },
     {
       "n": 27,
-      "where": "Risk assessment; Scope; Governance controls",
-      "type": "role",
-      "claim": "Access to the DLP Alerts dashboard requires the Manage alerts role.",
+      "where": "Scope; Open questions",
+      "type": "absence",
+      "claim": "Whether this item covers every device type and RDP scenario supported by the existing activity is not stated.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
-      "quote": "To access the DLP alert management dashboard, you need the Manage alerts role and either of these two roles: DLP Compliance Management; View-Only DLP Compliance Management",
+      "source": null,
+      "quote": "Searched: Purview DLP remote machine destination information RDP activity explorer enable; opened Endpoint DLP learn-about, getting-started, policy reference, settings and DLP alerts; found activity support, not this item's device or scenario coverage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Risk assessment; Scope; Governance controls",
+      "where": "Risk assessment: Data exposure; Scope; Governance controls",
       "type": "role",
-      "claim": "Access to the DLP Alerts dashboard also requires DLP Compliance Management or View-Only DLP Compliance Management.",
+      "claim": "Accessing the DLP Alerts dashboard requires the Manage alerts role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
+      "quote": "To access the DLP alert management dashboard, you need the Manage alerts role and either of these two roles:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure; Scope; Governance controls",
+      "type": "role",
+      "claim": "DLP Alerts dashboard access also requires DLP Compliance Management or View-Only DLP Compliance Management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-alerts-dashboard-get-started",
       "quote": "To access the DLP alert management dashboard, you need the Manage alerts role and either of these two roles: DLP Compliance Management; View-Only DLP Compliance Management",
@@ -336,21 +347,54 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment; Cost and licensing; Governance guidance; controls[1].governs",
-      "type": "behaviour",
-      "claim": "Activity explorer takes its information from the Microsoft 365 unified audit log.",
+      "n": 30,
+      "where": "Scope; Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not stated who can see the new remote machine information.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
-      "quote": "The activity information comes from the Microsoft 365 unified audit logs. It's transformed and then made available in the activity explorer UI.",
+      "source": null,
+      "quote": "Searched: Purview DLP remote machine destination information RDP activity explorer enable; opened DLP alerts dashboard, activity explorer and Endpoint DLP learn-about; these give general viewer permissions but no permissions for this item's information.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The item describes added visibility rather than an enforcement capability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Admin should be able to see destination machine information when end-user copy a sensitive file to a remote machine through RDP.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap does not say the item changes what can be blocked.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Admin should be able to see destination machine information when end-user copy a sensitive file to a remote machine through RDP.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "No autonomous behaviour is described in the roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Admin should be able to see destination machine information when end-user copy a sensitive file to a remote machine through RDP.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Activity explorer is not a real-time view.",
+      "claim": "Activity explorer is not real time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
       "quote": "Activity explorer isn't a real-time view. Because its data comes from the Microsoft 365 unified audit log, activities appear on the same schedule as audit records — not the moment they occur.",
@@ -358,87 +402,87 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Endpoint DLP is included in Microsoft 365 E5/A5/G5, supporting the included licensing model.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance | ... | Endpoint Data Loss Prevention (DLP) | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Endpoint DLP is included in Microsoft Purview Suite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance | ... | Endpoint Data Loss Prevention (DLP) | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Endpoint DLP is included in Microsoft 365 E5/A5/F5/G5 Information Protection & Governance.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance | ... | Endpoint Data Loss Prevention (DLP) | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The Endpoint DLP getting-started page refers readers to Microsoft 365 licensing guidance.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/endpoint-dlp-getting-started",
-      "quote": "SKU/subscriptions licensing: For information on licensing, see Microsoft 365 Enterprise Plans; Microsoft 365 Service Descriptions",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 35,
-      "where": "Cost and licensing; rationale: cost; Open questions",
-      "type": "absence",
-      "claim": "No price specific to this item is published.",
+      "where": "Risk assessment; Cost and licensing; Governance guidance; controls[1].governs",
+      "type": "behaviour",
+      "claim": "Activity explorer receives its activity data from the Microsoft 365 unified audit log.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Purview\" \"remote machine\" information default enable licensing price; Purview DLP RDP destination machine information permissions roles supported devices default on enable switch price meter license. Read Purview service description and Endpoint DLP getting-started; no item-specific price.",
+      "source": "https://learn.microsoft.com/purview/data-classification-activity-explorer",
+      "quote": "The activity information comes from the Microsoft 365 unified audit logs. It's transformed and then made available in the activity explorer UI.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Cost and licensing; rationale: cost; Open questions",
-      "type": "absence",
-      "claim": "No meter specific to this item is published.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included within the Endpoint DLP product licences.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview DLP RDP destination machine information permissions roles supported devices default on enable switch price meter license. Read Purview service description and Endpoint DLP getting-started; no meter for this item.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance | ... | Endpoint Data Loss Prevention (DLP) | Included |",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "No separate licence specific to the remote machine information item is published.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Purview service description lists Endpoint DLP as Included for Microsoft 365 E5/A5/G5, Microsoft Purview Suite and Microsoft 365 E5/A5/F5/G5 Information Protection & Governance plans.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Purview\" \"remote machine\" information default enable licensing price; Endpoint DLP \"remote machine information\". Read Purview service description and Endpoint DLP getting-started; product-level Endpoint DLP inclusion is stated, not a separate licence for this item.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance | ... | Endpoint Data Loss Prevention (DLP) | Included |",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
       "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Endpoint DLP getting-started page refers readers to Microsoft 365 licensing guidance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-getting-started",
+      "quote": "SKU/subscriptions licensing ... For information on licensing, see ... Microsoft 365 Enterprise Plans ... Microsoft 365 Service Descriptions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "No separate licence specific to this roadmap item is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Endpoint DLP remote destination machine information RDP copy default enable license price; Purview remote desktop destination information pricing license meter; opened Purview service description and Endpoint DLP getting-started; only product licensing found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to this roadmap item is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview remote desktop destination information pricing license meter; Purview Endpoint DLP remote destination machine information RDP copy default enable license price; opened Purview service description and Endpoint DLP getting-started; no item-specific meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No price specific to this roadmap item is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview remote desktop destination information pricing license meter; Purview Endpoint DLP remote destination machine information RDP copy default enable license price; opened Purview service description and Endpoint DLP getting-started; no item-specific price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "DLP alerts draw on telemetry that first enters Microsoft 365 audit logs.",
+      "claim": "DLP alert reporting draws on the Microsoft 365 audit log.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-learn-about-dlp#viewing-policy-application-results",
       "quote": "The telemetry goes into the Microsoft 365 audit Logs first, is processed, and makes its way to different reporting tools. Each reporting tool has a different purpose.",
@@ -446,18 +490,18 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 43,
       "where": "Cost and licensing",
       "type": "default",
-      "claim": "Audit logging is on by default for Microsoft 365 organisations, subject to the stated exceptions.",
+      "claim": "Audit logging is on by default for Microsoft 365 organisations, subject to the exceptions stated in the briefing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Audit logging is on by default for Microsoft 365 organizations.",
+      "quote": "Audit logging is on by default for Microsoft 365 organizations. However, when you set up a new Microsoft 365 organization, verify the auditing status for your organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 44,
       "where": "Cost and licensing",
       "type": "default",
       "claim": "Auditing is not enabled by default for Small and Medium Business licences.",
@@ -468,7 +512,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 45,
       "where": "Cost and licensing",
       "type": "default",
       "claim": "Unmanaged trial tenants do not have auditing enabled by default.",
@@ -479,87 +523,32 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Scope",
-      "type": "record",
-      "claim": "The roadmap does not list GCC.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Scope",
-      "type": "record",
-      "claim": "The roadmap does not list GCC High.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Scope",
-      "type": "record",
-      "claim": "The roadmap does not list DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Whether the new information covers every device type supporting the existing RDP activity is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview DLP RDP destination machine information permissions roles supported devices default on enable switch price meter license. Read roadmap, Endpoint DLP overview and getting-started; existing activity support is documented, not device coverage for the new information.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 46,
-      "where": "Scope; Why it matters",
-      "type": "absence",
-      "claim": "Who can see the new information is not specifically stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview DLP RDP destination machine information permissions roles supported devices default on enable switch price meter license. Read DLP Alerts dashboard and activity explorer permissions; no page identifies the new information's surface or a permission for it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
       "claim": "The printed Purview custom-policy path reaches Copy or move using RDP under Actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-policy-edlp-scan-fails",
-      "quote": "Select Full directory under Admin units. Scope the location to Devices only. Create a rule where: ... In Actions: Select Audit or restrict activities on devices. ... Select Apply restrictions to specific activity ... Copy or move using RDP",
+      "quote": "Select Full directory under Admin units. Scope the location to Devices only. Create a rule where: ... In Actions: ... Select Audit or restrict activities on devices. ... Select Apply restrictions to specific activity ... Copy or move using RDP",
       "severity": "minor",
-      "fix": "Expand controls[0].ui.path and its rendered copy to 'Data Loss Prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > rule > Actions > Audit or restrict activities on devices > Apply restrictions to specific activity > Copy or move using RDP'. These are omitted headings and scope choices, not an incorrect printed step. Retain the note excluding the example's scan-failure condition. Source: https://learn.microsoft.com/purview/dlp-create-policy-edlp-scan-fails."
+      "fix": "Replace controls[0].ui.path and its rendered copy with 'Data Loss Prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > rule > Actions > Audit or restrict activities on devices > Apply restrictions to specific activity > Copy or move using RDP'. The omitted headings and scope choices are permitted omissions under the verifier standard. Retain the note excluding the example's scan-failure condition. Source: https://learn.microsoft.com/purview/dlp-create-policy-edlp-scan-fails."
     },
     {
-      "n": 48,
+      "n": 47,
       "where": "controls[0].api; Governance controls table",
       "type": "absence",
-      "claim": "Microsoft Learn does not document a complete automation call that selects auditing or restriction for the RDP activity.",
+      "claim": "Microsoft has not documented a specific automation call that sets the RDP activity restriction.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Endpoint DLP \"RDP\" \"EndpointDlpRestrictions\"; \"RDP\" \"Set-PolicyConfig\" \"DLP\". Read Set-DlpComplianceRule's EndpointDlpRestrictions syntax and examples; searched the reference for RDP and RemoteDesktop. No RDP Setting value was documented; Set-PolicyConfig results give no such mapping.",
+      "quote": "Searched: Set-DlpComplianceRule Copy or move using RDP EndpointDlpRestrictions RemoteDesktopServices; EndpointDlpRestrictions RDP; opened Set-DlpComplianceRule and Set-PolicyConfig, searched RDP/RemoteDesktop; neither reference identifies the RDP setting value.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 48,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Microsoft Purview portal > Audit > Start recording user and admin activity turns on auditing.",
+      "claim": "Microsoft Purview portal > Audit > Start recording user and admin activity enables auditing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
       "quote": "Select the Audit solution card. ... If auditing isn't turned on for your organization, a banner is displayed prompting you to start recording user and admin activity. ... Select the Start recording user and admin activity banner.",
@@ -567,18 +556,18 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 49,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true turns on unified auditing.",
+      "claim": "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true enables auditing through Exchange Online PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Complete the following steps to turn on auditing by using Exchange Online PowerShell: ... Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true",
+      "quote": "Connect to Exchange Online PowerShell. ... Run the following PowerShell command to turn on auditing. ... Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 50,
       "where": "controls[1].note; Governance controls table",
       "type": "role",
       "claim": "Turning auditing on or off requires the Audit Logs role in Exchange Online.",
@@ -589,7 +578,7 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 51,
       "where": "controls[1].note; Governance controls table",
       "type": "behaviour",
       "claim": "The Start recording user and admin activity banner appears when auditing is not already on.",
@@ -600,21 +589,21 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "summary; Governance controls; controls[0].note",
+      "n": 52,
+      "where": "summary; Governance controls; controls[0].note; Open questions",
       "type": "absence",
-      "claim": "No separate switch for this item's remote machine information is documented, and the displayed existing controls are not such a switch.",
+      "claim": "No setting that separately switches this item's remote machine information on or off is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview DLP RDP remote machine information enable disable admin setting PowerShell. Read Endpoint DLP overview, endpoint settings, activity explorer, DLP Alerts dashboard and Set-DlpComplianceRule; existing RDP restrictions and audit controls are documented, not a switch for this detail.",
+      "quote": "Searched: Purview RDP destination machine information enable disable admin setting default; opened Endpoint DLP learn-about, settings, policy reference, activity explorer, DLP alerts, Set-DlpComplianceRule and Set-PolicyConfig; no switch for the new information found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[0].governs; Risk assessment; Governance controls",
+      "n": 53,
+      "where": "controls[0].governs; Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
-      "claim": "The existing policy rule can audit or restrict copies through RDP.",
+      "claim": "The existing Copy or move using RDP rule action audits or restricts RDP copies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
       "quote": "| Copy or move using RDP | Detects when a user attempts to copy an item to a remote desktop session. | Supported | Supported | Not supported | Auditable and restrictable |",
@@ -622,7 +611,7 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 54,
       "where": "rationale: impact",
       "type": "record",
       "claim": "End users are not mentioned in the roadmap description.",
@@ -631,10 +620,21 @@
       "quote": "Admin should be able to see destination machine information when end-user copy a sensitive file to a remote machine through RDP.",
       "severity": "minor",
       "fix": "Replace the impact rationale with 'Low. The roadmap says administrators should see the destination machine information when an end user copies a sensitive file through RDP; it describes no end-user-facing change.' Keep the low impact rating."
+    },
+    {
+      "n": 55,
+      "where": "rationale: risk",
+      "type": "record",
+      "claim": "The roadmap names no new data access, action or user-facing behaviour beyond administrators seeing destination information.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Admin should be able to see destination machine information when end-user copy a sensitive file to a remote machine through RDP.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-23T03:15:54.495Z",
+    "at": "2026-11-30T05:20:14.017Z",
     "summary": {
       "links": 11,
       "unreachable": 0,
@@ -751,6 +751,12 @@
       "date": "2026-11-23",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-23",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -3,39 +3,33 @@
   "kind": "concept",
   "roadmapId": null,
   "title": "Brand kits: who can create and publish the branding Copilot applies?",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-11-30",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-11-30",
-    "reasons": [
-      "1 blocking finding (claim 23)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 72,
-    "confirmed": 69,
+    "claims": 91,
+    "confirmed": 91,
     "unconfirmed": 0,
-    "contradicted": 3,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 6
+    "minor": 3
   },
-  "summary": "Hold: Microsoft does document who can create brand kits without a creation restriction, contrary to the page's open question. The controls and most other facts are supported, but differences between Microsoft's governance and Support guidance on publishing and licensing also need to be reported.",
+  "summary": "Pass: the documented controls, permissions, licensing and limits are supported by Microsoft sources. Minor wording corrections should qualify the membership table for restricted creation and distinguish publishing a kit from publishing it as official.",
   "claims": [
     {
       "n": 1,
-      "where": "summary",
+      "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "Brand kits contain approved logos, colour palettes, fonts, images and templates.",
+      "claim": "Brand kits can contain approved logos, colour palettes, fonts, images and templates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "Brand kits can include logos, color palettes, fonts, images, and templates.",
@@ -44,9 +38,9 @@
     },
     {
       "n": 2,
-      "where": "What it is",
+      "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "Users apply brand assets when creating content or adding assets to existing designs, presentations and images.",
+      "claim": "Users can apply brand assets when creating branded content or adding assets to existing designs, presentations and images.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "Users can use these assets to create branded content or add approved brand assets to existing designs, presentations, and images.",
@@ -55,9 +49,9 @@
     },
     {
       "n": 3,
-      "where": "summary",
+      "where": "summary; What it is: Two independent policies; Risks and limits",
       "type": "behaviour",
-      "claim": "Two independent Cloud Policy settings govern personal kit creation and official kit management.",
+      "claim": "There are two independent brand kit governance policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "Microsoft Copilot provides two independent policies for brand kit governance:",
@@ -66,20 +60,42 @@
     },
     {
       "n": 4,
-      "where": "controls[0].note",
+      "where": "controls[0].governs; summary; What it is; Why it matters",
       "type": "applicability",
-      "claim": "The brand manager mail-enabled security group determines who can publish, edit and manage official brand kits.",
+      "claim": "The brand manager policy governs permission to publish, edit and manage official brand kits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Enterprise Brand Manager policy | Who can publish, edit, and manage official brand kits. | Members of the brand manager mail-enabled security group specified in the policy.",
+      "quote": "Enterprise Brand Manager policy | Who can publish, edit, and manage official brand kits.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "controls[1].note",
+      "where": "controls[1].governs; summary; What it is; Why it matters",
       "type": "applicability",
-      "claim": "The creation policy's mail-enabled security group determines who can create and edit personal brand kits.",
+      "claim": "The creation policy governs permission to create and edit personal brand kits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Restrict brand kit creation policy | Who can create and edit personal brand kits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What it is: Two independent policies; Governance controls: Groups",
+      "type": "role",
+      "claim": "The brand manager policy grants access to members of its specified mail-enabled security group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Members of the brand manager mail-enabled security group specified in the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What it is: Two independent policies; Governance controls: Groups",
+      "type": "role",
+      "claim": "The creation policy grants access to members of its specified mail-enabled security group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "Restrict brand kit creation policy | Who can create and edit personal brand kits. | Members of the mail-enabled security group specified in the policy.",
@@ -87,43 +103,98 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What it is: Two independent policies",
-      "type": "applicability",
-      "claim": "Publishing a personal kit as official requires satisfying both independent policy checks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "The policies are independent. To publish a personal brand kit as an official brand kit, a user must satisfy both policy checks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What it is: Personal and official kits",
-      "type": "behaviour",
-      "claim": "After the brand manager policy is configured, brand managers see a publish button that shares their kits with the organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "After the policy is configured, brand managers see a publish button in their brand kits that they can use to share brand kits with the organization.",
-      "severity": "minor",
-      "fix": "Append: 'Microsoft's Support guide distinguishes publishing, which makes a kit available to viewers, from the separate Make Official brand manager action that transfers ownership to the organisation.' Cite https://support.microsoft.com/topic/create-and-manage-official-brand-kits-in-microsoft-365-copilot-app-6bc8a5a7-5697-466b-9e1f-302a38d44afc alongside the governance page."
-    },
-    {
       "n": 8,
       "where": "What it is: Personal and official kits",
       "type": "behaviour",
-      "claim": "Users in neither policy group can use published official kits.",
+      "claim": "A personal brand kit is created and edited by a user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "A | No | No | Can use published official brand kits but can't create or edit brand kits.",
+      "quote": "Restrict brand kit creation policy | Who can create and edit personal brand kits.",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
       "where": "What it is: Personal and official kits",
-      "type": "applicability",
-      "claim": "Users in neither policy group cannot create or edit kits.",
+      "type": "behaviour",
+      "claim": "A brand manager can publish an official brand kit to the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "To publish a personal brand kit as an official brand kit, a user must satisfy both policy checks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What it is: Personal and official kits; Why it matters",
+      "type": "behaviour",
+      "claim": "After the brand manager policy is configured, brand managers see a publish button that shares kits with the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "After the policy is configured, brand managers see a publish button in their brand kits that they can use to share brand kits with the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What it is: Personal and official kits",
+      "type": "behaviour",
+      "claim": "Publishing makes a brand kit available to viewers.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/topic/create-and-manage-official-brand-kits-in-microsoft-365-copilot-app-6bc8a5a7-5697-466b-9e1f-302a38d44afc",
+      "quote": "Publishing moves a reviewed draft into the published state, making it available to people with viewer access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What it is: Personal and official kits",
+      "type": "behaviour",
+      "claim": "Making a kit official is a separate brand manager action.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/topic/create-and-manage-official-brand-kits-in-microsoft-365-copilot-app-6bc8a5a7-5697-466b-9e1f-302a38d44afc",
+      "quote": "Making a Brand Kit official is a separate brand manager action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What it is: Personal and official kits",
+      "type": "behaviour",
+      "claim": "Making a brand kit official transfers ownership to the organisation.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/topic/create-and-manage-official-brand-kits-in-microsoft-365-copilot-app-6bc8a5a7-5697-466b-9e1f-302a38d44afc",
+      "quote": "Transfers ownership of the kit to the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What it is: Personal and official kits; Two independent policies: No/No row",
+      "type": "behaviour",
+      "claim": "Users in neither permitted group use published official kits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "A | No | No | Can use published official brand kits but can't create or edit brand kits.",
+      "severity": "minor",
+      "fix": "Replace 'Uses official kits only' in the No/No table row with 'Can use published official kits; cannot create or edit kits'. The source states access to official kits, not that every other shared kit is unusable."
+    },
+    {
+      "n": 15,
+      "where": "What it is: Personal and official kits; Two independent policies: No/No row",
+      "type": "behaviour",
+      "claim": "Users in neither permitted group cannot create brand kits under the documented restricted-creation configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "A | No | No | Can use published official brand kits but can't create or edit brand kits.",
+      "severity": "minor",
+      "fix": "Prefix the sentence about users in neither permitted group with 'When creation is restricted,'. Introduce the membership table with 'With both policies configured as described below, the expected results are:'. The Support guide's unrestricted-creation rule is already stated in Why it matters."
+    },
+    {
+      "n": 16,
+      "where": "What it is: Personal and official kits; Two independent policies: No/No row",
+      "type": "behaviour",
+      "claim": "Users in neither permitted group cannot edit brand kits under the documented policy configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "A | No | No | Can use published official brand kits but can't create or edit brand kits.",
@@ -131,10 +202,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What it is: Two independent policies, Yes/No row",
+      "n": 17,
+      "where": "What it is: Two independent policies: Yes/No row",
       "type": "behaviour",
-      "claim": "Users in the creation group alone can create personal kits.",
+      "claim": "Users in the creation group but not the brand manager group can create personal kits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "B | Yes | No | Can create personal brand kits but can't publish them as official brand kits.",
@@ -142,21 +213,21 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What it is: Two independent policies, Yes/No row",
-      "type": "applicability",
-      "claim": "Users in the creation group alone cannot publish personal kits as official kits.",
+      "n": 18,
+      "where": "What it is: Two independent policies: Yes/No row",
+      "type": "behaviour",
+      "claim": "Users in the creation group but not the brand manager group cannot publish their personal kits as official.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "B | Yes | No | Can create personal brand kits but can't publish them as official brand kits.",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "Replace 'Creates personal kits, cannot publish' with 'Creates personal kits, cannot publish them as official kits'. This preserves the source's restriction and the page's separate explanation of ordinary publishing."
     },
     {
-      "n": 12,
-      "where": "What it is: Two independent policies, No/Yes row",
-      "type": "applicability",
-      "claim": "Brand managers without creation-group membership cannot create or edit kits and do not satisfy the checks for official publishing.",
+      "n": 19,
+      "where": "What it is: Two independent policies: No/Yes row; Why it matters; Risks and limits",
+      "type": "behaviour",
+      "claim": "Brand managers outside the creation group cannot create kits when the creation policy requirement is not satisfied.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "C | No | Yes | Can't create or edit brand kits because the creation policy requirement isn't satisfied.",
@@ -164,10 +235,21 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What it is: Two independent policies, Yes/Yes row",
+      "n": 20,
+      "where": "What it is: Two independent policies: No/Yes row; Why it matters; Risks and limits",
       "type": "behaviour",
-      "claim": "Users in both groups can create personal brand kits.",
+      "claim": "Brand managers outside the creation group cannot edit kits when the creation policy requirement is not satisfied.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "C | No | Yes | Can't create or edit brand kits because the creation policy requirement isn't satisfied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What it is: Two independent policies: Yes/Yes row",
+      "type": "behaviour",
+      "claim": "Users in both groups can create kits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "D | Yes | Yes | Can create personal brand kits and publish or manage official brand kits.",
@@ -175,21 +257,32 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What it is: Two independent policies, Yes/Yes row",
+      "n": 22,
+      "where": "What it is: Two independent policies: Yes/Yes row",
+      "type": "behaviour",
+      "claim": "Users in both groups can publish official kits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "D | Yes | Yes | Can create personal brand kits and publish or manage official brand kits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What it is: Two independent policies: Yes/Yes row",
+      "type": "behaviour",
+      "claim": "Users in both groups can manage official kits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "D | Yes | Yes | Can create personal brand kits and publish or manage official brand kits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What it is: Where the assets come from; Open questions",
       "type": "applicability",
-      "claim": "Users in both groups can publish or manage official kits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "D | Yes | Yes | Can create personal brand kits and publish or manage official brand kits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What it is: Where the assets come from",
-      "type": "behaviour",
-      "claim": "The brand kit governance page lists creating an organisation assets library as a prerequisite.",
+      "claim": "The governance page lists creating an organisation assets library as a prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "Before users can create and publish brand kits, complete the following prerequisites: ... Create an organization assets library to connect to Copilot.",
@@ -197,21 +290,21 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 25,
       "where": "What it is: Where the assets come from",
       "type": "behaviour",
-      "claim": "An organisation assets library is a SharePoint document library designated as a central store of approved assets.",
+      "claim": "An organisation assets library is a SharePoint document library designated as a central store for approved organisational assets.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
-      "quote": "you can specify one or more document libraries on a SharePoint site as an \"organization assets library.\"",
+      "quote": "If your organization needs to store and manage files for all your users to use, you can specify one or more document libraries on a SharePoint site as an \"organization assets library.\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 26,
       "where": "What it is: Where the assets come from",
       "type": "behaviour",
-      "claim": "Users can discover and use library assets in Copilot after an administrator connects the library and makes it searchable.",
+      "claim": "After the library is connected to Copilot and configured as searchable, users can discover and use its assets in Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "After an administrator connects the library to Copilot and configures it as searchable, users in the organization can discover and use the assets in Microsoft Copilot.",
@@ -219,10 +312,21 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 27,
+      "where": "What it is: Where the assets come from",
+      "type": "availability",
+      "claim": "Organisational assets are available in the Create experience of the Microsoft Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Create experience: Users can access organizational assets while creating content in the Microsoft Copilot app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "What it is: Where the assets come from",
       "type": "behaviour",
-      "claim": "Create in the Microsoft Copilot app exposes approved assets under a tenant-name-based label.",
+      "claim": "Create displays approved assets under a label based on the tenant name.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "In the Create experience, users can open the Visuals pane and find approved assets under a label based on the tenant name.",
@@ -230,10 +334,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 29,
       "where": "What it is: Where the assets come from",
-      "type": "behaviour",
-      "claim": "Copilot Chat in PowerPoint and Word exposes approved brand assets.",
+      "type": "availability",
+      "claim": "Approved assets are available through Copilot Chat in PowerPoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "Copilot Chat in PowerPoint and Word: Users can access approved brand assets through Copilot Chat.",
@@ -241,10 +345,32 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 30,
+      "where": "What it is: Where the assets come from",
+      "type": "availability",
+      "claim": "Approved assets are available through Copilot Chat in Word.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Copilot Chat in PowerPoint and Word: Users can access approved brand assets through Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
       "where": "What it is: Where the assets come from",
       "type": "behaviour",
-      "claim": "Templafy images can be linked into a brand kit using the Microsoft Graph connector for Templafy.",
+      "claim": "Images stored in Templafy can be linked to a Microsoft 365 brand kit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/enable-enterprise-brand-images-powerpoint-copilot",
+      "quote": "If your organization stores approved images in Templafy, you can link those images to a Brand Kit in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What it is: Where the assets come from",
+      "type": "applicability",
+      "claim": "An administrator should enable the Microsoft Graph connector for Templafy to link its images into brand kits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/enable-enterprise-brand-images-powerpoint-copilot",
       "quote": "Your administrator should enable the Microsoft Graph Connector for Templafy in order to be able to link Images from Templafy in Brand Kit.",
@@ -252,10 +378,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 33,
       "where": "What it is: Where the assets come from",
       "type": "admin-path",
-      "claim": "PowerPoint users select a kit through + > Select brand in the Copilot prompt box.",
+      "claim": "In the PowerPoint Copilot prompt box, users select + > Select brand to choose a kit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/enable-enterprise-brand-images-powerpoint-copilot",
       "quote": "To use images from your organization's Brand Kit, select the + button in the Copilot prompt box, then choose Select brand and pick the desired Brand Kit.",
@@ -263,8 +389,8 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "controls[0].note",
+      "n": 34,
+      "where": "controls[0].note; Why it matters",
       "type": "default",
       "claim": "Elevated role for Brand Managers is Not configured by default.",
       "status": "supported",
@@ -274,40 +400,84 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Why it matters: creation policy; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not state who can create personal brand kits when the creation policy is unconfigured.",
-      "status": "contradicted",
-      "source": "https://support.microsoft.com/topic/create-and-manage-official-brand-kits-in-microsoft-365-copilot-app-6bc8a5a7-5697-466b-9e1f-302a38d44afc",
-      "quote": "Any user with a Premium Copilot license can create Brand Kits, but your organization can restrict Brand Kit creation to a designated group of users.",
-      "severity": "blocker",
-      "fix": "Replace the absence sentence with: 'Microsoft's Support guide says any user with a Premium Copilot license can create Brand Kits, but the organisation can restrict creation to a designated group.' Cite https://support.microsoft.com/topic/create-and-manage-official-brand-kits-in-microsoft-365-copilot-app-6bc8a5a7-5697-466b-9e1f-302a38d44afc and remove the first Open questions bullet."
-    },
-    {
-      "n": 24,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The brand kit governance page publishes no brand-kit-specific licence or meter.",
+      "n": 35,
+      "where": "Why it matters; Risks and limits: Policies are independent; What to check",
+      "type": "applicability",
+      "claim": "Publishing a personal kit as official requires satisfying both policy checks.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"brand kit\" \"license\" \"meter\"; read the complete configure-brand-kit-governance-organizational-assets page, including Prerequisites. It names groups and an assets library, not a licence or meter.",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "The policies are independent. To publish a personal brand kit as an official brand kit, a user must satisfy both policy checks.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Cost and licensing",
+      "n": 36,
+      "where": "Why it matters",
       "type": "licensing",
-      "claim": "Microsoft's release notes say Microsoft 365 Copilot licensees can apply organisational brand kits to Copilot Chat visual creations.",
+      "claim": "Any user with a Premium Copilot license can create brand kits when the organisation does not restrict creation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026",
-      "quote": "Users with a Microsoft 365 Copilot license can apply their organization's brand kit directly, eliminating the need to upload assets or describe styles manually.",
-      "severity": "minor",
-      "fix": "Append: 'The Create and manage official Brand kits Support guide separately states that this feature requires a Microsoft Copilot Premium license.' Add https://support.microsoft.com/topic/create-and-manage-official-brand-kits-in-microsoft-365-copilot-app-6bc8a5a7-5697-466b-9e1f-302a38d44afc to sources; retain the release-notes statement with its attribution rather than silently choosing between the licence names."
+      "source": "https://support.microsoft.com/topic/create-and-manage-official-brand-kits-in-microsoft-365-copilot-app-6bc8a5a7-5697-466b-9e1f-302a38d44afc",
+      "quote": "Any user with a Premium Copilot license can create Brand Kits, but your organization can restrict Brand Kit creation to a designated group of users.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 26,
+      "n": 37,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "The organisation can restrict creation to a designated group.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/topic/create-and-manage-official-brand-kits-in-microsoft-365-copilot-app-6bc8a5a7-5697-466b-9e1f-302a38d44afc",
+      "quote": "Any user with a Premium Copilot license can create Brand Kits, but your organization can restrict Brand Kit creation to a designated group of users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The brand kit governance page publishes no licence requirement of its own for brand kits.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read configure-brand-kit-governance-organizational-assets in full, including Prerequisites; no licence is named on that page. Read the linked Support guide, which separately states a Premium licence requirement already reported here.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The brand kit governance page publishes no brand kit meter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read configure-brand-kit-governance-organizational-assets in full for pricing, cost, charges and meters; none appears. Read the linked Support guide and the Copilot settings page; neither adds a meter to the governance page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The release notes say Microsoft 365 Copilot license holders can apply organisational brand kits to visual creations in Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Users with a Microsoft 365 Copilot license can apply their organization's brand kit directly, eliminating the need to upload assets or describe styles manually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Create and manage official Brand kits Support guide states a Microsoft Copilot Premium license requirement.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/topic/create-and-manage-official-brand-kits-in-microsoft-365-copilot-app-6bc8a5a7-5697-466b-9e1f-302a38d44afc",
+      "quote": "This feature requires a Microsoft Copilot Premium license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Cloud Policy supports most Microsoft 365 subscription plans that include Microsoft 365 Apps.",
@@ -318,7 +488,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 43,
       "where": "Cost and licensing",
       "type": "availability",
       "claim": "Cloud Policy does not support Microsoft 365 operated by 21Vianet.",
@@ -329,10 +499,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 44,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 Apps for business supports only privacy-control Cloud Policy settings.",
+      "claim": "Cloud Policy supports only privacy-control policy settings for Microsoft 365 Apps for business.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "You can create a policy configuration for Microsoft 365 Apps for business, but only policy settings related to privacy controls are supported.",
@@ -340,10 +510,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 45,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Users targeted by Cloud Policy need a supported licence assigned.",
+      "claim": "Users targeted by Cloud Policy must have a supported license assigned.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "User objects must be present in Microsoft Entra ID and have a supported license assigned.",
@@ -351,10 +521,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 46,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Seeing the organisation assets library in PowerPoint for the web requires Office 365 E3 or E5.",
+      "claim": "Seeing the organisation assets library in PowerPoint for the web requires an Office 365 E3 or E5 license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
       "quote": "For a user to see the organization's asset library in PowerPoint for the web, they must have an Office 365 E3 or E5 license.",
@@ -362,10 +532,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[0].note",
+      "n": 47,
+      "where": "controls[0..2].scope; controls[0].note; Risks and limits: Scope and priority; What to check",
       "type": "applicability",
-      "claim": "The brand manager setting must be in a tenant-scoped configuration applying to all users.",
+      "claim": "Microsoft instructs administrators to use tenant-scoped brand kit policy configurations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "Select an existing tenant-level policy with the scope Apply to all users. ... The policy scope is set to Tenant.",
@@ -373,9 +543,9 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[2].note",
-      "type": "behaviour",
+      "n": 48,
+      "where": "controls[2].note; Risks and limits: Scope and priority; What to check",
+      "type": "applicability",
       "claim": "Microsoft instructs administrators to set the brand manager policy configuration to priority 0.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
@@ -384,10 +554,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risks and limits: Scope and priority",
+      "n": 49,
+      "where": "controls[2].governs; Risks and limits: Scope and priority",
       "type": "behaviour",
-      "claim": "Priority determines which conflicting Cloud Policy setting applies to a user in multiple groups.",
+      "claim": "Priority determines which Cloud Policy setting applies when a user's groups have conflicting settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "If the user is a member of multiple Microsoft Entra groups with conflicting policy settings, priority is used to determine which policy setting is applied.",
@@ -395,7 +565,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 50,
       "where": "Risks and limits: Delay",
       "type": "behaviour",
       "claim": "Brand kit policy changes can take up to 24 hours to take effect.",
@@ -406,10 +576,21 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 51,
       "where": "Risks and limits: Ownership is not membership",
-      "type": "applicability",
-      "claim": "Group ownership allows group management but does not itself grant official kit publishing or editing rights.",
+      "type": "role",
+      "claim": "Group owners can manage the group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Group owners can manage the group, but ownership alone doesn't grant permission to publish or edit official brand kits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risks and limits: Ownership is not membership",
+      "type": "role",
+      "claim": "Membership, not group ownership alone, grants policy access to publish or edit official kits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "Group membership grants policy access. Group owners can manage the group, but ownership alone doesn't grant permission to publish or edit official brand kits.",
@@ -417,10 +598,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 53,
       "where": "Risks and limits: Shared kits",
-      "type": "applicability",
-      "claim": "A shared kit's edit permission does not let a user outside the permitted group do more than view the kit.",
+      "type": "behaviour",
+      "claim": "A user outside the permitted group can only view a shared kit even if given edit rights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "If a user who isn't in the permitted group receives a shared brand kit with edit rights, the user can only view the kit.",
@@ -428,10 +609,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 54,
       "where": "Risks and limits: Asset library reach",
       "type": "applicability",
-      "claim": "The assets site requires Everyone except external users as visitors.",
+      "claim": "The organisation assets site's visitors must include Everyone except external users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
       "quote": "Adding \"Everyone except external users\" as visitors is required.",
@@ -439,7 +620,7 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 55,
       "where": "Risks and limits: Asset library reach",
       "type": "behaviour",
       "claim": "An organisation can specify up to 30 organisation assets libraries.",
@@ -450,10 +631,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 56,
       "where": "Risks and limits: Asset library reach",
       "type": "behaviour",
-      "claim": "All organisation assets libraries must be on the same site.",
+      "claim": "All organisation assets libraries must be on one site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
       "quote": "All of these libraries (regardless of type) must be on the same site.",
@@ -461,10 +642,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[3].note",
+      "n": 57,
+      "where": "controls[3].note; Risks and limits: Asset library reach",
       "type": "applicability",
-      "claim": "The documented organisation-library image search supports only image document libraries.",
+      "claim": "The documented image-library search workflow supports only image document libraries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
       "quote": "OrgAssetType must be ImageDocumentLibrary. For now, search functionality only supports ImageDocumentLibrary.",
@@ -472,10 +653,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risks and limits: Clouds; Open questions",
+      "n": 58,
+      "where": "Risks and limits: Clouds",
       "type": "availability",
-      "claim": "The organisation assets library page excludes Office 365 operated by 21Vianet and Microsoft 365 US Government plans.",
+      "claim": "The organisation assets library page excludes Office 365 operated by 21Vianet.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
       "quote": "This feature is not available for Office 365 operated by 21Vianet (China) or Microsoft 365 US Government plans.",
@@ -483,10 +664,21 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 59,
+      "where": "Risks and limits: Clouds; Open questions",
+      "type": "availability",
+      "claim": "The organisation assets library page excludes Microsoft 365 US Government plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
+      "quote": "This feature is not available for Office 365 operated by 21Vianet (China) or Microsoft 365 US Government plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
       "where": "Risks and limits: Search quality",
       "type": "behaviour",
-      "claim": "Microsoft recommends at least 1,000 brand-approved images with robust metadata for good retrieval.",
+      "claim": "Microsoft advises at least 1,000 brand-approved images for better Copilot retrieval.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/enable-enterprise-brand-images-powerpoint-copilot",
       "quote": "Ensure your Brand Kit image asset library contains at least 1,000 brand-approved images with robust metadata (name, description, and tags) to improve Copilot's ability to retrieve relevant visuals.",
@@ -494,10 +686,21 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 61,
       "where": "Risks and limits: Search quality",
       "type": "behaviour",
-      "claim": "Images over 10 MB result in search latency and slow downloads.",
+      "claim": "Microsoft advises good image metadata to improve retrieval.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/enable-enterprise-brand-images-powerpoint-copilot",
+      "quote": "Ensure your Brand Kit image asset library contains at least 1,000 brand-approved images with robust metadata (name, description, and tags) to improve Copilot's ability to retrieve relevant visuals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Risks and limits: Search quality",
+      "type": "behaviour",
+      "claim": "Images larger than 10 MB slow search and downloads.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
       "quote": "Images over 10 MB result in search latency and slow downloads, host application limits may also apply.",
@@ -505,54 +708,32 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[0].ui",
+      "n": 63,
+      "where": "controls[0].ui; Governance controls table; What to check",
       "type": "admin-path",
-      "claim": "The brand manager control is reached in Microsoft 365 Apps admin center through Customization > Policy Management > policy > Policies > Elevated role for Brand Managers.",
+      "claim": "The brand manager setting is at Microsoft 365 Apps admin center > Customization > Policy Management > policy > Policies > Elevated role for Brand Managers > Enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "In the left navigation, select Customization > Policy Management. ... Select the Policies tab. ... select Elevated role for Brand Managers. ... Set the policy to Enabled.",
-      "severity": "minor",
-      "fix": "Extend the path to 'Customization > Policy Management > policy > Policies > Elevated role for Brand Managers > Enabled'. The existing route reaches the correct setting; its note already supplies Security group email address. Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets."
-    },
-    {
-      "n": 45,
-      "where": "controls[0].api",
-      "type": "absence",
-      "claim": "Microsoft does not document automation for configuring the official brand manager policy.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Cloud Policy API Microsoft Graph create update policy configuration Elevated role Brand Managers Restrict brand kit creation PowerShell priority; \"Cloud Policy\" \"Graph\" \"PowerShell\" configure settings brand. Read governance and Cloud Policy overview; no matching operation.",
+      "quote": "select Customization > Policy Management. ... Select an existing tenant-level policy ... Select the Policies tab. ... select Elevated role for Brand Managers. ... Set the policy to Enabled.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[1].ui",
+      "n": 64,
+      "where": "controls[1].ui; Governance controls table; What to check",
       "type": "admin-path",
-      "claim": "The creation control is reached through Customization > Policy Management > policy > Start with the basics > Choose the scope > Configure Settings > Restrict brand kit creation.",
+      "claim": "Creation restrictions are at Microsoft 365 Apps admin center > Customization > Policy Management > policy > Start with the basics > Choose the scope > Configure Settings > Restrict brand kit creation > Configuration setting > Enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "On the Start with the basics page, select Next. ... On the Choose the scope page ... On the Configure Settings page ... Select Restrict brand kit creation.",
-      "severity": "minor",
-      "fix": "Extend the path to 'Customization > Policy Management > policy > Start with the basics > Choose the scope > Configure Settings > Restrict brand kit creation > Configuration setting > Enabled'. The existing route reaches the correct pane. Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets."
-    },
-    {
-      "n": 47,
-      "where": "controls[1].api",
-      "type": "absence",
-      "claim": "Microsoft does not document automation for configuring Restrict brand kit creation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Cloud Policy API Microsoft Graph create update policy configuration Elevated role Brand Managers Restrict brand kit creation PowerShell priority; \"Cloud Policy\" \"Graph\" \"PowerShell\" configure settings brand. Read governance and Cloud Policy overview; no matching operation.",
+      "quote": "select Customization > Policy Management. ... Select an existing tenant-level policy ... Start with the basics ... Choose the scope ... Configure Settings ... Select Restrict brand kit creation. ... set Configuration setting to Enabled.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[2].ui",
+      "n": 65,
+      "where": "controls[2].ui; Governance controls table; What to check",
       "type": "admin-path",
-      "claim": "Policy priority is changed in Microsoft 365 Apps admin center through Customization > Policy Management > policy > Reorder priority.",
+      "claim": "Policy priority is changed at Microsoft 365 Apps admin center > Customization > Policy Management > policy > Reorder priority.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "On the Policy Management page, verify that the policy scope is Tenant. ... Select the policy, and then select Reorder priority.",
@@ -560,21 +741,10 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[2].api",
-      "type": "absence",
-      "claim": "Microsoft does not document automation for changing Cloud Policy configuration priority.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Cloud Policy\" \"API\" \"priority\"; Cloud Policy API Microsoft Graph create update policy configuration Elevated role Brand Managers Restrict brand kit creation PowerShell priority. Read overview-cloud-policy and Cloud Policy audit-schema search excerpts; no write operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[3].api",
+      "n": 66,
+      "where": "controls[3].api; controls[3].scope; Governance controls table",
       "type": "command",
-      "claim": "Add-SPOOrgAssetsLibrary -LibraryUrl <URL> -OrgAssetType ImageDocumentLibrary designates the organisation image library supplying brand assets.",
+      "claim": "Add-SPOOrgAssetsLibrary -LibraryUrl <URL> -OrgAssetType ImageDocumentLibrary designates the tenant's organisation image library.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
       "quote": "Run the following command to designate a document library as an organization image library and enable Brand Images in PowerPoint. ... Add-SPOOrgAssetsLibrary -LibraryUrl <URL> [-ThumbnailUrl <URL>] [-OrgAssetType ImageDocumentLibrary] [-CdnType <Public or Private>]",
@@ -582,54 +752,109 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[3].ui",
+      "n": 67,
+      "where": "controls[0].api; Governance controls table; Open questions",
       "type": "absence",
-      "claim": "Microsoft does not document an admin UI for designating the organisation image library.",
+      "claim": "Microsoft has not documented an automation equivalent for Elevated role for Brand Managers.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint organization assets library designate admin UI Copilot image library PowerShell. Read organization-assets-library, connect-organizational-asset-libraries-to-copilot and Add-SPOOrgAssetsLibrary; designation is documented through PowerShell, not an admin UI.",
+      "quote": "Searched: Cloud Policy service API PowerShell policy configuration priority Elevated role for Brand Managers Restrict brand kit creation; Microsoft Graph Office cloud policy service officeConfiguration policy settings create update API. Read governance and Cloud Policy overview; none found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[4]",
+      "n": 68,
+      "where": "controls[1].api; Governance controls table; Open questions",
       "type": "absence",
-      "claim": "Microsoft does not document a separate tenant switch that turns brand kits on or off through an admin UI or API.",
+      "claim": "Microsoft has not documented an automation equivalent for Restrict brand kit creation.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: brand kits turn off disable tenant admin setting Microsoft Copilot; \"Cloud Policy\" \"Graph\" \"PowerShell\" configure settings brand. Read configure-copilot-admin-center, brand kit governance and Cloud Policy overview; no separate brand-kit on/off switch.",
+      "quote": "Searched: Cloud Policy service API PowerShell policy configuration priority Elevated role for Brand Managers Restrict brand kit creation; Microsoft Graph Office cloud policy service officeConfiguration policy settings create update API. Read governance and Cloud Policy overview; none found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[0].note",
-      "type": "behaviour",
-      "claim": "Administrators enable the brand manager setting and enter the group email in Security group email address.",
+      "n": 69,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not documented automation to reorder Cloud Policy configuration priority.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Cloud Policy\" \"API\" \"priority\"; Cloud Policy service PowerShell automate configuration brand kits priority. Read Cloud Policy overview and Management Activity API Cloud Policy schema excerpt; the latter describes audit records, not an operation to set priority.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not documented an admin UI to designate the organisation image library.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: organization assets library select image library admin UI SharePoint Add-SPOOrgAssetsLibrary. Read Create an organization assets library, Connect organizational asset libraries, and Add-SPOOrgAssetsLibrary; designation is documented through PowerShell, not an admin UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[4]; Governance controls table",
+      "type": "absence",
+      "claim": "A separate tenant-wide brand kit on/off switch is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: brand kits tenant disable enable switch Create Copilot Cloud Policy. Read Configure Microsoft Copilot settings and Configure brand kit governance; the former says built-in Create features aren't configured individually and directs admins to Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[0].note; Governance controls table; What to check",
+      "type": "applicability",
+      "claim": "The documented brand manager configuration enables Elevated role for Brand Managers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Set the policy to Enabled. ... In Security group email address, enter the email address of the brand manager security group.",
+      "quote": "Search for Brand Manager, and then select Elevated role for Brand Managers. ... Set the policy to Enabled.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[1].note",
-      "type": "behaviour",
-      "claim": "Administrators set Configuration setting to Enabled and enter the creation group in Security group email address.",
+      "n": 73,
+      "where": "controls[0].note; Governance controls table; What to check",
+      "type": "applicability",
+      "claim": "The brand manager group's email address is entered in Security group email address.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "set Configuration setting to Enabled. ... enter the email address of the security group whose members can create brand kits in Security group email address.",
+      "quote": "In Security group email address, enter the email address of the brand manager security group.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[1].note",
+      "n": 74,
+      "where": "controls[1].note; Governance controls table; What to check",
+      "type": "applicability",
+      "claim": "The documented creation restriction sets Configuration setting to Enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "In the Restrict brand kit creation pane, set Configuration setting to Enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[1].note; Governance controls table; What to check",
+      "type": "applicability",
+      "claim": "The creation group's email address is entered in Security group email address.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Under Additional setting, enter the email address of the security group whose members can create brand kits in Security group email address.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[1].note; Governance controls table",
       "type": "behaviour",
-      "claim": "Users outside the configured creation group do not see an option to create a kit.",
+      "claim": "Users outside the configured creation group do not see the create-kit option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
       "quote": "Users outside this group don't see the option to create a brand kit.",
@@ -637,43 +862,43 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 77,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Office Apps Administrator is a supported and recommended Cloud Policy management role.",
+      "claim": "Office Apps Administrator is a supported and recommended role for managing Cloud Policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Office Apps Administrator (Recommended) | This role can manage Office apps cloud services, including policy and settings management",
+      "quote": "You can use the following built-in Microsoft Entra roles for accessing and managing the feature: ... Office Apps Administrator (Recommended)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
+      "n": 78,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Security Administrator is a supported role for accessing and managing Cloud Policy.",
+      "claim": "Security Administrator is a supported role for managing Cloud Policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "You can use the following built-in Microsoft Entra roles for accessing and managing the feature: ... Security Administrator",
+      "quote": "Security Administrator | This role can read security information and reports and manage configuration in Microsoft Entra ID and Office 365.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
+      "n": 79,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Global Administrator is a supported role for accessing and managing Cloud Policy.",
+      "claim": "Global Administrator is a supported role for managing Cloud Policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "You can use the following built-in Microsoft Entra roles for accessing and managing the feature: ... Global Administrator",
+      "quote": "Global Administrator | This role can manage all aspects of Microsoft Entra ID and Microsoft services that use Microsoft Entra identities.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 80,
       "where": "controls[3].note; Governance controls: Roles",
       "type": "role",
-      "claim": "Designating the assets library through SharePoint Online Management Shell requires SharePoint Administrator or higher.",
+      "claim": "Designating the organisation assets library through SharePoint Online Management Shell requires SharePoint Administrator or higher.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
       "quote": "Connect to SharePoint as a SharePoint Administrator or higher in Microsoft 365.",
@@ -681,18 +906,18 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 81,
       "where": "Governance controls: Groups",
       "type": "admin-path",
-      "claim": "Mail-enabled security groups can be created in Microsoft 365 admin center through Teams and groups > Active teams and groups > Security groups > Add a mail-enabled security group.",
+      "claim": "Mail-enabled security groups are created at Microsoft 365 admin center > Teams and groups > Active teams and groups > Security groups > Add a mail-enabled security group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Go to Teams and groups > Active teams and groups, and then select Security groups. ... Select Add a mail-enabled security group",
+      "quote": "Sign in to the Microsoft 365 admin center ... Go to Teams and groups > Active teams and groups, and then select Security groups. ... Select Add a mail-enabled security group, and enter a name and optional description.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
+      "n": 82,
       "where": "Governance controls: Groups",
       "type": "applicability",
       "claim": "Cloud Policy applies only to user objects.",
@@ -703,7 +928,7 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 83,
       "where": "Governance controls: Groups",
       "type": "behaviour",
       "claim": "Cloud Policy supports nested groups up to three levels deep.",
@@ -714,10 +939,10 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[4].note; Governance controls: Copilot settings",
-      "type": "behaviour",
-      "claim": "The Copilot settings page says built-in Create features are not configured individually and directs administrators to brand kit Cloud Policy.",
+      "n": 84,
+      "where": "controls[4].note; Governance controls: Copilot settings; What it is: Two independent policies",
+      "type": "applicability",
+      "claim": "The Copilot settings page directs brand kit configuration to Cloud Policy rather than individual built-in Create feature settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
       "quote": "Built-in Create features aren't configured individually. To make organization brand kits available in Create, set up the applicable Cloud Policy.",
@@ -725,10 +950,10 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 85,
       "where": "Governance controls: Copilot settings",
       "type": "command",
-      "claim": "Add-SPOOrgAssetsLibrary documents -CopilotSearchable to specify availability of the library in Microsoft 365 Copilot Search.",
+      "claim": "Add-SPOOrgAssetsLibrary has a -CopilotSearchable parameter specifying availability to Microsoft 365 Copilot Search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/sharepoint-online/add-spoorgassetslibrary",
       "quote": "-CopilotSearchable ... Specifies whether the library is made available to Microsoft 365 Copilot Search.",
@@ -736,10 +961,21 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 86,
       "where": "Governance controls: Monitoring",
       "type": "behaviour",
-      "claim": "With auditing enabled, Purview tracks creation of Cloud Policy configurations.",
+      "claim": "When auditing is enabled, Purview Audit tracks creation of Cloud Policy configurations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Cloud Policy service supports the Microsoft Purview auditing solutions. When auditing is enabled, events such as the creation, deletion, modification of policy configurations ... are tracked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Governance controls: Monitoring",
+      "type": "behaviour",
+      "claim": "When auditing is enabled, Purview Audit tracks deletion of Cloud Policy configurations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "When auditing is enabled, events such as the creation, deletion, modification of policy configurations, changes to configured policy settings, and adjustments to priority order are tracked.",
@@ -747,10 +983,10 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 88,
       "where": "Governance controls: Monitoring",
       "type": "behaviour",
-      "claim": "With auditing enabled, Purview tracks deletion of Cloud Policy configurations.",
+      "claim": "When auditing is enabled, Purview Audit tracks modification of Cloud Policy configurations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "When auditing is enabled, events such as the creation, deletion, modification of policy configurations, changes to configured policy settings, and adjustments to priority order are tracked.",
@@ -758,10 +994,10 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 89,
       "where": "Governance controls: Monitoring",
       "type": "behaviour",
-      "claim": "With auditing enabled, Purview tracks modification of Cloud Policy configurations.",
+      "claim": "When auditing is enabled, Purview Audit tracks configured Cloud Policy setting changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "When auditing is enabled, events such as the creation, deletion, modification of policy configurations, changes to configured policy settings, and adjustments to priority order are tracked.",
@@ -769,10 +1005,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 90,
       "where": "Governance controls: Monitoring",
       "type": "behaviour",
-      "claim": "With auditing enabled, Purview tracks changes to configured Cloud Policy settings.",
+      "claim": "When auditing is enabled, Purview Audit tracks Cloud Policy priority changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "When auditing is enabled, events such as the creation, deletion, modification of policy configurations, changes to configured policy settings, and adjustments to priority order are tracked.",
@@ -780,54 +1016,21 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Governance controls: Monitoring",
-      "type": "behaviour",
-      "claim": "With auditing enabled, Purview tracks Cloud Policy priority changes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "When auditing is enabled, events such as the creation, deletion, modification of policy configurations, changes to configured policy settings, and adjustments to priority order are tracked.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
+      "n": 91,
       "where": "Governance controls: Monitoring; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn does not document an audit event for creating or publishing a brand kit itself as of November 2026.",
+      "claim": "No Microsoft Learn audit event for creating or publishing a brand kit itself was found as of November 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"brand kit\" \"audit\"; site:learn.microsoft.com/purview/audit-log-activities \"brand\" \"kit\"; \"brand kits\" \"audit\" \"publishing\" Microsoft Purview. Read audit activity and Copilot auditing excerpts, Cloud Policy overview and brand kit governance; no kit lifecycle event.",
+      "quote": "Searched: brand kit creation publishing audit event Purview Microsoft 365 Copilot; \"brand kit\" \"audit\" \"publish\"; site:learn.microsoft.com/purview \"brand\" \"kit\". Read governance and Cloud Policy overview; searched audit-copilot for brand kit. No kit creation or publication event found.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 71,
-      "where": "What to check: review assets-site ownership and upload rights",
-      "type": "consistency",
-      "claim": "Every control named for review in What to check has a controls-table row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "What to check: 'Review who owns and who can upload to the site holding the organisation assets library'. The table covers library designation, not site ownership or upload permissions.",
-      "severity": "minor",
-      "fix": "Remove the What to check bullet 'Review who owns and who can upload to the site holding the organisation assets library, since its contents feed official kits.' This checklist control has no row; do not add a new row in this correction."
-    },
-    {
-      "n": 72,
-      "where": "What to check: Search Purview Audit",
-      "type": "consistency",
-      "claim": "The audit-search control named in What to check is represented in the controls table.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "What to check: 'Search Purview Audit for Cloud Policy changes to the brand kit settings.' None of the five controls-table rows covers audit search.",
-      "severity": "minor",
-      "fix": "Remove the What to check bullet 'Search Purview Audit for Cloud Policy changes to the brand kit settings.' Keep the supported Monitoring paragraph; do not add an unverified audit-search row."
     }
   ],
   "precheck": {
-    "at": "2026-11-30T03:44:09.131Z",
+    "at": "2026-11-30T05:19:58.180Z",
     "summary": {
-      "links": 8,
+      "links": 9,
       "unreachable": 0,
       "uiPaths": 3,
       "uiPathsWithMissingWords": 0,
@@ -875,6 +1078,11 @@
         "url": "https://learn.microsoft.com/sharepoint/enable-enterprise-brand-images-powerpoint-copilot",
         "ok": true,
         "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/topic/create-and-manage-official-brand-kits-in-microsoft-365-copilot-app-6bc8a5a7-5697-466b-9e1f-302a38d44afc",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -888,7 +1096,8 @@
           "Customization",
           "Policy Management",
           "Policies",
-          "Elevated role for Brand Managers"
+          "Elevated role for Brand Managers",
+          "Enabled"
         ],
         "missing": []
       },
@@ -904,7 +1113,9 @@
           "Start with the basics",
           "Choose the scope",
           "Configure Settings",
-          "Restrict brand kit creation"
+          "Restrict brand kit creation",
+          "Configuration setting",
+          "Enabled"
         ],
         "missing": []
       },
@@ -933,5 +1144,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-11-30",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

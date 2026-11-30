@@ -56,7 +56,7 @@ controls:
     scope: "other"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Insider Risk Management > Policies > Create policy > Policy template > category > template > Users and groups > Include specific users and groups"
+      path: "Insider Risk Management > Policies > Create policy > Policy template > category > template > Name and description > Users and groups > Include specific users and groups"
       docs: "https://learn.microsoft.com/purview/insider-risk-management-configure"
     api: null
     note: "Add or edit adaptive scopes appears under this option. Admin units, where they exist, add an Admin units page first. Requires a role group with Configure policies and settings."
@@ -64,21 +64,21 @@ controls:
     scope: "other"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Insider Risk Management > Policies > Create policy > Policy template > category > template > Exclude users and groups (optional) (preview) > Add groups to exclude"
+      path: "Insider Risk Management > Policies > Create policy > Policy template > category > template > Name and description > Users and groups > Include all users and groups > Exclude users and groups (optional) (preview) > Add groups to exclude"
       docs: "https://learn.microsoft.com/purview/insider-risk-management-configure"
     api: null
-    note: "Marked preview on the Learn page. Add users to exclude sits on the same page. In admin-unit-scoped policies, only users or groups within the admin unit scope can be excluded."
+    note: "Marked preview. Excludes groups from an all-users policy; Include specific users and groups is the alternative. Add users to exclude is on the same page. Admin units, where they exist, add an Admin units page before Users and groups."
   - governs: "Which users an adaptive scope contains"
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Settings > Roles and scopes > Adaptive scopes > + Create scope"
+      path: "Settings > Roles and scopes > Adaptive scopes > + Create scope > Users > Add attribute"
       docs: "https://learn.microsoft.com/purview/purview-adaptive-scopes"
     api:
       kind: "powershell"
       call: "New-AdaptiveScope -Name <String> -LocationType User -RawQuery <String>"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-adaptivescope"
-    note: "Security & Compliance PowerShell. Needs a role group with the Scope Manager role. Membership can take up to five days to populate."
+    note: "Security & Compliance PowerShell. Needs a role group with the Scope Manager role. First assign an administrative unit or keep Full directory. Membership can take up to five days to populate."
   - governs: "Who can configure Insider Risk Management policies and settings"
     scope: "tenant"
     ui:
@@ -103,19 +103,23 @@ changes:
     note: "Corrected: pay-as-you-go cost now cites the documented processing-unit billing rule; removed unsupported 'no new data' and 'no automated action' statements and the policy-health checklist step; narrowed the impact rationale."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 59 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-30"
+    note: "Corrected the exclusion control path to pass through Name and description and Users and groups; completed the inclusion and adaptive scope paths and the Scope details route."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-30"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 58
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "0f9f979ed534ab11871d272929d0799c"
+  contradicted: 0
+  attempts: 0
+  hash: "9c3c6e4e90dab639052f967cd292993f"
 ---
 
 ## What's changing
@@ -168,7 +172,7 @@ No meter or separate price for policy scoping is published. The same page notes 
 ### Before rollout
 - List each Insider Risk Management policy and record whether it uses **Include all users and groups** or specific users and groups, so scope changes can be compared later.
 - Agree with the security team which groups, if any, may be excluded from each policy, and who approves an exclusion.
-- Create any adaptive scopes needed under **Settings > Roles and scopes > Adaptive scopes** at least five days before adding them to a policy, and check their members in **Scope details**.
+- Create any adaptive scopes needed under **Settings > Roles and scopes > Adaptive scopes** at least five days before adding them to a policy, and check their members at **Settings > Roles and scopes > Adaptive scopes > scope > Details > Scope details**.
 - Confirm that users brought into scope by new groups or adaptive scopes hold an eligible Insider Risk Management licence.
 
 ### At rollout
@@ -187,9 +191,9 @@ No meter or separate price for policy scoping is published. The same page notes 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users, groups and adaptive scopes an Insider Risk Management policy includes</strong><br><small class="controls__note">Add or edit adaptive scopes appears under this option. Admin units, where they exist, add an Admin units page first. Requires a role group with Configure policies and settings.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Policies › Create policy › Policy template › category › template › Users and groups › Include specific users and groups <a href="https://learn.microsoft.com/purview/insider-risk-management-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users and groups an Insider Risk Management policy excludes</strong><br><small class="controls__note">Marked preview on the Learn page. Add users to exclude sits on the same page. In admin-unit-scoped policies, only users or groups within the admin unit scope can be excluded.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Policies › Create policy › Policy template › category › template › Exclude users and groups (optional) (preview) › Add groups to exclude <a href="https://learn.microsoft.com/purview/insider-risk-management-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users an adaptive scope contains</strong><br><small>Tenant</small><br><small class="controls__note">Security &amp; Compliance PowerShell. Needs a role group with the Scope Manager role. Membership can take up to five days to populate.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and scopes › Adaptive scopes › + Create scope <a href="https://learn.microsoft.com/purview/purview-adaptive-scopes" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-AdaptiveScope -Name &lt;String&gt; -LocationType User -RawQuery &lt;String&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-adaptivescope" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users, groups and adaptive scopes an Insider Risk Management policy includes</strong><br><small class="controls__note">Add or edit adaptive scopes appears under this option. Admin units, where they exist, add an Admin units page first. Requires a role group with Configure policies and settings.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Policies › Create policy › Policy template › category › template › Name and description › Users and groups › Include specific users and groups <a href="https://learn.microsoft.com/purview/insider-risk-management-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users and groups an Insider Risk Management policy excludes</strong><br><small class="controls__note">Marked preview. Excludes groups from an all-users policy; Include specific users and groups is the alternative. Add users to exclude is on the same page. Admin units, where they exist, add an Admin units page before Users and groups.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Policies › Create policy › Policy template › category › template › Name and description › Users and groups › Include all users and groups › Exclude users and groups (optional) (preview) › Add groups to exclude <a href="https://learn.microsoft.com/purview/insider-risk-management-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users an adaptive scope contains</strong><br><small>Tenant</small><br><small class="controls__note">Security &amp; Compliance PowerShell. Needs a role group with the Scope Manager role. First assign an administrative unit or keep Full directory. Membership can take up to five days to populate.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and scopes › Adaptive scopes › + Create scope › Users › Add attribute <a href="https://learn.microsoft.com/purview/purview-adaptive-scopes" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-AdaptiveScope -Name &lt;String&gt; -LocationType User -RawQuery &lt;String&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-adaptivescope" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who can configure Insider Risk Management policies and settings</strong><br><small>Tenant</small><br><small class="controls__note">The Insider Risk Management Admins role group also has Configure policies and settings.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and groups › Roles groups › Insider Risk Management › Edit › Choose users <a href="https://learn.microsoft.com/purview/insider-risk-management-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;Insider Risk Management&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -206,14 +210,4 @@ Policy scope is set in the policy workflow. To change an existing policy, the [C
 risk: Low. The new scoping options apply only when an administrator chooses them in the policy workflow; the main exposure is an exclusion that leaves users' activity unscored.
 cost: Low. Insider Risk Management is included in Microsoft 365 E5/A5/G5 and the Purview suites listed in the service description; the cost here is admin time to redesign policy scope and keep licences aligned with who is monitored.
 impact: Low. The new options are configured in the administrator policy workflow.
--->
-
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: The exclusion route goes directly from the selected policy template to Exclude users and groups (optional) (preview) > Add groups to exclude. | Found: 8. On the Users and groups page, select one of the following options: ... Include all users and groups. ... Include specific users and groups. ... 9. Use the Exclude users and groups (optional) (preview) page if you want to exclude certain users or groups from the policy scope. | Fix: Replace controls[1].ui.path and its rendered table path with 'Insider Risk Management > Policies > Create policy > Policy template > category > template > Name and description > Users and groups > Include all users and groups > Exclude users and groups (optional) (preview) > Add groups to exclude'. Add to the note: 'This route excludes groups from an all-users policy; Include specific users and groups is the alternative inclusion choice. Where admin units exist, the Admin units page appears before Users and groups.' Source: https://learn.microsoft.com/purview/insider-risk-management-configure. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The inclusion control is reached through Insider Risk Management > Policies > Create policy > Policy template > category > template > Users and groups > Include specific users and groups. | Found: On the Name and description page, complete the following fields: ... On the Users and groups page, select one of the following options: ... Include specific users and groups. Select this option to define which users or groups are included in the policy. | Fix: Add the intervening wizard heading in front matter and the rendered table: 'Insider Risk Management > Policies > Create policy > Policy template > category > template > Name and description > Users and groups > Include specific users and groups'. Retain the note about the conditional Admin units page. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
-- [supported, minor] controls[2].ui; Scope; Governance guidance / admin-path: Adaptive user scopes are configured through Microsoft Purview portal > Settings > Roles and scopes > Adaptive scopes > + Create scope. | Found: Sign in to the Microsoft Purview portal > Settings > Roles and scopes > Adaptive scopes. ... On the Adaptive scopes page, select + Create scope. ... Select the type of scope, and then select the attributes or properties you want to use to build the dynamic membership. | Fix: The route correctly enters the wizard but stops before choosing a user scope and its membership attributes. Extend controls[2].ui.path and the rendered route to 'Settings > Roles and scopes > Adaptive scopes > + Create scope > Users > Add attribute'. Add to the note: 'First assign an administrative unit in the wizard; if your account has assigned administrative units, you must select one. Otherwise, keep Full directory when not restricting membership. Select Users, choose the attributes and enter their values.' Source: https://learn.microsoft.com/purview/purview-adaptive-scopes. | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
-- [supported, minor] Governance guidance: Before rollout / admin-path: Adaptive scope members can be checked in Scope details after navigating to Settings > Roles and scopes > Adaptive scopes. | Found: Select Settings > Roles and scopes > Adaptive scopes. ... Select an existing adaptive scope from the list. ... From the Details flyout pane, select Scope details. ... A list of scope members is shown. | Fix: Replace 'check their members in Scope details' with 'check their members at Settings > Roles and scopes > Adaptive scopes > scope > Details > Scope details'. Source: https://learn.microsoft.com/purview/purview-adaptive-scopes. | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
 -->

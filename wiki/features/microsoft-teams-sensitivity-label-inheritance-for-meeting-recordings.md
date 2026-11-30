@@ -81,19 +81,23 @@ changes:
     note: "Corrected the label policy propagation time to 24 hours, or 24 to 48 hours for group or replication changes; removed two checklist items that named controls not in the table."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 54 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-30"
+    note: "Corrected the default-state wording: Microsoft has not stated whether the setting is selected on arrival, so check both settings rather than assuming recordings stay unlabelled."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 53
-  unconfirmed: 1
+  claims: 65
+  confirmed: 65
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "a1d94f62b5f1c647d72fffb6fe4d8c5d"
+  attempts: 0
+  hash: "45a2150a30a341d5e1e9bdb81e537721"
 ---
 
 ## What's changing
@@ -110,7 +114,7 @@ The roadmap record lists this item as Launched, release phase General Availabili
 
 Recordings and transcripts often hold more than the invite or the chat. Inheritance closes that gap for organisations that already label Teams meetings, and it does so at save time, so the label a meeting had when the recording was saved is the one the file keeps.
 
-Microsoft has not stated whether the setting is selected on arrival, and no source says existing behaviour changes, so plan on recordings staying unlabelled until an administrator selects the option in a label policy and enables MP4 support. The visible side effect, once it is on, is download: a recording whose label applies encryption can be played but not downloaded, which changes how people pass recordings on.
+Microsoft has not stated whether the setting is selected on arrival. Check the label policy option and the tenant's MP4 support setting before assuming whether recordings will inherit a label. The visible side effect, once it is on, is download: a recording whose label applies encryption can be played but not downloaded, which changes how people pass recordings on.
 
 ## Risk assessment
 
@@ -188,10 +192,8 @@ cost: Low. No meter is documented; the cost is admin time. Labels for Teams onli
 impact: Medium. Noticed by organisers and attendees of labelled meetings that are recorded: recordings with an encrypting label play in the browser but cannot be downloaded.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters: second paragraph / default: Recordings should be expected to stay unlabelled until an administrator selects the policy option and enables MP4 support. | Found: Searched: 'Apply meeting label to artifacts' default enabled selected. Read the roadmap, sensitivity-labels-meetings and create-sensitivity-labels. Conditional requirements are documented, but no source states that the option and MP4 support start unconfigured in the reader's tenant. | Fix: Replace the first sentence of this paragraph with: 'Microsoft has not stated whether the setting is selected on arrival. Check the label policy option and the tenant's MP4 support setting before assuming whether recordings will inherit a label.' Keep defaultState as unknown.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: The Purview route is Solutions > Information Protection > Publishing policies > Publish label > Apply meeting label to artifacts. | Found: Solutions > Information Protection > Publishing policies. ... select Publish label to start the Create policy configuration. ... On the Choose sensitivity labels to publish page, select the Choose sensitivity labels to publish link. | Fix: Clarify the route for the existing policies discussed in the prose as 'Solutions > Information Protection > Publishing policies > policy > Edit Policy > Apply meeting label to artifacts'. The publishing-policy navigation and Edit Policy button are documented at https://learn.microsoft.com/purview/create-sensitivity-labels#publish-sensitivity-labels-by-creating-a-label-policy; the final setting is documented at the existing docs URL. Both pages are already cited. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [supported, minor] controls[0].ui / admin-path: The Microsoft Purview portal route is Solutions > Information Protection > Publishing policies > Publish label > Apply meeting label to artifacts. | Found: Solutions > Information Protection > Publishing policies. ... select Publish label to start the Create policy configuration. ... To edit an existing label policy, select it, and then select the Edit Policy button from the flyout pane | Fix: For the existing-policy configuration described in the checklist, replace the path with 'Solutions > Information Protection > Publishing policies > policy > Edit Policy > Apply meeting label to artifacts'. Keep the meeting-label documentation link for the setting; the already cited https://learn.microsoft.com/purview/create-sensitivity-labels supplies the route into the policy. Publish label instead creates a new policy and requires choosing the labels and publication targets in the wizard. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
 -->

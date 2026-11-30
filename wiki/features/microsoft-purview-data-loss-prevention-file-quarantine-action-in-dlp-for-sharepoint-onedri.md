@@ -83,15 +83,17 @@ changes:
     note: "Corrected after the independent check: the tombstone is no longer called the only guidance for owners, row 1's admin path now follows the wizard in full, and its PowerShell call is withdrawn because the reference does not describe the parameter."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 85
+  claims: 93
+  confirmed: 91
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -207,10 +209,10 @@ cost: Low. The Learn page says the feature is only available for E5 licenses and
 impact: Low. Admins configure it, and nobody else is affected until a policy is on; then the owners of matched files find a .txt tombstone file where their file was.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table row 1 / admin-path: The printed Purview policy wizard path reaches Create rule, with the quarantine action supplied in the note. | Found: Select + Create rule. Name the rule and provide a description. Under Actions, select Add an action > Restrict access or encrypt the content in Microsoft 365 locations. Select Block everyone and move file to quarantine location. | Fix: Extend controls[0].ui.path to 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Define policy settings > Create or customize advanced DLP rules > Create rule > Actions > Add an action > Restrict access or encrypt the content in Microsoft 365 locations > Block everyone and move file to quarantine location', as documented at https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-quarantine. Its current endpoint is the correct rule page but not the action itself. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-quarantine
-- [contradicted, minor] Governance guidance: At rollout, After rollout; Governance controls table / consistency: The checklist names simulation mode, Activity explorer, rule-alert configuration and DLP-alert review controls absent from the controls table. | Found: run the policy in simulation mode first; Review simulated matches in Activity explorer; Turn on alerts for the rule; Review quarantine alerts ... Data loss prevention > Alerts. Table rows: quarantine rule action, destination/message, audit search. | Fix: The simulation-mode instruction in At rollout bullet 1, Activity explorer and DLP alerts in bullet 2, rule-alert configuration in bullet 3, and DLP-alert review in After rollout bullet 1 have no corresponding table rows. Remove those checklist instructions to reconcile the checklist with the existing table; do not add unverified rows.
-- [contradicted, minor] Governance controls prose; Governance controls table / consistency: The prose reports a separate tenant-switch control as absent without a both-null control row showing that gap. | Found: The action has no tenant-wide switch of its own in the sources read. The controls table has only the rule action, quarantine destination/message and audit search rows. | Fix: Replace 'The action has no tenant-wide switch of its own in the sources read: it takes effect through a DLP rule, so scoping the policy's locations and conditions is what limits it.' with 'The action takes effect through a DLP rule, so scoping the policy's locations and conditions is what limits it.' This removes the unrepresented control-gap statement without adding a row.
+- [supported, minor] controls[0].ui; Governance controls table row 1 / admin-path: The printed Microsoft Purview policy wizard path reaches Create rule, with the quarantine action given separately in the note. | Found: Select + Create rule. Name the rule and provide a description. / Under Actions, select Add an action > Restrict access or encrypt the content in Microsoft 365 locations. / Select Block everyone and move file to quarantine location. | Fix: Extend controls[0].ui.path to 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Define policy settings > Create or customize advanced DLP rules > Create rule > Actions > Add an action > Restrict access or encrypt the content in Microsoft 365 locations > Block everyone and move file to quarantine location', as documented at https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-quarantine. The printed steps are in the documented order but stop on the rule page. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-quarantine
+- [contradicted, minor] Governance guidance: At rollout, After rollout; Governance controls table / consistency: The checklist directs readers to simulation mode, Activity explorer, rule-alert configuration and DLP-alert review controls without corresponding table rows. | Found: run the policy in simulation mode first; Review simulated matches in Activity explorer; Turn on alerts for the rule; Review quarantine alerts. Table rows: quarantine rule action, quarantine destination/message, audit search. | Fix: Remove 'and run the policy in simulation mode first; Learn says simulation mode is supported for the quarantine action' from At rollout bullet 1, remove At rollout bullets 2 and 3, and remove After rollout bullet 1. These instructions name controls without table rows; do not add unverified rows.
+- [contradicted, minor] Governance controls prose; Governance controls table / consistency: The prose states a separate tenant-switch control is absent, but the table has no both-null row representing that gap. | Found: The action has no tenant-wide switch of its own in the sources read. Table rows: quarantine rule action, quarantine destination/message, audit search. | Fix: Replace 'The action has no tenant-wide switch of its own in the sources read: it takes effect through a DLP rule, so scoping the policy's locations and conditions is what limits it.' with 'The action takes effect through a DLP rule, so scoping the policy's locations and conditions is what limits it.'
 -->

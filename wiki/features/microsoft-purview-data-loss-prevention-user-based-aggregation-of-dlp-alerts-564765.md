@@ -70,15 +70,17 @@ changes:
     note: "Corrected after the independent check: removed the unsupported 'no new data' and 'end users see no change' statements and the claim that the table lists the only documented alert control; added Learn's alert retention periods."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 57
+  claims: 63
+  confirmed: 61
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -181,9 +183,10 @@ cost: Low. Learn lists the licences for single-event alert configuration, which 
 impact: Low. Mainly security and compliance analysts who triage DLP alerts notice it, through different alert counts and groupings.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, analyst permissions / consistency: Every control the checklist asks readers to check appears in the controls table. | Found: Confirm which analysts hold the Manage alerts role and DLP Compliance Management or View-Only DLP Compliance Management, and who holds the Content Explorer Content Viewer role group. The table contains only Whether a DLP rule sends an alert to admins when it matches. | Fix: The Before rollout step checking analyst permissions has no controls-table row. Remove that checklist bullet; retain the verified role requirements in Scope and Risk assessment.
-- [contradicted, minor] Governance guidance: At rollout, tenant aggregation setting / consistency: The tenant-level aggregation control the checklist asks readers to check appears in the controls table. | Found: Ask the DLP administrator whether user based alert aggregation is enabled for the tenant. The table contains only Whether a DLP rule sends an alert to admins when it matches, with a note that it does not enable aggregation. | Fix: The At rollout step checking the tenant-level aggregation setting has no controls-table row. Remove that checklist bullet; retain the existing explanation of the setting and documentation gap in Governance controls.
+- [supported, minor] What's changing: separate government-cloud roadmap item; Scope / record: Microsoft lists the same feature as roadmap item 567010. | Found: "id": 567010, "title": "Microsoft Purview: Data Loss Prevention - User Based Aggregation of DLP Alerts" | Fix: Add a roadmap source titled 'Microsoft 365 Roadmap item 567010' with URL https://www.microsoft.com/microsoft-365/roadmap?id=567010 for the government-cloud item facts; the linked wiki briefing is not their primary source.
+- [contradicted, minor] Governance guidance: Before rollout, analyst permissions / consistency: The analyst-permissions control that the checklist asks readers to check has a corresponding controls-table row. | Found: Confirm which analysts hold the Manage alerts role and DLP Compliance Management or View-Only DLP Compliance Management, and who holds the Content Explorer Content Viewer role group. The only table row is Whether a DLP rule sends an alert to admins when it matches. | Fix: Remove the Before rollout bullet beginning 'Confirm which analysts hold the Manage alerts role'; retain the verified role requirements in Scope and Risk assessment. The checklist step has no corresponding controls-table row.
+- [contradicted, minor] Governance guidance: At rollout, tenant aggregation setting / consistency: The tenant-level aggregation control that the checklist asks readers to check has a corresponding controls-table row. | Found: Ask the DLP administrator whether user based alert aggregation is enabled for the tenant. The only table row is Whether a DLP rule sends an alert to admins when it matches, whose note says it does not enable aggregation. | Fix: Remove the At rollout bullet beginning 'Ask the DLP administrator whether user based alert aggregation is enabled for the tenant'; retain the existing explanation of the tenant setting and documentation gap in Governance controls. The checklist step has no corresponding controls-table row.
 -->

@@ -158,17 +158,19 @@ changes:
     note: "Corrected the Conditional Access admin path, labelled automatic Agent ID creation as preview, noted conflicting Microsoft statements on legacy agents and Conditional Access licensing, and qualified the quota and permission details."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 113 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 101 statements contradicted, 2 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-24"
+  status: "held"
+  date: "2026-11-30"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 113
-  confirmed: 113
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 101
+  confirmed: 98
+  unconfirmed: 2
+  contradicted: 1
+  attempts: 1
   hash: "e89a26061b8952e9043bb6ac09117b2e"
 ---
 
@@ -259,9 +261,13 @@ The embedded-credentials setting is documented on two Learn pages with different
 - Will the embedded-maker-credentials control leave preview, and will dependency-based enforcement change which agents are blocked?
 - Does Microsoft document an API for the Copilot Studio maker-credential option or for adding Dataverse agent users? None was found at the time of writing (November 2026).
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[3].api; Open questions / absence: No API or automation for adding Dataverse agent users is documented. | Found: The SystemUser table in Dataverse must have a record for each user identity. ... Users with the necessary permissions can use the API to add or update users in Dataverse on demand. | Fix: Replace the broad Dataverse API absence in Open questions with 'Microsoft documents general on-demand Dataverse user provisioning through Add-AdminPowerAppsSyncUser; a dedicated agent-user provisioning example is not stated on the agent-user page.' Replace controls[3].api and the rendered API cell with kind rest, call 'POST [Organization Uri]/api/data/v9.2/systemusers({systemuserid})/systemuserroles_association/$ref', and docs https://learn.microsoft.com/power-apps/developer/data-platform/webapi/associate-disassociate-entities-using-web-api. Add to the note: 'For an existing Dataverse user record, the request body sets @odata.id to the absolute Dataverse roles({roleid}) URL to assign its security role; this operation does not create the Entra user account.' Add the association reference and https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-adminpowerappssyncuser?view=pa-ps-latest to sources. The role-association operation, unlike the provisioning command alone, actually grants the access the row describes. | Source: https://learn.microsoft.com/power-platform/admin/create-users
+- [unsupported, blocker] controls[3].note; What it is: Entra agent identity / availability: Dataverse agent-user provisioning is currently in preview. | Found: Searched: 'Create an agent user' 'preview' Dataverse; 'Dataverse' 'agent users' 'preview'; 'Dataverse' 'agent users' 'generally available'. Read create-users and agent-users. The current create-users section has no preview statement; an old fragment link is not proof. | Fix: Remove 'Preview.' from controls[3].note and its rendered table note, and remove '(preview)' after 'agent users' in What it is. Retain the documented provisioning and role-assignment explanation; do not replace the label with a claim of general availability.
+- [unsupported, blocker] What it is: Entra agent identity / availability: Automatic Copilot Studio provisioning of Entra Agent IDs for new agents is currently a preview. | Found: Searched: 'Copilot Studio' 'Agent ID' 'preview' automatic creates. Read whats-new, govern-agents-identities-overview, admin-use-entra-agent-identities and integrate-copilot-studio-agent. Historical preview entries do not establish the present status of built-in creation. | Fix: Remove '(preview)' from 'Copilot Studio automatically provisions Entra Agent IDs for new agents (preview).' Retain the automatic-provisioning statement supported by the current identity overview; do not replace the qualifier with an unverified general-availability claim.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui / admin-path: Dataverse agent access is configured at Manage > Environments > environment > Settings > Users + permissions > Agents > + Add agent in the Power Platform admin center. | Found: Expand Users + permissions, and then select Agents. ... Select + Add agent ... Choose the agent user from the search list, and then select Add ... On the Manage security roles page, select a security role for your agent. | Fix: Extend controls[3].ui.path to 'Manage > Environments > environment > Settings > Users + permissions > Agents > + Add agent > agent user > Add > Manage security roles > security role'. The current route reaches the correct pane but stops before the role that grants access. | Source: https://learn.microsoft.com/power-platform/admin/create-users
-- [supported, minor] controls[5].ui / admin-path: Conditional Access agent targeting is reached through Entra ID > Conditional Access > Policies > New policy > Assignments > Users, agents, or workload identities > Agents. | Found: Browse to Entra ID > Conditional Access > Policies. ... Select New policy. ... Under Assignments, select Users, agents (Preview) or workload identities. ... Under What does this policy apply to, select Agents. ... This option is currently in Preview. | Fix: Add https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities to sources. Add 'Agent-user targeting is in preview' to controls[5].note. For completeness, insert 'What does this policy apply to' before 'Agents' in controls[5].ui.path. The other cited pages independently support the printed navigation and agent selector. | Source: https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities
+- [supported, minor] controls[3].ui / admin-path: Dataverse agent access is configured through Manage > Environments > environment > Settings > Users + permissions > Agents > + Add agent. | Found: Expand Users + permissions, and then select Agents. ... Select + Add agent ... Choose the agent user from the search list, and then select Add ... On the Manage security roles page, select a security role for your agent. | Fix: Extend controls[3].ui.path and its rendered table cell to 'Manage > Environments > environment > Settings > Users + permissions > Agents > + Add agent > agent user > Add > Manage security roles > security role'. The current route reaches the correct pane but stops before the access-granting role. | Source: https://learn.microsoft.com/power-platform/admin/create-users
+- [supported, minor] controls[5].ui / admin-path: Conditional Access agent targeting is reached through Entra ID > Conditional Access > Policies > New policy > Assignments > Users, agents, or workload identities > Agents. | Found: Browse to Entra ID > Conditional Access > Policies. ... Select New policy. ... Under Assignments, select Users, agents (Preview) or workload identities. ... Under What does this policy apply to, select Agents. | Fix: Add https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities to sources. Insert 'What does this policy apply to' before 'Agents' in controls[5].ui.path and the rendered table. Add 'Agent-user targeting is in preview' to the row note. The existing docs link supports the final agent selector, while this additional source supplies the complete route. | Source: https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities
 -->

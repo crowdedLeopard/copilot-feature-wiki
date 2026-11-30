@@ -84,15 +84,17 @@ changes:
     note: "Corrected after the independent check: the Role Management role statement, the role-group path, and unsupported claims about who can submit files, result volume, uploaded input and policy independence."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-23"
+  status: "verified-with-gaps"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -188,4 +190,10 @@ The per-type Test option and the Test-DataClassification cmdlet are today's alte
 risk: Low. The roadmap describes a test of a file for sensitive information, and no source says it changes labels, policies or existing files; its default state is not stated.
 cost: Low. No price or meter is published for the new test; Learn requires an Exchange Online licence in the tenant for the existing per-type Test option; plan for admin time to run tests.
 impact: Low. Administrators and analysts who can open the Classifiers page are the people who would use it; the roadmap describes no change for end users.
+-->
+
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Scope; Open questions / record: Microsoft tracks the same feature separately as roadmap item 557554. | Found: "id": 557554; "title": "Microsoft Purview: Data Loss Prevention – File Testing Against Sensitive Information Classifiers" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=557554 to sources as a roadmap source for the separate Worldwide item's identity, cloud, status and dates.
 -->

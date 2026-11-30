@@ -5,7 +5,7 @@ slug: "brand-kits"
 summary: "Brand kits are collections of approved logos, colour palettes, fonts, images and templates that Microsoft Copilot applies to the content it creates. Two Cloud Policy settings decide who can create personal kits and who can publish official kits for the organisation."
 created: "2026-11-30"
 updated: "2026-11-30"
-version: 1
+version: 2
 tags: ["brand-kits","m365-copilot","copilot-create","copilot-chat","powerpoint","cloud-policy","microsoft-365-apps","sharepoint","admin-controls"]
 covers: []
 sources:
@@ -33,13 +33,16 @@ sources:
   - title: "How to Enable Enterprise Brand Images with PowerPoint Copilot"
     url: "https://learn.microsoft.com/sharepoint/enable-enterprise-brand-images-powerpoint-copilot"
     kind: "learn"
+  - title: "Create and manage official Brand kits in the Microsoft Copilot app"
+    url: "https://support.microsoft.com/topic/create-and-manage-official-brand-kits-in-microsoft-365-copilot-app-6bc8a5a7-5697-466b-9e1f-302a38d44afc"
+    kind: "docs"
 related: ["cloud-policy","copilot-connectors","licensing","auditing","m365-copilot-copilot-can-edit-your-document-in-powerpoint-557177","m365-copilot-copilot-chat-apply-your-brand-kit-and-style-to-visual-creations","m365-copilot-generative-ai-skills-for-create-in-m365-copilot-app-for-government-clouds"]
 controls:
   - governs: "Who can publish, edit and manage official brand kits"
     scope: "tenant"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management > policy > Policies > Elevated role for Brand Managers"
+      path: "Customization > Policy Management > policy > Policies > Elevated role for Brand Managers > Enabled"
       docs: "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets"
     api: null
     note: "Set to Enabled and enter the brand manager group in Security group email address. Use a tenant-level configuration; default is Not configured."
@@ -47,7 +50,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management > policy > Start with the basics > Choose the scope > Configure Settings > Restrict brand kit creation"
+      path: "Customization > Policy Management > policy > Start with the basics > Choose the scope > Configure Settings > Restrict brand kit creation > Configuration setting > Enabled"
       docs: "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets"
     api: null
     note: "Set Configuration setting to Enabled and enter the group in Security group email address. Users outside the group don't see the option to create a kit."
@@ -79,18 +82,22 @@ changes:
     note: "New concept page: what brand kits are, the two Cloud Policy settings that govern them, and the asset library behind them."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-11-30"
+    note: "Corrected who can create personal brand kits when creation is unrestricted, per Microsoft's Support guide; added the Premium licence note and the Make Official distinction; extended two admin paths; removed two checklist items with no control row."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 69
+  claims: 91
+  confirmed: 91
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "f5dab5c73d94b3253312a54806bb16c7"
+  contradicted: 0
+  attempts: 0
+  hash: "ae2a8fcc59854da3b02d28a88860f7e1"
 ---
 
 ## What it is
@@ -99,7 +106,7 @@ A brand kit is a set of an organisation's approved logos, colour palettes, fonts
 
 ### Personal and official kits
 
-A **personal brand kit** is one a user creates and edits. An **official brand kit** is one a brand manager publishes to the organisation: once the brand manager policy is configured, brand managers see a publish button in their kits that shares them with the organisation. Users in neither permitted group can use published official kits but cannot create or edit kits.
+A **personal brand kit** is one a user creates and edits. An **official brand kit** is one a brand manager publishes to the organisation: once the brand manager policy is configured, brand managers see a publish button in their kits that shares them with the organisation. Users in neither permitted group can use published official kits but cannot create or edit kits. Microsoft's Support guide distinguishes publishing, which makes a kit available to viewers, from the separate Make Official brand manager action that transfers ownership to the organisation.
 
 ### Two independent policies
 
@@ -120,11 +127,11 @@ Microsoft lists an organisation assets library (a SharePoint document library de
 
 Official brand kits are the organisation's approved branding as Copilot sees it, so membership of the brand manager group decides what everyone's Copilot-generated posters, images and slides look like. The Elevated role for Brand Managers policy is **Not configured** by default, and Microsoft documents the publish button as appearing to brand managers once the policy is configured with their group.
 
-The creation policy decides who can make personal kits, which can later be published. Microsoft does not state who can create personal kits while it is left unconfigured, so confirm the behaviour in your tenant before relying on it. Because the policies are independent, a brand manager group set up without matching creation rights produces brand managers who cannot create or edit kits, and so cannot publish one.
+The creation policy decides who can make personal kits, which can later be published. Microsoft's Support guide says any user with a Premium Copilot license can create Brand Kits, but the organisation can restrict creation to a designated group. Because the policies are independent, a brand manager group set up without matching creation rights produces brand managers who cannot create or edit kits, and so cannot publish one.
 
 ## Cost and licensing
 
-The brand kit governance page publishes no licence or meter of its own for brand kits. Microsoft's release notes say users with a Microsoft 365 Copilot licence can apply their organisation's brand kit to visual creations in Copilot Chat; the licence a feature needs is set out on that feature's own page (see [Licensing](/concepts/licensing/)).
+The brand kit governance page publishes no licence or meter of its own for brand kits. Microsoft's release notes say users with a Microsoft 365 Copilot licence can apply their organisation's brand kit to visual creations in Copilot Chat; the licence a feature needs is set out on that feature's own page (see [Licensing](/concepts/licensing/)). The Create and manage official Brand kits Support guide separately states that this feature requires a Microsoft Copilot Premium license.
 
 The two policies depend on Cloud Policy, which supports most Microsoft 365 subscription plans that include Microsoft 365 Apps, but not Microsoft 365 operated by 21Vianet. For Microsoft 365 Apps for business, Cloud Policy supports only privacy-control settings. Users targeted by a policy must have a supported licence assigned. Separately, the organisation assets library appears in PowerPoint for the web only to users with an Office 365 E3 or E5 licence.
 
@@ -146,8 +153,8 @@ The two policies depend on Cloud Policy, which supports most Microsoft 365 subsc
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Who can publish, edit and manage official brand kits</strong><br><small>Tenant</small><br><small class="controls__note">Set to Enabled and enter the brand manager group in Security group email address. Use a tenant-level configuration; default is Not configured.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy › Policies › Elevated role for Brand Managers <a href="https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Who can create and edit personal brand kits</strong><br><small>Tenant</small><br><small class="controls__note">Set Configuration setting to Enabled and enter the group in Security group email address. Users outside the group don't see the option to create a kit.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy › Start with the basics › Choose the scope › Configure Settings › Restrict brand kit creation <a href="https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Who can publish, edit and manage official brand kits</strong><br><small>Tenant</small><br><small class="controls__note">Set to Enabled and enter the brand manager group in Security group email address. Use a tenant-level configuration; default is Not configured.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy › Policies › Elevated role for Brand Managers › Enabled <a href="https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Who can create and edit personal brand kits</strong><br><small>Tenant</small><br><small class="controls__note">Set Configuration setting to Enabled and enter the group in Security group email address. Users outside the group don't see the option to create a kit.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy › Start with the basics › Choose the scope › Configure Settings › Restrict brand kit creation › Configuration setting › Enabled <a href="https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which policy configuration wins when settings conflict</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft says to set the brand manager policy's configuration to priority 0.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy › Reorder priority <a href="https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which SharePoint image library supplies approved brand assets to Copilot</strong><br><small>Tenant</small><br><small class="controls__note">SharePoint Administrator or higher. Only image document libraries can be used.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-SPOOrgAssetsLibrary -LibraryUrl &lt;URL&gt; -OrgAssetType ImageDocumentLibrary</code> <a href="https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate tenant switch that turns brand kits on or off</strong><br><small>Tenant</small><br><small class="controls__note">The Copilot settings page says built-in Create features aren't configured individually; the two Cloud Policy settings above are the documented controls.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -168,26 +175,18 @@ The two policies depend on Cloud Policy, which supports most Microsoft 365 subsc
 - Confirm that configuration is at priority 0 under **Reorder priority**.
 - Check whether **Restrict brand kit creation** is enabled and which group it names.
 - Compare the two groups' membership so every brand manager is also in the creation group.
-- Review who owns and who can upload to the site holding the organisation assets library, since its contents feed official kits.
-- Search Purview Audit for Cloud Policy changes to the brand kit settings.
 
 ## Open questions
 
-- Who can create personal brand kits when **Restrict brand kit creation** is left unconfigured?
 - Are there Microsoft Graph or PowerShell equivalents for the two brand kit policies?
 - The brand kit page lists an organisation assets library as a prerequisite, while that library's page says it is not available for US Government plans: how do brand kits work in GCC and GCC High?
 - Where are brand kits and their assets stored, and do retention and eDiscovery reach them?
 - Is there an audit event or report for publishing or editing an official brand kit?
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: creation policy; Open questions / absence: Microsoft does not state who can create personal brand kits when the creation policy is unconfigured. | Found: Any user with a Premium Copilot license can create Brand Kits, but your organization can restrict Brand Kit creation to a designated group of users. | Fix: Replace the absence sentence with: 'Microsoft's Support guide says any user with a Premium Copilot license can create Brand Kits, but the organisation can restrict creation to a designated group.' Cite https://support.microsoft.com/topic/create-and-manage-official-brand-kits-in-microsoft-365-copilot-app-6bc8a5a7-5697-466b-9e1f-302a38d44afc and remove the first Open questions bullet. | Source: https://support.microsoft.com/topic/create-and-manage-official-brand-kits-in-microsoft-365-copilot-app-6bc8a5a7-5697-466b-9e1f-302a38d44afc
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: Personal and official kits / behaviour: After the brand manager policy is configured, brand managers see a publish button that shares their kits with the organisation. | Found: After the policy is configured, brand managers see a publish button in their brand kits that they can use to share brand kits with the organization. | Fix: Append: 'Microsoft's Support guide distinguishes publishing, which makes a kit available to viewers, from the separate Make Official brand manager action that transfers ownership to the organisation.' Cite https://support.microsoft.com/topic/create-and-manage-official-brand-kits-in-microsoft-365-copilot-app-6bc8a5a7-5697-466b-9e1f-302a38d44afc alongside the governance page. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
-- [supported, minor] Cost and licensing / licensing: Microsoft's release notes say Microsoft 365 Copilot licensees can apply organisational brand kits to Copilot Chat visual creations. | Found: Users with a Microsoft 365 Copilot license can apply their organization's brand kit directly, eliminating the need to upload assets or describe styles manually. | Fix: Append: 'The Create and manage official Brand kits Support guide separately states that this feature requires a Microsoft Copilot Premium license.' Add https://support.microsoft.com/topic/create-and-manage-official-brand-kits-in-microsoft-365-copilot-app-6bc8a5a7-5697-466b-9e1f-302a38d44afc to sources; retain the release-notes statement with its attribution rather than silently choosing between the licence names. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026
-- [supported, minor] controls[0].ui / admin-path: The brand manager control is reached in Microsoft 365 Apps admin center through Customization > Policy Management > policy > Policies > Elevated role for Brand Managers. | Found: In the left navigation, select Customization > Policy Management. ... Select the Policies tab. ... select Elevated role for Brand Managers. ... Set the policy to Enabled. | Fix: Extend the path to 'Customization > Policy Management > policy > Policies > Elevated role for Brand Managers > Enabled'. The existing route reaches the correct setting; its note already supplies Security group email address. Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
-- [supported, minor] controls[1].ui / admin-path: The creation control is reached through Customization > Policy Management > policy > Start with the basics > Choose the scope > Configure Settings > Restrict brand kit creation. | Found: On the Start with the basics page, select Next. ... On the Choose the scope page ... On the Configure Settings page ... Select Restrict brand kit creation. | Fix: Extend the path to 'Customization > Policy Management > policy > Start with the basics > Choose the scope > Configure Settings > Restrict brand kit creation > Configuration setting > Enabled'. The existing route reaches the correct pane. Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
-- [contradicted, minor] What to check: review assets-site ownership and upload rights / consistency: Every control named for review in What to check has a controls-table row. | Found: What to check: 'Review who owns and who can upload to the site holding the organisation assets library'. The table covers library designation, not site ownership or upload permissions. | Fix: Remove the What to check bullet 'Review who owns and who can upload to the site holding the organisation assets library, since its contents feed official kits.' This checklist control has no row; do not add a new row in this correction.
-- [contradicted, minor] What to check: Search Purview Audit / consistency: The audit-search control named in What to check is represented in the controls table. | Found: What to check: 'Search Purview Audit for Cloud Policy changes to the brand kit settings.' None of the five controls-table rows covers audit search. | Fix: Remove the What to check bullet 'Search Purview Audit for Cloud Policy changes to the brand kit settings.' Keep the supported Monitoring paragraph; do not add an unverified audit-search row.
+- [supported, minor] What it is: Personal and official kits; Two independent policies: No/No row / behaviour: Users in neither permitted group use published official kits. | Found: A | No | No | Can use published official brand kits but can't create or edit brand kits. | Fix: Replace 'Uses official kits only' in the No/No table row with 'Can use published official kits; cannot create or edit kits'. The source states access to official kits, not that every other shared kit is unusable. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
+- [supported, minor] What it is: Personal and official kits; Two independent policies: No/No row / behaviour: Users in neither permitted group cannot create brand kits under the documented restricted-creation configuration. | Found: A | No | No | Can use published official brand kits but can't create or edit brand kits. | Fix: Prefix the sentence about users in neither permitted group with 'When creation is restricted,'. Introduce the membership table with 'With both policies configured as described below, the expected results are:'. The Support guide's unrestricted-creation rule is already stated in Why it matters. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
+- [supported, minor] What it is: Two independent policies: Yes/No row / behaviour: Users in the creation group but not the brand manager group cannot publish their personal kits as official. | Found: B | Yes | No | Can create personal brand kits but can't publish them as official brand kits. | Fix: Replace 'Creates personal kits, cannot publish' with 'Creates personal kits, cannot publish them as official kits'. This preserves the source's restriction and the page's separate explanation of ordinary publishing. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
 -->

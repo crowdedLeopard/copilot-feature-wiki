@@ -1,0 +1,691 @@
+{
+  "slug": "microsoft-purview-compliance-portal-information-protection-enhanced-classification-365059",
+  "roadmapId": 365059,
+  "title": "Microsoft Purview Endpoint DLP: automatic spacing of Thai keywords in sensitive information types on devices (Worldwide, GCC, GCC High, DoD)",
+  "status": "held",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-30",
+    "reasons": [
+      "1 blocking finding (claim 46)"
+    ]
+  },
+  "counts": {
+    "claims": 49,
+    "confirmed": 48,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: the checklist gives the import command for a new rule package when telling administrators to update an existing one. Microsoft documents Set-DlpSensitiveInformationTypeRulePackage for that operation. The roadmap facts, control paths and Endpoint DLP licensing are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The change automatically adds spaces in Thai keywords for sensitive information type classification on endpoints.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "However, with this feature, spaces will be added automatically in keywords which will ensure higher match accuracy in EndPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Thai text does not have spaces between words.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Thai Language sentences do not have spaces in between them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes earlier classification as relying on the right keywords being added when creating a sensitive information type.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "And for classification purpose, we relied on right keywords to be added while creating Sensitive Information Type for ensuring accurate match.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "Microsoft says automatic spacing improves endpoint match accuracy.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "spaces will be added automatically in keywords which will ensure higher match accuracy in EndPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing; changes",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The preview date is September CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"September CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing; changes",
+      "type": "record",
+      "claim": "The target date is October CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview as release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Web is the roadmap platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-02-05T00:15:27.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-05T00:15:27\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "Roadmap item 366697 covers equivalent Thai spacing support in Exchange Online, Teams, SharePoint and OneDrive.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Record 366697: spaces will be added automatically in keywords which will ensure higher match accuracy across all cloud locations (Exchange, Teams, One Drive, SharePoint).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Roadmap item 366697 lists only the Worldwide cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Record 366697: \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The default state is on: the launched change performs spacing automatically.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"; \"spaces will be added automatically in keywords\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Endpoint DLP, which supplies device classification, is included in the Microsoft 365 and Purview plans named in the briefing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance | Endpoint Data Loss Prevention (DLP) | Included",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licence specific to Thai keyword spacing is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Thai language endpoint automatic keyword spacing sensitive information type setting licensing; Purview Thai spacing licence price charge. Opened Purview service description and Endpoint DLP getting-started licensing section; no Thai-specific licence stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The service description publishes no separate meter for Thai keyword spacing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Thai keyword spacing Endpoint DLP licensing price meter keyword variants remove testing classification device; Purview Thai spacing licence price charge. Opened and searched Purview service description for Thai and Endpoint DLP; no Thai-spacing meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The service description publishes no separate charge for Thai keyword spacing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Thai spacing licence price charge; Thai keyword spacing Endpoint DLP licensing price meter keyword variants remove testing classification device. Opened Purview service description; Endpoint DLP is Included and no Thai-spacing price is listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0]; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no UI or automation switch specifically enabling or disabling automatic Thai keyword spacing on devices.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Thai keyword spacing settings PowerShell; Purview endpoint Thai word breaker automatic spacing enable disable PowerShell setting Windows macOS built-in keyword dictionary. Read Endpoint DLP settings, custom SIT and client advanced-settings excerpts; no Thai-spacing switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Sensitive information types are patterns Purview uses to recognise sensitive data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about",
+      "quote": "Sensitive information types (SITs) are pattern-based classifiers. They detect sensitive information like social security, credit card, or bank account numbers to identify sensitive items",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about to sources as 'Learn about sensitive information types'."
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The custom SIT page documents automatic spacing between words in double-byte languages such as Chinese, Japanese and Korean.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type",
+      "quote": "Microsoft Purview supports creating custom SITs that use double-byte character languages, such as Chinese, Japanese, and Korean. ... Purview adds a space between each word in languages that use double-byte characters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The custom SIT page says Purview also removes punctuation for that documented double-byte processing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type",
+      "quote": "It also removes special characters, such as punctuation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe this endpoint Thai-spacing feature, and the cited custom SIT page does not mention Thai.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Thai language endpoint automatic keyword spacing sensitive information type setting licensing. Read custom SIT, Endpoint DLP getting-started, settings and overview pages; no description of automatic Thai spacing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The built-in Thai population identification code SIT contains Thai-language keywords.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-defn-thai-population-identification-code",
+      "quote": "A keyword from Keyword_Thai_Citizen_Id is found. Keywords: ID Number; Identification Number; บัตรประชาชน; รหัสบัตรประชาชน",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Scope; Open questions",
+      "type": "absence",
+      "claim": "It is not stated whether automatic Thai spacing applies to built-in SITs containing Thai keywords.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview endpoint Thai word breaker automatic spacing enable disable PowerShell setting Windows macOS built-in keyword dictionary. Read Thai population identification code, custom SIT and Endpoint DLP settings pages; none states Thai-spacing applicability to built-in SITs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Scope; Open questions",
+      "type": "absence",
+      "claim": "It is not stated whether automatic Thai spacing applies to keyword dictionaries.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview endpoint Thai word breaker automatic spacing enable disable PowerShell setting Windows macOS built-in keyword dictionary. Read custom SIT page and keyword dictionary search excerpts; general dictionary language support does not specify automatic Thai spacing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified which endpoint operating systems receive Thai spacing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview endpoint Thai word breaker automatic spacing enable disable PowerShell setting Windows macOS built-in keyword dictionary. Read Endpoint DLP getting-started and operating-system support material; general Windows/macOS support does not specify Thai spacing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn gives no guidance on removing Thai keyword variants following automatic spacing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Thai keyword spacing Endpoint DLP licensing price meter keyword variants remove testing classification device; Thai Test-DataClassification endpoint word breaker keyword variants. Read custom SIT page; its variant advice concerns Chinese/Japanese, not this Thai change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope: Location",
+      "type": "availability",
+      "claim": "Endpoint DLP monitors onboarded Windows 10, Windows 11 and macOS devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-getting-started",
+      "quote": "Microsoft Endpoint DLP allows you to monitor onboarded Windows 10, and Windows 11 and onboarded macOS devices running any of the three latest released versions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Scope: Prerequisite; Why it matters",
+      "type": "applicability",
+      "claim": "Endpoint devices must be onboarded to Purview for Endpoint DLP monitoring.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-getting-started",
+      "quote": "Once a device is onboarded, DLP detects when sensitive items are used and shared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope: Prerequisite",
+      "type": "applicability",
+      "claim": "Endpoint DLP policies apply to scoped users signing in to onboarded devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Endpoint DLP policies can be scoped to users logging into onboarded devices. Policies are evaluated when a scoped user logs onto an onboarded device.",
+      "severity": "minor",
+      "fix": "Replace the second prerequisite clause with 'For an Endpoint DLP policy to be enforced, both the user and the device must be included in the policy scope.' Cite https://learn.microsoft.com/purview/endpoint-dlp-learn-about, whose 'Scoping DLP policies for endpoints' section gives this more specific requirement."
+    },
+    {
+      "n": 32,
+      "where": "controls[1].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The Purview path Information Protection > Classifiers > Sensitive info types > Create sensitive info type > Create pattern > Primary element > Keyword list reaches custom SIT keyword configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type",
+      "quote": "navigate to Information Protection > Classifiers > Sensitive info types and choose Create sensitive info type. ... Choose Create pattern. ... Choose and define the Primary element. The primary element can be ... a Keyword list",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "New-DlpSensitiveInformationTypeRulePackage -FileData ([System.IO.File]::ReadAllBytes('PathToUnicodeXMLFile')) imports a custom SIT rule package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type-in-scc-powershell",
+      "quote": "Save it as an .xml file with Unicode encoding. ... New-DlpSensitiveInformationTypeRulePackage -FileData ([System.IO.File]::ReadAllBytes('PathToUnicodeXMLFile'))",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "Custom SIT keywords can be held in the Unicode XML rule package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type-in-scc-powershell",
+      "quote": "<Keyword id=\"Keyword_employee\"> <Group matchStyle=\"word\"> <Term>Identification</Term> <Term>Contoso Employee</Term> </Group> </Keyword> ... Save it as an .xml file with Unicode encoding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "New-DlpSensitiveInformationTypeRulePackage is available only in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpsensitiveinformationtyperulepackage",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].ui; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The Purview path Information Protection > Classifiers > Sensitive info types > sensitive information type > Test reaches the SIT test.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-test-a-sit",
+      "quote": "Sign in to the Microsoft Purview portal > Information Protection > Classifiers > Sensitive info types and choose the sensitive information type from the list to open the details pane. Choose Test.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].api; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Test-DataClassification -TextToClassify <text> tests classification of the supplied string.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/test-dataclassification",
+      "quote": "[-TextToClassify <String>] ... The TextToClassify parameter specifies the text string for which classification results need to be shown.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The portal SIT test supports unencrypted files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-test-a-sit",
+      "quote": "This procedure is only supported for unencrypted files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The portal test uploads and tests only one file at a time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-test-a-sit",
+      "quote": "Upload a file and choose Test. (You can only upload and test one file at a time.)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "SIT testing requires a listed Purview role group, including Compliance Administrator or Information Protection Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-test-a-sit",
+      "quote": "The account you use must be assigned one of these role groups in the Microsoft Purview portal: Compliance Administrator ... Information Protection Admins",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "The testing account also needs an Exchange role or role group from the test page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-test-a-sit",
+      "quote": "The account you use to perform tests of SITs must be assigned one of these roles in the Microsoft Purview and one of these roles or role groups in Exchange.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Test-DataClassification returns classification results including the sensitive type, count and confidence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/test-dataclassification",
+      "quote": "This cmdlet lets you know the classification results that are returned by the Microsoft classification engine in specific text. The classification results include the sensitive type, its count, and confidence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Neither the portal test nor Test-DataClassification is documented as reproducing endpoint Thai-spacing classification.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Thai Test-DataClassification endpoint word breaker keyword variants. Read Test sensitive information types, Test-DataClassification and Learn about sensitive information types. They describe file/text tests and workload differences, not endpoint Thai-spacing equivalence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "applicability",
+      "claim": "Endpoint DLP policies can use sensitive information types and apply configured restrictions to copy, print and upload activities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "Create a rule in the policy that detects the type of information that you want to protect. In this case, set content contains to Sensitive information type, and select Credit Card. ... Set the actions for each activity to Block.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/purview/endpoint-dlp-learn-about to sources as 'Learn about Endpoint data loss prevention' for the statements about SIT-based endpoint policy actions."
+    },
+    {
+      "n": 45,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Custom SIT patterns and their primary elements can be edited in the portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type",
+      "quote": "You can choose to create a new pattern, or edit or remove some or all of the existing patterns. ... To edit an existing pattern, choose the Edit (pencil) icon next to the pattern you want to change. ... Choose and define Primary element.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance guidance: After rollout",
+      "type": "command",
+      "claim": "Administrators can remove redundant keywords from an existing SIT by re-uploading its rule package with New-DlpSensitiveInformationTypeRulePackage.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/sit-modify-a-custom-sensitive-information-type-in-powershell",
+      "quote": "To import the updated XML back into the existing rule package, use the Set-DlpSensitiveInformationTypeRulePackage cmdlet:",
+      "severity": "blocker",
+      "fix": "Replace the After rollout bullet with 'Remove keyword variants that the test shows are now redundant, by editing the SIT in the portal or importing the edited XML into its existing rule package with Set-DlpSensitiveInformationTypeRulePackage -FileData ([System.IO.File]::ReadAllBytes('PathToUnicodeXMLFile')).' Cite https://learn.microsoft.com/purview/sit-modify-a-custom-sensitive-information-type-in-powershell and https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpsensitiveinformationtyperulepackage. Keep controls[1].api as the documented new-package import, but qualify its note with 'Creates a new rule package; updating an existing package uses Set-DlpSensitiveInformationTypeRulePackage.'"
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes changed keyword matching rather than new files or devices to scan.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "However, with this feature, spaces will be added automatically in keywords which will ensure higher match accuracy in EndPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap item describes no new identity, permission or role.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "And for classification purpose, we relied on right keywords to be added while creating Sensitive Information Type for ensuring accurate match. However, with this feature, spaces will be added automatically in keywords which will ensure higher match accuracy in EndPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes no new policy actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "However, with this feature, spaces will be added automatically in keywords which will ensure higher match accuracy in EndPoint.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T05:20:02.380Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=365059",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/endpoint-dlp-getting-started",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sit-defn-thai-population-identification-code",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-configure-endpoint-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpsensitiveinformationtyperulepackage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type-in-scc-powershell",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sit-test-a-sit",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/test-dataclassification",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which Thai keywords a custom sensitive information type matches (keyword list)",
+        "docs": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type",
+        "reachable": true,
+        "segments": [
+          "Information Protection",
+          "Classifiers",
+          "Sensitive info types",
+          "Create sensitive info type",
+          "Create pattern",
+          "Primary element",
+          "Keyword list"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which Thai keywords a custom sensitive information type matches (keyword list)",
+        "docs": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type-in-scc-powershell",
+        "reachable": true,
+        "token": "New-DlpSensitiveInformationTypeRulePackage",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Testing how a sensitive information type matches Thai sample content",
+        "docs": "https://learn.microsoft.com/purview/sit-test-a-sit",
+        "reachable": true,
+        "segments": [
+          "Information Protection",
+          "Classifiers",
+          "Sensitive info types",
+          "sensitive information type",
+          "Test"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Testing how a sensitive information type matches Thai sample content",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/test-dataclassification",
+        "reachable": true,
+        "token": "Test-DataClassification",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

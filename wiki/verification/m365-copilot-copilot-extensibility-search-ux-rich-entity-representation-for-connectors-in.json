@@ -1,0 +1,776 @@
+{
+  "slug": "m365-copilot-copilot-extensibility-search-ux-rich-entity-representation-for-connectors-in",
+  "roadmapId": 502533,
+  "title": "Microsoft Copilot search: connector results shown as entity cards",
+  "status": "held",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-30",
+    "reasons": [
+      "2 blocking findings (claims 24, 51)"
+    ]
+  },
+  "counts": {
+    "claims": 58,
+    "confirmed": 55,
+    "unconfirmed": 0,
+    "contradicted": 3,
+    "blocker": 2,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: the briefing says Microsoft documents no way to limit what a connector card shows, but Microsoft documents semantic label mappings that determine Copilot Search result layouts. The roadmap facts, licensing model and three published admin paths are supported; the claims about undocumented card properties need narrowing.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists this feature as Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is September CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-09-15T23:00:36.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-15T23:00:36\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "Connector results in Microsoft Copilot search now appear as detailed entity cards instead of plain text links.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Search results in Microsoft Copilot now include detailed entity cards for connectors instead of plain text links.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "The cards show metadata and relevant attributes directly in search results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "This update enhances visual context by showing metadata and relevant attributes directly in search results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The release notes say the cards identify data sources more clearly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "It improves security by clearly identifying data sources and reducing misclicks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The release notes list the feature under October 27, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "October 27, 2026 ... Rich entity representation for connectors in Search results ... Roadmap ID: 502533",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Change & support; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Copilot features roll out gradually to a subset of users within a tenant before expanding across the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Copilot connectors index content from outside Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Microsoft 365 Copilot connectors extend the reach of Microsoft 365 Copilot and Microsoft Search experiences by connecting to data beyond Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Copilot Search is a dedicated Search module in the Microsoft Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+      "quote": "Copilot Search is integrated into the Microsoft Copilot app as a dedicated Search module.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "Admins and users need take no action to set up Copilot Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+      "quote": "Admins and users don't need to take any action to set up Copilot Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; Why it matters; Risk assessment: Change & support",
+      "type": "default",
+      "claim": "The cards reach existing Copilot Search users without administrator action, so the default state is on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Search results in Microsoft Copilot now include detailed entity cards for connectors instead of plain text links.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Copilot Search is included with an eligible Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+      "quote": "Copilot Search is available to users with an eligible Microsoft Copilot license at no extra cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: cost; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Copilot Search comes at no extra cost, supporting cost none for this display change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+      "quote": "Copilot Search is available to users with an eligible Microsoft Copilot license at no extra cost.",
+      "severity": "minor",
+      "fix": "Keep the rating for the display change. Add: 'The Copilot Search FAQ separately warns that connectors may incur additional licensing or capacity costs; the connector prerequisites page says synced indexing incurs no extra cost for tenants with Microsoft 365 licenses.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-faq and https://learn.microsoft.com/microsoftsearch/licensing."
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Search is free and available to unpaid Microsoft Entra ID users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+      "quote": "Microsoft Search (free) ... User eligibility ... Available to unpaid Entra ID users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "availability",
+      "claim": "Microsoft Search is accessible from the Microsoft Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+      "quote": "UI entry point ... Microsoft Copilot app (web, desktop, mobile), SharePoint (organizational tab)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether these entity cards also appear in Microsoft Search for users without a Copilot licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Search connector rich entity cards layout configure properties disable Microsoft Search license meter; Copilot Search cards price license. Read release notes, Search overview and connector FAQ; none specifies the unpaid experience for this change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No licence, meter or charge specific to the entity cards is published as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Search cards price license; 502533 entity cards pricing licensing. Read Search overview, release notes, connector prerequisites and Search FAQ; product and connector licensing is stated, but no card-specific licence or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Only properties marked retrievable can appear in search results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
+      "quote": "Only properties marked as retrievable can appear in search results and be used to create modern result types (MRTs).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Open questions: connector properties",
+      "type": "absence",
+      "claim": "Microsoft has not said which retrievable properties the Copilot Search cards use.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions",
+      "quote": "Adaptive Card layouts aren't supported in Copilot Search; instead, semantic labels are used to generate the result layout. ... key elements such as title and URL ... apply semantic label mappings to the fields.",
+      "severity": "blocker",
+      "fix": "Replace 'Microsoft has not said which of those the cards use' with 'Microsoft says semantic labels generate Copilot Search result layouts, including title and URL mappings'. Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions. Narrow the first Open question to: 'Which additional metadata attributes does this entity-card update display?'"
+    },
+    {
+      "n": 25,
+      "where": "What's changing: release notes entry",
+      "type": "absence",
+      "claim": "The release notes entry supplies no property list, layout configuration steps or administrator step.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Try this: 1. Open Microsoft Copilot and enter a search query. 2. Review the connector results displayed with detailed entity cards. 3. Click on a connector entity to access its full content with confidence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "The update is described as a display change, with no documented change to the connector content users can reach.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Search entity cards layout; connector rich entity cards layout configure properties. Read the 502533 release-notes entry, Search overview and connector FAQ; the update describes display metadata, not an expanded data-access boundary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The release notes describe no new sign-in or permission for the cards.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "What changed: Search results in Microsoft Copilot now include detailed entity cards for connectors instead of plain text links.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity; Scope: Users",
+      "type": "behaviour",
+      "claim": "Users can retrieve only connector information they are authorised to view.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/#enhance-knowledge-in-copilot-with-connectors",
+      "quote": "Access to data remains secure and compliant: users can only retrieve information they're authorized to view to ensure that sensitive data remains protected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The release notes describe display of results, not an autonomous action taken for the user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Review the connector results displayed with detailed entity cards. ... Click on a connector entity to access its full content with confidence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The user selects a connector entity to open its full content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Click on a connector entity to access its full content with confidence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Copilot Visibility is reached in Microsoft 365 admin center through Copilot > Connectors > Your Connections > connection > Copilot Visibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. Under Copilot Visibility, select the toggle to turn the connector on or off, and choose Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].api",
+      "type": "absence",
+      "claim": "No automation operation is documented for the Copilot Visibility toggle.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph externalConnection Copilot Visibility toggle update API enabledContentExperiences. Read connector management and beta externalConnection/update references; update documents configuration, description and name, not this toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].note; Scope: Roles; Governance controls: Roles",
+      "type": "role",
+      "claim": "Managing Copilot connectors requires the AI administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].note",
+      "type": "default",
+      "claim": "Per-connection Copilot Visibility is on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "The default behavior is visible by default, with changes syncing automatically with search, without affecting declarative agents and their data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Visibility changes can take up to 30 minutes to propagate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "After you update the visibility settings at the connection level, allow up to 30 minutes for the changes to propagate across all Copilot experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].note; Governance controls: Copilot Visibility",
+      "type": "applicability",
+      "claim": "Copilot Visibility does not affect declarative agents or their data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "without affecting declarative agents and their data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].governs; summary; Risk assessment; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Turning visibility off excludes the connection from all Copilot Search and Copilot Chat results and responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls: Copilot Visibility",
+      "type": "behaviour",
+      "claim": "A connection with visibility off can still crawl its data source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If the connection is off, it can still crawl the data source, but the data isn't used for search results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Staged rollout is edited in Microsoft 365 admin center through Copilot > Connectors > Your Connections > connector > Staged Rollout > Edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "go to Copilot > Connectors > Your Connections. ... Find the connector that you want to modify. ... In the Staged Rollout column, next to Staged, choose Edit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "No API is documented for setting a connector's staged rollout audience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph connector staged rollout users groups API configuration. Read staged rollout and beta externalConnection/update references; no connector staged-audience property or operation. Entra authentication rollout policies are a different control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].note; Scope: Roles; Governance controls: Roles",
+      "type": "role",
+      "claim": "Connector staged rollout requires the AI administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You must be an AI administrator to access this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].governs and note; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Staged rollout limits a connection to selected users and groups across all Search and Copilot experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Staged rollout settings are applicable to all Search and Copilot experiences. ... only the users and groups you specified see connector data in results, depending on their permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls: Staged rollout",
+      "type": "behaviour",
+      "claim": "Ending staged rollout makes results appear to all users in the organisation who have access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "When you remove staged rollout, the connection results start appearing to all users in the organization who have access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The Microsoft Search All vertical Include results control is reached through Search & Intelligence > Customizations > Verticals > All vertical > Manage connection results > Include results in Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftsearch/connectors-in-all-vertical",
+      "quote": "go to Search & Intelligence > Customizations > Verticals, and select the All vertical. ... in the Manage connection results panel, turn the Include results toggle off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "No API is documented for the All vertical Include results control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Search All vertical Include results Show results inline Graph API configure. Read All vertical and vertical-management text; found UI configuration, no operation setting Include results. Graph externalConnection settings do not document this toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].note",
+      "type": "default",
+      "claim": "Connector inline results in the All vertical are on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftsearch/connectors-in-all-vertical",
+      "quote": "Inline results for Microsoft Copilot connector content in All vertical is turned on by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].governs and note; Governance controls: All vertical",
+      "type": "applicability",
+      "claim": "Manage connection results controls Search Admin added connections in the Microsoft Search All vertical.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftsearch/connectors-in-all-vertical",
+      "quote": "The admin setting for Manage connection results can only be used to enable/disable Search Admin added connections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls: All vertical",
+      "type": "applicability",
+      "claim": "Microsoft-managed sources such as Power BI cannot be disabled through Manage connection results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftsearch/connectors-in-all-vertical",
+      "quote": "Microsoft-managed sources (such as Power BI and Viva Learning) can't be disabled from here and are included by default in Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].note; Governance controls: All vertical; Open questions",
+      "type": "absence",
+      "claim": "The effect of All vertical settings on Copilot Search entity cards specifically is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Search All vertical Include results. Read All vertical, Search overview, connector FAQ and Graph connector experiences. Graph says Microsoft Search and Copilot; none explicitly identifies this entity-card update in Copilot Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[3]; Governance controls; Open questions: return to links",
+      "type": "absence",
+      "claim": "No tenant-wide UI or API switch specific to turning off connector entity cards and returning to plain links is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Search connector rich entity cards layout configure properties disable; Copilot Search entity cards layout. Read release notes, connector FAQ, management and Search overview; semantic mappings exist, but no card-to-link tenant switch is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Data exposure; Governance controls: opening note",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no setting that limits what a card shows.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions",
+      "quote": "semantic labels are used to generate the result layout. ... apply semantic label mappings to the fields. ... The activity information is determined by the most recent activity information associated with the LastModifiedBy label",
+      "severity": "blocker",
+      "fix": "Replace 'Microsoft Learn documents no setting that limits what a card shows' with 'Copilot Search generates result layouts from semantic labels; Microsoft documents title and URL mappings and LastModifiedBy-based activity information'. Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions. Narrow the governance opening to 'No tenant-wide switch to return entity cards to plain links is documented at the time of writing (November 2026)'."
+    },
+    {
+      "n": 52,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "The Your Connections tab shows a Connection state column.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "You can view the connection state for your deployed connectors on the Your Connections tab in the admin center. The state shows in the Connection state column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "For Failed connections, content indexed before the failure remains searchable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Failed - The connection had a critical failure. ... Data that was indexed until the error occurred is searchable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "A new connection can be staged to a pilot group before its results reach all users with access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Apply staged rollout to a new connection ... Select the toggle next to Rollout to limited audience. ... only the users and groups you specified see connector data in results, depending on their permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance guidance: After rollout; controls",
+      "type": "consistency",
+      "claim": "The checklist tells readers to check Connection state, but this monitoring control has no controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check the Connection state column on Your Connections for Failed connections ... Table rows cover Copilot Visibility, staged rollout, All vertical and a missing entity-card switch.",
+      "severity": "minor",
+      "fix": "Remove the After rollout bullet beginning 'Check the Connection state column': it names a monitoring control not represented in the table. Do not add a control row in this correction."
+    },
+    {
+      "n": 56,
+      "where": "What's changing: connector examples",
+      "type": "behaviour",
+      "claim": "Tickets from an external system are an example of connector-indexed items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
+      "quote": "you can create a single connection to add all items from your data source. For example, you can create a single connection to add all the tickets and incidents across multiple teams from your helpdesk system.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/graph/connecting-external-content-manage-connections to sources for the ticket example, and https://learn.microsoft.com/microsoftsearch/licensing for the wiki-page example."
+    },
+    {
+      "n": 57,
+      "where": "What's changing: connector examples",
+      "type": "behaviour",
+      "claim": "Wiki pages are an example of external content indexed by synced connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftsearch/licensing",
+      "quote": "Permissions to access the content you want indexed, such as wiki pages, catalog items, or meeting transcripts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T05:19:59.626Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=502533",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/copilot-search-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftsearch/connectors-in-all-vertical",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a connection's content appears in Copilot Search and Copilot Chat results",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "connection",
+          "Copilot Visibility"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users and groups see a connection's results during a staged rollout",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "Staged Rollout",
+          "Edit"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether connector results appear in the All vertical of Microsoft Search",
+        "docs": "https://learn.microsoft.com/microsoftsearch/connectors-in-all-vertical",
+        "reachable": true,
+        "segments": [
+          "Search & Intelligence",
+          "Customizations",
+          "Verticals",
+          "All vertical",
+          "Manage connection results",
+          "Include results"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

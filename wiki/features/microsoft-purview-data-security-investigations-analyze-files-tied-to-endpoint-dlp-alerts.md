@@ -105,10 +105,12 @@ changes:
     note: "Corrected after verification: added the Data Security Investigations Admins requirement for configuring AI capacity, the storage proration qualification, the licensing wording and the full evidence collection path."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 103 statements confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 103 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

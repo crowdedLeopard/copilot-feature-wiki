@@ -53,16 +53,16 @@ controls:
     scope: "other"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Insider Risk Management > Policies > Create policy > Exclude users and groups (optional) (preview)"
+      path: "Insider Risk Management > Policies > Create policy > Policy template > policy category > template > Name and description > Admin units (if shown) > Users and groups > inclusion option > Exclude users and groups (optional) (preview)"
       docs: "https://learn.microsoft.com/purview/insider-risk-management-configure"
     api: null
-    note: "Per policy. Labelled preview on Learn. In policies scoped by admin units, only users or groups within the admin unit scope can be excluded."
+    note: "Per policy; there, select Add users to exclude or Add groups to exclude. Labelled preview on Learn. In policies scoped by admin units, only users or groups within the admin unit scope can be excluded."
   - governs: "Which users and groups an existing Insider Risk Management policy excludes"
     scope: "other"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Insider Risk Management > Policies > policy > Edit policy > Exclude users and groups (optional) (preview)"
-      docs: "https://learn.microsoft.com/purview/insider-risk-management-policies"
+      path: "Insider Risk Management > Policies > policy > Edit policy > Name and description > Admin units (if shown) > Users and groups > inclusion option > Exclude users and groups (optional) (preview) > Add users to exclude or Add groups to exclude"
+      docs: "https://learn.microsoft.com/purview/insider-risk-management-configure"
     api: null
     note: "Per policy. Edit policy leads back into the same policy workflow; the policy template and name cannot be changed."
   - governs: "Who can configure Insider Risk Management policies, including their exclusions"
@@ -93,19 +93,23 @@ changes:
     note: "New briefing: per-policy user and group exclusions in Insider Risk Management, who can set them and how changes are audited."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 63 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected: full admin paths for adding exclusions to new and existing policies and for listing role-group members; removed unsupported statements about self-exclusion, group membership changes and the option taking no action."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 57
-  unconfirmed: 3
-  contradicted: 3
-  attempts: 1
-  hash: "948b25aeef8ef62980ecd9f25f015f69"
+  claims: 56
+  confirmed: 56
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "6b6616322fe4fb0b75f916295accfdae"
 ---
 
 ## What's changing
@@ -122,7 +126,7 @@ The roadmap record shows the item as Launched, General Availability, with a June
 
 Exclusions let a broad policy leave out named people without replacing it with a list of included users. That helps where a group, such as executives or a team with its own oversight, generates noise or is covered elsewhere. It also creates a blind spot: anyone excluded from a policy is outside that policy's scope, and expect no alerts from that policy for them.
 
-If nobody acts, existing policies keep their current scope: the page is optional and excludes nobody until an administrator fills it in. The real decision is who may add exclusions and how each one is justified and reviewed, because the people who can edit policies can also exclude colleagues, or themselves.
+If nobody acts, existing policies keep their current scope: the page is optional and excludes nobody until an administrator fills it in. The real decision is who may add exclusions and how each one is justified and reviewed, because the people who can edit policies can also exclude colleagues.
 
 ## Risk assessment
 
@@ -131,10 +135,10 @@ If nobody acts, existing policies keep their current scope: the page is optional
 
 **Security & identity**
 - Members of the *Insider Risk Management* and *Insider Risk Management Admins* role groups can configure policies, and so their exclusions; Global Administrator, Compliance Administrator and Organization Management holders have the same solution permissions. Keep these role groups small.
-- Excluding a group hands part of the decision to whoever manages that group's membership. Microsoft does not document how quickly membership changes to an excluded group take effect (see Open questions).
+- Review who manages an excluded group's membership. Microsoft does not document whether or how quickly membership changes to an excluded group take effect (see Open questions).
 
 **Autonomy & actions**
-- No change: the option changes which users a policy scores and takes no action of its own.
+- The option changes which users and groups are in the policy scope.
 
 **Change & support**
 - The Learn page labels the exclusion page preview while the roadmap shows General Availability, so expect wording or behaviour to change.
@@ -160,7 +164,7 @@ If nobody acts, existing policies keep their current scope: the page is optional
 
 ### Before rollout
 - Decide which reasons justify an exclusion (for example, people covered by another policy) and who approves each one.
-- List the members of the *Insider Risk Management* and *Insider Risk Management Admins* role groups in Settings > Roles and groups, and remove anyone who does not need to edit policies.
+- List the members of the *Insider Risk Management* and *Insider Risk Management Admins* role groups under Settings > Roles and groups > Roles groups > role group > Edit > Choose users, and remove anyone who does not need to edit policies.
 - Check which policies are scoped by admin units, because scoped administrators can exclude only users and groups inside their admin unit scope.
 
 ### At rollout
@@ -170,7 +174,7 @@ If nobody acts, existing policies keep their current scope: the page is optional
 ### After rollout
 - Review the **Insider risk audit log** with the *Policies* category filter for policy edits; it keeps entries for 180 days, so export it before then if you need a longer record.
 - Re-check each policy's exclusion list on a schedule and remove exclusions whose reason has lapsed.
-- Confirm the owners of any excluded group, since membership changes alter who the policy leaves out.
+- Confirm the owners of any excluded group and how membership changes affect its exclusions.
 
 ## Governance controls
 
@@ -179,8 +183,8 @@ If nobody acts, existing policies keep their current scope: the page is optional
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users and groups a new Insider Risk Management policy excludes</strong><br><small class="controls__note">Per policy. Labelled preview on Learn. In policies scoped by admin units, only users or groups within the admin unit scope can be excluded.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Policies › Create policy › Exclude users and groups (optional) (preview) <a href="https://learn.microsoft.com/purview/insider-risk-management-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users and groups an existing Insider Risk Management policy excludes</strong><br><small class="controls__note">Per policy. Edit policy leads back into the same policy workflow; the policy template and name cannot be changed.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Policies › policy › Edit policy › Exclude users and groups (optional) (preview) <a href="https://learn.microsoft.com/purview/insider-risk-management-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users and groups a new Insider Risk Management policy excludes</strong><br><small class="controls__note">Per policy; there, select Add users to exclude or Add groups to exclude. Labelled preview on Learn. In policies scoped by admin units, only users or groups within the admin unit scope can be excluded.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Policies › Create policy › Policy template › policy category › template › Name and description › Admin units (if shown) › Users and groups › inclusion option › Exclude users and groups (optional) (preview) <a href="https://learn.microsoft.com/purview/insider-risk-management-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users and groups an existing Insider Risk Management policy excludes</strong><br><small class="controls__note">Per policy. Edit policy leads back into the same policy workflow; the policy template and name cannot be changed.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Policies › policy › Edit policy › Name and description › Admin units (if shown) › Users and groups › inclusion option › Exclude users and groups (optional) (preview) › Add users to exclude or Add groups to exclude <a href="https://learn.microsoft.com/purview/insider-risk-management-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who can configure Insider Risk Management policies, including their exclusions</strong><br><small>Tenant</small><br><small class="controls__note">The Insider Risk Management Admins role group can also configure policies and settings. Run in Security &amp; Compliance PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and groups › Roles groups › Insider Risk Management › Edit › Choose users <a href="https://learn.microsoft.com/purview/insider-risk-management-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;Insider Risk Management&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Record of who changed an Insider Risk Management policy</strong><br><small>Tenant</small><br><small class="controls__note">Always on; kept for 180 days. Viewing and export need the Insider Risk Management or Insider Risk Management Auditors role group.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Insider risk audit log <a href="https://learn.microsoft.com/purview/insider-risk-management-audit-log" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -206,13 +210,8 @@ cost: Low. The option is part of the Insider Risk Management policy workflow, wh
 impact: Low. The change is to policy configuration, done by Insider Risk Management administrators in the Microsoft Purview portal.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].ui; Governance controls table / admin-path: The new-policy exclusion route goes directly from Create policy to Exclude users and groups (optional) (preview). | Found: On the Policy template page, choose a policy category and then select the template for the new policy. ... On the Users and groups page, select one of the following options: | Fix: Replace controls[0].ui.path and the rendered route with 'Insider Risk Management > Policies > Create policy > Policy template > policy category > template > Name and description > Admin units (if shown) > Users and groups > inclusion option > Exclude users and groups (optional) (preview) > Add users to exclude or Add groups to exclude'. Keep the configure docs URL. The category/template and inclusion-option selections cannot be omitted as if the exclusion page immediately follows Create policy. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
-- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: The existing-policy route goes directly from Edit policy to the exclusion page, documented at the policies URL. | Found: On the policy details page, select Edit policy. ... On the Name and description page ... Follow the remaining steps to configure your Insider Risk Management policy. | Fix: Replace controls[1].ui.path and the rendered route with 'Insider Risk Management > Policies > policy > Edit policy > Name and description > Admin units (if shown) > Users and groups > inclusion option > Exclude users and groups (optional) (preview) > Add users to exclude or Add groups to exclude'. Set controls[1].ui.docs and the corresponding table link to https://learn.microsoft.com/purview/insider-risk-management-configure. Retain the policies source for the entry route: it links to the remaining workflow but does not itself show the exclusion control. | Source: https://learn.microsoft.com/purview/insider-risk-management-policies
-- [unsupported, major] Risk assessment: Security & identity; Governance guidance: After rollout / behaviour: Changes to an excluded group's membership alter who the policy leaves out. | Found: Searched: IRM excluded groups membership; IRM excluded groups changes. Read configure, policies and policy-timeframes excerpts; no excluded-group reevaluation rule. Open questions also asks whether membership is reevaluated or fixed when saved. | Fix: Replace 'Confirm the owners of any excluded group, since membership changes alter who the policy leaves out' with 'Confirm the owners of any excluded group and how membership changes affect its exclusions'. Replace 'Excluding a group hands part of the decision to whoever manages that group's membership' with 'Review who manages an excluded group's membership'. Keep the existing open question; do not assert dynamic reevaluation.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The exclusion option takes no action of its own. | Found: Searched: Insider Risk Management exclude users action. Read configure and policies; the exclusion step describes selecting users outside scope, not a statement that the feature takes no action of its own. | Fix: Replace 'No change: the option changes which users a policy scores and takes no action of its own' with 'The option changes which users and groups are in the policy scope'.
-- [unsupported, major] Why it matters / behaviour: Policy editors can exclude themselves. | Found: Searched: Insider Risk Management exclude themselves. Read configure, policies and permissions; they establish policy-editor permissions and user selection but do not state a self-exclusion rule. | Fix: Remove ', or themselves' from 'the people who can edit policies can also exclude colleagues, or themselves'.
-- [contradicted, blocker] Governance guidance: Before rollout / admin-path: Role-group members can be listed using the abbreviated Settings > Roles and groups route. | Found: select Roles and groups, then select Roles groups in the left navigation pane. ... Select the Insider Risk Management role group, then select Edit. ... Select Choose users | Fix: Replace 'in Settings > Roles and groups' with 'under Settings > Roles and groups > Roles groups > role group > Edit > Choose users'. The current abbreviated route stops before the role-group list and omits the selectable Roles groups page. | Source: https://learn.microsoft.com/purview/insider-risk-management-permissions
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; rendered controls table / admin-path: The printed new-policy route reaches the Exclude users and groups page through the template, name, optional admin units and user inclusion choices. | Found: On the Policy template page, choose a policy category and then select the template for the new policy. ... Select Add users to exclude or Add groups to exclude to select the users or groups that you want to exclude. | Fix: Set controls[0].ui.path and its rendered path to 'Insider Risk Management > Policies > Create policy > Policy template > policy category > template > Name and description > Admin units (if shown) > Users and groups > inclusion option > Exclude users and groups (optional) (preview) > Add users to exclude or Add groups to exclude', as documented at https://learn.microsoft.com/purview/insider-risk-management-configure. The lower-case inclusion option is a placeholder for the documented choice, not an invented label. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
 -->

@@ -77,15 +77,17 @@ changes:
     note: "Corrected after the independent check: removed unsupported claims about rollout stalls, arrival behaviour and who sees the views, narrowed two statements, and dropped two checklist items with no controls row."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 63 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 66 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 62
+  claims: 66
+  confirmed: 65
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -181,8 +183,8 @@ cost: Low. The only cost the sources show is admin time; the licence for these t
 impact: Low. Data security and compliance administrators are the audience.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support / behaviour: The inactivity pause means readiness figures can be stale in a tenant where nobody visits. | Found: Searched: DSPM readiness 60 days; readiness for Microsoft Copilot. Read DSPM considerations and learn-about. Current documentation says paused tenants see no Microsoft 365 information in certain existing views, not that the planned readiness figures remain visible but stale. | Fix: Remove ', so readiness figures can be stale in a tenant where nobody visits' from the Change & support bullet. Retain the preceding sentence about the documented pause in DSPM Microsoft 365 background refresh.
+- [unsupported, major] Risk assessment: Change & support / behaviour: The inactivity pause means readiness figures can remain stale in a tenant where nobody visits. | Found: Searched: "DSPM" "readiness" "60 days". Read DSPM considerations and learn-about; the pause hides Microsoft 365 information in existing views. Neither page documents stale figures in the planned readiness experience. | Fix: Remove ', so readiness figures can be stale in a tenant where nobody visits' from the Change & support bullet. Keep the preceding sentence about the documented Microsoft 365 background-refresh pause.
 -->

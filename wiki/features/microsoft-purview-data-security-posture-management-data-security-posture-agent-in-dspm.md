@@ -95,15 +95,17 @@ changes:
     note: "Correction: risk lowered to low, SCU capacity role and E5 inclusion wording fixed, limits and administrative-unit caveats added, deployment path completed and checklist limited to tabled controls."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 125 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 102
-  confirmed: 101
+  claims: 125
+  confirmed: 124
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -208,8 +210,8 @@ cost: Variable. The agent consumes security compute units (SCUs) every time it r
 impact: Low. It is aimed at data security admins and is run from the Microsoft Purview portal; the roadmap lists the Web platform only.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance; Governance controls / consistency: Every control the governance checklist asks readers to check or configure appears in the controls table. | Found: Checklist: 'Check SCU capacity'; 'Deploy ... record which identity option was chosen'; 'Start with prompts restricted'; 'Hold off scheduling prompts'. Table: agent deactivation, consumption monitoring, audit search. | Fix: The Before rollout capacity check and the At rollout deployment/identity, prompt-scope and scheduling steps have no corresponding controls-table rows. Remove those checklist steps or recast them as planning advice outside the checklist; do not add control rows in this correction.
+- [contradicted, minor] Governance guidance; Governance controls / consistency: Every control that the governance checklist asks readers to check or configure appears in the controls table. | Found: Checklist: 'Check SCU capacity'; 'Deploy ... record which identity option was chosen'; 'Start with prompts restricted'; 'Hold off scheduling prompts'. Table: agent deactivation, consumption monitoring, audit search. | Fix: Remove the Before rollout capacity-check bullet and the At rollout deployment/identity, prompt-scope and scheduling bullets from the governance checklist, or recast those four bullets as planning advice outside the checklist. Do not add control rows.
 -->

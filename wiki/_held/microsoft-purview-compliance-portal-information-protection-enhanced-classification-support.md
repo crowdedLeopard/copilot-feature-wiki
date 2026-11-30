@@ -40,11 +40,11 @@ sources:
   - title: "Test sensitive information types"
     url: "https://learn.microsoft.com/purview/sit-test-a-sit"
     kind: "learn"
+  - title: "Create a keyword dictionary"
+    url: "https://learn.microsoft.com/purview/sit-create-a-keyword-dictionary"
+    kind: "learn"
   - title: "Which Thai keywords a custom sensitive information type matches (keyword list) (PowerShell)"
     url: "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type-in-scc-powershell"
-    kind: "learn"
-  - title: "Which Thai terms a keyword dictionary holds (Microsoft Purview portal)"
-    url: "https://learn.microsoft.com/purview/sit-create-a-keyword-dictionary"
     kind: "learn"
   - title: "Which Thai terms a keyword dictionary holds (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpkeyworddictionary"
@@ -75,7 +75,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Information Protection > Classifiers > Sensitive info types > Create sensitive info type > Create pattern > Add a Primary element > Keyword dictionary"
+      path: "Information Protection > Classifiers > Sensitive info types > Create sensitive info type > Define patterns for this sensitive info type > Create pattern > New pattern > Add a Primary element > Keyword dictionary > Add a keyword dictionary"
       docs: "https://learn.microsoft.com/purview/sit-create-a-keyword-dictionary"
     api:
       kind: "powershell"
@@ -102,28 +102,32 @@ changes:
     note: "New briefing: Thai word breaker for sensitive information type keywords in Exchange, Teams, SharePoint and OneDrive, launched June CY2025."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 5 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected: roadmap status Launched; target and preview dates June CY2025 (not a launch month). Attributed the earlier keyword behaviour to the roadmap, removed unsupported data, storage and action claims, fixed the keyword dictionary path and trimmed checklist items without a control row."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 54
-  unconfirmed: 5
+  claims: 56
+  confirmed: 55
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "e9246be2dc8e41795796aa5a2d64479f"
+  attempts: 2
+  hash: "d02bdc9293ba20e46b034b058ffd4e81"
 ---
 
 ## What's changing
 
-Microsoft Purview classification has a Thai word breaker. Thai is written without spaces between words, so a keyword in a sensitive information type (SIT, the pattern Purview uses to recognise sensitive data) had to be entered exactly as it would appear in running text to match. The roadmap item states that with this feature spaces will be added automatically in keywords, which Microsoft says gives higher match accuracy across Exchange, Teams, OneDrive and SharePoint.
+Microsoft Purview classification has a Thai word breaker. Thai is written without spaces between words. The roadmap says classification previously relied on adding the right keywords when creating a sensitive information type (SIT, the pattern Purview uses to recognise sensitive data). The roadmap item states that with this feature spaces will be added automatically in keywords, which Microsoft says gives higher match accuracy across Exchange, Teams, OneDrive and SharePoint.
 
 Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. The Learn pages on SITs document a comparable behaviour for double-byte languages (Purview adds a space between each word in Chinese, Japanese and Korean, and removes punctuation), but at the time of writing (November 2026) they do not mention Thai. Whether the word breaker also applies to built-in SITs with Thai keywords, such as **Thai population identification code**, is not stated.
 
-The roadmap item is **Launched**, with a preview date and a target date of June CY2025, and lists both General Availability and Preview as release phases. It covers the Worldwide (Standard Multi-Tenant) cloud on the Web platform. Microsoft lists Thai classification support for endpoints (Windows and macOS devices) under a separate roadmap item, 365059, which also lists GCC, GCC High and DoD; this page covers the Microsoft 365 cloud locations only.
+The roadmap item is **Launched**, with a preview date and a target date of June CY2025, and lists both General Availability and Preview as release phases. It covers the Worldwide (Standard Multi-Tenant) cloud on the Web platform. Microsoft lists Thai classification support for endpoints under a separate roadmap item, 365059, which also lists GCC, GCC High and DoD; this page covers the Microsoft 365 cloud locations only.
 
 ## Why it matters
 
@@ -134,13 +138,13 @@ The flip side is that detection changed under existing policies. A Thai keyword 
 ## Risk assessment
 
 **Data exposure**
-- No change: the word breaker affects how keywords are matched, not what content Purview reads or where it is stored.
+- The roadmap describes a change to keyword matching.
 
 **Security & identity**
 - No change: the roadmap item describes no new identity, permission or role.
 
 **Autonomy & actions**
-- Better matching means DLP rules that use Thai keyword SITs can take their configured action (warn, block, notify) on more items. The action is whatever the policy already says; this feature adds none. Test each Thai SIT with the **Test** option or `Test-DataClassification` (controls table) to see the new match counts.
+- Better matching means DLP rules that use Thai keyword SITs can take their configured action (warn, block, notify) on more items. The roadmap describes improved keyword matching; it does not describe new policy actions. Test each Thai SIT with the **Test** option or `Test-DataClassification` (controls table) to see the new match counts.
 
 **Change & support**
 - Workarounds written for unspaced Thai, such as extra keyword variants, may now be redundant or produce duplicate matches. Microsoft Learn documents no guidance on whether to remove them.
@@ -164,7 +168,7 @@ Microsoft documents no meter, and publishes no separate licence or charge, for t
 ## Governance guidance
 
 ### Before rollout
-- List the custom sensitive information types that contain Thai keyword lists or keyword dictionaries (Information Protection > Classifiers > Sensitive info types), and the DLP and auto-labelling policies that use them.
+- List the custom sensitive information types that contain Thai keyword lists or keyword dictionaries (Information Protection > Classifiers > Sensitive info types).
 - Note the keyword variants added to work around unspaced Thai, so they can be reviewed against the new matching.
 
 ### At rollout
@@ -172,7 +176,6 @@ Microsoft documents no meter, and publishes no separate licence or charge, for t
 - Tell the service desk and Thai-language business units that DLP policy tips and blocks on Thai content may become more frequent.
 
 ### After rollout
-- Review DLP alerts on Thai content for new false positives in the first weeks after testing, and adjust keywords or confidence levels in the SIT.
 - Remove keyword variants that the test shows are now redundant, after re-testing the SIT.
 
 ## Governance controls
@@ -184,7 +187,7 @@ Microsoft documents no meter, and publishes no separate licence or charge, for t
 <tbody>
 <tr><td data-label="Control"><strong>Tenant switch to turn the Thai word breaker on or off</strong><br><small>Tenant</small><br><small class="controls__note">The roadmap describes the spacing as automatic. Microsoft Learn documents no setting for it at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which Thai keywords a custom sensitive information type matches (keyword list)</strong><br><small>Tenant</small><br><small class="controls__note">Existing control for SIT keywords; it does not switch the word breaker. Security &amp; Compliance PowerShell; the XML rule package holds the keywords.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Information Protection › Classifiers › Sensitive info types › Create sensitive info type › Create pattern › Primary element › Keyword list <a href="https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpSensitiveInformationTypeRulePackage -FileData ([System.IO.File]::ReadAllBytes('PathToUnicodeXMLFile'))</code> <a href="https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type-in-scc-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which Thai terms a keyword dictionary holds</strong><br><small>Tenant</small><br><small class="controls__note">Existing control; whether the word breaker applies to dictionaries is not stated. The cmdlet is available only in Security &amp; Compliance PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Information Protection › Classifiers › Sensitive info types › Create sensitive info type › Create pattern › Add a Primary element › Keyword dictionary <a href="https://learn.microsoft.com/purview/sit-create-a-keyword-dictionary" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpKeywordDictionary -Name &lt;dictionary name&gt; -FileData &lt;UTF-16 encoded terms&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpkeyworddictionary" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which Thai terms a keyword dictionary holds</strong><br><small>Tenant</small><br><small class="controls__note">Existing control; whether the word breaker applies to dictionaries is not stated. The cmdlet is available only in Security &amp; Compliance PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Information Protection › Classifiers › Sensitive info types › Create sensitive info type › Define patterns for this sensitive info type › Create pattern › New pattern › Add a Primary element › Keyword dictionary › Add a keyword dictionary <a href="https://learn.microsoft.com/purview/sit-create-a-keyword-dictionary" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpKeywordDictionary -Name &lt;dictionary name&gt; -FileData &lt;UTF-16 encoded terms&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpkeyworddictionary" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Testing how a sensitive information type matches Thai sample content</strong><br><small>Tenant</small><br><small class="controls__note">Reads results only. The UI test needs a listed Purview role group and an Exchange Online role; it supports unencrypted files, one at a time.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Information Protection › Classifiers › Sensitive info types › sensitive information type › Test <a href="https://learn.microsoft.com/purview/sit-test-a-sit" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Test-DataClassification -TextToClassify &lt;text&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/test-dataclassification" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -202,7 +205,7 @@ The UI test runs against one uploaded, unencrypted file at a time and does not r
 - Should keyword variants written for unspaced Thai be removed, or do they still match after the change?
 
 <!-- rationale
-risk: Low. The change improves keyword matching inside existing sensitive information types and policies; it reads no new data, but Thai content may start matching DLP rules it previously missed.
+risk: Low. The change improves keyword matching inside existing sensitive information types and policies, but Thai content may start matching DLP rules it previously missed.
 cost: Low. No separate licence or meter is published for the Thai word breaker; the known cost is admin time to re-test Thai sensitive information types and the DLP rules that use them.
 impact: Medium. Noticed by DLP and information protection admins, and by Thai-language users whose mail, chats and files may now trigger policy tips or blocks that Thai keywords used to miss.
 -->
@@ -210,13 +213,9 @@ impact: Medium. Noticed by DLP and information protection admins, and by Thai-la
 <!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing / behaviour: Previously a Thai SIT keyword had to be entered exactly as it would appear in running text to match. | Found: Searched: Purview Thai sensitive information types keywords previously exact match running text Word-Breaker 366697 launch June 2025; read the roadmap and SIT overview, custom SIT and PowerShell creation pages. None states this exact-match requirement. | Fix: Replace the historical explanation with: 'The roadmap says classification previously relied on adding the right keywords when creating a sensitive information type.'
-- [unsupported, blocker] front matter: changes[0].note / date: The feature launched in June CY2025. | Found: Searched: '366697' 'June' '2025' and Purview Thai Word-Breaker 366697 launch June 2025; read the supplied roadmap record. It gives targetDate June CY2025 and current status Launched, not the actual launch month. | Fix: Replace 'launched June CY2025' with 'roadmap status Launched; target and preview dates June CY2025'.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The word breaker does not change what content Purview reads and reads no new data. | Found: Searched: Purview Thai word breaker no change data access storage actions sensitive information type matching exact keywords. Read the record and SIT overview and creation pages; they describe keyword matching, not a guarantee of unchanged content access. | Fix: Replace 'No change: the word breaker affects how keywords are matched, not what content Purview reads or where it is stored' with 'The roadmap describes a change to keyword matching.' Remove 'it reads no new data' from the risk rationale.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The word breaker does not change where Purview stores content. | Found: Searched: Purview Thai word breaker no change data access storage actions sensitive information type matching exact keywords. Read the record and SIT overview and creation pages; no statement about this feature's content storage was found. | Fix: Remove 'or where it is stored' as part of replacing the Data exposure sentence with 'The roadmap describes a change to keyword matching.'
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The Thai word-breaker feature adds no policy actions. | Found: Searched: Purview Thai word breaker no change data access storage actions sensitive information type matching exact keywords. Read the roadmap, SIT overview and Teams DLP page; none explicitly establishes that this feature adds no actions. | Fix: Replace 'The action is whatever the policy already says; this feature adds none' with 'The roadmap describes improved keyword matching; it does not describe new policy actions.'
+- [contradicted, blocker] Open questions: string match or word match / absence: Whether Microsoft recommends string match or word match for Thai keyword lists remains an open question. | Found: For non-space-delimited languages like Chinese, Japanese, Thai, and Korean, "string match" improves classification accuracy by detecting keywords embedded inside larger words. | Fix: Replace that open-question bullet with: 'Microsoft's pattern-based detection guidance recommends string match for non-space-delimited languages, including Thai, to detect keywords embedded inside larger words.' Cite https://learn.microsoft.com/purview/deploymentmodels/depmod-reduce-false-positives-step1. Do not claim this page describes the new word breaker's implementation. | Source: https://learn.microsoft.com/purview/deploymentmodels/depmod-reduce-false-positives-step1
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / availability: Endpoint DLP covers Windows and macOS devices. | Found: Endpoint data loss prevention (Endpoint DLP) extends the activity monitoring and protection capabilities of DLP to Windows 10/11, macOS (the three latest released major versions) devices | Fix: Remove the parenthetical '(Windows and macOS devices)': roadmap item 365059 itself does not specify those operating systems, and the supporting general Endpoint DLP page is not cited. | Source: https://learn.microsoft.com/purview/endpoint-dlp-learn-about
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Purview keyword-dictionary route is Information Protection > Classifiers > Sensitive info types > Create sensitive info type > Create pattern > Add a Primary element > Keyword dictionary. | Found: On the Define patterns for this sensitive info type page, choose + Create pattern. ... Choose Add a Primary element and select Keyword dictionary. ... On the Add a keyword dictionary flyout | Fix: Replace the route with 'Information Protection > Classifiers > Sensitive info types > Create sensitive info type > Define patterns for this sensitive info type > Create pattern > New pattern > Add a Primary element > Keyword dictionary > Add a keyword dictionary'. This restores the documented wizard headings and reaches the flyout for entering or uploading terms. | Source: https://learn.microsoft.com/purview/sit-create-a-keyword-dictionary
-- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist's policy inventory, DLP alert review and confidence-level adjustment instructions are not all represented in the controls table. | Found: Checklist: 'the DLP and auto-labelling policies that use them'; 'Review DLP alerts'; 'adjust keywords or confidence levels'. Table: tenant word-breaker switch, SIT keyword list, keyword dictionary, and SIT testing. | Fix: Before rollout's DLP/auto-labelling policy inventory and After rollout's DLP alert review and confidence-level adjustment have no corresponding rows. Remove those checklist instructions; retain the existing SIT keyword inventory and testing guidance. Do not add control rows during this correction.
+- [supported, minor] What's changing; Scope / record: Microsoft lists Thai classification support for endpoints under separate roadmap item 365059. | Found: 365059: "Information Protection - Enhanced Classification Support for Thai Language in Endpoint"; "spaces will be added automatically in keywords which will ensure higher match accuracy in EndPoint." | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=365059 to sources as a roadmap source titled 'Microsoft 365 Roadmap item 365059'.
+- [supported, minor] What's changing / record: Endpoint roadmap item 365059 also lists GCC, GCC High and DoD. | Found: 365059: "clouds": ["Worldwide (Standard Multi-Tenant)", "GCC", "GCC High", "DoD"] | Fix: Cite https://www.microsoft.com/microsoft-365/roadmap?id=365059 for the endpoint item's cloud list.
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing / licensing: The classification option takes the licence of the Purview solution using the SIT, so the model is included. | Found: appropriate subscription licenses are required for use of each online service. ... Users benefit from DLP for Exchange Online, SharePoint Online, and OneDrive for Business when their emails and files are being inspected for sensitive information | Fix: Keep model 'included' and the named DLP licences, but cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description for the general requirement that users benefiting from a Purview service need that service's licence. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 -->
