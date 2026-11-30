@@ -91,10 +91,12 @@ changes:
     note: "Corrected after the independent check: retention and eDiscovery are documented for Copilot prompts and responses, so the gap is narrowed to voice-note recordings; cost rating raised to medium; app named Microsoft Copilot mobile app."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

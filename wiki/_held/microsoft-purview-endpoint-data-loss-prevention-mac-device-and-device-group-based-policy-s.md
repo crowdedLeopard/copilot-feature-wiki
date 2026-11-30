@@ -49,11 +49,14 @@ sources:
   - title: "New-DlpCompliancePolicy"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy"
     kind: "learn"
-  - title: "Per-device configuration status, policy sync status and valid user for Endpoint DLP (Microsoft Purview portal)"
+  - title: "Troubleshooting endpoint data loss prevention configuration and policy sync"
     url: "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync"
     kind: "learn"
-  - title: "Per-device configuration status, policy sync status and valid user for Endpoint DLP (Microsoft Graph)"
+  - title: "security: runHuntingQuery"
     url: "https://learn.microsoft.com/graph/api/security-security-runhuntingquery"
+    kind: "learn"
+  - title: "Manage rules for dynamic membership groups in Microsoft Entra ID"
+    url: "https://learn.microsoft.com/entra/identity/users/groups-dynamic-membership"
     kind: "learn"
 videos: []
 related: ["endpoint-dlp","microsoft-purview-endpoint-data-loss-prevention-device-health-reporting-dashboard-559267","microsoft-purview-endpoint-data-loss-prevention-endpoint-dlp-device-status-api-542792","microsoft-purview-endpoint-data-loss-prevention-allow-customer-to-scope-jit-audit-to-speci"]
@@ -62,7 +65,7 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Data loss prevention > policies > Create policy > Enterprise applications & devices > Custom > Custom policy > Full directory > Devices > Edit > Specific devices and device groups"
+      path: "Data loss prevention > policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > Edit > Specific devices and device groups"
       docs: "https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping"
     api: null
     note: "Default is All devices and device groups. The walkthrough accepts the default user scope All users, groups, and adaptive scopes; both scopes must match for enforcement."
@@ -70,35 +73,39 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Settings > Device onboarding > Devices"
+      path: "Settings > Device onboarding > Devices > device > Device details"
       docs: "https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync"
     api:
       kind: "graph"
       call: "POST /v1.0/security/runHuntingQuery"
       docs: "https://learn.microsoft.com/graph/api/security-security-runhuntingquery"
-    note: "Read-only monitoring. Via Graph, query the DeviceInfo table's DlpInfo column; least privileged permission is ThreatHunting.Read.All."
+    note: "Read-only monitoring. Via Graph, query the DeviceInfo table's DlpInfo column; least privileged permission is ThreatHunting.Read.All. The request body's Query property supplies the KQL query."
 confidence: "high"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-11-30"
 roadmapModified: "2026-02-10T00:15:36"
 changes:
   - date: "2026-11-29"
     note: "New briefing: device and device-group scoping for Endpoint DLP policies, including Macs on build 101.25072 or newer."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 6 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected: removed unsupported claims about older-build and Entra-registered Macs dropping out of policies and about checking build and join state in Purview; completed both admin paths; narrowed Entra group checklist steps."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 54 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
-  date: "2026-11-29"
-  version: 1
+  date: "2026-11-30"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 44
-  unconfirmed: 6
-  contradicted: 1
-  attempts: 1
-  hash: "a69d92d50c169f5ffe6b2e425deeb7da"
+  claims: 54
+  confirmed: 51
+  unconfirmed: 1
+  contradicted: 2
+  attempts: 2
+  hash: "a12ea7e8c53cd329f233c001ef172ef8"
 ---
 
 ## What's changing
@@ -115,7 +122,7 @@ The roadmap record lists the item as Launched, at General Availability, with a t
 
 Until a policy is changed, the device scope stays at the default of all devices and device groups, so existing Endpoint DLP policies keep applying to every onboarded device their users sign in to. The value is precision: a stricter USB or printing rule for shared or kiosk Macs, or a rule that applies on Windows devices but not on a user's Mac, without splitting users into separate groups.
 
-The cost of that precision is a second condition that must hold for a policy to apply. A Mac that runs an older build, or that is only Entra registered, or that drops out of a dynamic device group, falls outside a device-scoped policy and is not covered by it. Plan to treat device group membership and Mac build level as part of the DLP policy, not as separate endpoint housekeeping.
+The cost of that precision is a second condition that must hold for a policy to apply. A Mac that drops out of a dynamic device group falls outside a device-scoped policy and is not covered by it. Device scoping on macOS requires build 101.25072 or newer, and device scoping does not support Microsoft Entra registered devices. Plan to treat device group membership and Mac build level as part of the DLP policy, not as separate endpoint housekeeping.
 
 ## Risk assessment
 
@@ -128,7 +135,7 @@ The cost of that precision is a second condition that must hold for a policy to 
 - Microsoft's getting-started page warns that where a policy is scoped to devices whose signed-in users do not meet the onboarding criteria, those users or devices should be explicitly excluded, or enforcement may behave unexpectedly.
 
 **Autonomy & actions**
-- No change: the feature adds a scoping condition and takes no new action on files.
+- The feature adds device scope alongside user scope.
 
 **Change & support**
 - Macs below build 101.25072 do not get the feature, which can make one user's experience differ between devices in ways the help desk will need to explain.
@@ -152,8 +159,8 @@ Indirect costs are admin time: building and maintaining Entra ID device groups, 
 
 ### Before rollout
 - Identify which Endpoint DLP rules need to differ by device (shared Macs, kiosk devices, finance machines) and which can stay user-scoped.
-- Check Mac build levels and Entra join state on **Settings > Device onboarding > Devices**, since Macs below 101.25072 and Entra registered devices cannot be targeted.
-- Create the Microsoft Entra ID dynamic device groups the policies will use, and restrict who can edit their membership rules.
+- Confirm that Macs meet the documented build 101.25072 prerequisite and that devices are not merely Microsoft Entra registered before using device scope.
+- Confirm that the Microsoft Entra ID dynamic device groups the policies will use are ready before scoping a policy to them.
 
 ### At rollout
 - Create the device-scoped policy in the Purview portal under **Specific devices and device groups** on the **Devices** location, and keep the walkthrough's default of running it in simulation mode first.
@@ -161,7 +168,7 @@ Indirect costs are admin time: building and maintaining Entra ID device groups, 
 
 ### After rollout
 - Review the **Valid user** attribute and policy sync status for scoped Macs on the device onboarding page, or query the `DeviceInfo` table's `DlpInfo` column through advanced hunting.
-- Recheck device group membership after Mac fleet changes, because a device that leaves the group drops out of the policy.
+- Confirm that scoped Macs still show as in scope after Mac fleet changes, because a device that leaves the group drops out of the policy.
 
 ## Governance controls
 
@@ -170,8 +177,8 @@ Indirect costs are admin time: building and maintaining Entra ID device groups, 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which devices and device groups an Endpoint DLP policy applies to</strong><br><small>Group</small><br><small class="controls__note">Default is All devices and device groups. The walkthrough accepts the default user scope All users, groups, and adaptive scopes; both scopes must match for enforcement.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › policies › Create policy › Enterprise applications &amp; devices › Custom › Custom policy › Full directory › Devices › Edit › Specific devices and device groups <a href="https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Per-device configuration status, policy sync status and valid user for Endpoint DLP</strong><br><small>Tenant</small><br><small class="controls__note">Read-only monitoring. Via Graph, query the DeviceInfo table's DlpInfo column; least privileged permission is ThreatHunting.Read.All.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Device onboarding › Devices <a href="https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/security/runHuntingQuery</code> <a href="https://learn.microsoft.com/graph/api/security-security-runhuntingquery" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which devices and device groups an Endpoint DLP policy applies to</strong><br><small>Group</small><br><small class="controls__note">Default is All devices and device groups. The walkthrough accepts the default user scope All users, groups, and adaptive scopes; both scopes must match for enforcement.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › policies › Create policy › Enterprise applications &amp; devices › Categories › Custom › Regulations › Custom policy › Admin units › Full directory › Devices › Edit › Specific devices and device groups <a href="https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Per-device configuration status, policy sync status and valid user for Endpoint DLP</strong><br><small>Tenant</small><br><small class="controls__note">Read-only monitoring. Via Graph, query the DeviceInfo table's DlpInfo column; least privileged permission is ThreatHunting.Read.All. The request body's Query property supplies the KQL query.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Device onboarding › Devices › device › Device details <a href="https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/security/runHuntingQuery</code> <a href="https://learn.microsoft.com/graph/api/security-security-runhuntingquery" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -189,22 +196,14 @@ The Security & Compliance PowerShell references for New-DlpCompliancePolicy and 
 <!-- rationale
 risk: Low. A policy's device scope defaults to All devices and device groups, so nothing changes until an admin narrows it; the exposure is a device-scoped policy that silently stops applying where a user or device falls outside the scope.
 cost: Low. Endpoint DLP is included in Microsoft 365 E5/A5/G5 and the Purview and Information Protection & Governance plans the service description lists; the cost is admin time building device groups and updating Macs.
-impact: Low. Only compliance and security admins see the new scoping option; end users notice only if a device-scoped policy is set up and changes which rules apply on their Mac.
+impact: Low. The new scoping option is an administrator configuration control. End users notice only if a device-scoped policy is set up and changes which rules apply on their Mac.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters: second paragraph / applicability: A Mac running an older build falls outside a device-scoped policy and is not covered by it. | Found: Searched: 'Endpoint DLP device scoping older macOS build enforcement policy ignored'; read DLP policy reference, macOS onboarding overview and Endpoint DLP learn-about. They require build 101.25072 but do not state enforcement behavior on older builds. | Fix: Replace the older-build enforcement assertion with 'Device scoping on macOS requires build 101.25072 or newer.' Do not infer that an older build causes a policy to stop applying. Source: https://learn.microsoft.com/purview/device-onboarding-macos-overview.
-- [unsupported, blocker] Why it matters: second paragraph / applicability: A Mac that is only Entra registered falls outside a device-scoped policy and is not covered by it. | Found: Searched: 'Endpoint DLP device scoping macOS older build 101.25072 policy enforcement Entra registered device build join status'; read DLP policy reference and device-scoping walkthrough. Unsupported registration is stated, but its runtime enforcement outcome is not. | Fix: Remove the assertion that Entra registration causes a policy to stop applying; retain only 'Device scoping does not support Microsoft Entra registered devices.' Source: https://learn.microsoft.com/purview/dlp-policy-reference.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no new action on files. | Found: Searched: 'Endpoint DLP device scoping feature no new actions files'; read device-scoping walkthrough, DLP policy reference and Endpoint DLP learn-about. They describe scoping and existing protective actions, not an explicit guarantee of no new actions. | Fix: Replace the bullet with 'The feature adds device scope alongside user scope.' Source: https://learn.microsoft.com/purview/dlp-policy-reference.
-- [unsupported, blocker] Governance guidance: Before rollout, second bullet / admin-path: Administrators can check the Mac build against 101.25072 at Purview Settings > Device onboarding > Devices. | Found: Searched: 'Purview Device onboarding Devices macOS build version Entra join status device scoping'; read dlp-edlp-tshoot-sync and macOS onboarding overview. Device details list Defender engine/client versions, but do not identify the field corresponding to build 101.25072. | Fix: Remove the claimed reporting location for the build check. Replace the second Before rollout bullet with 'Confirm that Macs meet the documented build 101.25072 prerequisite and that devices are not merely Microsoft Entra registered before using device scope.' Sources: https://learn.microsoft.com/purview/device-onboarding-macos-overview and https://learn.microsoft.com/purview/dlp-policy-reference.
-- [unsupported, blocker] Governance guidance: Before rollout, second bullet / admin-path: Administrators can check Entra join state at Purview Settings > Device onboarding > Devices. | Found: Searched: 'Purview Devices list Entra join type device build version Device onboarding'; read dlp-edlp-tshoot-sync and Entra manage-device-identities search excerpts. Join type is documented in Entra's device list, not in the cited Purview device attributes. | Fix: Remove the assertion that Purview's device list reports Entra join state; use the narrowed Before rollout bullet specified for the build-location finding, without a reporting path.
+- [contradicted, blocker] Governance controls: paragraph after table / role: Entra group owners, as well as administrators, effectively control the reach of a policy scoped through their dynamic device groups. | Found: Owners of dynamic membership groups must have the Groups Administrator, Intune Administrator, or User Administrator role to edit rules for dynamic membership groups. | Fix: Replace 'The device groups themselves are managed in Microsoft Entra ID, outside Purview, so the Entra group owners and administrators effectively control a device-scoped policy's reach.' with 'The device groups themselves are managed in Microsoft Entra ID, outside Purview. Owners of dynamic membership groups need the Groups Administrator, Intune Administrator, or User Administrator role to edit their membership rules; ownership alone does not grant that authority.' Cite https://learn.microsoft.com/entra/fundamentals/users-default-permissions. | Source: https://learn.microsoft.com/entra/fundamentals/users-default-permissions
+- [unsupported, blocker] Risk assessment: Data exposure; Governance guidance: After rollout / applicability: Device onboarding can confirm device-scoped policy coverage and show that a scoped Mac remains in device scope after fleet changes. | Found: Searched: Purview Endpoint DLP device onboarding view device policy in scope device group membership coverage Valid user. Read dlp-edlp-tshoot-sync and device-scoping walkthrough; search returned device health reports. Found user validity and sync status, not per-policy device-scope confirmation. | Fix: Replace 'Check coverage per device on Settings > Device onboarding > Devices (controls table).' with 'Review device configuration status, policy sync status and Valid user on Settings > Device onboarding > Devices (controls table).' Replace 'Confirm that scoped Macs still show as in scope after Mac fleet changes, because a device that leaves the group drops out of the policy.' with 'After Mac fleet changes, review device-group membership against the policy's selected device scope.' The documented status fields at https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync do not confirm membership in a particular policy's device scope.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: The printed Purview policy-creation path reaches Specific devices and device groups. | Found: Select the **Custom** from the **Categories** then **Custom policy** template from **Regulations**. ... Accept the default **Full directory** under **Admin units**. ... Select **Edit** on the **Devices** location. ... Select **Specific devices and device groups** | Fix: Include the omitted headings: 'Data loss prevention > policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom policy > Admin units > Full directory > Devices > Edit > Specific devices and device groups'. Source: https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping. | Source: https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping
-- [supported, minor] controls[1].ui; Risk assessment; Governance guidance: After rollout / admin-path: Settings > Device onboarding > Devices is the Purview page for per-device configuration, policy sync and valid-user information. | Found: Sign in to the Microsoft Purview portal > **Settings** (gear icon in the upper right corner) > **Device onboarding** > **Devices**. ... Select a device to open the details pane for more information on the specific device attributes under **Device details**. | Fix: Complete controls[1].ui.path as 'Settings > Device onboarding > Devices > device > Device details'. Source: https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync. | Source: https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync
-- [supported, minor] controls[1].api / command: POST /v1.0/security/runHuntingQuery runs a read-only advanced-hunting query for device data. | Found: POST https://graph.microsoft.com/v1.0/security/runHuntingQuery ... In the request body, provide a JSON object with the `Query` property, and optionally include the `Timespan` and `workspaceId` properties. | Fix: Add to controls[1].note: 'The request body's Query property supplies the KQL query.' Keep the method and versioned path unchanged. Source: https://learn.microsoft.com/graph/api/security-security-runhuntingquery. | Source: https://learn.microsoft.com/graph/api/security-security-runhuntingquery
-- [supported, minor] Security & identity; Governance controls: first paragraph / behaviour: Changing Entra dynamic group membership rules can change the devices a device-scoped policy covers. | Found: If users or devices satisfy a rule on a group, they're added as members of that group. If they no longer satisfy the rule, they're removed. You can't manually add or remove a member of a dynamic membership group. | Fix: Cite https://learn.microsoft.com/entra/identity/users/groups-dynamic-membership for the dynamic-membership premise. The effect on policy reach is the wiki's analysis based on the already-cited user-and-device scope rule. | Source: https://learn.microsoft.com/entra/identity/users/groups-dynamic-membership
-- [unsupported, minor] rationale: impact / behaviour: Only compliance and security admins see the new scoping option. | Found: Searched: 'Purview Endpoint DLP device scoping administrator permissions view policy security reader compliance administrator'; read device-scoping walkthrough and DLP policy-reference permissions excerpts. No passage restricts visibility exclusively to these audiences. | Fix: Replace the first sentence of the impact rationale with 'Low. The new scoping option is an administrator configuration control.' Keep the existing conditional statement about end-user impact. Source: https://learn.microsoft.com/purview/endpoint-dlp-create-policy-device-scoping.
-- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist asks administrators to create, restrict editing of and recheck Entra device groups, but the controls table has no group-management row. | Found: Create the Microsoft Entra ID dynamic device groups the policies will use, and restrict who can edit their membership rules. ... Recheck device group membership after Mac fleet changes ... The table lists only policy device scope and DLP device-status monitoring. | Fix: The Entra group-management steps have no corresponding controls-table row. Remove those checklist steps or narrow them to advice to confirm group readiness without directing configuration of an unlisted control; do not add a new row as part of this correction.
+- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist tells administrators to check Entra dynamic device groups, but that control has no row in the controls table. | Found: Confirm that the Microsoft Entra ID dynamic device groups the policies will use are ready before scoping a policy to them. ... Table rows: Which devices and device groups an Endpoint DLP policy applies to; Per-device configuration status, policy sync status and valid user for Endpoint DLP. | Fix: The Before rollout step 'Confirm that the Microsoft Entra ID dynamic device groups the policies will use are ready before scoping a policy to them' has no corresponding Entra group-management row. Remove that checklist bullet rather than adding an unverified control row.
 -->

@@ -77,15 +77,17 @@ changes:
     note: "Corrected after the independent check: default state is now a per-message author choice, the Usage audience path includes the wizard steps, and the autonomy statement and two checklist items were narrowed."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-23"
+  status: "verified-with-gaps"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -192,4 +194,10 @@ Microsoft Learn documents no API for authoring, targeting or cancelling organiza
 risk: Low. It adds a way for message authors to choose recipients by Copilot usage; the two segments hold only users with a Microsoft Copilot licence, and authoring is gated by the Organizational Messages Writer role.
 cost: Low. The Learn page ties advanced targeting, including Usage, to Microsoft 365, Office 365 or Windows Enterprise E3 or E5 licences and documents no separate meter; the cost is author and approver time.
 impact: Low. Admins and message authors choose it; end users notice only a message an author aims at them, which for these segments means Copilot-licensed users who have not used Copilot recently.
+-->
+
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope; controls[0].note / licensing: Advanced targeting requires a tenant with at least one Microsoft 365 E3/E5, Office 365 E3/E5 or Windows Enterprise E3/E5 licence. | Found: Microsoft 365 E3, or E5 license. Office 365 E3 or Office 365 E5 license. Windows Enterprise E3 or E5 license. | Fix: Append to controls[0].note: 'The main Learn page includes Office 365 E3/E5 in its general advanced-features requirement, but the FAQ says Windows custom messages require Windows E3/E5 or Microsoft 365 E3/E5; check this distinction when following the Windows Spotlight > Create your own route.' Cite https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365-faq, which states: 'Windows custom messages require Windows E3 or E5, or Microsoft 365 E3, or E5.' | Source: https://learn.microsoft.com/microsoft-365/admin/misc/organizational-messages-microsoft-365
 -->

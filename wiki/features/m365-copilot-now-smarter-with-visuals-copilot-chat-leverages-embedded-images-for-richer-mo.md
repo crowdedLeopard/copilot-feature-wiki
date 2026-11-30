@@ -82,15 +82,17 @@ changes:
     note: "First briefing for this item: Launched roadmap item with no Learn page of its own; controls are the app-level block and Restricted Content Discovery."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 51 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 44
+  claims: 51
+  confirmed: 50
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -197,10 +199,10 @@ cost: Low. The roadmap record names no charge, and Learn says Copilot Chat is av
 impact: Medium. People who ask Copilot Chat about documents that contain charts, diagrams or screenshots will notice different, fuller answers; administrators see no new setting.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: 'Two Learn release-note entries are close but are not this item' / behaviour: The September 2025 uploaded-image release-note capability is not this roadmap item. | Found: Searched: "Copilot Chat" "embedded images" "September" "2025" "June"; "560540" Copilot Chat. Read both release-note entries and record; no source establishes whether the September capability and this item are distinct. | Fix: Replace 'Two Learn release-note entries are close but are not this item' with 'Two Learn release-note entries describe related capabilities; neither identifies roadmap item 560540.'
+- [unsupported, major] What's changing: Two Learn release-note entries are close but are not this item / behaviour: The September 2025 uploaded-image release-note capability is not this roadmap item. | Found: Searched: Copilot Chat embedded images Word PowerPoint PDF pricing meter licensing; "Copilot Chat" "embedded images" "560540" default license. Read both release-note image entries and roadmap record. No passage establishes whether the September capability and this item are distinct. | Fix: Replace 'Two Learn release-note entries are close but are not this item' with 'Two Learn release-note entries describe related capabilities; neither identifies roadmap item 560540.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout; Governance controls / applicability: Learn says the Integrated Apps block blocks Copilot in the Copilot app, Teams, Outlook and Copilot Chat on the web for all users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: After this statement add: 'However, the Integrated Apps documentation says the app is blocked only in the Microsoft Copilot application and Outlook, and Teams continues to honour Teams admin center settings; Microsoft's pages disagree about Teams coverage.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
+- [supported, minor] controls[0].governs and note; Governance guidance: Before rollout; Governance controls / applicability: The Integrated Apps block blocks the whole Copilot app, including Copilot Chat in the Copilot app, Teams, Outlook and on the web, for all users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: After the host-coverage statement add: 'However, the Integrated Apps documentation says the app is blocked only in the Microsoft Copilot application and Outlook, and Teams continues to honour Teams admin center settings; Microsoft's pages disagree about Teams coverage.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
 -->

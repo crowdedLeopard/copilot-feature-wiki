@@ -3,7 +3,7 @@
   "roadmapId": 554937,
   "title": "Exchange Online: change a meeting organiser with PowerShell",
   "status": "verified-with-gaps",
-  "date": "2026-11-23",
+  "date": "2026-11-30",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,18 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 57,
-    "confirmed": 57,
+    "claims": 60,
+    "confirmed": 59,
     "unconfirmed": 0,
-    "contradicted": 0,
+    "contradicted": 1,
     "blocker": 0,
     "major": 0,
-    "minor": 2
+    "minor": 3
   },
-  "summary": "The command, transfer limitations and roadmap details are supported by Microsoft's documentation. Licensing should distinguish Exchange Online's published subscription requirement from the absence of a cmdlet-specific licence or meter, and the permissions guidance should be cited directly.",
+  "summary": "The command, transfer behaviour and roadmap scope are supported by Microsoft's documentation. Licensing should acknowledge Exchange Online's published subscription requirement rather than describe entitlement as wholly unpublished; the permissions guidance also needs a citation and the checklist should acknowledge its missing control row.",
   "claims": [
     {
       "n": 1,
+      "where": "title; summary; What's changing; rationale: risk",
+      "type": "behaviour",
+      "claim": "Exchange Online administrators can change the organiser of an existing meeting or meeting series with Invoke-ChangeMeetingOrganizer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "Use the Invoke-ChangeMeetingOrganizer cmdlet to change the organizer of an existing meeting or meeting series.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -36,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -47,29 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 4,
-      "where": "front matter: platforms; Scope",
-      "type": "record",
-      "claim": "The record lists the Web platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is June CY2026.",
@@ -80,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record provides no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -91,7 +80,29 @@
       "fix": null
     },
     {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 7,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: products",
       "type": "record",
       "claim": "The roadmap product is Microsoft 365.",
@@ -102,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-09-29T23:05:21.",
@@ -113,76 +124,87 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "title; summary; What's changing; controls[0].governs; rationale: risk",
-      "type": "behaviour",
-      "claim": "Exchange Online administrators can change the organiser of an existing meeting or meeting series with Invoke-ChangeMeetingOrganizer.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
-      "quote": "Use the Invoke-ChangeMeetingOrganizer cmdlet to change the organizer of an existing meeting or meeting series.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
-      "where": "front matter: defaultState; summary; Why it matters; Risk assessment: Autonomy; rationale: impact",
+      "where": "front matter: defaultState; summary; Why it matters; Autonomy & actions; rationale: impact",
       "type": "default",
-      "claim": "The transfer is admin-opt-in: it changes a selected meeting when an administrator runs the command, not automatically on arrival.",
+      "claim": "The transfer is admin-opt-in: a meeting changes when an administrator runs the transfer command, not merely when the capability arrives.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
-      "quote": "This example changes the organizer of the meeting that has the specified EventId value from `chris@contoso.com` to `adele@contoso.com`, effective from the next meeting instance.",
+      "source": "roadmap record",
+      "quote": "Allows the administrator of an Exchange Online tenant to change the organizer of an existing meeting or meeting series via a PowerShell cmdlet.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost",
+      "where": "front matter: licensing.model; Cost and licensing; Open questions; rationale: cost",
       "type": "licensing",
-      "claim": "Licensing is unknown because a licence specific to this cmdlet has not been published.",
+      "claim": "Licensing is unknown because a licence specific to the cmdlet has not been published.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
       "quote": "Each user who accesses the Exchange Online service must be assigned to a subscription plan, and each user subscription has its own mailbox.",
       "severity": "minor",
-      "fix": "Set licensing.model to included. Replace the licensing notes with: 'Each user who accesses Exchange Online must be assigned to a subscription plan. No cmdlet-specific licence or meter is documented at the time of writing (November 2026).' Cite the existing Exchange Online service description. Replace 'A licence for this feature is not yet published' in Cost and licensing with 'Exchange Online publishes a user subscription requirement, but no cmdlet-specific licence is documented.' Replace 'licensing is not yet published' in the cost rationale with 'no cmdlet-specific licence or meter is documented'."
+      "fix": "Set licensing.model to included. Replace the notes with 'Each user who accesses Exchange Online must be assigned to a subscription plan. No cmdlet-specific licence or meter is documented at the time of writing (November 2026).' In Cost and licensing replace 'A licence for this feature is not yet published' with 'Exchange Online publishes a user subscription requirement, but no cmdlet-specific licence is documented.' Replace 'licensing is not yet published' in the cost rationale with 'no cmdlet-specific licence or meter is documented'. Narrow the licensing open question to 'Will Microsoft publish a cmdlet-specific licence requirement on the Exchange Online service description or cmdlet page?' Keep the existing service-description citation."
     },
     {
       "n": 12,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The roadmap and cmdlet reference publish no cmdlet-specific licence, price or meter.",
+      "claim": "No cmdlet-specific licence is named by the roadmap, cmdlet reference or Exchange Online service description.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Invoke-ChangeMeetingOrganizer\" license licensing price meter. Read the roadmap, full cmdlet reference and Exchange Online service description; none names a cmdlet-specific licence, price or meter.",
+      "quote": "Searched: \"Invoke-ChangeMeetingOrganizer\" \"license\" \"meter\" \"role\" \"audit\". Read the roadmap record, full Invoke-ChangeMeetingOrganizer reference and Exchange Online service description; none names a cmdlet-specific licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Exchange PowerShell supports Invoke-ChangeMeetingOrganizer -Identity <mailbox> -EventId <EventId> -NewOrganizer <SMTP address> to change the organiser.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No cmdlet-specific meter or charge is documented in the cited sources.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
-      "quote": "Invoke-ChangeMeetingOrganizer -Identity chris@contoso.com -EventId AAMkAGRlMGI0 -NewOrganizer adele@contoso.com",
+      "source": null,
+      "quote": "Searched: \"Invoke-ChangeMeetingOrganizer\" \"license\" \"meter\" \"role\" \"audit\". Read the roadmap, cmdlet reference and Exchange Online service description; none publishes a meter or charge for this cmdlet.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "controls[0].ui; Governance controls table and prose",
+      "where": "controls[0].ui; Governance controls",
       "type": "absence",
-      "claim": "No admin-centre UI for transferring the organiser is documented at the time of writing.",
+      "claim": "Microsoft Learn documents no admin-centre screen for transferring the meeting organiser.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: change transfer meeting organizer Exchange Online admin center UI tenant switch enable disabled. Read cmdlet reference and search excerpts for Exchange admin center and Exchange Online; no transfer UI found.",
+      "quote": "Searched: \"change meeting organizer\" \"admin center\" \"enable\" \"default\". Results describe the cmdlet, unrelated Teams controls and Q&A workarounds, not an admin-centre transfer screen. Read the full cmdlet reference.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Invoke-ChangeMeetingOrganizer -Identity <mailbox> -EventId <EventId> -NewOrganizer <SMTP address> changes the meeting organiser using Exchange PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "Invoke-ChangeMeetingOrganizer\n    [-Identity] <MailboxIdParameter>\n    [-EventId] <String>\n    [-NewOrganizer] <String>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; Scope; Governance controls",
+      "type": "availability",
+      "claim": "The cmdlet is available only in the cloud-based service and applies to Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "This cmdlet is available only in the cloud-based service.\nApplicable: Exchange Online",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].note; Security & identity; Governance controls",
       "type": "role",
-      "claim": "Assigned Exchange permissions are required to run the cmdlet.",
+      "claim": "Running the cmdlet requires assigned permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "You need to be assigned permissions before you can run this cmdlet.",
@@ -190,32 +212,32 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls; Open questions",
+      "n": 18,
+      "where": "controls[0].note; Security & identity; Governance controls; Open questions",
       "type": "absence",
       "claim": "The cmdlet reference does not name its required role or role group.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Invoke-ChangeMeetingOrganizer\" permissions role audit. Read full cmdlet reference, Find the permissions required to run any Exchange cmdlet, and Permissions in Exchange Online excerpts; no named cmdlet-specific role found.",
+      "quote": "Searched: \"Invoke-ChangeMeetingOrganizer\" \"license\" \"meter\" \"role\" \"audit\". Read the full cmdlet reference and Find the permissions required to run any Exchange cmdlet; the reference links a discovery procedure but names no cmdlet-specific role.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 19,
       "where": "controls[0].note; Governance guidance: At rollout",
       "type": "command",
-      "claim": "The -Subject parameter can select a meeting by subject instead of -EventId.",
+      "claim": "The cmdlet accepts -Subject instead of -EventId to select a meeting by subject.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
-      "quote": "Invoke-ChangeMeetingOrganizer -Identity chris@contoso.com -Subject \"Weekly Status Sync\" -NewOrganizer adele@contoso.com",
+      "quote": "Invoke-ChangeMeetingOrganizer\n    [-Identity] <MailboxIdParameter>\n    [-Subject] <String>\n    [-NewOrganizer] <String>",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "controls[0].note; Risk assessment: Autonomy & actions; Governance guidance; Governance controls",
+      "n": 20,
+      "where": "controls[0].note; Autonomy & actions; Governance guidance: At rollout",
       "type": "command",
-      "claim": "-WhatIf previews the command without making changes.",
+      "claim": "-WhatIf previews the operation without making changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "The WhatIf switch shows what the command does without making any changes.",
@@ -223,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 21,
       "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap gives continuity and history during role changes, leave or offboarding as uses for transferring a long-running series.",
+      "claim": "The roadmap gives continuity and history during role changes, leave or offboarding as uses for the transfer.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This can be used, for example, to maintain continuity and history of a long-running meeting series in cases where the meeting organizer has a new role, is on leave, or during the offboarding process.",
@@ -234,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says the new organiser can maintain event time, recurrence, attendees and description.",
+      "claim": "The roadmap says the new organiser can maintain time, recurrence, attendees and description.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Once the meeting is transferred, the new organizer will be able to maintain all properties of the event including meeting time and recurrence, attendees, and description.",
@@ -245,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "What's changing; Governance guidance: At rollout",
-      "type": "default",
-      "claim": "Without a specified transfer date, the change takes effect from the next series instance.",
+      "type": "behaviour",
+      "claim": "Without an explicit transfer date, the series transfer starts from its next instance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "If you don't use this parameter, the series transfer starts from the next instance.",
@@ -256,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "command",
-      "claim": "-TransferSeriesStartDate sets a future effective date for the handover.",
+      "claim": "-TransferSeriesStartDate sets a future effective date for the transfer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "The TransferSeriesStartDate parameter specifies the effective date for changing the organizer. Meeting instances before this effective date remain with the original organizer. The value must be a date in the future.",
@@ -267,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Instances before the effective date remain unchanged in the original organiser's calendar.",
@@ -278,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Instances after the effective date move to the new organiser's calendar.",
+      "claim": "Instances after the effective date move to the new organiser's calendar for them to manage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "Meeting instances after the effective date move to the new organizer's calendar, where the new organizer can manage them.",
@@ -289,7 +311,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The previous organiser is not retained as an attendee.",
@@ -300,18 +322,18 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 28,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The new organiser can manually invite the previous organiser again.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
-      "quote": "but the new organizer can manually re-invite them.",
+      "quote": "the new organizer can manually re-invite them.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 29,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
       "claim": "Attendees in the same Exchange Online organisation do not need to re-RSVP.",
@@ -322,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Why it matters; Governance guidance: After rollout",
+      "n": 30,
+      "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Internal attendees' calendar entries are silently updated with the new organiser.",
+      "claim": "Internal attendees' calendar instances are silently updated with the new organiser.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "the meeting instances on their calendars are silently updated with the new organizer information.",
@@ -333,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 31,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Internal attendees retain local meeting properties such as Reminder and Category.",
+      "claim": "Internal attendees retain their local meeting settings, including Reminder and Category.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "Any changes attendees made to local meeting properties, such as Reminder, Category, Show As (Free/Tentative/Busy), and Private, are preserved.",
@@ -344,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance; rationale: risk",
+      "n": 32,
+      "where": "What's changing; Autonomy & actions; Governance guidance: Before rollout; rationale: risk",
       "type": "behaviour",
-      "claim": "External attendees and hybrid on-premises mailbox attendees receive an ending message from the old organiser.",
+      "claim": "External and on-premises hybrid attendees receive an ending message from the old organiser.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "Other meeting attendees, including attendees outside the organization or with mailboxes hosted on-premises in a hybrid deployment, receive a meeting message from the old organizer that ends the meeting series",
@@ -355,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "summary; What's changing; Risk assessment; Cost and licensing; Governance guidance; rationale: risk",
+      "n": 33,
+      "where": "summary; What's changing; Autonomy & actions; Cost and licensing; rationale: risk",
       "type": "behaviour",
-      "claim": "Those attendees subsequently receive a new series invitation from the new organiser.",
+      "claim": "External and on-premises hybrid attendees then receive an invitation from the new organiser.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "followed by an invitation message from the new organizer for the new series.",
@@ -366,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 34,
       "where": "What's changing; Cost and licensing",
       "type": "behaviour",
-      "claim": "Attendees outside the Exchange Online organisation need to re-RSVP.",
+      "claim": "Attendees outside the Exchange Online organisation must re-RSVP.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "External attendees need to re-RSVP and recreate their changes to local meeting properties.",
@@ -377,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "What's changing; Risk assessment: Change & support; rationale: risk",
+      "n": 35,
+      "where": "What's changing; Change & support; rationale: risk",
       "type": "behaviour",
-      "claim": "Transferring a Teams-enabled meeting does not update the associated Teams online meeting's organiser.",
+      "claim": "Transferring a Teams-enabled meeting does not change the associated Teams online meeting organiser.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "For Teams-enabled meetings, changing the meeting organizer doesn't update the organizer of the associated Teams online meeting.",
@@ -388,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What's changing; Governance guidance: At rollout",
+      "n": 36,
+      "where": "What's changing; Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Microsoft advises the new organiser to update the series with new Teams meeting information.",
+      "claim": "Microsoft advises the new organiser to update the series with new Teams meeting information to join and manage it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "The new organizer should manually update the series with new Teams meeting information so they can join and manage the online meeting.",
@@ -399,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance",
+      "n": 37,
+      "where": "What's changing; Data exposure; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The new organiser might not have permission to access OneDrive attachments or links.",
+      "claim": "The new organiser might lack permission to access OneDrive attachments and links.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "For OneDrive attachments and links, the new organizer might not have permission to access the file",
@@ -410,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
+      "n": 38,
+      "where": "Data exposure; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Microsoft advises removing and re-adding a copy of inaccessible OneDrive attachments or links.",
+      "claim": "Microsoft advises manually removing and re-adding a copy of inaccessible OneDrive attachments or linked files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "For OneDrive attachments and links, the new organizer might not have permission to access the file, and should manually remove and re-add a copy.",
@@ -421,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 39,
       "where": "What's changing; Governance guidance: After rollout; Open questions",
       "type": "record",
-      "claim": "The roadmap describes user-initiated organiser changes in Modern Calendar in OWA, New Outlook and Teams as a subsequent feature.",
+      "claim": "User-initiated organiser transfer in Modern Calendar in OWA, New Outlook and Teams is a subsequent feature, not this roadmap item's administrator capability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "A subsequent feature will enable users to to change the organizer via Modern Calendar in OWA, New Outlook, and Teams.",
@@ -432,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 40,
       "where": "What's changing",
       "type": "record",
-      "claim": "For that subsequent user-initiated transfer, the new organiser must accept before completion.",
+      "claim": "For that subsequent user-initiated feature, the new organiser must accept before transfer completes.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "For user-initiated transfers the new organizer must accept the meeting before the transfer completes.",
@@ -443,10 +465,21 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Security & identity; controls[0].api",
+      "n": 41,
+      "where": "Data exposure",
+      "type": "behaviour",
+      "claim": "Meeting properties, including description and attendees, transfer as-is.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "The meeting's properties are transferred to the new organizer's calendar as-is.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Security & identity; controls[0].api",
       "type": "command",
-      "claim": "-Identity identifies the current organiser's mailbox.",
+      "claim": "-Identity identifies the current meeting organiser's mailbox.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "The Identity parameter specifies the mailbox of the current meeting organizer. You can use any value that uniquely identifies the mailbox.",
@@ -454,21 +487,32 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Security & identity; Scope",
-      "type": "availability",
-      "claim": "The new organiser must be a user in the same Exchange Online organisation.",
+      "n": 43,
+      "where": "Security & identity; Scope; controls[0].api",
+      "type": "behaviour",
+      "claim": "The new organiser, supplied as an SMTP email address, must be a user in the same Exchange Online organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
-      "quote": "The new organizer must be a user in the same Exchange Online organization.",
+      "quote": "The NewOrganizer parameter specifies the SMTP email address of the new meeting organizer. The new organizer must be a user in the same Exchange Online organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 44,
+      "where": "Autonomy & actions; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Additional cancellation and invitation messages are sent for rescheduled instances after the effective date.",
+      "claim": "A subject match finding several meetings returns matches rather than changing one.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "Because the Subject parameter is used, the change happens only if a single meeting matches the subject. If multiple meetings match, the command returns the list of matches so you can rerun the command using the EventId parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Each rescheduled instance after the effective date generates additional cancellation and invitation messages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "More cancellation and invitation messages are sent for each meeting exception (for example, a rescheduled meeting time) after the effective date.",
@@ -476,21 +520,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Change & support",
+      "n": 46,
+      "where": "Change & support",
       "type": "behaviour",
-      "claim": "The new organiser might not be able to join or manage the existing online meeting until its information is updated.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
-      "quote": "If the meeting included online meeting information, the new organizer might not have permission to join or manage the existing online meeting, and should manually update the series with new online meeting information.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "After a transfer, the series portion remaining on the original organiser's calendar cannot be transferred again.",
+      "claim": "The portion of a transferred series left in the original organiser's calendar cannot be transferred again.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "After a meeting is transferred, you can't transfer again any portion of the series that remains on the original organizer's calendar.",
@@ -498,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Change & support; Scope",
-      "type": "availability",
-      "claim": "Only meetings on the user's default calendar can be transferred.",
+      "n": 47,
+      "where": "Change & support; Scope",
+      "type": "behaviour",
+      "claim": "The cmdlet transfers only meetings on the user's default calendar.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "You can transfer only meetings on the user's default calendar.",
@@ -509,10 +542,43 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Change & support; Scope",
-      "type": "availability",
-      "claim": "Meetings in Group or Shared mailboxes cannot be transferred.",
+      "n": 48,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft provides guidance for finding the roles and role groups that allow a particular Exchange cmdlet in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/exchange/find-exchange-cmdlet-permissions",
+      "quote": "This procedure shows the role-based access control (RBAC) management roles and role groups that give you access to a specified cmdlet",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/powershell/exchange/find-exchange-cmdlet-permissions to sources and link 'guidance on finding the permissions required to run any Exchange cmdlet' to that page."
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance: Before rollout; controls",
+      "type": "consistency",
+      "claim": "The checklist instructs readers to check assigned cmdlet permissions, but the controls table has no permissions control row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "check the permissions assigned for it against the guidance on finding the permissions required to run any Exchange cmdlet; table: Changing the organiser of a meeting or meeting series",
+      "severity": "minor",
+      "fix": "The first Before rollout step names a permissions control with no table row. Replace it with 'Decide who should perform meeting transfers in your offboarding and leave procedures.' Keep the documented permissions-discovery guidance in Governance controls; do not add a row."
+    },
+    {
+      "n": 50,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The cmdlet reference documents no tenant-wide on/off switch for organiser transfers.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Invoke-ChangeMeetingOrganizer\" \"disable\" \"tenant\" switch. Read the full cmdlet reference; it lists per-command -WhatIf and -Confirm, but no tenant-wide enable/disable setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Change & support; Scope",
+      "type": "behaviour",
+      "claim": "Meetings in Group or Shared mailboxes cannot be transferred with this cmdlet.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "You can't transfer meetings in Group or Shared mailboxes.",
@@ -520,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 52,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "The reference advises adding the new organiser to the mailbox instead for Group or Shared mailboxes.",
+      "claim": "For Group or Shared mailboxes, the reference advises adding the new organiser to the mailbox instead.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "You can't transfer meetings in Group or Shared mailboxes. Instead, add the new organizer to the mailbox.",
@@ -531,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 53,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "The new organiser need not already be a meeting attendee.",
+      "claim": "The new organiser need not already be an attendee.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "The new organizer doesn't need to be an attendee of the meeting.",
@@ -542,7 +608,7 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 54,
       "where": "Scope; controls[0].api",
       "type": "command",
       "claim": "-EventId must identify the recurring series rather than an individual instance.",
@@ -553,10 +619,21 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 55,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "If the cmdlet is unavailable in an organisation, it reports 'Transfer meeting action is disabled' and makes no changes.",
+      "claim": "If unavailable in the organisation, the command returns 'Transfer meeting action is disabled'.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "If the cmdlet isn't available in your organization yet, you get a \"Transfer meeting action is disabled\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "No changes are made when the command is unavailable in the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
       "quote": "If the cmdlet isn't available in your organization yet, you get a \"Transfer meeting action is disabled\", and no changes are made.",
@@ -564,96 +641,52 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "No tenant-wide on/off switch is documented on the cmdlet reference page.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: change transfer meeting organizer Exchange Online admin center UI tenant switch enable disabled; \"Invoke-ChangeMeetingOrganizer\" \"enable\" \"default\" \"organization\". Read full cmdlet reference; no tenant-wide switch documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
+      "n": 57,
       "where": "Governance controls",
       "type": "command",
-      "claim": "-Confirm controls the confirmation prompt for the individual command.",
+      "claim": "-Confirm controls confirmation prompting for an individual command.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
-      "quote": "The Confirm switch specifies whether to show or hide the confirmation prompt. How this switch affects the cmdlet depends on whether the cmdlet requires confirmation before proceeding.",
+      "quote": "The Confirm switch specifies whether to show or hide the confirmation prompt.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 58,
       "where": "Open questions",
       "type": "absence",
-      "claim": "The cmdlet reference does not state whether a transfer produces an audit record or name its event.",
+      "claim": "The cmdlet page does not say whether a transfer produces an audit record or name its audit event.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Invoke-ChangeMeetingOrganizer\" permissions role audit; \"Invoke-ChangeMeetingOrganizer\" \"audit\" \"logging\". Read full cmdlet reference; no audit passage. Search returned general Exchange Server audit documentation, not a transfer event.",
+      "quote": "Searched: \"Invoke-ChangeMeetingOrganizer\" \"license\" \"meter\" \"role\" \"audit\". Read the full cmdlet reference; it contains no audit-record or event-name statement. Search excerpts on general audit logging do not supply an event for this cmdlet.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Governance guidance: Before rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft provides guidance for discovering the roles and role groups that permit a particular Exchange cmdlet in the tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/exchange/find-exchange-cmdlet-permissions",
-      "quote": "This procedure shows the role-based access control (RBAC) management roles and role groups that give you access to a specified cmdlet",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/powershell/exchange/find-exchange-cmdlet-permissions to sources and link 'guidance on finding the permissions required to run any Exchange cmdlet' to that page."
-    },
-    {
-      "n": 54,
-      "where": "Cost and licensing",
+      "n": 59,
+      "where": "Governance controls",
       "type": "absence",
-      "claim": "The Exchange Online service description does not mention this cmdlet.",
+      "claim": "The cmdlet is the only documented control that directly transfers the meeting organiser.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Invoke-ChangeMeetingOrganizer\" license licensing price meter. Read the full Exchange Online service description and its feature tables; neither Invoke-ChangeMeetingOrganizer nor changing a meeting organiser is listed.",
+      "quote": "Searched: \"change meeting organizer\" \"admin center\" \"enable\" \"default\"; change meeting organizer Exchange Online transfer Microsoft Graph API organizer update. Read cmdlet reference and search excerpts; no alternative transfer control was documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[0].note; Scope",
-      "type": "availability",
-      "claim": "The cmdlet is available only in the cloud-based Exchange Online service.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
-      "quote": "This cmdlet is available only in the cloud-based service.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "n": 60,
+      "where": "Change & support",
       "type": "behaviour",
-      "claim": "A subject match finding multiple meetings returns a list rather than changing one.",
+      "claim": "The new organiser may lack permission to join or manage the existing online meeting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
-      "quote": "Because the Subject parameter is used, the change happens only if a single meeting matches the subject. If multiple meetings match, the command returns the list of matches so you can rerun the command using the EventId parameter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Meeting properties, including the description and attendee list, are transferred as-is.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
-      "quote": "The meeting's properties are transferred to the new organizer's calendar as-is.",
+      "quote": "If the meeting included online meeting information, the new organizer might not have permission to join or manage the existing online meeting",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-23T04:15:38.986Z",
+    "at": "2026-11-30T02:12:06.558Z",
     "summary": {
       "links": 3,
       "unreachable": 0,
@@ -693,5 +726,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-11-23",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

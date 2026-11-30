@@ -69,15 +69,17 @@ changes:
     note: "Corrected after the independent check: the whole-app block is no longer described as the only documented control, the enterprise data protection scope is stated, and the no-data-source claim is attributed to the roadmap."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -170,9 +172,9 @@ cost: Low. The only cost the sources show is admin and communication time; Micro
 impact: Medium. Users of Copilot on the web would see a new way to act on a response; Microsoft has not said which licences or Copilot experiences get it, or whether it arrives switched on.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Cost and licensing; licensing.notes; rationale: cost / absence: Microsoft has not published feature-specific licensing, although general product requirements are documented. | Found: Searched: '"highlighted response" Copilot licensing' and 'Copilot highlighted response selection ask default admin disable setting license prerequisite price meter'; read requirements and licensing search excerpts. No feature-specific entitlement is stated. | Fix: In the summary replace 'Microsoft has not stated its default or licensing' with 'Microsoft has not stated its default or feature-specific licensing'. General product licensing is documented and is already given in licensing.notes and Cost and licensing.
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Microsoft 365 admin center > Settings > Integrated Apps reaches the page where the Copilot app's blocked status can be checked. | Found: Select Settings, then select Integrated Apps. Select the Available Apps or Blocked Apps list. Here you can view the status of all apps | Fix: Replace the abbreviated checklist path with 'Microsoft 365 admin center > Settings > Integrated Apps > Blocked Apps' to check whether Copilot is blocked, as documented at https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-see-the-available-and-blocked-apps-in-your-organization. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
+- [supported, minor] summary; licensing.notes; What's changing; Cost and licensing; rationale: cost / absence: Microsoft has not published licensing specific to this feature. | Found: Searched: Copilot "highlighted response" selection ask licensing default admin setting; Copilot highlight sentence paragraph table response ask selection 522616 price meter prerequisite role. Read requirements and License options for Microsoft Copilot; neither identifies feature-specific entitlement | Fix: In the summary replace 'Microsoft has not stated its default or licensing' with 'Microsoft has not stated its default or feature-specific licensing'. General product licensing is documented and is already explained in Cost and licensing.
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Microsoft 365 admin center > Settings > Integrated Apps reaches the page on which the Copilot app's blocked status can be checked. | Found: Select Settings, then select Integrated Apps. Select the Available Apps or Blocked Apps list. Here you can view the status of all apps | Fix: Replace the checklist path with 'Microsoft 365 admin center > Settings > Integrated Apps > Blocked Apps' to check whether Copilot is blocked, as documented at https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-see-the-available-and-blocked-apps-in-your-organization. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
 -->

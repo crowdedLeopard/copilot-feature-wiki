@@ -3,11 +3,11 @@
   "roadmapId": 502858,
   "title": "Microsoft Copilot (Microsoft 365): live subtitles in voice chats started from the quick composer",
   "status": "held",
-  "date": "2026-11-29",
-  "version": 1,
+  "date": "2026-11-30",
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
@@ -16,25 +16,25 @@
     "reason": "failed",
     "since": "2026-11-29",
     "reasons": [
-      "3 blocking findings (claims 19, 39, 43)"
+      "1 blocking finding (claim 35)"
     ]
   },
   "counts": {
-    "claims": 46,
-    "confirmed": 42,
-    "unconfirmed": 1,
-    "contradicted": 3,
-    "blocker": 3,
-    "major": 1,
+    "claims": 49,
+    "confirmed": 48,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
     "minor": 1
   },
-  "summary": "Hold: Microsoft documents desktop live transcripts as on by default, rather than leaving their default unstated. Its voice FAQ also names the required Copilot licence and documents transcripts beyond quick-composer chats, so the licensing uncertainty and exclusive scope need correction.",
+  "summary": "Hold: the briefing reports language support as unstated, but Microsoft's voice FAQ says voice features support all Microsoft Copilot languages. The roadmap facts, desktop caption default and licensing are supported; Microsoft's differing descriptions of feedback audio storage also need acknowledgement.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope; Governance guidance; rationale: risk",
+      "where": "title; summary; What's changing; Scope; Governance guidance; rationale: risk and impact",
       "type": "record",
-      "claim": "Copilot voice chats started from the quick composer gain live subtitles to help users follow the conversation.",
+      "claim": "The feature provides live subtitles to help users follow Copilot voice conversations when using the quick composer.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Live subtitles for voice chats in Copilot will be available for users to help them follow the conversation when using the quick composer.",
@@ -65,17 +65,6 @@
     },
     {
       "n": 4,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The record gives no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -86,10 +75,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and lists no US Government cloud.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -97,8 +86,8 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: platforms; summary; What's changing; Scope",
+      "n": 6,
+      "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
       "type": "record",
       "claim": "The roadmap platform is Desktop.",
       "status": "supported",
@@ -108,29 +97,29 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "Scope",
+      "n": 7,
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "No US Government cloud is listed in this record.",
+      "claim": "No preview target date is provided.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The record links no Message Center post or Learn page.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"moreInfoLink\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-09-29T23:05:21.",
@@ -141,21 +130,43 @@
       "fix": null
     },
     {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The record links neither a Message Center post nor a Learn page.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"moreInfoLink\": null, \"roadmapUrl\": \"https://www.microsoft.com/microsoft-365/roadmap?id=502858\"",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 11,
       "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the live subtitles.",
+      "type": "behaviour",
+      "claim": "The requirements page says Microsoft 365 Copilot is now named Microsoft Copilot.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Copilot\" \"voice\" \"subtitles\" \"quick\"', '\"quick composer\" \"Copilot\" subtitles'. Opened Windows and Copilot Chat, requirements and Copilot settings Learn pages; none describes subtitles. The separate Support FAQ does describe live transcripts.",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft 365 Copilot is now named Microsoft Copilot, and Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
       "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this quick-composer subtitle feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot live subtitles quick composer licensing price rollout prerequisites; voice live transcripts Closed Caption supported languages. Opened Windows/Copilot Chat, Copilot requirements and admin settings Learn pages; the subtitle passage is on Microsoft Support, not Learn.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
       "type": "date",
-      "claim": "The Windows page dates the ability to start a new Copilot voice chat to November 2025.",
+      "claim": "The Windows page describes starting new Copilot voice chats beginning November 2025.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
       "quote": "Starting November 2025, users will be able to start a new voice chat with Microsoft Copilot.",
@@ -163,24 +174,13 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Voice chat provides real-time spoken responses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
-      "quote": "With voice in Microsoft Copilot, users can have discussions with Copilot and receive real-time spoken responses",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Voice responses are grounded in users' work data through Microsoft Graph.",
+      "claim": "Copilot voice chats provide real-time spoken responses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
-      "quote": "grounded in their work data through Microsoft Graph and the web.",
+      "quote": "With voice in Microsoft Copilot, users can have discussions with Copilot and receive real-time spoken responses, grounded in their work data through Microsoft Graph and the web.",
       "severity": null,
       "fix": null
     },
@@ -188,18 +188,29 @@
       "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Voice responses can also be grounded in the web.",
+      "claim": "Voice responses are grounded in users' work data through Microsoft Graph.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
-      "quote": "grounded in their work data through Microsoft Graph and the web.",
+      "quote": "receive real-time spoken responses, grounded in their work data through Microsoft Graph and the web.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Voice responses can be grounded in the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "receive real-time spoken responses, grounded in their work data through Microsoft Graph and the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "What's changing; Scope",
       "type": "admin-path",
-      "claim": "On Windows, short-pressing the Copilot key or Win+C opens a lightweight prompt box with a Start a new voice chat icon.",
+      "claim": "On Windows, a short press of the Copilot key or Win+C opens a lightweight prompt box with a Start a new voice chat icon.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
       "quote": "Short press the Copilot key (or Win+C) and select the Start a new voice chat icon on the lightweight prompt box.",
@@ -207,54 +218,54 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Documentation does not explicitly equate the roadmap's quick composer with the lightweight prompt box.",
+      "claim": "The documentation does not explicitly identify the roadmap's quick composer as the lightweight prompt box.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"quick composer\" \"Copilot\" subtitles'. Opened Windows and Copilot Chat and Support voice FAQ; the former says lightweight prompt box and the latter Quick View, neither explicitly equating these with quick composer.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft 365 Copilot is now named Microsoft Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Microsoft 365 Copilot is now named Microsoft Copilot",
+      "quote": "Searched: Copilot live subtitles quick composer; voice live transcripts Closed Caption quick composer. Opened Windows/Copilot Chat and voice FAQ: they call the surface lightweight prompt box or Quick View, without explicitly equating it to quick composer.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "front matter: defaultState; Why it matters; Open questions",
+      "where": "front matter: defaultState; Why it matters; changes",
       "type": "default",
-      "claim": "The subtitle default is unknown: Microsoft has not stated whether users must turn them on.",
-      "status": "contradicted",
+      "claim": "Desktop live transcripts are on by default.",
+      "status": "supported",
       "source": "https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64",
       "quote": "Yes, live transcripts are supported by default on desktop. They can be turned off for a less distracting experience through the Closed Caption (CC) setting on the top right of the application.",
-      "severity": "blocker",
-      "fix": "Set defaultState to 'on'. Replace the default-uncertainty sentence with 'Microsoft documents live transcripts as on by default on desktop; users can turn them off through the Closed Caption (CC) setting at the top right of the application.' Remove the corresponding Open question and cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64."
+      "severity": null,
+      "fix": null
     },
     {
       "n": 20,
-      "where": "controls[0].ui and controls[0].api; summary; Risk assessment; Governance controls; Governance guidance",
-      "type": "absence",
-      "claim": "No feature-specific tenant admin UI or automation switch for voice chat or its subtitles is documented.",
+      "where": "Why it matters",
+      "type": "admin-path",
+      "claim": "Users can turn live transcripts off through Closed Caption (CC) at the top right of the application.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Copilot voice chat live subtitles disable admin switch Microsoft Graph beta PowerShell settings'. Opened Copilot settings, Windows voice guidance and Support voice FAQ; no subtitle admin UI/API found and both voice pages explicitly say no feature-specific admin toggle.",
+      "source": "https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64",
+      "quote": "They can be turned off for a less distracting experience through the Closed Caption (CC) setting on the top right of the application.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "controls[0].note; Risk assessment; Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft Learn explicitly states there is no feature-specific admin toggle to disable voice chat.",
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source says this subtitle change alters existing voice-chat data handling.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot quick composer live subtitles voice chat data handling retention transcript changes. Opened Windows/Copilot Chat, voice FAQ and Get started with Copilot Voice; none attributes a data-handling change to quick-composer subtitles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "summary; controls[0].note; Why it matters; Risk assessment; Governance guidance; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn states there is no feature-specific admin toggle to disable voice chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
       "quote": "There is no feature-specific toggle for admins to disable voice chat today",
@@ -262,21 +273,32 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Turning off Screen and camera sharing does not turn off voice.",
+      "n": 23,
+      "where": "controls[0].ui and api; Risk assessment; Governance guidance; Governance controls",
+      "type": "absence",
+      "claim": "A tenant admin UI or automation switch specifically controlling voice chat or its subtitles is not documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-      "quote": "Screen and camera sharing | Manage Vision in Microsoft Copilot. ... Turning off this setting doesn't turn off voice.",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot voice chat subtitles captions admin disable Microsoft Graph beta PowerShell policy. Opened Windows/Copilot Chat, admin settings and voice FAQ; no feature-specific tenant UI/API toggle found. The FAQ's CC button is a user setting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 24,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Turning off Screen and camera sharing does not turn off voice.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Screen and camera sharing | Manage Vision in Microsoft Copilot. | Copilot > Settings > Copilot actions > Screen and camera sharing. Turning off this setting doesn't turn off voice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Text voice transcripts are stored and managed like regular Copilot conversations.",
+      "claim": "Text transcripts from voice chats are stored and managed like regular Copilot conversations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
       "quote": "Text transcripts from voice chats are stored and managed like regular Copilot conversations",
@@ -284,7 +306,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
       "claim": "Existing retention policies apply to voice transcript content.",
@@ -295,7 +317,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
       "claim": "Existing eDiscovery policies apply to voice transcript content.",
@@ -306,7 +328,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 28,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
       "claim": "Existing audit policies apply to voice transcript content.",
@@ -317,109 +339,43 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 29,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The Windows page says no user or Copilot audio is stored.",
+      "claim": "The Windows page says no user or Copilot audio is stored, with the briefing reporting the voice FAQ's feedback exception.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
       "quote": "No user or Copilot audio is stored.",
       "severity": "minor",
-      "fix": "Keep the Windows-page attribution but append: 'Microsoft's voice FAQ qualifies this: if feedback is turned on, conversation audio is temporarily stored for feedback and deleted after 48 hours.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64. Its text says: 'If feedback is turned on, conversation audio is temporarily stored' and 'After 48 hours, this audio data is deleted.'"
-    },
-    {
-      "n": 28,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes no new data access or change to voice-chat data handling.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Live subtitles for voice chats in Copilot will be available for users to help them follow the conversation when using the quick composer.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap describes no change to sign-in, identity or permissions.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Live subtitles for voice chats in Copilot will be available for users to help them follow the conversation when using the quick composer.",
-      "severity": null,
-      "fix": null
+      "fix": "Add: 'Microsoft's Get started with Copilot Voice page describes work-or-school audio storage more broadly: user and Copilot audio are temporarily stored for feedback, accessed only if feedback is submitted, and deleted after 48 hours.' Cite https://support.microsoft.com/microsoft-365-copilot/get-started-with-voice-features-in-microsoft-365-copilot alongside the Windows page and FAQ."
     },
     {
       "n": 30,
-      "where": "Risk assessment: Autonomy & actions; rationale: impact",
-      "type": "record",
-      "claim": "Nothing in the roadmap adds actions Copilot can take.",
+      "where": "Risk assessment: Data exposure; changes",
+      "type": "behaviour",
+      "claim": "The voice FAQ says conversation audio is temporarily stored for feedback if feedback is turned on.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Live subtitles for voice chats in Copilot will be available for users to help them follow the conversation when using the quick composer.",
+      "source": "https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64",
+      "quote": "If feedback is turned on, conversation audio is temporarily stored for users to provide feedback to Microsoft.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not specify whether these subtitles cover the user's speech, Copilot's replies or both.",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Feedback audio is deleted after 48 hours.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Copilot voice chat live subtitles quick composer default captions languages licensing price prerequisites'. Opened Windows voice guidance and Support voice FAQ; the FAQ documents live transcripts and CC but does not specify speaker coverage of quick-composer subtitles.",
+      "source": "https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64",
+      "quote": "After 48 hours, this audio data is deleted.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "Subtitle-specific language support is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Microsoft Copilot\" \"voice\" \"subtitles\" default languages'. Opened Windows voice guidance and Support voice FAQ; the FAQ gives general voice language support but no language list specifically for quick-composer subtitles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "A price specific to live subtitles is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Microsoft 365 Copilot voice live subtitles licensing billing meter price'. Read requirements, licensing/service-description and billing search excerpts, Windows voice guidance and Support voice FAQ; none names a subtitle-specific price.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "A meter specific to live subtitles is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Microsoft 365 Copilot voice live subtitles licensing billing meter price'. Read product requirements, service-description and billing excerpts, Windows voice guidance and Support voice FAQ; meters found concern agents and APIs, not subtitles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No licence rule specific to subtitles, separate from the voice experience, is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Microsoft 365 Copilot voice live subtitles licensing billing meter price'. Opened product requirements and Support voice FAQ; the FAQ names a licence for voice features and documents live transcripts within voice, but no separate subtitle licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Cost and licensing",
+      "where": "Risk assessment: Data exposure; rationale: risk and impact",
       "type": "record",
-      "claim": "The roadmap item names no licence.",
+      "claim": "The roadmap describes no new data access.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Live subtitles for voice chats in Copilot will be available for users to help them follow the conversation when using the quick composer.",
@@ -427,10 +383,98 @@
       "fix": null
     },
     {
+      "n": 33,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no sign-in, identity or permission change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Live subtitles for voice chats in Copilot will be available for users to help them follow the conversation when using the quick composer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Autonomy & actions; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap describes no additional actions Copilot can take.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Live subtitles for voice chats in Copilot will be available for users to help them follow the conversation when using the quick composer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "The languages supported by voice subtitles are not stated.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64",
+      "quote": "Voice features are available in all languages supported by Microsoft Copilot. For a complete list, see Supported languages for Microsoft Copilot. Some words may be more prone to language or pronunciation errors.",
+      "severity": "blocker",
+      "fix": "Remove the language-availability absence from Risk assessment and Open questions. Replace it in Risk assessment with: 'Microsoft's voice FAQ says voice features are available in all languages supported by Microsoft Copilot; some words may be more prone to language or pronunciation errors.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64. Retain the separate question about whose speech is displayed."
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "The documentation does not explicitly specify whether live subtitles display the user's speech, Copilot's replies or both.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot voice live transcripts Closed Caption supported languages user speech responses quick composer. Opened voice FAQ, Windows/Copilot Chat and Get started with Copilot Voice; none explicitly identifies the speakers displayed in live captions.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A price specific to live subtitles is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot live subtitles quick composer licensing price rollout prerequisites. Opened Copilot requirements and voice FAQ; read license-options and service-description search excerpts. No subtitle-specific price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "A meter specific to live subtitles is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot live subtitles quick composer licensing price rollout prerequisites. Opened Copilot requirements and voice FAQ; read license-options and service-description search excerpts. No subtitle-specific meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licence rule specific to subtitles is published beyond the documented Copilot voice licence requirement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot live subtitles quick composer licensing price rollout prerequisites. Opened requirements and voice FAQ; read license-options and service-description excerpts. The FAQ states the voice licence requirement but no separate subtitle entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap names no licence.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Live subtitles for voice chats in Copilot will be available for users to help them follow the conversation when using the quick composer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The requirements page says Microsoft Copilot users need a Microsoft Copilot licence and a qualifying prerequisite licence.",
+      "claim": "Microsoft Copilot users need a Microsoft Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "Users need a Microsoft Copilot license and a qualifying prerequisite license.",
@@ -438,7 +482,18 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Copilot users also need a qualifying prerequisite licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Users need a Microsoft Copilot license and a qualifying prerequisite license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
@@ -449,65 +504,54 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing; changes",
       "type": "licensing",
-      "claim": "It is not published whether the voice subtitles experience requires Microsoft Copilot or is available with unlicensed Copilot Chat.",
-      "status": "contradicted",
+      "claim": "The voice FAQ says voice features currently require a Microsoft Copilot licence.",
+      "status": "supported",
       "source": "https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64",
       "quote": "Voice features aren't currently available for users without a Microsoft Copilot license; however, it will be available to those users soon.",
-      "severity": "blocker",
-      "fix": "Replace 'Which applies to subtitles is not yet published' and the equivalent cost sentence with 'Microsoft's voice FAQ says voice features currently require a Microsoft Copilot licence; live transcripts are documented within that voice experience.' Remove the Open question asking whether unlicensed Copilot Chat users can use subtitles and cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64. The broader get-started voice page describes eligibility more generally; retain the FAQ attribution rather than presenting a universal future entitlement."
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 40,
-      "where": "front matter: licensing.model",
+      "n": 45,
+      "where": "front matter: licensing.model and notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Subtitles are an included option within the licensed Copilot voice experience.",
+      "claim": "Live transcripts belong to the licensed Copilot voice experience, supporting an included licensing model for this new option.",
       "status": "supported",
       "source": "https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64",
-      "quote": "Users with Microsoft Copilot license can access voice in Copilot. ... Yes, live transcripts are supported by default on desktop.",
+      "quote": "Voice features aren't currently available for users without a Microsoft Copilot license; however, it will be available to those users soon. ... Do voice chats include live transcripts? Yes, live transcripts are supported by default on desktop.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 46,
       "where": "Scope",
       "type": "absence",
-      "claim": "Prerequisites specific to subtitles are not published.",
+      "claim": "Prerequisites specific to quick-composer subtitles, beyond the surrounding voice requirements, are not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Microsoft Copilot voice chat live subtitles quick composer default captions languages licensing price prerequisites'. Opened requirements, Windows voice guidance and Support voice FAQ; product and voice requirements are documented, but no additional subtitle-specific prerequisites.",
+      "quote": "Searched: Copilot live subtitles quick composer licensing price rollout prerequisites. Opened Windows/Copilot Chat, requirements and voice FAQ; no additional quick-composer subtitle prerequisite found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 47,
       "where": "Scope",
       "type": "absence",
-      "claim": "Detailed subtitle rollout mechanics beyond the roadmap status, target, phase and platform are not published.",
+      "claim": "Rollout mechanics specific to subtitles are not published beyond the roadmap facts.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Microsoft Copilot voice chat live subtitles quick composer default captions languages licensing price prerequisites', '\"quick composer\" \"Copilot\" subtitles'. Opened Windows guidance and Support voice FAQ; neither gives subtitle-specific rollout mechanics.",
+      "quote": "Searched: Copilot live subtitles quick composer licensing price rollout prerequisites. Opened Windows/Copilot Chat and voice FAQ. The FAQ describes gradual release of voice generally, not a separate subtitle rollout window or mechanism.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "rationale: impact; Why it matters",
-      "type": "availability",
-      "claim": "Only desktop users who start voice chats from the quick composer will see subtitles, not users who start chats another way.",
-      "status": "contradicted",
-      "source": "https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64",
-      "quote": "Yes, live transcripts are supported by default on desktop. ... On mobile, live transcripts are turned off by default but can be turned on through the same Closed Caption (CC) button on mobile applications during a voice chat.",
-      "severity": "blocker",
-      "fix": "Replace the first sentence of impactRationale with 'Low. This roadmap item concerns users who start voice chats from the quick composer on desktop.' Remove 'and why they do not show in voice chats started some other way' from Why it matters. Do not turn the roadmap's listed scope into exclusive subtitle availability; the voice FAQ documents desktop and mobile live transcripts."
-    },
-    {
-      "n": 44,
+      "n": 48,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "The Windows page says turning off optional connected experiences disables web grounding for voice.",
+      "claim": "The Windows page says turning off optional connected experiences disables voice web grounding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
       "quote": "web grounding can be disabled if optional connected experiences are turned off.",
@@ -515,32 +559,21 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 49,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Turning off optional connected experiences also disables web grounding for other Copilot experiences, including text Copilot.",
+      "claim": "Turning off optional connected experiences also disables web grounding in other Copilot experiences, including text Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
       "quote": "turning off optional connected experiences will disable web grounding for not only voice, but other Copilot experiences (including text Copilot) as well.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Turning off optional connected experiences affects voice grounding but not subtitles.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Copilot voice chat live subtitles disable admin switch Microsoft Graph beta PowerShell settings', '\"Copilot\" \"voice\" \"subtitles\" \"quick\"'. Opened Windows voice guidance, Copilot settings and Support voice FAQ; none states that subtitles are unaffected.",
-      "severity": "major",
-      "fix": "Remove 'That affects what voice answers draw on, not the subtitles.' The preceding sourced description of web grounding can remain."
     }
   ],
   "precheck": {
-    "at": "2026-11-29T21:58:52.793Z",
+    "at": "2026-11-30T02:11:59.313Z",
     "summary": {
-      "links": 4,
+      "links": 5,
       "unreachable": 0,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
@@ -568,10 +601,22 @@
         "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
         "ok": true,
         "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-11-29",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

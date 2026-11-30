@@ -67,7 +67,7 @@ controls:
       kind: "powershell"
       call: "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean>"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "Approving a request for a blocked app does not unblock it; this is the control that makes it usable."
+    note: "An approved app that remains blocked cannot be used. Approve and unblock can approve the request and unblock the app in one action."
   - governs: "Custom message on blocked apps and redirection of requests to an organisation's own URL"
     scope: "tenant"
     ui:
@@ -86,26 +86,30 @@ controls:
     note: "Configuring alert rules needs a Teams service admin. Alerts are documented for commercial and GCC clouds only."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-11-30"
 roadmapModified: "2026-07-01T23:03:18"
 changes:
   - date: "2026-11-29"
     note: "New briefing: the redesigned request flow for blocked Teams apps and agents, with the Graph request switch, the custom message and redirect, and the channel alert rule."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 65 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected the Allow or Block row's note and the controls notes: Approve and unblock can approve a request and unblock the app in one action; an approved app that remains blocked cannot be used."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 64 statements contradicted, 2 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
-  date: "2026-11-29"
-  version: 1
+  date: "2026-11-30"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 63
-  unconfirmed: 0
+  claims: 64
+  confirmed: 60
+  unconfirmed: 2
   contradicted: 2
-  attempts: 1
-  hash: "ef23167b6df80ee9cb60da65e519b11c"
+  attempts: 2
+  hash: "7657c46919c1ddc8b963f78b6739b569"
 ---
 
 ## What's changing
@@ -181,13 +185,13 @@ The approval screen is also an access-control screen. **Approve for the organiza
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether users can request access to Teams apps that are not available to them</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets allowUserRequestsForAppAccess. Delegated permission TeamworkAppSettings.ReadWrite.All; application permissions not supported.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/teamwork/teamsAppSettings</code> <a href="https://learn.microsoft.com/graph/api/teamsappsettings-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether an individual app or agent is allowed or blocked for the organisation</strong><br><small>App</small><br><small class="controls__note">Approving a request for a blocked app does not unblock it; this is the control that makes it usable.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether an individual app or agent is allowed or blocked for the organisation</strong><br><small>App</small><br><small class="controls__note">An approved app that remains blocked cannot be used. Approve and unblock can approve the request and unblock the app in one action.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Custom message on blocked apps and redirection of requests to an organisation's own URL</strong><br><small>Tenant</small><br><small class="controls__note">The message field (300 characters) and the Redirect requests to external link toggle are set here.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Org-wide app settings › User requests configuration <a href="https://learn.microsoft.com/microsoftteams/user-requests-approve-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Teams channel alert when a user requests an app</strong><br><small>Tenant</small><br><small class="controls__note">Configuring alert rules needs a Teams service admin. Alerts are documented for commercial and GCC clouds only.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Notifications &amp; alerts › Rules › Requests to use an app <a href="https://learn.microsoft.com/microsoftteams/user-requests-approve-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Approving a request and unblocking an app are separate decisions: an approved app that stays blocked cannot be used, and the **Allow or Block** row is what makes it usable. The Graph switch for user requests is a tenant-wide setting; its update operation takes delegated permissions only (TeamworkAppSettings.ReadWrite.All), with application permissions not supported. The Teams admin center needs a Teams Administrator role, and alert rules need a Teams service admin. The custom message and redirect apply to every blocked app in the store. Approval and blocking may also be done on the **Integrated apps** page of the Microsoft 365 admin center in tenants moved to unified app management; see [/concepts/app-management/](/concepts/app-management/).
+Approving a request and unblocking an app are separate decisions: an approved app that remains blocked cannot be used, and **Approve and unblock** can approve the request and unblock the app in one action. The Graph switch for user requests is a tenant-wide setting; its update operation takes delegated permissions only (TeamworkAppSettings.ReadWrite.All), with application permissions not supported. The Teams admin center needs a Teams Administrator role, and alert rules need a Teams service admin. The custom message and redirect apply to every blocked app in the store. Approval and blocking may also be done on the **Integrated apps** page of the Microsoft 365 admin center in tenants moved to unified app management; see [/concepts/app-management/](/concepts/app-management/).
 
 ## Open questions
 
@@ -203,11 +207,14 @@ cost: Low. The flow is part of Microsoft Teams; no separate licence or charge fo
 impact: Medium. Users who meet a blocked app or agent see the new request flow, and Teams administrators get a request queue to work through.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].note; Governance controls table / behaviour: Approving a request for a blocked app does not unblock it; the Allow or Block control is what makes it usable. | Found: Select Approve and unblock to approve the request and unblock the app for the user. User is notified on Teams. | Fix: Replace the note in front matter and the rendered table with: 'An approved app that remains blocked cannot be used. Approve and unblock can approve the request and unblock the app in one action.' This also removes the conflict with What's changing and Risk assessment. | Source: https://learn.microsoft.com/microsoftteams/user-requests-approve-apps
+- [unsupported, major] Why it matters / behaviour: This redesign turns previously dead-end blocked apps into a request queue. | Found: Searched: Teams blocked apps request approval existing user requests before July 2026. Read user requests, Teams apps and permission-policy excerpts; none establishes that blocked apps previously had no request route. The roadmap describes improving requests, not introducing them. | Fix: Replace 'This turns blocked apps from a dead end into a queue.' with 'This makes the request queue more visible to users and administrators.'
+- [unsupported, blocker] Governance controls / admin-path: Teams request approvals may also be performed on the Integrated apps page of the Microsoft 365 admin center in unified tenants. | Found: Searched: Teams user requests approve requests Integrated apps Microsoft 365 admin center unified app management. Read manage-apps, uam-tac-mac, user requests and the linked Microsoft 365 agent-management page; none documents Teams request approval on Integrated apps. | Fix: Remove the sentence 'Approval and blocking may also be done on the Integrated apps page of the Microsoft 365 admin center in tenants moved to unified app management; see [/concepts/app-management/](/concepts/app-management/).' The sources support allowing and blocking through unified management but not this request-approval location.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance guidance: Before rollout / admin-path: The custom message and request redirect are under Teams apps > Manage apps > Org-wide app settings > User requests configuration. | Found: go to Teams apps > Manage apps. ... select Org-wide app settings. ... text field under User requests configuration. ... Turn on the Redirect requests to external link toggle. | Fix: Extend the redirect route to 'Teams apps > Manage apps > Org-wide app settings > User requests configuration > Redirect requests to external link'; the message is in the text field in that section. Add the qualification: 'The Manage apps overview places Org-wide app settings under Actions.' Both cited pages were read and give these differing entry routes. | Source: https://learn.microsoft.com/microsoftteams/user-requests-approve-apps
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls table / consistency: Every control the governance checklist asks administrators to set or check is represented in the controls table. | Found: Check the Users and groups availability of apps approved through the queue ... [The table has request access, Allow or Block, custom message/redirect and channel alert rows, but no user/group availability or organization-wide approval row.] | Fix: The checklist's Users and groups availability check and decision about who may use Approve for the organization have no corresponding controls-table row. Retain the verified advice; this is a table-coverage finding, not a request to add rows.
+- [supported, minor] controls[2].ui; Governance guidance: Before rollout / admin-path: The custom message and redirect controls are in Teams admin center > Teams apps > Manage apps > Org-wide app settings > User requests configuration. | Found: go to Teams apps > Manage apps. select Org-wide app settings. enter a text message in text field under User requests configuration. Turn on the Redirect requests to external link toggle. | Fix: The path reaches the right section but stops before the redirect control. Set controls[2].ui.path to 'Teams apps > Manage apps > Org-wide app settings > User requests configuration > Redirect requests to external link'; keep the note identifying the message field in that section. | Source: https://learn.microsoft.com/microsoftteams/user-requests-approve-apps
+- [supported, minor] Governance controls / admin-path: Blocking may also be performed on Microsoft 365 admin center's Integrated apps page in unified tenants. | Found: If your organization is migrated to unified app management, allow or block the agent or app in Teams admin center or under the Integrated apps page in Microsoft 365 admin center. | Fix: Remove the sentence beginning 'Approval and blocking may also be done on the Integrated apps page'. The cited Teams overview still names Integrated apps, but its linked https://learn.microsoft.com/microsoft-365/admin/manage/manage-copilot-agents-integrated-apps?view=o365-worldwide now says agents are managed in the Agent Registry and requests are reviewed there; it does not document the claimed request-approval path. | Source: https://learn.microsoft.com/microsoftteams/manage-apps
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instructs readers to review the request queue, but the controls table has no request-review row. | Found: Review the Most requested apps card and each app's User requests tab on a fixed schedule. Controls rows: request-access switch; Allow or Block; custom message/redirect; channel alert. | Fix: The After rollout step 'Review the Most requested apps card and each app's User requests tab on a fixed schedule' has no corresponding request-review control row. Remove that checklist bullet; retain the verified descriptions of those request views in What's changing.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instructs readers to check Users and groups availability, but the controls table has no user-assignment row. | Found: Check the Users and groups availability of apps approved through the queue Controls rows: request-access switch; Allow or Block; custom message/redirect; channel alert. | Fix: The After rollout step beginning 'Check the Users and groups availability' has no corresponding user-assignment control row. Remove that checklist bullet; retain the verified approval/availability explanation in Why it matters.
 -->

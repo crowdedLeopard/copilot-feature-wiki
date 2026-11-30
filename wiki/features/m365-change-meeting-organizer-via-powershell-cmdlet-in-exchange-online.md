@@ -51,17 +51,19 @@ changes:
     note: "First briefing: the Invoke-ChangeMeetingOrganizer cmdlet, its limits for external attendees and Teams meetings, and the gaps in licensing and roles."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
+  claims: 60
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "298d399fda32a84536d672db2c52baa3"
 ---
@@ -166,9 +168,10 @@ cost: Low. The only cost the sources show is admin time and attendee communicati
 impact: Low. Only administrators run it, and only the attendees of meetings an admin chooses to transfer notice; nothing reaches other users unless an admin acts.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost / licensing: Licensing is unknown because a licence specific to this cmdlet has not been published. | Found: Each user who accesses the Exchange Online service must be assigned to a subscription plan, and each user subscription has its own mailbox. | Fix: Set licensing.model to included. Replace the licensing notes with: 'Each user who accesses Exchange Online must be assigned to a subscription plan. No cmdlet-specific licence or meter is documented at the time of writing (November 2026).' Cite the existing Exchange Online service description. Replace 'A licence for this feature is not yet published' in Cost and licensing with 'Exchange Online publishes a user subscription requirement, but no cmdlet-specific licence is documented.' Replace 'licensing is not yet published' in the cost rationale with 'no cmdlet-specific licence or meter is documented'. | Source: https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description
-- [supported, minor] Governance guidance: Before rollout; Governance controls / behaviour: Microsoft provides guidance for discovering the roles and role groups that permit a particular Exchange cmdlet in the tenant. | Found: This procedure shows the role-based access control (RBAC) management roles and role groups that give you access to a specified cmdlet | Fix: Add https://learn.microsoft.com/powershell/exchange/find-exchange-cmdlet-permissions to sources and link 'guidance on finding the permissions required to run any Exchange cmdlet' to that page. | Source: https://learn.microsoft.com/powershell/exchange/find-exchange-cmdlet-permissions
+- [supported, minor] front matter: licensing.model; Cost and licensing; Open questions; rationale: cost / licensing: Licensing is unknown because a licence specific to the cmdlet has not been published. | Found: Each user who accesses the Exchange Online service must be assigned to a subscription plan, and each user subscription has its own mailbox. | Fix: Set licensing.model to included. Replace the notes with 'Each user who accesses Exchange Online must be assigned to a subscription plan. No cmdlet-specific licence or meter is documented at the time of writing (November 2026).' In Cost and licensing replace 'A licence for this feature is not yet published' with 'Exchange Online publishes a user subscription requirement, but no cmdlet-specific licence is documented.' Replace 'licensing is not yet published' in the cost rationale with 'no cmdlet-specific licence or meter is documented'. Narrow the licensing open question to 'Will Microsoft publish a cmdlet-specific licence requirement on the Exchange Online service description or cmdlet page?' Keep the existing service-description citation. | Source: https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description
+- [supported, minor] Governance guidance: Before rollout; Governance controls / behaviour: Microsoft provides guidance for finding the roles and role groups that allow a particular Exchange cmdlet in the tenant. | Found: This procedure shows the role-based access control (RBAC) management roles and role groups that give you access to a specified cmdlet | Fix: Add https://learn.microsoft.com/powershell/exchange/find-exchange-cmdlet-permissions to sources and link 'guidance on finding the permissions required to run any Exchange cmdlet' to that page. | Source: https://learn.microsoft.com/powershell/exchange/find-exchange-cmdlet-permissions
+- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: The checklist instructs readers to check assigned cmdlet permissions, but the controls table has no permissions control row. | Found: check the permissions assigned for it against the guidance on finding the permissions required to run any Exchange cmdlet; table: Changing the organiser of a meeting or meeting series | Fix: The first Before rollout step names a permissions control with no table row. Replace it with 'Decide who should perform meeting transfers in your offboarding and leave procedures.' Keep the documented permissions-discovery guidance in Governance controls; do not add a row.
 -->

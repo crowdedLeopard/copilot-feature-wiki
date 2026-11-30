@@ -14,11 +14,11 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "unknown"
+defaultState: "on"
 action: "none"
 licensing:
   model: "included"
-  notes: "Microsoft's Copilot requirements page says Microsoft Copilot users need a Microsoft Copilot licence and a qualifying prerequisite licence, and Copilot Chat is available with an eligible Microsoft 365 subscription. Which applies to subtitles is not yet published."
+  notes: "Microsoft's Copilot requirements page says Microsoft Copilot users need a Microsoft Copilot licence and a qualifying prerequisite licence, and Copilot Chat is available with an eligible Microsoft 365 subscription. Microsoft's voice FAQ says voice features currently require a Microsoft Copilot licence; live transcripts are documented within that voice experience."
 audiences: ["m365-admin","change-adoption","end-user"]
 tags: ["m365-copilot","copilot-chat","speech","accessibility","user-experience"]
 sources:
@@ -34,6 +34,9 @@ sources:
   - title: "Configure Microsoft Copilot settings in the Microsoft 365 admin center"
     url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
     kind: "learn"
+  - title: "Frequently asked questions about voice features in Microsoft Copilot"
+    url: "https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64"
+    kind: "docs"
 videos: []
 related: ["m365-copilot-press-and-hold-win-c-or-copilot-key-to-activate-voice-on-the-m365-copilot-app","m365-copilot-say-hey-copilot-to-activate-voice-conversations-with-the-m365-copilot-app-on","m365-copilot-multiple-voice-styles-in-m365-copilot-voice-chats","m365-copilot-realtime-voice-interactions-in-word-and-powerpoint"]
 controls:
@@ -44,26 +47,30 @@ controls:
     note: "Microsoft Learn states there is no feature-specific toggle for admins to disable voice chat. Turning off Screen and camera sharing doesn't turn off voice."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-11-30"
 roadmapModified: "2026-09-29T23:05:21"
 changes:
   - date: "2026-11-29"
     note: "First briefing for this roadmap item: live subtitles in Copilot voice chats from the quick composer, launched with a January CY2026 target."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 46 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected: live transcripts are documented as on by default on desktop, voice features currently need a Microsoft Copilot licence, the impact wording no longer limits subtitles to the quick composer, and the audio-storage note now covers feedback audio."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
-  date: "2026-11-29"
-  version: 1
+  date: "2026-11-30"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 42
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "4d68c7fa9fafcc1522b98d76a138e114"
+  claims: 49
+  confirmed: 48
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 2
+  hash: "c26d9a4cf59acfb86cfc2b091721edb9"
 ---
 
 ## What's changing
@@ -78,14 +85,14 @@ The roadmap record shows status Launched, a target of January CY2026, release ph
 
 This is an accessibility and comprehension aid inside an experience users already have, so the service owner's work is telling users and the help desk that subtitles exist. Users who are hard of hearing, in noisy offices or unable to play audio aloud are the likeliest to benefit.
 
-Microsoft has not stated whether subtitles show automatically or each user turns them on. No source says existing voice chat data handling changes. Because Microsoft documents no admin switch for voice chat, there is nothing to configure; expect questions about where subtitles appear and why they do not show in voice chats started some other way.
+Microsoft documents live transcripts as on by default on desktop; users can turn them off through the Closed Caption (CC) setting at the top right of the application. No source says existing voice chat data handling changes. Because Microsoft documents no admin switch for voice chat, there is nothing to configure; expect questions about where subtitles appear.
 
 ## Risk assessment
 
 **Data exposure**
 
 - Subtitles put spoken conversation on screen, so anyone who can see the user's display can read it. This is the wiki's view of a display change, not a new data path; the roadmap describes no new data access.
-- Microsoft's Windows page says text transcripts from voice chats are stored and managed like regular Copilot conversations, so existing retention, eDiscovery and audit policies apply to the transcript content, and that no user or Copilot audio is stored.
+- Microsoft's Windows page says text transcripts from voice chats are stored and managed like regular Copilot conversations, so existing retention, eDiscovery and audit policies apply to the transcript content, and that no user or Copilot audio is stored. Microsoft's voice FAQ qualifies this: if feedback is turned on, conversation audio is temporarily stored for feedback and deleted after 48 hours.
 
 **Security & identity**
 
@@ -104,7 +111,7 @@ Microsoft has not stated whether subtitles show automatically or each user turns
 
 A price, meter or licence rule specific to live subtitles is not yet published, and the roadmap item names no licence.
 
-The product's licence rules apply to the surrounding experience. Microsoft's Copilot requirements page says users of Microsoft Copilot need a Microsoft Copilot licence and a qualifying prerequisite licence, and that Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription. Which of the two experiences includes voice chat subtitles is not yet published.
+The product's licence rules apply to the surrounding experience. Microsoft's Copilot requirements page says users of Microsoft Copilot need a Microsoft Copilot licence and a qualifying prerequisite licence, and that Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription. Microsoft's voice FAQ says voice features currently require a Microsoft Copilot licence; live transcripts are documented within that voice experience.
 
 The indirect cost is the time to tell users and brief the help desk.
 
@@ -144,29 +151,24 @@ The audience is end users who start voice chats from the quick composer. Microso
 
 At the time of writing (November 2026), Microsoft Learn documents no admin setting that turns voice chat or its subtitles on or off. The Windows and Copilot Chat page says there is no feature-specific toggle for admins to disable voice chat today. The Copilot settings page in the Microsoft 365 admin center says turning off **Screen and camera sharing** doesn't turn off voice.
 
-The same Windows page says web grounding for voice can be disabled by turning off optional connected experiences, and that doing so also disables web grounding for other Copilot experiences, text Copilot included. That affects what voice answers draw on, not the subtitles.
+The same Windows page says web grounding for voice can be disabled by turning off optional connected experiences, and that doing so also disables web grounding for other Copilot experiences, text Copilot included.
 
 ## Open questions
 
 - Is the "quick composer" the lightweight prompt box opened by the Copilot key or Win+C, or a different surface? Watch the Windows and Copilot Chat page on Microsoft Learn.
-- Do subtitles show automatically, or does each user turn them on? Watch the Copilot release notes.
 - Do subtitles cover the user's speech, Copilot's spoken replies, or both, and in which languages?
-- Are subtitles available to Copilot Chat users without a Microsoft Copilot licence? Watch the Copilot requirements page.
 - Will Microsoft add an admin control for voice chat or its subtitles? Watch Message center and the Copilot settings page.
 
 <!-- rationale
 risk: Low. Subtitles display a voice conversation the user is already having; Microsoft's Windows page says voice chat transcripts are stored and managed like regular Copilot conversations, and the roadmap describes no new data access.
 cost: Low. The only cost the sources show is help-desk and communication time. A price or licence rule specific to subtitles is not yet published; the Copilot requirements page sets the licence rules for Copilot and Copilot Chat.
-impact: Low. Only users who start voice chats from the quick composer on desktop will see subtitles; nothing in the record changes what voice chat can reach or do.
+impact: Low. This roadmap item concerns users who start voice chats from the quick composer on desktop; nothing in the record changes what voice chat can reach or do.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState; Why it matters; Open questions / default: The subtitle default is unknown: Microsoft has not stated whether users must turn them on. | Found: Yes, live transcripts are supported by default on desktop. They can be turned off for a less distracting experience through the Closed Caption (CC) setting on the top right of the application. | Fix: Set defaultState to 'on'. Replace the default-uncertainty sentence with 'Microsoft documents live transcripts as on by default on desktop; users can turn them off through the Closed Caption (CC) setting at the top right of the application.' Remove the corresponding Open question and cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64. | Source: https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; Open questions / licensing: It is not published whether the voice subtitles experience requires Microsoft Copilot or is available with unlicensed Copilot Chat. | Found: Voice features aren't currently available for users without a Microsoft Copilot license; however, it will be available to those users soon. | Fix: Replace 'Which applies to subtitles is not yet published' and the equivalent cost sentence with 'Microsoft's voice FAQ says voice features currently require a Microsoft Copilot licence; live transcripts are documented within that voice experience.' Remove the Open question asking whether unlicensed Copilot Chat users can use subtitles and cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64. The broader get-started voice page describes eligibility more generally; retain the FAQ attribution rather than presenting a universal future entitlement. | Source: https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64
-- [contradicted, blocker] rationale: impact; Why it matters / availability: Only desktop users who start voice chats from the quick composer will see subtitles, not users who start chats another way. | Found: Yes, live transcripts are supported by default on desktop. ... On mobile, live transcripts are turned off by default but can be turned on through the same Closed Caption (CC) button on mobile applications during a voice chat. | Fix: Replace the first sentence of impactRationale with 'Low. This roadmap item concerns users who start voice chats from the quick composer on desktop.' Remove 'and why they do not show in voice chats started some other way' from Why it matters. Do not turn the roadmap's listed scope into exclusive subtitle availability; the voice FAQ documents desktop and mobile live transcripts. | Source: https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64
-- [unsupported, major] Governance controls / behaviour: Turning off optional connected experiences affects voice grounding but not subtitles. | Found: Searched: 'Microsoft Copilot voice chat live subtitles disable admin switch Microsoft Graph beta PowerShell settings', '"Copilot" "voice" "subtitles" "quick"'. Opened Windows voice guidance, Copilot settings and Support voice FAQ; none states that subtitles are unaffected. | Fix: Remove 'That affects what voice answers draw on, not the subtitles.' The preceding sourced description of web grounding can remain.
+- [contradicted, blocker] Risk assessment: Change & support; Open questions / absence: The languages supported by voice subtitles are not stated. | Found: Voice features are available in all languages supported by Microsoft Copilot. For a complete list, see Supported languages for Microsoft Copilot. Some words may be more prone to language or pronunciation errors. | Fix: Remove the language-availability absence from Risk assessment and Open questions. Replace it in Risk assessment with: 'Microsoft's voice FAQ says voice features are available in all languages supported by Microsoft Copilot; some words may be more prone to language or pronunciation errors.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64. Retain the separate question about whose speech is displayed. | Source: https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: The Windows page says no user or Copilot audio is stored. | Found: No user or Copilot audio is stored. | Fix: Keep the Windows-page attribution but append: 'Microsoft's voice FAQ qualifies this: if feedback is turned on, conversation audio is temporarily stored for feedback and deleted after 48 hours.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64. Its text says: 'If feedback is turned on, conversation audio is temporarily stored' and 'After 48 hours, this audio data is deleted.' | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
+- [supported, minor] Risk assessment: Data exposure / behaviour: The Windows page says no user or Copilot audio is stored, with the briefing reporting the voice FAQ's feedback exception. | Found: No user or Copilot audio is stored. | Fix: Add: 'Microsoft's Get started with Copilot Voice page describes work-or-school audio storage more broadly: user and Copilot audio are temporarily stored for feedback, accessed only if feedback is submitted, and deleted after 48 hours.' Cite https://support.microsoft.com/microsoft-365-copilot/get-started-with-voice-features-in-microsoft-365-copilot alongside the Windows page and FAQ. | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
 -->

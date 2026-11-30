@@ -99,15 +99,17 @@ changes:
     note: "Corrected: the User access setting has documented preview TCM automation (global service only); the first Why it matters sentence is narrowed to the outside-hosted API or MCP server; beta-API and cost-planning notes added."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-23"
+  status: "verified-with-gaps"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -200,4 +202,10 @@ Learn documents preview Tenant Configuration Management (TCM) automation for mic
 risk: Medium. Actions send requests to an API or MCP server that Learn says is hosted outside Microsoft 365, and data-modifying calls can be set by the developer not to prompt; blocking and user-access controls exist but need configuring.
 cost: Low. Learn's prerequisites table lists custom actions for Copilot Chat users without usage-based billing, so the known cost is admin time; usage-based billing isn't supported in GCC or GCCH, and external API hosting is separate.
 impact: Medium. Makers and the users of agents with actions in GCC High and DoD tenants notice it; Learn's pages give different pictures of what each cloud supports, which will generate support questions.
+-->
+
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Scope; Risk assessment: Change & support; Open questions / availability: The overview says GCC High supports pro-code declarative agents built with Microsoft 365 Agents Toolkit. | Found: Government Community Cloud High (GCCH): Pro-code agents built with Microsoft 365 Agents Toolkit are supported. Agent Builder is also now available in GCCH. | Fix: Add to the existing documentation-disagreement paragraph: "The Toolkit capabilities tutorial also says 'Custom actions aren't supported in GCCH environments.'" Cite https://learn.microsoft.com/plugins/build-declarative-agents-add-capabilities#add-an-api-plugin-as-a-custom-action-to-the-agent in sources. This is an additional conflicting Microsoft statement, not a reason to replace the roadmap status or choose one source as definitive. | Source: https://learn.microsoft.com/plugins/overview-declarative-agent
 -->

@@ -40,6 +40,9 @@ sources:
   - title: "Use sensitivity labels as conditions in DLP policies"
     url: "https://learn.microsoft.com/purview/dlp-sensitivity-label-as-condition"
     kind: "learn"
+  - title: "Data Loss Prevention policy reference"
+    url: "https://learn.microsoft.com/purview/dlp-policy-reference"
+    kind: "learn"
   - title: "New-DlpCompliancePolicy"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy"
     kind: "learn"
@@ -64,13 +67,10 @@ controls:
     scope: "other"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Data loss prevention > Policies > Create policy > Inline web traffic > Edge for Business > Customize advanced DLP rules > Create rule > Restrict browser and network activities > File uploaded to or shared with cloud or AI app"
+      path: "Data loss prevention > Policies > Create policy > Inline web traffic > Custom > Custom policy > Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edge for Business > Customize advanced DLP rules > Create rule > Actions"
       docs: "https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge"
-    api:
-      kind: "powershell"
-      call: "New-DlpComplianceRule -Name \"<rule name>\" -Policy \"<policy name>\" -RestrictAccess <Hashtable[]>"
-      docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule"
-    note: "The reference example uses @{setting=\"UploadText\";value=\"Block\"}. It does not show the setting name for file uploads."
+    api: null
+    note: "Under Actions, add Restrict browser and network activities > File uploaded to or shared with cloud or AI app. The reference example uses @{setting=\"UploadText\";value=\"Block\"}; it does not show the file-upload setting."
   - governs: "Re-running activation of the Edge and Intune policies when automatic sync fails"
     scope: "tenant"
     ui:
@@ -81,26 +81,30 @@ controls:
     note: "Activation needs Directory Reader, Microsoft Edge administration and Microsoft Intune administration."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-11-30"
 roadmapModified: "2026-02-10T00:15:36"
 changes:
   - date: "2026-11-29"
     note: "New briefing: file-upload protection for unmanaged AI apps in Edge for Business, with its licensing, browser-blocking side effects and controls."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 60 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected the file-upload rule path, marked its PowerShell side Not yet documented, stated the file size and file type conditions from the DLP policy reference, and removed two checklist items and an unsupported claim about missing records."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 70 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
-  date: "2026-11-29"
-  version: 1
+  date: "2026-11-30"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 54
-  unconfirmed: 1
-  contradicted: 5
-  attempts: 1
-  hash: "b70535ac471ee339d6ea77a2ca2334ea"
+  claims: 70
+  confirmed: 69
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 2
+  hash: "a248f7c23f4b43e93d9c20e89bd68966"
 ---
 
 ## What's changing
@@ -109,13 +113,13 @@ Microsoft Purview data loss prevention (DLP) policies that run inside Microsoft 
 
 Microsoft Learn's activity table for Edge for Business lists **Upload file** with the supported actions "allow, block, both actions audited", and the setup guide for unmanaged AI apps includes the rule action **File uploaded to or shared with cloud or AI app > Block** next to the text action. The policy is built in the Microsoft Purview portal as an **Inline web traffic** policy enforced in **Edge for Business**. It covers the supported unmanaged apps listed on Learn, including ChatGPT (consumer), Google Gemini, DeepSeek and Perplexity AI. On managed devices it applies across all Edge browser profiles: work, personal and InPrivate. Purview evaluates files up to 3 MB for uploadFile. Sensitivity labels can also be used as a condition for uploaded files in inline web traffic, for .docx, .xlsx, .pptx, .pdf, .pfile and .eml files.
 
-File protection is applied through DLP policies an administrator creates. When you activate such a policy, Purview creates the required Edge configuration policies and Intune policies and assigns the included users. At the time of writing (November 2026), the Edge for Business pages on Microsoft Learn do not list the file size and file type conditions the roadmap describes.
+File protection is applied through DLP policies an administrator creates. When you activate such a policy, Purview creates the required Edge configuration policies and Intune policies and assigns the included users. The [DLP policy reference](https://learn.microsoft.com/purview/dlp-policy-reference) lists File size is greater than, File type is and File extension is among the conditions supported for unmanaged cloud apps.
 
 The roadmap item is **Launched**, with Preview in November CY2025 and General Availability targeted for January CY2026, in the Worldwide (Standard Multi-Tenant) cloud on the Web platform.
 
 ## Why it matters
 
-Until a policy covers file uploads, users on managed devices can attach a spreadsheet or PDF that holds customer or financial data to a consumer AI chat, and the organisation has no record of it. This change gives security teams the same in-browser control for files that they already had for prompts, without onboarding the device to Endpoint DLP. Nothing changes until someone creates or extends a policy.
+Until a policy covers file uploads, users on managed devices can attach a spreadsheet or PDF that holds customer or financial data to a consumer AI chat. This change gives security teams the same in-browser control for files that they already had for prompts, without onboarding the device to Endpoint DLP. Nothing changes until someone creates or extends a policy.
 
 The consequence to plan for is how the control is activated. Turning on a blocking policy makes Purview create Intune policies that block Firefox and other browsers for the users in scope, and restrict Chrome. That will affect anyone who relies on another browser. The 3 MB evaluation limit also means a blocking policy is not a complete barrier for large files. Run the policy in simulation and agree the browser decision with the device team before you enforce it.
 
@@ -160,7 +164,6 @@ The consequence to plan for is how the control is activated. Turning on a blocki
 ### Before rollout
 - Confirm with the device team that every in-scope user is on an Intune-managed Windows 10 or 11 device. Also confirm that the tenant does not use Intune multi-admin approval, which this protection doesn't support.
 - Decide what happens to Firefox, Chrome and other browsers for users in scope, because a **Block** action blocks those browsers at device level.
-- List the Endpoint DLP policies that already govern file uploads for the same users. Endpoint DLP takes priority over the Edge for Business policy.
 - Arrange for an administrator with Directory Reader, Microsoft Edge administration and Microsoft Intune administration to save the first policy, so that the automatic activation completes.
 
 ### At rollout
@@ -168,7 +171,6 @@ The consequence to plan for is how the control is activated. Turning on a blocki
 - Check for a sync error in Purview. If one appears, run **Sync now** from the Microsoft 365 admin center.
 
 ### After rollout
-- Review upload events in activity explorer, filtered by enforcement plane set to browser, before you switch the action to block.
 - Tell users in scope about the browser restriction and the B2B guest gap.
 - Check that a block aimed at a consumer app does not catch a sanctioned enterprise version on the same URL.
 
@@ -180,7 +182,7 @@ The consequence to plan for is how the control is activated. Turning on a blocki
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether a DLP policy is enforced in Edge for Business for unmanaged AI apps</strong><br><small>User</small><br><small class="controls__note">Security &amp; Compliance PowerShell. Users and groups are scoped in the wizard with Edit scope. The wizard's Policy mode page offers Run the policy in simulation mode.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Policies › Create policy › Inline web traffic › Custom › Custom policy › Add cloud apps › Adaptive app scopes › All unmanaged AI apps › Choose where to enforce the policy › Edge for Business <a href="https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpCompliancePolicy -Name &quot;&lt;policy name&gt;&quot; -EnforcementPlanes @(&quot;Browser&quot;)</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether matching file uploads to AI apps are audited or blocked</strong><br><small class="controls__note">The reference example uses @{setting=&quot;UploadText&quot;;value=&quot;Block&quot;}. It does not show the setting name for file uploads.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Policies › Create policy › Inline web traffic › Edge for Business › Customize advanced DLP rules › Create rule › Restrict browser and network activities › File uploaded to or shared with cloud or AI app <a href="https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpComplianceRule -Name &quot;&lt;rule name&gt;&quot; -Policy &quot;&lt;policy name&gt;&quot; -RestrictAccess &lt;Hashtable[]&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether matching file uploads to AI apps are audited or blocked</strong><br><small class="controls__note">Under Actions, add Restrict browser and network activities &gt; File uploaded to or shared with cloud or AI app. The reference example uses @{setting=&quot;UploadText&quot;;value=&quot;Block&quot;}; it does not show the file-upload setting.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Policies › Create policy › Inline web traffic › Custom › Custom policy › Add cloud apps › Adaptive app scopes › All unmanaged AI apps › Edge for Business › Customize advanced DLP rules › Create rule › Actions <a href="https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Re-running activation of the Edge and Intune policies when automatic sync fails</strong><br><small>Tenant</small><br><small class="controls__note">Activation needs Directory Reader, Microsoft Edge administration and Microsoft Intune administration.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Edge › Monitoring › Microsoft Purview DLP protections › Sync now <a href="https://learn.microsoft.com/deployedge/microsoft-edge-dlp-purview-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -189,7 +191,7 @@ The policy wizard in the Microsoft Purview portal is the control. Purview create
 
 ## Open questions
 
-- Which file size and file type conditions does an Edge for Business rule offer for uploads, and what values do they accept? Watch the Learn page on DLP for cloud apps in Edge for Business.
+- What values do File size is greater than and File type is accept for unmanaged-app rules enforced in Edge for Business? Watch the Learn page on DLP for cloud apps in Edge for Business.
 - Is a file larger than the 3 MB evaluation limit allowed, blocked or audited without inspection?
 - Which `-RestrictAccess` setting name does `New-DlpComplianceRule` take for file uploads in Edge for Business? The reference example shows only `UploadText`.
 - Will tenants that use Intune multi-admin approval be supported, and how will Microsoft announce it in Message center?
@@ -200,14 +202,11 @@ cost: Low. The Purview service description lists inline DLP for cloud apps in th
 impact: Medium. Only the users and groups a policy targets notice anything: blocked uploads in Edge for Business, and other browsers restricted on their managed devices.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui / admin-path: Inline web traffic leads directly to Edge for Business and then to the advanced file-upload rule settings. | Found: Select Custom from the Categories list and then select Custom policy from the Regulations list. ... Select + Add cloud apps > Adaptive app scopes ... Select All unmanaged AI apps > Add. ... On the Choose where to enforce the policy step, select Edge for Business. | Fix: Replace controls[1].ui.path and its rendered copy with 'Data loss prevention > Policies > Create policy > Inline web traffic > Custom > Custom policy > Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Choose where to enforce the policy > Edge for Business > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > Actions > Restrict browser and network activities > File uploaded to or shared with cloud or AI app', as documented at https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
-- [unsupported, blocker] controls[1].api / command: New-DlpComplianceRule -Name "<rule name>" -Policy "<policy name>" -RestrictAccess <Hashtable[]> is documented automation for auditing or blocking file uploads in Edge for Business. | Found: Searched: New-DlpComplianceRule RestrictAccess UploadFile file upload setting Browser. Read New-DlpComplianceRule, including RestrictAccess and Example 4: the description is a placeholder and the example applies UploadText to an Entra application, not file uploads in Edge. | Fix: Set controls[1].api to null and replace its rendered command with 'Not yet documented'. Keep the narrowly worded note about the UploadText example and the open question about the file-upload setting; the reference at https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule does not establish this operation for file-upload enforcement.
-- [contradicted, blocker] What's changing; Open questions: file conditions / absence: Microsoft Learn does not document the file-size and file-type conditions described by the roadmap for this protection. | Found: Conditions unmanaged cloud apps support ... Content contains ... File extension is ... File size is greater than ... File type is | Fix: Replace the absence sentence with 'The DLP policy reference lists File size is greater than, File type is and File extension is among the conditions supported for unmanaged cloud apps.' Cite https://learn.microsoft.com/purview/dlp-policy-reference. Narrow the first open question to 'What values do File size is greater than and File type is accept for unmanaged-app rules enforced in Edge for Business?' | Source: https://learn.microsoft.com/purview/dlp-policy-reference
-- [contradicted, blocker] Why it matters: first paragraph / behaviour: Without a file-upload inline DLP policy, the organisation has no record of users uploading sensitive spreadsheets or PDFs. | Found: Microsoft Edge enforces admin-configured policies for sensitive files, and records audit events for non-compliant activities. ... File Upload: Protect sensitive file upload to unauthorized cloud locations. | Fix: Remove 'and the organisation has no record of it' from the first paragraph of Why it matters. Existing Endpoint DLP can record file-upload events; https://learn.microsoft.com/purview/collection-policies-policy-reference also documents browser detection of file uploads independently of an inline DLP blocking rule. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-security-dlp
+- [contradicted, blocker] What's changing: all browser profiles; Scope: Devices; Governance guidance: Before rollout / applicability: The briefing describes all-profile protection on Intune-managed Windows devices without qualifying the required device sign-in identity. | Found: You can protect Windows 10 and Windows 11 devices that are managed by Microsoft Intune. Users must sign in to the device using their work or school account. | Fix: Qualify the all-profile sentence: 'On Intune-managed Windows devices where users sign in to the device using their work or school account, these policies apply across work, personal and InPrivate Edge browser profiles.' Add 'Users must sign in to the device using their work or school account' to Scope's Devices bullet and the corresponding Before rollout check. Source: https://learn.microsoft.com/purview/dlp-browser-dlp-learn#managed-devices. | Source: https://learn.microsoft.com/purview/dlp-browser-dlp-learn
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist asks administrators to inventory Endpoint DLP file-upload policies, but no controls-table row represents that control. | Found: List the Endpoint DLP policies that already govern file uploads for the same users. / The table contains only Edge policy enforcement, file-upload rule actions and activation resync. | Fix: Remove the checklist sentence 'List the Endpoint DLP policies that already govern file uploads for the same users.' Keep the documented Endpoint DLP priority statement elsewhere; do not add a control row.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks administrators to review browser-filtered upload events in activity explorer, but the table has no monitoring row. | Found: Review upload events in activity explorer, filtered by enforcement plane set to browser, before you switch the action to block. / The controls table has no activity explorer row. | Fix: Remove that activity explorer checklist bullet; do not add a control row as part of this correction.
+- [supported, minor] controls[0].ui / admin-path: The printed Purview wizard path reaches the Edge for Business enforcement selection for unmanaged AI apps. | Found: Select + Add cloud apps > Adaptive app scopes ... Select All unmanaged AI apps > Add. ... Select Edit scope ... On the Choose where to enforce the policy step, select Edge for Business. | Fix: Include the omitted scope step: 'Data loss prevention > Policies > Create policy > Inline web traffic > Custom > Custom policy > Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edit scope > Choose where to enforce the policy > Edge for Business'. The intervening user/group selections remain policy-specific. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
+- [supported, minor] controls[1].ui / admin-path: The printed wizard route reaches Actions, where Restrict browser and network activities exposes the file-upload Block action. | Found: On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. ... On the Customize advanced DLP rules page, select + Create rule. ... File uploaded to or shared with cloud or AI app > Block | Fix: Use the complete route: 'Data loss prevention > Policies > Create policy > Inline web traffic > Custom > Custom policy > Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edit scope > Choose where to enforce the policy > Edge for Business > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > Actions > Restrict browser and network activities > File uploaded to or shared with cloud or AI app > Block'. The advanced-rules option is documented as already selected; the omitted headings and scope step do not invalidate the printed route. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
 -->

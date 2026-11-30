@@ -72,15 +72,17 @@ changes:
     note: "Corrected after the independent check: logo URL requirement narrowed, hosting-cost and risk statements reworded, cost rationale updated."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-23"
+  status: "verified-with-gaps"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -177,4 +179,11 @@ There is no separate tenant switch for the footer apart from the toggle on the *
 risk: Low. The footer is a display setting that Learn documents as off by default, and it reuses a logo the admin has already set on the default theme.
 cost: Low. Admin time is needed to configure the default theme; optional Azure Blob Storage logo hosting can also incur costs. The theme page names no licence or meter for the footer.
 impact: Low. Nobody sees a change until an admin enables the footer; once enabled, every user of the Chat screen sees the same logo and label.
+-->
+
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing / behaviour: Microsoft Learn now calls the Microsoft 365 Copilot app Microsoft Copilot. | Found: The Microsoft 365 Copilot app is now called Microsoft Copilot. | Fix: Add https://learn.microsoft.com/copilot/plan/copilot-app-overview to sources to support the sentence about the app's new name. | Source: https://learn.microsoft.com/copilot/plan/copilot-app-overview
+- [supported, minor] Why it matters / behaviour: Users can also sign in to Copilot using personal accounts. | Found: Users can switch between their Microsoft account (personal) and Microsoft Entra ID (work or school) account using the account switcher in their navigation pane. | Fix: Add https://learn.microsoft.com/copilot/plan/copilot-app-overview to sources to support the personal-account context in Why it matters. | Source: https://learn.microsoft.com/copilot/plan/copilot-app-overview
 -->

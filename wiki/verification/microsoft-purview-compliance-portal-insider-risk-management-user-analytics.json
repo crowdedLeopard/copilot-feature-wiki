@@ -1,0 +1,965 @@
+{
+  "slug": "microsoft-purview-compliance-portal-insider-risk-management-user-analytics",
+  "roadmapId": 475058,
+  "title": "Microsoft Purview Insider Risk Management: user-level risk insights in DLP, Communication Compliance and Defender",
+  "status": "held",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 68: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-30",
+    "reasons": [
+      "1 blocking finding (claim 46)"
+    ]
+  },
+  "counts": {
+    "claims": 71,
+    "confirmed": 68,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 0,
+    "minor": 4
+  },
+  "summary": "Hold for a misplaced interface detail: Actor details is on the DLP alert details page, not in the alerts queue as the briefing says. The roadmap facts, configuration paths and licensing are supported; the categorical assurance that end users see nothing is not documented.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is March CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"March CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview as release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap identifies the product as Microsoft Purview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Purview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-02-06T23:15:31.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-06T23:15:31\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "User analytics generates insider risk severity insights for individual users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
+      "quote": "Insider Risk Management generates user activity summaries and insider risk severity insights for potentially risky behaviors at a user level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "User analytics generates user activity summaries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
+      "quote": "Insider Risk Management generates user activity summaries and insider risk severity insights for potentially risky behaviors at a user level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "The analytics page lists DLP alerts as an experience showing these insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
+      "quote": "You can view these insights in the following experiences:\n- Data Loss Prevention (DLP) alerts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "The analytics page lists Communication Compliance policies as an experience showing these insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
+      "quote": "You can view these insights in the following experiences:\n- Data Loss Prevention (DLP) alerts\n- Communication Compliance policies\n- Microsoft Defender user entity pages and alerts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "The analytics page lists Microsoft Defender user entity pages and alerts as experiences showing these insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
+      "quote": "You can view these insights in the following experiences:\n- Data Loss Prevention (DLP) alerts\n- Communication Compliance policies\n- Microsoft Defender user entity pages and alerts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists advanced hunting in Microsoft Defender XDR.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "4) Advanced hunting in Microsoft Defender XDR",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What's changing; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "According to the analytics page, user analytics covers all eligible users, including users outside any Insider Risk Management policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
+      "quote": "User analytics cover all eligible users in your organization, including users not in the scope of any Insider Risk Management policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "User analytics is admin-opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
+      "quote": "Under Insider Risk Management settings, select Analytics and turn on the Show insights at user level setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].ui; Governance controls; What's changing; Governance guidance",
+      "type": "admin-path",
+      "claim": "In Microsoft Purview portal, Settings > Insider Risk Management > Insider Risk Management settings > Analytics > Show insights at user level controls user-level insight generation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
+      "quote": "Select Insider Risk Management to go to the Insider Risk Management settings.\nUnder Insider Risk Management settings, select Analytics and turn on the Show insights at user level setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Graph operation is documented for Show insights at user level.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management Analytics Show insights at user level Data sharing PowerShell Microsoft Graph configure settings. Opened analytics, sharing and Defender integration pages; no operation to set this toggle was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].ui; Governance controls; What's changing; Governance guidance",
+      "type": "admin-path",
+      "claim": "In Microsoft Purview portal, Settings > Insider Risk Management > Insider Risk Management settings > Data sharing > Share user risk details with other security solutions controls sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
+      "quote": "Select Insider Risk Management to go to the Insider Risk Management settings.\nUnder Insider Risk Management settings, select Data sharing and turn on the Share user risk details with other security solutions setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Graph operation is documented to set Share user risk details with other security solutions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management Analytics Show insights at user level Data sharing PowerShell Microsoft Graph configure settings. Opened analytics, sharing and Defender integration pages; documented Graph access concerns data, not setting the sharing toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "In Microsoft Purview portal, Settings > Insider Risk Management > Insider risk settings > Analytics > Scan your tenant's user activity to identify potential insider risks controls analytics scanning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "You can also turn on scanning by going to Insider risk settings > Analytics and enabling Scan your tenant's user activity to identify potential insider risks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Graph operation is documented for the tenant analytics scanning setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Insider Risk Management\" \"analytics\" \"PowerShell\" \"scan\"; Insider Risk Management Analytics PowerShell Microsoft Graph configure settings. Opened configure and analytics pages; only portal controls for scanning were found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[3].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "In Microsoft Purview portal, Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users assigns members who can configure policies and settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Select Settings in the upper-right corner of the page, select Roles and groups, then select Roles groups in the left navigation pane.\nSelect the Insider Risk Management role group, then select Edit.\nSelect Choose users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[3].api; Governance controls",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"Insider Risk Management\" -Member \"<user-UPN>\" adds a user to the role group and grants its permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "When you add a member to a role group, the member is given the effective permissions provided by the management roles assigned to the role group.\nThe Identity parameter specifies the role group to add a member to.\nUser ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[4].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "In Microsoft Purview portal, Settings > Insider Risk Management > Insider risk settings > Admin notifications > Send an email when an analytics scan detects an insight for the first time controls that notification.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-admin-notifications",
+      "quote": "Select Settings in the upper-right corner of the page, and then select Insider Risk Management to go to the Insider Risk Management settings.\nUnder Insider risk settings, select Admin notifications.\nSend an email when an analytics scan detects an insight for the first time",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[4].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Graph operation is documented for the analytics admin notification setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management Admin notifications analytics scan detects insight PowerShell Graph settings configure. Opened admin-notifications, analytics and configure pages; no automation operation for this setting was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity; Scope; controls[0].note",
+      "type": "role",
+      "claim": "Only Insider Risk Management or Insider Risk Management Admins members, or a Microsoft 365 Global admin, can enable user-level analytics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
+      "quote": "To enable insider risk user-level analytics, you must be a member of the Insider Risk Management, Insider Risk Management Admins, or Microsoft 365 Global admin role group.",
+      "severity": "minor",
+      "fix": "Replace the sentence beginning 'Only' with 'The analytics page lists the Insider Risk Management and Insider Risk Management Admins role groups, or a Microsoft 365 Global admin, for enabling user-level analytics. The permissions page also grants Microsoft Entra Compliance Administrator and Microsoft Purview Organization Management and Compliance Administrator the same solution permissions as Insider Risk Management Admins.' The other page is https://learn.microsoft.com/purview/insider-risk-management-permissions."
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Administrators restricted by administrative units cannot access analytics insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "| Access analytics insights | Not allowed, if scoped | Not allowed, if scoped | Not allowed, if scoped | Never allowed | Never allowed |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[3].note; Governance controls",
+      "type": "date",
+      "claim": "Role-group permissions can take up to 30 minutes to apply.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "After configuring your role groups, it might take up to 30 minutes for the role group permissions to apply to assigned users across your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[4].note; Governance guidance: At rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Initial analytics insight notifications go automatically to the Insider Risk Management Admins role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-admin-notifications",
+      "quote": "If you enable Insider Risk Management analytics for your organization, members of the Insider Risk Management Admins role group automatically receive an email notification for initial analytics insights for data leaks, theft, and exfiltration activities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Governance controls; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "Enabling user-level analytics for the listed security experiences requires both Show insights at user level and Share user risk details with other security solutions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
+      "quote": "Under Insider Risk Management settings, select Analytics and turn on the Show insights at user level setting.\nUnder Insider Risk Management settings, select Data sharing and turn on the Share user risk details with other security solutions setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; controls[1].note; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "When data sharing is not enabled, the DLP Insider risk severity column shows \"User data isn't available\".",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
+      "quote": "If you don't turn on this setting, the value displayed in the DLP alerts Insider risk severity column is \"User data isn't available\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "When data sharing is not enabled, Communication Compliance shows \"Insider Risk Activity not available\".",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
+      "quote": "If you don't turn on this setting, the value displayed in the DLP alerts Insider risk severity column is \"User data isn't available\" and is displayed as \"Insider Risk Activity not available\" in Communication Compliance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "The data sharing page lists membership in an Insider Risk Management policy as a prerequisite for sharing a user's risk level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
+      "quote": "To share Insider Risk Management user risk levels with other Microsoft security solutions, the user must meet the following conditions:\n- Be part of an Insider Risk Management policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "The data sharing page requires exfiltration activities that bring the user into the policy's scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
+      "quote": "Perform exfiltration activities that bring the user into the scope of the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters; Risk assessment: Data exposure; Scope; Governance controls; rationale: risk",
+      "type": "role",
+      "claim": "After data sharing is enabled, users with DLP alert permissions can view insider risk context in DLP alert investigation and on the Defender XDR Users page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
+      "quote": "After the Data sharing setting is turned on, users with DLP alert permissions can access Insider Risk Management context for DLP alert investigation and for the Microsoft Defender XDR Users page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters; Scope; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "Communication Compliance Analyst or Investigator roles can see user risk severity and activity history.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
+      "quote": "Be assigned either the Communication Compliance Analyst or Communication Compliance Investigator roles to view user risk severity levels and activity history in Communication Compliance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope: Who sees it",
+      "type": "role",
+      "claim": "Users with Insider Risk Management permissions can also access the shared data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
+      "quote": "Users with Insider Risk Management permissions can also access this data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "The DLP User activity summary shows a timeline of exfiltration activities for the past 90 to 120 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
+      "quote": "You can select the insider risk level in the DLP alerts queue to access the User activity summary tab, which shows a timeline of all exfiltration activities for that user for the past 90-120 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "DLP user activity summaries include only exfiltration indicator data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
+      "quote": "Only data from exfiltration indicators appear in the user activity summary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "HR, browsing and other sensitive indicator data are not shared with DLP alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
+      "quote": "Data from other sensitive indicators, such as HR, browsing, and so on, don't share with DLP alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "Insider Risk Management users are pseudonymized by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
+      "quote": "Built with privacy by design, users are pseudonymized by default, and role-based access controls and audit logs are in place to help ensure user-level privacy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the shared insider risk usernames in DLP, Communication Compliance and Defender retain Insider Risk Management pseudonymization.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management pseudonymization user names DLP Communication Compliance Defender user entity data sharing. Opened sharing, analytics, Defender integration, username privacy and privacy guide; no statement about preserving IRM pseudonyms in shared views.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The DLP alerts queue has an Insider risk severity column with High, Medium, Low or None values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
+      "quote": "the DLP alerts queue includes an Insider risk severity column with values of High, Medium, Low, or None.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "None severity can mean the user belongs to no Insider Risk Management policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
+      "quote": "A value of None can mean either of the following:\n- The user isn't part of any Insider Risk Management policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The DLP alerts queue gains an Actor details section.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
+      "quote": "An Actor details section is added to the DLP Alert details page.",
+      "severity": "blocker",
+      "fix": "Replace 'The DLP alerts queue gains an **Insider risk severity** column (High, Medium, Low or None) and an **Actor details** section.' with 'The DLP alerts queue gains an **Insider risk severity** column (High, Medium, Low or None). The DLP alert details page gains an **Actor details** section.'"
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Change & support; controls[2].note",
+      "type": "behaviour",
+      "claim": "Turning analytics off stops analytics insight reports from updating.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
+      "quote": "When you disable analytics:\n- Analytics insight reports stop updating and don't show new risks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Viewing insider risk data in Defender advanced hunting requires the Insider Risk Management Analyst or Insider Risk Management Investigator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/irm-investigate-alerts-defender",
+      "quote": "To access insider risk data in advanced hunting, users must have the following Microsoft Purview Insider Risk Management roles:\n- Insider Risk Management Analyst\n- Insider Risk Management Investigator",
+      "severity": "minor",
+      "fix": "Add immediately after this sentence: 'The cited Defender integration article warns that some information relates to a prereleased product and may change before commercial release.' This is the warning at https://learn.microsoft.com/defender-xdr/irm-investigate-alerts-defender."
+    },
+    {
+      "n": 49,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The get-started page says customers acknowledge that individual behaviour insights can be calculated and made available to others in the organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "Customers acknowledge insights related to the individual user's behavior, character, or performance materially related to employment can be calculated by the administrator and made available to others in the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The get-started page places responsibility for lawful use on customers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "Customers are solely responsible for using the Insider Risk Management service, and any associated feature or service in compliance with all applicable laws, including laws relating to individual user identification and any remediation actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included in the product's supported licences, rather than a separately documented user-analytics entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management |\n| --- | --- |\n| Insider Risk Management | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description lists Insider Risk Management as Included in Microsoft 365 E5/A5/G5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management |\n| --- | --- |\n| Insider Risk Management | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description lists Insider Risk Management as Included in Microsoft Purview Suite/EDU/GOV/FLW.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management |\n| --- | --- |\n| Insider Risk Management | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists Insider Risk Management as Included in Microsoft Defender + Purview Suite FLW.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management |\n| --- | --- |\n| Insider Risk Management | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists Insider Risk Management as Included in Microsoft 365 E5/A5/F5/G5 Insider Risk Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management |\n| --- | --- |\n| Insider Risk Management | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published a licence specific to user analytics.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management user analytics licensing price meter pay as you go eligible users. Opened analytics, configure, Purview service description and billing models; product licences are documented, but no separate user-analytics licence was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a charge or meter specific to user analytics.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management user analytics licensing price meter pay as you go eligible users. Opened analytics, configure, service description and billing models; the published processing meter concerns non-Microsoft 365 indicators, not a separate user-analytics meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Administrators must verify that their organization has a supported subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "To access and use Insider Risk Management, administrators need to verify their organization has a supported subscription and assign the appropriate licenses to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Administrators must assign appropriate licences to users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "To access and use Insider Risk Management, administrators need to verify their organization has a supported subscription and assign the appropriate licenses to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Some Insider Risk Management indicators require pay-as-you-go billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "Some indicators included in Insider Risk Management are only available if you enable the pay-as-you-go billing model for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft describes no action that user analytics itself takes on users.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management user analytics end users notification automatic action remediation. Opened analytics and sharing; results for Power Automate, cases and Adaptive Protection describe separate capabilities, not autonomous actions of user analytics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source says this feature changes existing behaviour on arrival without enablement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management user analytics end users notification automatic action remediation. Read roadmap record, analytics, sharing and configure; these describe enablement, not an automatic change on arrival.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Global Administrator, Compliance Administrator and Organization Management can assign users to Insider Risk Management role groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Members of the following roles can assign users to Insider Risk Management role groups\nMicrosoft Entra ID Global Administrator\nMicrosoft Entra ID Compliance Administrator\nMicrosoft Purview Organization Management\nMicrosoft Purview Compliance Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The data sharing page calls the setting's section Sharing data with other Microsoft security solutions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
+      "quote": "Under the Sharing data with other Microsoft security solutions section, turn on the setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Scope: Prerequisite; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Insider Risk Management uses Microsoft 365 audit logs for user and analytics insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "Insider Risk Management uses Microsoft 365 audit logs for user insights and risk management activities identified in policies and analytics insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Open questions: advanced hunting",
+      "type": "absence",
+      "claim": "The analytics page does not list advanced hunting among user-level insight experiences.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"user-level analytics\" \"eligible\" \"advanced hunting\" Insider Risk Management. Read the complete analytics page; its user-level experiences list contains DLP alerts, Communication Compliance policies, and Defender user entity pages and alerts, not advanced hunting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls: scope",
+      "type": "applicability",
+      "claim": "The listed settings and role-group assignments are organization-level governance controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "The Insider Risk Management solution provides a tenant-level option to help customers facilitate internal governance at the user level. Tenant-level administrators can set up permissions to provide access to this solution for members of your organization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "End users see nothing from this feature.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management user analytics end users notification automatic action remediation. Opened analytics, sharing, configure and Defender integration; these document analyst experiences but do not explicitly assure that end users see nothing.",
+      "severity": "minor",
+      "fix": "Remove 'End users see nothing.' from the impact rationale. Keep the supported description of DLP alerts, Communication Compliance alerts and Defender user pages receiving insider risk context."
+    },
+    {
+      "n": 69,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "consistency",
+      "claim": "Every governance checklist control appears in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "List the members of the DLP alert and Communication Compliance Analyst and Investigator role groups\nConfirm that audit logging is on\nThe table has analytics, sharing, IRM scanning, IRM role membership and analytics notifications, but no DLP/CC permissions or audit-logging rows.",
+      "severity": "minor",
+      "fix": "The checklist steps for taking stock of DLP alert and Communication Compliance role membership and checking audit logging have no corresponding table rows. Remove these two checklist bullets to make the checklist match the existing table without adding unverified controls."
+    },
+    {
+      "n": 70,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Microsoft describes user analytics as context that helps analysts prioritize alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
+      "quote": "Analysts can also use insider risk severity to quickly identify the most egregious and time-sensitive alerts and prioritize these alerts for investigation and remediation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Communication Compliance policy matches expose the sender's user risk severity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
+      "quote": "For every Communication Compliance policy match, you can view the user risk severity associated with the sender.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T02:11:59.151Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=475058",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-settings-admin-notifications",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-xdr/irm-investigate-alerts-defender",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Insider Risk Management generates user-level insights",
+        "docs": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Insider Risk Management",
+          "Insider Risk Management settings",
+          "Analytics",
+          "Show insights at user level"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether user risk details are shared with DLP, Communication Compliance and Defender",
+        "docs": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Insider Risk Management",
+          "Insider Risk Management settings",
+          "Data sharing",
+          "Share user risk details with other security solutions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether analytics scans of tenant user activity run",
+        "docs": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Insider Risk Management",
+          "Insider risk settings",
+          "Analytics",
+          "Scan your tenant's user activity to identify potential insider risks"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Who can configure Insider Risk Management policies and settings, including analytics and data sharing",
+        "docs": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Roles and groups",
+          "Roles groups",
+          "Insider Risk Management",
+          "Edit",
+          "Choose users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Who can configure Insider Risk Management policies and settings, including analytics and data sharing",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "reachable": true,
+        "token": "Add-RoleGroupMember",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Admin email when an analytics scan first detects an insight",
+        "docs": "https://learn.microsoft.com/purview/insider-risk-management-settings-admin-notifications",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Insider Risk Management",
+          "Insider risk settings",
+          "Admin notifications",
+          "Send an email when an analytics scan detects an insight for the first time"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

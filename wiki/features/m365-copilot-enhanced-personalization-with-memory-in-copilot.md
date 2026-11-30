@@ -73,15 +73,17 @@ changes:
     note: "Corrected after the independent check: custom instructions are not yet discoverable in eDiscovery, US Government clouds use PowerShell for deletion, and the Graph role and permission step is reworded."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -194,9 +196,9 @@ cost: Low. Indirect cost only: admin time to decide the setting and brief users.
 impact: High. The notice says the feature is on by default for Copilot-licensed users, so most Copilot users in a tenant will have memories built from their communications unless an administrator acts.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Indirect cost / availability: The deletion guide says US Government clouds must use PowerShell because Graph Explorer is unavailable. | Found: Step 5: "isn't available in some US Government clouds (GCC High and DOD)". PowerShell section: "isn't available in the US Government cloud (GCC, GCC High, and DOD), you must use PowerShell". | Fix: Replace the US Government sentence with: 'The deletion guide gives inconsistent cloud guidance: Step 5 names GCC High and DOD as requiring PowerShell because Graph Explorer is unavailable, while its PowerShell section also lists GCC.' Keep the citation to https://learn.microsoft.com/purview/edisc-search-copilot-data. | Source: https://learn.microsoft.com/purview/edisc-search-copilot-data
-- [supported, minor] Governance controls / behaviour: There is one control for this feature: the Enhanced personalization administrator setting. | Found: Enhanced personalization is the control that allows Copilot memory to be used by end-users. ... user-level controls for Custom instructions, Saved memories, and Chat history in Settings > Personalization | Fix: Replace 'There is one control for this feature at the time of writing (November 2026)' with 'The documented administrator control for this feature at the time of writing (November 2026) is the Enhanced personalization setting'. Remove the repeated setting name immediately after that replacement, retaining 'documented as a Microsoft Graph beta API'. | Source: https://learn.microsoft.com/copilot/manage/copilot-personalization-memory
+- [supported, minor] Cost and licensing: Indirect cost / availability: The deletion guide says US Government clouds must use PowerShell because Graph Explorer is unavailable. | Found: Step 5: "isn't available in some US Government clouds (GCC High and DOD)". PowerShell section: "isn't available in the US Government cloud (GCC, GCC High, and DOD), you must use PowerShell". | Fix: Replace the US Government sentence with: 'The deletion guide gives inconsistent cloud guidance: Step 5 names GCC High and DOD as requiring PowerShell because Graph Explorer is unavailable, while its PowerShell section also lists GCC.' Retain https://learn.microsoft.com/purview/edisc-search-copilot-data. | Source: https://learn.microsoft.com/purview/edisc-search-copilot-data
+- [supported, minor] Governance controls: There is one control / behaviour: There is one control for this feature, the Enhanced personalization administrator setting. | Found: Enhanced personalization is the control that allows Copilot memory to be used by end-users. ... user-level controls for Custom instructions, Saved memories, and Chat history in Settings > Personalization | Fix: Replace 'There is one control for this feature at the time of writing (November 2026): the Enhanced personalization setting, documented as a Microsoft Graph beta API.' with 'The documented administrator control for this feature at the time of writing (November 2026) is the Enhanced personalization setting, documented as a Microsoft Graph beta API.' | Source: https://learn.microsoft.com/copilot/manage/copilot-personalization-memory
 -->

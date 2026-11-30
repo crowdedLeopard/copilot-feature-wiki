@@ -62,15 +62,17 @@ changes:
     note: "New briefing: Copilot Chat memory citations, on for users with memory on, controlled only through the existing Enhanced personalization setting."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -175,10 +177,10 @@ cost: Low. Microsoft's notice says a Microsoft 365 Copilot (Premium) licence is 
 impact: Medium. Users who have memory on see a new Sources and Personalization view and can open or delete cited memories; users with memory off see nothing.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is per-user. | Found: After you purchase licenses, assign the licenses to users in the Microsoft 365 admin center. | Fix: Add https://learn.microsoft.com/copilot/plan/copilot-license-options to sources to support the per-user licensing model; retain the notice's Microsoft 365 Copilot (Premium) requirement. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
-- [supported, minor] Risk assessment: Security & identity / applicability: Admins can search users' memory through Microsoft Purview eDiscovery or Content Search. | Found: Admins can search their users' memory in Microsoft Copilot via Microsoft Purview eDiscovery or Content Search. Custom instructions aren't yet discoverable in these solutions. | Fix: Append to the eDiscovery sentence: 'Custom instructions are not yet discoverable in these solutions.' The cited Learn page supports this qualification; retain the existing statement about searching memory. | Source: https://learn.microsoft.com/copilot/manage/copilot-personalization-memory
-- [supported, minor] Governance controls / role: The Graph update reference names People Administrator as its least privileged role. | Found: For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role. People Administrator is the least privileged role supported for this operation. | Fix: Replace the role clause with 'For delegated access using work or school accounts, the Graph update reference names People Administrator as the least privileged role.' Retain PeopleSettings.ReadWrite.All and the beta qualification. | Source: https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update
+- [supported, minor] front matter: licensing.model / licensing: The licensing model is per-user. | Found: After you purchase licenses, assign the licenses to users in the Microsoft 365 admin center. | Fix: Add https://learn.microsoft.com/copilot/plan/copilot-license-options to sources to support per-user entitlement; retain the Microsoft 365 Copilot (Premium) requirement attributed to MC1530959. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
+- [supported, minor] Governance controls: Graph role sentence / role: The Graph update reference names People Administrator as the least privileged role. | Found: For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role. People Administrator is the least privileged role supported for this operation. | Fix: Replace the role clause with 'For delegated access using work or school accounts, the Graph update reference names People Administrator as the least privileged role.' Retain the permission and beta qualification. | Source: https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update
+- [supported, minor] Risk assessment: Security & identity / applicability: Administrators can search users' memory with Microsoft Purview eDiscovery or Content Search. | Found: Admins can search their users' memory in Microsoft Copilot via Microsoft Purview eDiscovery or Content Search. Custom instructions aren't yet discoverable in these solutions. | Fix: Append to the search sentence: 'Custom instructions are not yet discoverable in these solutions.' | Source: https://learn.microsoft.com/copilot/manage/copilot-personalization-memory
 -->

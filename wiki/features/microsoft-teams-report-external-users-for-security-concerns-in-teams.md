@@ -90,7 +90,7 @@ controls:
     note: "Choose the User report category. Several fields, including the reported user ID (MRI), appear only in the CSV export."
 confidence: "high"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-11-30"
 roadmapModified: "2026-07-14T22:41:38"
 changes:
   - date: "2026-11-29"
@@ -101,19 +101,23 @@ changes:
     note: "Corrected licensing to the Teams licence each user needs, with Defender as background only; added the new-experience path and the full report route; removed an unsupported domain-blocking step and an absence claim."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 62 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-30"
+    note: "Removed the unsupported statement that a report does not block the user for the organisation; the page now says admins can use the reported user's MRI to block them and that the admin blocked users list is off by default."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-11-29"
-  version: 2
+  status: "verified"
+  date: "2026-11-30"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 61
-  unconfirmed: 1
+  claims: 64
+  confirmed: 64
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "34e32487638a8f83d34cebb716813311"
+  attempts: 0
+  hash: "3a87873b5ac22cc28c5cca14a44621fb"
 ---
 
 ## What's changing
@@ -128,9 +132,9 @@ The roadmap item's status is Launched, with a target of June CY2026, in the Gene
 
 ## Why it matters
 
-Users are often the first to see an impersonation attempt or a phishing chat request from another tenant. This feature turns a private block into a signal the security team can see, with the reported user's Microsoft Resource Identifier (MRI), tenant ID and domain in the export, which Learn says admins can use to block that user on the **External access** page. A personal block protects one user; an admin block protects the organisation.
+Users are often the first to see an impersonation attempt or a phishing chat request from another tenant. This feature turns a private block into a signal the security team can see, with the reported user's Microsoft Resource Identifier (MRI), tenant ID and domain in the export, which Learn says admins can use to block that user on the **External access** page.
 
-Because the policy setting is on by default, reports start arriving whether or not anyone is watching. If nobody owns the report, users who report a suspicious contact get no follow-up and the same sender can keep contacting colleagues. Decide who reviews the **User** reports and how often before relying on the feature.
+Because the policy setting is on by default, reports start arriving whether or not anyone is watching. If nobody owns the report, users who report a suspicious contact get no follow-up and nobody decides whether to add the sender to the organisation's blocked users list. Decide who reviews the **User** reports and how often before relying on the feature.
 
 ## Risk assessment
 
@@ -140,10 +144,10 @@ Because the policy setting is on by default, reports start arriving whether or n
 
 **Security & identity**
 - The person reported is not informed, according to the privacy page, so a report does not tip off a suspected attacker.
-- A report does not block the user for the organisation. Admin blocking is a separate list (**Block specific users from communicating with people in my organization**), which Learn says is turned off by default and holds a maximum of 200 users.
+- Administrators can use the reported user's MRI to block that user on the External Access page of the Teams admin center. Admin blocking is a separate list (**Block specific users from communicating with people in my organization**), which Learn says is turned off by default and holds a maximum of 200 users.
 
 **Autonomy & actions**
-- Reporting is started by a user. Learn describes admins reviewing the reports and using the reported user's MRI to block that user on the **External access** page, so blocking for the organisation is an admin decision.
+- Reporting is started by a user. Learn describes admins reviewing the reports and using the reported user's MRI to block that user on the **External access** page.
 
 **Change & support**
 - External-user reports are visible only in the Teams admin center report today, because Learn says Defender does not yet support them. Security teams that work from the Defender **Submissions** page will not see them there.
@@ -207,13 +211,7 @@ No meter is documented for this feature at the time of writing (November 2026). 
 - Will Microsoft publish an API to export these reports to a SIEM rather than by CSV?
 
 <!-- rationale
-risk: Low. Users report external contacts they are already blocking, and the reports go to a Teams admin center report and to Microsoft for threat analysis; nothing is blocked tenant-wide until an admin acts.
+risk: Low. Users report external contacts they are already blocking, and the reports go to a Teams admin center report and to Microsoft for threat analysis; the administrator-managed blocked users list is off by default.
 cost: Low. Each Teams user already needs a Teams licence; no separate charge or licence for reporting external users is published. The visible cost is admin time to triage reports.
 impact: Medium. Users who block an external contact see a new Report this person option, and Teams or security admins get a new queue of reports to review.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters; Risk assessment: Security & identity; rationale: risk / default: Reporting does not block the user for the organisation, and nothing is blocked tenant-wide until an administrator acts. | Found: Searched: Teams external user report security concern automatically block organization blocked users list. Opened end-user-reporting-security, end-user-reported-security-signal, trusted-organizations-external-meetings-chat and security-report-privacy; no explicit no-blocking assurance. | Fix: Replace 'A report does not block the user for the organisation.' with 'Administrators can use the reported user's MRI to block that user on the External Access page of the Teams admin center.' Replace 'nothing is blocked tenant-wide until an admin acts' in the risk rationale with 'the administrator-managed blocked users list is off by default'. Sources: https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal and https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat.
 -->

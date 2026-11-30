@@ -98,26 +98,30 @@ controls:
     note: "The Pro Management portal's list of Android settings is marked as coming soon at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-11-30"
 roadmapModified: "2026-06-29T23:02:39"
 changes:
   - date: "2026-11-29"
     note: "New briefing: live transcription on Teams Rooms on Android, with its Pro licensing, the Transcription meeting policy and the open Teams Premium question for translation."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 53 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected: removed the claim that enrolled users are always named, the claim that the feature acts only from the console, and the usual-causes claim; clarified the Teams Premium translation discrepancy; dropped the OneDrive licence checklist step."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
-  date: "2026-11-29"
-  version: 1
+  date: "2026-11-30"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 49
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "044b87a8ba02e462bc49249d0d1a986d"
+  claims: 54
+  confirmed: 51
+  unconfirmed: 0
+  contradicted: 3
+  attempts: 2
+  hash: "7ac60029779131fe1da0ad1ec088dad5"
 ---
 
 ## What's changing
@@ -142,20 +146,20 @@ Microsoft has not stated whether the feature is visible on arrival. Expect rooms
 
 **Security & identity**
 - The room acts under its resource account. Transcription is a per-organiser and per-user policy setting, so the room account's own meeting policy matters when someone starts transcription from the console.
-- Speaker names in the room depend on voice recognition: enrolled users are named, others appear as Speaker. Voice profiles are biometric data, governed by the voice recognition settings rather than by this feature.
+- Speaker names in the room depend on voice recognition. Voice profiles are biometric data, governed by the voice recognition settings rather than by this feature.
 
 **Autonomy & actions**
-- No change: the feature acts only when someone in the room uses the console. Translation is a display option and is not described as starting anything on its own.
+- Microsoft has not stated whether the transcript panel appears automatically.
 
 **Change & support**
-- Room users will ask why the panel or the translation option is missing. The usual causes are a Basic licence on the room, a meeting policy with Transcription off, or a device whose maker has not shipped the April 2026 build.
+- Room users will ask why the panel or the translation option is missing. Check the room's Pro licence, Transcription meeting policy and installed app version when troubleshooting a missing panel or translation option.
 - Microsoft fixed an Android issue in September 2026 where the transcription panel was shown even though the transcription policy was set to disabled. Rooms on older builds may not honour the policy.
 
 ## Cost and licensing
 
 **Licence.** The Teams Rooms release notes mark live transcription on Teams Rooms on Android as a Teams Rooms Pro feature ("only available with Teams Rooms Pro license"). The Teams Rooms licences page says a feature missing from a room's licence can't be used on that device. Rooms on Teams Rooms Basic would need Teams Rooms Pro.
 
-**Translated transcripts.** The transcription admin page says the meeting or event organiser must have a Teams Premium license for attendees to use live translated transcription. The Teams Premium admin overview's platform-support table lists live translated transcripts as N/A for Microsoft Teams Rooms - Android, and the release note mentions no Teams Premium requirement. Microsoft's pages therefore disagree on whether translation from the room depends on the organiser's Teams Premium licence.
+**Translated transcripts.** The transcription admin page says the meeting or event organiser must have a Teams Premium license for attendees to use live translated transcription. The Teams Premium admin overview's platform-support table lists live translated transcripts as N/A for Microsoft Teams Rooms - Android, and the release note mentions no Teams Premium requirement. The release notes describe room translation, while the Teams Premium table lists it as N/A for Android Rooms; that is a platform-support discrepancy, not an explicit exemption from the organiser's Teams Premium requirement.
 
 **Meter and indirect costs.** The release notes and the Teams Rooms licences page publish no separate charge or meter for this feature. Indirect costs are admin time to check room policies and licences, and storage for transcripts in OneDrive and SharePoint.
 
@@ -173,12 +177,11 @@ Microsoft has not stated whether the feature is visible on arrival. Expect rooms
 - Check which meeting policy each Teams Rooms on Android resource account receives in the Teams admin center, and whether its **Transcription** setting is on.
 - Decide whether rooms that host sensitive meetings should be able to start and show transcripts, and assign those room accounts a meeting policy with **Transcription** off.
 - Confirm which room accounts hold Teams Rooms Pro and which hold Basic, so you know where the feature can appear.
-- Check that IT-managed room resource accounts hold no OneDrive for Business licence, as Microsoft advises.
 
 ### At rollout
 - Update Android room devices to app version 1449/1.0.96.2026087210 or later, and to the September 2026 build or later so the transcription policy is honoured on the panel.
 - Tell room users that the transcript appears on the front-of-room display and that anyone at the console can change its languages.
-- Test translation in a meeting organised by a user without Teams Premium, since Microsoft's pages disagree on whether it is needed.
+- Test Android room translation and confirm its licensing with Microsoft before relying on it.
 
 ### After rollout
 - Review meetings started from rooms where transcripts were expected but missing, and check the room account's meeting policy first.
@@ -204,24 +207,24 @@ Speaker names for people in the room come from voice recognition. Microsoft's Pe
 
 ## Open questions
 
-- Does live translated transcription from a Teams Rooms on Android device need the organiser to hold Teams Premium, given that the transcription admin page says so and the Teams Premium platform table lists Teams Rooms - Android as N/A? Watch the Teams Premium admin overview.
+- How should the Android Rooms translation entry be reconciled with the Teams Premium platform table's N/A entry? Watch the Teams Premium admin overview.
 - Does the transcript panel appear automatically on Pro rooms whose meeting policy allows transcription, or does it need a device setting? Watch the Teams Rooms release notes.
 - Will the Pro Management portal's Android settings list, marked as coming soon, include a setting to hide or disable the transcript on the front-of-room display?
 - Who owns a transcript started from a room in a scheduled meeting, as opposed to a Meet now session started from the room? Watch the Teams meeting recording storage page.
 
 <!-- rationale
 risk: Medium. A shared room device can now drive and display a meeting transcript, which is stored with the recording in OneDrive and SharePoint; the existing Transcription meeting policy governs it, but room accounts need the right policy.
-cost: Low. Microsoft marks this as a Teams Rooms Pro feature, so rooms already on Pro get it with that licence; translated transcripts may depend on the organiser holding Teams Premium, which Microsoft's pages describe inconsistently for rooms.
+cost: Low. Microsoft marks this as a Teams Rooms Pro feature, so rooms already on Pro get it with that licence. The transcription admin page requires Teams Premium for the organiser; the platform table and Rooms release notes differ on Android room support.
 impact: Medium. People meeting in Teams Rooms on Android with a Pro licence see a new transcript panel and language options; other users and rooms on Basic are not affected.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Security & identity / behaviour: Enrolled in-room users are named in transcripts, while others appear as Speaker. | Found: People to be identified in the room, need to be enrolled with their voice profile and be invited to the scheduled meeting. Identification features are supported only when the meeting organizer's mailbox is in Exchange Online. | Fix: Remove the clause ': enrolled users are named, others appear as Speaker', leaving 'Speaker names in the room depend on voice recognition.' Enrollment alone does not satisfy the identification prerequisites documented at https://learn.microsoft.com/microsoftteams/rooms/voice-recognition. | Source: https://learn.microsoft.com/microsoftteams/rooms/voice-recognition
-- [unsupported, blocker] Risk assessment: Autonomy & actions / default: The feature acts only when someone in the room uses the console. | Found: Searched: Teams Rooms Android live transcription panel console show automatically view start transcript. Read release notes and Rooms Copilot overview; neither establishes local console action as the exclusive trigger. | Fix: Remove 'No change: the feature acts only when someone in the room uses the console.' Replace it with 'Microsoft has not stated whether the transcript panel appears automatically.' Keep defaultState as unknown; the release entry documents user controls, not a guarantee that nothing happens without local console action.
-- [unsupported, major] Risk assessment: Change & support / behaviour: Basic licensing, Transcription off and a delayed device update are the usual causes of a missing panel or translation option. | Found: Searched: Teams Rooms Android live transcription panel console show automatically view start transcript. Read release notes, Rooms licensing and transcription admin page; no source establishes usual incident causes. | Fix: Replace 'The usual causes are a Basic licence on the room, a meeting policy with Transcription off, or a device whose maker has not shipped the April 2026 build' with 'Check the room's Pro licence, Transcription meeting policy and installed app version when troubleshooting a missing panel or translation option.' This makes the checklist advice rather than a claim about incident frequency.
+- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft's only description of the feature is the short Rooms release-note entry. | Found: View and control live transcription during a meeting from a Teams Rooms on Android device. The real-time transcript includes speaker names and timestamps. | Fix: Replace the sentence with: 'Microsoft describes the feature in a short entry in the Teams Rooms on Android release notes, under app version 1449/1.0.96.2026087210 (April 2026).' The supplied Microsoft roadmap record also describes it; do not claim exclusivity.
+- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft has not stated what an administrator must do first for the feature. | Found: For meetings and events to include transcripts, the organizer must have this setting turned on. The user who starts the recording or transcript must also have this setting turned on. | Fix: Replace 'Microsoft has not stated whether the transcript panel appears on arrival or what an administrator must do first' with 'Microsoft has not stated whether the transcript panel appears automatically on arrival.' Keep the already documented Pro licence and Transcription policy prerequisites elsewhere on the page. | Source: https://learn.microsoft.com/microsoftteams/meeting-transcription-captions
+- [contradicted, blocker] front matter: cost; rationale: cost; Cost and licensing / consistency: The cost rating is low, meaning indirect cost only, although the page identifies Pro upgrades for Basic rooms and an organiser Teams Premium requirement. | Found: cost: "low" ... Rooms on Teams Rooms Basic would need Teams Rooms Pro. ... the meeting or event organiser must have a Teams Premium license for attendees to use live translated transcription. | Fix: Set cost to 'medium'. Replace the cost rationale with: 'Medium. Basic rooms need Teams Rooms Pro to use this feature; rooms already on Pro get it with that licence. The transcription admin page requires the organiser to hold Teams Premium for attendees to use live translated transcription, while Android Rooms platform support remains discrepant.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Translated transcripts; Governance guidance: At rollout; Open questions; rationale: cost / licensing: Microsoft's differing descriptions leave room translation licensing uncertain. | Found: | Live translated transcripts | Yes | Yes | Yes | Yes | N/A | N/A | N/A | N/A | N/A | N/A | Yes | N/A | Yes | Yes | N/A | | Fix: Replace 'Microsoft's pages therefore disagree on whether translation from the room depends on the organiser's Teams Premium licence' with 'The release notes describe room translation, while the Teams Premium table lists it as N/A for Android Rooms; that is a platform-support discrepancy, not an explicit exemption from the organiser's Teams Premium requirement.' In the rationale say 'The transcription admin page requires Teams Premium for the organiser; the platform table and Rooms release notes differ on Android room support.' Change the test bullet to 'Test Android room translation and confirm its licensing with Microsoft before relying on it.' Change the first open question to 'How should the Android Rooms translation entry be reconciled with the Teams Premium platform table's N/A entry? Watch the Teams Premium admin overview.' | Source: https://learn.microsoft.com/microsoftteams/enhanced-teams-experience
-- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: Every checklist control to review is represented in the controls table. | Found: Check that IT-managed room resource accounts hold no OneDrive for Business licence, as Microsoft advises. The licence row governs: Which room resource accounts hold a Teams Rooms Pro licence. | Fix: The Before rollout step checking OneDrive for Business licence assignments has no matching control row: the existing licence row is specifically for Teams Rooms Pro. Remove that checklist step; retain the documented OneDrive advice in Risk assessment. Do not add a control row as part of this correction.
+- [supported, minor] Why it matters; Risk assessment: Security & identity / behaviour: A Teams Room is a shared device that signs in and operates using its room resource account. | Found: Each Microsoft Teams Rooms device needs its own resource account. The Teams Rooms device uses the resource account to log into Microsoft 365 and it's what users in your organization invite in Exchange to book the room. | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/create-resource-account to sources for the room resource-account sign-in statement. | Source: https://learn.microsoft.com/microsoftteams/rooms/create-resource-account
+- [supported, minor] Governance controls / applicability: Android Rooms voice recognition can be configured using device settings or a meeting policy. | Found: Recognition in Teams Rooms can be configured through either device-level settings or a Teams Meeting policy. We recommend using device-level settings because meeting policy-based configuration will be retired in the future. | Fix: Add to the configuration sentence: 'Microsoft recommends device-level settings because meeting policy-based configuration will be retired in the future.' Source: https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition. | Source: https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition
 -->

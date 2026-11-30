@@ -126,15 +126,17 @@ changes:
     note: "Corrected a held page: Dataverse access is bounded by permissions, participating apps and the selected view; solution-import rule qualified; documented Web API action added for the app-level setting; action now act-now."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 112 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 113 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 112
-  confirmed: 112
+  claims: 113
+  confirmed: 113
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -249,9 +251,9 @@ cost: Variable. Copilot Cowork and Work IQ API use of business data is metered i
 impact: Medium. People who use model-driven apps and Dynamics 365 in new production environments, plus makers and environment admins, notice it; Microsoft's notice does not say it changes anything for users elsewhere.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Status / availability: The user guide says access to Business Applications through Microsoft Copilot Studio is generally available. | Found: Access to Business Applications through Work IQ Model Context Protocol (MCP) and Microsoft Copilot Studio is generally available. | Fix: Replace the Studio availability clause with: 'The Business Applications user guide says access through Microsoft Copilot Studio is generally available, but the Copilot Studio Work IQ page labels Business apps as preview and requires preview workloads to be enabled.' Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq. | Source: https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq
-- [supported, minor] controls[2].api; Governance controls table and prose / command: POST /api/data/v9.2/SaveSettingValue sets an app-level setting override. | Found: SaveSettingValue Action ... Creates or updates app/organization level override. | Fix: Keep the call and add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/use-web-api-actions to sources. It documents POST for Web API actions and the /api/data/v9.2/ unbound-action route; the cited action reference documents the operation and parameters. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue
+- [supported, minor] What's changing: Status / availability: The user guide describes Business Applications access through Microsoft Copilot Studio as generally available. | Found: Access to Business Applications through Work IQ Model Context Protocol (MCP) and Microsoft Copilot Studio is generally available. | Fix: Replace the Studio availability clause with: 'The Business Applications user guide says access through Microsoft Copilot Studio is generally available, but the Copilot Studio Work IQ page labels Business apps as preview and requires preview workloads to be enabled.' Add https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq to sources. | Source: https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq
+- [supported, minor] controls[2].api; Governance controls table and prose / command: POST /api/data/v9.2/SaveSettingValue creates or updates an app-level setting override. | Found: SaveSettingValue Action ... Creates or updates app/organization level override. | Fix: Keep the call and add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/use-web-api-actions to sources. The actions guide states that Web API actions use POST and shows the /api/data/v9.2/ unbound-action route; the cited action reference supplies the operation and parameters. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue
 -->

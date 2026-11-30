@@ -52,6 +52,9 @@ sources:
   - title: "Use the Universal Print API"
     url: "https://learn.microsoft.com/graph/api/resources/print-overview?view=graph-rest-beta"
     kind: "learn"
+  - title: "Data handling in Universal Print"
+    url: "https://learn.microsoft.com/universal-print/data-handling"
+    kind: "learn"
   - title: "Whether print jobs sent to a printer share are held until the user releases them at the printer (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/printershare-update?view=graph-rest-1.0"
     kind: "learn"
@@ -62,7 +65,7 @@ controls:
     scope: "other"
     ui:
       surface: "Universal Print portal"
-      path: "Printer shares > printer share > Enable holding jobs until secure release"
+      path: "Printer shares > printer share > Job release settings > Enable holding jobs until secure release"
       docs: "https://learn.microsoft.com/universal-print/fundamentals/universal-print-configure-job-release-settings"
     api:
       kind: "graph"
@@ -76,26 +79,30 @@ controls:
     note: "Planned. The roadmap item and the Universal Print what's new page describe admin-managed badge-to-UPN mapping and a new API; neither surface is documented yet."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-11-30"
 roadmapModified: "2026-06-30T22:57:58"
 changes:
   - date: "2026-11-29"
     note: "New briefing on the planned Universal Print badge-to-user mapping and Badge API, with today's secure release controls."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 69 statements contradicted, 4 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected after review: stated Universal Print's data residency, added the Student Use Benefit and print-volume compliance qualifications, narrowed claims about job reach, badge lifecycle and API actions, and added the Job release settings tab to the secure release path."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-11-29"
-  version: 1
+  status: "verified"
+  date: "2026-11-30"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 61
-  unconfirmed: 4
-  contradicted: 4
-  attempts: 1
-  hash: "43346e909bfd4cc32f11c1f1fda6e8df"
+  claims: 70
+  confirmed: 70
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "452f6e552e2cbfa47b6a886f13d9d1f9"
 ---
 
 ## What's changing
@@ -108,7 +115,7 @@ The roadmap item is **In development**, with preview targeted for **March CY2027
 
 ## Why it matters
 
-The mapping table becomes an identity store: whoever holds a mapped badge can pull every job held for that user on any printer that resolves badges through it. Because the roadmap promises release with no PIN or sign-in at the device, the badge is a single factor, and the security of held printouts rests on how quickly a lost badge's mapping is removed and on who can edit mappings. Expect the badge lifecycle (issue, replace, revoke) to need a link to Universal Print that does not exist when a manufacturer holds the mapping.
+The planned mapping associates badge credentials with user identities in Universal Print. Because the roadmap promises release with no PIN or sign-in at the device, the badge is a single factor, and the security of held printouts rests on how quickly a lost badge's mapping is removed and on who can edit mappings. Expect the badge lifecycle (issue, replace, revoke) to need a link to Universal Print.
 
 Microsoft has not stated what happens on arrival, and no source says existing secure release behaviour will change. The feature also only matters where printer shares hold jobs for secure release, which is a per-share setting that is off by default.
 
@@ -116,14 +123,14 @@ Microsoft has not stated what happens on arrival, and no source says existing se
 
 **Data exposure**
 - Held jobs are released to whoever presents a mapped badge; the roadmap describes no PIN or sign-in at the device, so a lost or cloned badge exposes that user's printouts until the mapping is changed. Microsoft has not documented how mappings are removed.
-- The mapping links badge identifiers to user principal names in the Universal Print service; where that data is stored and who can read it is not yet documented.
+- The mapping links badge identifiers to user principal names in the Universal Print service. Universal Print stores all customer data in the geography the tenant was created in; customer data is not stored or moved outside that geography ([Data handling in Universal Print](https://learn.microsoft.com/universal-print/data-handling)). Who can read badge mappings is not yet documented.
 
 **Security & identity**
 - Managing the mapping is described as a tenant admin task; which Universal Print or Microsoft Entra role will be able to create or change mappings is not yet documented. Today's Universal Print roles are Global Administrator, Printer Administrator and Printer Technician.
 - The new API resolves badges to users at the printer; which identity calls it (the printer's device token, a partner application with admin consent) is not yet documented.
 
 **Autonomy & actions**
-- No change: the feature releases jobs a user has already sent and takes no other action.
+- The roadmap describes users releasing secure print jobs with a badge tap; further actions of the new API are not yet documented.
 
 **Change & support**
 - Where a printer manufacturer already maps badges, plan for two possible sources of truth during migration; Microsoft has not said how the new model and manufacturer mappings coexist.
@@ -133,7 +140,7 @@ Microsoft has not stated what happens on arrival, and no source says existing se
 
 **Licence.** The Get access to Universal Print page says both end users and IT administrators need one of the Universal Print eligible licences to print and manage printing. For commercial tenants it lists Microsoft 365 Enterprise E3, E5, F3, Windows 10/11 Enterprise E3, E5, Microsoft 365 Business Premium and Universal Print (standalone); it lists separate government and education subscriptions. Nothing licensing-specific to the badge mapping or Badge API is published.
 
-**Print volume.** Each licence adds print volume to the tenant pool. The same page says a job is counted when it is delivered to a printer, "even if it is not picked up from the printer by the user who may be using a secure release mechanism like badge release". Additional volume is sold in packs of 500 jobs ($25/mo) and 10,000 jobs ($300/mo) for commercial customers, charged monthly with an annual commitment. If the included volume is exceeded, users can continue to print and the administrator of record receives an alert, so this is not a cap.
+**Print volume.** Each Universal Print eligible licence adds to the tenant's pool of print jobs; for education subscriptions, only paid student licences contribute print jobs to the pool, and licences provided through the Student Use Benefit program do not contribute additional print jobs. The same page says a job is counted when it is delivered to a printer, "even if it is not picked up from the printer by the user who may be using a secure release mechanism like badge release". Additional volume is sold in packs of 500 jobs ($25/mo) and 10,000 jobs ($300/mo) for commercial customers, charged monthly with an annual commitment. If the included volume is exceeded, users can continue to print and the administrator of record receives an alert, so this is not a cap. To remain in compliance, the appropriate number of additional licences or add-ons must be purchased to cover the organisation's ongoing print usage.
 
 **Indirect costs.** For today's manufacturer badge release, Microsoft's OEM integration page says the manufacturer may charge a fee to activate the capability, outside the scope of Universal Print. Whether compatible printers for the new model need such a fee is not yet published. Budget admin time to load and maintain badge mappings.
 
@@ -150,7 +157,6 @@ Microsoft has not stated what happens on arrival, and no source says existing se
 
 ### Before rollout
 - Inventory which printer shares have **Enable holding jobs until secure release** turned on in the Universal Print portal, since badge release only applies where jobs are held.
-- Check, in the Universal Print portal under **Printers**, which printers list badge release as a job release method and whether it is marked "Pull-print Supported".
 - Identify where badge-to-user mappings live today (the printer manufacturer's or print partner's cloud) and who in facilities or security owns badge issuing and revocation.
 - Decide whether a badge alone is an acceptable release factor for shares that print sensitive documents.
 
@@ -170,7 +176,7 @@ Microsoft has not stated what happens on arrival, and no source says existing se
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether print jobs sent to a printer share are held until the user releases them at the printer</strong><br><small class="controls__note">Set per printer share. The request body sets holdJobsForSecureRelease. Delegated PrinterShare.ReadWrite.All permission; application permissions not supported.</small></td><td data-label="Admin UI"><strong>Universal Print portal</strong><br>Printer shares › printer share › Enable holding jobs until secure release <a href="https://learn.microsoft.com/universal-print/fundamentals/universal-print-configure-job-release-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/print/shares/{printerShareId}</code> <a href="https://learn.microsoft.com/graph/api/printershare-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether print jobs sent to a printer share are held until the user releases them at the printer</strong><br><small class="controls__note">Set per printer share. The request body sets holdJobsForSecureRelease. Delegated PrinterShare.ReadWrite.All permission; application permissions not supported.</small></td><td data-label="Admin UI"><strong>Universal Print portal</strong><br>Printer shares › printer share › Job release settings › Enable holding jobs until secure release <a href="https://learn.microsoft.com/universal-print/fundamentals/universal-print-configure-job-release-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/print/shares/{printerShareId}</code> <a href="https://learn.microsoft.com/graph/api/printershare-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-managed mapping of badge credentials to user identities</strong><br><small>Tenant</small><br><small class="controls__note">Planned. The roadmap item and the Universal Print what's new page describe admin-managed badge-to-UPN mapping and a new API; neither surface is documented yet.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -191,20 +197,5 @@ Microsoft has not stated what happens on arrival, and no source says existing se
 <!-- rationale
 risk: Medium. A badge becomes the only thing needed to release a user's held print jobs, with no PIN or sign-in at the device, so a lost or shared badge exposes that user's printouts until its mapping is removed.
 cost: Low. Universal Print comes with the Microsoft 365 and Windows Enterprise subscriptions Microsoft lists; the costs the sources show are admin time and any fee a printer manufacturer charges for badge release. Licensing specific to this feature is not yet published.
-impact: Medium. Users who print to secure-release printer shares at badge-capable printers notice a new way to release jobs; other users and printers are unaffected.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure / absence: Where badge mapping data in Universal Print is stored is not yet documented. | Found: Universal Print stores all customer data in the geography the customer's tenant was created in. Customer data is not stored or moved outside the tenant's geography. | Fix: Replace the storage absence with 'Universal Print stores all customer data in the geography the tenant was created in; customer data is not stored or moved outside that geography.' Cite https://learn.microsoft.com/universal-print/data-handling. Retain only the separate question about who can read badge mappings. | Source: https://learn.microsoft.com/universal-print/data-handling
-- [unsupported, major] Why it matters / behaviour: A mapped badge can pull every job held for its user on any printer that resolves badges through the mapping. | Found: Searched: Universal Print badge every job any printer; opened whats-new, OEM badge-release and partner-cloud-integration-guide; the new API announcement gives no job-reach rule, while existing job retrieval is restricted to direct jobs or associated pull-print printers. | Fix: Replace the first sentence with 'The planned mapping associates badge credentials with user identities in Universal Print.' Do not claim every held job is reachable from any printer using it.
-- [contradicted, blocker] Cost and licensing: Print volume / licensing: Each licence adds print volume to the tenant pool. | Found: Only paid student licenses contribute print jobs to the pool. Licenses provided through the Student Use Benefit program do not contribute additional print jobs to the pool. | Fix: Add the qualification: 'Student Use Benefit licences do not contribute additional print jobs; only paid student licences contribute jobs to the pool.' Keep the existing licensing-page citation. | Source: https://learn.microsoft.com/universal-print/get-access-to-universal-print
-- [contradicted, blocker] Cost and licensing: Print volume / licensing: Users can continue printing after exceeding included volume, without stating the accompanying compliance requirement. | Found: users can continue to print. ... To remain in compliance, the appropriate number of additional licenses or add-ons must be purchased to cover your organization’s ongoing print usage. | Fix: After the existing overage sentence add: 'To remain in compliance, the appropriate number of additional licences or add-ons must be purchased to cover the organisation's ongoing print usage.' Keep the existing licensing-page citation. | Source: https://learn.microsoft.com/universal-print/get-access-to-universal-print
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action other than releasing jobs the user has already sent. | Found: Searched: Universal Print Badge API default actions; opened whats-new and Graph print-overview beta; the new feature announcement does not state an exhaustive action boundary. | Fix: Replace the bullet with 'The roadmap describes users releasing secure print jobs with a badge tap; further actions of the new API are not yet documented.'
-- [unsupported, major] Why it matters / behaviour: A link between badge lifecycle management and Universal Print does not exist when a manufacturer holds the mapping. | Found: Searched: Universal Print badge lifecycle revocation; opened whats-new and partner-cloud-integration-guide; neither establishes that existing manufacturer-managed badge lifecycles have no Universal Print integration. | Fix: Remove 'that does not exist when a manufacturer holds the mapping' from Why it matters.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: table / admin-path: The secure-release control is at Universal Print portal > Printer shares > printer share > Enable holding jobs until secure release. | Found: Navigate to Printer shares in the Universal Print portal. Select the printer share you want to configure. Toggle "Enable holding jobs until secure release" on or off based on your requirements. | Fix: The cited page supports the printed route, but https://learn.microsoft.com/universal-print/reference/portal/share-printers additionally says to select the Job release settings tab. Use 'Printer shares > printer share > Job release settings > Enable holding jobs until secure release' to carry that additional documented step. | Source: https://learn.microsoft.com/universal-print/fundamentals/universal-print-configure-job-release-settings
-- [unsupported, minor] rationale: impact / behaviour: Other users and printers are unaffected by the planned feature. | Found: Searched: Universal Print Badge API default actions; opened whats-new and partner-cloud-integration-guide; neither establishes an unaffected-user or unaffected-printer boundary for the planned feature. | Fix: Remove '; other users and printers are unaffected' from the impact rationale.
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist tells admins to check printer job-release methods, but the controls table has no row for that check. | Found: Check, in the Universal Print portal under Printers, which printers list badge release as a job release method ... Controls rows cover holding jobs on shares and tenant-managed badge mapping, not printer release methods. | Fix: Remove the Before rollout bullet beginning 'Check, in the Universal Print portal under Printers'. Its printer-method check has no corresponding controls row; do not add an unchecked row.
+impact: Medium. Users who print to secure-release printer shares at badge-capable printers notice a new way to release jobs.
 -->

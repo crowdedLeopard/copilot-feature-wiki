@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "medium"
-defaultState: "user-opt-in"
+defaultState: "unknown"
 action: "review"
 licensing:
   model: "mixed"
@@ -72,41 +72,45 @@ controls:
     note: "Use row 1 or row 2, which remove Copilot features in Word more broadly."
 confidence: "low"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-11-30"
 roadmapModified: "2026-10-07T23:01:35"
 changes:
   - date: "2026-11-29"
     note: "New briefing: Copilot in Word summarises recent comments and changes from the chat pane; launched on desktop, Mac and web."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 43 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected: default state is now Not stated, as Microsoft has not said what happens on arrival; removed claims that the summary appears only on request and reaches existing Copilot in Word users without admin action."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-11-29"
-  version: 1
+  status: "verified"
+  date: "2026-11-30"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 41
-  unconfirmed: 2
+  claims: 49
+  confirmed: 49
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "782a4aa49bc8d87d609b8fd88651fe72"
+  attempts: 0
+  hash: "ff391c5b6142aea261a7d5b4bec13813"
 ---
 
 ## What's changing
 
 Copilot in Word can now give a user a summary of the latest comments and changes made to a Word file, in the Copilot chat pane. Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description: "Use Copilot to see a summary of the latest comments and changes made to your Word files using the Copilot chat pane."
 
-The roadmap item does not say how far back "latest" reaches, whether changes means tracked changes or edits in version history, or whether the summary appears unprompted or only when a user asks. Read as written, it is something a user asks for in the chat pane.
+The roadmap item does not say how far back "latest" reaches, whether changes means tracked changes or edits in version history, or whether the summary appears unprompted or only when a user asks. Microsoft has not stated what happens on arrival.
 
 The roadmap item 489825 is **Launched**, with a target of September CY2026, for Current Channel and General Availability, on Desktop, Mac and Web, in the Worldwide (Standard Multi-Tenant) cloud. No Message center post was supplied for it.
 
 ## Why it matters
 
-For a service owner this is a catch-up aid inside a familiar surface, and the roadmap describes it as working on the comments and changes of the user's Word files. The practical effect is on expectations. Reviewers who leave blunt comments in a shared draft should expect them to be condensed by Copilot for the next person who asks, and readers of the summary should treat it as a starting point rather than a record of who said what.
+For a service owner this is a catch-up aid inside a familiar surface, and the roadmap describes it as working on the comments and changes of the user's Word files. The practical effect is on expectations. Reviewers who leave blunt comments in a shared draft should expect them to be condensed by Copilot in a summary, and readers of the summary should treat it as a starting point rather than a record of who said what.
 
-If nobody acts, users who already have Copilot in Word can use the summary when they ask for it in the chat pane. The settings that already remove Copilot features from Word, the connected-experiences policy and the label setting that excludes content from Copilot in Office apps, are where an administrator decides who does not get it.
+Microsoft has not stated what happens on arrival or which licence tier includes this summary. The settings that already remove Copilot features from Word, the connected-experiences policy and the label setting that excludes content from Copilot in Office apps, are where an administrator decides who does not get it.
 
 ## Risk assessment
 
@@ -136,7 +140,7 @@ If nobody acts, users who already have Copilot in Word can use the summary when 
 
 ## Scope
 
-- **Users:** people with Copilot in Word, per the licence tiers above; which tier gets this summary is not yet published.
+- **Users:** the licence tier that includes this summary is not yet published.
 - **Platforms:** Desktop, Mac and Web, per the roadmap item.
 - **Release phase:** Current Channel and General Availability.
 - **Clouds:** Worldwide (Standard Multi-Tenant) only on the roadmap item; US Government clouds are not listed.
@@ -184,14 +188,7 @@ If nobody acts, users who already have Copilot in Word can use the summary when 
 - Will Microsoft add a setting for this summary alone? Watch Message center.
 
 <!-- rationale
-risk: Low. The roadmap describes a summary a user asks for in the Copilot chat pane, of comments and changes in their Word files, and the existing controls over Copilot features in Word apply to it.
+risk: Low. The roadmap describes a summary of comments and changes in a user's Word files, shown in the Copilot chat pane, and the existing controls over Copilot features in Word apply to it.
 cost: Low. It is part of Copilot in Word, which Microsoft entitles through Microsoft 365 Copilot (Basic) or the Microsoft 365 Copilot add-on; no licence or meter specific to this summary is published. The known cost is user communication.
-impact: Medium. Noticed by people who co-author and review Word documents and ask Copilot to catch them up; nobody else sees a change.
--->
-
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; What's changing; Why it matters; rationale: risk and impact / default: The summary is user-opt-in, appearing when a user asks for it, with no change for anyone else. | Found: Searched: Copilot Word recent comments changes summary 489825 licensing prompt; Word Copilot comments changes summary automatically user prompt default. Read the roadmap, Copilot overview and 2026 release notes; none states this feature's activation behaviour. | Fix: Set defaultState to "unknown". Replace "Read as written, it is something a user asks for in the chat pane" with "Microsoft has not stated what happens on arrival." Remove the claim that the summary appears only when requested from Why it matters and the risk and impact rationales, including "nobody else sees a change".
-- [unsupported, blocker] Why it matters: If nobody acts; Scope: Users / availability: Users who already have Copilot in Word can use this summary without administrator action. | Found: Searched: Copilot Word comments changes summary licensing add-on; Copilot Word recent comments changes summary licensing billing meter Basic Premium. Read Copilot overview, requirements, service description and release notes; no passage assigns this summary to existing users. | Fix: Replace "If nobody acts, users who already have Copilot in Word can use the summary when they ask for it in the chat pane" with "Microsoft has not stated what happens on arrival or which licence tier includes this summary." Replace the Scope Users bullet with "Users: the licence tier that includes this summary is not yet published."
+impact: Medium. Noticed by people who co-author and review Word documents.
 -->

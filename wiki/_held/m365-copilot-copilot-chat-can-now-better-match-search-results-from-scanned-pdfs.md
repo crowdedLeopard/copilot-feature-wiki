@@ -78,26 +78,30 @@ controls:
     note: "Existing control. Decides who holds Microsoft 365 Copilot, which the overview ties to automatic grounding in organisational data. Needs License or User Administrator."
 confidence: "low"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-11-30"
 roadmapModified: "2026-10-01T23:00:07"
 changes:
   - date: "2026-11-29"
     note: "First briefing for this item: rolling out with an October CY2026 target; Microsoft Learn does not yet describe the feature or any setting for it."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected the held page: narrowed the rollout gap to this improvement, reworded the licence-assignment note to the overview's Work IQ on/off wording, and dropped the audit-review clause from the checklist."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 2 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
-  date: "2026-11-29"
-  version: 1
+  date: "2026-11-30"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 47
-  unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "52f15d3b9d7e4cdf0d5132f9e2c506f2"
+  claims: 56
+  confirmed: 52
+  unconfirmed: 2
+  contradicted: 2
+  attempts: 2
+  hash: "2071e4455bb05bca5d68cccebf22723c"
 ---
 
 ## What's changing
@@ -143,7 +147,7 @@ Microsoft has not stated what happens on arrival, and no switch is documented. P
 - **Files**: scanned PDFs among users' working files, new or updated from rollout onwards, per the roadmap item.
 - **Clouds**: Worldwide (Standard Multi-Tenant), as the record lists it. That is a record fact, not a statement that other clouds are excluded.
 - **Platforms**: Android, Desktop and Web.
-- **Rollout**: Rolling out, target October CY2026. No release channel, prerequisite or rollout mechanics are published.
+- **Rollout**: Rolling out, target October CY2026. No release channel, prerequisite or rollout mechanics specific to this scanned-PDF matching improvement are published.
 
 ## Governance guidance
 
@@ -158,7 +162,7 @@ Microsoft has not stated what happens on arrival, and no switch is documented. P
 
 ### After rollout
 - Test Copilot Chat with words that appear only inside known scanned PDFs, using an account with ordinary access, and compare the results with the access review.
-- Review Restricted Content Discovery audit events in Microsoft Purview audit and remove restrictions once a site's permissions are fixed.
+- Remove restrictions once a site's permissions are fixed.
 - Watch the Microsoft 365 Copilot release notes and Message center for a setting or licence statement for this feature.
 
 ## Governance controls
@@ -176,7 +180,7 @@ Microsoft has not stated what happens on arrival, and no switch is documented. P
 
 No setting for scanned-PDF matching appears among the user access, data access and Copilot actions settings documented for **Copilot > Settings** in the Microsoft 365 admin center at the time of writing (November 2026). Changing Copilot settings there needs a role such as AI Administrator.
 
-The other two rows are existing controls, not switches for this feature. Restricted Content Discovery limits organisation-wide and Copilot discovery of a SharePoint site; by default only SharePoint administrators can manage it, it does not affect experiences that work on content already in use by the user, such as summarising an open document, and it does not cover OneDrive. Licence assignment decides who holds Microsoft 365 Copilot and so who gets automatic grounding in organisational data; assigning licences needs at least the License Administrator or User Administrator role.
+The other two rows are existing controls, not switches for this feature. Restricted Content Discovery limits organisation-wide and Copilot discovery of a SharePoint site; by default only SharePoint administrators can manage it, it does not affect experiences that work on content already in use by the user, such as summarising an open document, and it does not cover OneDrive. Licence assignment decides who holds Microsoft 365 Copilot; the overview describes organisational grounding for Microsoft 365 Copilot (Premium) when Work IQ is on, and says responses are not grounded in Microsoft Graph and Work IQ when it is off. Assigning licences needs at least the License Administrator or User Administrator role.
 
 ## Open questions
 
@@ -192,11 +196,12 @@ cost: Low. Microsoft publishes no licence, meter or price specific to this impro
 impact: Medium. Copilot Chat users who search their work files notice different results; administrators and site owners handle any questions about scans that start to appear.
 -->
 
-<!-- verifier-findings (2026-11-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Rollout / absence: No rollout mechanics are published. | Found: Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization. | Fix: Replace 'No release channel, prerequisite or rollout mechanics are published.' with 'No release channel, prerequisite or rollout mechanics specific to this scanned-PDF matching improvement are published.' The release-notes introduction documents the general Copilot rollout model at https://learn.microsoft.com/microsoft-365/copilot/release-notes. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
-- [contradicted, blocker] Governance controls: licence-assignment paragraph / applicability: Licence assignment decides who holds Microsoft 365 Copilot and therefore who gets automatic grounding in organisational data. | Found: When Work IQ is off, Copilot responses aren't grounded in Microsoft Graph and Work IQ. Users can still receive responses, but those responses aren't enriched with work-specific context | Fix: Replace 'Licence assignment decides who holds Microsoft 365 Copilot and so who gets automatic grounding in organisational data' with 'Licence assignment decides who holds Microsoft 365 Copilot; the overview describes organisational grounding for Microsoft 365 Copilot (Premium) when Work IQ is on, and says responses are not grounded in Microsoft Graph and Work IQ when it is off.' Retain the following licence-assignment role sentence. Source: https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence / licensing: Usage-based billing capabilities are an alternative to the Microsoft 365 Copilot (Premium) licence for automatic organisational grounding. | Found: To use usage-based billing capabilities, you must have a Microsoft 365 Copilot (Premium) license. | Fix: Replace 'the Microsoft 365 Copilot (Premium) licence or usage-based billing' in licensing.notes with 'the Microsoft 365 Copilot (Premium) licence, including usage-based billing capabilities that also require that licence'. In Cost and licensing, append 'Usage-based billing capabilities also require a Microsoft 365 Copilot (Premium) licence.' Source: https://learn.microsoft.com/copilot/plan/copilot-overview#usage-based-billing. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [unsupported, major] Why it matters: first paragraph / behaviour: Scanned PDFs are often the least reviewed files in a tenant. | Found: Searched: Microsoft 365 scanned PDF contracts HR invoices archived records least reviewed broad access oversharing. Read Manage access to files and sites and contracts-management search excerpts; neither establishes that scanned PDFs are the least reviewed files. | Fix: Remove 'Scanned PDFs are often the least reviewed files in a tenant'. Replace the first sentence with the advice 'Prioritise scanned contracts, HR forms, invoices and archived records for an access review.'
+- [unsupported, major] Why it matters: first paragraph / behaviour: Scanned contracts, HR forms, invoices and archived records are frequently kept in libraries with broad access. | Found: Searched: Microsoft 365 scanned PDF contracts HR invoices archived records least reviewed broad access oversharing. Read Manage access to files and sites and contracts-management search excerpts; general oversharing guidance does not establish this frequency for scanned-document libraries. | Fix: Remove 'frequently kept in libraries with broad access' from the first sentence. If applying the preceding finding, use only 'Prioritise scanned contracts, HR forms, invoices and archived records for an access review.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks readers to review Microsoft Purview audit events, but no controls-table row covers that monitoring control. | Found: Review Restricted Content Discovery audit events in Microsoft Purview audit ... Table controls: scanned-PDF matching switch; SharePoint content discovery; direct licence assignment. | Fix: The 'Review Restricted Content Discovery audit events in Microsoft Purview audit' checklist step has no controls-table row. Remove that clause from the checklist bullet, leaving 'Remove restrictions once a site's permissions are fixed.' Do not add a control row in this correction.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist tells readers to check library access permissions, but the controls table has no permissions-control row. | Found: Identify SharePoint libraries that hold scanned contracts, HR forms or invoices, and check who can read them. Table rows: scanned-PDF matching switch; Restricted Content Discovery; direct licence assignment. | Fix: The Before rollout step 'check who can read them' names an access-permissions control absent from the table. Remove that clause from this checklist step; do not add an unverified control row.
 -->
