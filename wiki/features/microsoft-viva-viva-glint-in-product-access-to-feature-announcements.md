@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "on"
+defaultState: "unknown"
 action: "none"
 licensing:
   model: "included"
@@ -52,7 +52,7 @@ controls:
     note: "No setting documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-11-30"
 roadmapModified: "2026-08-20T22:38:45"
 changes:
   - date: "2026-11-23"
@@ -61,19 +61,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 39 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 42 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected the default state to Not stated, removed the estimate of how many service administrators a tenant has, and pointed the email-alert checklist steps to the Viva Glint newsletter page."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 42
-  confirmed: 38
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "48406d8d597124e032d4d9dd2a026189"
+  confirmed: 42
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "4612b69006fc455e24a24080e40beb58"
 ---
 
 ## What's changing
@@ -90,7 +94,7 @@ Microsoft Learn already tells service administrators that they can open the Viva
 
 This is a low-stakes awareness change. Service administrators own the Viva Glint app, so a direct route from the header to the Viva Glint blog may change where they pick up news, and your internal Viva Glint communications may start to refer to it.
 
-The roadmap says administrators "will see" the icon and names no step that an administrator takes first, so the briefing rates the default as on. Microsoft Learn documents no setting that hides the icon, so expect it to appear for service administrators once it rolls out.
+Microsoft has not stated whether the announcement icon appears without configuration. Microsoft Learn documents no setting that hides the icon at the time of writing (November 2026).
 
 ## Risk assessment
 
@@ -106,7 +110,7 @@ The roadmap says administrators "will see" the icon and names no step that an ad
 - No change: the roadmap describes a link, not an agent or automated action.
 
 **Change & support**
-- Administrators may ask where the new icon came from, or why it differs from the newsletter link Learn describes. The Viva Glint admin team is the group to brief; nothing needs configuring first.
+- Administrators may ask where the new icon came from, or why it differs from the newsletter link Learn describes. The Viva Glint admin team is the group to brief; no configuration requirement is documented.
 - No setting to hide the icon is documented, so a request to remove it cannot be met with a documented control.
 
 ## Cost and licensing
@@ -129,10 +133,10 @@ The roadmap record lists the Worldwide (Standard Multi-Tenant) cloud, the Web pl
 
 ### At rollout
 - Confirm with one service administrator whether the icon, or the newsletter link that Learn describes, appears in the product header.
-- Point administrators who want email alerts to the steps on the Viva Glint newsletter page: follow the blog and turn on Get Email Notifications.
+- Point administrators who want email alerts to the Viva Glint newsletter page.
 
 ### After rollout
-- Add notifications@communityhub.microsoft.com to your approved sender list if administrators report that blog emails do not arrive.
+- Refer administrators whose blog emails do not arrive to the Not receiving notifications? section of the Viva Glint newsletter page.
 - Record whether any administrator asks to hide the icon; Microsoft Learn documents no switch for it, so raise any such request with Microsoft support.
 
 ## Governance controls
@@ -161,15 +165,5 @@ Microsoft Learn documents no setting for the icon itself at the time of writing 
 <!-- rationale
 risk: Low. The change is a header link for service administrators to the Viva Glint blog; the roadmap describes no new data access, permission or automated action.
 cost: Low. Viva Glint already needs a Viva Suite or Viva Glint subscription; the roadmap item names no separate charge, and the only cost shown is administrators' time.
-impact: Low. Only Viva Glint service administrators, who are the owners of the app and typically no more than five people, are named as seeing the icon.
--->
-
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; Why it matters; Risk assessment: Change & support / default: The announcement icon is on by default and will appear for service administrators without configuration. | Found: Searched: Viva Glint announcement icon header hide disable default service administrators; "Viva Glint" "newsletter" "header" settings default hide. Read roadmap, newsletter-register and manage-general-settings; none explicitly states automatic rollout or enablement requirements for this icon. | Fix: Set defaultState to "unknown". Replace the second Why it matters paragraph with: "Microsoft has not stated whether the announcement icon appears without configuration. Microsoft Learn documents no setting that hides the icon at the time of writing (November 2026)." Replace 'nothing needs configuring first' in Change & support with 'no configuration requirement is documented'.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Viva Glint service administrators are typically no more than five people. | Found: Searched: "Viva Glint" "Service Administrator" "typically" five. Opened post-provisioning-next-steps and read role-definitions excerpts. The pages recommend no more than five administrators; neither reports a typical actual population. | Fix: Replace the impact rationale with: "Low. Only Viva Glint service administrators are named as seeing the icon."
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist tells readers to configure blog email notifications, but that control has no table row. | Found: At rollout: 'follow the blog and turn on Get Email Notifications.' The controls table contains only Service Administrator assignment and the absent icon-hiding switch. | Fix: Replace the At rollout email-alert step with: "Point administrators who want email alerts to the Viva Glint newsletter page."
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist tells readers to change the approved sender list, but that control has no table row. | Found: After rollout: 'Add notifications@communityhub.microsoft.com to your approved sender list'. The controls table contains only Service Administrator assignment and the absent icon-hiding switch. | Fix: Replace the After rollout approved-sender-list step with: "Refer administrators whose blog emails do not arrive to the Not receiving notifications? section of the Viva Glint newsletter page."
+impact: Low. Only Viva Glint service administrators are named as seeing the icon.
 -->

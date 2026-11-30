@@ -109,15 +109,17 @@ changes:
     note: "Removed the open question on auto-applying sensitivity labels, which Microsoft documents for Word files in OneDrive; noted that the PowerShell reference says the recap settings have no effect yet."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 77
+  claims: 76
+  confirmed: 75
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -213,9 +215,10 @@ cost: Medium. Organisers and attendees who view the summary need a Copilot licen
 impact: High. It is automatically available to Copilot-licensed organisers and attendees whose meeting policy has Copilot enabled, so most Copilot users in a tenant can meet it.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; Governance controls: parameter reference / command: EnabledWithTranscriptDefaultOn is another documented Copilot parameter value. | Found: On with transcript saved by default | EnabledWithTranscriptDefaultOn. The Set-CsTeamsMeetingPolicy reference instead lists: Possible values are: Enabled; EnabledWithTranscript. | Fix: Append to controls[2].note: 'The Set-CsTeamsMeetingPolicy reference lists only Enabled and EnabledWithTranscript, unlike the Copilot guidance cited here.' Reference: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-copilot. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks readers to check summaries in eDiscovery, but the controls table has no row for that control. | Found: Sample summaries in eDiscovery to confirm indexing and hold behaviour meet expectations. The controls table covers only summary expiry, intelligent recap on/off and Copilot in meetings and events. | Fix: Remove 'Sample summaries in eDiscovery to confirm indexing and hold behaviour meet expectations.' from Governance guidance > After rollout; that checklist control has no table row. Keep the supported eDiscovery and legal-hold facts elsewhere.
+- [supported, minor] controls[2].note; Governance controls table / command: EnabledWithTranscriptDefaultOn is another documented Copilot parameter value. | Found: | On with transcript saved by default | EnabledWithTranscriptDefaultOn | | Fix: Append to controls[2].note and the corresponding table note: 'The Set-CsTeamsMeetingPolicy reference lists only Enabled and EnabledWithTranscript, unlike the Copilot guidance cited here.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-copilot, whose Possible values list contains only those two values. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
+- [supported, minor] controls[2].note; Governance controls table / command: Disabled is another documented Copilot parameter value. | Found: Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled | Fix: Use the same single qualification required for EnabledWithTranscriptDefaultOn: 'The Set-CsTeamsMeetingPolicy reference lists only Enabled and EnabledWithTranscript, unlike the Copilot guidance cited here.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-copilot; do not append the qualification twice. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist's instruction to check summaries in eDiscovery has a corresponding controls-table row. | Found: Sample summaries in eDiscovery to confirm indexing and hold behaviour meet expectations. The table covers only summary expiry, intelligent recap on/off, and Copilot in meetings and events. | Fix: Remove 'Sample summaries in eDiscovery to confirm indexing and hold behaviour meet expectations.' from Governance guidance > After rollout. Keep the supported eDiscovery and legal-hold facts elsewhere; do not add a control row.
 -->

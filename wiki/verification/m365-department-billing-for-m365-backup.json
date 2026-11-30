@@ -1,0 +1,1034 @@
+{
+  "slug": "m365-department-billing-for-m365-backup",
+  "roadmapId": 506744,
+  "title": "Microsoft 365 Backup: departmental billing across Azure subscriptions with Azure role checks",
+  "status": "held",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-30",
+    "reasons": [
+      "2 blocking findings (claims 32, 67)"
+    ]
+  },
+  "counts": {
+    "claims": 74,
+    "confirmed": 70,
+    "unconfirmed": 1,
+    "contradicted": 3,
+    "blocker": 2,
+    "major": 1,
+    "minor": 5
+  },
+  "summary": "The billing paths, prices and opt-in restriction are documented, but the claim that backup-policy billing has no automation overlooks a documented Graph PowerShell command. The statement that the checkbox alone changes nothing also conflicts with the warning that enabling it can block administrators who lack Azure roles.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is March CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists Current Channel and General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"Current Channel\", \"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Backup supports connecting multiple billing policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-whats-new",
+      "quote": "Organizations can connect more than one billing policy to Microsoft 365 Backup and divide backup costs among Azure subscriptions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; What's changing; Why it matters; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Departmental billing splits backup charges among the Azure subscriptions associated with billing policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-whats-new",
+      "quote": "Departmental billing can associate backup policies with departmental Azure subscriptions and restrict management to administrators with access to the applicable billing policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Scope; rationale: risk",
+      "type": "applicability",
+      "claim": "Once departmental billing is enabled, creating and editing backup policies requires Owner or Contributor Azure access to the connected billing policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+      "quote": "Once you have enabled departmental billing, admins who have been assigned Owner / Contributor Azure roles to the billing policies connected to Backup can only create and edit backup policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft describes preventing another department's administrators from causing unapproved subscription charges as an aim of departmental billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+      "quote": "Prevent admins from another department using your Azure subscription to cause unapproved backup charges.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The departmental restriction is admin-opt-in through its checkbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+      "quote": "To enable departmental billing, in the Settings tab of Microsoft 365 Backup page, select the checkbox for limiting management of Backup within departments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].note; What's changing",
+      "type": "behaviour",
+      "claim": "Clearing the checkbox removes the departmental RBAC restriction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+      "quote": "If you wish to manage Backup without the RBAC control of restricting Backup management to Owner or Contributor of subscriptions, uncheck the box in Settings tab Microsoft 365 Backup page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Cost and licensing",
+      "type": "cost",
+      "claim": "A billing policy specifies an Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "From the Subscription drop-down list, select an existing Azure subscription, or select Create a new subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A billing policy specifies a resource group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "From the Resource group drop-down list, select an existing resource group, or select Create a new resource group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A billing policy specifies a region.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "From the Region drop-down list, select a region. This selection determines where the tenant ID and usage data are stored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].ui; What's changing; Governance guidance",
+      "type": "admin-path",
+      "claim": "The departmental checkbox is reached through Billing > Pay-as-you-go > Services > Microsoft 365 Backup > Settings in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+      "quote": "In the Services tab of Pay-as-you-go page, select Microsoft 365 Backup. To enable departmental billing, in the Settings tab of Microsoft 365 Backup page, select the checkbox for limiting management of Backup within departments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API for the departmental restriction checkbox.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph backupRestore departmental billing checkbox restrict management API serviceStatus. Opened backup-billing and beta backupRestoreRoot; read serviceStatus search excerpts. No checkbox operation or property was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].ui; Governance guidance",
+      "type": "admin-path",
+      "claim": "Billing policy connections are managed through Billing > Pay-as-you-go > Services > Microsoft 365 Backup > Billing policies > Connection status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "On the Pay-as-you-go page, select the Services tab. Select the service that you want to disconnect. In the side panel, select the Billing policies tab. In the Connection status column, select the Connected toggle to turn it off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no automation for these Microsoft 365 Backup service-to-billing-policy connections.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 pay-as-you-go billing policies connect service budget API PowerShell; Microsoft Graph Microsoft 365 Backup billing policy budget connect billingPolicy API. Opened billing-node setup and beta backupRestoreRoot; results concerned UI or third-party application billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].note; Scope",
+      "type": "role",
+      "claim": "Billing-node tasks require SharePoint Administrator, Billing Administrator, AI Administrator or Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "You must have one of the following roles to complete the tasks in this article: SharePoint Administrator; Billing Administrator; AI Administrator; Global Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].note; Cost and licensing; Scope",
+      "type": "role",
+      "claim": "Pay-as-you-go setup requires Owner or Contributor rights on the Azure subscription and resource group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "You must have Owner or Contributor rights to the Azure subscription and resource group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Azure subscription must be in the same tenant as Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "You must have an Azure subscription in the same tenant as Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Pay-as-you-go setup requires at least one SharePoint licence in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "The tenant must have at least one SharePoint license, or a license that includes SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "An Azure subscription role assignment is configured through Subscriptions > subscription > Access control (IAM) > Role assignments > Add > Add role assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal",
+      "quote": "Click Access control (IAM). Click the Role assignments tab to view the role assignments at this scope. Click Add > Add role assignment.",
+      "severity": "minor",
+      "fix": "The path reaches the correct wizard but stops before choosing the role and recipient. Extend it to 'Subscriptions > subscription > Access control (IAM) > Role assignments > Add > Add role assignment > Role > Privileged administrator roles > Contributor > Members > User, group, or service principal > Select members', as documented at https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal."
+    },
+    {
+      "n": 25,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "az role assignment create --assignee \"{assignee}\" --role \"Contributor\" --scope \"/subscriptions/{subscriptionId}\" assigns Contributor at subscription scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/role-based-access-control/role-assignments-cli",
+      "quote": "az role assignment create --assignee \"{assignee}\" \\\n--role \"{roleNameOrId}\" \\\n--scope \"/subscriptions/{subscriptionId}\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].note",
+      "type": "role",
+      "claim": "Assigning Azure roles requires Microsoft.Authorization/roleAssignments/write.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal",
+      "quote": "Microsoft.Authorization/roleAssignments/write permissions, such as Role Based Access Control Administrator or User Access Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "A subscription Owner can add other administrators to the subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+      "quote": "If you're an owner for the department's subscription, we recommend giving the lower privileged 'Contributor' role to backup admins in your department if they don't need privileges to add other admins to the subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].note; Risk assessment; Governance guidance",
+      "type": "role",
+      "claim": "Microsoft recommends Contributor for departmental backup administrators who do not need to add other administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+      "quote": "we recommend giving the lower privileged 'Contributor' role to backup admins in your department if they don't need privileges to add other admins to the subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The create/edit wizard requires associating a billing policy with a backup policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+      "quote": "In Create / Edit policy wizard, admins need to associate a Billing Policy with a Backup Policy. In the billing policy list, admins are shown only billing policies that they have Owner/Contributor access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[3].note; What's changing",
+      "type": "behaviour",
+      "claim": "Billing policies appear as Confidential to administrators without access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+      "quote": "Billing policies show as Confidential for admins who don't have access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[3].ui; What's changing; Governance guidance",
+      "type": "admin-path",
+      "claim": "An existing backup policy's billing policy is changed through Settings > Microsoft 365 Backup > Backup policies > policy > 3-dots > Update Billing policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+      "quote": "Select the Backup policy you want to update the Billing Policy. Select the 3-dots next to backup policy name and select Update Billing policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[3].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API or automation for changing the billing policy of a backup policy.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.backuprestore/update-mgbetasolutionbackuprestoreprotectionpolicy?view=graph-powershell-beta",
+      "quote": "Update-MgBetaSolutionBackupRestoreProtectionPolicy\n    -ProtectionPolicyBaseId <string>\n    [-ResponseHeadersVariable <string>]\n    [-AdditionalProperties <hashtable>]\n    [-BillingPolicyId <string>]",
+      "severity": "blocker",
+      "fix": "Replace controls[3].api null with kind 'powershell', call 'Update-MgBetaSolutionBackupRestoreProtectionPolicy -ProtectionPolicyBaseId <policy-id> -BillingPolicyId <billing-policy-id>', and docs https://learn.microsoft.com/powershell/module/microsoft.graph.beta.backuprestore/update-mgbetasolutionbackuprestoreprotectionpolicy?view=graph-powershell-beta. Add the note 'The beta Graph PowerShell reference lists -BillingPolicyId; the REST Update sharePointProtectionPolicy reference does not list billingPolicyId.' Remove the claim that no automation is documented from Governance controls and narrow the final open question to the departmental checkbox."
+    },
+    {
+      "n": 33,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "PATCH https://graph.microsoft.com/beta/backupRestore/siteProtectionUnits/{siteProtectionUnitId} updates a site protection unit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/siteprotectionunit-update?view=graph-rest-beta",
+      "quote": "PATCH https://graph.microsoft.com/beta/backupRestore/siteProtectionUnits/ZTIxZDVmN2ItZWQ3My00M2NkLWE4YzMtYmUyOGYzYTYyNWIzXzE=",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[4].note; Governance guidance",
+      "type": "command",
+      "claim": "The site protection unit update sets billingPolicyId to change the billing policy assigned to the unit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/siteprotectionunit-update?view=graph-rest-beta",
+      "quote": "billingPolicyId | String | Optional. The unique identifier of the billing policy assigned to the protection unit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[4].note; Governance controls",
+      "type": "command",
+      "claim": "The update is allowed only for units removed from policies, with policyId null or empty.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/siteprotectionunit-update?view=graph-rest-beta",
+      "quote": "This API supports updates only to the billingPolicyId property, and only for protection units removed from backup policies (policyId is an empty string \"\" or null).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[4].note",
+      "type": "availability",
+      "claim": "The documented site protection unit update is a beta API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/siteprotectionunit-update?view=graph-rest-beta",
+      "quote": "APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[4].note; Scope",
+      "type": "availability",
+      "claim": "The update API is currently available only through the Microsoft Graph PowerShell SDK.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/siteprotectionunit-update?view=graph-rest-beta",
+      "quote": "This API is currently available only through the Microsoft Graph PowerShell SDK.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope: API",
+      "type": "availability",
+      "claim": "The update API is listed for the global service, not US Government L4, L5 or China.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/siteprotectionunit-update?view=graph-rest-beta",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ❌ | ❌ | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Updating billingPolicyId for a unit still attached to a policy returns 403 Operation Not Allowed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/siteprotectionunit-update?view=graph-rest-beta",
+      "quote": "HTTP/1.1 403 Operation Not Allowed\n\"message\": \"Only protection units removed from backup policies are allowed for this API.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[4].note; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Drive protection units have a matching operation for changing billingPolicyId after removal from a policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/driveprotectionunit-update?view=graph-rest-beta",
+      "quote": "This API supports updates only to the billingPolicyId property, and only for protection units removed from backup policies (policyId is an empty string \"\" or null).",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/graph/api/driveprotectionunit-update?view=graph-rest-beta to sources."
+    },
+    {
+      "n": 41,
+      "where": "controls[4].note; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Mailbox protection units have a matching operation for changing billingPolicyId after removal from a policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/mailboxprotectionunit-update?view=graph-rest-beta",
+      "quote": "This API supports updates only to the billingPolicyId property, and only for protection units removed from backup policies (policyId is an empty string \"\" or null).",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/graph/api/mailboxprotectionunit-update?view=graph-rest-beta to sources."
+    },
+    {
+      "n": 42,
+      "where": "controls[4].ui",
+      "type": "absence",
+      "claim": "Microsoft documents no admin UI for changing the billing policy of a removed site's retained backups.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Backup removed items change billing policy admin center site protection unit. Opened backup-billing and backup-view-edit-policies; read siteProtectionUnit update. UI pages describe removal and policy-level billing changes, not removed-unit billing reassignment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[5].ui; Governance guidance",
+      "type": "admin-path",
+      "claim": "The billing policy budget checkbox is at Billing > Pay-as-you-go > policy > Budget > Settings > Set a budget for this policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "On the Pay-as-you-go page, select the policy that you want to manage. In the policy panel, select the Budget tab. To configure your budget and alert preferences, select Settings. Select the Set a budget for this policy checkbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[5].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no API for the budget settings on these Microsoft 365 billing policies.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 pay-as-you-go billing policies connect service budget API PowerShell; Microsoft Graph Microsoft 365 Backup billing policy budget connect billingPolicy API. Opened billing-node setup; results document UI budgets, not an API for those policy settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Budgets",
+      "type": "cost",
+      "claim": "Billing policy budgets can reset monthly, quarterly or yearly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "Under Reset the budget, select when you want to reset the budget. On the first day of each month; On the first day of the quarter; On the first day of the year",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Budgets; Governance guidance",
+      "type": "cost",
+      "claim": "Billing policy budgets support percentage-based alerts and selected recipients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "Under Send email alerts, search for and select the names of email-enabled groups that you want to receive budget alerts. By default, the budget percentage that triggers alerts is 100%. To set more alerts, select Add more and enter a new value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[5].note; Risk assessment; Cost and licensing; Governance guidance; Governance controls",
+      "type": "cost",
+      "claim": "Reaching 100% of a billing policy budget does not stop service or billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "Reaching 100% of your budget doesn't stop the service or billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Budgets; Governance controls",
+      "type": "cost",
+      "claim": "The billing-node page states that disconnecting the payment method is the only way to stop billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "The only way to stop billing is to disconnect the payment method.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[6].ui; Risk assessment; Governance guidance",
+      "type": "admin-path",
+      "claim": "Mailbox ID consent is configured through Settings > Microsoft 365 Backup > Exchange > three dots > Settings > consent checkbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+      "quote": "In Microsoft 365 Backup home page, click on the three dots on Exchange and select Settings. In the panel that opens, read the consent language and select the checbox if you agree with Exchange mailbox ID being sent to Azure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[6].api",
+      "type": "absence",
+      "claim": "Microsoft documents no API for the Exchange mailbox ID cost-attribution consent.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Backup Exchange mailbox ID cost attribution consent API PowerShell. Opened backup-billing and beta backupRestoreRoot; results describe the UI consent and unrelated protection-unit commands, not a consent operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "Exchange mailbox ID cost attribution requires explicit administrator consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+      "quote": "you need to enable a settings and give consent to send mailbox ID to Azure services as part of a Microsoft 365 privacy requirement. We recommend you read the consent language carefully before enabling the cost attrubition by mailbox settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[6].note; Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "SharePoint and OneDrive cost attribution by site ID is included by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+      "quote": "In Azure Cost Management, SharePoint and OneDrive cost attribution by siteIDs are included by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[6].note",
+      "type": "applicability",
+      "claim": "The Exchange consent setting does not govern site ID attribution.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+      "quote": "This settings is not applicable for cost attribution by siteID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Read access to the billing resource group permits viewing usage and costs in Azure Cost Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "You can also monitor your pay-as-you-go usage and costs in Microsoft Cost Management for Azure. Ensure you have at least read access to the billing resource group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "front matter: licensing.model and cost; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 Backup uses consumption-based pay-as-you-go billing, supporting licensing model consumption and cost variable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
+      "quote": "The Microsoft 365 Backup service, offered through the Microsoft 365 admin center, is a pay-as-you-go consumption-based service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: licensing.notes; Why it matters; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "The Backup list price is $0.15/GiB/month of protected content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
+      "quote": "The list price is $0.15/GiB/month of protected content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The invoice represents the Backup price as $0.005/GiB/day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "Microsoft 365 Backup | The number of gibibytes (GiB) of data backed up. | $0.15/GiB/month (shows on invoice as $0.005/GiB/day)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "There are no additional Azure API or storage costs beyond Backup usage charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
+      "quote": "Although Azure is being used as a payment processor, there are no additional Azure API or storage costs beyond the Microsoft 365 Backup usage charges previously mentioned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing: Departmental billing itself; rationale: cost",
+      "type": "absence",
+      "claim": "The Departmental Billing page gives no separate price for splitting charges or enforcing departmental roles.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Backup departmental billing Azure role checkbox billing policy. Opened backup-billing, backup-pricing and syntex-pay-as-you-go-services. The departmental page gives no separate price; the pricing pages state the Backup storage meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Existing customers",
+      "type": "behaviour",
+      "claim": "The billing-node page directs existing Backup customers to use Setup for pay-as-you-go setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "Existing backup customers must use the Setup node to set up pay-as-you-go billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Scope: Existing customers; Governance guidance",
+      "type": "date",
+      "claim": "Customers onboarded before April 1, 2026 can use Migrate to move billing management from Setup or Org settings to Billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-whats-new",
+      "quote": "Customers onboarded before April 1, 2026 can use Migrate to move Microsoft 365 Backup pay-as-you-go billing management from Setup or Org settings into the Billing experience in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "What's new dates Connect multiple billing policies to March 3, 2026, later than the roadmap target.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-whats-new",
+      "quote": "### Connect multiple billing policies\n\nMarch 3, 2026\n\nOrganizations can connect more than one billing policy to Microsoft 365 Backup and divide backup costs among Azure subscriptions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Scope: Who configures it; Why it matters; Governance guidance",
+      "type": "role",
+      "claim": "For OneDrive, SharePoint and Exchange backup management, the documented administrators are Global Administrator, workload-scoped SharePoint or Exchange Administrator, and Microsoft 365 Backup Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
+      "quote": "| Global Administrator | ✓ | ✓ | ✓ | ✓ |\n| SharePoint Administrator | ✓ | ✓ |  |  |\n| Exchange Administrator |  |  | ✓ |  |\n| Microsoft 365 Backup Administrator | ✓ | ✓ | ✓ |  |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature acts only when an administrator creates or edits a policy.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Backup departmental billing automatic changes existing policies admin checkbox default. Opened backup-billing and backup-setup. They describe configuration and creation/editing restrictions, not a guarantee that all feature activity occurs only during policy edits.",
+      "severity": "major",
+      "fix": "Replace the bullet with 'Microsoft documents the departmental RBAC restriction for creating and editing backup policies.'"
+    },
+    {
+      "n": 65,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Azure cost attribution exposes the servicetype tag for OneDrive, SharePoint and Exchange.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+      "quote": "servicetype is OneDrive, SharePoint, or Exchange.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance guidance: After rollout; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Azure cost attribution exposes protectionunitid site identifiers for site-level backup cost review.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+      "quote": "protectionunitid shows a list of Site IDs. OneDrive account - SiteId of the corresponding OneDrive site. SharePoint site - SiteId of the corresponding SharePoint site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls: first bullet",
+      "type": "consistency",
+      "claim": "The checkbox or an Azure role assignment alone changes nothing.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "One without the other changes nothing. / Selecting the checkbox before roles are in place blocks backup admins from creating or editing policies",
+      "severity": "blocker",
+      "fix": "Remove 'One without the other changes nothing.' Keep the preceding explanation that the checkbox enables the check and Azure roles determine who passes it."
+    },
+    {
+      "n": 68,
+      "where": "Governance guidance: Before rollout and After rollout",
+      "type": "consistency",
+      "claim": "Every checklist control has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "create one billing policy per department under Billing > Pay-as-you-go / Review backup cost by servicetype and protectionunitid tags in Azure Cost Management > Cost analysis",
+      "severity": "minor",
+      "fix": "The checklist steps to create billing policies and review tagged costs in Cost analysis have no corresponding controls-table rows. Remove those checklist steps if keeping the current table; their explanatory facts can remain in the body."
+    },
+    {
+      "n": 69,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "This departmental billing and administrative access change introduces no end-user workflow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
+      "quote": "Only tenant-level admins can create and manage backups using Microsoft 365 Backup for their users. End users don't have the ability to enable backup or restores for their user account, distribution lists, mailboxes, or sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[0].note",
+      "type": "behaviour",
+      "claim": "The Departmental Billing page describes the restriction checkbox without printing its exact label in the text.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+      "quote": "select the checkbox for limiting management of Backup within departments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Billing policies are created under Microsoft 365 admin center > Billing > Pay-as-you-go.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "Sign in to the Microsoft 365 admin center, and then go to Billing > Pay-as-you-go. On the Billing policies tab, select Add a billing policy.",
+      "severity": "minor",
+      "fix": "Complete the abbreviated creation route in the Before rollout checklist as 'Billing > Pay-as-you-go > Billing policies > Add a billing policy'."
+    },
+    {
+      "n": 72,
+      "where": "Why it matters; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Backup cost breakdowns can be reviewed in Azure Cost Management > Cost analysis.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+      "quote": "Sign in to the Azure portal. Search for Cost Management + Billing. Select Cost analysis to see: Accumulated cost and forecast cost. Select +Add Filter to see breakdown of cost by meters and tags.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[3].note; What's changing",
+      "type": "behaviour",
+      "claim": "The billing policy list shows policies the administrator has Owner or Contributor access to.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+      "quote": "In the billing policy list, admins are shown only billing policies that they have Owner/Contributor access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends reading the mailbox attribution consent language before enabling it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+      "quote": "We recommend you read the consent language carefully before enabling the cost attrubition by mailbox settings.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T14:16:09.739Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 6,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/backup/backup-whats-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/backup/backup-view-edit-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=506744",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/azure/role-based-access-control/role-assignments-cli",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/siteprotectionunit-update?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether backup policy management is limited to admins with Azure roles on connected billing policies",
+        "docs": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Pay-as-you-go",
+          "Services",
+          "Microsoft 365 Backup",
+          "Settings",
+          "checkbox for limiting management of Backup within departments"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which billing policies, and so which Azure subscriptions, are connected to Microsoft 365 Backup",
+        "docs": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Pay-as-you-go",
+          "Services",
+          "Microsoft 365 Backup",
+          "Billing policies",
+          "Connection status"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which admins may charge backup policies to a department's Azure subscription",
+        "docs": "https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal",
+        "reachable": true,
+        "segments": [
+          "Subscriptions",
+          "Access control",
+          "Role assignments",
+          "Add",
+          "Add role assignment"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which admins may charge backup policies to a department's Azure subscription",
+        "docs": "https://learn.microsoft.com/azure/role-based-access-control/role-assignments-cli",
+        "reachable": true,
+        "token": "az role assignment",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which billing policy pays for a backup policy",
+        "docs": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Microsoft 365 Backup",
+          "Backup policies",
+          "3-dots",
+          "Update Billing policy"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Which billing policy pays for retained backups of a site removed from its backup policy",
+        "docs": "https://learn.microsoft.com/graph/api/siteprotectionunit-update?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/backupRestore/siteProtectionUnits",
+        "found": true
+      },
+      {
+        "index": 5,
+        "side": "ui",
+        "governs": "Spending budget and alerts for a billing policy",
+        "docs": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Pay-as-you-go",
+          "Budget",
+          "Settings",
+          "Set a budget for this policy"
+        ],
+        "missing": []
+      },
+      {
+        "index": 6,
+        "side": "ui",
+        "governs": "Whether Exchange mailbox IDs are sent to Azure for backup cost attribution",
+        "docs": "https://learn.microsoft.com/microsoft-365/backup/backup-billing",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Microsoft 365 Backup",
+          "Exchange",
+          "three dots",
+          "Settings",
+          "consent checkbox"
+        ],
+        "missing": [
+          "consent checkbox"
+        ]
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

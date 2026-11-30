@@ -75,7 +75,21 @@ roadmapModified: "2026-08-19T22:58:06"
 changes:
   - date: "2026-11-30"
     note: "New briefing: Copilot Chat button moves from the ribbon to the canvas in Word, Excel and PowerPoint; covers licensing and the connected experiences policy."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 38 statements contradicted, 4 unconfirmed; taken offline until corrected"
 version: 1
+verification:
+  status: "held"
+  date: "2026-11-30"
+  version: 1
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 38
+  confirmed: 34
+  unconfirmed: 4
+  contradicted: 0
+  attempts: 1
+  hash: "6b0a9732c5eb47a39dd543ec4319a928"
 ---
 
 ## What's changing
@@ -163,4 +177,16 @@ If nobody acts, the new placement reaches eligible users anyway, because the roa
 risk: Low. The roadmap item describes a change to where the Copilot Chat button sits, not to what Copilot Chat can read or do, so existing data boundaries and controls are unchanged.
 cost: Low. The only cost the sources show is help desk and communication time; Copilot Chat in these apps is available to Microsoft 365 Copilot (Basic) and (Premium) users, and no separate charge is published for the redesign.
 impact: High. Every user eligible for Copilot Chat in Word, Excel and PowerPoint, on web, mobile and desktop, sees the button in a new place.
+-->
+
+<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: The redesign leaves Copilot Chat's data access and existing data boundaries unchanged. | Found: Searched: Copilot Chat Word Excel PowerPoint canvas ribbon entry point admin policy position 533043. Read the roadmap record and microsoft-365-copilot-privacy; they do not explicitly establish data-access invariance for this redesign. | Fix: Replace 'not a data change', the categorical data-exposure 'No change', and the rationale's guarantee about unchanged data boundaries with: 'The roadmap describes a button relocation and does not describe any new data access.' Retain the low-risk assessment as the wiki's judgement.
+- [unsupported, major] Risk assessment: Security & identity / behaviour: The update does not alter sign-in or the account Copilot Chat uses. | Found: Searched: "Copilot Chat" "entry point" "sign-in" "actions". Read the roadmap, copilot/manage and copilot-overview; none states how this particular redesign affects sign-in or account selection. | Fix: Replace the bullet with: 'The roadmap item does not describe changes to sign-in or account selection.'
+- [unsupported, major] Risk assessment: Autonomy & actions; rationale: risk / behaviour: The redesign adds no actions and leaves what Copilot Chat can do unchanged. | Found: Searched: "Copilot Chat" "entry point" "sign-in" "actions"; Copilot Chat Word Excel PowerPoint canvas ribbon entry point admin policy position 533043. Read the record and Copilot overview; no feature-specific statement guarantees unchanged actions. | Fix: Replace 'No change: the item adds no actions' with 'The roadmap item does not describe new actions.' In the risk rationale, replace 'not to what Copilot Chat can read or do' with 'and does not describe new data access or actions'.
+- [unsupported, major] summary; rationale: risk / behaviour: No settings or existing controls change with the redesign. | Found: Searched: "Copilot Chat" "ribbon" "policy"; "Copilot Chat" "position" "policy" Word Excel PowerPoint Graph. Read the roadmap, configure-copilot-admin-center and manage-privacy-controls; they do not state that this redesign leaves all settings unchanged. | Fix: Replace 'No setting changes' in the summary with 'The roadmap describes no administrator configuration step'. Remove 'and controls are unchanged' from the risk rationale. Keep the separately supported description of the existing connected-experiences control.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].governs and note; Why it matters; Governance controls: connected experiences paragraph / applicability: Disabling connected experiences that analyze content makes Copilot features unavailable in Word, Excel and PowerPoint on Windows, rather than only controlling the button. | Found: If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Add 'Applies when running the most current version of these apps' to controls[0].note and the corresponding Governance controls paragraph, retaining the existing Windows scope. The cited Copilot privacy page qualifies its statement this way. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
+- [supported, minor] Governance guidance: After rollout, usage report / behaviour: The Copilot Chat usage report can compare activity in Word, Excel and PowerPoint. | Found: The report currently supports only users without a Microsoft Copilot license who interact with Copilot Chat in Teams, Outlook, m365.cloud.microsoft/chat, Microsoft Copilot (app), Microsoft Edge, Word, Excel, PowerPoint, and OneNote. | Fix: Replace the checklist sentence with: 'Compare Copilot Chat activity in Word, Excel and PowerPoint for users without a Microsoft Copilot licence in the Microsoft Copilot Chat usage report before and after the change.' Keep the existing report link; its scope excludes licensed users. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage
 -->

@@ -1,0 +1,599 @@
+{
+  "slug": "m365-copilot-use-voice-for-q-and-a-during-read-aloud-in-word",
+  "roadmapId": 523205,
+  "title": "Word: ask Copilot questions by voice while Read Aloud plays",
+  "status": "held",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-30",
+    "reasons": [
+      "3 blocking findings (claims 27, 28, 32)"
+    ]
+  },
+  "counts": {
+    "claims": 42,
+    "confirmed": 39,
+    "unconfirmed": 2,
+    "contradicted": 1,
+    "blocker": 3,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: the briefing treats retention and discovery of Word Copilot interactions as unpublished, although Microsoft's privacy documentation covers interactions in Word. It also turns a lack of documented feature-specific controls into an unsupported assertion that no such switch exists and that the two listed controls are the only options.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists the feature as Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) only, with no US Government cloud listed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-08-05T22:47:32.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-05T22:47:32\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "Users can ask spoken questions about the document while Word reads it aloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "While your document is being read aloud, you can ask questions with your voice",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Copilot answers aloud without pausing the reading.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Listen to Copilot's spoken answer without pausing the reading.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "In Word, users start Read Aloud from the Review tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Open a Word document and start Read Aloud from the Review tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Scope; Open questions; rationale: impact",
+      "type": "availability",
+      "claim": "The release notes list this feature for Windows only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "**Use voice for Q&A during Read Aloud in Word** [Windows]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; front matter: changes",
+      "type": "date",
+      "claim": "The feature appears in the August 25, 2026 release-notes entry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "## August 25, 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "That entry covers updates released between August 11 and August 25, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Updates released between August 11, 2026, and August 25, 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope: Rollout",
+      "type": "availability",
+      "claim": "The release-notes page covers generally available changes in Current Channel for Microsoft 365 apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "It includes changes that are generally available (Current Channel for Microsoft 365 apps) and specific to each platform.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope: Rollout",
+      "type": "behaviour",
+      "claim": "Copilot features roll out gradually to a subset of tenant users before expanding across the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The feature reaches its intended users through rollout without a feature-specific administrator enablement step.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "The feature's release-notes entry describes no admin step.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Read Aloud entry in the fetched Copilot release notes; its Try this steps open Word, start Read Aloud, ask a question and listen, with no administrator step.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The analyze-content policy is under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center in Group Policy Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "If you're using the Group Policy Management tool, all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Setting UserContentDisabled to 2 under HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy disables the analyze-content policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "| Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled  2=Disabled |\n[HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].governs and note; Risk assessment; Governance guidance; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Turning off content-analyzing connected experiences makes Copilot features unavailable in Word, Excel, OneNote, Outlook and PowerPoint, encompassing this Word Copilot feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:\n- Excel\n- OneNote\n- Outlook\n- PowerPoint\n- Word",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The connected-experiences policy can also be implemented with Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "These policy settings can be implemented by using either Group Policy or Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].api; Governance controls table and prose",
+      "type": "command",
+      "claim": "Set-Label -Identity <label GUID> -AdvancedSettings @{BlockContentAnalysisServices=\"True\"} configures the label control in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "Set-Label -Identity \"8faca7b8-8d20-48a3-8ea2-0f96310a848e\" -AdvancedSettings @{BlockContentAnalysisServices=\"True\"}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].governs; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "BlockContentAnalysisServices excludes labelled content from Microsoft 365 Copilot in the named Office apps, including Word.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "Although content with the configured sensitivity label will be excluded from Microsoft 365 Copilot in the named Office apps, the content remains available to Microsoft 365 Copilot for other scenarios.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Content bearing that label remains available to Microsoft 365 Copilot in Teams and Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "the content remains available to Microsoft 365 Copilot for other scenarios. For example, in Teams, and in Microsoft 365 Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].ui; Governance controls",
+      "type": "absence",
+      "claim": "The label's BlockContentAnalysisServices configuration has no documented admin UI and is not available in the Microsoft Purview portal.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: BlockContentAnalysisServices sensitivity label admin user interface Purview portal. Opened sensitivity-labels-office-apps: 'This configuration isn't available in the Microsoft Purview portal. You must use the PowerShell advanced setting'.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].ui and api; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No switch specific to voice Q&A during Read Aloud in Word is documented in the admin UI, Cloud Policy or Graph Copilot admin settings as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word Read Aloud Copilot voice admin disable Cloud Policy Microsoft Graph setting; \"Read Aloud\" \"Copilot\" \"voice\" \"policy\". Opened configure-copilot-admin-center, manage-privacy-controls and copilotadminsetting; none documents a Word Read Aloud Q&A switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Change & support",
+      "type": "absence",
+      "claim": "No feature-specific switch exists to withhold the feature from a group.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Word Read Aloud Copilot voice admin disable Cloud Policy Microsoft Graph setting. Opened configure-copilot-admin-center, manage-privacy-controls and copilotadminsetting; their silence establishes no documented switch, not that no switch exists.",
+      "severity": "blocker",
+      "fix": "Replace 'No feature-specific switch exists to withhold it from a group' with 'Microsoft has not documented a feature-specific switch to withhold it from a group as of November 2026'."
+    },
+    {
+      "n": 28,
+      "where": "Why it matters: second paragraph",
+      "type": "applicability",
+      "claim": "The connected-experiences policy and sensitivity label settings are the only controls an organisation can use to withhold the feature.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Word Read Aloud Copilot voice admin disable Cloud Policy Microsoft Graph setting. Opened configure-copilot-admin-center, microsoft-365-copilot-privacy and sensitivity-labels-office-apps; they document controls but not an exhaustive two-control list.",
+      "severity": "blocker",
+      "fix": "Replace the sentence beginning 'An organisation that wants to withhold it today has only the broader controls' with 'Broader documented controls include the policy that turns off Copilot in Word along with other content-analysis features, and sensitivity label settings that keep labelled documents away from Copilot in Office apps.'"
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "behaviour",
+      "claim": "For voice chats in the Microsoft Copilot app on Windows, transcripts are stored and managed like regular Copilot conversations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "Text transcripts from voice chats are stored and managed like regular Copilot conversations, so your existing retention, eDiscovery, and audit policies apply to the transcript content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft says no user or Copilot audio is stored for the Windows Copilot app voice chats described on its page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+      "quote": "No user or Copilot audio is stored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not specifically document storage of the audio for Read Aloud Q&A in Word.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Word\" \"Read Aloud\" \"Copilot\" \"audio\" \"stored\"; Word Copilot Read Aloud voice audio stored transcripts retention GCC government. Opened release-notes, microsoft-365-copilot-privacy and manage-windows-copilot; no Word Read Aloud-specific audio-storage statement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Open questions: second bullet; Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Whether Word Read Aloud Q&A interaction text is retained and discoverable like other Copilot conversations is undocumented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "When a user interacts with Microsoft Copilot (using apps such as Word, PowerPoint, Excel, OneNote, Loop, or Whiteboard), we store data about these interactions. The stored data includes the user's prompt and Copilot's response",
+      "severity": "blocker",
+      "fix": "Replace the Data exposure sentence 'Microsoft Learn does not say whether Read Aloud Q&A in Word handles voice the same way' with 'Microsoft documents storage of Copilot prompts and responses in Word and their management through Content search or Microsoft Purview, including retention policies; audio storage specific to Read Aloud Q&A is not yet documented.' Replace the second Open questions bullet with 'Is audio from a Read Aloud question stored? Microsoft Learn does not specifically document audio storage for this feature.' Cite https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy#data-stored-about-user-interactions-with-microsoft-copilot."
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The feature's release-notes entry describes no new connection, sign-in or permission.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: connection, sign-in and permission in the Read Aloud Q&A entry of the fetched Copilot release notes. The complete entry describes voice questions, answers and user steps, with no such new requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The feature's release-notes entry does not describe edits or other actions performed by voice during Read Aloud.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: editing and actions in the complete Read Aloud Q&A release-notes entry. It describes questions and spoken answers; its reference to editing concerns the previous manual workflow, not a new voice-editing capability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The overview describes Microsoft 365 Copilot (Basic) users as having Copilot in Word without the Copilot add-on licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You **don't** have the Microsoft 365 Copilot add-on license but **can** use Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The overview describes Premium add-on holders as having the full Copilot experience in Word.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You **have** the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Chat experiences in Word vary with the user's licence and tenant configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Chat experiences in Word, Excel, and PowerPoint vary depending on the user's license and tenant configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Licensing is classified as unknown despite the published product-level entitlements for Copilot in Word.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "**Microsoft 365 Copilot (Basic)** refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included' for a new option inside the licensed product. Retain the Basic/Premium distinction in licensing.notes and the narrower statement 'Microsoft has not published which of these tiers includes voice Q&A during Read Aloud.' Do not claim that Basic includes this particular feature."
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not specifically published which Copilot in Word licence tier includes Read Aloud voice Q&A.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word Copilot Read Aloud voice license Premium Basic billing credits; \"Word\" \"Read Aloud\" \"Copilot\" \"license\". Opened release-notes, copilot-overview and microsoft-copilot-requirements; no Basic/Premium assignment for this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No Copilot Credits or pay-as-you-go meter is documented specifically for this feature as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word Copilot Read Aloud voice license Premium Basic billing credits. Opened release-notes, copilot-overview and usage-based-billing-overview-copilot-credits; no Read Aloud Q&A meter. Copilot Studio voice rates describe agents, not this Word feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Clouds",
+      "type": "absence",
+      "claim": "Microsoft Learn does not state government-cloud availability specifically for this roadmap item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Word\" \"Read Aloud\" \"Copilot\" \"GCC\"; Word Copilot Read Aloud voice audio stored transcripts retention GCC government. Read the feature's release-notes entry; results state general Copilot GCC availability but not availability of this item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Creating Cloud Policy settings for Microsoft 365 apps requires the Office Apps admin role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "For example, creating Cloud Policy settings for Microsoft 365 apps requires the **Office Apps admin** role.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T14:16:13.038Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=523205",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows/client-management/manage-windows-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotadminsetting",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Copilot features, this one included, are available in Word on Windows",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "reachable": true,
+        "segments": [
+          "User Configuration",
+          "Policies",
+          "Administrative Templates",
+          "Microsoft Office 2016",
+          "Privacy",
+          "Trust Center",
+          "Allow the use of connected experiences in Office that analyze content"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Copilot features, this one included, are available in Word on Windows",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "reachable": true,
+        "token": "Registry value",
+        "found": false
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether documents with a given sensitivity label are excluded from Copilot in Office apps",
+        "docs": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+        "reachable": true,
+        "token": "Set-Label",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

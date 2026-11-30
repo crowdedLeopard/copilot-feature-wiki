@@ -121,15 +121,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
+  claims: 49
+  confirmed: 48
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -214,10 +216,10 @@ cost: Medium. Learn lists a Microsoft 365 Copilot licence as a prerequisite for 
 impact: Medium. It affects site makers and the users or agents that connect to site data.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Microsoft Entra admin center > Entra ID > App registrations reaches the app-registration control. | Found: Browse to Entra ID > App registrations and select New registration. | Fix: Extend controls[1].ui.path and the rendered path to 'Entra ID > App registrations > New registration', as given at https://learn.microsoft.com/entra/identity-platform/quickstart-register-app#register-an-application. | Source: https://learn.microsoft.com/entra/identity-platform/quickstart-register-app#register-an-application
-- [supported, minor] controls[1].api; Governance controls table / command: POST https://graph.microsoft.com/v1.0/applications with displayName in the request body creates an application. | Found: POST https://graph.microsoft.com/v1.0/applications The request body must contain displayName, which is a required property. | Fix: Set controls[1].api.call and its rendered call to 'POST https://graph.microsoft.com/v1.0/applications'. Prepend 'The request body must contain displayName.' to the existing note. | Source: https://learn.microsoft.com/graph/api/application-post-applications?view=graph-rest-1.0
-- [contradicted, minor] Governance guidance: At rollout; controls[1].note / consistency: The checklist instructs readers to grant admin consent without a row for that control. | Found: Grant admin consent only for the required MCP, openid and profile scopes. The call creates the application object only; MCP scope, delegated permissions, consent and redirect URIs are configured separately. | Fix: Remove the At rollout checklist bullet 'Grant admin consent only for the required MCP, openid and profile scopes.' The existing app-registration row does not document the consent control.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Microsoft Entra admin center > Entra ID > App registrations reaches the app-registration control. | Found: Browse to Entra ID > App registrations and select New registration. | Fix: Set controls[1].ui.path and the rendered path to 'Entra ID > App registrations > New registration'. The existing path stops on the correct list page but omits the creation button. | Source: https://learn.microsoft.com/entra/identity-platform/quickstart-register-app#register-an-application
+- [supported, minor] controls[1].api; Governance controls table / command: POST https://graph.microsoft.com/v1.0/applications with displayName in the request body creates an application. | Found: POST https://graph.microsoft.com/v1.0/applications The request body must contain displayName, which is a required property. | Fix: Set controls[1].api.call and the rendered call to 'POST https://graph.microsoft.com/v1.0/applications'. Prepend 'The request body must contain displayName.' to the existing note. | Source: https://learn.microsoft.com/graph/api/application-post-applications?view=graph-rest-1.0
+- [contradicted, minor] Governance guidance: At rollout; controls[1].note / consistency: The governance checklist instructs readers to grant admin consent without a corresponding consent-control row. | Found: Grant admin consent only for the required MCP, openid and profile scopes. The call creates the application object only; MCP scope, delegated permissions, consent and redirect URIs are configured separately. | Fix: Remove the At rollout bullet 'Grant admin consent only for the required MCP, openid and profile scopes.' The app-registration row does not document the consent control.
 -->

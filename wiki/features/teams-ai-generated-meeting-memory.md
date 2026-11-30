@@ -120,17 +120,19 @@ changes:
     note: "Corrected the meeting memory policy call to include -KnowledgeGenerationMeetingTypes, narrowed the removal row to Remove-AIGeneratedKnowledge, added the retention wizard steps and removed expiry steps from the checklist."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 98
+  claims: 86
+  confirmed: 85
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "ae0c732089f0999407f7417a6feb7a73"
 ---
@@ -225,9 +227,10 @@ cost: Low. Compliance review, configuration and communication are the known cost
 impact: High. Memory generation begins four weeks after the controls arrive, for eligible meetings with Intelligent Recap enabled and a Copilot-licensed invitee, so most recapped meetings are affected unless an admin changes the default.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] licensing.notes; What's changing / behaviour: TAP means Technology Adoption Program. | Found: New updates for the Teams desktop client are released twice a month after thorough internal testing and validation through our Technology Adoption Program (TAP). | Fix: Add https://learn.microsoft.com/microsoftteams/teams-client-update#teams-client-updates-timeline to sources for the expanded program name, or use 'Teams TAP program' in the licensing notes and rollout paragraph. | Source: https://learn.microsoft.com/microsoftteams/teams-client-update#teams-client-updates-timeline
-- [supported, minor] controls[3].ui / admin-path: Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy reaches the Purview retention-policy wizard. | Found: Sign in to the Microsoft Purview portal > Solutions > Data Lifecycle Management > Policies > Retention policies. 2. Select New retention policy to start the Create retention policy configuration | Fix: Extend controls[3].ui.path and the rendered path to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations > SharePoint classic and communication sites > Decide if you want to retain content, delete it, or both'. Keep the note about including container URLs. The current route is correct but stops at the wizard entrance. | Source: https://learn.microsoft.com/purview/create-retention-policies
+- [supported, minor] licensing.notes; What's changing / behaviour: TAP expands to Technology Adoption Program. | Found: New updates for the Teams desktop client are released twice a month after thorough internal testing and validation through our Technology Adoption Program (TAP). | Fix: Add https://learn.microsoft.com/microsoftteams/teams-client-update#teams-client-updates-timeline to sources, or replace 'Teams Technology Adoption Program tenants' with 'Teams TAP tenants' in licensing.notes and What's changing. | Source: https://learn.microsoft.com/microsoftteams/teams-client-update#teams-client-updates-timeline
+- [supported, minor] controls[3].ui; rendered controls table / admin-path: Purview > Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy opens the retention wizard. | Found: Sign in to the Microsoft Purview portal > Solutions > Data Lifecycle Management > Policies > Retention policies. 2. Select New retention policy to start the Create retention policy configuration | Fix: Extend controls[3].ui.path and the rendered route to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations > SharePoint classic and communication sites > Decide if you want to retain content, delete it, or both'. Retain the note about including container URLs. The existing route correctly reaches the wizard but stops before its retention controls. | Source: https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy
+- [contradicted, minor] Governance guidance: At rollout and After rollout; controls / consistency: The checklist names container-URL lookup and eDiscovery search without corresponding controls-table rows. | Found: Record the PowerShell procedure for finding container URLs (Get-AIGeneratedKnowledgeContainer) ... Test an eDiscovery search against a known meeting's container URL. The table covers generation, removal, Copilot and retention only. | Fix: Remove 'finding container URLs (`Get-AIGeneratedKnowledgeContainer`) and' from the At rollout runbook bullet, and remove the After rollout bullet 'Test an eDiscovery search against a known meeting's container URL.' The supporting information can remain in Governance controls; do not add table rows.
 -->

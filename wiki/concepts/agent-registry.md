@@ -133,16 +133,18 @@ changes:
     note: "Corrected after the independent check: User access now lists its preview Graph automation, draft-agent visibility and two overstated claims are narrowed, Foundry block and delete behaviour added, and two checklist items without a table row removed."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 114 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 111 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 114
-  confirmed: 114
+  claims: 111
+  confirmed: 110
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "f51f805be9deb4640f257d278905c642"
 ---
@@ -243,8 +245,9 @@ Controls that apply to agents through Microsoft Entra, such as Conditional Acces
 - When will the block, unblock and reassign calls move from `/beta` to a supported version?
 - How will the Microsoft Entra and Microsoft 365 admin center views of an agent be reconciled when an agent has no Entra Agent ID?
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api / command: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply the User access setting using the request details below the table. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Append to controls[1].note: 'Set mode to applyOnce and baseline.resources to microsoft.agent.useraccess, resourceVersion 1; properties.valueObject.userAssignmentCategory sets everyone or noOne.' The cited create reference and https://learn.microsoft.com/graph/utcm-agent-resources document these fields; the prose already gives them. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true
+- [supported, minor] controls[1].api / command: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply the User access setting using the request details in the prose. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Append to controls[1].note: 'Set mode to applyOnce and baseline.resources to resourceType microsoft.agent.useraccess, resourceVersion 1; properties.valueObject.userAssignmentCategory sets everyone or noOne.' The create reference documents mode and baseline; https://learn.microsoft.com/graph/utcm-agent-resources documents the resource and deciding property. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true
+- [contradicted, minor] What to check: connected platforms / consistency: The checklist instructs readers to remove registry entries although the controls table has no deletion or removal row. | Found: What to check: 'remove entries for agents deleted at source.' Table: blocking, User access, lifecycle rules, platform connections, ownership reassignment and reading inventory; no deletion control. | Fix: Remove ', and remove entries for agents deleted at source' from the final What to check bullet. Do not add a control row.
 -->

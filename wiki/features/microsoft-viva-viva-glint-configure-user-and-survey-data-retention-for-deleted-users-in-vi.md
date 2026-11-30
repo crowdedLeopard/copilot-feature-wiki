@@ -72,7 +72,7 @@ controls:
     note: "Scope: Viva Glint instance. Existing control, not specific to deleted users. Default is until the subscription ends; a custom period is 6 to 1000 months."
 confidence: "high"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-11-30"
 roadmapModified: "2026-10-01T23:00:07"
 changes:
   - date: "2026-11-23"
@@ -89,19 +89,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-11-30"
+    note: "Removed the partial manual-deletion path from Scope; the full route remains in the controls table."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-30"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "f89d55b1839b478f496bf3349162f2fa"
+  contradicted: 0
+  attempts: 0
+  hash: "c36c01f307429786ace4c155d05d752b"
 ---
 
 ## What's changing
@@ -144,7 +148,7 @@ That page and the General Settings page publish no separate licence, meter or pr
 
 The roadmap lists Worldwide (Standard Multi-Tenant) and GCC, on the Web platform, at General Availability. The setting applies to all survey programs in the selected Viva Glint instance. Multiple experiences in one tenant have independent in-app settings ([Learn](https://learn.microsoft.com/viva/glint/setup/multi-glint-exp-overview)). Changes apply to users deleted from the point of feature release onward, not retrospectively, according to Learn.
 
-It covers users deleted manually in Glint (People > Actions > Delete User) and, per Learn, delete signals from Microsoft Entra ID and Data Subject Requests. Learn names Viva Glint Admins, as data controllers, as the people who choose the value.
+It covers users deleted manually in Glint and, per Learn, delete signals from Microsoft Entra ID and Data Subject Requests. Learn names Viva Glint Admins, as data controllers, as the people who choose the value.
 
 ## Governance guidance
 
@@ -190,10 +194,4 @@ Microsoft Learn documents no API for these settings at the time of writing (Nove
 risk: Medium. The default retains data, but setting it to Off erases survey responses and identifiers after a 30-day soft-delete, and Learn says permanently deleted data can't be restored.
 cost: Low. The only cost the pages show is admin time to review the setting; the Viva Glint licensing page names no separate charge for this control.
 impact: Low. Viva Glint admins configure it; survey takers and report readers notice only if the setting is Off and a deleted user's data disappears from reports.
--->
-
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: parenthetical manual-deletion path / admin-path: Scope gives People > Actions > Delete User as the manual-deletion route. | Found: From the admin dashboard, select the **Configuration** symbol, then in **Employees** choose **People**. ... On the user's profile, select **Delete User** from the **Actions** dropdown menu. | Fix: Remove '(People > Actions > Delete User)' from Scope. The complete checked route already appears in controls[1]: Viva Glint admin dashboard > Configuration > Employees > People > user > Actions > Delete User. | Source: https://learn.microsoft.com/viva/glint/setup/raw-data-request-response
 -->

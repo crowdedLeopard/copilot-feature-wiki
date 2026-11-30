@@ -1,0 +1,1066 @@
+{
+  "slug": "microsoft-intune-windows-backup-for-organizations-in-intune-501437",
+  "roadmapId": 501437,
+  "title": "Microsoft Intune: Windows Backup for Organizations settings backup and restore at enrollment (Worldwide)",
+  "status": "held",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-30",
+    "reasons": [
+      "1 blocking finding (claim 30)"
+    ]
+  },
+  "counts": {
+    "claims": 83,
+    "confirmed": 80,
+    "unconfirmed": 0,
+    "contradicted": 3,
+    "blocker": 1,
+    "major": 0,
+    "minor": 5
+  },
+  "summary": "The briefing correctly documents the principal controls, licensing requirement and roadmap targets. Its admin-opt-in default conflicts with its own account of backup becoming enabled by default on eligible Windows 11 devices, which could mislead administrators deciding whether they need to act.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "Roadmap item 501437 remains In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The general availability target is October CY2025, a target already past on the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The preview target is August CY2025, a target already past on the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"August CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; title; summary; Scope",
+      "type": "record",
+      "claim": "Item 501437 lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified; What's changing",
+      "type": "record",
+      "claim": "The supplied roadmap record was last modified in September 2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-09-10T23:15:44\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing, first paragraph; summary",
+      "type": "behaviour",
+      "claim": "Windows Backup for Organizations backs up Windows settings and restores them on new or reimaged devices, with controls in Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "Enable users to securely sync their settings to the cloud and restore them on new or reimaged devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing, first paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft is renaming the feature Windows settings backup and restore, with both names used during transition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "Windows Backup for Organizations is now **Windows settings backup and restore**. You'll start seeing the new name, Windows settings backup and restore, as we update documentation and policy surfaces.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing, first paragraph",
+      "type": "record",
+      "claim": "Microsoft lists the same planned feature for GCC, GCC High and DoD under item 501438.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Item 501438: \"title\": \"Microsoft Intune: Windows Backup for organizations in Intune\"; \"clouds\": [ \"GCC\", \"GCC High\", \"DoD\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: Backup; controls[1].scope",
+      "type": "applicability",
+      "claim": "Enable Windows Backup is a settings catalog policy assigned to groups containing devices or users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "Assign the policy to a group that contains as members the devices or users that you want to configure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: Backup; Risk assessment: Autonomy; rationale: impact",
+      "type": "behaviour",
+      "claim": "After backup policy applies, a scheduled task runs automatically every eight days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "The backup scheduled task runs every eight days automatically.",
+      "severity": "minor",
+      "fix": "Keep the eight-day interval, but add: 'The Windows overview says every eight days; the FAQ comparison table says weekly, although its on-demand backup answer also says every eight days.' Cite https://learn.microsoft.com/windows/configuration/windows-backup/faq."
+    },
+    {
+      "n": 13,
+      "where": "What's changing: Backup; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Backups contain user settings, preferences and the list of installed Microsoft Store apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "It backs up the user settings, preferences, and the list of installed Microsoft Store apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Backed-up data is held in the organisation tenant's data store.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "You can view, export, or delete the backed up data from the organization tenant's data store.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: Restore; Why it matters; controls[0].scope; Governance controls",
+      "type": "applicability",
+      "claim": "The enrollment restore setting is tenant-wide, not targetable, and applies at enrollment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-onboarding-windowsrestoredeviceenrollmentconfiguration-update?view=graph-rest-beta",
+      "quote": "This is a tenant level default setting that is not targetable. This property's value is applied during Enrollment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The restore control is at Devices > Enrollment > Windows > Enrollment options > Windows Backup and Restore > Show restore page in the Microsoft Intune admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "Go to **Devices** > **Enrollment**.\n3. Select the **Windows** tab.\n4. Under **Enrollment options**, select **Windows Backup and Restore**.\n5. For **Show restore page**, select **On**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /beta/deviceManagement/deviceEnrollmentConfigurations/{deviceEnrollmentConfigurationId} updates the Windows restore enrollment configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-onboarding-windowsrestoredeviceenrollmentconfiguration-update?view=graph-rest-beta",
+      "quote": "PATCH https://graph.microsoft.com/beta/deviceManagement/deviceEnrollmentConfigurations/{deviceEnrollmentConfigurationId}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The windowsRestoreDeviceEnrollmentConfiguration request body's state property accepts notConfigured, enabled and disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-onboarding-windowsrestoredeviceenrollmentconfiguration-update?view=graph-rest-beta",
+      "quote": "state | enablement | Indicates the configuration state of the Windows Restore setting. Possible values are 'notConfigured', 'enabled', and 'disabled'.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].note; Scope: Roles; Governance guidance: At rollout",
+      "type": "role",
+      "claim": "The Intune feature page requires Intune Service Administrator permissions to configure restore.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "To configure the restore setting, you must have Intune Service Administrator permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The Windows overview also permits Global administrator to configure enrollment restore.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "Restore setting configuration in enrollment requires Intune Service administrator or Global administrator roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The backup control is at Devices > Managed devices > Configuration > Create > Windows 10 and later > Settings Catalog > Sync your settings > Enable Windows backup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "For **Platform**, select **Windows 10 and later**.\nFor **Profile type**, select **Settings Catalog**.\nUnder the **Sync your settings** category, find the **Enable Windows backup** setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].api; controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings adds a policy setting through the settingInstance body property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta",
+      "quote": "POST /deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings\n\nsettingInstance | deviceManagementConfigurationSettingInstance | Setting Instance",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].note; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Setting Enable Windows Backup to Disabled stops scheduled backups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "When you disable the backup policy, the scheduled backup stops running.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].ui; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented an admin-center UI for deleting a user's backed-up Windows settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Windows Backup for Organizations\" \"delete\" \"admin center\". Read Intune enable-backup-restore and Windows windows-backup overview: deletion is documented through Graph or PowerShell, not an admin-center UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "DELETE /beta/users/{user-id}@{tenant-id}/settings/windows deletes the user's backed-up Windows settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/windowssetting-delete?view=graph-rest-beta",
+      "quote": "DELETE https://graph.microsoft.com/beta/users/87d349ed-44d7-43e1-9a83-5f2406dee5bd@4562bcc8-c436-4f95-b7c0-4f8ce89dca5e/settings/windows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].note; Governance controls",
+      "type": "command",
+      "claim": "Delete requires delegated UserWindowsSettings.ReadWrite.All; application permissions are not supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/windowssetting-delete?view=graph-rest-beta",
+      "quote": "Delegated (work or school account) | UserWindowsSettings.ReadWrite.All | Not available.\nApplication | Not supported. | Not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "The calling user for delete must hold the Microsoft 365 Backup Administrator Microsoft Entra role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/windowssetting-delete?view=graph-rest-beta",
+      "quote": "The calling user must be assigned the *Microsoft 365 Backup Administrator* Microsoft Entra role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "command",
+      "claim": "Microsoft publishes Get-WindowsBackup to view and export data through scripts wrapping the Graph beta APIs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "For an easier experience, use the PowerShell scripts that wrap the same APIs.\nView and export a user's backup data: Get-WindowsBackup -UserId user@contoso.com",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "command",
+      "claim": "Microsoft publishes Remove-WindowsBackup to delete a user's backed-up data through the same APIs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "Delete a user's backup data: Remove-WindowsBackup -UserId user@contoso.com",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The default state of the combined backup-and-restore feature is admin-opt-in.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "Starting with Windows 11, version 26H2, Windows settings backup is **enabled by default** for eligible devices. Any existing administrator-configured policy (enabled or disabled) continues to be honored.",
+      "severity": "blocker",
+      "fix": "Set defaultState to 'on' for the default-on backup behavior already covered by this briefing. Keep the existing explanation that this applies to eligible Windows 11 26H2-or-later devices with backup Not Configured, excluding privacy-sensitive regions and sovereign or restricted clouds, while restore remains admin-enabled."
+    },
+    {
+      "n": 31,
+      "where": "summary; What's changing; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "Restore defaults to Not configured, which turns it off until an administrator enables it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "The default configuration is **Not configured**, which turns off the restore setting for all devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "summary; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Starting with Windows 11 26H2, eligible devices have backup enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "Starting with Windows 11, version 26H2, Windows settings backup is **enabled by default** for eligible devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing: default-on exception",
+      "type": "availability",
+      "claim": "The default-on backup behavior excludes privacy-sensitive countries or regions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "The default-on behavior applies to devices that meet all these conditions:\nNot in privacy sensitive countries or regions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing: default-on exception",
+      "type": "availability",
+      "claim": "The default-on backup behavior excludes sovereign or restricted cloud environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "Not in sovereign or restricted cloud environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing: default-on exception; Why it matters",
+      "type": "default",
+      "claim": "The backup policy must be Not Configured for the new default-on behavior to apply.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "With the backup policy in a **Not Configured** state under Windows settings backup and restore.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing: default-on exception; Governance guidance: Before rollout",
+      "type": "default",
+      "claim": "An explicitly enabled or disabled administrator backup policy remains honored.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "Any existing administrator-configured policy (enabled or disabled) continues to be honored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing: Backup and Restore; Why it matters",
+      "type": "default",
+      "claim": "The Windows page describes the feature as opt-in and disabled by default, subject to the 26H2 backup exception the briefing immediately explains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "Windows settings backup and restore is an opt-in feature and is disabled by default. To use this feature, an IT administrator must first configure backup and restore policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing: Restore; Why it matters",
+      "type": "behaviour",
+      "claim": "With restore enabled, the restore page appears after the user signs in during OOBE.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "The user signs in during OOBE or first sign-in with the same work or school account (Entra ID) that they used during the backup flow.\nAfter the sign-in screen, the restore page appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing: Restore; Risk assessment: Autonomy",
+      "type": "behaviour",
+      "claim": "The user can choose a backup from a previous device or configure the PC as new.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "The user can choose to restore a backup profile from a previous device or to configure the device as new.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity; Why it matters",
+      "type": "applicability",
+      "claim": "Conditional Access for cloud applications can prevent access-token acquisition and interrupt restore.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "If you enable conditional access for cloud applications, it might prevent the Microsoft Entra user from obtaining an access token.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Microsoft's documented fix for those errors is a custom policy allowing service app ID d32c68ad-72d2-4acb-a0c7-46bb2cf93873.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "To fix this error, create a custom policy that allows the Microsoft service (app ID: `d32c68ad-72d2-4acb-a0c7-46bb2cf93873`) to enable the restore flow to proceed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "A phishing-resistant MFA policy excluding Intune apps can still prompt for the restore app when enrollment starts without strong authentication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "Your organization enforces PRMFA through a Microsoft Entra ID authentication strength policy.\nYou exclude the Microsoft Intune apps ... from that policy.\nUser enrolls a device during OOBE without using a strong authentication method.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft suggests considering Temporary Access Pass for authentication in Hyper-V VM scenarios.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "In virtual machine (VM) scenarios such as Hyper-V, it's difficult to perform PRMFA during OOBE. Consider Temporary Access Pass (TAP) for authentication.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Change & support",
+      "type": "availability",
+      "claim": "The Intune page lists Hybrid Azure AD Join as unsupported for enrollment restore.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "The restore feature isn't supported with the following provisioning methods:\nHybrid Azure AD Join",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Change & support",
+      "type": "availability",
+      "claim": "Enrollment restore is unsupported in self-deployment mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "The restore feature isn't supported with the following provisioning methods:\nSelf-deployment mode",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Change & support",
+      "type": "availability",
+      "claim": "Enrollment restore is unsupported in the technician flow of Autopilot pre-provisioning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "Technician flow of Windows Autopilot for pre-provisioned devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Change & support",
+      "type": "availability",
+      "claim": "Enrollment restore is unsupported in the Windows Autopilot reset flow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "Windows Autopilot reset flow",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Change & support",
+      "type": "availability",
+      "claim": "Enrollment restore is unsupported with Group Policy enrollment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "Enrollment via Group Policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Change & support",
+      "type": "availability",
+      "claim": "Enrollment restore is unsupported with Configuration Manager co-management enrollment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "Enrollment via Configuration Manager co-management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Change & support",
+      "type": "availability",
+      "claim": "The feature does not work on shared or userless devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "This feature doesn't work for shared or userless devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature is an included Intune capability under the product requirement for an Intune license for benefiting users or devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
+      "quote": "An Intune license is required for any user or device that benefits directly or indirectly from the Microsoft Intune service, including access through a Microsoft API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The feature's Intune Learn page lists device, role and configuration requirements but names no feature-specific Intune plan or add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "Device platform requirements\nRoles requirements\nDevice configuration requirements",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing: Meter; rationale: cost; front matter: cost",
+      "type": "absence",
+      "claim": "No separate meter, price or storage charge for these Windows settings backups was found in Microsoft's documentation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Windows Backup Organizations backup delete admin center UI retention license storage price meter; \"Windows settings backup\" \"price\" \"storage\". Read feature overview, Intune feature page, Intune licensing and Windows backup FAQ; none states a separate charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Cloud",
+      "type": "availability",
+      "claim": "The Windows overview says the feature is unavailable for GCCH, Sovereign clouds or China.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "This feature is currently unavailable for GCCH and Sovereign clouds or China.",
+      "severity": "minor",
+      "fix": "After this sentence add: 'The Intune feature page uses the broader wording \"isn't supported in Government cloud or 21Vianet\".' Keep both source descriptions rather than implying the two pages give identical cloud exclusions."
+    },
+    {
+      "n": 55,
+      "where": "Scope: Backup",
+      "type": "availability",
+      "claim": "Backup devices must be Microsoft Entra joined or Microsoft Entra hybrid joined.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "Devices must be Microsoft Entra hybrid joined or Microsoft Entra joined",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope: Backup",
+      "type": "availability",
+      "claim": "Backup supports Windows 10 22H2 and Windows 11 22H2 or later at the listed minimum builds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "Windows 10, version 22H2 build 19045.6216 or later\nWindows 11, version 22H2 build 22621.5768 or later\nWindows 11, version 23H2 build 22631.5768 or later\nWindows 11, version 24H2 build 26100.4946 or later",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Scope: Backup",
+      "type": "availability",
+      "claim": "The Intune page gives Windows 10 backup build 19044.6216, whereas the Windows overview gives 19045.6216.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "Windows 10, version 22H2 (build 19044.6216 or later)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Scope: Restore at OOBE; What's changing",
+      "type": "availability",
+      "claim": "OOBE restore requires Microsoft Entra joined devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "Restore requirements during device setup (OOBE)\nMust be Microsoft Entra joined",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Scope: Restore at OOBE",
+      "type": "availability",
+      "claim": "OOBE restore is available on supported Windows 11 versions starting with 22H2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "The restore feature isn't supported for versions earlier than Windows 11, version 22H2.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Restore at OOBE; Governance guidance: At rollout",
+      "type": "availability",
+      "claim": "The restoring user must already have at least one backup profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "The device user must have at least one backup profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Scope: Restore at OOBE; Governance guidance: Before rollout",
+      "type": "availability",
+      "claim": "When Autopilot is used, restore requires a user-driven rather than self-deploying profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "If Autopilot is used, the Autopilot profile must be configured to use user-driven mode, not self-deploying mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Scope: Restore at first sign-in",
+      "type": "availability",
+      "claim": "First-sign-in restore after enrollment is documented for Windows 11 24H2 and 25H2 at the overview's minimum builds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "Windows 11, version 24H2 build 26100.7922 or later\nWindows 11, version 25H2 build 26200.7922 or later\nThe device already completed enrollment.\nThe user signs in for the first time after enrollment.",
+      "severity": "minor",
+      "fix": "Keep the first-sign-in statement, but add: 'The Windows overview documents first-sign-in restore, while the FAQ's on-demand restore answer still says restore is available during OOBE.' Cite https://learn.microsoft.com/windows/configuration/windows-backup/faq."
+    },
+    {
+      "n": 63,
+      "where": "Scope: Restore at first sign-in; Governance controls",
+      "type": "behaviour",
+      "claim": "A separate device configuration policy enables restore after enrollment and updates at regular policy refresh intervals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "This device configuration policy is applied *after* device enrollment. Any changes to the policy are applied to the devices during regular policy refresh intervals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Scope: Not supported",
+      "type": "availability",
+      "claim": "Windows 11 SE, Windows 10 Holographic, IoT Core and TeamOS editions are unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "CloudEdition, Windows 11 SE (203)\nWindows 10 Holographic (136)\nWindows 10 IoT Core (123)\nWindows 10 IoT Core Commercial (131)\nWindows 10 TeamOS (119)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Scope: Prerequisite; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "The Intune feature page requires configuring Install Windows quality updates in the enrollment status page profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "Configure the **Install Windows quality updates** setting in the enrollment status page profile. If you're on a build older than July 2025, verify this setting is enabled on your devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Users can turn off Remember my preferences to stop backing up their preferences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "To stop backing up preferences, users can turn off the **Remember my preferences** toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Users can turn off Remember my apps to stop backing up their installed Store app list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "To stop backing up the list of installed Microsoft Store apps, users can turn off the **Remember my apps** toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "A device's Enrollment page shows Windows Backup and Restore profile status, including Succeeded, Failed, No Backup Profiles and Setup as New PC Selected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+      "quote": "Go to **Enrollment**.\nIn the table, under **Profile type**, look for **Windows Backup and Restore profile**.\nSucceeded\nFailed\nNo Backup Profiles\nSetup as New PC Selected",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls, first bullet",
+      "type": "applicability",
+      "claim": "Enrollment restore policy changes do not affect devices already enrolled in Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "Any changes to the enrollment policy configuration don't apply to devices already enrolled in Intune.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls, first bullet",
+      "type": "applicability",
+      "claim": "Post-enrollment restore uses the group-assigned Enable Windows Restore setting in the Windows Backup And Restore category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "**Windows Backup And Restore** | **Enable Windows Restore** | Enabled\nAssign the policy to a group that contains as members the devices or users that you want to configure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Don't sync passwords prevents the Accounts, WiFi networks and passwords backup group from syncing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/policy-settings",
+      "quote": "Prevent the **Accounts, WiFi networks and passwords** group from syncing to and from this PC. This turns off and disables the **Accounts, WiFi networks and passwords** option on the **Accounts** > **Windows backup** page in Settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls, last bullet",
+      "type": "applicability",
+      "claim": "Microsoft says to configure this feature using either GPO or CSP, not both.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "Configure Windows settings backup and restore by using either GPO or CSP, but not a combination of both.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls, last bullet",
+      "type": "applicability",
+      "claim": "Disabling EnableActivityFeed prevents Windows Backup from applying.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "i) EnableActivityFeed\nDon't set these policies to **Disabled**. If you disable any of these policies, Windows Backup doesn't apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls, last bullet",
+      "type": "applicability",
+      "claim": "Disabling PublishUserActivities prevents Windows Backup from applying.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "ii) PublishUserActivities\nDon't set these policies to **Disabled**. If you disable any of these policies, Windows Backup doesn't apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Governance controls, last bullet",
+      "type": "applicability",
+      "claim": "Disabling UploadUserActivities prevents Windows Backup from applying.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "iii) UploadUserActivities\nDon't set these policies to **Disabled**. If you disable any of these policies, Windows Backup doesn't apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Governance controls, last bullet",
+      "type": "applicability",
+      "claim": "Disabling EnableCDP prevents Windows Backup from applying.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "**2. Policy name:** EnableCDP\nDon't set these policies to **Disabled**. If you disable any of these policies, Windows Backup doesn't apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Governance controls, last bullet",
+      "type": "applicability",
+      "claim": "Disabling AllowConnectedDevices prevents Windows Backup from applying.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+      "quote": "**3. Policy name:** AllowConnectedDevices\nDon't set these policies to **Disabled**. If you disable any of these policies, Windows Backup doesn't apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Open questions: retention",
+      "type": "absence",
+      "claim": "How long backups remain after a user stops backing up or leaves is not stated by the cited documentation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Windows Backup for Organizations\" \"retention\". Read the Intune feature page, overview and FAQ. FAQ says data remains while associated with an active account and device, but gives no period after stopping backup or leaving.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Open questions: admin-center view",
+      "type": "absence",
+      "claim": "Microsoft has not documented an admin-center way to view the user's backup contents without Graph or scripts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Windows Backup for Organizations\" \"delete\" \"admin center\". Read Intune reporting and Windows overview data-management sections: reporting shows profile status, while content viewing/export uses Graph or scripts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Governance guidance compared with Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist asks administrators to use controls that have no corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: apply Don't sync passwords; apply a custom Conditional Access policy; configure Install Windows quality updates. Table: enrollment restore, scheduled backup, backup deletion only.",
+      "severity": "minor",
+      "fix": "Remove the checklist instructions to apply Don't sync passwords, apply the custom Conditional Access policy and configure Install Windows quality updates; retain their verified factual descriptions in Risk assessment and Scope. These instructions currently have no controls-table rows."
+    },
+    {
+      "n": 81,
+      "where": "front matter: impact; rationale: impact",
+      "type": "consistency",
+      "claim": "Low impact is justified solely by the admin-enabled restore page and background scheduled backups despite the documented change to backup defaults.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Page: impact: low; backup turns on by default from Windows 11, version 26H2. Schema: high: most users, or a change to default behaviour.",
+      "severity": "minor",
+      "fix": "Change impact to 'high' under the schema's 'change to default behaviour' definition, and replace the impact rationale with: 'High. Backup becomes enabled by default for eligible Windows 11, version 26H2 devices with an unconfigured backup policy; restore still requires administrator configuration.'"
+    },
+    {
+      "n": 82,
+      "where": "Governance controls, third bullet",
+      "type": "applicability",
+      "claim": "Do not sync is a policy governing the settings included in backup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/policy-settings",
+      "quote": "Prevent syncing to and from this PC. This turns off and disables the **Remember my preferences** switch on the **Accounts** > **Windows backup** page in Settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Governance controls, third bullet",
+      "type": "admin-path",
+      "claim": "The policy settings page gives CSP and Group Policy paths for configuring the backup setting groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/windows-backup/policy-settings",
+      "quote": "**CSP** | - **OMA-URI:**`./Device/Vendor/MSFT/Policy/Config/ADMX_SettingSync/`DisableCredentialsSettingSync\n**GPO** | - **Computer Configuration** > **Administrative Templates** > **Windows Components** > **Sync your settings** > **Do not sync passwords**",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T14:16:15.241Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows/configuration/windows-backup/",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows/configuration/windows-backup/policy-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/fundamentals/licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=501437",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-onboarding-windowsrestoredeviceenrollmentconfiguration-update?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/windowssetting-delete?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users see the restore page during Windows device enrollment (tenant-wide)",
+        "docs": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Enrollment",
+          "Windows",
+          "Enrollment options",
+          "Windows Backup and Restore",
+          "Show restore page"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users see the restore page during Windows device enrollment (tenant-wide)",
+        "docs": "https://learn.microsoft.com/graph/api/intune-onboarding-windowsrestoredeviceenrollmentconfiguration-update?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/deviceEnrollmentConfigurations",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether devices back up users' Windows settings and Store app list",
+        "docs": "https://learn.microsoft.com/intune/device-enrollment/windows/enable-backup-restore",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Managed devices",
+          "Configuration",
+          "Create",
+          "Windows 10 and later",
+          "Settings Catalog",
+          "Sync your settings",
+          "Enable Windows backup"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether devices back up users' Windows settings and Store app list",
+        "docs": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/configurationPolicies",
+        "found": false
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Deleting a user's backed-up Windows settings data",
+        "docs": "https://learn.microsoft.com/graph/api/windowssetting-delete?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/users",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

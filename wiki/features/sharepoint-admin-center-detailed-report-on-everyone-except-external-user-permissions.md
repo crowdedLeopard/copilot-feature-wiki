@@ -67,15 +67,17 @@ changes:
     note: "Corrected after verification: cost raised to medium, read-only and no-cleanup assurances replaced with Microsoft's point-in-time wording, full report route given, checklist steps labelled as prerequisites or follow-up."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 62
+  claims: 62
+  confirmed: 61
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -178,8 +180,8 @@ cost: Medium. Tenants without an existing qualifying entitlement may need a Micr
 impact: Low. Only administrators who hold the SharePoint Advanced Management Administrator role see the report.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The checklist tells readers to assign the role, generate the prerequisite report and remediate permissions, but these actions have no controls-table rows. | Found: Ask a Global administrator to assign ... Generate the site permissions for your organization report once ... Remove or narrow the permissions ... [Table: Running the item-level report for Everyone except external users or Everyone] | Fix: Remove the Before rollout bullets beginning 'Ask a Global administrator' and 'Generate the site permissions', and the After rollout bullet beginning 'Remove or narrow the permissions'. Their prerequisite and remediation facts already remain in the body; do not add controls rows in this correction.
+- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The checklist recommends assigning a role, generating the prerequisite report and remediating permissions without corresponding controls-table rows. | Found: Ask a Global administrator to assign ... Generate the site permissions for your organization report once ... Remove or narrow the permissions ... [Table: Running the item-level report for Everyone except external users or Everyone] | Fix: Remove the Before rollout bullets beginning 'Ask a Global administrator' and 'Generate the site permissions', and the After rollout bullet beginning 'Remove or narrow the permissions'. Their supported prerequisite and remediation facts remain in the body; do not add controls rows.
 -->

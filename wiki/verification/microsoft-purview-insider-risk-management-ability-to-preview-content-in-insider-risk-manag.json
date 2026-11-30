@@ -2,336 +2,55 @@
   "slug": "microsoft-purview-insider-risk-management-ability-to-preview-content-in-insider-risk-manag",
   "roadmapId": 557189,
   "title": "Microsoft Purview Insider Risk Management: preview content in alerts without creating a case",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-11-30",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 2,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-11-30",
-    "reasons": [
-      "1 blocking finding (claim 71)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 71,
-    "confirmed": 70,
-    "unconfirmed": 1,
+    "claims": 66,
+    "confirmed": 66,
+    "unconfirmed": 0,
     "contradicted": 0,
-    "blocker": 1,
+    "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "Hold: the scope describes the supported-activity examples as an exhaustive restriction, which Microsoft Learn does not state. The admin route, PowerShell call, licensing and roadmap facts are supported; the previously rate-limited documentation opened successfully.",
+  "summary": "The briefing passes: its roadmap facts, licensing, role-group control and preview limitations are supported. One minor correction should acknowledge that Learn also describes a unified alert experience replacing the separate dashboards.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: defaultState; Why it matters; Open questions",
-      "type": "default",
-      "claim": "Microsoft has not stated the Content preview default state or whether every tenant receives it without enabling it.",
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "This change belongs to Microsoft Purview Insider Risk Management.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Content preview\" \"Insider Risk Management\" \"default\"; opened activities, settings, configure and the roadmap record. The Activity explorer note mentions enablement but does not specify Content preview's arrival state.",
+      "source": "roadmap record",
+      "quote": "Microsoft Purview: Insider Risk Management – Ability to preview content in Insider Risk Management Alerts",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing model is included: Content preview is an option inside licensed Insider Risk Management.",
+      "where": "title; summary; What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes previewing relevant files directly within an alert's Activity explorer without creating a case.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-      "quote": "To access and use Insider Risk Management, administrators need to verify their organization has a supported subscription and assign the appropriate licenses to users.",
+      "source": "roadmap record",
+      "quote": "the ability to preview content directly within an IRM alert without having to create a case",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Insider Risk Management is included in Microsoft 365 E5.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management |\n| --- | --- |\n| Insider Risk Management | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Insider Risk Management is included in Microsoft 365 A5.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management |\n| --- | --- |\n| Insider Risk Management | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Insider Risk Management is included in Microsoft 365 G5.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management |\n| --- | --- |\n| Insider Risk Management | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The Purview service description lists other plans that include Insider Risk Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management |\n| --- | --- |\n| Insider Risk Management | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Insider Risk Management is offered within a wide selection of Microsoft 365 subscriptions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-plan",
-      "quote": "Microsoft offers Insider Risk Management as part of a wide selection of Microsoft 365 licensing subscriptions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Administrators must verify a supported subscription and assign appropriate licences to users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-      "quote": "To access and use Insider Risk Management, administrators need to verify their organization has a supported subscription and assign the appropriate licenses to users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a licence specific to Content preview.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"insider risk\" \"content preview\" \"licensing\" \"billing\"; opened activities, configure, plan, Purview service description and purview-billing-models. Product entitlement is documented; no Content preview-specific licence was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No meter specific to Content preview is published or named in its Learn section.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"insider risk\" \"content preview\" \"licensing\" \"billing\"; opened activities, configure, Purview service description and purview-billing-models. The billing page meters non-Microsoft 365 indicators, not this preview of SharePoint, OneDrive and Exchange content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Alert-access role group membership is edited in Microsoft Purview portal at Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Select **Settings** in the upper-right corner of the page, select **Roles and groups**, then select **Roles groups** in the left navigation pane.\n3. Select the *Insider Risk Management* role group, then select **Edit**.\n4. Select **Choose users**",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "controls[0].api; Governance controls table; Governance guidance",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to a management role group and grants its effective permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "The Identity parameter specifies the role group to add a member to.\nThe Member parameter specifies who you want to add to the role group.\nUser ID or user principal name (UPN)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "controls[0].note; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Role group permissions may take up to 30 minutes to apply after changes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "After configuring your role groups, it might take up to 30 minutes for the role group permissions to apply to assigned users across your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "controls[1]; summary; Risk assessment; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not documented a separate tenant switch for Content preview in Activity explorer on either the UI or automation surface.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"insider risk\" \"content preview\" \"enable\" \"settings\"; \"insider risk\" \"content preview\" PowerShell Set default. Opened activities, settings, configure and Add-RoleGroupMember; no separate Content preview switch or setting cmdlet was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "controls[0].note; Risk assessment; Scope; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not specified the Content preview role-group permission mapping.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"insider risk\" \"content preview\" \"permissions\"; opened permissions, configure and activities. The table maps Access & investigate alerts and Access & view the Content Explorer, but does not map Content preview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "Risk assessment; Governance controls",
-      "type": "role",
-      "claim": "The Insider Risk Management role group has Access & investigate alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts | Insider Risk Management Investigators | Insider Risk Management Auditors | Insider Risk Management Approvers |\n| Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "Risk assessment; Governance controls",
-      "type": "role",
-      "claim": "The Insider Risk Management Analysts role group has Access & investigate alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts | Insider Risk Management Investigators | Insider Risk Management Auditors | Insider Risk Management Approvers |\n| Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "Risk assessment; Governance controls",
-      "type": "role",
-      "claim": "The Insider Risk Management Investigators role group has Access & investigate alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts | Insider Risk Management Investigators | Insider Risk Management Auditors | Insider Risk Management Approvers |\n| Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "Risk assessment; Governance controls",
-      "type": "role",
-      "claim": "The Insider Risk Management Admins role group does not have Access & investigate alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts | Insider Risk Management Investigators | Insider Risk Management Auditors | Insider Risk Management Approvers |\n| Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Risk assessment; Governance controls",
-      "type": "applicability",
-      "claim": "Administrative units can scope user permissions within Insider Risk Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "You can use administrative units in Insider Risk Management to scope user permissions to a particular geography or department.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Risk assessment; Governance controls",
-      "type": "role",
-      "claim": "Restricted administrators have limited access to Insider Risk Management settings, policies and user data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "After you assign admin units to members of role groups, those members become *restricted administrators* and have limited access to Insider Risk Management settings, policies, and user data in the organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Risk assessment",
-      "type": "role",
-      "claim": "Restricted administrators cannot access alerts for users assigned through security or distribution groups added in administrative units.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Restricted administrators can't access alerts for the users assigned to them through security groups or distribution groups added in administrative units. Such user alerts are visible only to unrestricted administrators.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Governance controls",
-      "type": "default",
-      "claim": "The Insider Risk Management audit log is enabled automatically.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
-      "quote": "Your organization automatically enables the Insider Risk Management audit log and you can't disable it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The Insider Risk Management audit log cannot be disabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
-      "quote": "Your organization automatically enables the Insider Risk Management audit log and you can't disable it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Alerts is a documented category in the Insider Risk Management audit log.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
-      "quote": "**Category:** Category of the item modified. Values are *Policies, Cases, Users, Alerts, Settings,* and *Notice templates.*",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Learn does not specifically say whether a Content preview is recorded in the Insider Risk Management audit log.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"insider risk\" \"content preview\" \"audit\"; opened audit-log and activities. The audit page lists general Viewed activity and Alerts category, and a case-download note, but no Content preview audit event or explicit coverage statement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "title; What's changing; Why it matters; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap announces previewing relevant files directly within an Insider Risk Management alert without first creating a case.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Insider Risk Management is excited to announce the ability to preview content directly within an IRM alert without having to create a case.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says users with appropriate permissions can preview relevant files referenced within Activity explorer in each alert.",
+      "claim": "The roadmap restricts the planned file preview capability to users with appropriate permissions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users with appropriate permissions will be able to preview relevant files referenced directly within activity explorer in each alert.",
@@ -339,29 +58,18 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Why it matters",
-      "type": "record",
-      "claim": "Users in Insider Risk Management are pseudonymised by default.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Built with privacy by design, users are pseudonymized by default, and role-based access controls and audit logs are in place to help ensure user-level privacy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
+      "n": 4,
       "where": "front matter: status; summary; What's changing; Risk assessment",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 5,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is July CY2026.",
@@ -372,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 6,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is April CY2026.",
@@ -383,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
@@ -394,40 +102,7 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC High.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -438,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 9,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phases include General Availability.",
+      "claim": "The roadmap lists General Availability and Preview as release phases.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -449,21 +124,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phases include Preview.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
+      "n": 10,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-08-28T21:59:29.",
+      "claim": "The roadmap modified timestamp is 2026-08-28T21:59:29.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-08-28T21:59:29\"",
@@ -471,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 11,
       "where": "summary; What's changing; Risk assessment; Open questions",
       "type": "behaviour",
-      "claim": "Learn labels the capability Content preview (preview).",
+      "claim": "Microsoft Learn still labels Content preview as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "#### Content preview (preview)",
@@ -482,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Scope; rationale: impact",
+      "n": 12,
+      "where": "summary; What's changing; Why it matters; Scope; rationale: impact",
       "type": "behaviour",
-      "claim": "Investigators can preview related supported content directly in Activity explorer without creating a case.",
+      "claim": "Investigators can preview related content directly within Activity explorer for supported activities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "For supported activities, investigators can preview related content directly within Activity explorer to quickly validate risk without creating a case.",
@@ -493,21 +157,32 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "What's changing",
+      "n": 13,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Content preview helps investigators determine whether an activity contains sensitive data.",
+      "claim": "Learn documents content preview at the alert stage without creating a case.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "Content preview (preview) enables early triage by helping investigators determine whether an activity contains sensitive data, represents a false positive, or requires escalation to a full investigation.",
+      "quote": "For supported activities, investigators can preview related content directly within Activity explorer to quickly validate risk without creating a case.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Content preview helps determine whether an activity contains sensitive data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "Content preview (preview) enables early triage by helping investigators determine whether an activity contains sensitive data",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Content preview helps identify false positives during alert triage.",
+      "claim": "Content preview helps investigators identify false positives.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "Content preview (preview) enables early triage by helping investigators determine whether an activity contains sensitive data, represents a false positive, or requires escalation to a full investigation.",
@@ -515,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Content preview helps decide whether to escalate an alert to a full investigation.",
+      "claim": "Content preview helps investigators decide whether escalation to a full investigation is needed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "Content preview (preview) enables early triage by helping investigators determine whether an activity contains sensitive data, represents a false positive, or requires escalation to a full investigation.",
@@ -526,21 +201,32 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "What's changing; Scope",
+      "n": 17,
+      "where": "What's changing; Scope: Where",
       "type": "availability",
       "claim": "The Activity explorer tab is available for alerts in both the Standard and Triage Agent dashboard views.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "The **Activity explorer** tab is available for alerts in both dashboard views.",
+      "quote": "The **Activity explorer** tab is available for alerts in both dashboard views. / The ability to toggle between the Triage Agent and classic alert dashboards is no longer available. Both alert types appear in a single unified view.",
+      "severity": "minor",
+      "fix": "After the sentence about both dashboard views, add: \"The same Learn page also describes a unified alert experience that combines the classic and agent-triaged alerts and removes the dashboard toggle.\" In Scope, remove \"in both the Standard and Triage Agent dashboard views,\". Source: https://learn.microsoft.com/purview/insider-risk-management-activities#alerts-preview."
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope: Where",
+      "type": "behaviour",
+      "claim": "Supported preview activities involve accessing or transmitting content, and the listed workloads are inclusive examples rather than an exclusive list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "Content preview is supported for activities that involve accessing or transmitting content, including:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "What's changing; Risk assessment; Scope",
+      "n": 19,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "SharePoint file accessed activities support Content preview.",
+      "claim": "SharePoint file accessed activities support content preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "**SharePoint**: File accessed, file download, full file sync download",
@@ -548,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "What's changing; Risk assessment; Scope; Governance guidance",
+      "n": 20,
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "SharePoint file download activities support Content preview.",
+      "claim": "SharePoint file download activities support content preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "**SharePoint**: File accessed, file download, full file sync download",
@@ -559,76 +245,76 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "What's changing; Risk assessment; Scope",
-      "type": "behaviour",
-      "claim": "SharePoint full file sync download activities support Content preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "**SharePoint**: File accessed, file download, full file sync download",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "What's changing; Risk assessment; Scope",
-      "type": "behaviour",
-      "claim": "OneDrive for Business file accessed activities support Content preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "**OneDrive for Business**: File accessed, file download, full file sync download",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "What's changing; Risk assessment; Scope; Governance guidance",
-      "type": "behaviour",
-      "claim": "OneDrive for Business file download activities support Content preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "**OneDrive for Business**: File accessed, file download, full file sync download",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "What's changing; Risk assessment; Scope",
-      "type": "behaviour",
-      "claim": "OneDrive for Business full file sync download activities support Content preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "**OneDrive for Business**: File accessed, file download, full file sync download",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "summary; What's changing; Risk assessment; Scope",
-      "type": "behaviour",
-      "claim": "Exchange email sent hygiene events support Content preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "**Exchange**: Email sent (hygiene events), Data loss prevention rule matches",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "What's changing; Risk assessment; Scope",
-      "type": "behaviour",
-      "claim": "Exchange data loss prevention rule matches support Content preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "**Exchange**: Email sent (hygiene events), Data loss prevention rule matches",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Content preview does not support state-change activities.",
+      "claim": "SharePoint full file sync download activities support content preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "**SharePoint**: File accessed, file download, full file sync download",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "OneDrive for Business file accessed activities support content preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "**OneDrive for Business**: File accessed, file download, full file sync download",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "OneDrive for Business file download activities support content preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "**OneDrive for Business**: File accessed, file download, full file sync download",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "OneDrive for Business full file sync download activities support content preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "**OneDrive for Business**: File accessed, file download, full file sync download",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Exchange email sent hygiene events support content preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "**Exchange**: Email sent (hygiene events), Data loss prevention rule matches",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Exchange data loss prevention rule matches support content preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "**Exchange**: Email sent (hygiene events), Data loss prevention rule matches",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Content preview does not support activities representing state changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "Content preview isn't supported for activities that represent state changes, permission changes, deletions, or signal-only events.",
@@ -636,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 28,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Content preview does not support permission-change activities.",
@@ -647,8 +333,8 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "What's changing; Risk assessment",
+      "n": 29,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Content preview does not support deletion activities.",
       "status": "supported",
@@ -658,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 30,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Content preview does not support signal-only events.",
@@ -669,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "What's changing; Risk assessment",
+      "n": 31,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Unsupported Content preview activities include endpoint file deletion, copying, printing and USB transfers.",
+      "claim": "Unsupported endpoint activities include file deletion, copying, printing and USB transfers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "Endpoint activities (such as file deletion, copying, printing, or USB transfers)",
@@ -680,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "What's changing; Risk assessment",
+      "n": 32,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Content preview does not support browser events.",
+      "claim": "Browser and removable media events do not support content preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "Browser or removable media events",
@@ -691,21 +377,10 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "What's changing; Risk assessment",
-      "type": "behaviour",
-      "claim": "Content preview does not support removable media events.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "Browser or removable media events",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
+      "n": 33,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Content preview does not support metadata-only events.",
+      "claim": "Metadata-only events do not support content preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "Metadata-only events (user or group changes, Power BI export or deletion events)",
@@ -713,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 34,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Content preview does not support files that have been renamed.",
+      "claim": "Files that have been renamed do not support content preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "Files that have been renamed",
@@ -724,76 +399,241 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 35,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "Insider Risk Management pseudonymizes users by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "Built with privacy by design, users are pseudonymized by default",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: defaultState; Why it matters; Open questions",
       "type": "absence",
-      "claim": "No autonomous action is described for Content preview.",
+      "claim": "Microsoft has not stated Content preview's arrival default or whether every tenant must enable it.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"insider risk\" \"content preview\" \"audit\" and \"Content preview\" \"Insider Risk Management\" supported activities only; opened activities. The Content preview section describes investigators reviewing content, not an autonomous action.",
+      "quote": "Searched: \"insider risk management\" \"content preview\" \"default\"; \"insider risk management\" \"content preview\" \"enable\". Read roadmap, activities, configure, permissions and settings; no Content preview arrival default stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Confirming an alert and creating a case are actions separate from previewing content.",
+      "n": 37,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Purview portal route is Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "**Act on the alert**. You can either confirm and [create a case for an alert](insider-risk-management-activities#create-a-case-for-an-alert) or dismiss and resolve the alert.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Select **Settings** in the upper-right corner of the page, select **Roles and groups**, then select **Roles groups** in the left navigation pane. / Select the *Insider Risk Management* role group, then select **Edit**. / Select **Choose users**",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Dismissing an alert is an action separate from previewing content.",
+      "n": 38,
+      "where": "controls[0].api; Governance controls table; Governance guidance",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user identified by UPN to a role group.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "**Act on the alert**. You can either confirm and [create a case for an alert](insider-risk-management-activities#create-a-case-for-an-alert) or dismiss and resolve the alert.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. / The Identity parameter specifies the role group to add a member to. / User ID or user principal name (UPN)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Scope: Prerequisites; Open questions",
-      "type": "behaviour",
-      "claim": "Learn's Activity explorer note says access in alert management depends on the organisation enabling the feature.",
+      "n": 39,
+      "where": "controls[0].governs; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Insider Risk Management role-group membership governs access to and investigation of alerts.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "Users can access Activity explorer in the alert management area when their organization enables the feature and after the users trigger events.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Depending on how you want to manage Insider Risk Management policies and alerts, assign users to specific role groups to manage different sets of Insider Risk Management features.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "Learn's Activity explorer note says access follows users triggering events.",
+      "n": 40,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "The Insider Risk Management role group has Access & investigate alerts.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "Users can access Activity explorer in the alert management area when their organization enables the feature and after the users trigger events.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts | Insider Risk Management Investigators | Insider Risk Management Auditors | Insider Risk Management Approvers | / | Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Scope: Prerequisites; Open questions",
+      "n": 41,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "The Insider Risk Management Analysts role group has Access & investigate alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts | Insider Risk Management Investigators | Insider Risk Management Auditors | Insider Risk Management Approvers | / | Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "The Insider Risk Management Investigators role group has Access & investigate alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts | Insider Risk Management Investigators | Insider Risk Management Auditors | Insider Risk Management Approvers | / | Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "The Insider Risk Management Admins role group does not have Access & investigate alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts | Insider Risk Management Investigators | Insider Risk Management Auditors | Insider Risk Management Approvers | / | Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].note; Risk assessment; Scope: Who; Governance controls; Open questions",
       "type": "absence",
-      "claim": "The Activity explorer enablement note does not identify a setting.",
+      "claim": "Microsoft has not documented which role groups can use Content preview specifically.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"insider risk\" \"content preview\" \"enable\" \"settings\"; opened activities and settings. The Activity explorer note says \"when their organization enables the feature\" without naming a setting.",
+      "quote": "Searched: \"insider risk\" \"content preview\" permissions role groups. Read activities and permissions, including the full action table; Content Explorer is listed separately but Content preview has no role-group mapping.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
+      "n": 45,
+      "where": "controls[0].note; Risk assessment; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Role-group permissions can take up to 30 minutes to apply.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "After configuring your role groups, it might take up to 30 minutes for the role group permissions to apply to assigned users across your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "Administrative-unit assignments make role-group members restricted administrators with limited access to settings, policies and user data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "After you assign admin units to members of role groups, those members become *restricted administrators* and have limited access to Insider Risk Management settings, policies, and user data in the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Restricted administrators cannot access alerts for users assigned through security or distribution groups added to administrative units.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Restricted administrators can't access alerts for the users assigned to them through security groups or distribution groups added in administrative units.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft does not describe autonomous action by Content preview.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: insider risk management content preview enable disable setting permissions licensing meter audit. Read activities' triage workflow and Content preview section; preview is investigator-driven and no autonomous action is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Content preview is a reviewer reading action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "If **Content preview (preview)** is available for the content within the alert, you can review relevant files from SharePoint, Exchange, and OneDrive for Business in Activity explorer",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Confirming an alert, creating a case or dismissing it are actions separate from previewing content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "4. **Act on the alert**. You can either confirm and [create a case for an alert](insider-risk-management-activities#create-a-case-for-an-alert) or dismiss and resolve the alert.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1]; summary; Risk assessment; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No separate UI or API switch for Content preview is documented as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"insider risk\" \"content preview\" enable disable default settings; \"content preview\" \"insider\" PowerShell Set-InsiderRiskManagement Graph. Read activities, settings and configure; no separate UI or API preview switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Some Insider Risk Management indicators require pay-as-you-go billing.",
+      "claim": "Microsoft offers Insider Risk Management as part of a wide selection of Microsoft 365 subscriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-plan",
+      "quote": "**Licensing:** Microsoft offers Insider Risk Management as part of a wide selection of Microsoft 365 licensing subscriptions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Administrators need to verify that their organization has a supported subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "To access and use Insider Risk Management, administrators need to verify their organization has a supported subscription and assign the appropriate licenses to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Appropriate Insider Risk Management licenses must be assigned to users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "To access and use Insider Risk Management, administrators need to verify their organization has a supported subscription and assign the appropriate licenses to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model names Microsoft 365 E5/A5/G5 and refers to the other qualifying plans in the Purview service description.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management | / | Insider Risk Management | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Some Insider Risk Management indicators require the pay-as-you-go billing model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "Some indicators included in Insider Risk Management are only available if you enable the [pay-as-you-go billing model](purview-billing-models) for your organization.",
@@ -801,26 +641,125 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Scope: Where",
-      "type": "availability",
-      "claim": "Content preview is available for the supported SharePoint, OneDrive for Business and Exchange activities only.",
-      "status": "unsupported",
+      "n": 57,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Content preview section does not tie preview to a pay-as-you-go meter.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: \"Content preview\" \"Insider Risk Management\" supported activities only; opened insider-risk-management-activities. Learn says supported activities involve accessing or transmitting content, \"including\" the listed services; it does not state an exhaustive \"only\" restriction.",
-      "severity": "blocker",
-      "fix": "In Scope, replace \"for the supported SharePoint, OneDrive for Business and Exchange activities only\" with \"for supported activities, including the SharePoint, OneDrive for Business and Exchange activities listed above\". Learn's supported-activities list at https://learn.microsoft.com/purview/insider-risk-management-activities is introduced with \"including\", not an exclusive restriction."
+      "quote": "Searched: \"content preview\" \"insider\" licensing pay-as-you-go. Read activities' entire Content preview section, configure, service description and billing models; the preview section names no meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No license specific to Content preview is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"content preview\" \"insider\" licensing pay-as-you-go. Read activities, configure, plan and Purview service description's Insider Risk Management section; general product entitlement is stated, but no preview-specific license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to Content preview is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"content preview\" \"insider\" licensing pay-as-you-go. Read activities, configure, service description and purview-billing-models; billing describes non-Microsoft 365 indicator processing, not a Content preview meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Prerequisites; Open questions",
+      "type": "behaviour",
+      "claim": "The Activity explorer note says access in alert management depends on the organization enabling the feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "Users can access Activity explorer in the alert management area when their organization enables the feature and after the users trigger events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "The Activity explorer note says users must have triggered events before accessing it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "Users can access Activity explorer in the alert management area when their organization enables the feature and after the users trigger events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Scope: Prerequisites; Open questions",
+      "type": "absence",
+      "claim": "The Activity explorer note does not identify which enabling setting it refers to.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"insider risk management\" \"content preview\" \"enable\". Read the Activity explorer note and following preview section, plus settings and configure; the note names no enabling setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "The Insider Risk Management audit log is enabled automatically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
+      "quote": "Your organization automatically enables the Insider Risk Management audit log and you can't disable it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Insider Risk Management audit log cannot be disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
+      "quote": "Your organization automatically enables the Insider Risk Management audit log and you can't disable it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Alerts is a documented category of the Insider Risk Management audit log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
+      "quote": "**Category:** Category of the item modified. Values are *Policies, Cases, Users, Alerts, Settings,* and *Notice templates.*",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Learn does not specify whether this alert-stage Content preview is recorded in the Insider Risk Management or unified audit log.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"content preview\" \"insider\" audit log. Read activities, insider-risk-management-audit-log and audit-log-activities search excerpts; case Content Explorer and classification Content explorer events are described, not this alert-stage preview.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-30T10:32:05.652Z",
+    "at": "2026-11-30T14:16:18.278Z",
     "summary": {
       "links": 9,
-      "unreachable": 7,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -831,38 +770,38 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-plan",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-settings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
@@ -876,7 +815,7 @@
         "side": "ui",
         "governs": "Who can access and investigate Insider Risk Management alerts",
         "docs": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Roles and groups",
@@ -885,23 +824,16 @@
           "Edit",
           "Choose users"
         ],
-        "missing": [
-          "Settings",
-          "Roles and groups",
-          "Roles groups",
-          "Insider Risk Management",
-          "Edit",
-          "Choose users"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Who can access and investigate Insider Risk Management alerts",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "reachable": false,
+        "reachable": true,
         "token": "Add-RoleGroupMember",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -917,6 +849,12 @@
       "date": "2026-11-30",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-30",
+      "status": "held",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

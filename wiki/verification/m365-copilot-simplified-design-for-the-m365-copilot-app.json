@@ -1,0 +1,646 @@
+{
+  "slug": "m365-copilot-simplified-design-for-the-m365-copilot-app",
+  "roadmapId": 561488,
+  "title": "Microsoft 365 Copilot app: redesigned chat home screen, response layout and navigation pane",
+  "status": "verified-with-gaps",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 51,
+    "confirmed": 50,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The briefing matches the roadmap and Microsoft's descriptions of the redesigned app. The licensing and absence of a documented switch back to the previous design check out; the only correction is a network-check checklist item with no corresponding controls-table row.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap general availability target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Desktop, Mac and Web, and does not list mobile platforms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only listed roadmap cloud; GCC, GCC High and DoD are not listed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-08-04T22:45:42.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-04T22:45:42\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "record",
+      "claim": "The web and desktop app redesign updates the chat home screen.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "A refreshed design for the Microsoft 365 Copilot web and desktop app simplifies the user experience to drive engagement with Copilot. This includes updates to the chat home screen, chat response layout, and navigation pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "record",
+      "claim": "The web and desktop app redesign updates the chat response layout.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This includes updates to the chat home screen, chat response layout, and navigation pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "record",
+      "claim": "The web and desktop app redesign updates the navigation pane.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This includes updates to the chat home screen, chat response layout, and navigation pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: first paragraph",
+      "type": "date",
+      "claim": "The cited redesign release note appears under August 25, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#august-25,-2026",
+      "quote": "August 25, 2026\nUpdates released between August 11, 2026, and August 25, 2026.\nSimplified design for the Microsoft 365 Copilot app",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The updated design is the app's current experience, rather than a capability an administrator must enable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#august-25,-2026",
+      "quote": "The Microsoft 365 Copilot app now features an updated chat home screen, a streamlined chat response layout, and a redesigned navigation pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: first paragraph; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The updated home screen provides access to recent conversations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#august-25,-2026",
+      "quote": "Explore the updated chat home screen to quickly access recent conversations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: first paragraph",
+      "type": "behaviour",
+      "claim": "The new navigation pane lets users switch between chats and tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#august-25,-2026",
+      "quote": "Use the new navigation pane to switch between chats and tools more efficiently.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; Scope: Platforms",
+      "type": "availability",
+      "claim": "The redesign release note lists Windows, Mac and Web, not mobile apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#august-25,-2026",
+      "quote": "Simplified design for the Microsoft 365 Copilot app [Windows, Mac, Web]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: second paragraph",
+      "type": "date",
+      "claim": "The design blog post was published May 28, 2026.",
+      "status": "supported",
+      "source": "https://www.microsoft.com/en-us/microsoft-365/blog/2026/05/28/introducing-a-new-design-for-microsoft-365-copilot/",
+      "quote": "Introducing a new design for Microsoft 365 Copilot\nMay 28, 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "The left navigation pane expands and contracts.",
+      "status": "supported",
+      "source": "https://www.microsoft.com/en-us/microsoft-365/blog/2026/05/28/introducing-a-new-design-for-microsoft-365-copilot/",
+      "quote": "At the interface level, a left navigation pane that expands and contracts reveals a clearer space for agents, conversations, and history.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: second paragraph; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The left navigation pane has space for agents, conversations and history.",
+      "status": "supported",
+      "source": "https://www.microsoft.com/en-us/microsoft-365/blog/2026/05/28/introducing-a-new-design-for-microsoft-365-copilot/",
+      "quote": "At the interface level, a left navigation pane that expands and contracts reveals a clearer space for agents, conversations, and history.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: second paragraph; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The redesign includes a shared pinning system and more room for session recall.",
+      "status": "supported",
+      "source": "https://www.microsoft.com/en-us/microsoft-365/blog/2026/05/28/introducing-a-new-design-for-microsoft-365-copilot/",
+      "quote": "At the same time, a shared pinning system and more room for session recall make returning to work in progress easier.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "The prompt surface can expand to accommodate pasted content.",
+      "status": "supported",
+      "source": "https://www.microsoft.com/en-us/microsoft-365/blog/2026/05/28/introducing-a-new-design-for-microsoft-365-copilot/",
+      "quote": "The prompt surface can expand to fill the experience, making room for deeper work: pasting content, retaining structure, and using inline formatting before sending.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "The prompt surface supports inline formatting before sending.",
+      "status": "supported",
+      "source": "https://www.microsoft.com/en-us/microsoft-365/blog/2026/05/28/introducing-a-new-design-for-microsoft-365-copilot/",
+      "quote": "The prompt surface can expand to fill the experience, making room for deeper work: pasting content, retaining structure, and using inline formatting before sending.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "Copilot begins with a readable response and adds structure as the user refines the request.",
+      "status": "supported",
+      "source": "https://www.microsoft.com/en-us/microsoft-365/blog/2026/05/28/introducing-a-new-design-for-microsoft-365-copilot/",
+      "quote": "Copilot begins with a clear, readable response, then adds structure and next-step support as you refine what you need: formatting when it improves clarity",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing: second paragraph; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Copilot offers suggested prompts as the user refines the request.",
+      "status": "supported",
+      "source": "https://www.microsoft.com/en-us/microsoft-365/blog/2026/05/28/introducing-a-new-design-for-microsoft-365-copilot/",
+      "quote": "then adds structure and next-step support as you refine what you need: formatting when it improves clarity, suggested prompts when they deepen the work, follow-up actions when they move it forward.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing: second paragraph; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Copilot offers follow-up actions as the user refines the request.",
+      "status": "supported",
+      "source": "https://www.microsoft.com/en-us/microsoft-365/blog/2026/05/28/introducing-a-new-design-for-microsoft-365-copilot/",
+      "quote": "then adds structure and next-step support as you refine what you need: formatting when it improves clarity, suggested prompts when they deepen the work, follow-up actions when they move it forward.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "The blog also describes a consistent Copilot entry point across apps including Word, Excel and PowerPoint.",
+      "status": "supported",
+      "source": "https://www.microsoft.com/en-us/microsoft-365/blog/2026/05/28/introducing-a-new-design-for-microsoft-365-copilot/",
+      "quote": "They evolve Copilot in Word, Excel, and PowerPoint from a tool that responds to prompts within a single document\nWe introduced a new experience for Copilot in the apps—a consistent entry point across apps that sits above your work and understands the context beneath it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing: second paragraph",
+      "type": "record",
+      "claim": "The roadmap description does not include the separate entry-point redesign inside Word, Excel and PowerPoint.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "A refreshed design for the Microsoft 365 Copilot web and desktop app simplifies the user experience to drive engagement with Copilot. This includes updates to the chat home screen, chat response layout, and navigation pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing: third paragraph",
+      "type": "behaviour",
+      "claim": "Learn now names Microsoft 365 Copilot as Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft 365 Copilot is now named Microsoft Copilot, and Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing: third paragraph; Risk assessment: Change & support; Open questions",
+      "type": "behaviour",
+      "claim": "The primary URL for the updated app is changing to copilot.cloud.microsoft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "The primary URL for accessing the updated Copilot app is changing to copilot.cloud.microsoft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0]; summary; Why it matters; Scope: Roles; Governance controls",
+      "type": "absence",
+      "claim": "No tenant, group or user control to keep or restore the previous design is documented in the admin UI or Graph Copilot policy settings API.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Copilot app simplified design previous layout revert opt out admin setting policy redesign'; 'Microsoft Graph copilotPolicySetting Copilot app design layout previous experience policy opt out'. Read Copilot admin-settings page and copilotPolicySetting; no rollback switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft's description of this roadmap item names no new data source or data-access change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Copilot app simplified design previous layout revert opt out admin setting policy redesign'. Read the roadmap, August 25 redesign release note and May 28 design blog; this item's description concerns home screen, response layout and navigation, not a new data source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The redesign description names no change to sign-in or permissions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Copilot app simplified design previous layout revert opt out admin setting policy redesign'. Opened the release notes and design blog and read Microsoft Copilot requirements; no sign-in or permissions change is described for this redesign.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "absence",
+      "claim": "The app-layout description does not describe actions running without the user.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Copilot app simplified design previous layout revert opt out admin setting policy redesign'. Read release note and design blog: app output adds support 'as you refine what you need'; separate Office-app agentic behaviour is outside this roadmap description.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Copilot > Settings is the page for managing or finding Copilot controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "As an administrator, you can manage many Microsoft Copilot settings from Copilot > Settings in the Microsoft 365 admin center. Some settings you configure there, and others link to the admin center or policy service where you make the change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity; Scope: Prerequisites",
+      "type": "licensing",
+      "claim": "Users need a Microsoft Entra ID work or school account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Users must have a work or school account in Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Microsoft asks administrators to allow *.cloud.microsoft, including copilot.cloud.microsoft, for the Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Add *.cloud.microsoft to your organization's allow lists on devices and network infrastructure. Verify that URL filtering, proxy policies, firewall rules, tenant restrictions, Conditional Access policies, and app control policies don't block copilot.cloud.microsoft or the Copilot app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "Microsoft asks administrators to check that proxies, firewalls, Conditional Access, tenant restrictions and app-control policies do not block the app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Verify that proxies, firewalls, Conditional Access, tenant restrictions, and app-control policies don't block the Copilot app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Licensed Microsoft Copilot capabilities require a Microsoft Copilot license and a qualifying prerequisite license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot license: Required for licensed Microsoft Copilot capabilities.\nUsers need a Microsoft Copilot license and a qualifying prerequisite license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included: the redesigned app screen takes the app's existing Copilot Chat or Microsoft Copilot entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.\nUsers need a Microsoft Copilot license and a qualifying prerequisite license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No separate license specific to the redesign is published in the release note or design blog.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Copilot app simplified design license price meter chat home screen navigation pane'. Opened the August 25 redesign release note, May 28 design blog and Microsoft Copilot requirements; only the product-level license requirements are stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The release note and design blog publish no separate price for the redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Copilot app simplified design license price meter chat home screen navigation pane'. Read the August 25 redesign release note and May 28 design blog; neither states a redesign-specific price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Meter; front matter: cost; rationale: cost",
+      "type": "absence",
+      "claim": "The release note and design blog publish no separate consumption meter for the redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Copilot app simplified design license price meter chat home screen navigation pane'. Read the August 25 redesign release note, May 28 design blog and product requirements; no meter for the redesigned screen is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "An appropriate role such as AI Administrator can manage Copilot settings in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "To manage Copilot settings in the Microsoft 365 admin center, use an appropriate admin role, such as AI Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Global Reader can view but not change Copilot settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "If you have the Global Reader role, you can view but not change settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Existing Copilot controls manage whether public web content can be used in supported Copilot experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Web search for Microsoft Copilot and Microsoft Copilot Chat | Control whether Copilot can use public web content in supported experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Existing Copilot controls manage access to agents and which agents users can install or use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Agents | Control access to agents and which agents users can install or use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Existing Copilot controls allow or prevent supported image-generation experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Copilot image generation | Allow or prevent supported image-generation experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Existing Copilot controls govern Chat pinning in supported navigation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Pin Microsoft Copilot Chat | Control whether Chat is pinned in supported app navigation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Removing user access to Copilot Chat entirely is documented, but removes Chat access rather than restoring the previous design.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-controls",
+      "quote": "Remove user access to Copilot Chat entirely, including for Copilot Chat (Basic) users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: At rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist asks the network team to confirm domain allowlisting, but the controls table has no corresponding row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Ask the network team to confirm that *.cloud.microsoft and copilot.cloud.microsoft are allowed through proxies and firewalls\nThe controls table contains only: Whether users keep or can return to the previous Copilot app design.",
+      "severity": "minor",
+      "fix": "Remove the At rollout checklist bullet beginning 'Ask the network team to confirm'. Retain the sourced network requirements in Risk assessment; do not add a controls row."
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T14:16:11.191Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=561488",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#august-25,-2026",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/en-us/microsoft-365/blog/2026/05/28/introducing-a-new-design-for-microsoft-365-copilot/",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-controls",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

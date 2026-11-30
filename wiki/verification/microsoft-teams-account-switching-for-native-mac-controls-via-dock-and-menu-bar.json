@@ -2,60 +2,41 @@
   "slug": "microsoft-teams-account-switching-for-native-mac-controls-via-dock-and-menu-bar",
   "roadmapId": 558340,
   "title": "Microsoft Teams on Mac: switch accounts and organisations from the Dock and menu bar",
-  "status": "held",
+  "status": "verified",
   "date": "2026-11-30",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
-  "notes": [
-    "claim 33: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
-  ],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-11-30",
-    "reasons": [
-      "2 blocking findings (claims 17, 29)"
-    ]
-  },
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
     "claims": 34,
-    "confirmed": 31,
-    "unconfirmed": 3,
+    "confirmed": 34,
+    "unconfirmed": 0,
     "contradicted": 0,
-    "blocker": 2,
+    "blocker": 0,
     "major": 0,
-    "minor": 2
+    "minor": 0
   },
-  "summary": "Hold: the automation column gives a preference key rather than an executable operation. The briefing also claims that the sign-in restriction determines what appears in the new switching controls, which Microsoft has not documented. The roadmap details and the cited licensing statement are supported.",
+  "summary": "Pass: the roadmap facts, Teams licensing and documented Intune controls support the briefing. The sign-in restriction's guest-switching exception and the differing Mac preference domains are accurately disclosed; searches found no documented switch for the Dock and menu bar controls.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Governance guidance",
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; Scope; rationale: risk",
       "type": "record",
-      "claim": "Teams for Mac adds account-switching controls in the Dock and menu bar.",
+      "claim": "Teams for Mac adds Dock and menu bar controls to switch between accounts and tenants the user is already signed into.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Microsoft Teams: Account Switching for Native Mac Controls via Dock and Menu Bar",
+      "quote": "Microsoft Teams: Account Switching for Native Mac Controls via Dock and Menu Bar. Users will now find controls for switching between the accounts and tenants that they are signed into making it easier to navigate on Mac.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes user-driven switching between accounts and tenants the user is already signed into.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users will now find controls for switching between the accounts and tenants that they are signed into making it easier to navigate on Mac.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -66,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is April CY2026.",
@@ -77,10 +58,21 @@
       "fix": null
     },
     {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "General Availability is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 5,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "claim": "Targeted Release is a listed release phase.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -100,7 +92,7 @@
     },
     {
       "n": 7,
-      "where": "front matter: platforms; What's changing; Risk assessment; Scope",
+      "where": "front matter: platforms; What's changing; Risk assessment; Scope; rationale: impact",
       "type": "record",
       "claim": "Mac is the only platform listed in the roadmap record.",
       "status": "supported",
@@ -113,7 +105,7 @@
       "n": 8,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -124,7 +116,7 @@
       "n": 9,
       "where": "front matter: defaultState; summary; What's changing; Why it matters",
       "type": "default",
-      "claim": "The controls appear for the intended Mac users without administrator action.",
+      "claim": "The controls appear for their intended users without administrator action, represented as defaultState on.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users will now find controls for switching between the accounts and tenants that they are signed into making it easier to navigate on Mac.",
@@ -138,7 +130,7 @@
       "claim": "Microsoft Learn does not yet describe the Dock and menu bar switching feature as of November 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"Dock\" \"menu bar\" account switching version; \"Teams\" \"Dock\" \"account\" \"switching\". Opened Teams for Mac overview, sign-in guidance and Activity in other accounts and orgs; none describes these controls.",
+      "quote": "Searched: Teams Mac Dock menu bar account switching 558340 default admin policy minimum version; \"Teams\" \"Dock\" \"switch\"; \"Teams\" \"menu bar\" \"account\". Read Teams for Mac - Overview and prerequisites and Activity in other accounts and orgs; no description of this feature found.",
       "severity": null,
       "fix": null
     },
@@ -157,10 +149,10 @@
       "n": 12,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "All supported Teams subscription plans are eligible for the web client, desktop clients and mobile apps.",
+      "claim": "All supported Teams subscription plans provide access to the web, desktop and mobile clients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps.",
+      "quote": "Microsoft Teams subscriptions: All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps.",
       "severity": null,
       "fix": null
     },
@@ -168,7 +160,7 @@
       "n": 13,
       "where": "front matter: licensing.model; Cost and licensing",
       "type": "licensing",
-      "claim": "Licensing is included as a new client option within the Teams subscription users already need.",
+      "claim": "The client navigation feature is included in users' existing Teams entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
       "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps. Teams is available as part of qualifying Microsoft 365 offerings and as a standalone SKU.",
@@ -177,20 +169,9 @@
     },
     {
       "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "The Teams service description publishes no separate licence, meter or charge specific to this account-switching feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams account switching Mac Dock licensing charge meter. Opened the Teams service description in full, including Available plans, Feature availability and Additional Services; no separate account-switching licence, meter or charge is listed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
       "where": "front matter: cost; rationale: cost",
       "type": "cost",
-      "claim": "The cost rating is none because this is an option in the subscription-covered Teams desktop client.",
+      "claim": "The cost rating is none because the change is navigation inside the already licensed Teams desktop client.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
       "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps.",
@@ -198,131 +179,98 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "controls[0].ui; Governance controls: table",
-      "type": "admin-path",
-      "claim": "The printed Intune route reaches the macOS Preference file profile's Property list file control.",
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No feature-specific licence, meter or charge is published in the Teams service description.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/mem/intune/configuration/preference-file-settings-macos",
-      "quote": "Platform: Select macOS\nProfile type: Select Templates > Preference file.\n4. Select Create.\n5. In Basics, enter the following properties:\n6. Select Next.\n7. In Configuration settings, configure your settings:",
-      "severity": "minor",
-      "fix": "Expand the route to 'Devices > Manage devices > Configuration > Create > New policy > macOS > Templates > Preference file > Create > Basics > Configuration settings > Property list file', following https://learn.microsoft.com/mem/intune/configuration/preference-file-settings-macos. The omitted Basics page only collects names and fields; it is not a missing policy-type choice."
+      "source": null,
+      "quote": "Searched: Teams Mac Dock menu bar account switching license pricing meter prerequisites. Read the complete Microsoft Teams service description and Teams for Mac - Overview and prerequisites; neither publishes a separate licence, meter or charge for this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Scope: Prerequisites; Open questions",
+      "type": "absence",
+      "claim": "No minimum client version or additional prerequisites specific to the new switching controls are published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Mac Dock menu bar account switching 558340 default admin policy minimum version; Teams Mac Dock menu bar account switching license pricing meter prerequisites. Read Teams for Mac - Overview and prerequisites; no feature-specific version or prerequisites found.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 17,
-      "where": "controls[0].api; Governance controls: table",
-      "type": "command",
-      "claim": "The printed macOS preference domain and key constitute an API or automation call that sets the sign-in restriction.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: RestrictTeamsSignInToAccountsFromTenantList macOS com.microsoft.teams2 defaults write command; Intune Graph macOS custom preference file create macOSCustomAppConfiguration payload preference domain. Opened sign-in guidance and Graph macOSCustomAppConfiguration update; the printed text is no call.",
-      "severity": "blocker",
-      "fix": "Replace controls[0].api with kind 'graph', call 'PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId}', and docs 'https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta'. Append to its note: 'For an existing macOSCustomAppConfiguration preference-file profile, the request body sets bundleId and configurationXml; configurationXml contains the UTF8-encoded XML preference content for RestrictTeamsSignInToAccountsFromTenantList. This is an Intune beta API and requires an active Intune licence.' Keep the documented com.microsoft.teams domain and comma-separated tenant-ID string in the note rather than printing them as a call. Cite https://learn.microsoft.com/intune/device-configuration/overview#handle-custom-and-imported-device-profile-settings, which identifies macOS preference files as macOSCustomAppConfiguration."
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Intune path reaches Property list file through Devices, Manage devices, Configuration, Create, New policy, macOS, Templates, Preference file, Create, Basics and Configuration settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/mem/intune/configuration/preference-file-settings-macos",
+      "quote": "Select Devices > Manage devices > Configuration > Create > New policy. Platform: Select macOS. Profile type: Select Templates > Preference file. Select Create. In Basics, enter the following properties. In Configuration settings, configure your settings: Property list file.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 18,
-      "where": "controls[0].api; Governance guidance: Before rollout; Open questions",
-      "type": "behaviour",
-      "claim": "The Teams sign-in page documents the macOS sign-in restriction under com.microsoft.teams.",
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId} updates a macOSCustomAppConfiguration profile.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
-      "quote": "Domain: com.microsoft.teams",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
+      "quote": "Update the properties of a macOSCustomAppConfiguration object. PATCH https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations/{deviceConfigurationId}",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "controls[0].api; Governance guidance: Before rollout; Open questions",
-      "type": "behaviour",
-      "claim": "The documented macOS preference key is RestrictTeamsSignInToAccountsFromTenantList.",
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The Graph request body supports bundleId to target the preference domain.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
-      "quote": "Key: RestrictTeamsSignInToAccountsFromTenantList",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
+      "quote": "bundleId | String | Bundle id for targeting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "controls[0].api",
-      "type": "behaviour",
-      "claim": "The preference key takes a String value.",
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The Graph request body supports configurationXml for the configuration content.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
-      "quote": "Data Type: String",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
+      "quote": "configurationXml | Binary | Configuration xml. (UTF8 encoded byte array)",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "controls[0].api; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "The preference value lists Microsoft Entra tenant IDs separated by commas.",
+      "where": "controls[0].note; Governance controls table",
+      "type": "availability",
+      "claim": "The documented operation uses the Intune beta API.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
-      "quote": "Comments: Enter comma separate list of Microsoft Entra tenant ID(s)",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
+      "quote": "Microsoft supports Intune /beta APIs, but they are subject to more frequent change. Microsoft recommends using version v1.0 when possible.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "controls[0].note; Governance controls: first bullet",
-      "type": "applicability",
-      "claim": "The documented desktop sign-in restriction is configured on devices through device-management solutions such as MDM or GPO.",
+      "where": "controls[0].note; Governance controls table",
+      "type": "licensing",
+      "claim": "Using the Intune Graph API requires an active Intune licence for the tenant.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
-      "quote": "The policies can be set via usual Device Management solutions such as MDM (Mobile Device Management) or GPO (Group Policy Object).",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
+      "quote": "The Microsoft Graph API for Intune requires an active Intune license for the tenant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Risk assessment: Security & identity; Governance controls; Governance guidance: After rollout",
-      "type": "applicability",
-      "claim": "The documented policy restricts first and additional sign-ins to accounts homed in allowed tenants.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
-      "quote": "When this policy is configured on a device, users can only sign in with accounts homed in a Microsoft Entra tenant that's included in the \"Tenant Allow List\" defined in the policy. The policy applies to all sign-ins, including first and additional accounts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Governance controls: second bullet",
-      "type": "behaviour",
-      "claim": "Links to add another account may remain visible but not operable under the restriction.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
-      "quote": "Links to add another account might continue to be visible in the Teams app, but they won't be operable.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Governance controls: second bullet",
-      "type": "applicability",
-      "claim": "The sign-in restriction does not prevent invitations as a guest in other tenants.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
-      "quote": "It does not restrict the ability for users to be invited as a guest in other Microsoft Entra tenants",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "The restriction does not stop switching to other tenants where users have been invited as guests.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
-      "quote": "It does not restrict the ability for users to be invited as a guest in other Microsoft Entra tenants, or switch to those other tenants (where users have been invited as a guest).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[0].note; Governance controls: third bullet",
+      "where": "controls[0].note; Governance controls",
       "type": "role",
-      "claim": "The Intune instructions require an account with the Policy and Profile Manager built-in role.",
+      "claim": "The documented Intune profile creation procedure calls for the Policy and Profile Manager built-in role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/mem/intune/configuration/preference-file-settings-macos",
       "quote": "Sign in to the Microsoft Intune admin center with an account that has the Policy and Profile Manager built-in role.",
@@ -330,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Governance controls: third bullet",
+      "n": 24,
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "The Mac must be enrolled and MDM managed by Intune to use the cited profile deployment.",
+      "claim": "The Mac must be enrolled and MDM-managed by Intune for the documented profile deployment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/mem/intune/configuration/preference-file-settings-macos",
       "quote": "The device must be enrolled and MDM managed by Intune.",
@@ -341,81 +289,125 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Why it matters: second paragraph",
+      "n": 25,
+      "where": "controls[0].governs; Why it matters; Risk assessment; Governance guidance",
       "type": "applicability",
-      "claim": "The managed-Mac sign-in restriction determines which accounts appear in the new switching controls.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Teams Mac Dock menu bar account switching disable admin policy; RestrictTeamsSignInToAccountsFromTenantList macOS com.microsoft.teams2 defaults write command. Opened Teams sign-in guidance and Mac overview; neither documents filtering the new controls or removing already signed-in accounts.",
-      "severity": "blocker",
-      "fix": "Replace the second sentence of that paragraph with: 'The documented desktop sign-in restriction limits sign-ins to accounts homed in allowed Microsoft Entra tenants; it does not restrict switching to tenants where users have been invited as guests.' Cite https://learn.microsoft.com/microsoftteams/sign-in-teams. Do not claim that it determines what the Dock and menu bar display."
+      "claim": "The desktop device sign-in restriction allows sign-ins only with accounts homed in Microsoft Entra tenants on its allow list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
+      "quote": "When this policy is configured on a device, users can only sign in with accounts homed in a Microsoft Entra tenant that's included in the \"Tenant Allow List\" defined in the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The sign-in restriction does not prevent users being invited as guests in other Microsoft Entra tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
+      "quote": "The policy only restricts sign-ins. It does not restrict the ability for users to be invited as a guest in other Microsoft Entra tenants",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].note; Why it matters; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "The sign-in restriction does not prevent switching to tenants where users have been invited as guests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
+      "quote": "It does not restrict the ability for users to be invited as a guest in other Microsoft Entra tenants, or switch to those other tenants (where users have been invited as a guest).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The restriction applies to first and additional account sign-ins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
+      "quote": "The policy applies to all sign-ins, including first and additional accounts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Links to add another account might remain visible but not operable under the restriction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
+      "quote": "Links to add another account might continue to be visible in the Teams app, but they won't be operable.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 30,
-      "where": "Governance guidance: Before rollout; Open questions",
-      "type": "behaviour",
-      "claim": "The Teams bulk-deployment page uses com.microsoft.teams2 for a Mac configuration setting.",
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The restriction is configured on devices through device management rather than as a Teams service policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-client-bulk-install",
-      "quote": "Domain: com.microsoft.teams2\nKey: CloudType\nData Type: Int",
+      "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
+      "quote": "The policies can be set via usual Device Management solutions such as MDM (Mobile Device Management) or GPO (Group Policy Object). When this policy is configured on a device",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "controls[1].ui and .api; Governance controls: final bullet",
-      "type": "absence",
-      "claim": "No organisation-wide Teams admin center setting or Teams PowerShell parameter for enabling or disabling these Dock and menu bar controls is documented.",
+      "where": "controls[0].note; Governance guidance: Before rollout; Open questions",
+      "type": "command",
+      "claim": "The Teams sign-in page documents a macOS plist setting under com.microsoft.teams with key RestrictTeamsSignInToAccountsFromTenantList and tenant-ID string values.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Mac Dock menu bar account switching disable admin policy; Teams Mac Dock menu bar account switching minimum version admin disable Set-CsTeamsClientConfiguration. Opened Teams sign-in guidance and the full Set-CsTeamsClientConfiguration reference; no matching control is documented.",
+      "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
+      "quote": "Domain: com.microsoft.teams\nKey: RestrictTeamsSignInToAccountsFromTenantList\nData Type: String\nComments: Enter comma separate list of Microsoft Entra tenant ID(s)",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Scope: Prerequisites; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published additional prerequisites or a minimum Teams for Mac version specific to this switching feature.",
+      "where": "Governance guidance: Before rollout; Open questions",
+      "type": "behaviour",
+      "claim": "The Teams bulk-deployment page uses com.microsoft.teams2 for its documented Mac configuration setting.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"Dock\" \"menu bar\" account switching version. Opened Teams for Mac overview and Teams client system requirements; they give general client requirements, not a version or prerequisite specific to Dock/menu bar account switching.",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-client-bulk-install",
+      "quote": "Mac update\nDomain: com.microsoft.teams2\nKey: CloudType\nData Type: Int",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "rationale: impact",
-      "type": "behaviour",
-      "claim": "Only Mac users signed into more than one account or organisation will notice the new controls.",
-      "status": "unsupported",
+      "where": "controls[1].ui and controls[1].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No Teams admin center setting or Teams PowerShell parameter is documented to turn the Dock and menu bar switching controls on or off.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"Dock\" \"menu bar\" account switching version; \"Teams\" \"Dock\" \"account\" \"switching\". Opened Mac overview and Activity in other accounts and orgs; neither states visibility of the Dock/menu bar controls for single-account users. The roadmap does not specify this.",
-      "severity": "minor",
-      "fix": "Replace the impact rationale with: 'Low. The switching capability is aimed at Mac users working across accounts or organisations.' This preserves the judgement without asserting that other Mac users cannot notice the controls."
+      "quote": "Searched: Teams Mac Dock menu bar account switching Teams admin center disable Set-CsTeamsClientConfiguration PowerShell. Opened learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration?view=teams-ps and Teams sign-in documentation; no matching control found.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 34,
-      "where": "Scope: Users",
-      "type": "record",
-      "claim": "The switching capability is aimed at Teams users on Mac working across accounts or organisations.",
+      "where": "controls[0].api and controls[0].note",
+      "type": "applicability",
+      "claim": "The macOS preference file profile used for the sign-in restriction maps to Graph macOSCustomAppConfiguration with content in configurationXml.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users will now find controls for switching between the accounts and tenants that they are signed into making it easier to navigate on Mac.",
+      "source": "https://learn.microsoft.com/intune/device-configuration/overview#handle-custom-and-imported-device-profile-settings",
+      "quote": "| macOS preference file | macOSCustomAppConfiguration | configurationXml | password |",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-30T10:32:02.681Z",
+    "at": "2026-11-30T14:16:11.639Z",
     "summary": {
-      "links": 7,
+      "links": 9,
       "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -453,6 +445,16 @@
         "url": "https://learn.microsoft.com/microsoftteams/teams-client-bulk-install",
         "ok": true,
         "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/device-configuration/overview#handle-custom-and-imported-device-profile-settings",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -471,6 +473,8 @@
           "macOS",
           "Templates",
           "Preference file",
+          "Create",
+          "Basics",
           "Configuration settings",
           "Property list file"
         ],
@@ -480,13 +484,20 @@
         "index": 0,
         "side": "api",
         "governs": "Which Microsoft Entra tenants' accounts can sign in to Teams on a managed Mac",
-        "docs": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
+        "docs": "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta",
         "reachable": true,
-        "token": "macOS preference",
-        "found": false
+        "token": "/beta/deviceManagement/deviceConfigurations",
+        "found": true
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-11-30",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

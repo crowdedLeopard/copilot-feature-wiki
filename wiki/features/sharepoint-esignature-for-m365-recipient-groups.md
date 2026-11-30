@@ -112,10 +112,12 @@ changes:
     note: "Corrected after the independent check: audit search results include a User field for the account that performed the activity, and only group-specific audit details remain undocumented; the site-scope path now ends at the All sites or Selected sites choice."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

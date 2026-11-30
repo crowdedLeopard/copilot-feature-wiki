@@ -1,0 +1,836 @@
+{
+  "slug": "microsoft-viva-viva-glint-self-service-for-historical-imports",
+  "roadmapId": 479755,
+  "title": "Viva Glint: self-service import of historical survey data",
+  "status": "verified-with-gaps",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 66,
+    "confirmed": 64,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "The roadmap facts, licensing requirement and existing import controls are supported. Microsoft has not confirmed that the new route leaves data visibility unchanged; that assurance should be removed. The Advanced Configuration path and the checklist's coverage in the controls table also need small corrections.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "Microsoft plans an alternative to Advanced Configuration for historical imports into Viva Glint.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature will introduce an alternative solution to the existing Advanced Configurations feature that allows an Admin to perform historical imports into the Viva Glint platform.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The planned alternative reduces the number of files needed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This alternate reduces the number of needed files",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The alternative offers a simplified user experience.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "offers a simplified user experience to bring historical data into Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; Scope; Risk assessment: Autonomy & actions; rationale: risk and impact",
+      "type": "record",
+      "claim": "The planned import is an action an administrator performs, rather than an autonomous import.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "allows an Admin to perform historical imports into the Viva Glint platform.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing; Scope; controls[0].note",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is December CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not yet describe the new self-service route and documents the Advanced Configuration route instead.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint self service historical imports 479755 default enable roles survey types exception date. Opened learn.microsoft.com/viva/glint/setup/import-historical-response-data and understand-advanced-configuration; both describe Advanced Configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated the new route's arrival default, so defaultState is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint self service historical imports 479755 default enable roles survey types exception date; Viva Glint historical import self service enable disable feature access management permissions data access. Read roadmap, import-historical-response-data and feature-access-management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft describes today's historical import as an Advanced Configuration capability for highly trained users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "For highly trained users, Microsoft Viva Glint Advanced Configuration offers the ability to import external, historical response data",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Today's historical import requires three data files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "External imports of historical data require three data files, each with their own requirements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Cost and licensing: Licence headroom",
+      "type": "behaviour",
+      "claim": "The historical User File is imported to the People page before importing responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "To import historical data and generate reports, first add all historical employees to Viva Glint with an employee import.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Raw Score File is loaded through Advanced Configuration: External Import.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "Raw Score File: Select Choose File and browse to select your Raw Score File.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Respondent User File is loaded through Advanced Configuration: External Import.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "User File: Select Choose File and browse to select your Respondent User File.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Today's import uses raw respondent-level rather than aggregated data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "Raw, respondent-level data, NOT aggregated data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope: Surveys",
+      "type": "behaviour",
+      "claim": "Today's route supports importing into a Recurring survey.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "Data are imported to a Recurring or Ad Hoc survey.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope: Surveys",
+      "type": "behaviour",
+      "claim": "Today's route supports importing into an Ad Hoc survey.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "Data are imported to a Recurring or Ad Hoc survey.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Scope: Surveys",
+      "type": "behaviour",
+      "claim": "Today's external import is unavailable for Always-on surveys.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "External imports aren't available for Always-on or Lifecycle surveys.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Scope: Surveys",
+      "type": "behaviour",
+      "claim": "Today's external import is unavailable for Lifecycle surveys.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "External imports aren't available for Always-on or Lifecycle surveys.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Scope; controls[1].governs; Governance controls",
+      "type": "role",
+      "claim": "Today's import requires the Service Admin User Role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "If you don't have access, confirm that: You are in the Service Admin User Role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Scope; Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "Today's import requires Advanced Configuration access enabled for the importing user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "The Advanced Configuration feature is enabled for you as a user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Scope; controls[1].note; controls[2].note; Risk assessment",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether the new route retains the Service Admin and Advanced Configuration access requirements.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint self service historical imports 479755 default enable roles survey types exception date. Opened import-historical-response-data and understand-advanced-configuration; requirements describe the existing route, not the roadmap alternative.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented which existing import steps and separate files the new route retains.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint self service historical imports 479755 default enable roles survey types exception date. Read roadmap and import-historical-response-data; roadmap promises fewer files without naming them and Learn describes the existing three-file route.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope: Surveys; Open questions",
+      "type": "absence",
+      "claim": "Supported survey types for the new route are not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint self service historical imports 479755 default enable roles survey types exception date. Read roadmap and import-historical-response-data; survey restrictions are stated for Advanced Configuration, not the alternative.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether the new route has an exception-date step.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint self service historical imports 479755 default enable roles survey types exception date. Read import-historical-response-data and roadmap; exception-date instructions concern the Advanced Configuration route.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters: first sentence",
+      "type": "behaviour",
+      "claim": "The new route does not change who can see Viva Glint data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Viva Glint self service historical imports changes reporting data access permissions visibility. Read roadmap, import-historical-response-data and role-definitions; none states that the new route leaves data visibility unchanged.",
+      "severity": "major",
+      "fix": "Replace the first sentence with: 'The roadmap describes a simpler way to load past survey results; for most tenants, the main benefit is likely to be HR analytics convenience.'"
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Today's import loads respondent-level question scores.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "Respondent email address + question columns populated with numeric response values",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Today's import can include comments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "Your Raw Score File should be in a horizontal layout and contain an email address value to identify each user and columns of question and comment data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Today's import includes historical employee attributes from an external source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "This file includes all employees from a historical, external source formatted to align with your Viva Glint attribute setup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Imported historical results appear in Viva Glint dashboards and reports as trend data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "After your External Import processes successfully in Viva Glint, go to your Dashboard and Reports to confirm that scores and data display as expected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Survey exclusion lists do not apply to today's historical import.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "Exclusion lists and question targeting configured in your survey don't apply to a historical import.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Survey question targeting does not apply to today's historical import.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "Exclusion lists and question targeting configured in your survey don't apply to a historical import.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Viva Glint Service Administrators can access all data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/start/role-definitions",
+      "quote": "Viva Glint Service Administrator ... Can access all data",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Microsoft's best practice is to assign no more than five Viva Glint Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/start/role-definitions",
+      "quote": "Best practice is to assign no more than five Viva Glint Admins",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity; controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "A Viva Glint Admin enables Advanced Configuration access on an admin user's profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/understand-advanced-configuration",
+      "quote": "To access, a Viva Glint Admin must enable Advanced Configuration access on an admin user's profile in Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity; controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "Viva Glint Admins can update their own Advanced Configuration access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/understand-advanced-configuration",
+      "quote": "Viva Glint Admins can update their own access to Advanced Configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Selecting an exception date three or fewer days before the current date can send unwanted email invitations to employees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "Selecting a date three or fewer days before the current date can result in unwanted email invites sent to employees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Some Advanced Configuration changes may be irreversible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/understand-advanced-configuration",
+      "quote": "Changing certain settings in Advanced Configuration may be irreversible.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Today's procedure requires disabling Tenure Groups and Age Groups derived attributes before import if configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "Derived attributes (if set up), Tenure Groups and Age Groups, are disabled before you import historical data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The procedure reloads current employee data after a successful import to overwrite historical user information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "After your historical import is complete and results appear as expected, load your current employee data to Viva Glint to overwrite historical user information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft asks admins to coordinate with employee-data upload teams to pause uploads during historical imports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "Coordinate with other teams that regularly import employee data to Viva Glint so they can pause uploads while you perform a historical import.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft advises avoiding historical imports while Viva Glint surveys are live.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "Avoid external, historical imports while Viva Glint surveys are live.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The import is an option inside Viva Glint under its Viva Suite or Viva Glint subscription requirement, supporting licensing model included.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Individual user licence assignment is not required for using Viva Glint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "Individual user license assignment isn't required for using Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Licence headroom; Governance guidance: After rollout",
+      "type": "licensing",
+      "claim": "Active subscription licences should equal or exceed active users in the app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "The total number of active licenses in your subscriptions should be greater than or equal to the number of active users in the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: Licence headroom",
+      "type": "licensing",
+      "claim": "Exceeding the purchased subscription's active-user entitlement triggers an email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "If the number of active users in Viva Glint exceeds the subscription purchase, you receive an email",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: Licence headroom",
+      "type": "licensing",
+      "claim": "Exceeding the purchased entitlement provides a 45 day grace period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "have a 45 day grace period to take one of the following actions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "No licence specific to the historical import is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint historical import license pricing meter self service. Opened learn.microsoft.com/viva/glint/setup/glint-order-teams and import-historical-response-data; the licensing requirement is product-wide and no import-specific licence is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "No price specific to the historical import is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint historical import license pricing meter self service. Opened glint-order-teams and import-historical-response-data on Learn; neither publishes an import-specific price and search found no relevant pricing statement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to the historical import is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint historical import license pricing meter self service. Opened glint-order-teams and import-historical-response-data on Learn; neither documents an import meter and search found none.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[0].ui and api; Governance controls",
+      "type": "absence",
+      "claim": "No tenant-level or per-admin availability switch for the new self-service import is documented on the UI or automation surface.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint historical import self service enable disable feature access management permissions data access. Opened feature-access-management, import-historical-response-data and understand-advanced-configuration; no new-route switch is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].ui; Governance guidance: Before rollout; rendered controls table",
+      "type": "admin-path",
+      "claim": "Service Admin assignment is at Microsoft 365 admin center > Settings > Viva > Viva Glint > Assign Glint service admin > Add users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Go to Settings and select Viva. ... In the list of applications, select Viva Glint. ... Select Assign Glint service admin and choose Add users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "A Microsoft 365 Global Administrator or Viva Glint Tenant Administrator assigns and removes Service Admins in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Users can only be added/removed to this role by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator from the Microsoft 365 Admin Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API or PowerShell operation for assigning the Viva Glint Service Admin role.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint Service Admin assign role Microsoft Graph PowerShell API. Opened post-provisioning-next-steps and role-definitions; results describe generic Entra role assignment, not this app's Service Admin assignment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[2].ui; rendered controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Advanced Configuration access is reached through Viva Glint > Configuration > Employees > People > user > Service Admin: Advanced Configuration Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/understand-advanced-configuration",
+      "quote": "On the user's detail page, in Service Admin: Advanced Configuration Access, select the pencil symbol to edit. ... In the dialog, turn on Advanced Configuration access and select Save.",
+      "severity": "minor",
+      "fix": "Extend controls[2].ui.path to 'Configuration > Employees > People > user > Service Admin: Advanced Configuration Access > Advanced Configuration access'. The current path reaches the correct section but stops before the dialog's control; the existing note already explains the pencil icon."
+    },
+    {
+      "n": 59,
+      "where": "controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API or PowerShell operation for setting an individual user's Advanced Configuration access.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint Advanced Configuration access user API PowerShell Microsoft Graph. Opened understand-advanced-configuration; searched results cover VFAM and generic Graph operations, not this profile setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls: VFAM description",
+      "type": "behaviour",
+      "claim": "Viva Feature Access Management policies enable or disable supported Viva features for tenant users and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "You use policies to enable or disable specific features or types of data processing for users and groups in your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: VFAM feature table",
+      "type": "behaviour",
+      "claim": "The VFAM feature table lists Copilot in Viva Glint as its Glint feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "| Glint | Copilot in Viva Glint | No | Global admin | Viva Glint |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls: VFAM feature table",
+      "type": "absence",
+      "claim": "Historical import is not listed in the VFAM feature table.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint historical import self service enable disable feature access management permissions data access. Opened and read the complete feature table at learn.microsoft.com/viva/feature-access-management; its Glint entry is Copilot, not historical import.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft's People Science guidance asks readers to consider data age, response-scale compatibility and mapping to Viva Glint items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "When did you conduct your last survey? ... How does your previous response scale compare to Viva Glint's? ... Do your items map to Viva Glint items?",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft asks admins to validate hierarchies, question scores, respondent counts and trends in Dashboard and Reports after import.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "Reporting hierarchies display as expected. ... Question scores are accurate. ... Respondent counts are accurate. ... Questions that exist in historical data and Viva Glint data trend as expected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Tenure Groups and Age Groups should be restored after import if they were disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+      "quote": "If you disabled derived attributes to import historical users and attributes, add Tenure Groups and Age Groups to your attribute setup again on the Manage User Attributes page",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance guidance: After rollout; controls",
+      "type": "consistency",
+      "claim": "The checklist instructs readers to restore Tenure Groups and Age Groups, but the controls table has no derived-attributes row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "After rollout: 'add Tenure Groups and Age Groups back if they were disabled.' Controls cover only new-route availability, Service Admin assignment and Advanced Configuration access.",
+      "severity": "minor",
+      "fix": "Remove 'and add Tenure Groups and Age Groups back if they were disabled' from the After rollout checklist bullet. Keep the existing description of today's derived-attribute prerequisite in Risk assessment; do not add a control row as part of this correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T14:16:18.839Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=479755",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/import-historical-response-data",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/understand-advanced-configuration",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/start/role-definitions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/feature-access-management",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Who holds the Viva Glint Service Admin role, which today's historical import requires",
+        "docs": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Viva Glint",
+          "Assign Glint service admin",
+          "Add users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which Viva Glint admins can open Advanced Configuration, where today's External Import sits",
+        "docs": "https://learn.microsoft.com/viva/glint/setup/understand-advanced-configuration",
+        "reachable": true,
+        "segments": [
+          "Configuration",
+          "Employees",
+          "People",
+          "Service Admin: Advanced Configuration Access"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -104,15 +104,17 @@ changes:
     note: "Corrected after verification: default state set to user-opt-in per Learn, open question on a default removed, and two governance checklist steps that had no controls-table row removed."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 100 statements confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-23"
+  status: "verified-with-gaps"
+  date: "2026-11-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 100
+  claims: 95
+  confirmed: 95
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -218,4 +220,10 @@ Learn documents breaking permission inheritance on the Agent Assets library and 
 risk: Medium. By default anyone with Edit permission on a site can create a site skill and anyone with View can run it, and Learn documents no separate admin control to turn skills off; existing controls (permissions, Restricted Content Discovery) mostly cover it.
 cost: Low. Learn lists "Create and manage skills" among the capabilities included with the Microsoft 365 Copilot licence; skills used in scheduled AI automations fall under advanced work billed in Copilot Credits.
 impact: Medium. Site owners and members of sites that use skills notice it; it reaches users with a Microsoft 365 Copilot licence on sites where Copilot in SharePoint is available, not every user.
+-->
+
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The SharePoint admin center path is Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: In the SharePoint admin center, expand Sites and select Active sites. Select the site you want to configure. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the cited path. Add this qualification to the row note: 'Microsoft's readiness guidance uses the alternative label Restrict content discovery > On for the same Settings-tab control (https://learn.microsoft.com/sharepoint/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing).' | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

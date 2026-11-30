@@ -43,6 +43,12 @@ sources:
   - title: "Bulk deploy the Microsoft Teams client"
     url: "https://learn.microsoft.com/microsoftteams/teams-client-bulk-install"
     kind: "learn"
+  - title: "Update macOSCustomAppConfiguration"
+    url: "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta"
+    kind: "learn"
+  - title: "Apply features and settings on your devices using device profiles in Microsoft Intune"
+    url: "https://learn.microsoft.com/intune/device-configuration/overview#handle-custom-and-imported-device-profile-settings"
+    kind: "learn"
 videos: []
 related: ["microsoft-teams-activity-in-other-accounts-and-orgs-improvements","guest-access"]
 controls:
@@ -50,13 +56,13 @@ controls:
     scope: "other"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Devices > Manage devices > Configuration > Create > New policy > macOS > Templates > Preference file > Configuration settings > Property list file"
+      path: "Devices > Manage devices > Configuration > Create > New policy > macOS > Templates > Preference file > Create > Basics > Configuration settings > Property list file"
       docs: "https://learn.microsoft.com/mem/intune/configuration/preference-file-settings-macos"
     api:
-      kind: "other"
-      call: "macOS preference domain com.microsoft.teams, key RestrictTeamsSignInToAccountsFromTenantList (String: comma-separated Microsoft Entra tenant IDs)"
-      docs: "https://learn.microsoft.com/microsoftteams/sign-in-teams"
-    note: "Device policy via MDM; needs Policy and Profile Manager in Intune. Does not restrict switching to tenants where users are guests."
+      kind: "graph"
+      call: "PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId}"
+      docs: "https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta"
+    note: "Needs Policy and Profile Manager. Body sets bundleId and configurationXml (domain com.microsoft.teams, key RestrictTeamsSignInToAccountsFromTenantList). Intune beta API; needs an Intune licence. Guest switching not restricted."
   - governs: "Organisation-wide switch for the Dock and menu bar account switching controls"
     scope: "tenant"
     ui: null
@@ -71,19 +77,23 @@ changes:
     note: "New briefing: Dock and menu bar account switching in Teams for Mac, with the managed-Mac sign-in restriction as the related control."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 34 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected: the sign-in restriction's automation is now the Intune Graph beta update call for macOS preference files; removed the claim that the restriction decides which accounts the new controls show; expanded the Intune path and narrowed the impact rationale."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 34 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 34
-  confirmed: 31
-  unconfirmed: 3
+  confirmed: 34
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "a7c5f8ebed6c06f2ad2d404c66e9b46f"
+  attempts: 0
+  hash: "ad187bce48f20ae17e806626baf48bc6"
 ---
 
 ## What's changing
@@ -98,7 +108,7 @@ The roadmap item's status is Launched, with a target of April CY2026, in General
 
 This is a navigation change for people who use Teams with several work, school or guest identities on a Mac, such as consultants or staff in multitenant organisations. It makes moving between those organisations quicker, but on the roadmap's description it switches only among accounts and tenants the user is already signed into, so it does not by itself widen what a user can reach.
 
-If nobody acts, Mac users simply find the new controls. Where your organisation already limits which tenants' accounts can sign in to Teams on managed Macs, that restriction is what decides which accounts appear to switch between, not this feature.
+If nobody acts, Mac users simply find the new controls. The documented [desktop sign-in restriction](https://learn.microsoft.com/microsoftteams/sign-in-teams) limits sign-ins to accounts homed in allowed Microsoft Entra tenants; it does not restrict switching to tenants where users have been invited as guests.
 
 ## Risk assessment
 
@@ -151,7 +161,7 @@ If nobody acts, Mac users simply find the new controls. Where your organisation 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which Microsoft Entra tenants' accounts can sign in to Teams on a managed Mac</strong><br><small class="controls__note">Device policy via MDM; needs Policy and Profile Manager in Intune. Does not restrict switching to tenants where users are guests.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Manage devices › Configuration › Create › New policy › macOS › Templates › Preference file › Configuration settings › Property list file <a href="https://learn.microsoft.com/mem/intune/configuration/preference-file-settings-macos" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>macOS preference domain com.microsoft.teams, key RestrictTeamsSignInToAccountsFromTenantList (String: comma-separated Microsoft Entra tenant IDs)</code> <a href="https://learn.microsoft.com/microsoftteams/sign-in-teams" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which Microsoft Entra tenants' accounts can sign in to Teams on a managed Mac</strong><br><small class="controls__note">Needs Policy and Profile Manager. Body sets bundleId and configurationXml (domain com.microsoft.teams, key RestrictTeamsSignInToAccountsFromTenantList). Intune beta API; needs an Intune licence. Guest switching not restricted.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Manage devices › Configuration › Create › New policy › macOS › Templates › Preference file › Create › Basics › Configuration settings › Property list file <a href="https://learn.microsoft.com/mem/intune/configuration/preference-file-settings-macos" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId}</code> <a href="https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Organisation-wide switch for the Dock and menu bar account switching controls</strong><br><small>Tenant</small><br><small class="controls__note">No Teams admin center setting or Teams PowerShell parameter for these controls is documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -171,15 +181,5 @@ If nobody acts, Mac users simply find the new controls. Where your organisation 
 <!-- rationale
 risk: Low. The roadmap describes switching between accounts and tenants users are already signed into, so this is a new route to existing access rather than new access.
 cost: None. The Teams service description says all supported subscription plans are eligible for the Teams desktop clients, and no separate licence or meter is published for this feature.
-impact: Low. Only Mac users signed into more than one account or organisation in Teams will notice the new switching controls.
--->
-
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].api; Governance controls: table / command: The printed macOS preference domain and key constitute an API or automation call that sets the sign-in restriction. | Found: Searched: RestrictTeamsSignInToAccountsFromTenantList macOS com.microsoft.teams2 defaults write command; Intune Graph macOS custom preference file create macOSCustomAppConfiguration payload preference domain. Opened sign-in guidance and Graph macOSCustomAppConfiguration update; the printed text is n | Fix: Replace controls[0].api with kind 'graph', call 'PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId}', and docs 'https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta'. Append to its note: 'For an existing macOSCustomAppConfiguration preference-file profile, the request body sets bundleId and configurationXml; configurationXml contains the UTF8-encoded XML preference content for RestrictTeamsSignInToAccountsFromTenantList. This is an Intune beta API and requires an active Intune licence.' Keep the documented com.microsoft.teams domain and comma-separated tenant-ID string in the note rather than printing them as a call. Cite https://learn.microsoft.com/intune/device-configuration/overview#handle-custom-and-imported-device-profile-settings, which identifies macOS preference files as macOSCustomAppConfiguration.
-- [unsupported, blocker] Why it matters: second paragraph / applicability: The managed-Mac sign-in restriction determines which accounts appear in the new switching controls. | Found: Searched: Teams Mac Dock menu bar account switching disable admin policy; RestrictTeamsSignInToAccountsFromTenantList macOS com.microsoft.teams2 defaults write command. Opened Teams sign-in guidance and Mac overview; neither documents filtering the new controls or removing already signed-in accounts | Fix: Replace the second sentence of that paragraph with: 'The documented desktop sign-in restriction limits sign-ins to accounts homed in allowed Microsoft Entra tenants; it does not restrict switching to tenants where users have been invited as guests.' Cite https://learn.microsoft.com/microsoftteams/sign-in-teams. Do not claim that it determines what the Dock and menu bar display.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: table / admin-path: The printed Intune route reaches the macOS Preference file profile's Property list file control. | Found: Platform: Select macOS Profile type: Select Templates > Preference file. 4. Select Create. 5. In Basics, enter the following properties: 6. Select Next. 7. In Configuration settings, configure your settings: | Fix: Expand the route to 'Devices > Manage devices > Configuration > Create > New policy > macOS > Templates > Preference file > Create > Basics > Configuration settings > Property list file', following https://learn.microsoft.com/mem/intune/configuration/preference-file-settings-macos. The omitted Basics page only collects names and fields; it is not a missing policy-type choice. | Source: https://learn.microsoft.com/mem/intune/configuration/preference-file-settings-macos
-- [unsupported, minor] rationale: impact / behaviour: Only Mac users signed into more than one account or organisation will notice the new controls. | Found: Searched: "Teams" "Dock" "menu bar" account switching version; "Teams" "Dock" "account" "switching". Opened Mac overview and Activity in other accounts and orgs; neither states visibility of the Dock/menu bar controls for single-account users. The roadmap does not specify this. | Fix: Replace the impact rationale with: 'Low. The switching capability is aimed at Mac users working across accounts or organisations.' This preserves the judgement without asserting that other Mac users cannot notice the controls.
+impact: Low. The switching capability is aimed at Mac users working across accounts or organisations.
 -->

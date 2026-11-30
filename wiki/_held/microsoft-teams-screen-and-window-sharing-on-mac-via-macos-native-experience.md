@@ -65,19 +65,23 @@ changes:
     note: "New briefing: native macOS screen and window sharing in Teams on Mac, with the Screen sharing mode policy that still governs it."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 38 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected: removed the claim that Screen sharing mode is the only applicable policy, narrowed unsupported picker, sharing-initiation and cost statements, and qualified the macOS screen recording path to Ventura and Sonoma."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 36 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 34
-  unconfirmed: 3
+  claims: 36
+  confirmed: 35
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "82c3638070e524800fae5f2b0d50d4e5"
+  attempts: 2
+  hash: "8a851fb177de0cda83664b07fff0bcc9"
 ---
 
 ## What's changing
@@ -92,7 +96,7 @@ The roadmap item is marked Launched, with a target of December CY2025, for Gener
 
 For most tenants this is a change in how Mac users present, not in what they may present. Whether a user can share a screen or a window in a Teams meeting is still decided by the per-user **Screen sharing mode** meeting policy, which describes itself as controlling whether a user can share a desktop and window. If nobody acts, the roadmap's description is that the experience is available for Mac users to opt in to.
 
-The practical effect is on support. Mac users who switch to the macOS experience will see a different picker from colleagues on Windows, and help desk guidance and training screenshots written for the Teams picker may no longer match. Teams on Mac also needs the macOS screen recording permission to share, so Mac sharing guidance should cover granting it.
+The practical effect is on support. Check whether help desk guidance and training screenshots need updating for Mac users who opt in. Teams on Mac also needs the macOS screen recording permission to share, so Mac sharing guidance should cover granting it.
 
 ## Risk assessment
 
@@ -103,11 +107,11 @@ The practical effect is on support. Mac users who switch to the macOS experience
 - No change described: the roadmap item mentions no new sign-in, identity or permission. Teams on Mac already needs the macOS screen recording permission to share, which the user grants on the device.
 
 **Autonomy & actions**
-- No change: sharing still starts only when a user chooses to share.
+- The roadmap describes this as a user-opt-in experience and describes no autonomous action.
 
 **Change & support**
-- Mac users who opt in see the macOS sharing interface instead of the Teams one, so internal how-to guides and help desk scripts for Mac may need a second version.
-- Microsoft Learn documents no setting that turns the macOS experience on or off for users at the time of writing (November 2026); only the general Screen sharing mode policy applies.
+- Check whether internal how-to guides and help desk scripts for Mac users need updating.
+- Microsoft Learn documents no setting that turns the macOS experience on or off for users at the time of writing (November 2026); the general Screen sharing mode policy applies.
 
 ## Cost and licensing
 
@@ -121,7 +125,7 @@ That page publishes no meter for screen sharing. The indirect cost is support an
 - **Platforms:** Mac only, per the roadmap item.
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, as the roadmap record lists them.
 - **Rollout:** General Availability and Targeted Release; status Launched, target December CY2025.
-- **Prerequisites:** Teams on Mac needs permission to record the screen. [Teams for Mac - Overview and prerequisites](https://learn.microsoft.com/microsoftteams/teams-client-mac-install-prerequisites) says users can grant it through the in-app flow the first time they share, which requires restarting Teams, or in macOS under Privacy & Security > Screen Recording.
+- **Prerequisites:** Teams on Mac needs permission to record the screen. [Teams for Mac - Overview and prerequisites](https://learn.microsoft.com/microsoftteams/teams-client-mac-install-prerequisites) says users can grant it through the in-app flow the first time they share, which requires restarting Teams, or, on macOS Ventura and Sonoma, in system settings under Privacy & Security > Screen Recording > Microsoft Teams.
 - **Policy:** sharing stays subject to the user's Screen sharing mode meeting policy.
 
 ## Governance guidance
@@ -161,17 +165,12 @@ Screen sharing mode is a per-user meeting policy setting. Its values are **Entir
 
 <!-- rationale
 risk: Low. It changes how Mac users pick what to share, not what Teams lets them share: the per-user Screen sharing mode meeting policy still decides whether they can share a desktop or window.
-cost: Low. The Teams service description lists desktop screen sharing in every Teams plan; the only cost is support and communication time for Mac users who opt in.
+cost: Low. The known indirect cost is support and communication time for Mac users who opt in. Microsoft has not published licensing specific to the macOS sharing experience.
 impact: Low. Only Mac users notice, and only those who choose to use the new experience, according to the roadmap item.
 -->
 
 <!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Sharing still starts only when a user chooses to share. | Found: Searched: Teams Mac native macOS screen window sharing experience opt in picker admin policy PowerShell ScreenCaptureKit SingleApplication; "Share content in Microsoft Teams meetings" "Mac" "macOS". Read roadmap and Mac prerequisites; opt-in does not specify every sharing-initiation behavior. | Fix: Replace the bullet with 'The roadmap describes this as a user-opt-in experience and describes no autonomous action.' The record supports that narrower statement, not an exhaustive claim about how every share starts.
-- [unsupported, major] Why it matters; Risk assessment: Change & support / behaviour: Opted-in Mac users see a different picker from Windows colleagues and the macOS interface replaces the Teams picker. | Found: Searched: "Teams" "macOS" "native" "sharing"; Teams Mac "native" "screen sharing" "opt". Read roadmap and Mac prerequisites; neither describes the Teams-versus-Windows picker comparison or replacement. An optional Support-page fetch was denied; Learn search supplied no such passage. | Fix: Replace the picker-comparison sentence in Why it matters with 'Check whether help desk guidance and training screenshots need updating for Mac users who opt in.' Replace the first Change & support bullet with 'Check whether internal how-to guides and help desk scripts for Mac users need updating.' Keep the roadmap-supported statement that users can choose the native macOS experience.
-- [contradicted, blocker] Risk assessment: Change & support / applicability: Only the general Screen sharing mode policy applies. | Found: Who can present lets organizers choose who can be presenters in a meeting or event. ... The Who can present policy setting affects all meetings and events, including Meet Now meetings. | Fix: Replace 'only the general Screen sharing mode policy applies' with 'the general Screen sharing mode policy applies'. Do not claim that it is the sole applicable meeting control; Microsoft also documents Who can present at https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control. | Source: https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control
-- [unsupported, blocker] rationale: cost / cost: The only cost is support and communication time for Mac users who opt in. | Found: Searched: Teams native macOS sharing experience licensing price meter screen recording permissions. Opened Teams service description and Mac prerequisites; the availability table supports inclusion but neither page states that support and communication are the only costs. | Fix: Replace the cost rationale with 'Low. The known indirect cost is support and communication time for Mac users who opt in. Microsoft has not published licensing specific to the macOS sharing experience.' Keep the supported included licensing model and the service-description plan availability statement.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Prerequisites / admin-path: The macOS screen-recording permission is under Privacy & Security > Screen Recording. | Found: Screen sharing for macOS Ventura and Sonoma ... Go to Privacy & Security > Screen Recording. ... Switch the toggle for Microsoft Teams to Allow recording of the content of your screen. | Fix: Qualify the system-settings clause as 'or, on macOS Ventura and Sonoma, in system settings under Privacy & Security > Screen Recording > Microsoft Teams', matching https://learn.microsoft.com/microsoftteams/teams-client-mac-install-prerequisites rather than presenting those version-specific labels as universal. | Source: https://learn.microsoft.com/microsoftteams/teams-client-mac-install-prerequisites
+- [contradicted, blocker] What's changing; Open questions: first bullet / absence: Microsoft has not documented where users opt in to the native macOS sharing experience. | Found: To turn on the native macOS sharing experience: 1. Select Settings and more > Settings in Teams. 2. In General > Screen sharing, select Use macOS content sharing. | Fix: Remove 'where the opt-in is offered to users' from the undocumented-details sentence. Replace the first Open questions bullet with: 'Microsoft documents user opt-in in Teams under Settings and more > Settings > General > Screen sharing > Use macOS content sharing.' Cite https://support.microsoft.com/en-us/office/share-content-in-microsoft-teams-meetings-fcc2bf59-aecd-4481-8f99-ce55dd836ce8 and add it to sources. | Source: https://support.microsoft.com/en-us/office/share-content-in-microsoft-teams-meetings-fcc2bf59-aecd-4481-8f99-ce55dd836ce8
 -->

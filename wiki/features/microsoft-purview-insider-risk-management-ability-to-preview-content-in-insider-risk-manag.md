@@ -83,19 +83,23 @@ changes:
     note: "Corrected held statements: removed claims that alert access defines who can preview content and that preview widens the audience; narrowed Scope and rationales; added Purview service description licensing; removed two checklist items without control rows."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 71 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-30"
+    note: "Corrected Scope: Content preview is described as covering supported activities, including the listed SharePoint, OneDrive for Business and Exchange activities, rather than those activities only."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 70
-  unconfirmed: 1
+  claims: 66
+  confirmed: 66
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "54406d5802e1ea178e2f5a8f831994a7"
+  attempts: 0
+  hash: "327e1ed3300f90356b2815b4ba887d0d"
 ---
 
 ## What's changing
@@ -141,7 +145,7 @@ Learn also says some Insider Risk Management indicators are only available with 
 
 **Who:** Learn describes Content preview for investigators; its role-group permission mapping is not yet documented.
 
-**Where:** the Activity explorer tab of an alert in the Microsoft Purview portal, in both the Standard and Triage Agent dashboard views, for the supported SharePoint, OneDrive for Business and Exchange activities only.
+**Where:** the Activity explorer tab of an alert in the Microsoft Purview portal, in both the Standard and Triage Agent dashboard views, for supported activities, including the SharePoint, OneDrive for Business and Exchange activities listed above.
 
 **Clouds and platform:** the roadmap record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, on the web.
 
@@ -189,8 +193,8 @@ cost: Low. The only cost the sources show is admin and analyst time, plus the In
 impact: Low. The documented preview is an investigator-facing capability inside Insider Risk Management alerts.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Scope: Where / availability: Content preview is available for the supported SharePoint, OneDrive for Business and Exchange activities only. | Found: Searched: "Content preview" "Insider Risk Management" supported activities only; opened insider-risk-management-activities. Learn says supported activities involve accessing or transmitting content, "including" the listed services; it does not state an exhaustive "only" restriction. | Fix: In Scope, replace "for the supported SharePoint, OneDrive for Business and Exchange activities only" with "for supported activities, including the SharePoint, OneDrive for Business and Exchange activities listed above". Learn's supported-activities list at https://learn.microsoft.com/purview/insider-risk-management-activities is introduced with "including", not an exclusive restriction.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Scope: Where / availability: The Activity explorer tab is available for alerts in both the Standard and Triage Agent dashboard views. | Found: The **Activity explorer** tab is available for alerts in both dashboard views. / The ability to toggle between the Triage Agent and classic alert dashboards is no longer available. Both alert types appear in a single unified view. | Fix: After the sentence about both dashboard views, add: "The same Learn page also describes a unified alert experience that combines the classic and agent-triaged alerts and removes the dashboard toggle." In Scope, remove "in both the Standard and Triage Agent dashboard views,". Source: https://learn.microsoft.com/purview/insider-risk-management-activities#alerts-preview. | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
 -->

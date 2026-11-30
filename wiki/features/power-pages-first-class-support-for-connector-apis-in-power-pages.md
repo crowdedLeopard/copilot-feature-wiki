@@ -101,15 +101,17 @@ changes:
     note: "Corrected the admin path for connector endpoint filtering: it now starts at Security > Data and privacy > Data policy and includes the Edit policy step."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 47
+  confirmed: 47
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -200,10 +202,10 @@ cost: Low. The only cost the sources show is planning and administration time; l
 impact: Medium. It affects teams that build external sites on enterprise data, and the visitors who use them.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes / licensing: The licensing model is unknown because licensing specific to native connector APIs is not published. | Found: Power Pages (formerly Power Apps portals) licensing is capacity based and offers two types of capacities based on user type: Authenticated users per website/month and Anonymous users per website/month. | Fix: Set licensing.model to included for a new option inside the licensed product. Replace licensing.notes with 'Power Pages website licensing is capacity based: Authenticated users per website/month and Anonymous users per website/month. Additional licensing specific to native connector APIs is not yet published as of November 2026.' Keep the cited Power Platform licensing FAQ. | Source: https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-pages
-- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: Security > Data and privacy > Data policy > New Policy is the Power Platform admin center route into connector-policy configuration. | Found: On the navigation pane, select Security, and then on the Security pane, select Data and privacy. ... On the Data protection and privacy page, select Data policy. ... select New Policy to create a new policy to configure. | Fix: Extend controls[0].ui.path and the rendered first row to 'Security > Data and privacy > Data policy > New Policy > Prebuilt connectors', reaching the page with connector controls rather than stopping at the wizard entry. Add https://learn.microsoft.com/power-platform/admin/prevent-data-loss to sources and use it for this side's docs. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
-- [supported, minor] controls[0].api; Governance controls: first row / command: New-DlpPolicy -NewPolicy $NewPolicy can create a data policy with connector classifications. | Found: $newPolicy = CreatePolicyObject -EnvironmentType "AllEnvironments" -PolicyDisplayName $PolicyDisplayName $response = New-DlpPolicy -NewPolicy $newPolicy ... connectorGroups = CreateConnectorGroups | Fix: Keep the call and reference URL. Add https://learn.microsoft.com/power-platform/admin/data-loss-prevention-sdk to sources: its Microsoft sample creates policies that classify connectors into Business, Non-business and Blocked groups, and the linked sample supplies connectorGroups in the NewPolicy object. | Source: https://github.com/microsoft/PowerApps-Samples/blob/master/powershell/admin-center/Microsoft.PowerApps.Administration.PowerShell.Samples.psm1
+- [supported, minor] front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost / licensing: The licensing model is unknown because requirements specific to native connector APIs are unpublished. | Found: Power Pages (formerly Power Apps portals) licensing is capacity based and offers two types of capacities based on user type: Authenticated users per website/month and Anonymous users per website/month. | Fix: Set licensing.model to included for a new option inside the licensed product. Set licensing.notes to 'Power Pages website licensing is capacity based: Authenticated users per website/month and Anonymous users per website/month. Additional licensing specific to native connector APIs is not yet published as of November 2026.' Qualify the opening 'Not yet published' in Cost and licensing and the cost rationale as referring to additional native connector API licensing, retaining the cited licensing FAQ. | Source: https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-pages
+- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: Security > Data and privacy > Data policy > New Policy is the route into connector-policy configuration. | Found: select Security ... select Data and privacy. ... select Data policy. ... select New Policy to create a new policy to configure. ... In the Prebuilt connectors section | Fix: Extend controls[0].ui.path and its rendered row to 'Security > Data and privacy > Data policy > New Policy > Prebuilt connectors'. Add https://learn.microsoft.com/power-platform/admin/prevent-data-loss to sources and use it for this side's docs; its walkthrough documents the connector classification page. The current route is correct but stops at the wizard entry. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
+- [supported, minor] controls[0].api; Governance controls: first row / command: New-DlpPolicy -NewPolicy $NewPolicy can create a data policy containing connector classifications. | Found: $newPolicy = CreatePolicyObject -EnvironmentType "AllEnvironments" -PolicyDisplayName $AllEnvironmentsPolicyDisplayName ... $response = New-DlpPolicy -NewPolicy $newPolicy ... connectorGroups = CreateConnectorGroups | Fix: Keep the call and its existing reference URL, which documents -NewPolicy. Add https://learn.microsoft.com/power-platform/admin/data-loss-prevention-sdk to sources: its linked Microsoft sample populates connectorGroups in the NewPolicy object before calling New-DlpPolicy. | Source: https://github.com/microsoft/PowerApps-Samples/blob/master/powershell/admin-center/Microsoft.PowerApps.Administration.PowerShell.Samples.psm1
 -->
