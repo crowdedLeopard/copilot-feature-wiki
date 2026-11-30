@@ -14,11 +14,11 @@ previewDate: "September CY2026"
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "admin-opt-in"
+defaultState: "unknown"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Not yet published: the preview documentation requires Managed Environments but gives no feature-specific licence or charge. Managed Environments need a qualifying standalone licence or pay-as-you-go meter."
+  model: "included"
+  notes: "For the standard harness, creating and managing agents requires a Copilot Studio User License and a Copilot Studio tenant license. Maker guidelines also requires Managed Environments with qualifying standalone licences or meters. No feature-specific licence or price is published."
 audiences: ["power-platform-admin","maker","change-adoption","service-owner"]
 tags: ["power-platform","copilot-studio","maker-guidelines","managed-environments","environment-groups","governance","adoption"]
 sources:
@@ -40,6 +40,9 @@ sources:
   - title: "Custom guidance message for blocked items in the agent status pane (Power Platform admin center)"
     url: "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status#custom-guidance-message-preview"
     kind: "learn"
+  - title: "Assign licenses and manage access to Copilot Studio"
+    url: "https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing"
+    kind: "learn"
 videos: []
 related: []
 controls:
@@ -47,7 +50,7 @@ controls:
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Copilot > Settings > Maker guidelines > Environments > environment > Edit setting"
+      path: "Copilot > Settings > Maker guidelines > Environments > environment > Edit setting > Where to show the message > Maker selects Review"
       docs: "https://learn.microsoft.com/power-platform/admin/maker-guidelines"
     api: null
     note: "Preview."
@@ -55,21 +58,21 @@ controls:
     scope: "environment-group"
     ui:
       surface: "Power Platform admin center"
-      path: "Manage > Environment groups > group > Rules > Add rules > Maker guidelines > Save > Publish rules"
+      path: "Manage > Environment groups > group > Rules > Add rules > Maker guidelines > Where to show the message > Maker selects Review"
       docs: "https://learn.microsoft.com/power-platform/admin/maker-guidelines"
     api: null
-    note: "Preview. Add rules is needed only if Maker guidelines is not already listed."
+    note: "Preview. Add rules is needed only if Maker guidelines is not already listed. Select Save and then Publish rules to apply the rule."
   - governs: "Custom guidance message for blocked items in the agent status pane"
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Copilot > Settings > Copilot Studio > Maker guidance"
+      path: "Copilot > Settings > Copilot Studio > Maker guidance > environment or environment group > Edit setting > Agent status > Display guidance messaging in popovers for blocked items"
       docs: "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status#custom-guidance-message-preview"
     api: null
     note: "Preview."
 confidence: "high"
 created: "2026-11-13"
-updated: "2026-11-16"
+updated: "2026-11-30"
 roadmapModified: "2026-09-25T22:37:50"
 changes:
   - date: "2026-11-13"
@@ -90,28 +93,32 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 58 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-11-30"
+    note: "Corrected after verification: default state now Not stated; licensing set to included with the Copilot Studio licence requirements; admin paths extended to the display controls; custom guidance scoped to the standard harness."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
+  claims: 57
   confirmed: 57
-  unconfirmed: 1
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "afece02d48afe6348e61666f5648cf1d"
+  attempts: 0
+  hash: "ab465f7ea3ca89b001cc7f0cd9f4acbf"
 ---
 
 ## What's changing
 
 **Maker guidelines** is a Power Platform admin center setting that lets administrators place a message in front of Copilot Studio makers while they build. The message appears in the **Review** pane of Copilot Studio, next to the agent's blockers and warnings, under the heading "A message from your admin". It stays visible when the agent has no issues, so it is a standing notice rather than an error explanation.
 
-Administrators configure it per managed environment or per environment group. Microsoft Learn documents Maker guidelines as prerelease (preview) content, so the details below are current preview behaviour and may change. The message is plain text up to 400 characters, with an optional HTTPS button link, a button label of up to 50 characters and a contact email. Environment-group rules override environment-level messages.
+Administrators configure it per managed environment or per environment group. Microsoft Learn documents Maker guidelines as prerelease (preview) content, so the details below are current preview behaviour and may change. Microsoft has not stated the default on arrival for Maker guidelines. The message is plain text up to 400 characters, with an optional HTTPS button link, a button label of up to 50 characters and a contact email. Environment-group rules override environment-level messages.
 
-A related preview, **custom guidance message**, replaces the generic "Contact your admin" prompt that appears when a maker hits a blocked connector or channel. Its Learn page places it under **Maker guidance** with different field labels and an option to show the message from Agent status, so the two documented experiences may be one panel or two; confirm in the admin center.
+For agents and agent flows powered by the standard harness, a related preview, custom guidance message, replaces the generic "Contact your admin" prompt that appears when a maker hits a blocked connector or channel. Its Learn page places it under **Maker guidance** with different field labels and an option to show the message from Agent status, so the two documented experiences may be one panel or two; confirm in the admin center.
 
 The roadmap item (status: In development) lists a preview target of September CY2026 and a General Availability target of November CY2026.
 
@@ -138,7 +145,7 @@ It is a low-risk, low-cost change whose value depends entirely on the quality of
 
 ## Cost and licensing
 
-- Feature-specific licensing and pricing for maker guidelines are not yet published. The preview page lists Managed Environments as its prerequisite and names no other licence or charge.
+- For the standard harness, creating and managing agents with Copilot Studio requires a Copilot Studio User License for each user and a Copilot Studio tenant license ([Assign licenses and manage access to Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing)). No feature-specific licence or price is published for maker guidelines. The preview page lists Managed Environments as its prerequisite and names no other licence or charge.
 - Requires **Managed Environments**. Per Microsoft's licensing page, managed environments are included as an entitlement in licences such as Power Apps Premium, Power Automate Premium, Microsoft Copilot Studio, Power Pages, Dynamics 365 Premium, Enterprise, Team Members and Dynamics 365 Customer Insights, and pay-as-you-go meters for Power Apps per app, Power Pages and Copilot Studio also qualify. When you activate managed environments, all active usage requires one of these standalone licences or meters. The page refers to the Microsoft Power Platform Licensing Guide for the current list.
 - Indirect: time to write and maintain the guidance and to answer the contact mailbox.
 
@@ -169,9 +176,9 @@ It is a low-risk, low-cost change whose value depends entirely on the quality of
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Maker guidelines message, link and contact</strong><br><small>Environment</small><br><small class="controls__note">Preview.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Copilot › Settings › Maker guidelines › Environments › environment › Edit setting <a href="https://learn.microsoft.com/power-platform/admin/maker-guidelines" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Maker guidelines as an environment group rule</strong><br><small>Environment group</small><br><small class="controls__note">Preview. Add rules is needed only if Maker guidelines is not already listed.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environment groups › group › Rules › Add rules › Maker guidelines › Save › Publish rules <a href="https://learn.microsoft.com/power-platform/admin/maker-guidelines" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Custom guidance message for blocked items in the agent status pane</strong><br><small>Environment</small><br><small class="controls__note">Preview.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Copilot › Settings › Copilot Studio › Maker guidance <a href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status#custom-guidance-message-preview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Maker guidelines message, link and contact</strong><br><small>Environment</small><br><small class="controls__note">Preview.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Copilot › Settings › Maker guidelines › Environments › environment › Edit setting › Where to show the message › Maker selects Review <a href="https://learn.microsoft.com/power-platform/admin/maker-guidelines" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Maker guidelines as an environment group rule</strong><br><small>Environment group</small><br><small class="controls__note">Preview. Add rules is needed only if Maker guidelines is not already listed. Select Save and then Publish rules to apply the rule.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environment groups › group › Rules › Add rules › Maker guidelines › Where to show the message › Maker selects Review <a href="https://learn.microsoft.com/power-platform/admin/maker-guidelines" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Custom guidance message for blocked items in the agent status pane</strong><br><small>Environment</small><br><small class="controls__note">Preview.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Copilot › Settings › Copilot Studio › Maker guidance › environment or environment group › Edit setting › Agent status › Display guidance messaging in popovers for blocked items <a href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status#custom-guidance-message-preview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -183,19 +190,15 @@ As of November 2026, Microsoft documents portal configuration but no automation 
 - Whether the same guidance surface will extend to Power Apps and Power Automate makers.
 
 <!-- rationale
-risk: Low. The documented function is to display organisational guidance and links to help in the Review pane.
-cost: Low. The known cost is admin time to write and maintain the message. Feature-specific licensing is not yet published; the feature needs Managed Environments, which have their own licensing.
+risk: Low. With the default not stated, this assessment assumes today's behaviour continues; the documented function is to display organisational guidance and links to help.
+cost: Low. The known cost is admin time to write and maintain the message. No feature-specific licence or price is published; product-level licensing requirements are documented; the feature needs Managed Environments, which have their own licensing.
 impact: Low. The audience is Copilot Studio makers in managed environments where an admin has configured the message.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState / default: Maker guidelines has an admin-opt-in default state. | Found: Searched: "maker guidelines" "default"; "maker guidelines" default enabled licensing pricing government GCC. Opened maker-guidelines, authoring-agent-status and environment-groups. Configuration steps are given, but no default on arrival is stated for Maker guidelines. | Fix: Set defaultState to 'unknown'. Add to What's changing: 'Microsoft has not stated the default on arrival for Maker guidelines.' Replace the risk rationale with: 'Low. With the default not stated, this assessment assumes today's behaviour continues; the documented function is to display organisational guidance and links to help.' The related custom-guidance page's default Contact your admin prompt does not establish the distinct Maker guidelines setting's initial state.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Governance guidance: At rollout; controls[2].note / behaviour: The related custom guidance message preview replaces Contact your admin for blocked connectors or channels. | Found: This article describes features used in agents or agent flows powered by the standard harness. As an admin, you can set an environment-level guidance message for users when they encounter a blocked or disabled capability. | Fix: Replace the first custom-guidance sentence with: 'For agents and agent flows powered by the standard harness, a related preview, custom guidance message, replaces the generic "Contact your admin" prompt that appears when a maker hits a blocked connector or channel.' | Source: https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status
-- [supported, minor] controls[0].ui; Governance controls: row 1 / admin-path: Environment-level configuration is reached at Copilot > Settings > Maker guidelines > Environments > environment > Edit setting. | Found: Select Copilot > Settings, and then select Maker guidelines. Select the Environments tab, select the environment, and then select Edit setting. | Fix: Extend controls[0].ui.path and the matching table path to 'Copilot > Settings > Maker guidelines > Environments > environment > Edit setting > Where to show the message > Maker selects Review'. The printed route reaches the correct configuration panel but stops before its display control. | Source: https://learn.microsoft.com/power-platform/admin/maker-guidelines
-- [supported, minor] controls[1].ui; Governance controls: row 2 / admin-path: Group-rule configuration is at Manage > Environment groups > group > Rules > Add rules > Maker guidelines > Save > Publish rules. | Found: Open Maker guidelines. Under Where to show the message, select Maker selects Review. On the environment group's Rules tab, select Save, and then select Publish rules. | Fix: Set controls[1].ui.path and the matching table path to 'Manage > Environment groups > group > Rules > Add rules > Maker guidelines > Where to show the message > Maker selects Review'. Retain the conditional Add rules note and add: 'Select Save and then Publish rules to apply the rule.' | Source: https://learn.microsoft.com/power-platform/admin/maker-guidelines
-- [supported, minor] controls[2].ui; Governance controls: row 3 / admin-path: Custom guidance is reached in Power Platform admin center at Copilot > Settings > Copilot Studio > Maker guidance. | Found: On the sidebar, select Copilot, and then select Settings. From the Settings menu, under the Copilot Studio section, select Maker guidance. The Maker guidance panel opens. | Fix: Extend controls[2].ui.path and the matching table path to 'Copilot > Settings > Copilot Studio > Maker guidance > environment or environment group > Edit setting > Agent status > Display guidance messaging in popovers for blocked items'. The existing route stops on the right panel. | Source: https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status#custom-guidance-message-preview
-- [supported, minor] front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost / licensing: The licensing model is unknown because feature-specific licensing has not been published. | Found: To create and manage agents with Copilot Studio, you need: - A license for each user, also known as a per user license - A license for your organization, also known as a tenant license | Fix: Set licensing.model to 'included'. Replace licensing.notes with: 'For the standard harness, creating and managing agents requires a Copilot Studio User License and a Copilot Studio tenant license. Maker guidelines also requires Managed Environments with qualifying standalone licences or meters. No feature-specific licence or price is published.' Cite https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing. In the cost rationale replace 'Feature-specific licensing is not yet published' with 'No feature-specific licence or price is published; product-level licensing requirements are documented'. | Source: https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Creating and managing agents under the standard harness requires a Copilot Studio User License for each user. | Found: To create and manage agents with Copilot Studio, you need: - A license for each user, also known as a per user license (or Copilot Studio User License | Fix: Qualify the licensing sentence and front-matter notes as 'For the per-user and tenant licensing route, creating and managing standard-harness agents requires a Copilot Studio User License for each user and a Copilot Studio tenant license.' Cite https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing and add: 'Microsoft's standard-harness licensing overview also lists alternative access configurations, including the Copilot Studio authors role for applicable pay-as-you-go scenarios and a trial license.' That overview says 'To use Copilot Studio, you need one of the following configurations', unlike the unconditional requirement on the cited page. | Source: https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Creating and managing standard-harness agents requires a Copilot Studio tenant license. | Found: A license for your organization, also known as a tenant license (or Copilot Studio as referred to on the Microsoft 365 admin center). | Fix: Apply the same per-user-and-tenant-route qualification as for the user-license sentence, once in each repeated passage. Cite https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing, which also states that pay-as-you-go gets organizations started 'without any license commitment or upfront purchasing'; do not present the tenant-license route as the sole documented route. | Source: https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing
+- [supported, minor] controls[1].note; Governance controls: second row / admin-path: Select Save and then Publish rules on the group's Rules tab to apply the rule. | Found: On the environment group's Rules tab, select Save, and then select Publish rules. | Fix: Keep the feature-specific instructions, but append to this note: 'The environment group rules gallery documentation instead calls the enforcement action Apply.' Add https://learn.microsoft.com/power-platform/admin/environment-group-rules-gallery to sources; that page says 'Once configured, enforce rules across all environments in the group by selecting Apply.' | Source: https://learn.microsoft.com/power-platform/admin/maker-guidelines
 -->

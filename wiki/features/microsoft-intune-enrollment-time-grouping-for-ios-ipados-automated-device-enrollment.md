@@ -31,6 +31,9 @@ sources:
   - title: "Set up automated device enrollment for iOS/iPadOS"
     url: "https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios"
     kind: "learn"
+  - title: "Overview of automated device enrollment for Apple devices"
+    url: "https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple"
+    kind: "learn"
   - title: "What's new in Microsoft Intune"
     url: "https://learn.microsoft.com/intune/whats-new/"
     kind: "learn"
@@ -104,7 +107,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/deviceManagement/roleAssignments"
       docs: "https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0"
-    note: "The request body sets resourceScopes. Role: Intune Role Administrator or a custom role with Roles permissions."
+    note: "The request body sets resourceScopes. Role: Intune Role Administrator, or a custom role with Roles > Assign, Create, Delete, Read and Update, and Organization > Read."
   - governs: "Intune Provisioning Client as owner of the enrollment time group"
     scope: "group"
     ui:
@@ -115,7 +118,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/groups/{id}/owners/$ref"
       docs: "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0"
-    note: "Service principal AppId f1346770-5b25-470b-88bd-d5744ab7952c. Needs Group Administrator, the owners/update permission, or existing ownership."
+    note: "Service principal AppId f1346770-5b25-470b-88bd-d5744ab7952c. Needs Group Administrator, the owners/update permission, or existing ownership. The request body sets @odata.id to the servicePrincipal object to add as owner."
   - governs: "Report of devices that failed to join the enrollment time group"
     scope: "tenant"
     ui:
@@ -136,19 +139,23 @@ changes:
     note: "New briefing: covers the Device group setting, its Graph actions, RBAC prerequisites and failure report; Learn reports general availability in June 2026 while the roadmap still says In development."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected the role needed to manage scope-group role assignments (Organization > Read is also required), noted the add-owner request body, cited the ADE overview and dropped an unsupported checklist step."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 70
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "ab6904b236c426021da866008258ad23"
+  contradicted: 0
+  attempts: 0
+  hash: "032dba6fa51b0211a487f178f764adc9"
 ---
 
 ## What's changing
@@ -206,7 +213,6 @@ The trade-off is a new dependency on one static group per policy. Whatever is as
 - Create a static Microsoft Entra security group (membership type Assigned) for each iOS/iPadOS enrollment policy that will use the feature, and add the Intune Provisioning Client as owner; a Group Administrator or an existing owner does this.
 - Add the *Enrollment time device membership assignment* permission under **Enrollment programs** to the custom Intune role your enrollment administrators hold.
 - Add each enrollment time group to the **Scope (Groups)** of those administrators' role assignment so the group appears on the **Device group** tab.
-- List the apps and policies already assigned to each group, since they will reach devices during setup.
 
 ### At rollout
 - Create the new iOS/iPadOS policy under **Enrollment program tokens > Enrollment policies** and select the group on the **Device group** tab.
@@ -227,8 +233,8 @@ The trade-off is a new dependency on one static group per policy. Whatever is as
 <tr><td data-label="Control"><strong>Static Entra security group that devices join during iOS/iPadOS ADE enrollment</strong><br><small class="controls__note">Per enrollment policy. The request body sets enrollmentTimeDeviceMembershipTargets. Graph permission DeviceManagementConfiguration.ReadWrite.All; beta API.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Device onboarding › Enrollment › Apple mobile › Enrollment program tokens › token › Enrollment policies › Create policy › iOS/iPadOS › Basics › Device group <a href="https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/setEnrollmentTimeDeviceMembershipTarget</code> <a href="https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-setenrollmenttimedevicemembershiptarget?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Removing the enrollment time group from an existing enrollment policy</strong><br><small class="controls__note">Known issue: the Remove option isn't available when editing a policy. Other workaround: delete the policy and create a new one.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/clearEnrollmentTimeDeviceMembershipTarget</code> <a href="https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-clearenrollmenttimedevicemembershiptarget?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which custom Intune roles may set enrollment time grouping</strong><br><small>Tenant</small><br><small class="controls__note">Permission: Enrollment programs &gt; Enrollment time device membership assignment. The request body sets rolePermissions.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › All roles › Create › Basics › Permissions <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceManagement/roleDefinitions</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which groups an administrator can select for enrollment time grouping (scope groups)</strong><br><small>Group</small><br><small class="controls__note">The request body sets resourceScopes. Role: Intune Role Administrator or a custom role with Roles permissions.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › All roles › role › Assignments › + Assign › Basics › Admin Groups › Add groups › group › Scope (Groups) <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceManagement/roleAssignments</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Intune Provisioning Client as owner of the enrollment time group</strong><br><small>Group</small><br><small class="controls__note">Service principal AppId f1346770-5b25-470b-88bd-d5744ab7952c. Needs Group Administrator, the owners/update permission, or existing ownership.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Groups › All groups › New group › Owners <a href="https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/groups/{id}/owners/$ref</code> <a href="https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which groups an administrator can select for enrollment time grouping (scope groups)</strong><br><small>Group</small><br><small class="controls__note">The request body sets resourceScopes. Role: Intune Role Administrator, or a custom role with Roles &gt; Assign, Create, Delete, Read and Update, and Organization &gt; Read.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › All roles › role › Assignments › + Assign › Basics › Admin Groups › Add groups › group › Scope (Groups) <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceManagement/roleAssignments</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Intune Provisioning Client as owner of the enrollment time group</strong><br><small>Group</small><br><small class="controls__note">Service principal AppId f1346770-5b25-470b-88bd-d5744ab7952c. Needs Group Administrator, the owners/update permission, or existing ownership. The request body sets @odata.id to the servicePrincipal object to add as owner.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Groups › All groups › New group › Owners <a href="https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/groups/{id}/owners/$ref</code> <a href="https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Report of devices that failed to join the enrollment time group</strong><br><small>Tenant</small><br><small class="controls__note">Shows failures only; updates can take up to 20 minutes. Needs Microsoft.Intune/ManagedDevices/Read.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Monitor › Enrollment time grouping failures <a href="https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/reports/retrieveEnrollmentTimeGroupingFailureReport</code> <a href="https://learn.microsoft.com/graph/api/intune-reporting-devicemanagementreports-retrieveenrollmenttimegroupingfailurereport?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -251,13 +257,9 @@ cost: Low. Covered by the Intune licence the devices already need; Microsoft pub
 impact: Low. Enrollment administrators configure it; device users notice only faster setup on devices enrolled through a policy that uses it.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[3].note; Governance controls table / role: Intune Role Administrator or a custom role with Roles permissions is sufficient to manage the scope-group role assignment. | Found: A custom role that includes the following permissions and actions: Roles: Assign Create Delete Read Update Organization: Read | Fix: Replace the role clause in controls[3].note and the rendered table with 'Role: Intune Role Administrator, or a custom role with Roles > Assign, Create, Delete, Read and Update, and Organization > Read.' The cited assign-role page explicitly requires Organization Read in addition to the Roles actions. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: ADE definition / behaviour: ADE is an enrollment method for company-owned devices purchased through Apple Business or Apple School Manager. | Found: Automated device enrollment (ADE) is an Apple enrollment method for corporate-owned devices purchased through Apple Business or Apple School Manager. | Fix: Add https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple to sources for the corporate-owned ADE definition. | Source: https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-apple
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Tenant administration > Roles > All roles > Create > Basics > Permissions reaches the custom-role permission configuration page. | Found: choose Tenant administration > Roles > All roles > Create. On the Basics page, enter a name and description for the new role, then choose Next. On the Permissions page, choose the permissions you want to use with this role. | Fix: Extend controls[2].ui.path and the rendered path to 'Tenant administration > Roles > All roles > Create > Basics > Permissions > Enrollment programs > Enrollment time device membership assignment', using the permission and action documented on the same cited page. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
-- [supported, minor] controls[4].api; controls[4].note; Governance controls table / command: POST /v1.0/groups/{id}/owners/$ref adds the service principal as a group owner. | Found: POST https://graph.microsoft.com/v1.0/groups/{id}/owners/$ref In the request body, supply a JSON representation with the @odata.id of a user or servicePrincipal object to be added | Fix: Keep the call unchanged; append 'The request body sets @odata.id to the servicePrincipal object to add as owner.' to controls[4].note and its rendered note, as documented at https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0
-- [contradicted, minor] Governance guidance: Before rollout, final bullet / consistency: The checklist tells administrators to take stock of group app and policy assignments, but the controls table has no assignment-control row. | Found: List the apps and policies already assigned to each group, since they will reach devices during setup. | Fix: Remove the Before rollout checklist bullet 'List the apps and policies already assigned to each group, since they will reach devices during setup.' Keep the existing risk discussion about checking assignments; do not add a control row.
+- [supported, minor] controls[3].note / role: Role assignments can be managed by Intune Role Administrator or a custom role with Roles Assign, Create, Delete, Read, Update and Organization Read. | Found: The Intune built-in role of Intune Role Administrator. Least privileged built-in role ... Roles: Assign Create Delete Read Update Organization: Read | Fix: Retain the role requirement and append: 'Microsoft documentation differs: Create a custom role in Intune says creating, editing or assigning roles requires the Microsoft Entra Intune Service Administrator role (https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role).' | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role
+- [supported, minor] controls[4].ui / admin-path: The Intune Provisioning Client owner is configured through Groups > All groups > New group > Owners in the Intune admin center. | Found: Go to Groups. Select All groups, and then select New group. ... Owners: Select the No owners selected link. On the Add owners screen that opens, add the Intune Provisioning Client as owner | Fix: Complete controls[4].ui.path as 'Groups > All groups > New group > Owners > No owners selected > Add owners > Intune Provisioning Client', following https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping. Keep the existing AppId in the note. | Source: https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping
 -->

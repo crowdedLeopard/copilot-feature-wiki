@@ -46,11 +46,20 @@ sources:
   - title: "Microsoft 365 Roadmap: Department Billing for Microsoft 365 Backup"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=506744"
     kind: "roadmap"
+  - title: "Update driveProtectionUnit"
+    url: "https://learn.microsoft.com/graph/api/driveprotectionunit-update?view=graph-rest-beta"
+    kind: "learn"
+  - title: "Update mailboxProtectionUnit"
+    url: "https://learn.microsoft.com/graph/api/mailboxprotectionunit-update?view=graph-rest-beta"
+    kind: "learn"
   - title: "Which admins may charge backup policies to a department's Azure subscription (Azure portal)"
     url: "https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal"
     kind: "learn"
   - title: "Which admins may charge backup policies to a department's Azure subscription (Azure CLI)"
     url: "https://learn.microsoft.com/azure/role-based-access-control/role-assignments-cli"
+    kind: "learn"
+  - title: "Which billing policy pays for a backup policy (PowerShell)"
+    url: "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.backuprestore/update-mgbetasolutionbackuprestoreprotectionpolicy?view=graph-powershell-beta"
     kind: "learn"
   - title: "Which billing policy pays for retained backups of a site removed from its backup policy (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/siteprotectionunit-update?view=graph-rest-beta"
@@ -91,8 +100,11 @@ controls:
       surface: "Microsoft 365 admin center"
       path: "Settings > Microsoft 365 Backup > Backup policies > policy > 3-dots > Update Billing policy"
       docs: "https://learn.microsoft.com/microsoft-365/backup/backup-billing"
-    api: null
-    note: "Admins see only billing policies they hold Owner or Contributor access to; others show as Confidential."
+    api:
+      kind: "powershell"
+      call: "Update-MgBetaSolutionBackupRestoreProtectionPolicy -ProtectionPolicyBaseId <policy-id> -BillingPolicyId <billing-policy-id>"
+      docs: "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.backuprestore/update-mgbetasolutionbackuprestoreprotectionpolicy?view=graph-powershell-beta"
+    note: "Admins see only billing policies they hold Owner or Contributor access to; others show as Confidential. The beta Graph PowerShell reference lists -BillingPolicyId."
   - governs: "Which billing policy pays for retained backups of a site removed from its backup policy"
     scope: "site"
     ui: null
@@ -126,19 +138,23 @@ changes:
     note: "New briefing: departmental billing for Microsoft 365 Backup, with the departmental checkbox, Azure role requirement, budgets and the Graph call for removed units."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 74 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected: added the beta Graph PowerShell cmdlet for changing a backup policy's billing policy, reworded the autonomy bullet, removed an overstated note on how the checkbox and roles interact, and trimmed two checklist steps."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 70
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "e9b851866a6821ff1368f132150e31a4"
+  claims: 73
+  confirmed: 73
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "43aab474022f84b35bbaf2fab2ff430f"
 ---
 
 ## What's changing
@@ -166,7 +182,7 @@ The less obvious consequence is a change in who can manage backups. Once the che
 - Owner also lets the holder add other admins to the subscription; the page recommends the lower-privileged Contributor role for backup admins who do not need that.
 
 **Autonomy & actions**
-- No change: the feature acts only when an admin creates or edits a policy.
+- Microsoft documents the departmental RBAC restriction for creating and editing backup policies.
 
 **Change & support**
 - Selecting the checkbox before roles are in place blocks backup admins from creating or editing policies, which can delay protecting new sites or mailboxes.
@@ -193,7 +209,7 @@ The less obvious consequence is a change in who can manage backups. Once the che
 ## Governance guidance
 
 ### Before rollout
-- Agree with finance which Azure subscription and resource group pays for each department's backups, and create one billing policy per department under Billing > Pay-as-you-go.
+- Agree with finance which Azure subscription and resource group pays for each department's backups.
 - Assign each department's backup admins the Contributor role on that department's subscription, keeping Owner for those who must add other admins.
 - List everyone who creates or edits backup policies today, including Microsoft 365 Backup Administrator holders, and confirm each has an Azure role on a connected billing policy.
 - Check whether Backup billing is still managed under Setup or Org settings, since the departmental billing steps use the Pay-as-you-go page under Billing.
@@ -205,7 +221,6 @@ The less obvious consequence is a change in who can manage backups. Once the che
 - Set a budget and alert recipients on each billing policy, remembering that alerts do not stop billing.
 
 ### After rollout
-- Review backup cost by servicetype and protectionunitid tags in Azure Cost Management > Cost analysis.
 - Decide whether to consent to Exchange mailbox ID attribution after reading the consent text.
 - Reassign the billing policy of sites, OneDrive accounts and mailboxes removed from backup policies where their retained backups should be charged elsewhere.
 - Revisit Azure role assignments when a backup admin moves department.
@@ -220,18 +235,18 @@ The less obvious consequence is a change in who can manage backups. Once the che
 <tr><td data-label="Control"><strong>Whether backup policy management is limited to admins with Azure roles on connected billing policies</strong><br><small>Tenant</small><br><small class="controls__note">Clearing the checkbox removes the restriction. The page describes the checkbox without printing its label.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Pay-as-you-go › Services › Microsoft 365 Backup › Settings › checkbox for limiting management of Backup within departments <a href="https://learn.microsoft.com/microsoft-365/backup/backup-billing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which billing policies, and so which Azure subscriptions, are connected to Microsoft 365 Backup</strong><br><small>Tenant</small><br><small class="controls__note">Requires SharePoint Administrator, Billing Administrator, AI Administrator or Global Administrator, plus Owner or Contributor on the Azure subscription and resource group.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Pay-as-you-go › Services › Microsoft 365 Backup › Billing policies › Connection status <a href="https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which admins may charge backup policies to a department's Azure subscription</strong><br><small class="controls__note">Owner or Contributor counts once departmental billing is enabled; Microsoft recommends Contributor where the admin need not add others. Assigning roles needs Microsoft.Authorization/roleAssignments/write.</small></td><td data-label="Admin UI"><strong>Azure portal</strong><br>Subscriptions › subscription › Access control (IAM) › Role assignments › Add › Add role assignment <a href="https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Azure CLI</strong><br><code>az role assignment create --assignee &quot;{assignee}&quot; --role &quot;Contributor&quot; --scope &quot;/subscriptions/{subscriptionId}&quot;</code> <a href="https://learn.microsoft.com/azure/role-based-access-control/role-assignments-cli" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which billing policy pays for a backup policy</strong><br><small class="controls__note">Admins see only billing policies they hold Owner or Contributor access to; others show as Confidential.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft 365 Backup › Backup policies › policy › 3-dots › Update Billing policy <a href="https://learn.microsoft.com/microsoft-365/backup/backup-billing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which billing policy pays for a backup policy</strong><br><small class="controls__note">Admins see only billing policies they hold Owner or Contributor access to; others show as Confidential. The beta Graph PowerShell reference lists -BillingPolicyId.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft 365 Backup › Backup policies › policy › 3-dots › Update Billing policy <a href="https://learn.microsoft.com/microsoft-365/backup/backup-billing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-MgBetaSolutionBackupRestoreProtectionPolicy -ProtectionPolicyBaseId &lt;policy-id&gt; -BillingPolicyId &lt;billing-policy-id&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.graph.beta.backuprestore/update-mgbetasolutionbackuprestoreprotectionpolicy?view=graph-powershell-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which billing policy pays for retained backups of a site removed from its backup policy</strong><br><small>Site</small><br><small class="controls__note">Request body sets billingPolicyId; only for units whose policyId is null or empty. Beta, available only through the Graph PowerShell SDK. Drive and mailbox protection units have matching operations.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/backupRestore/siteProtectionUnits/{siteProtectionUnitId}</code> <a href="https://learn.microsoft.com/graph/api/siteprotectionunit-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Spending budget and alerts for a billing policy</strong><br><small class="controls__note">Alerts only: reaching 100% of the budget doesn't stop the service or billing.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Pay-as-you-go › policy › Budget › Settings › Set a budget for this policy <a href="https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether Exchange mailbox IDs are sent to Azure for backup cost attribution</strong><br><small>Tenant</small><br><small class="controls__note">Site ID attribution for SharePoint and OneDrive is included by default and is not governed by this setting.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft 365 Backup › Exchange › three dots › Settings › consent checkbox <a href="https://learn.microsoft.com/microsoft-365/backup/backup-billing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-- The departmental checkbox and the Azure role work together: the checkbox turns the check on, and the Azure role assignment decides who passes it. One without the other changes nothing.
+- The departmental checkbox and the Azure role work together: the checkbox turns the check on, and the Azure role assignment decides who passes it.
 - The Learn page words the role requirement two ways: an Owner or Contributor role "on the subscription" in one place, and Azure roles "to the billing policies connected to Backup" in another. Assigning at subscription scope matches both.
 - Budgets alert but do not end use: the billing-node page says the only way to stop billing is to disconnect the payment method.
 - The Graph operation that reassigns billing applies only to protection units removed from backup policies; for a unit still in a policy it returns 403 Operation Not Allowed.
-- Microsoft Learn documents no API for the departmental checkbox, for connecting billing policies, for budgets or for the billing policy of a backup policy at the time of writing (November 2026).
+- Microsoft Learn documents no API for the departmental checkbox, for connecting billing policies or for budgets at the time of writing (November 2026).
 
 ## Open questions
 
@@ -239,7 +254,7 @@ The less obvious consequence is a change in who can manage backups. Once the che
 - Is the Azure role checked at subscription scope, resource group scope or both, given the page's two wordings?
 - Are selecting the checkbox and changing a backup policy's billing policy recorded in Microsoft 365 Backup activity logs?
 - Must tenants whose billing is still under Setup migrate to the Billing experience before using departmental billing?
-- Will Microsoft Graph gain operations to set the checkbox or attach a billing policy to a backup policy? Watch the Microsoft 365 Backup Storage API reference.
+- Will Microsoft Graph gain an operation to set the departmental checkbox? Watch the Microsoft 365 Backup Storage API reference.
 
 <!-- rationale
 risk: Low. The departmental restriction applies only once an administrator selects its checkbox; the main hazard is selecting it before backup admins hold Owner or Contributor Azure roles, which would stop them creating or editing backup policies.
@@ -247,16 +262,9 @@ cost: Variable. Microsoft 365 Backup is a pay-as-you-go meter billed to Azure at
 impact: Low. Only backup administrators, Azure subscription owners and finance teams notice; end users see no change.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[3].api; Governance controls; Open questions / absence: Microsoft Learn documents no API or automation for changing the billing policy of a backup policy. | Found: Update-MgBetaSolutionBackupRestoreProtectionPolicy -ProtectionPolicyBaseId <string> [-ResponseHeadersVariable <string>] [-AdditionalProperties <hashtable>] [-BillingPolicyId <string>] | Fix: Replace controls[3].api null with kind 'powershell', call 'Update-MgBetaSolutionBackupRestoreProtectionPolicy -ProtectionPolicyBaseId <policy-id> -BillingPolicyId <billing-policy-id>', and docs https://learn.microsoft.com/powershell/module/microsoft.graph.beta.backuprestore/update-mgbetasolutionbackuprestoreprotectionpolicy?view=graph-powershell-beta. Add the note 'The beta Graph PowerShell reference lists -BillingPolicyId; the REST Update sharePointProtectionPolicy reference does not list billingPolicyId.' Remove the claim that no automation is documented from Governance controls and narrow the final open question to the departmental checkbox. | Source: https://learn.microsoft.com/powershell/module/microsoft.graph.beta.backuprestore/update-mgbetasolutionbackuprestoreprotectionpolicy?view=graph-powershell-beta
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature acts only when an administrator creates or edits a policy. | Found: Searched: Microsoft 365 Backup departmental billing automatic changes existing policies admin checkbox default. Opened backup-billing and backup-setup. They describe configuration and creation/editing restrictions, not a guarantee that all feature activity occurs only during policy edits. | Fix: Replace the bullet with 'Microsoft documents the departmental RBAC restriction for creating and editing backup policies.'
-- [contradicted, blocker] Governance controls: first bullet / consistency: The checkbox or an Azure role assignment alone changes nothing. | Found: One without the other changes nothing. / Selecting the checkbox before roles are in place blocks backup admins from creating or editing policies | Fix: Remove 'One without the other changes nothing.' Keep the preceding explanation that the checkbox enables the check and Azure roles determine who passes it.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui / admin-path: An Azure subscription role assignment is configured through Subscriptions > subscription > Access control (IAM) > Role assignments > Add > Add role assignment. | Found: Click Access control (IAM). Click the Role assignments tab to view the role assignments at this scope. Click Add > Add role assignment. | Fix: The path reaches the correct wizard but stops before choosing the role and recipient. Extend it to 'Subscriptions > subscription > Access control (IAM) > Role assignments > Add > Add role assignment > Role > Privileged administrator roles > Contributor > Members > User, group, or service principal > Select members', as documented at https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal. | Source: https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal
-- [supported, minor] controls[4].note; Governance guidance: After rollout / behaviour: Drive protection units have a matching operation for changing billingPolicyId after removal from a policy. | Found: This API supports updates only to the billingPolicyId property, and only for protection units removed from backup policies (policyId is an empty string "" or null). | Fix: Add https://learn.microsoft.com/graph/api/driveprotectionunit-update?view=graph-rest-beta to sources. | Source: https://learn.microsoft.com/graph/api/driveprotectionunit-update?view=graph-rest-beta
-- [supported, minor] controls[4].note; Governance guidance: After rollout / behaviour: Mailbox protection units have a matching operation for changing billingPolicyId after removal from a policy. | Found: This API supports updates only to the billingPolicyId property, and only for protection units removed from backup policies (policyId is an empty string "" or null). | Fix: Add https://learn.microsoft.com/graph/api/mailboxprotectionunit-update?view=graph-rest-beta to sources. | Source: https://learn.microsoft.com/graph/api/mailboxprotectionunit-update?view=graph-rest-beta
-- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: Every checklist control has a corresponding controls-table row. | Found: create one billing policy per department under Billing > Pay-as-you-go / Review backup cost by servicetype and protectionunitid tags in Azure Cost Management > Cost analysis | Fix: The checklist steps to create billing policies and review tagged costs in Cost analysis have no corresponding controls-table rows. Remove those checklist steps if keeping the current table; their explanatory facts can remain in the body.
-- [supported, minor] What's changing; Governance guidance: Before rollout / admin-path: Billing policies are created under Microsoft 365 admin center > Billing > Pay-as-you-go. | Found: Sign in to the Microsoft 365 admin center, and then go to Billing > Pay-as-you-go. On the Billing policies tab, select Add a billing policy. | Fix: Complete the abbreviated creation route in the Before rollout checklist as 'Billing > Pay-as-you-go > Billing policies > Add a billing policy'. | Source: https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node
+- [supported, minor] front matter: licensing.notes; Why it matters; Cost and licensing; rationale: cost / cost: The published list price is $0.15/GiB/month of protected content. | Found: The list price is $0.15/GiB/month of protected content. | Fix: Keep the GiB price, which both pricing pages support. Add: 'The Backup overview feature table instead labels the rate as $0.15 per GB per month.' Cite https://learn.microsoft.com/microsoft-365/backup/backup-overview#feature-summary, whose table says '$0.15 per GB per month for all data protected by Backup'. | Source: https://learn.microsoft.com/microsoft-365/backup/backup-pricing
+- [supported, minor] controls[2].ui / admin-path: Subscriptions > subscription > Access control (IAM) > Role assignments > Add > Add role assignment reaches Azure role assignment. | Found: Click Access control (IAM). ... Click the Role assignments tab ... Click Add > Add role assignment. ... The Add role assignment page opens. | Fix: The path correctly reaches the assignment page but stops before role selection. Extend it to 'Subscriptions > subscription > Access control (IAM) > Role assignments > Add > Add role assignment > Role > Privileged administrator roles > Contributor > Members > User, group, or service principal > Select members' as documented at https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal. | Source: https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal
 -->

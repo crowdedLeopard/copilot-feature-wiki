@@ -1,0 +1,848 @@
+{
+  "slug": "microsoft-intune-autopilot-device-preparation-for-windows-365-frontline-shared-general-ava",
+  "roadmapId": 501559,
+  "title": "Microsoft Intune: Autopilot device preparation for Windows 365 Flex (formerly Frontline) shared Cloud PCs",
+  "status": "held",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-30",
+    "reasons": [
+      "3 blocking findings (claims 20, 22, 24)"
+    ]
+  },
+  "counts": {
+    "claims": 55,
+    "confirmed": 50,
+    "unconfirmed": 1,
+    "contradicted": 4,
+    "blocker": 3,
+    "major": 1,
+    "minor": 3
+  },
+  "summary": "Hold: the three Cloud PC provisioning paths omit wizard choices that select the shared desktop scenario, including the Experience choice. The central functionality, licensing, opt-in state and distinction between the roadmap target and documented general availability are supported; the assurance that data access cannot change is not documented.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap item concerns using Autopilot device preparation to provision Windows 365 Frontline shared devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Admins can use Windows Autopilot device preparation to provision their Windows 365 Frontline shared devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap targets November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on September 4, 2025 at 23:15:49.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-09-04T23:15:49\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; What's changing; Risk assessment: Change & support",
+      "type": "date",
+      "claim": "Microsoft renamed Windows 365 Frontline to Windows 365 Flex in May 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/whats-new",
+      "quote": "Week of May 4, 2026\nWindows 365 Frontline is now Windows 365 Flex\nWindows 365 Frontline is renamed to Windows 365 Flex.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Device preparation is admin-opt-in: nothing changes until an administrator links a policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/autopilot-device-preparation",
+      "quote": "When provisioning Cloud PCs, you can optionally link Autopilot device preparation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: impact",
+      "type": "behaviour",
+      "claim": "The linked policy delivers apps and scripts automatically after Cloud PC creation and before users sign in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/whats-new",
+      "quote": "Policies apply immediately after you create a Cloud PC, and deliver apps, scripts, and configurations automatically before users sign in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "An administrator creates an Automatic device preparation policy and selects that separate policy in the Cloud PC provisioning policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-cloud-pc-provisioning-policy",
+      "quote": "Next to Autopilot Device preparation policy, use the drop-down menu to select the automatic Windows Autopilot device preparation policy created in Step 4",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; controls[3].note",
+      "type": "behaviour",
+      "claim": "An automatic device preparation policy can select up to 25 managed apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-autopilot-policy",
+      "quote": "The Apps section lets you select up to 25 managed applications to install during deployment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Security & identity; controls[3].note",
+      "type": "behaviour",
+      "claim": "Automatic-policy scripts should run in System context because they run during setup with no signed-in user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-autopilot-policy",
+      "quote": "The PowerShell script should also be configured to run in the System context since the PowerShell scripts run during OOBE when no user is signed in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[3].note; Risk assessment: Data exposure; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Selected applications should be assigned to the device group specified in the device preparation policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-autopilot-policy",
+      "quote": "The applications selected in this setting should be assigned to the device security group previously specified in the Device group page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[3].note; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Selected PowerShell scripts should be assigned to the policy's device group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-autopilot-policy",
+      "quote": "The PowerShell scripts selected in this setting should be assigned to the device security group previously specified in the Device group page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "An automatic device preparation policy has no Assignments page; its assignment is handled by the Cloud PC provisioning policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-autopilot-policy",
+      "quote": "When a Windows Autopilot device preparation policy for automatic mode is created, there's no Assignments page for assigning the policy. Instead, the assignment is taken care of when creating the Cloud PC provisioning policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "behaviour",
+      "claim": "Selecting the prevent-connection option marks unsuccessful preparation as Failed and prevents users connecting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/autopilot-device-preparation",
+      "quote": "If selected, Cloud PCs that fail to complete device preparation policy installation are marked as Failed. In this case, users can't connect to them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Why it matters; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Without the prevent-connection option, failed preparation leaves Cloud PCs Provisioned with warnings and accessible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/autopilot-device-preparation",
+      "quote": "If not selected, Cloud PCs are marked as Provisioned with warnings and users can connect to their Cloud PCs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed provisioning-policy path gives the route to choosing the device preparation policy for the shared desktop scenario.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-cloud-pc-provisioning-policy",
+      "quote": "Next to Experience, select Access a full Cloud PC desktop.\nNext to License type, select Frontline.\nNext to Frontline type, select Shared.",
+      "severity": "blocker",
+      "fix": "Replace the path in front matter and the table with 'Devices > Device onboarding > Windows 365 > Provisioning policies > Create policy > General > Experience > Access a full Cloud PC desktop > License type > Frontline > Frontline type > Shared > Image > Configuration > Windows Autopilot > Autopilot Device preparation policy'. These scenario-defining wizard choices are given at https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-cloud-pc-provisioning-policy; the existing note supplies the licence choices but omits Experience."
+    },
+    {
+      "n": 21,
+      "where": "controls[0].api; controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "PATCH /beta/deviceManagement/virtualEndpoint/provisioningPolicies/{id} sets autopilotConfiguration.devicePreparationProfileId to link the device preparation policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-update?view=graph-rest-beta",
+      "quote": "PATCH https://graph.microsoft.com/beta/deviceManagement/virtualEndpoint/provisioningPolicies/1d164206-bf41-4fd2-8424-a3192d39ffff\n\"autopilotConfiguration\": {\n    \"devicePreparationProfileId\": \"59e5d3d2-ec68-4bfe-9693-27975b318990\",",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed provisioning-policy path gives the shared desktop route to the prevent-connection control.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-cloud-pc-provisioning-policy",
+      "quote": "Next to Experience, select Access a full Cloud PC desktop.\nNext to License type, select Frontline.\nNext to Frontline type, select Shared.",
+      "severity": "blocker",
+      "fix": "Replace the path in front matter and the table with 'Devices > Device onboarding > Windows 365 > Provisioning policies > Create policy > General > Experience > Access a full Cloud PC desktop > License type > Frontline > Frontline type > Shared > Image > Configuration > Windows Autopilot > Prevent users from connection to Cloud PC upon installation failure or timeout', as documented at https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-cloud-pc-provisioning-policy."
+    },
+    {
+      "n": 23,
+      "where": "controls[1].api; controls[1].note",
+      "type": "command",
+      "claim": "The beta provisioning-policy PATCH sets autopilotConfiguration.onFailureDeviceAccessDenied to control access after preparation failure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-update?view=graph-rest-beta",
+      "quote": "PATCH /deviceManagement/virtualEndpoint/provisioningPolicies/{id}\n\"autopilotConfiguration\": {\n    \"devicePreparationProfileId\": \"59e5d3d2-ec68-4bfe-9693-27975b318990\",\n    \"applicationTimeoutInMinutes\": 30,\n    \"onFailureDeviceAccessDenied\": false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed provisioning-policy path gives the shared desktop route to the preparation timeout control.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-cloud-pc-provisioning-policy",
+      "quote": "Next to Experience, select Access a full Cloud PC desktop.\nNext to License type, select Frontline.\nNext to Frontline type, select Shared.",
+      "severity": "blocker",
+      "fix": "Replace the path in front matter and the table with 'Devices > Device onboarding > Windows 365 > Provisioning policies > Create policy > General > Experience > Access a full Cloud PC desktop > License type > Frontline > Frontline type > Shared > Image > Configuration > Windows Autopilot > Minutes allowed before device preparation fails', as documented at https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-cloud-pc-provisioning-policy."
+    },
+    {
+      "n": 25,
+      "where": "controls[2].api; controls[2].note",
+      "type": "command",
+      "claim": "The beta provisioning-policy PATCH sets autopilotConfiguration.applicationTimeoutInMinutes to configure the timeout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-update?view=graph-rest-beta",
+      "quote": "PATCH https://graph.microsoft.com/beta/deviceManagement/virtualEndpoint/provisioningPolicies/1d164206-bf41-4fd2-8424-a3192d39ffff\n\"applicationTimeoutInMinutes\": 30,",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[3].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The automatic-policy creation path reaches Configuration settings, where apps and scripts are selected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-autopilot-policy",
+      "quote": "In the Device preparation policies screen, select Create, and then select Automatic.\nIn the Configuration settings page:\nThe Apps section lets you select up to 25 managed applications",
+      "severity": "minor",
+      "fix": "The printed route is correct but stops on the page holding the controls. Retain the route and append to the row note: 'On Configuration settings, use Apps > Add to select apps and Scripts > Add to select scripts.' These final steps are documented at https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-autopilot-policy."
+    },
+    {
+      "n": 27,
+      "where": "controls[3].api; Governance controls",
+      "type": "absence",
+      "claim": "No Microsoft Graph operation is documented specifically for creating an automatic device preparation policy or selecting its apps and scripts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Autopilot device preparation\" \"Graph\" \"apps\" \"scripts\" \"automatic\"'; opened automatic-policy tutorial, Graph configuration-policy create and setEnrollmentTimeDeviceMembershipTarget references. None identifies an automatic-preparation app/script operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Tenant administration > Roles > All roles > Create > Intune role > Basics > Permissions reaches the custom-role permission configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/requirements",
+      "quote": "In the Endpoint Manager roles | All roles screen, make sure All roles is selected under Manage.\nSelect Create and then select Intune role.",
+      "severity": "minor",
+      "fix": "Insert the omitted heading: 'Tenant administration > Roles > Manage > All roles > Create > Intune role > Basics > Permissions'. The row note already gives the permission categories to configure on that page. Source: https://learn.microsoft.com/autopilot/device-preparation/requirements."
+    },
+    {
+      "n": 29,
+      "where": "controls[4].api; controls[4].note",
+      "type": "command",
+      "claim": "POST /v1.0/deviceManagement/roleDefinitions creates an Intune role whose rolePermissions set its allowed operations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/deviceManagement/roleDefinitions\nrolePermissions | rolePermission collection | List of Role Permissions this role is allowed to perform.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note",
+      "type": "role",
+      "claim": "Updating the Cloud PC provisioning policy through Graph needs CloudPC.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-update?view=graph-rest-beta",
+      "quote": "Delegated (work or school account) | CloudPC.ReadWrite.All\nApplication | CloudPC.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Delegated Graph updates of autopilotConfiguration additionally require the signed-in user's DeviceConfigurations/Assign Intune permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-update?view=graph-rest-beta",
+      "quote": "In delegated scenarios, the signed-in user must also have the Microsoft.Intune/DeviceConfigurations/Assign Intune RBAC permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity; controls[4].note; Governance guidance",
+      "type": "role",
+      "claim": "Administering device preparation requires Device configurations Read, Delete, Assign, Create and Update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/requirements",
+      "quote": "The following role-based access control (RBAC) permissions are required in a role in Intune for a user to administer Windows Autopilot device preparation:\nDevice configurations\nRead\nDelete\nAssign\nCreate\nUpdate",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity; controls[4].note",
+      "type": "role",
+      "claim": "The administering role needs Enrollment time device membership assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/requirements",
+      "quote": "Enrollment programs\nEnrollment time device membership assignment",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity; controls[4].note",
+      "type": "role",
+      "claim": "The administering role needs Read on Managed apps, Mobile apps and Organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/requirements",
+      "quote": "Managed apps\nRead\nMobile apps\nRead\nOrganization\nRead",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].note; Governance controls",
+      "type": "default",
+      "claim": "onFailureDeviceAccessDenied defaults to false.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/cloudpcautopilotconfiguration?view=graph-rest-beta",
+      "quote": "otherwise, the status of the device is provisionedWithWarnings and the device is allowed to access. The default value is false.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].note; Risk assessment: Change & support; Open questions",
+      "type": "behaviour",
+      "claim": "The provisioning tutorial gives a timeout range of 10 to 360 minutes and recommends at least 30.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-cloud-pc-provisioning-policy",
+      "quote": "enter a value between 10 - 360 minutes that allows adequate time to install the apps and scripts defined in the Windows Autopilot device preparation policy. For example, enter 60 for 60 minutes. The recommended minimum value should be no lower than 30.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note; Risk assessment: Change & support; Open questions",
+      "type": "behaviour",
+      "claim": "The Graph reference gives a timeout range of 30 to 360 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/cloudpcautopilotconfiguration?view=graph-rest-beta",
+      "quote": "The supported value is an integer between 30 and 360. Required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing; changes[0].note; Open questions",
+      "type": "date",
+      "claim": "Learn announces automatic-mode general availability in an entry dated May 11, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/whats-new",
+      "quote": "Windows Autopilot device preparation in automatic mode for Windows 365 general availability\nDate added: May 11, 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Learn documents general availability for Enterprise, Flex dedicated, Flex shared and Cloud Apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/whats-new",
+      "quote": "This feature is generally available for:\nWindows 365 Enterprise\nWindows 365 Flex (dedicated)\nWindows 365 Flex (shared)\nWindows 365 Cloud Apps",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The feature is in public preview for Windows 365 Reserve.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/whats-new",
+      "quote": "This feature is in public preview for Windows 365 Reserve.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Device preparation is covered by the listed prerequisite subscriptions, including Business Premium, F1/F3, E3/E5, EMS E3/E5 or Entra ID P1/P2 with Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/requirements",
+      "quote": "Microsoft 365 Business Premium subscription\nMicrosoft 365 F1 or F3 subscription\nMicrosoft 365 Enterprise E3 or E5 subscription\nEnterprise Mobility + Security E3 or E5 subscription\nMicrosoft Entra ID P1 or P2 and Microsoft Intune subscription or an alternative MDM service",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "When using Microsoft 365 subscriptions, users still need assigned licences to enrol devices in Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/requirements",
+      "quote": "When you use a Microsoft 365 subscription, you still need to assign licenses to users so they can enroll devices in Intune.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Shared-mode Cloud PCs use Windows 365 Flex licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+      "quote": "Windows 365 Flex has two different modes: Dedicated mode and Shared mode. Windows 365 Flex licenses can be applied to either mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing; Why it matters",
+      "type": "licensing",
+      "claim": "In Shared mode, one licence provisions one Cloud PC shared nonconcurrently among a group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+      "quote": "Windows 365 Flex in Shared mode\nA single license:\nLets you provision one Cloud PC that can be shared nonconcurrently among a group of users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft states that signing out deletes user data and releases the shared Cloud PC to the next user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+      "quote": "When a user signs out from the Cloud PC, all user data is deleted and the Cloud PC is released for another user to start using.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope: Windows",
+      "type": "behaviour",
+      "claim": "Cloud PC software requirements include Windows 11 24H2 with KB5052093 or later, or 23H2/22H2 with KB5035942 or later, on the listed editions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/requirements",
+      "quote": "Windows 365 Cloud PCs\nWindows 11, version 24H2 with KB5052093 or later.\nWindows 11, version 23H2 with KB5035942 or later.\nWindows 11, version 22H2 with KB5035942 or later.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Microsoft Entra automatic enrolment must be configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/requirements",
+      "quote": "Before you can use Windows Autopilot device preparation, complete the following configuration tasks\nConfigure Microsoft Entra automatic enrollment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Join type",
+      "type": "applicability",
+      "claim": "The Windows 365 page says device preparation can be used with Entra join and Hybrid Entra join provisioning policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/autopilot-device-preparation",
+      "quote": "Windows 365 supports both Entra join and Hybrid Entra join during provisioning. Device Preparation can be used in provisioning policies with these features enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "The deployment-status report is under Devices > Enrollment > Monitor > Windows Autopilot device preparation deployment status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/autopilot-device-preparation",
+      "quote": "To see the status of device preparation for Cloud PC provisioning, go to Devices > Enrollment > Monitor > Windows Autopilot device preparation deployment status.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Setting Run this script using the logged on credentials to No configures a PowerShell script to run in System context.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-autopilot-policy",
+      "quote": "The PowerShell script can be set to run in the System context by setting the option Run this script using the logged on credentials to No in the properties of the PowerShell script.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "There is no change to what data users reach.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Autopilot device preparation \"No change\" \"data access\"'; read the automatic-policy tutorial and Windows 365 device-preparation page. They document selected apps and System-context scripts, not an assurance of unchanged user data access.",
+      "severity": "major",
+      "fix": "Remove 'No change to what data users reach:' and retain 'The policy installs apps and scripts the admin selects, and those apps must already be assigned to the policy's device group.'"
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Once configured, deployment runs automatically after each Cloud PC is created rather than requiring a per-deployment approval.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/whats-new",
+      "quote": "Policies apply immediately after you create a Cloud PC, and deliver apps, scripts, and configurations automatically before users sign in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate device-preparation charge, meter or feature-specific price is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Windows Autopilot device preparation Windows 365 pricing additional charge meter licensing'; read device-preparation requirements, Windows 365 automated device preparation, Flex introduction and Flex licensing. No separate preparation charge, meter or feature price was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The governance checklist's controls are all represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Create an assigned device group for the shared Cloud PCs and assign the required apps and PowerShell scripts to it.\nSet each script to run in the System context\nWhich apps and PowerShell scripts an automatic device preparation policy installs",
+      "severity": "minor",
+      "fix": "The first two Before rollout bullets name device-group creation, app/script assignment to that group and script execution-context configuration; none has a corresponding control row. This is a checklist/table coverage finding, not a request to add rows during correction."
+    },
+    {
+      "n": 55,
+      "where": "Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The automatic workflow requires an assigned device group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-autopilot-policy",
+      "quote": "Step 2: Create an assigned device group\nIn the Device group page, select the Search by group name.. box, and then either select or search for the device group",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T20:07:58.993Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=501559",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows-365/enterprise/autopilot-device-preparation",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/autopilot/device-preparation/whats-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/autopilot/device-preparation/requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows-365/enterprise/whats-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/cloudpcautopilotconfiguration?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-cloud-pc-provisioning-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-update?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-autopilot-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which device preparation policy a shared Cloud PC provisioning policy runs",
+        "docs": "https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-cloud-pc-provisioning-policy",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Device onboarding",
+          "Windows 365",
+          "Provisioning policies",
+          "Create policy",
+          "General",
+          "Image",
+          "Configuration",
+          "Windows Autopilot",
+          "Autopilot Device preparation policy"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which device preparation policy a shared Cloud PC provisioning policy runs",
+        "docs": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-update?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/virtualEndpoint",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether users can connect to a Cloud PC whose device preparation failed or timed out",
+        "docs": "https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-cloud-pc-provisioning-policy",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Device onboarding",
+          "Windows 365",
+          "Provisioning policies",
+          "Create policy",
+          "General",
+          "Image",
+          "Configuration",
+          "Windows Autopilot",
+          "Prevent users from connection to Cloud PC upon installation failure or timeout"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users can connect to a Cloud PC whose device preparation failed or timed out",
+        "docs": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-update?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/virtualEndpoint",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Minutes allowed before device preparation fails",
+        "docs": "https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-cloud-pc-provisioning-policy",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Device onboarding",
+          "Windows 365",
+          "Provisioning policies",
+          "Create policy",
+          "General",
+          "Image",
+          "Configuration",
+          "Windows Autopilot",
+          "Minutes allowed before device preparation fails"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Minutes allowed before device preparation fails",
+        "docs": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-update?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/virtualEndpoint",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which apps and PowerShell scripts an automatic device preparation policy installs",
+        "docs": "https://learn.microsoft.com/autopilot/device-preparation/tutorial/automatic/automatic-autopilot-policy",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "By platform",
+          "Windows",
+          "Device onboarding",
+          "Enrollment",
+          "Windows Autopilot device preparation",
+          "Device preparation policies",
+          "Create",
+          "Automatic",
+          "Introduction",
+          "Basics",
+          "Device group",
+          "Configuration settings"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Which Intune permissions a custom role grants for administering device preparation",
+        "docs": "https://learn.microsoft.com/autopilot/device-preparation/requirements",
+        "reachable": true,
+        "segments": [
+          "Tenant administration",
+          "Roles",
+          "All roles",
+          "Create",
+          "Intune role",
+          "Basics",
+          "Permissions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Which Intune permissions a custom role grants for administering device preparation",
+        "docs": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/deviceManagement/roleDefinitions",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

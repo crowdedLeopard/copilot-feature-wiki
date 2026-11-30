@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "medium"
-defaultState: "unknown"
+defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
@@ -51,19 +51,23 @@ changes:
     note: "New briefing: code block keyboard navigation and default line numbers in Teams desktop and Mac, rolling out with a May CY2026 target."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 33 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected the default state to on, as the roadmap describes line numbers by default, and narrowed the autonomy statement to what the roadmap item describes."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 35 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 33
-  confirmed: 31
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "9b99f58d1f52ba1671e9f5246915d9db"
+  claims: 35
+  confirmed: 35
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "43edcd64a8a243058685286a6c07c715"
 ---
 
 ## What's changing
@@ -76,7 +80,7 @@ The roadmap item is **Rolling out**, with a target of May CY2026, in the General
 
 ## Why it matters
 
-This changes something users already have rather than adding a new capability, so plan the communication now. Microsoft has not stated what happens on arrival or whether any admin action is needed, and Microsoft Learn documents no setting that governs it at the time of writing (November 2026).
+This changes something users already have rather than adding a new capability, so plan the communication now. The roadmap describes line numbers appearing by default; Microsoft has not documented a feature-specific admin action, and Microsoft Learn documents no setting that governs it at the time of writing (November 2026).
 
 The practical effect lands on people who paste scripts, logs and configuration into Teams. Line numbers make it easier to say "look at line 12", and the keyboard changes matter most to people who navigate without a mouse. Helpdesk staff may get questions about where the line numbers came from and whether copying a block now includes them; the roadmap does not say.
 
@@ -89,7 +93,7 @@ The practical effect lands on people who paste scripts, logs and configuration i
 - No change described: nothing in the roadmap item touches sign-in, permissions or external sharing.
 
 **Autonomy & actions**
-- No change: the feature takes no action on its own.
+- No change described: the roadmap item describes no new automated action.
 
 **Change & support**
 - Line numbers appear by default, according to the roadmap item, so users who copy code from Teams into scripts should check whether the numbers are copied too; Microsoft has not said.
@@ -147,11 +151,4 @@ Microsoft Learn documents no tenant or policy setting for code block line number
 risk: Low. A change to how code blocks look and are navigated in Teams; the roadmap item describes no new data access, sharing or automated action.
 cost: Low. Teams is licensed through qualifying Microsoft 365 offerings or a standalone SKU, and no separate licence or meter is published for this change; the only cost shown is the time to tell users.
 impact: Medium. People who share or read code in Teams, such as developers and IT staff, notice the line numbers and new keyboard controls; most other users rarely use code blocks.
--->
-
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action on its own. | Found: Searched: Teams code blocks automatically; Teams code blocks keyboard navigation hide copying rollout. Read the roadmap and messaging-policies-in-teams; cards-format excerpts concern Adaptive Cards. No passage establishes this categorical behaviour claim. | Fix: Replace 'No change: the feature takes no action on its own.' with 'No change described: the roadmap item describes no new automated action.'
-- [contradicted, blocker] front matter: defaultState; Why it matters / default: The default state is unknown and Microsoft has not stated what happens on arrival. | Found: Navigate code blocks more easily with improved keyboard controls and default line numbers. | Fix: Set defaultState to 'on'. Replace 'Microsoft has not stated what happens on arrival or whether any admin action is needed' with 'The roadmap describes line numbers appearing by default; Microsoft has not documented a feature-specific admin action'.
 -->

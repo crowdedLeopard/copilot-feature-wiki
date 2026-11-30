@@ -4,7 +4,7 @@ slug: "microsoft-teams-events-now-support-up-to-20-000-registrations-making-it-e
 roadmapId: 574110
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Teams webinars and town halls are expected to gain up to 20,000 registrations per event, in preview from mid-December 2026 and generally available from January 2027. Over 3,000 needs an Attendee Capacity Pack. No admin action is required."
+summary: "Teams webinars and town halls are expected to gain up to 20,000 registrations per event, in preview and generally available from early January 2027. Over 3,000 needs an Attendee Capacity Pack. No admin action is required."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -101,7 +101,7 @@ controls:
     note: "Existing control. The matching setting for events up to 1,000 attendees is EventAccessType."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-24"
+updated: "2026-11-30"
 roadmapModified: "2026-11-24T00:13:11"
 changes:
   - date: "2026-11-22"
@@ -120,28 +120,32 @@ changes:
     note: "Action rating changed to act-now; dates and release phases in the text now match the roadmap record (target January CY2027, preview December CY2026, General Availability and Preview)."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
-version: 4
+  - date: "2026-11-30"
+    note: "Corrected the After rollout step on changing packs; Public Preview dates updated to MC1557760's 2026-11-30 timeline (early January 2027, previously mid-December 2026), now later than the roadmap's December CY2026 preview date."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+version: 5
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-24"
-  version: 4
+  status: "verified"
+  date: "2026-11-30"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 71
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "24d8017b50218434ad2b4eb9e41bc6c0"
+  hash: "ff1bd0b9de50aec5b48a1769cc292d00"
 ---
 
 ## What's changing
 
-During the planned rollout, registration capacity for Microsoft Teams town halls and webinars scales with the event's attendee capacity, up to 20,000 registrations per event. Microsoft's notice MC1557760 (published 2026-11-17, updated 2026-11-23) says organisers with Teams Enterprise can allow up to 3,000 registrations and organisers with Attendee Capacity Packs can allow up to 20,000.
+During the planned rollout, registration capacity for Microsoft Teams town halls and webinars scales with the event's attendee capacity, up to 20,000 registrations per event. Microsoft's notice MC1557760 (published 2026-11-17, updated 2026-11-30) says organisers with Teams Enterprise can allow up to 3,000 registrations and organisers with Attendee Capacity Packs can allow up to 20,000.
 
-The updated notice gives a Public Preview rollout starting in mid-December 2026 and expected to complete by late December 2026, and a Worldwide General Availability rollout starting in early January 2027 and expected to complete by late January 2027. It states no action is required. It adds that large webinars with registration don't support broadcast-style streaming, which is available with town halls, that organisers still need the right events policy, and that Microsoft plans to support more registrations per event in future releases.
+The updated notice gives a Public Preview rollout starting in early January 2027 (previously mid-December 2026) and expected to complete by early January 2027 (previously late December 2026), and a Worldwide General Availability rollout starting in early January 2027 and expected to complete by late January 2027. It states no action is required. It adds that large webinars with registration don't support broadcast-style streaming, which is available with town halls, that organisers still need the right events policy, and that Microsoft plans to support more registrations per event in future releases.
 
-The roadmap record (item 574110) lists the item as In development, with a target date of January CY2027, a preview date of December CY2026, release phases General Availability and Preview, the Worldwide (Standard Multi-Tenant) cloud and the Web platform. The notice's rollout windows (Public Preview from mid-December 2026, General Availability from early January 2027) line up with the roadmap's preview and target dates. Dates are Microsoft's targets, not commitments.
+The roadmap record (item 574110) lists the item as In development, with a target date of January CY2027, a preview date of December CY2026, release phases General Availability and Preview, the Worldwide (Standard Multi-Tenant) cloud and the Web platform. The notice's General Availability window (from early January 2027) lines up with the roadmap's target date; its Public Preview window (now early January 2027) is later than the roadmap's preview date of December CY2026. Dates are Microsoft's targets, not commitments.
 
 The Learn page [Meetings and events feature and capacity comparison](https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison) still lists registration as up to 1,000 attendees at the time of writing (November 2026). The notice and the roadmap are the later statements of the new limit.
 
@@ -179,7 +183,7 @@ The change arrives without an admin step, so the practical decision is licensing
 
 **Who is affected.** Organisers of Teams town halls and webinars that use registration, and admins who manage Teams events policies and Attendee Capacity Pack licences (MC1557760).
 
-**Clouds and platforms.** The roadmap record lists Worldwide (Standard Multi-Tenant) and the Web platform, with General Availability and Preview phases. The notice gives Public Preview from mid-December 2026 to late December 2026 and a Worldwide General Availability rollout from early January 2027 to late January 2027.
+**Clouds and platforms.** The roadmap record lists Worldwide (Standard Multi-Tenant) and the Web platform, with General Availability and Preview phases. The notice gives Public Preview from early January 2027 to early January 2027 and a Worldwide General Availability rollout from early January 2027 to late January 2027.
 
 **Prerequisites.** Organisers need the right events policy. The notice says no new policy access is needed, only the right Attendee Capacity Pack where applicable. Learn says a Global Administrator manages pack assignments in the Teams admin center; Teams Administrators have read-only access.
 
@@ -192,12 +196,12 @@ The change arrives without an admin step, so the practical decision is licensing
 - Update internal training and documentation that quote a 1,000-registration limit, as the notice recommends.
 
 ### At rollout
-- Tell organisers the new limits: up to 3,000 registrations with Teams Enterprise, up to 20,000 with a pack, rolling out from mid-December 2026 (Public Preview) and early January 2027 (General Availability) per MC1557760.
+- Tell organisers the new limits: up to 3,000 registrations with Teams Enterprise, up to 20,000 with a pack, rolling out from early January 2027 (Public Preview and General Availability) per MC1557760.
 - Assign packs through the Teams admin center, using the Licenses tab, to organisers who need them.
 - Explain to organisers that large webinars with registration don't support broadcast-style streaming, which town halls do.
 
 ### After rollout
-- Review the event inventory before removing or changing a pack, because Learn warns upcoming events may no longer run at the scheduled capacity.
+- Consider the impact before removing or changing a pack, because Learn warns upcoming events may no longer run at the scheduled capacity.
 - Confirm with a pilot organiser that registration above 3,000 works with their assigned pack, and raise any gap with Microsoft.
 
 ## Governance controls
@@ -230,10 +234,4 @@ The events policy toggles are labelled by attendee count (up to 1k attendees and
 risk: Low. Microsoft's notice MC1557760 says existing events policies and admin controls don't change and lists no compliance considerations; the exposure is organisers planning events the licence cannot cover.
 cost: Medium. Registration above 3,000 per event needs an Attendee Capacity Pack, an add-on licence assigned per organiser; Microsoft Learn's pack pages state no price at the time of writing.
 impact: Medium. Organisers of webinars and town halls with registration see the higher limit; other users and admins notice only if they manage events policies or pack licences.
--->
-
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instructs readers to review the event inventory without a corresponding monitoring row in the controls table. | Found: Review the event inventory before removing or changing a pack ... Table rows: Attendee Capacity Pack assignment; webinar creation; large-audience event creation; town hall attendee access. | Fix: Replace the After rollout bullet 'Review the event inventory before removing or changing a pack, because Learn warns upcoming events may no longer run at the scheduled capacity' with 'Consider the impact before removing or changing a pack, because Learn warns upcoming events may no longer run at the scheduled capacity.' This removes the inventory-control instruction that has no table row without adding a row.
 -->

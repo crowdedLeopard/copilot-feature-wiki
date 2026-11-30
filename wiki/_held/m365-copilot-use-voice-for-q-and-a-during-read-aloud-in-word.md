@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "on"
 action: "prepare"
 licensing:
-  model: "unknown"
-  notes: "Microsoft's Copilot overview says users without the Microsoft 365 Copilot add-on can use Copilot in Word (Basic) and add-on holders get the full experience (Premium). Which of these includes voice Q&A during Read Aloud is not yet published."
+  model: "included"
+  notes: "Microsoft's Copilot overview says users without the Microsoft 365 Copilot add-on can use Copilot in Word (Basic) and add-on holders get the full experience (Premium). Microsoft has not published which of these tiers includes voice Q&A during Read Aloud."
 audiences: ["m365-admin","change-adoption","security"]
 tags: ["m365-copilot","word","speech","accessibility","real-time","user-experience","sensitivity-labels","group-policy"]
 sources:
@@ -88,19 +88,23 @@ changes:
     note: "New briefing: voice Q&A during Read Aloud in Word on Windows (Launched; in the August 25, 2026 release notes); no feature-specific admin switch documented."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 42 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected: prompts and responses in Word are documented as stored and manageable in Purview; no-switch and only-controls wording narrowed; licensing model set to included, with the tier for this feature not yet published."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 45 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 39
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "729c675ae8fafcf7397eb695b5cc49e3"
+  claims: 45
+  confirmed: 44
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 2
+  hash: "2285b6a5bc3a9b5fe401d6181a405a39"
 ---
 
 ## What's changing
@@ -115,13 +119,13 @@ The release notes include it in the August 25, 2026 entry, which covers updates 
 
 Users get this when it rolls out to them; the release notes describe no admin step. Expect it to change how people use Read Aloud more than what an administrator configures. The practical effects are spoken prompts in shared spaces, questions to the help desk about microphones and Read Aloud, and users relying on spoken summaries of documents they have not read in full.
 
-Microsoft documents no switch for this feature alone. An organisation that wants to withhold it today has only the broader controls: the policy that turns off Copilot in Word along with other content-analysis features, and sensitivity label settings that keep labelled documents away from Copilot in Office apps.
+Microsoft documents no switch for this feature alone. Broader documented controls include the policy that turns off Copilot in Word along with other content-analysis features, and sensitivity label settings that keep labelled documents away from Copilot in Office apps.
 
 ## Risk assessment
 
 **Data exposure**
 - Answers draw on the document being read aloud, through Copilot in Word. Turning off connected experiences that analyze content makes Copilot features unavailable in Word, and a sensitivity label set with BlockContentAnalysisServices excludes labelled content from Microsoft 365 Copilot in the named Office apps.
-- For voice chats in Microsoft Copilot (the Copilot app on Windows), Microsoft states that transcripts are stored and managed like regular Copilot conversations and that no audio is stored. Microsoft Learn does not say whether Read Aloud Q&A in Word handles voice the same way.
+- For voice chats in Microsoft Copilot (the Copilot app on Windows), Microsoft states that transcripts are stored and managed like regular Copilot conversations and that no audio is stored. [Microsoft documents](https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy#data-stored-about-user-interactions-with-microsoft-copilot) storage of Copilot prompts and responses in Word and their management through Content search or Microsoft Purview, including retention policies; audio storage specific to Read Aloud Q&A is not yet documented.
 
 **Security & identity**
 - Nothing new to report: the release notes describe no new connection, sign-in or permission for this feature.
@@ -130,11 +134,11 @@ Microsoft documents no switch for this feature alone. An organisation that wants
 - The release notes describe spoken questions and spoken answers. They do not describe edits or other actions taken by voice during Read Aloud.
 
 **Change & support**
-- Users may speak prompts aloud in open-plan offices and meetings, and others nearby hear both the document and the answer. No feature-specific switch exists to withhold it from a group (see the controls table).
+- Users may speak prompts aloud in open-plan offices and meetings, and others nearby hear both the document and the answer. Microsoft has not documented a feature-specific switch to withhold it from a group as of November 2026 (see the controls table).
 
 ## Cost and licensing
 
-Which licence a user needs for voice Q&A during Read Aloud is not yet published. The [Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) says users without the Microsoft 365 Copilot add-on "can use Copilot in Word, Excel, PowerPoint, and OneNote" (Microsoft 365 Copilot (Basic)), while add-on holders have "the full experience of Copilot in Word" (Premium). The [Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements) page adds that chat experiences in Word vary with the user's licence and tenant configuration.
+Microsoft has not published which licence tier includes voice Q&A during Read Aloud. The [Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) says users without the Microsoft 365 Copilot add-on "can use Copilot in Word, Excel, PowerPoint, and OneNote" (Microsoft 365 Copilot (Basic)), while add-on holders have "the full experience of Copilot in Word" (Premium). The [Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements) page adds that chat experiences in Word vary with the user's licence and tenant configuration.
 
 No Copilot Credits or pay-as-you-go meter is documented for this feature at the time of writing (November 2026). The known indirect cost is admin, communications and help-desk time.
 
@@ -178,7 +182,7 @@ Microsoft documents no setting that switches off voice Q&A in Read Aloud alone a
 ## Open questions
 
 - Which licence tier, Microsoft 365 Copilot (Basic) or Premium, includes voice Q&A during Read Aloud? Watch the Copilot release notes and the Copilot overview.
-- Is audio from a Read Aloud question stored, and are the transcripts retained and discoverable like other Copilot conversations, as Microsoft states for voice chats in Microsoft Copilot?
+- Is audio from a Read Aloud question stored? Microsoft Learn does not specifically document audio storage for this feature.
 - Will Microsoft add a Cloud Policy or admin centre setting for voice in Word, separate from turning off Copilot? Watch Message center.
 - Will the feature reach Word on Mac or the web? The release notes list Windows only.
 
@@ -191,9 +195,7 @@ impact: Medium. Word users on Windows who use Read Aloud and have Copilot in Wor
 <!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Change & support / absence: No feature-specific switch exists to withhold the feature from a group. | Found: Searched: Word Read Aloud Copilot voice admin disable Cloud Policy Microsoft Graph setting. Opened configure-copilot-admin-center, manage-privacy-controls and copilotadminsetting; their silence establishes no documented switch, not that no switch exists. | Fix: Replace 'No feature-specific switch exists to withhold it from a group' with 'Microsoft has not documented a feature-specific switch to withhold it from a group as of November 2026'.
-- [unsupported, blocker] Why it matters: second paragraph / applicability: The connected-experiences policy and sensitivity label settings are the only controls an organisation can use to withhold the feature. | Found: Searched: Word Read Aloud Copilot voice admin disable Cloud Policy Microsoft Graph setting. Opened configure-copilot-admin-center, microsoft-365-copilot-privacy and sensitivity-labels-office-apps; they document controls but not an exhaustive two-control list. | Fix: Replace the sentence beginning 'An organisation that wants to withhold it today has only the broader controls' with 'Broader documented controls include the policy that turns off Copilot in Word along with other content-analysis features, and sensitivity label settings that keep labelled documents away from Copilot in Office apps.'
-- [contradicted, blocker] Open questions: second bullet; Risk assessment: Data exposure / absence: Whether Word Read Aloud Q&A interaction text is retained and discoverable like other Copilot conversations is undocumented. | Found: When a user interacts with Microsoft Copilot (using apps such as Word, PowerPoint, Excel, OneNote, Loop, or Whiteboard), we store data about these interactions. The stored data includes the user's prompt and Copilot's response | Fix: Replace the Data exposure sentence 'Microsoft Learn does not say whether Read Aloud Q&A in Word handles voice the same way' with 'Microsoft documents storage of Copilot prompts and responses in Word and their management through Content search or Microsoft Purview, including retention policies; audio storage specific to Read Aloud Q&A is not yet documented.' Replace the second Open questions bullet with 'Is audio from a Read Aloud question stored? Microsoft Learn does not specifically document audio storage for this feature.' Cite https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy#data-stored-about-user-interactions-with-microsoft-copilot. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
+- [unsupported, blocker] front matter: defaultState / default: Voice Q&A during Read Aloud has a documented default state of on. | Found: Searched: Word Read Aloud Copilot voice Q&A admin disable Cloud Policy Microsoft Graph setting default; opened release-notes, configure-copilot-admin-center, overview-cloud-policy and copilotAdminSetting. User steps and gradual rollout are documented, but no feature-specific on-by-default statement. | Fix: Set defaultState to user-opt-in: the documented capability is used when a user starts Read Aloud and asks a spoken question, and the targeted admin-setting searches found no feature-specific switch. Do not present general Copilot rollout language as a feature-specific on-by-default statement.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: Licensing is classified as unknown despite the published product-level entitlements for Copilot in Word. | Found: **Microsoft 365 Copilot (Basic)** refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel). | Fix: Set licensing.model to 'included' for a new option inside the licensed product. Retain the Basic/Premium distinction in licensing.notes and the narrower statement 'Microsoft has not published which of these tiers includes voice Q&A during Read Aloud.' Do not claim that Basic includes this particular feature. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] Scope: Roles; Governance controls / role: The Copilot settings page says creating Cloud Policy settings requires the Office Apps admin role. | Found: For example, creating Cloud Policy settings for Microsoft 365 apps requires the **Office Apps admin** role. | Fix: Replace the role sentences with: 'The Copilot settings page specifies the Office Apps admin role; Cloud Policy's own requirements recommend Office Apps Administrator and also list Security Administrator and Global Administrator as supported roles.' Cite https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy alongside the existing Copilot settings source. | Source: https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center
 -->

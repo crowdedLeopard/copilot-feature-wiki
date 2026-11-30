@@ -2,33 +2,27 @@
   "slug": "microsoft-teams-improved-keyboard-navigation-and-default-line-numbers-in-code-blocks",
   "roadmapId": 554933,
   "title": "Microsoft Teams: keyboard navigation and line numbers by default in code blocks",
-  "status": "held",
+  "status": "verified",
   "date": "2026-11-30",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-11-30",
-    "reasons": [
-      "1 blocking finding (claim 29)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 33,
-    "confirmed": 31,
-    "unconfirmed": 1,
-    "contradicted": 1,
-    "blocker": 1,
-    "major": 1,
+    "claims": 35,
+    "confirmed": 35,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
     "minor": 0
   },
-  "summary": "Hold: the briefing labels the default state as not stated even though the roadmap explicitly describes default line numbers. The roadmap details and general Teams licensing are supported, but the categorical statement that the feature takes no action on its own goes beyond the evidence.",
+  "summary": "The briefing accurately reports the roadmap's planned behaviour, rollout status and scope, including line numbers by default. The cited Teams documentation supports the product-level licensing, and independent searches found no feature-specific administrative control, licence, price or meter.",
   "claims": [
     {
       "n": 1,
@@ -37,12 +31,67 @@
       "claim": "This roadmap change concerns code blocks in Microsoft Teams.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"title\": \"Microsoft Teams: Improved keyboard navigation and default line numbers in code blocks\"",
+      "quote": "Microsoft Teams: Improved keyboard navigation and default line numbers in code blocks",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "Microsoft plans improved keyboard controls for navigating code blocks.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Navigate code blocks more easily with improved keyboard controls and default line numbers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: defaultState; title; summary; What's changing; Why it matters; Risk assessment",
+      "type": "default",
+      "claim": "The default state is on: code blocks show line numbers by default.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Navigate code blocks more easily with improved keyboard controls and default line numbers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap describes quicker code-language selection.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Set code language quickly",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes referencing specific lines.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "reference specific lines",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The described improvements are intended to improve collaboration and workflow.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Set code language quickly and reference specific lines for improved collaboration and workflow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: status; What's changing; Scope; changes",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -53,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 8,
       "where": "front matter: targetDate; What's changing; Scope; changes",
       "type": "record",
-      "claim": "The roadmap target is May CY2026.",
+      "claim": "The roadmap target is May CY2026, presented as a target rather than a completion commitment.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"May CY2026\"",
@@ -64,21 +113,10 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
+      "n": 9,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Targeted Release as the release phases.",
+      "claim": "The listed release phases are General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -86,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "summary; front matter: platforms; What's changing; Scope; Open questions",
+      "n": 10,
+      "where": "front matter: platforms; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Desktop and Mac, not web or mobile.",
+      "claim": "The roadmap lists Desktop and Mac as the platforms.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
@@ -97,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in this roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -108,10 +146,21 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 12,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap publishes no preview date in this record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-05-11T23:15:11.",
+      "claim": "The roadmap record's modification timestamp is 2026-05-11T23:15:11.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-05-11T23:15:11\"",
@@ -119,68 +168,13 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "title; summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap describes improved keyboard controls for navigating code blocks.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Navigate code blocks more easily with improved keyboard controls and default line numbers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "title; summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap describes line numbers shown by default in code blocks.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Navigate code blocks more easily with improved keyboard controls and default line numbers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "The roadmap says users can set the code language quickly.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Set code language quickly and reference specific lines for improved collaboration and workflow.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes referencing specific lines to improve collaboration and workflow.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Set code language quickly and reference specific lines for improved collaboration and workflow.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
+      "n": 14,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the behaviour of this specific client improvement.",
+      "claim": "Microsoft Learn does not yet describe this particular keyboard-navigation and default-line-number update.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams code blocks default line numbers keyboard navigation; Teams code blocks keyboard navigation hide copying rollout. Read messaging-policies-in-teams and cards-format search excerpts; the latter describes Adaptive Cards, not this client improvement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap does not specify which keyboard keys are added.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Navigate code blocks more easily with improved keyboard controls and default line numbers. Set code language quickly and reference specific lines for improved collaboration and workflow.",
+      "quote": "Searched: \"Teams\" \"code blocks\" \"keyboard\"; Microsoft Teams code blocks improved keyboard navigation 554933 prerequisites. Read Learn results, including Format cards in Teams; Adaptive Card CodeBlock documentation describes a different surface, not this update.",
       "severity": null,
       "fix": null
     },
@@ -188,7 +182,7 @@
       "n": 15,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap does not say whether users can hide line numbers.",
+      "claim": "The roadmap does not identify the new keyboard keys or shortcuts.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Navigate code blocks more easily with improved keyboard controls and default line numbers. Set code language quickly and reference specific lines for improved collaboration and workflow.",
@@ -197,9 +191,9 @@
     },
     {
       "n": 16,
-      "where": "What's changing",
+      "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap does not describe what happens to previously sent code blocks.",
+      "claim": "The roadmap does not say whether users can hide the line numbers.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Navigate code blocks more easily with improved keyboard controls and default line numbers. Set code language quickly and reference specific lines for improved collaboration and workflow.",
@@ -208,9 +202,9 @@
     },
     {
       "n": 17,
-      "where": "Why it matters",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap does not say whether copying a code block includes its line numbers.",
+      "claim": "The roadmap does not explain what happens to previously sent code blocks.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Navigate code blocks more easily with improved keyboard controls and default line numbers. Set code language quickly and reference specific lines for improved collaboration and workflow.",
@@ -219,20 +213,64 @@
     },
     {
       "n": 18,
-      "where": "Why it matters",
+      "where": "Why it matters; rationale: risk",
       "type": "record",
-      "claim": "The change improves the existing code block experience rather than introducing code blocks as a new capability.",
+      "claim": "The roadmap describes improving existing code blocks rather than introducing code sharing for the first time.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Navigate code blocks more easily with improved keyboard controls and default line numbers.",
+      "quote": "Microsoft Teams: Improved keyboard navigation and default line numbers in code blocks",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
+      "where": "controls[0]; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No feature-specific tenant UI or automation control is documented for these line numbers, keyboard controls or language selection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams code blocks line numbers keyboard controls admin disable Set-CsTeamsMessagingPolicy Microsoft Graph; \"Teams\" \"code blocks\" \"line numbers\" \"policy\". Opened Manage messaging policies in Teams and Set-CsTeamsMessagingPolicy; neither documents this control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The Teams messaging policy settings page lists no code block option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"code blocks\" \"line numbers\" \"policy\". Opened https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams and read its Messaging policy settings list; no code block, line-number or code-language option appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The Set-CsTeamsMessagingPolicy reference lists no code block option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams code blocks line numbers keyboard controls admin disable Set-CsTeamsMessagingPolicy Microsoft Graph. Opened the Set-CsTeamsMessagingPolicy reference, read both syntax sets and searched its full text for code block, line number, keyboard and language; no such option appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Whether copying a code block includes the new line numbers remains undocumented in the sources found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"code blocks\" \"hide\" \"copy\"; \"Teams\" \"code block\" \"copying\". Read Learn results for Format cards in Teams and Working with Microsoft Teams messaging APIs in Microsoft Graph; neither states whether copying includes these line numbers. The roadmap is also silent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes no change to who can access code blocks or where they are stored.",
+      "claim": "The roadmap describes display and navigation changes, not changes to code-block visibility or storage.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Navigate code blocks more easily with improved keyboard controls and default line numbers. Set code language quickly and reference specific lines for improved collaboration and workflow.",
@@ -240,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 24,
       "where": "Risk assessment: Security & identity; rationale: risk",
       "type": "record",
       "claim": "The roadmap describes no change to sign-in, permissions or external sharing.",
@@ -251,21 +289,21 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The feature takes no action on its own.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Teams code blocks automatically; Teams code blocks keyboard navigation hide copying rollout. Read the roadmap and messaging-policies-in-teams; cards-format excerpts concern Adaptive Cards. No passage establishes this categorical behaviour claim.",
-      "severity": "major",
-      "fix": "Replace 'No change: the feature takes no action on its own.' with 'No change described: the roadmap item describes no new automated action.'"
+      "n": 25,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new automated action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Navigate code blocks more easily with improved keyboard controls and default line numbers. Set code language quickly and reference specific lines for improved collaboration and workflow.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 22,
+      "n": 26,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Teams can be licensed through qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "claim": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
       "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
@@ -273,7 +311,18 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft Teams can also be licensed as a standalone SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The Teams service description lists Chat as available in every plan column shown.",
@@ -284,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 29,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The licensing model is included in the licensing already required for Teams.",
+      "claim": "The licensing model is included under the existing Teams product entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
       "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
@@ -295,65 +344,43 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 30,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No licence or add-on specific to this code block change is published.",
+      "claim": "No licence or add-on specific to this code-block update is published in the documentation found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"code block\" \"license\"; \"Teams\" \"code blocks\" license pricing meter. Opened Teams service description; read returned Adaptive Card excerpts. Found general Teams licensing, not a feature-specific licence or add-on.",
+      "quote": "Searched: Teams code blocks line numbers pricing license add-on meter. Opened the Teams service description and read results from Microsoft Teams add-on licenses and Teams Premium licensing; no feature-specific entitlement for this update was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 31,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "No price specific to this code block change is published.",
+      "claim": "No price specific to this code-block update is published in the documentation found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"code block\" \"pricing\". Opened Teams service description; read Teams interoperability pricing search excerpts. No price specific to code block navigation or line numbers was found.",
+      "quote": "Searched: Teams code blocks line numbers pricing license add-on meter. Opened the Teams service description and read results from Microsoft Teams add-on licenses and Teams Premium licensing; no separate price for this update was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 32,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No meter is documented for this feature.",
+      "claim": "No meter is documented specifically for this feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"code blocks\" \"meter\"; \"Teams\" \"code block\" \"pricing\". Opened Teams service description; read Teams interoperability pricing excerpts. No meter for the code block improvements was found.",
+      "quote": "Searched: Teams code blocks line numbers pricing license add-on meter. Opened the Teams service description and read Learn licensing search results; none identifies a meter for code-block keyboard navigation, default line numbers or language selection.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "controls[0]; summary; Why it matters; Governance controls",
-      "type": "absence",
-      "claim": "No feature-specific tenant UI or automation control is documented for line numbers, keyboard navigation or language selection.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"code blocks\" \"policy\" disable; Teams code blocks line numbers admin disable messaging policy Set-CsTeamsMessagingPolicy. Read messaging-policies-in-teams and searched the full Set-CsTeamsMessagingPolicy reference for code, snippet, format, line numbers and keyboard: no option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The default state is unknown and Microsoft has not stated what happens on arrival.",
-      "status": "contradicted",
-      "source": "roadmap record",
-      "quote": "Navigate code blocks more easily with improved keyboard controls and default line numbers.",
-      "severity": "blocker",
-      "fix": "Set defaultState to 'on'. Replace 'Microsoft has not stated what happens on arrival or whether any admin action is needed' with 'The roadmap describes line numbers appearing by default; Microsoft has not documented a feature-specific admin action'."
-    },
-    {
-      "n": 30,
+      "n": 33,
       "where": "Scope: Users",
       "type": "record",
-      "claim": "The roadmap describes code block users without narrowing the audience by role or licence.",
+      "claim": "The roadmap describes code-block users without adding a role or licence restriction.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Navigate code blocks more easily with improved keyboard controls and default line numbers. Set code language quickly and reference specific lines for improved collaboration and workflow.",
@@ -361,41 +388,30 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 34,
       "where": "Scope: Prerequisites",
       "type": "absence",
-      "claim": "No prerequisites specific to this improvement are stated.",
+      "claim": "No prerequisites specific to this update are stated in the record or documentation found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Teams code blocks keyboard navigation line numbers prerequisites admin action enable Set-CsTeamsMessagingPolicy. Read roadmap, messaging-policies-in-teams and Teams service description; no prerequisites specific to this improvement were found.",
+      "quote": "Searched: Microsoft Teams code blocks improved keyboard navigation 554933 prerequisites. Read the roadmap, Teams service description, messaging policy documentation and Learn results; no prerequisite specific to this update was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Change & support",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether copying a code block includes the line numbers introduced by this change.",
+      "n": 35,
+      "where": "Scope: Platforms; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not list web or mobile platforms for this update.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"code blocks\" \"copy\" \"numbers\"; Teams code blocks default line numbers keyboard navigation hide copy line numbers keyboard shortcuts. Read roadmap and cards-format excerpts; no passage addressed copying line numbers in this client improvement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "Microsoft has not documented a feature-specific administrative action needed for this change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Teams code blocks keyboard navigation line numbers prerequisites admin action enable Set-CsTeamsMessagingPolicy. Read roadmap, messaging-policies-in-teams and Set-CsTeamsMessagingPolicy reference; found no feature-specific administrative action.",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-30T14:16:13.411Z",
+    "at": "2026-11-30T20:08:03.219Z",
     "summary": {
       "links": 4,
       "unreachable": 0,
@@ -430,5 +446,12 @@
     "controlChecks": [],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-11-30",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

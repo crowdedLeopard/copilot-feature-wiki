@@ -1,0 +1,751 @@
+{
+  "slug": "m365-copilot-link-meetings-to-crm-records-automatically-with-ai",
+  "roadmapId": 567004,
+  "title": "Microsoft 365 Copilot: AI links meetings to CRM records automatically",
+  "status": "held",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-30",
+    "reasons": [
+      "1 blocking finding (claim 19)"
+    ]
+  },
+  "counts": {
+    "claims": 56,
+    "confirmed": 54,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "Hold: the briefing treats Dataverse storage of Sales agent meeting insights as an indirect cost, but Microsoft explicitly excludes those insight tables from storage charges. It also asserts that automatic linking widens the meetings matched, which the roadmap and documentation do not establish.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Microsoft plans to connect meetings to the correct CRM records automatically.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature saves you time by automatically connecting your meetings to the correct CRM records.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The planned linking supplies deal insights when preparing for customer conversations.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You have the right deal insights at your fingertips when preparing for customer conversations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "Scope: Users; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap describes a selling and customer-meeting preparation use case.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "so you can focus less on updating records and more on selling with confidence and context.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap status remains In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is September CY2026, already past on the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-07-08T23:10:57.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-07-08T23:10:57\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Learn does not yet describe the specific automatic CRM-linking feature beyond the roadmap plan.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"567004\" \"meetings\" CRM automatically' and '\"Copilot\" \"Link meetings\" \"automatically\" CRM'; opened meeting-prep, use-sales-chat, functional-overview and the Sales agent FAQ. Found related meeting experiences, not documentation identifying this roadmap feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated the arrival default for this automatic-linking feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Sales agent automatically link meetings CRM records default licensing meter identity confirmation'; read meeting-prep and both access-settings pages. Their defaults concern existing Sales agent capabilities, not this roadmap feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.model and notes; summary; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Feature-specific licensing is unpublished and the licensing model is unknown.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
+      "severity": "minor",
+      "fix": "Set licensing.model to included under the standard's product-level licensing rule. Replace the first licensing note sentence with: 'Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites; no licensing specific to automatic CRM linking is published.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. Preserve the narrower feature-specific uncertainty in the prose."
+    },
+    {
+      "n": 14,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Sales agent FAQ states that users must have a Microsoft 365 Copilot licence to access Sales agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq",
+      "quote": "You must have a Microsoft 365 Copilot license to access Sales agent.",
+      "severity": "minor",
+      "fix": "Keep the FAQ attribution, then add: 'However, Use Sales agent in Microsoft 365 Copilot also documents Dynamics 365 Sales Enterprise or Premium access without a Microsoft 365 Copilot licence for CRM data only; Microsoft 365 Graph grounding requires the Copilot licence.' The differing guidance is at https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat, already cited."
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The FAQ describes Sales agent as available as part of the Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq",
+      "quote": "Although Sales agent is available as part of Microsoft 365 Copilot license, your CRM administrator must configure the CRM tables that users can access through Sales agent",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The use-sales-chat page states that specific meeting preparation card licensing requirements apply and points to Product Terms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+      "quote": "Specific licensing requirements apply when you use meeting preparation card Microsoft 365 Copilot. Learn more in Microsoft Product Terms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Dynamics 365 Sales Enterprise or Premium access can make users eligible for Sales agent and automatic distribution.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "Access to either Dynamics 365 Sales Enterprise or Dynamics 365 Sales Premium can make a user eligible for Sales agent and automatic distribution.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter specific to this automatic-linking feature is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Copilot Sales automatically linking meetings CRM records licensing pricing billing meter'; read use-sales-chat, the FAQ, functional-overview, data-handling and the Microsoft Copilot service description. No meter for this particular linking feature was identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "cost",
+      "claim": "Dataverse storage of Sales agent meeting insights is an indirect cost.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/data-handling",
+      "quote": "These tables are internal to Sales agent. The Power Platform admin center excludes them from storage usage reporting and charges, so you don't need to monitor them for storage capacity entitlements or overages.",
+      "severity": "blocker",
+      "fix": "Replace the indirect-cost bullet with '**Indirect costs:** admin time in the Sales agent settings.' Remove the claim that storing these meeting insights incurs a Dataverse storage cost."
+    },
+    {
+      "n": 20,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Sales > Settings > Tenant > Access settings > Allow access to Sales agent > Microsoft 365 Copilot reaches the tenant application control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "Under Tenant, select Access settings. ... Select Allow access to Sales agent. ... Microsoft 365 Copilot: Allows access to the Sales agent in Microsoft 365 Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Sales > Settings > Environment > Access settings > Allow meeting insights reaches the meeting insight storage control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
+      "quote": "Under Environment, select Access settings. ... Select Allow meeting insights. ... In the Allow meeting insights pane, turn on or off the toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Sales > Settings > Environment > Access settings > Allow access to Sales Chat reaches the environment Sales data access control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
+      "quote": "Under Environment, select Access settings. ... Select Allow access to Sales Chat. ... In the Allow access to Sales Chat pane, turn on or off the toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Scope: Roles; Governance guidance: Before rollout; Governance controls table",
+      "type": "role",
+      "claim": "Tenant access settings require Global Administrator, Exchange Administrator or Power Platform Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "You must have one of the following Microsoft Entra roles: Global Administrator; Exchange Administrator; Power Platform Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note; Scope: Roles; Governance controls table",
+      "type": "role",
+      "claim": "Dynamics 365 administrator settings require System Administrator or System Customizer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/administrator-settings-sales-app",
+      "quote": "Dynamics 365: You must have the System Administrator or System Customizer role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Scope: Roles; Governance controls table",
+      "type": "role",
+      "claim": "Salesforce administrator settings require Modify All Data or Manage Data Integrations in the user profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/administrator-settings-sales-app",
+      "quote": "Salesforce: Your user profile must have the Modify All Data or Manage Data Integrations permission. Permissions need to be set in your user profile, not in a permission set that's assigned to you.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].governs and note; Risk assessment: Data exposure; Governance controls table",
+      "type": "default",
+      "claim": "Allow meeting insights defaults on and controls storage of recorded sales-meeting insights in Dataverse for all users or selected groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
+      "quote": "By default, the feature is turned on, so post-meeting insights ... are stored in Dataverse. You can choose to store meeting insights for all users or for specific security groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].note; Governance controls table",
+      "type": "default",
+      "claim": "The environment Sales agent access setting defaults on for all users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
+      "quote": "By default, Sales agent is turned on for all users. You can choose to restrict access to specific security groups or turn off the feature entirely.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].governs and note; Governance controls table and following prose",
+      "type": "behaviour",
+      "claim": "Turning off Allow access to Sales Chat leaves installed Sales visible and able to answer without Sales data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
+      "quote": "users who have Sales agent installed will still see Sales as an agent in Microsoft 365 Copilot. They can still ask questions and get responses, but the responses will not include any Sales data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation is documented for the Sales agent tenant application access control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Sales agent tenant access settings Allow access Sales agent Microsoft Graph API PowerShell Dataverse configuration table'; read access-settings-apps and searched SalesAgentConfiguration/V2 entity references. No documented operation sets this application's access toggle or group lists.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation is documented for Allow meeting insights.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Sales agent\" \"Allow meeting insights\" API'; read access-settings and searched salesinsightssettings and SalesAgentConfiguration/V2 entity references. No documented API property was mapped to this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation is documented for Allow access to Sales Chat.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Sales agent\" \"Allow access to Sales Chat\" API'; read access-settings and searched salesinsightssettings and SalesAgentConfiguration/V2 entity references. No documented API property was mapped to this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[3].ui and api; Governance controls table; rationale: risk",
+      "type": "absence",
+      "claim": "No UI or API switch specific to automatic meeting-to-CRM linking is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"automatic\" \"linking\" \"meetings\" \"CRM\" \"Copilot\" settings'; read both access-settings pages and administrator-settings-sales-app, and searched SalesAgentConfiguration/V2 and salesinsightssettings references. Found existing meeting and access settings, not this feature's switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].note; Governance controls prose; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not confirmed that these Sales agent controls govern the specific planned automatic-linking feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"567004\" \"meetings\" CRM automatically' and '\"automatic\" \"linking\" \"meetings\" \"CRM\" \"Copilot\" settings'; read meeting-prep, access-settings-apps and access-settings. Their stated reach is Sales agent, while the record does not identify this feature as Sales agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Whether this specific feature uses the existing Dataverse insight store is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Sales agent automatic meeting CRM linking settings default confirmation identity Dataverse Bing supported CRM'; read data-handling, meeting-prep and access-settings. They identify Sales agent insight storage, not storage for the unnamed implementation of this roadmap feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Whether this specific feature performs the existing meeting preparation Bing lookup is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Sales agent automatic meeting CRM linking settings default confirmation identity Dataverse Bing supported CRM'; read the FAQ's Bing Search section and meeting-prep. Neither identifies the planned automatic-linking feature as using Bing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The identity used for the planned automatic linking is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Sales agent automatically link meetings CRM records default licensing meter identity confirmation'; read meeting-prep, FAQ and access-settings-apps. No identity for this particular automatic-linking feature was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not said whether a seller confirms the automatic match.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Sales agent automatically link meetings CRM records default licensing meter identity confirmation'; read meeting-prep and use-sales-chat. The latter requires confirmation for CRM updates, but does not identify automatic meeting linking as one of those operations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the planned automatic link updates the CRM record.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Sales agent automatically link meetings CRM records default licensing meter identity confirmation'; read meeting-prep, use-sales-chat and search excerpts for save-additional-details-outlook. Existing save/update operations do not establish the write behaviour of this roadmap feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Scope: CRMs",
+      "type": "behaviour",
+      "claim": "Sales agent connects to Dynamics 365 Sales and Salesforce.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/functional-overview",
+      "quote": "The Sales agent connects to Salesforce Sales Cloud and Microsoft Dynamics 365 Sales and can be configured to connect to other sales solutions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope: CRMs",
+      "type": "absence",
+      "claim": "The supported CRMs for this specific automatic-linking feature are not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Sales agent automatic meeting CRM linking settings default confirmation identity Dataverse Bing supported CRM'; read functional-overview, FAQ and meeting-prep. These establish Sales agent's CRMs but do not identify the implementation or supported CRMs of this roadmap item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The meeting preparation documentation says a meeting can only be linked to a CRM record from the Sales pane in Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/meeting-prep",
+      "quote": "Note that meeting can only be linked to a CRM record from the Sales pane in Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "After identifying an opportunity, Sales agent soft-links related unsaved meetings, including meetings organized by other team members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/meeting-prep",
+      "quote": "uses AI-powered soft-linking to scan and match the other unsaved meetings related to this opportunity, including meetings organized by other team members, such as peer sellers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Meeting insights are linked to only one CRM opportunity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/meeting-prep",
+      "quote": "Meeting insights are linked only to one opportunity in CRM.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Existing Sales agent meeting insights can be accessed by meeting attendees and by people with access to the CRM opportunity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/meeting-prep",
+      "quote": "Insights of a meeting are accessible to those who attended the meeting and to those who have access to the opportunity in CRM.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Sales agent uses Bing web search for public profile lookups of external meeting participants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq",
+      "quote": "For External attendees, the service performs a public profile lookup for external participants to provide role and background context.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Sales agent respects users' CRM permissions for environments, records, tables and fields.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "Users can access only the CRM environments, records, tables, and fields permitted by their assigned security roles and privileges.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Sales agent brings CRM sales insights into Outlook, Teams and Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "Sales agent: Manage access separately in Microsoft 365 Copilot, the Sales pane in Outlook, Teams, and Dynamics 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls prose; controls[0..2].ui surface and path prefix",
+      "type": "admin-path",
+      "claim": "Administrator settings are reached through Sales > Settings in Outlook or Teams, using administrator credentials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/administrator-settings-sales-app",
+      "quote": "Sign in to Outlook or Teams with your administrator credentials. ... On the left navigation pane, select Sales. ... Select the Settings tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls prose; controls[1..2].scope",
+      "type": "applicability",
+      "claim": "Environment settings apply to the CRM environment signed in to.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/administrator-settings-sales-app",
+      "quote": "The settings apply to the CRM environment that you sign in to. To customize the Sales agent for a different environment, switch to that environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls prose",
+      "type": "applicability",
+      "claim": "Sales agent access troubleshooting requires agents and Sales to be allowed in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "Verify that agents and Sales are allowed in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "Access setting changes can take up to 15 minutes to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "Access setting changes can take up to 15 minutes to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance guidance: At rollout; controls[0].governs",
+      "type": "admin-path",
+      "claim": "Microsoft advises Sales agent allow-list pilots to use Set access restrictions > Allow access groups and clear Restrict auto-installed users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "When you pilot Sales agent with an allow list, clear Restrict auto-installed users, and then use groups under Allow access to limit the pilot to selected users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The meeting insights setting documentation excludes private meetings from Dataverse insight storage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
+      "quote": "If a meeting is marked as Private, the meeting insights won't be stored in Dataverse, regardless of the settings you choose.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The planned automatic CRM link widens what meetings are matched relative to existing Sales agent soft-linking.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Copilot\" \"Link meetings\" \"automatically\" CRM' and 'Sales agent automatically link meetings CRM records default licensing meter identity confirmation'; read meeting-prep and use-sales-chat. Neither they nor the roadmap compare the matching scope with existing soft-linking.",
+      "severity": "major",
+      "fix": "Remove '; an automatic CRM link widens what is matched' and end the preceding statement with a full stop. Retain the documented existing soft-linking behaviour."
+    },
+    {
+      "n": 55,
+      "where": "front matter: licensing.notes; What's changing; Governance controls prose",
+      "type": "record",
+      "claim": "The roadmap does not identify Sales agent as the implementing product.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]; \"description\": \"This feature saves you time by automatically connecting your meetings to the correct CRM records.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls prose; controls[0].scope",
+      "type": "applicability",
+      "claim": "The tenant access settings govern access across the tenant rather than only the signed-in CRM environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "As an administrator, you can use tenant-level access settings to control access to Sales agent and Dynamics 365 Sales plugins",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T20:07:59.284Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=567004",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-sales-copilot/meeting-prep",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-sales-copilot/administrator-settings-sales-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-sales-copilot/functional-overview",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users can use Sales agent in Microsoft 365 Copilot, and which security groups",
+        "docs": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+        "reachable": true,
+        "segments": [
+          "Sales",
+          "Settings",
+          "Access settings",
+          "Allow access to Sales agent",
+          "Microsoft 365 Copilot"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether post-meeting insights from recorded sales meetings are stored in Dataverse, and for whom",
+        "docs": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
+        "reachable": true,
+        "segments": [
+          "Sales",
+          "Settings",
+          "Access settings",
+          "Allow meeting insights"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether Sales agent answers with Sales data in an environment",
+        "docs": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings",
+        "reachable": true,
+        "segments": [
+          "Sales",
+          "Settings",
+          "Access settings",
+          "Allow access to Sales Chat"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

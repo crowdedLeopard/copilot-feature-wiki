@@ -14,7 +14,7 @@ previewDate: null
 risk: "medium"
 cost: "low"
 impact: "medium"
-defaultState: "on"
+defaultState: "unknown"
 action: "act-now"
 licensing:
   model: "included"
@@ -95,19 +95,23 @@ changes:
     note: "New briefing: vision is launched for Microsoft Copilot licence holders; covers the Screen and camera sharing setting and its preview Graph automation."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected the default state to Not stated, as Microsoft gives no default for the Screen and camera sharing setting; removed the monitorOnly drift-monitor checklist step."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 59
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "0f3b3ea9ec1d34ade544d58c8b4cc324"
+  claims: 65
+  confirmed: 65
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "150d6d7f3908c89192f04d9c9c7d4140"
 ---
 
 ## What's changing
@@ -122,7 +126,7 @@ The roadmap item is **Launched** at General Availability, with a target of June 
 
 Vision opens a new route into Copilot: alongside files and messages, Copilot receives images of whatever the user chooses to show, including app interfaces on desktop and anything in front of a phone camera. Microsoft describes visual input as user-initiated and session-bound, so the decision about what is shared rests with each user at the moment of sharing.
 
-Microsoft's Get started page lists a Microsoft Copilot licence, microphone access and, on mobile, camera permission as what a work user needs, with no administrator step. In a tenant where nobody acts, licensed users can therefore use vision now. The one tenant switch is **Screen and camera sharing** in the Microsoft 365 admin center; decide whether to leave it on, and tell users what they should not show Copilot.
+Microsoft's Get started page lists a Microsoft Copilot licence, microphone access and, on mobile, camera permission as what a work user needs, with no administrator step. Microsoft has not stated the default of the Screen and camera sharing setting. The one tenant switch is **Screen and camera sharing** in the Microsoft 365 admin center; decide how to configure it, and tell users what they should not show Copilot.
 
 ## Risk assessment
 
@@ -174,7 +178,6 @@ Microsoft's Get started page lists a Microsoft Copilot licence, microphone acces
 - Brief the help desk on the daily voice allowance and the in-app notices users see as they approach it.
 
 ### After rollout
-- Add a Tenant Configuration Management monitor in monitorOnly mode for the screen and camera sharing resources if you track Copilot settings for drift, after confirming neither is set in a group-level policy in the Microsoft 365 Apps admin center.
 - Revisit the decision when Microsoft publishes the daily allowance or changes what vision can do.
 
 ## Governance controls
@@ -204,16 +207,13 @@ Microsoft's Get started page lists a Microsoft Copilot licence, microphone acces
 - Can Copilot Chat users without a Microsoft Copilot licence use vision? The Get started page says it applies to free Copilot Chat, yet lists a Microsoft Copilot licence for work accounts.
 
 <!-- rationale
-risk: Medium. Whatever a licensed user shows on screen or to the camera can reach Copilot without an admin step, but one tenant setting turns screen and camera sharing off and audio and video are deleted after 48 hours.
+risk: Medium. Whatever a licensed user shows on screen or to the camera can reach Copilot during a user-initiated sharing session, but one tenant setting turns screen and camera sharing off and audio and video are deleted after 48 hours.
 cost: Low. Vision comes with the Microsoft Copilot licence; Microsoft's vision pages describe a daily allowance shared with voice and name no meter, so the cost is admin and communication time.
 impact: Medium. Only users with a Microsoft Copilot licence who start a voice chat with Copilot see it; help desks may get questions about usage limits and wrong-screen answers.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; Why it matters; rationale: risk / default: Vision is on by default and licensed users can use it without an administrator taking any action. | Found: Searched: '"Screen and camera sharing" "default"' and '"vision" "screen" "default" "Copilot"'; read Configure Copilot settings, both cited vision support pages and Use vision. These describe availability and user initiation, not the tenant setting's default. | Fix: Set defaultState to unknown. Replace 'In a tenant where nobody acts, licensed users can therefore use vision now' with 'Microsoft has not stated the default of the Screen and camera sharing setting.' Replace 'decide whether to leave it on' with 'decide how to configure it'. In the risk rationale replace 'without an admin step' with 'during a user-initiated sharing session'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; controls[0].note / command: POST /beta/admin/configurationManagement/configurationMonitors with mode applyOnce and a baseline for the sharing resources can change the sharing settings. | Found: Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode. | Fix: Add to controls[0].note: 'Each baseline resource sets properties.value as the string "0" or "1".' The property is documented at https://learn.microsoft.com/graph/utcm-copilot-resources; retain the existing warning about the documented value semantics. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist recommends a monitorOnly drift monitor, but the controls table describes only the applyOnce operation that changes sharing settings. | Found: Add a Tenant Configuration Management monitor in monitorOnly mode ...; table note: The request body sets mode (applyOnce) | Fix: Remove the After rollout bullet beginning 'Add a Tenant Configuration Management monitor in monitorOnly mode'; this avoids recommending a monitoring control that has no corresponding row.
+- [supported, minor] controls[0].api / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the sharing configuration with mode applyOnce and a baseline. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Append to controls[0].note: 'Each baseline resource sets properties.value as a string, "0" or "1", as documented at https://learn.microsoft.com/graph/utcm-copilot-resources.' Keep the existing warning that the block-setting polarity is unclear. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

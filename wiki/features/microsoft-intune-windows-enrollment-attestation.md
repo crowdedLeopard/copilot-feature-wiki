@@ -37,6 +37,9 @@ sources:
   - title: "Intune Reports and Properties Available Using Graph API"
     url: "https://learn.microsoft.com/intune/device-management/reports/ref-graph-available-reports"
     kind: "learn"
+  - title: "TPM fundamentals"
+    url: "https://learn.microsoft.com/windows/security/hardware-security/tpm/tpm-fundamentals"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap: Microsoft Intune: Windows enrollment attestation"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=378649"
     kind: "roadmap"
@@ -73,7 +76,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Tenant administration > Roles > All roles > Create > Basics > Permissions"
+      path: "Tenant administration > Roles > All roles > Create > Basics > Permissions > Remote tasks > Indicates remote device action to initiate Mobile Device Management (MDM) attestation if device is capable for it"
       docs: "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role"
     api:
       kind: "graph"
@@ -90,7 +93,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/deviceManagement/roleAssignments"
       docs: "https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0"
-    note: "The request body sets members and resourceScopes. Needs Intune Role Administrator or a custom role with Roles permissions."
+    note: "The request body sets members and resourceScopes. The assign-role page requires Intune Role Administrator, or a custom role with Roles: Assign, Create, Delete, Read and Update, plus Organization: Read."
 confidence: "medium"
 created: "2026-11-30"
 updated: "2026-11-30"
@@ -100,19 +103,23 @@ changes:
     note: "New briefing: TPM attestation at Windows enrollment, the Device attestation status report, the Attest device action and its role permission and Graph beta call."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected the role needed to manage Intune role assignments to the assign-role page's permission set, noted the create-custom-role page's differing role, extended the custom-role path to the attestation permission and removed an app-permission checklist item."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 67
-  confirmed: 65
-  unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "4e5f2eacce139b537366e0e39a18936e"
+  confirmed: 66
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "8119402e76b7bc7d77a9eb4e9128da44"
 ---
 
 ## What's changing
@@ -181,7 +188,6 @@ Plan to treat the report as evidence and a work queue. The Learn page describes 
 - Retry Attest device for the status details the Learn page lists as worth retrying before escalating.
 - Send "TPM isn't ready" devices to the help desk for a TPM ownership reset and "TPM isn't available" devices for firmware updates.
 - Confirm backups exist before any TPM troubleshooting that needs a Wipe and Reset.
-- Restrict any app granted DeviceManagementManagedDevices.PrivilegedOperations.All for scripted attestation to the accounts that need it.
 
 ## Governance controls
 
@@ -191,13 +197,13 @@ Plan to treat the report as evidence and a work queue. The Learn page describes 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Attestation of selected Windows devices on demand (Attest device action)</strong><br><small class="controls__note">Up to 100 devices at a time, at least 1 minute apart. Graph permission: DeviceManagementManagedDevices.PrivilegedOperations.All; beta API.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Reports › Device Management › Device attestation status (preview) › device › Attest device <a href="https://learn.microsoft.com/intune/device-enrollment/windows/attestation" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/managedDevices/{managedDeviceId}/initiateDeviceAttestation</code> <a href="https://learn.microsoft.com/graph/api/intune-devices-manageddevice-initiatedeviceattestation?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which Intune roles may run the Attest device action</strong><br><small>Tenant</small><br><small class="controls__note">Grant Remote tasks: Indicates remote device action to initiate MDM attestation. The request body sets rolePermissions. Built-in Help Desk Operator and School Administrator include it.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › All roles › Create › Basics › Permissions <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceManagement/roleDefinitions</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which administrators hold the role and which users or devices they manage</strong><br><small>Group</small><br><small class="controls__note">The request body sets members and resourceScopes. Needs Intune Role Administrator or a custom role with Roles permissions.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › All roles › role › Assignments › + Assign › Basics › Admin Groups › Add groups › group › Scope (Groups) <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceManagement/roleAssignments</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which Intune roles may run the Attest device action</strong><br><small>Tenant</small><br><small class="controls__note">Grant Remote tasks: Indicates remote device action to initiate MDM attestation. The request body sets rolePermissions. Built-in Help Desk Operator and School Administrator include it.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › All roles › Create › Basics › Permissions › Remote tasks › Indicates remote device action to initiate Mobile Device Management (MDM) attestation if device is capable for it <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceManagement/roleDefinitions</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which administrators hold the role and which users or devices they manage</strong><br><small>Group</small><br><small class="controls__note">The request body sets members and resourceScopes. The assign-role page requires Intune Role Administrator, or a custom role with Roles: Assign, Create, Delete, Read and Update, plus Organization: Read.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › All roles › role › Assignments › + Assign › Basics › Admin Groups › Add groups › group › Scope (Groups) <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceManagement/roleAssignments</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 - The **Attest device** permission is named slightly differently on two Learn pages: the custom role page lists it under Remote tasks as "Indicates remote device action to initiate Mobile Device Management (MDM) attestation if device is capable for it"; the attestation page shortens it. It is the same Remote tasks permission.
-- Managing Intune roles and assignments needs the Intune Role Administrator built-in role or a custom role with the Roles permissions the assign-role page lists. The **Scope (Groups)** page of an assignment limits the users or devices the assigned admins may manage.
+- The [assign-role page](https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role) requires Intune Role Administrator, or a custom role with Roles: Assign, Create, Delete, Read and Update, plus Organization: Read. The [create-custom-role page](https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role) instead names the Microsoft Entra Intune Service Administrator role for creating, editing or assigning roles. The **Scope (Groups)** page of an assignment limits the users or devices the assigned admins may manage.
 - The Graph action `initiateDeviceAttestation` is documented under `/beta/`, which Microsoft says is subject to more frequent change.
 - The Graph reports reference lists an export named `TpmAttestationStatus` with AttestationStatus, AttestationStatusDetail, TpmVersion and TpmManufacturer columns, but associates it with the Device encryption status report rather than this one.
 
@@ -215,12 +221,8 @@ cost: Low. The feature comes with the Intune licence each user or device already
 impact: Low. What Microsoft documents is an admin report and an admin device action; Intune administrators and help desk staff are the people who notice.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].note; Governance controls: role-management prerequisite / role: Managing Intune roles and assignments requires Intune Role Administrator or a custom role with Roles permissions. | Found: A custom role that includes the following permissions and actions: Roles: - Assign - Create - Delete - Read - Update Organization: - Read | Fix: Replace the prerequisite in controls[2].note, the rendered table and the prose with: 'The assign-role page requires Intune Role Administrator, or a custom role with Roles: Assign, Create, Delete, Read and Update, plus Organization: Read.' Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role. Add: 'The create-custom-role page instead names the Microsoft Entra Intune Service Administrator role for creating, editing or assigning roles.' This preserves the disagreement with https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: TPM explanation / behaviour: A Trusted Platform Module is a security chip that holds keys. | Found: A TPM is a microchip designed to provide basic security-related functions, primarily involving encryption keys. | Fix: Add https://learn.microsoft.com/windows/security/hardware-security/tpm/tpm-fundamentals to sources for the explanation of TPM hardware and keys. | Source: https://learn.microsoft.com/windows/security/hardware-security/tpm/tpm-fundamentals
-- [supported, minor] controls[1].ui; Governance controls: second table row / admin-path: The custom-role path is Tenant administration > Roles > All roles > Create > Basics > Permissions. | Found: choose Tenant administration > Roles > All roles > Create. ... On the Permissions page, choose the permissions you want to use with this role. | Fix: The path stops on the page holding the control. Extend it to 'Tenant administration > Roles > All roles > Create > Basics > Permissions > Remote tasks > Indicates remote device action to initiate Mobile Device Management (MDM) attestation if device is capable for it.' The feature page documents setting that permission to Yes. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
-- [contradicted, minor] Governance guidance: After rollout, final bullet / consistency: The checklist tells administrators to restrict apps granted DeviceManagementManagedDevices.PrivilegedOperations.All, but the controls table has no app-permission control. | Found: Restrict any app granted DeviceManagementManagedDevices.PrivilegedOperations.All for scripted attestation to the accounts that need it. The table covers Attest device, Intune role permissions and Intune role assignments. | Fix: Remove the final After rollout bullet about restricting apps granted DeviceManagementManagedDevices.PrivilegedOperations.All; it directs configuration of a control absent from the table.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: There is no change to user data. | Found: Searched: "Windows enrollment attestation" "user data". Read Windows enrollment attestation, its report fields and TPM fundamentals. These describe the attestation and report but do not state a blanket assurance that user data is unchanged. | Fix: Remove 'No change to user data: ' and retain 'The documented feature is a check on where the enrollment key is stored and a report listing device name, device ID, UPN, OS and TPM details for administrators.'
 -->

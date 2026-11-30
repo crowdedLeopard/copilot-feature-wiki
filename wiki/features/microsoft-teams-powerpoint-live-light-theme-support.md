@@ -28,6 +28,9 @@ sources:
   - title: "MC1462473: (Updated) Microsoft Teams: PowerPoint Live introduces light mode for presenters"
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1462473"
     kind: "message-center"
+  - title: "Present from PowerPoint Live in Microsoft Teams"
+    url: "https://support.microsoft.com/office/present-from-powerpoint-live-in-microsoft-teams-28b20e74-7165-499c-9bd4-0ad975d448ad"
+    kind: "docs"
   - title: "Manage meeting policies for content sharing"
     url: "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing"
     kind: "learn"
@@ -61,26 +64,30 @@ controls:
     note: "Microsoft Learn documents no admin setting for the presenter display mode at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-11-30"
 roadmapModified: "2026-09-01T23:00:02"
 changes:
   - date: "2026-11-29"
     note: "New briefing: PowerPoint Live light mode for presenters, rolling out with General Availability expected to complete by late November 2026."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
-version: 1
+  - date: "2026-11-30"
+    note: "Updated the rollout window to MC1462473's 30 November revision (General Availability now expected to complete by late January 2027, notice ends 1 March 2027) and added the PowerPoint Live support article as a source."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-29"
-  version: 1
+  status: "verified"
+  date: "2026-11-30"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 42
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "31ac861985e5f07b30942839df1d3003"
+  hash: "b51f164651b84a7c49d54f2b4bddae4b"
 ---
 
 ## What's changing
@@ -89,7 +96,7 @@ PowerPoint Live, the Teams meeting feature that presents a PowerPoint file direc
 
 Microsoft Learn does not describe this feature yet, so what follows about its behaviour is Microsoft's description in the roadmap item and the notice. The notice states that the change "does not alter presentation content or attendee viewing experiences" and that no admin action is required: the option reaches presenters as it rolls out, and each presenter selects the mode.
 
-The roadmap item is **Rolling out**, with a target of September CY2026, for General Availability and Targeted Release on Desktop, Mac and Web, in Worldwide, GCC, GCC High and DoD. MC1462473 (last updated 9 October 2026) gives a later window: Targeted release from early September 2026, expected to complete by late October 2026; General Availability (Worldwide, GCC, GCC High, DoD) from early September 2026, expected to complete by late November 2026 (previously late October). The notice sets no act-by date.
+The roadmap item is **Rolling out**, with a target of September CY2026, for General Availability and Targeted Release on Desktop, Mac and Web, in Worldwide, GCC, GCC High and DoD. MC1462473 (last updated 30 November 2026) gives a later window: Targeted release from early September 2026, expected to complete by late October 2026 (previously early September); General Availability (Worldwide, GCC, GCC High, DoD) from early September 2026, expected to complete by late January 2027 (previously late November 2026). The notice sets no act-by date.
 
 ## Why it matters
 
@@ -140,7 +147,7 @@ If nobody acts, the option arrives for presenters on Desktop, Mac and Web as the
 
 ### After rollout
 - Update internal guides for presenting from PowerPoint Live in Teams to mention the display mode choice.
-- Watch Message center for an update to MC1462473 before its end date of 31 December 2026, and the Teams meeting policy documentation for any display-mode setting.
+- Watch Message center for an update to MC1462473 before its end date of 1 March 2027, and the Teams meeting policy documentation for any display-mode setting.
 
 ## Governance controls
 
@@ -166,10 +173,4 @@ The **PowerPoint Live** meeting policy setting decides whether a user can presen
 risk: Low. Microsoft's notice MC1462473 says the change does not alter presentation content or attendee viewing experiences; it changes only how the presenter's view looks.
 cost: Low. The only cost shown is the time to tell presenters; the Teams service description lists PowerPoint sharing in every Teams plan, and no licence specific to the display modes is published.
 impact: Low. Only presenters who share slides with PowerPoint Live notice the new display mode choice; attendees' view is unchanged, according to Microsoft's notice.
--->
-
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: opening definition / behaviour: PowerPoint Live presents a PowerPoint file directly in a Teams meeting rather than sharing the presenter's screen. | Found: If you're already in a Teams meeting, select Share content and then under the PowerPoint Live section, choose the PowerPoint file you're wanting to present. ... Your slides will appear in the Teams meeting, with your Notes next to them. | Fix: Add https://support.microsoft.com/office/present-from-powerpoint-live-in-microsoft-teams-28b20e74-7165-499c-9bd4-0ad975d448ad to sources, titled 'Present from PowerPoint Live in Microsoft Teams'. | Source: https://support.microsoft.com/office/present-from-powerpoint-live-in-microsoft-teams-28b20e74-7165-499c-9bd4-0ad975d448ad
 -->

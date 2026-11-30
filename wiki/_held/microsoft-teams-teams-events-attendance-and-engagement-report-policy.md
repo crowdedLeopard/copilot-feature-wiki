@@ -4,7 +4,7 @@ slug: "microsoft-teams-teams-events-attendance-and-engagement-report-policy"
 roadmapId: 567466
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Microsoft plans a CsTeamsEventsPolicy setting for organisers' attendance and engagement reports, separate from CsTeamsMeetingPolicy. Rollout is due to start mid-December 2026; administrators should choose a value for events first."
+summary: "Microsoft plans a CsTeamsEventsPolicy setting for organisers' attendance and engagement reports, separate from CsTeamsMeetingPolicy. General Availability rollout is due to start mid-January 2027; administrators should choose a value for events first."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC"]
@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "admin-opt-in"
 action: "act-now"
 licensing:
-  model: "unknown"
-  notes: "Learn's events licensing page lists attendance and engagement reports for events under the advanced event features licence category. A separate licence or meter for the new policy setting is not yet published."
+  model: "included"
+  notes: "Learn's events licensing page lists attendance and engagement reports for events under the advanced event features licence category. The setting is an option inside licensed Teams events; Microsoft has not published a separate licence or meter specific to this policy setting."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["teams","meeting-policy","teams-events","powershell","policy","admin-controls","gcc"]
 sources:
@@ -45,9 +45,6 @@ sources:
     kind: "learn"
   - title: "Use Microsoft Teams administrator roles to manage Teams"
     url: "https://learn.microsoft.com/microsoftteams/using-admin-roles"
-    kind: "learn"
-  - title: "Get-CsUserPolicyAssignment"
-    url: "https://learn.microsoft.com/powershell/module/microsoftteams/get-csuserpolicyassignment?view=teams-ps"
     kind: "learn"
   - title: "Assign policies in Teams – getting started"
     url: "https://learn.microsoft.com/microsoftteams/policy-assignment-overview"
@@ -87,7 +84,7 @@ controls:
     note: "Learn says it covers meetings and events today; per Microsoft's notice MC1455014 events will stop inheriting from it once the new events setting applies."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-11-17"
+updated: "2026-11-30"
 roadmapModified: "2026-11-04T00:02:09"
 changes:
   - date: "2026-11-16"
@@ -104,19 +101,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
-version: 4
+  - date: "2026-11-30"
+    note: "Corrected after verification: licensing model set to included on the events licensing basis; removed the unmatched policy-assignment check; rollout dates updated to MC1455014 of 30 November 2026 (preview mid-December 2026, GA from mid-January 2027)."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 5
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-24"
-  version: 4
+  status: "held"
+  date: "2026-11-30"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 75
+  claims: 69
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
-  hash: "f731ef5660467ca329f3574a7ff69f87"
+  contradicted: 2
+  attempts: 1
+  hash: "0c9305ff3e89a867546e2c65e203a580"
 ---
 
 ## What's changing
@@ -127,13 +128,13 @@ Microsoft's notice MC1455014 lists four values. **On** lets organisers view and 
 
 The Learn attendance report page still describes the meeting policy setting as covering "all meetings and events they create", and the Set-CsTeamsEventsPolicy reference already lists an `-AllowEngagementReport` parameter with matching values and says the Teams events policy is still in preview. At the time of writing (November 2026) the roadmap item is In development, so treat the parameter as documented ahead of rollout, not as shipped behaviour.
 
-The roadmap target is December CY2026 for General Availability in Worldwide (Standard Multi-Tenant) and GCC, on Desktop. MC1455014, updated 3 November 2026, gives the same window for Worldwide and GCC: rollout begins in mid-December 2026 (previously early November) and is expected to complete by early January 2027 (previously early December 2026). The notice sets no act-by date and says no immediate action is required before rollout.
+The roadmap target is December CY2026 for General Availability in Worldwide (Standard Multi-Tenant) and GCC, on Desktop. MC1455014, updated 30 November 2026, gives a later window for Worldwide and GCC: General Availability rollout begins in mid-January 2027 (previously mid-December 2026) and is expected to complete by early February 2027 (previously early January). The notice also lists a public preview that begins in mid-December 2026 and is expected to complete by late December 2026. It sets no act-by date and says no immediate action is required before rollout.
 
 ## Why it matters
 
 Attendance and engagement reports show who attended, when they joined and left, and how many attendees unmuted, turned on cameras, raised hands, reacted or used Q&A. Today Learn describes one meeting policy setting that covers both meetings and events; once the new setting applies, the two can diverge and events need their own decision. If nobody acts, organisers get the notice's default (On, organizers can turn it off).
 
-The rollout is about a month away on 16 November 2026, so the wiki rates this act-now: decide the events value before mid-December rather than discover it afterwards. Microsoft has not said whether a tenant that set Attendance and engagement report to Off in a meeting policy will see that restriction applied to events, so check event behaviour after rollout and update guidance that points event organisers to meeting policies.
+Public preview is due from mid-December 2026 and General Availability rollout from mid-January 2027, about seven weeks after 30 November 2026, so the wiki rates this act-now: decide the events value before mid-January rather than discover it afterwards. Microsoft has not said whether a tenant that set Attendance and engagement report to Off in a meeting policy will see that restriction applied to events, so check event behaviour after rollout and update guidance that points event organisers to meeting policies.
 
 ## Risk assessment
 
@@ -160,13 +161,13 @@ The rollout is about a month away on 16 November 2026, so the wiki rates this ac
 
 The notice and the roadmap item name no licence or meter for the new setting. Learn's Teams events licensing page says all eligible Teams licences include the foundational capabilities to review attendance reports, and lists "Attendance and engagement reports" among the advanced event features. In its enterprise row the advanced category includes Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7; the Business and frontline licences it lists are in the foundational category. The page also says that to access the full set of Teams events features, users must have a licence from the advanced category.
 
-That page describes the reports, not the new policy setting; whether the setting carries a licence condition of its own is not yet published. The cost evident today is administrator time to choose a value, assign policies and update guidance.
+The setting is an option inside licensed Teams events; Microsoft has not published a separate licence or meter specific to this policy setting. The cost evident today is administrator time to choose a value, assign policies and update guidance.
 
 ## Scope
 
 The setting applies to Teams events organisers through the events policy assigned to them. Per the roadmap record, it is targeted for General Availability in Worldwide (Standard Multi-Tenant) and GCC on Desktop. Other clouds and platforms are not listed on the item; that is a record fact, not a statement that anything is unavailable elsewhere.
 
-Microsoft's notice says rollout begins in mid-December 2026 and is expected to complete by early January 2027, for both Worldwide and GCC; this does not promise activation in every tenant on the same day. The Teams Administrator role can manage the Teams admin center and its associated PowerShell controls. At the time of writing (November 2026) Learn documents no Teams admin center path for the new setting.
+Microsoft's notice says General Availability rollout begins in mid-January 2027 and is expected to complete by early February 2027, for both Worldwide and GCC, after a public preview from mid-December 2026; this does not promise activation in every tenant on the same day. The Teams Administrator role can manage the Teams admin center and its associated PowerShell controls. At the time of writing (November 2026) Learn documents no Teams admin center path for the new setting.
 
 ## Governance guidance
 
@@ -179,7 +180,6 @@ Microsoft's notice says rollout begins in mid-December 2026 and is expected to c
 ### At rollout
 
 - Set the attendance and engagement report value in each custom events policy with Set-CsTeamsEventsPolicy rather than relying on the default (see the controls table).
-- Check which events policy each event-organising user holds, using Get-CsUserPolicyAssignment -Identity <user>, because a user can be assigned only one events policy at a time.
 
 ### After rollout
 
@@ -216,9 +216,10 @@ cost: Low. The only cost shown is admin time to choose and communicate a value; 
 impact: Medium. Teams events organisers notice if reports appear or disappear; organisers of ordinary meetings are not affected by the new events setting, per Microsoft's notice MC1455014.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: defaultState / default: The new report policy is administrator opt-in on arrival. | Found: On, organizers can turn it off (default)- Organizers can view and download attendance and engagement reports for events and can disable attendance and engagement reporting in event options. | Fix: Set defaultState to "on". The notice explicitly supplies an enabled default with organiser opt-out, not an administrator-enablement prerequisite; this also makes the field agree with What's changing, Why it matters and the risk rationale.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: Licensing is unknown because no separate entitlement for the new policy setting is published. | Found: All eligible Teams licenses include the foundational capabilities needed to create and run events, engage attendees, review attendance reports, and publish event recordings. | Fix: Set licensing.model to "included". Retain the existing licence-category explanation and add: "The setting is an option inside licensed Teams events; Microsoft has not published a separate licence or meter specific to this policy setting." The product entitlement is documented at https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist's check of each organiser's effective events policy assignment is represented in the controls table. | Found: Check which events policy each event-organising user holds, using Get-CsUserPolicyAssignment -Identity <user>. The matching table row gives Edit and Grant-CsTeamsEventsPolicy, not an assignment-reading operation. | Fix: Remove the checklist bullet beginning "Check which events policy each event-organising user holds"; that assignment-reading step has no matching table control. Do not add a new control row.
+- [contradicted, minor] Governance guidance: Before rollout, first bullet / consistency: The checklist's instruction to record which users hold meeting policies is represented in the controls table. | Found: Checklist: "Record which meeting policies set Attendance and engagement report to Off or On and which users hold them"; the controls table has events-policy assignment and meeting-report settings, but no meeting-policy assignment inventory control. | Fix: Remove "and which users hold them" from the first Before rollout bullet. Retain the instruction to record which meeting policies set Attendance and engagement report to Off or On; do not add a control row.
 -->

@@ -3,8 +3,8 @@
   "roadmapId": 568072,
   "title": "Microsoft Viva: targeted audience surveys in the Copilot Dashboard",
   "status": "verified-with-gaps",
-  "date": "2026-11-25",
-  "version": 2,
+  "date": "2026-11-30",
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
   "attempts": 0,
@@ -14,29 +14,18 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 69,
-    "confirmed": 67,
+    "claims": 72,
+    "confirmed": 70,
     "unconfirmed": 0,
     "contradicted": 2,
     "blocker": 0,
     "major": 0,
-    "minor": 5
+    "minor": 2
   },
-  "summary": "The briefing passes: Microsoft supports the default, rollout windows, audience behaviour and controls, including the dashboard's survey-data licensing threshold. Minor corrections should acknowledge conflicting Pulse licensing documentation, complete the policy route, clarify policy precedence and identify checklist controls not covered by the table.",
+  "summary": "The briefing's rollout dates, default state, licensing and documented controls are supported. It accurately reports the differences between Microsoft's sources. Two minor checklist gaps remain: role assignments and exclusion lists are reviewed in the guidance but have no controls-table rows.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: title, products, roadmapId",
-      "type": "record",
-      "claim": "Roadmap item 568072 is Microsoft Viva: Copilot Dashboard - Targeted Audience Surveys.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 568072; \"title\": \"Microsoft Viva: Copilot Dashboard - Targeted Audience Surveys\"; \"products\": [\"Microsoft Viva\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -47,40 +36,7 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The record lists General Availability and Preview release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: clouds; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: platforms; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
+      "n": 2,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is November CY2026.",
@@ -91,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 3,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is September CY2026.",
@@ -102,43 +58,54 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "summary; What's changing; changes: new briefing",
-      "type": "behaviour",
-      "claim": "Leaders can launch a Viva Pulse survey from the Copilot Dashboard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
-      "quote": "Leaders and their delegates can use the Microsoft Copilot Dashboard to send a Copilot Pulse survey to a pre-built audience of Copilot users",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "summary; What's changing; Scope",
-      "type": "behaviour",
-      "claim": "An available pre-built audience is all licensed Copilot users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
-      "quote": "| Readiness | All licensed Copilot users (default), All active Copilot users |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "summary; What's changing; Scope",
-      "type": "behaviour",
-      "claim": "An available pre-built audience is all active Copilot users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
-      "quote": "| Adoption | All active Copilot users |\n| Impact | All active Copilot users |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
+      "n": 4,
+      "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "Authorized users do not need to create or maintain recipient lists for these predefined audiences.",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products, roadmapId, roadmapModified",
+      "type": "record",
+      "claim": "This Microsoft Viva change is roadmap item 568072, modified on 12 October 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 568072; \"modified\": \"2026-10-12T23:01:05\"; \"products\": [\"Microsoft Viva\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Change leaders can launch a Copilot Pulse survey directly from the Copilot Dashboard without maintaining a recipient list.",
       "status": "supported",
       "source": "Message Center post MC1446805",
       "quote": "This feature enables authorized users to launch Microsoft Viva Pulse surveys for predefined Copilot user populations without creating or maintaining recipient lists.",
@@ -146,10 +113,21 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Governance guidance: After rollout",
+      "n": 9,
+      "where": "summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "The roadmap describes audiences updating automatically using Insights data.",
+      "claim": "The predefined audiences are all licensed Copilot users or all active Copilot users.",
+      "status": "supported",
+      "source": "Message Center post MC1446805",
+      "quote": "Available survey audiences include:- All Copilot Licensed Users- All Copilot Active Users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Governance guidance",
+      "type": "record",
+      "claim": "Audiences update automatically using Viva Insights data.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Audiences update automatically using Insights data",
@@ -157,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Scope; Risk assessment",
+      "n": 11,
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The audiences respect existing dashboard filters such as organization and job function.",
+      "claim": "Audience selection follows dashboard filters such as organisation and job function.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "respect existing dashboard filters like organization and job function",
@@ -168,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 12,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap describes population-level reporting only.",
@@ -179,186 +157,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "Targeted audience surveys are on by default for eligible organizations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
-      "quote": "Targeted audience surveys are turned on by default for eligible tenants.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "summary; controls[0].note and scope; Governance controls; rationale: risk",
-      "type": "role",
-      "claim": "The Viva Pulse admin can control targeted audience surveys through Viva feature access management, including at tenant level.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
-      "quote": "Targeted audience surveys are enabled for your organization. This feature is on by default and is controlled by your Viva Pulse admin through Viva feature access management.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The feature's licensing model is included in an existing qualifying product subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
-      "quote": "Users with a Microsoft Copilot license have access to the full functionality of Viva Pulse to gather real-time feedback from their teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft documents full Viva Pulse functionality for users with a Microsoft Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
-      "quote": "Users with a Microsoft Copilot license have access to the full functionality of Viva Pulse to gather real-time feedback from their teams.",
-      "severity": "minor",
-      "fix": "Keep the cited statement, then add: 'Microsoft documentation differs: the general Viva Pulse licensing requirements page lists Viva Suite, Viva Workplace Analytics and Employee Feedback, Viva Glint and the Viva Pulse Admin-led Trial for the full premium experience, but does not list Microsoft Copilot. The in-app setup page excludes customization, notification, Viva resources and delegation administration for access through a Microsoft Copilot subscription.' Cite https://learn.microsoft.com/viva/pulse/get-started/licensing-requirements and https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience."
-    },
-    {
-      "n": 19,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Dashboard integration requires Viva Suite, Viva Workplace Analytics and Employee Feedback, Viva Glint or Microsoft Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
-      "quote": "To integrate Pulse survey results into the Copilot Dashboard, you must have at least one of the following subscription licenses:\n- Viva Suite\n- Viva Workplace Analytics and Employee Feedback\n- Viva Glint\n- Microsoft Copilot",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Under the Microsoft Copilot subscription, Pulse results for the Copilot impact template are automatically shared to the dashboard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
-      "quote": "Microsoft Copilot (As part of this subscription, Viva Pulse survey results for the Copilot impact template are automatically shared to the Microsoft Copilot Dashboard).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No separate price or meter for targeted audience surveys is documented at the time of writing in November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Pulse targeted audience surveys pricing license meter. Read Measure Microsoft Copilot impact with Viva Pulse, Granular access controls for Viva Pulse and Viva Pulse licensing requirements; no separate targeted-audience price or meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The policy route is Microsoft 365 admin center > Viva > Settings > Manage feature access > Create a policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
-      "quote": "select Viva from the settings menu. Select the Settings tab and select Manage feature access. Select Create a policy. Name the policy and select the app and feature for which you'd like to set the policy. Select the Access setting option and choose On or Off",
-      "severity": "minor",
-      "fix": "The printed route stops early on the correct policy page. Extend it to 'Viva > Settings > Manage feature access > Create a policy > Viva Pulse > Targeted Audience Surveys > Access setting > Off', and specify in the note to select Everyone under Apply access settings to. Retain the existing caveat about the different route in MC1446805. The policy-creation steps are at https://learn.microsoft.com/viva/control-access-admin-center and the feature name is documented at https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls."
-    },
-    {
-      "n": 23,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaPulse -FeatureId <FeatureId> -Name <PolicyName> -IsFeatureEnabled $false -Everyone creates a tenant-wide disabling policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/manage-access-policies",
-      "quote": "You can assign one additional policy per feature to the entire tenant by using the -Everyone parameter, which will function as a global default state for that feature across your organization.",
-      "severity": "minor",
-      "fix": "Keep the call and FeatureId discovery note. Add to the note: 'The Everyone policy sets the tenant default; policies assigned to individual users or groups take precedence.' This qualification is documented at https://learn.microsoft.com/viva/manage-access-policies and https://learn.microsoft.com/viva/control-access-admin-center."
-    },
-    {
-      "n": 24,
-      "where": "controls[0].note; Governance controls; Open questions",
-      "type": "command",
-      "claim": "Get-VivaModuleFeature -ModuleId VivaPulse can be used to discover Pulse feature identifiers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/manage-access-policies",
-      "quote": "| Pulse | VivaPulse |\nUse the Get-VivaModuleFeature PowerShell cmdlet to get a list of all of the features available in a specific Microsoft 365 app and their associated IDs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[0].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The briefing does not supply a documented FeatureId value for Targeted Audience Surveys.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Pulse\" \"Targeted Audience Surveys\" \"FeatureId\". Read granular-access-controls, feature-access-management and manage-access-policies; the targeted audience section supplies no literal FeatureId.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "Learn's general feature access management table does not list Targeted Audience Surveys.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Pulse\" \"Targeted Audience Surveys\" \"FeatureId\". Opened https://learn.microsoft.com/viva/feature-access-management and read its complete feature table; Targeted Audience Surveys is absent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[1].ui; Governance controls table and prose",
-      "type": "admin-path",
-      "claim": "The minimum recipients setting is in Viva Pulse > Manage > Privacy > Minimum number of recipients and responses > Minimum recipients.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
-      "quote": "In the Manage tab, go to the Privacy tab. Under the Minimum number of recipients and responses heading go to the Minimum recipients section, where you can select a value between 3 and 25",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].note; Governance controls table",
-      "type": "role",
-      "claim": "The Viva Pulse admin role manages the in-app minimum recipient setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
-      "quote": "The Viva Pulse in-app experience can be managed by users with the Viva Pulse admin role. If you're the Viva Pulse admin, you see a Manage tab next to the Home tab in the Viva Pulse header.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[1].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "The minimum recipient setting accepts values from 3 to 25.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
-      "quote": "The minimum value allowed is 3 and maximum value allowed is 25.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[1].api; controls[1].note; Governance controls table",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no API for the Pulse minimum recipient count setting at the time of writing in November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Pulse minimum recipients setting API PowerShell Microsoft Graph; \"Viva Pulse\" \"minimum recipients\" \"API\" \"PowerShell\". Read in-app setup and manage-access-policies; results exposed audit schemas, not an operation setting this threshold.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
+      "n": 13,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Insights builds the audience from filters applied on the Readiness, Adoption or Impact dashboard tab.",
+      "claim": "Viva Insights builds the audience from filters applied on the Readiness, Adoption or Impact tab.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
       "quote": "Select the Readiness, Adoption, or Impact tab, and apply any filters you want the survey audience selection to follow.",
@@ -366,21 +168,21 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What's changing; Governance guidance: At rollout",
+      "n": 14,
+      "where": "What's changing; Governance guidance",
       "type": "behaviour",
-      "claim": "The survey button shows the matching audience size.",
+      "claim": "The survey button displays the selected audience size.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
-      "quote": "If you've applied dashboard filters (example: organization or job function), the audience is narrowed to the people who match those filters, and the button shows how many users match.",
+      "quote": "The number next to it shows the size of the audience.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance",
+      "n": 15,
+      "where": "What's changing; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "Pre-built audience membership identities are not revealed to the survey author.",
+      "claim": "The pre-built audience does not reveal individual member identities to the author or in the report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
       "quote": "The pre-built audience groups are privacy-protected groups: Individual member identities are never revealed to the author or in the report.",
@@ -388,18 +190,7 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Individual pre-built audience members are not listed in the report.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
-      "quote": "In the report, the Who you invited view lists the pre-built audience by name and shows the filters used to build it (organizations and job functions). Individual members aren't listed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
+      "n": 16,
       "where": "What's changing",
       "type": "default",
       "claim": "Record named responses is off for pre-built audience surveys.",
@@ -410,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Record named responses cannot be enabled for pre-built audience surveys.",
+      "claim": "Record named responses cannot be enabled for a pre-built audience survey.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
       "quote": "Record named responses is turned off and can't be enabled",
@@ -421,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Only one pre-built audience group can be used per survey.",
@@ -432,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "What's changing; controls[1].governs; Governance guidance: At rollout",
+      "n": 19,
+      "where": "What's changing; controls[1].governs; Governance guidance",
       "type": "applicability",
-      "claim": "A survey is not offered when its audience is below the organization's Pulse minimum recipient count.",
+      "claim": "The Pulse minimum recipient count governs whether a survey is offered to a pre-built audience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
       "quote": "The audience must meet your organization's minimum recipient count, which your Viva Pulse admin sets under Admin settings > Confidentiality. The survey isn't offered to audiences below the minimum.",
@@ -443,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 20,
       "where": "What's changing; Open questions",
       "type": "availability",
       "claim": "Learn marks pre-built audience groups as Public Preview.",
@@ -454,21 +245,21 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1446805 was updated on 28 October 2026.",
+      "n": 21,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Targeted audience surveys are on by default for eligible organisations.",
       "status": "supported",
       "source": "Message Center post MC1446805",
-      "quote": "Updated October 28, 2026: We have updated the timeline.",
+      "quote": "The feature will be enabled by default for eligible organizations.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 22,
       "where": "What's changing",
       "type": "record",
-      "claim": "Microsoft's notice says no action is required to enable the feature.",
+      "claim": "Microsoft says no action is required to enable the feature.",
       "status": "supported",
       "source": "Message Center post MC1446805",
       "quote": "No action is required to enable this feature.",
@@ -476,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 23,
       "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "record",
-      "claim": "Viva Insights exclusion lists are honored for survey distribution.",
+      "claim": "Viva Insights exclusion lists are honoured for survey distribution.",
       "status": "supported",
       "source": "Message Center post MC1446805",
       "quote": "Viva Insights exclusion lists continue to be honored for survey distribution.",
@@ -487,10 +278,21 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 24,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1446805 was updated on 30 November 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1446805",
+      "quote": "Updated November 30, 2026: We have updated the timeline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice gives a Public Preview window beginning mid-August 2026 and expected to complete by late September 2026.",
+      "claim": "The notice gives a Public Preview window from mid-August 2026 to late September 2026.",
       "status": "supported",
       "source": "Message Center post MC1446805",
       "quote": "Public Preview: Beginning mid-August 2026 and expected to complete by late September 2026",
@@ -498,29 +300,29 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 26,
       "where": "What's changing; Why it matters; Scope; Open questions",
       "type": "record",
-      "claim": "The notice targets Worldwide General Availability from late November 2026 to mid-December 2026.",
+      "claim": "The notice targets Worldwide General Availability from mid-January 2027 to late January 2027.",
       "status": "supported",
       "source": "Message Center post MC1446805",
-      "quote": "General Availability (Worldwide): Beginning late November 2026 (previously late October) and expected to complete by mid-December 2026 (previously mid-November)",
+      "quote": "General Availability (Worldwide): Beginning mid-January 2027 (previously late November 2026) and expected to complete by late January 2027 (previously mid-December 2026)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "What's changing; Open questions",
+      "n": 27,
+      "where": "What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The October update moved the earlier late-October to mid-November General Availability window later.",
+      "claim": "The previous General Availability window was late November 2026 to mid-December 2026.",
       "status": "supported",
       "source": "Message Center post MC1446805",
-      "quote": "Beginning late November 2026 (previously late October) and expected to complete by mid-December 2026 (previously mid-November)",
+      "quote": "Beginning mid-January 2027 (previously late November 2026) and expected to complete by late January 2027 (previously mid-December 2026)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 28,
       "where": "What's changing",
       "type": "record",
       "claim": "The supplied notice sets no act-by date.",
@@ -531,10 +333,21 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Why it matters; Risk assessment: Security & identity; Scope; Governance guidance; rationale: impact",
+      "n": 29,
+      "where": "Why it matters; Scope; rationale: impact",
       "type": "record",
-      "claim": "The notice restricts creating surveys for predefined Copilot audiences to users with the CxO or CxO-delegate dashboard role.",
+      "claim": "Users assigned the CxO or CxO-delegate role can send surveys to predefined Copilot audiences.",
+      "status": "supported",
+      "source": "Message Center post MC1446805",
+      "quote": "Authorized users with the CxO or CxO-delegate role can send Viva Pulse surveys to predefined Copilot user cohorts from the Copilot dashboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "Only users assigned CxO or CxO-delegate can create surveys for predefined Copilot audiences.",
       "status": "supported",
       "source": "Message Center post MC1446805",
       "quote": "Only users assigned the CxO or CxO-delegate role in Copilot dashboard can create surveys for the predefined Copilot audiences.",
@@ -542,54 +355,32 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Learn says other managers can send a Pulse survey by manually adding recipients.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
-      "quote": "Other Managers can send a Pulse by manually adding audience but cannot use the pre-built groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Security & identity; Cost and licensing; Scope",
-      "type": "role",
-      "claim": "Learn requires leader access directly or as a delegate and says other managers cannot use pre-built audience groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
-      "quote": "You have leader access to the Microsoft Copilot Dashboard, either directly or as a delegate. Other Managers can send a Pulse by manually adding audience but cannot use the pre-built groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
+      "n": 31,
       "where": "Why it matters; Cost and licensing; Scope",
       "type": "record",
-      "claim": "MC1446805 identifies organizations with 50 or more Copilot licences as affected.",
+      "claim": "The notice identifies organisations with 50 or more Copilot licences using Viva Pulse and the Copilot Dashboard as affected.",
       "status": "supported",
       "source": "Message Center post MC1446805",
-      "quote": "Organizations with 50 or more Copilot licenses",
+      "quote": "Organizations with 50 or more Copilot licenses; Organizations using Microsoft Viva Pulse and the Copilot dashboard",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Scope: Eligibility",
-      "type": "record",
-      "claim": "The affected organizations use Microsoft Viva Pulse and the Copilot Dashboard.",
-      "status": "supported",
-      "source": "Message Center post MC1446805",
-      "quote": "Organizations using Microsoft Viva Pulse and the Copilot dashboard",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
+      "n": 32,
       "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Results remain subject to the organization's minimum respondent threshold.",
+      "type": "record",
+      "claim": "Microsoft describes audience generation from dashboard data and filters as new processing of organisational data.",
+      "status": "supported",
+      "source": "Message Center post MC1446805",
+      "quote": "Does this change process customer or organizational data in a new way?Yes. Survey audiences are generated using Copilot dashboard data and existing audience filters to identify eligible recipients for Viva Pulse surveys.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Results remain subject to the organisation's minimum respondent threshold.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
       "quote": "Results are still subject to your organization's minimum respondent threshold",
@@ -597,54 +388,76 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 34,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Results are shared back to the Microsoft Copilot Dashboard.",
+      "claim": "Survey results are shared back to the Microsoft Copilot Dashboard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
-      "quote": "Results are still subject to your organization's minimum respondent threshold and are shared back to the Microsoft Copilot Dashboard",
+      "quote": "are shared back to the Microsoft Copilot Dashboard",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 35,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Learn says sentiment is correlated with workplace patterns data in the dashboard.",
+      "claim": "The dashboard correlates sentiment with workplace patterns data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
-      "quote": "shared back to the Microsoft Copilot Dashboard where sentiment is correlated with workplace patterns data.",
+      "quote": "where sentiment is correlated with workplace patterns data.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 36,
+      "where": "Risk assessment: Security & identity; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Other managers can send a Pulse by adding recipients manually.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
+      "quote": "Other Managers can send a Pulse by manually adding audience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity; Cost and licensing",
+      "type": "role",
+      "claim": "Other managers cannot use the pre-built groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
+      "quote": "Other Managers can send a Pulse by manually adding audience but cannot use the pre-built groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "A person starts and sends the survey rather than an autonomous agent.",
+      "claim": "A person launches and sends the survey rather than an autonomous agent doing so.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
-      "quote": "Select the survey button, for example Start Copilot Impact survey for active users. ... Viva Pulse opens with the Copilot template and the audience already added. ... Finish and send the Pulse.",
+      "quote": "Select the survey button, for example Start Copilot Impact survey for active users. ... Finish and send the Pulse.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout",
+      "n": 39,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance",
       "type": "absence",
       "claim": "Microsoft has not documented a cap on how often a leader can survey the same population.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Pulse survey frequency limit same recipients leader; \"Viva Pulse\" \"frequency\" \"limit\" surveys. Read Copilot impact launch and limitations, granular controls and in-app setup; no repeated-population frequency cap found.",
+      "quote": "Searched: Viva Pulse survey frequency limits same recipients leader; \"Viva Pulse\" \"frequency\" \"limit\". Read Measure Microsoft Copilot impact with Viva Pulse, granular access controls and in-app setup; no same-population frequency cap found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
+      "n": 40,
       "where": "Risk assessment: Change & support; Governance controls",
       "type": "behaviour",
-      "claim": "Turning targeted audience surveys off hides pre-built audience options.",
+      "claim": "Disabling Targeted Audience Surveys hides the pre-built audience options.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
       "quote": "When the feature is turned off: Leaders and their delegates don't see pre-built audience options in the Microsoft Copilot Dashboard.",
@@ -652,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 41,
       "where": "Risk assessment: Change & support; Governance controls; Open questions",
       "type": "behaviour",
-      "claim": "With the feature off, the standard Start new Pulse survey button remains and leaders can choose recipients themselves.",
+      "claim": "With the setting off, the standard survey button remains and leaders can still choose recipients themselves.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
       "quote": "The standard Start new Pulse survey button still appears, and leaders can continue to send Copilot surveys by choosing recipients themselves.",
@@ -663,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 42,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Turning the feature off does not affect surveys already sent to a pre-built audience.",
+      "claim": "Disabling the feature does not affect surveys already sent to a pre-built audience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
       "quote": "Existing surveys that were already sent to a pre-built audience are unaffected, and their reports remain available.",
@@ -674,10 +487,120 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 43,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The feature is included within the named existing subscription entitlements rather than requiring a separately documented add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
+      "quote": "Users with a Microsoft Copilot license have access to the full functionality of Viva Pulse to gather real-time feedback from their teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The granular-access page says a Microsoft Copilot licence provides full Viva Pulse functionality.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
+      "quote": "Users with a Microsoft Copilot license have access to the full functionality of Viva Pulse to gather real-time feedback from their teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The dashboard page includes survey data for tenants with at least 50 Copilot licences.",
+      "claim": "Integrating Pulse survey results into the dashboard requires Viva Suite, Viva Workplace Analytics and Employee Feedback, Viva Glint or Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
+      "quote": "To integrate Pulse survey results into the Copilot Dashboard, you must have at least one of the following subscription licenses: Viva Suite; Viva Workplace Analytics and Employee Feedback; Viva Glint; Microsoft Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Under the Microsoft Copilot subscription, results from the Copilot impact template are automatically shared to the dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
+      "quote": "Microsoft Copilot (As part of this subscription, Viva Pulse survey results for the Copilot impact template are automatically shared to the Microsoft Copilot Dashboard).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The general licensing page's premium-experience list names Viva Suite, Viva Workplace Analytics and Employee Feedback, Viva Glint and the Admin-led Trial, not Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/get-started/licensing-requirements",
+      "quote": "To send a Pulse request with full premium experience, you must have a license to one of the following: ... Viva Suite ... Viva Workplace Analytics and Employee Feedback ... Viva Glint ... Viva Pulse Admin-led Trial",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The in-app setup page excludes customisation administration for access through a Microsoft Copilot subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+      "quote": "If you are trying to access Viva Pulse with your Microsoft Copilot subscription, you will not have access to the customization administration experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The in-app setup page excludes notification administration for access through a Microsoft Copilot subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+      "quote": "If you are trying to access Viva Pulse with your Microsoft Copilot subscription, you will not have access to the notifications administration experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The in-app setup page excludes Viva resources administration for access through a Microsoft Copilot subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+      "quote": "If you are trying to access Viva Pulse with your Microsoft Copilot subscription, you will not have access to the Viva resources administration experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The in-app setup page excludes delegation administration for access through a Microsoft Copilot subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+      "quote": "If you are trying to access Viva Pulse with your Microsoft Copilot subscription, you will not have access to the delegation administration experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No separate price or meter for targeted audience surveys is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Pulse targeted audience surveys separate pricing billing meter. Read Pulse licensing requirements, granular access controls and Measure Microsoft Copilot impact with Viva Pulse; none publishes a separate targeted-survey price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The dashboard page includes survey data for tenants with at least 50 Copilot licences or at least 50 Viva Insights licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
       "quote": "Tenants with at least 50 Copilot licenses or at least 50 Viva Insights licenses also have access to agent-related insights, benchmarks, intelligent summaries, scoped group-level data, delegation support, and survey data (if available).",
@@ -685,18 +608,18 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The dashboard page also includes survey data for tenants with at least 50 Viva Insights licences.",
+      "n": 54,
+      "where": "Scope: Who sends",
+      "type": "role",
+      "claim": "Learn requires leader dashboard access, directly or as a delegate, for using the pre-built audiences.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "Tenants with at least 50 Copilot licenses or at least 50 Viva Insights licenses also have access to agent-related insights, benchmarks, intelligent summaries, scoped group-level data, delegation support, and survey data (if available).",
+      "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
+      "quote": "You have leader access to the Microsoft Copilot Dashboard, either directly or as a delegate.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 55,
       "where": "Scope: Who receives",
       "type": "behaviour",
       "claim": "Learn defines active Copilot users as employees who performed at least one Copilot activity in the previous 28 days.",
@@ -707,7 +630,7 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 56,
       "where": "Scope: Cloud and platform",
       "type": "availability",
       "claim": "Viva feature access management controls are not available in GCC High or DoD.",
@@ -718,21 +641,131 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "The AI Administrator manages the Viva Insights exclusion list.",
+      "n": 57,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 admin center path is Viva > Settings > Manage feature access > Create a policy > Viva Pulse > Targeted Audience Surveys > Access setting > Off.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Create a unified exclusion list for the Copilot Dashboard, Agent Dashboard, Consumption Dashboard, and Viva Insights (hide users from aggregates)\nApplies to: AI Administrator",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select Create a policy. ... select the app and feature ... Select the Access setting option and choose On or Off",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaPulse -FeatureId <FeatureId> -Name <PolicyName> -IsFeatureEnabled $false -Everyone creates a tenant-default disabling policy for the selected Pulse feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "Pulse | VivaPulse ... Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId Reflection -Name UsersAndGroups -IsFeatureEnabled $false ... If you want to disable the feature for all users, use the -Everyone parameter instead.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[0].note; controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "A Viva Pulse administrator manages targeted audience survey access and the in-app minimum recipient setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
+      "quote": "This feature is on by default and is controlled by your Viva Pulse admin through Viva feature access management. ... The audience must meet your organization's minimum recipient count, which your Viva Pulse admin sets",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[0].note; Governance controls table",
+      "type": "admin-path",
+      "claim": "To apply the policy tenant-wide, select Everyone under Apply access settings to.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "Select Everyone or Specific people and groups under Apply access settings to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[0].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "An Everyone policy establishes the feature's tenant default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "You can assign one additional policy per feature to the entire tenant by using the -Everyone parameter, which will function as a global default state for that feature across your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[0].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "User or group policies take precedence over the tenant default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "Custom policies take precedence over your org-wide settings. For example, if you have organization-wide access turned off, a custom policy could still allow access for specific users or groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[0].note; Governance controls; Open questions",
+      "type": "command",
+      "claim": "Get-VivaModuleFeature -ModuleId VivaPulse lists Pulse features and their FeatureId values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "Pulse | VivaPulse ... Use the Get-VivaModuleFeature PowerShell cmdlet to get a list of all of the features available in a specific Microsoft 365 app and their associated IDs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The minimum recipient setting is at Viva Pulse > Manage > Privacy > Minimum number of recipients and responses > Minimum recipients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+      "quote": "In the Manage tab, go to the Privacy tab. ... Under the Minimum number of recipients and responses heading go to the Minimum recipients section",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "controls[0].note; Governance controls",
+      "where": "controls[1].api; controls[1].note; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API for changing the Viva Pulse minimum recipient count.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Pulse minimum recipients privacy settings Microsoft Graph API PowerShell; \"Viva Pulse\" \"minimum recipients\" \"API\"; \"Viva Pulse\" \"minimum recipients\" \"PowerShell\". Read in-app setup and Viva access-policy guidance; no threshold-setting API found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The minimum recipient setting accepts values from 3 to 25.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+      "quote": "The minimum value allowed is 3 and maximum value allowed is 25.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The general feature access management table does not list Targeted Audience Surveys.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Pulse targeted audience surveys pre-built audience Copilot dashboard. Read the full Viva features management table at learn.microsoft.com/viva/feature-access-management; its Pulse rows omit Targeted Audience Surveys.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls; Open questions",
       "type": "record",
-      "claim": "MC1446805 gives the alternative admin center route Setup > Microsoft Viva > Feature access management > Viva Pulse.",
+      "claim": "The notice gives the different admin path Setup > Microsoft Viva > Feature access management > Viva Pulse.",
       "status": "supported",
       "source": "Message Center post MC1446805",
       "quote": "Administrators can disable this feature in the Microsoft 365 admin center by navigating to Setup > Microsoft Viva > Feature access management > Viva Pulse and turning off Targeted Audience Surveys.",
@@ -740,10 +773,10 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 69,
       "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "The Copilot impact page gives Admin settings > Confidentiality for the minimum recipient count, unlike the in-app setup page's Manage > Privacy route.",
+      "type": "behaviour",
+      "claim": "The Copilot impact page locates the minimum recipient setting under Admin settings > Confidentiality, unlike the in-app page's Manage > Privacy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
       "quote": "The audience must meet your organization's minimum recipient count, which your Viva Pulse admin sets under Admin settings > Confidentiality.",
@@ -751,48 +784,48 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Governance guidance: Before rollout and After rollout; Governance controls table",
-      "type": "consistency",
-      "claim": "The governance checklist asks readers to review and remove dashboard role assignments, but the controls table does not cover role-assignment management.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Review who holds the CxO or CxO-delegate role in the Copilot Dashboard, and remove anyone who should not survey the whole Copilot population. | Table rows: pre-built Copilot audience access; minimum recipient count.",
-      "severity": "minor",
-      "fix": "Append to the role-review checklist item: 'Role-assignment management is not covered by the controls table.' Do not add a control row."
-    },
-    {
-      "n": 68,
-      "where": "Governance guidance: Before rollout and After rollout; Governance controls table",
-      "type": "consistency",
-      "claim": "The governance checklist asks readers to check exclusion lists, but the controls table does not cover exclusion-list management.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Check that the Viva Insights exclusion list is current ... Re-check exclusion lists and role assignments after reorganisations ... | The Viva Insights exclusion list ... is not a row here",
-      "severity": "minor",
-      "fix": "Append to the exclusion-list checklist item: 'Exclusion-list management is not covered by the controls table.' Do not add a control row."
-    },
-    {
-      "n": 69,
-      "where": "Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "Microsoft's notice describes generating survey audiences from dashboard data and filters as processing organizational data in a new way.",
+      "n": 70,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The AI Administrator manages the Viva Insights exclusion list.",
       "status": "supported",
-      "source": "Message Center post MC1446805",
-      "quote": "Does this change process customer or organizational data in a new way?Yes. Survey audiences are generated using Copilot dashboard data and existing audience filters to identify eligible recipients for Viva Pulse surveys.",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "Create a unified exclusion list for the Copilot Dashboard, Agent Dashboard, Consumption Dashboard, and Viva Insights (hide users from aggregates) ... Applies to: AI Administrator",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance guidance: Before rollout; After rollout",
+      "type": "consistency",
+      "claim": "The checklist asks the reader to review and remove dashboard role assignments, but that control has no table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Review who holds the CxO or CxO-delegate role ... and remove anyone who should not survey the whole Copilot population. Role-assignment management is not covered by the controls table.",
+      "severity": "minor",
+      "fix": "Remove the Before rollout bullet beginning 'Review who holds the CxO or CxO-delegate role'. In the final After rollout bullet, remove 'and role assignments'. The checklist otherwise directs readers to a control not represented in the table."
+    },
+    {
+      "n": 72,
+      "where": "Governance guidance: Before rollout; After rollout",
+      "type": "consistency",
+      "claim": "The checklist asks the reader to check exclusion lists, but that control has no table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check that the Viva Insights exclusion list is current ... Exclusion-list management is not covered by the controls table. ... Re-check exclusion lists and role assignments after reorganisations",
+      "severity": "minor",
+      "fix": "Remove the Before rollout bullet beginning 'Check that the Viva Insights exclusion list is current' and the After rollout bullet beginning 'Re-check exclusion lists'. These checklist steps name a control absent from the table; the explanatory prose and linked reference can remain."
     }
   ],
   "precheck": {
-    "at": "2026-11-25T07:21:17.275Z",
+    "at": "2026-11-30T20:08:08.711Z",
     "summary": {
-      "links": 10,
-      "unreachable": 4,
+      "links": 11,
+      "unreachable": 0,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -803,13 +836,18 @@
       },
       {
         "url": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/pulse/get-started/licensing-requirements",
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/control-access-admin-center",
@@ -818,8 +856,8 @@
       },
       {
         "url": "https://learn.microsoft.com/viva/manage-access-policies",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/feature-access-management",
@@ -828,8 +866,8 @@
       },
       {
         "url": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
@@ -858,37 +896,39 @@
           "Viva",
           "Settings",
           "Manage feature access",
-          "Create a policy"
+          "Create a policy",
+          "Viva Pulse",
+          "Targeted Audience Surveys",
+          "Access setting",
+          "Off"
         ],
-        "missing": []
+        "missing": [
+          "Viva Pulse",
+          "Targeted Audience Surveys"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether leaders can use pre-built Copilot audiences in Viva Pulse",
         "docs": "https://learn.microsoft.com/viva/manage-access-policies",
-        "reachable": false,
+        "reachable": true,
         "token": "Add-VivaModuleFeaturePolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Minimum recipient count an audience must meet before a survey is offered",
         "docs": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Privacy",
           "Minimum number of recipients and responses",
           "Minimum recipients"
         ],
-        "missing": [
-          "Manage",
-          "Privacy",
-          "Minimum number of recipients and responses",
-          "Minimum recipients"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -914,6 +954,12 @@
     },
     {
       "date": "2026-11-24",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-25",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

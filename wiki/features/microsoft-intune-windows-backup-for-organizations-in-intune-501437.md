@@ -13,8 +13,8 @@ targetDate: "October CY2025"
 previewDate: "August CY2025"
 risk: "medium"
 cost: "low"
-impact: "low"
-defaultState: "admin-opt-in"
+impact: "high"
+defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
@@ -88,19 +88,23 @@ changes:
     note: "New briefing for the Worldwide roadmap item: tenant-wide restore page and backup policy with their Graph calls, and the Windows 11, version 26H2 default-on backup."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 83 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected the default state to on and impact to high for the Windows 11, version 26H2 default-on backup; removed checklist steps for controls that have no row in the table."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 80
+  claims: 96
+  confirmed: 95
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "ee0dddadcfef5029c944816d182bf124"
+  contradicted: 1
+  attempts: 0
+  hash: "9f9f2ad30a341bc62780fa7a746d43e3"
 ---
 
 ## What's changing
@@ -158,14 +162,12 @@ If nobody acts, Microsoft documents that restore stays off and backup stays off,
 
 ### Before rollout
 - Decide whether you want backups, then set **Enable Windows backup** explicitly to Enabled or Disabled for your Windows groups, so the Windows 11, version 26H2 default does not decide for you.
-- Decide with the security team whether the **Accounts, WiFi networks and passwords** group should be backed up, and apply the **Don't sync passwords** policy if not.
-- Test restore on a pilot Entra joined device under your Conditional Access and authentication strength policies; if sign-in fails with the documented errors, apply Microsoft's custom policy fix for app ID d32c68ad-72d2-4acb-a0c7-46bb2cf93873.
+- Test restore on a pilot Entra joined device under your Conditional Access and authentication strength policies.
 - List which of your enrollment methods support restore, and use user-driven Autopilot for refresh devices where you want restore.
 
 ### At rollout
 - Turn **Show restore page** on (Intune Service Administrator) once backups exist for the users being refreshed; it is applied at enrollment, to every Windows device enrolled afterwards.
 - Tell users what the restore page offers and that **Remember my preferences** and **Remember my apps** in Settings stop their own backups.
-- Configure **Install Windows quality updates** in the enrollment status page profile.
 
 ### After rollout
 - Review each device's **Windows Backup and Restore profile** status on its Enrollment page in the Intune admin center (for example Succeeded, Failed, No Backup Profiles, Setup as New PC Selected).
@@ -199,17 +201,13 @@ If nobody acts, Microsoft documents that restore stays off and backup stays off,
 <!-- rationale
 risk: Medium. Settings, the Store app list and possibly the Wi-Fi and passwords group are copied to the tenant's data store, backup turns on by default from Windows 11, version 26H2, and restore can need a Conditional Access exception.
 cost: Low. Covered by the Intune licence users and devices already need; Microsoft publishes no separate meter or price, so the cost is admin time for policies, Conditional Access review and testing.
-impact: Low. Users see the restore page during device setup only after an administrator turns on Show restore page; scheduled backups run in the background.
+impact: High. Backup becomes enabled by default for eligible Windows 11, version 26H2 devices with an unconfigured backup policy; restore still requires administrator configuration.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState / default: The default state of the combined backup-and-restore feature is admin-opt-in. | Found: Starting with Windows 11, version 26H2, Windows settings backup is **enabled by default** for eligible devices. Any existing administrator-configured policy (enabled or disabled) continues to be honored. | Fix: Set defaultState to 'on' for the default-on backup behavior already covered by this briefing. Keep the existing explanation that this applies to eligible Windows 11 26H2-or-later devices with backup Not Configured, excluding privacy-sensitive regions and sovereign or restricted clouds, while restore remains admin-enabled. | Source: https://learn.microsoft.com/windows/configuration/windows-backup/
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Backup; Risk assessment: Autonomy; rationale: impact / behaviour: After backup policy applies, a scheduled task runs automatically every eight days. | Found: The backup scheduled task runs every eight days automatically. | Fix: Keep the eight-day interval, but add: 'The Windows overview says every eight days; the FAQ comparison table says weekly, although its on-demand backup answer also says every eight days.' Cite https://learn.microsoft.com/windows/configuration/windows-backup/faq. | Source: https://learn.microsoft.com/windows/configuration/windows-backup/
-- [supported, minor] Scope: Cloud / availability: The Windows overview says the feature is unavailable for GCCH, Sovereign clouds or China. | Found: This feature is currently unavailable for GCCH and Sovereign clouds or China. | Fix: After this sentence add: 'The Intune feature page uses the broader wording "isn't supported in Government cloud or 21Vianet".' Keep both source descriptions rather than implying the two pages give identical cloud exclusions. | Source: https://learn.microsoft.com/windows/configuration/windows-backup/
-- [supported, minor] Scope: Restore at first sign-in / availability: First-sign-in restore after enrollment is documented for Windows 11 24H2 and 25H2 at the overview's minimum builds. | Found: Windows 11, version 24H2 build 26100.7922 or later Windows 11, version 25H2 build 26200.7922 or later The device already completed enrollment. The user signs in for the first time after enrollment. | Fix: Keep the first-sign-in statement, but add: 'The Windows overview documents first-sign-in restore, while the FAQ's on-demand restore answer still says restore is available during OOBE.' Cite https://learn.microsoft.com/windows/configuration/windows-backup/faq. | Source: https://learn.microsoft.com/windows/configuration/windows-backup/
-- [contradicted, minor] Governance guidance compared with Governance controls table / consistency: The checklist asks administrators to use controls that have no corresponding controls-table row. | Found: Checklist: apply Don't sync passwords; apply a custom Conditional Access policy; configure Install Windows quality updates. Table: enrollment restore, scheduled backup, backup deletion only. | Fix: Remove the checklist instructions to apply Don't sync passwords, apply the custom Conditional Access policy and configure Install Windows quality updates; retain their verified factual descriptions in Risk assessment and Scope. These instructions currently have no controls-table rows.
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: Low impact is justified solely by the admin-enabled restore page and background scheduled backups despite the documented change to backup defaults. | Found: Page: impact: low; backup turns on by default from Windows 11, version 26H2. Schema: high: most users, or a change to default behaviour. | Fix: Change impact to 'high' under the schema's 'change to default behaviour' definition, and replace the impact rationale with: 'High. Backup becomes enabled by default for eligible Windows 11, version 26H2 devices with an unconfigured backup policy; restore still requires administrator configuration.'
+- [supported, minor] Scope: Restore at first sign-in / availability: The Windows overview documents first-sign-in restore after enrollment on Windows 11 version 24H2 or 25H2 at its listed builds. | Found: Restore requirements during first sign-in: Windows 11, version 24H2 build 26100.7922 or later; Windows 11, version 25H2 build 26200.7922 or later. The device already completed enrollment. | Fix: Append: 'The Windows FAQ still says restore is available during OOBE only, whereas the overview documents first-sign-in restore.' Cite https://learn.microsoft.com/windows/configuration/windows-backup/faq, whose General questions table says 'User can restore during OOBE only.' | Source: https://learn.microsoft.com/windows/configuration/windows-backup/
+- [supported, minor] Risk assessment: Data exposure; Governance controls: third bullet; rationale: risk / applicability: The policy reference lists Accounts, WiFi networks and passwords and says Don't sync passwords prevents that group from syncing. | Found: Prevent the Accounts, WiFi networks and passwords group from syncing to and from this PC. This turns off and disables the Accounts, WiFi networks and passwords option on the Accounts > Windows backup page in Settings. | Fix: In the risk rationale, remove 'and possibly the Wi-Fi and passwords group'. After the Data exposure sentence about the policy, append: 'The Windows backup catalog marks the Accounts, WiFi networks and passwords group as not backed up, although the policy reference describes its sync control.' Cite https://learn.microsoft.com/windows/configuration/windows-backup/catalog, whose Accounts table marks that group with a cross. | Source: https://learn.microsoft.com/windows/configuration/windows-backup/policy-settings
+- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls table / consistency: All controls named in the governance checklist have corresponding table rows. | Found: Checklist: 'Remember my preferences' and 'Remember my apps'; 'Review each device's Windows Backup and Restore profile status'. Table: restore page, backup policy, deleting backed-up data only. | Fix: Change the At rollout bullet to 'Tell users what the restore page offers.' Remove the After rollout bullet beginning 'Review each device's Windows Backup and Restore profile status'. Those checklist controls have no table rows; do not add rows as part of this correction.
 -->

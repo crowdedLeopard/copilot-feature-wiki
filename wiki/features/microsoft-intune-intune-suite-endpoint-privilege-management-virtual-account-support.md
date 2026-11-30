@@ -4,7 +4,7 @@ slug: "microsoft-intune-intune-suite-endpoint-privilege-management-virtual-accou
 roadmapId: 499155
 topic: "governance"
 products: ["Microsoft Intune"]
-summary: "EPM elevation rules gain an Elevate as current user type that runs an approved app under the signed-in user's own account. Nothing changes until an admin picks it in a rule; review which apps, if any, need it."
+summary: "EPM elevation rules gain an Elevate as current user type that runs an approved app under the signed-in user's own account. Admins select this type per rule; review which apps, if any, need it."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -49,13 +49,10 @@ sources:
   - title: "Microsoft Intune advanced capabilities"
     url: "https://learn.microsoft.com/intune/fundamentals/advanced-capabilities"
     kind: "learn"
-  - title: "deviceManagementConfigurationTemplateFamily enum type"
-    url: "https://learn.microsoft.com/graph/api/resources/intune-deviceconfigv2-devicemanagementconfigurationtemplatefamily?view=graph-rest-beta"
-    kind: "docs"
-  - title: "Which files an elevation rules policy elevates, and whether each rule uses Elevate as current user (Microsoft Graph)"
+  - title: "Create deviceManagementConfigurationPolicy"
     url: "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta"
-    kind: "learn"
-  - title: "Which administrators can create and assign EPM policies (Endpoint Privilege Manager or Endpoint Security Manager role) (Microsoft Intune admin center)"
+    kind: "docs"
+  - title: "Assign Microsoft Intune roles for role-based access control"
     url: "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role"
     kind: "learn"
   - title: "Which administrators can create and assign EPM policies (Endpoint Privilege Manager or Endpoint Security Manager role) (Microsoft Graph)"
@@ -71,13 +68,10 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Endpoint security > Endpoint Privilege Management > Policies > Create Policy > Windows > Windows elevation rules policy > Create > Basics > Configuration settings > Edit instance > Elevation type"
+      path: "Endpoint security > Endpoint Privilege Management > Policies > Create Policy > Windows > Windows elevation rules policy > Create > Basics > Configuration settings > Edit instance > Rule properties > Elevation conditions > Elevation type"
       docs: "https://learn.microsoft.com/intune/epm/create-elevation-rules"
-    api:
-      kind: "graph"
-      call: "POST /beta/deviceManagement/configurationPolicies"
-      docs: "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta"
-    note: "New rules default to User confirmed. The request body sets templateReference; Graph beta lists endpointSecurityEndpointPrivilegeManagement as the template family for EPM elevation rules."
+    api: null
+    note: "New rules default to User confirmed. The cited Graph create operation creates the policy container; it does not document setting a rule's file criteria or Elevate as current user value."
   - governs: "Which administrators can create and assign EPM policies (Endpoint Privilege Manager or Endpoint Security Manager role)"
     scope: "tenant"
     ui:
@@ -88,7 +82,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/deviceManagement/roleAssignments"
       docs: "https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0"
-    note: "Both roles include all Endpoint Privilege Management Policy Authoring rights. Assigning roles needs Intune Role Administrator or a custom role with Roles rights."
+    note: "Both roles include all Endpoint Privilege Management Policy Authoring rights. Assigning roles needs Intune Role Administrator or a custom role with Roles > Assign, Create, Delete, Read and Update, plus Organization > Read."
   - governs: "Record of elevations by user, including elevation type"
     scope: "tenant"
     ui:
@@ -114,19 +108,23 @@ changes:
     note: "New briefing: the Elevate as current user elevation type for EPM rules, its licensing under Microsoft 365 E5/E7 or the Intune Suite, and the rule, role and report controls."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 63 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected: dropped the claim that nothing changes if nobody acts; the Graph create call is no longer given as automation for a rule's elevation type; role-assignment permissions spelled out; rule path completed; child process checklist step removed."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 59
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "fe5c90a31bb4744d361ac5a8363242f2"
+  claims: 76
+  confirmed: 76
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "8cbaf8064d26c21109ca144c0ce3d69d"
 ---
 
 ## What's changing
@@ -143,7 +141,7 @@ The roadmap item is **In development** with a target of **October CY2025** for G
 
 EPM's virtual account exists to keep elevated actions away from the user's profile; Microsoft says it reduces "exposure to user-specific data" and "the risk of privilege escalation". This type trades that isolation for compatibility. An app elevated this way has full administrative capability on the device and runs with the user's full context, which Microsoft says "introduces a broader attack surface and reduces isolation from user data". The audit benefit is that the same user identity appears before and after elevation.
 
-If nobody acts, nothing changes: rules keep the elevation type they were given, and new rules start as User confirmed. The decision is who in the EPM admin team may use the new type, and for which apps. Expect requests from teams whose installers or developer tools fail under the virtual account.
+New rules start as User confirmed; an administrator can change the elevation type when configuring the rule. The decision is who in the EPM admin team may use the new type, and for which apps. Expect requests from teams whose installers or developer tools fail under the virtual account.
 
 ## Risk assessment
 
@@ -188,7 +186,6 @@ If nobody acts, nothing changes: rules keep the elevation type they were given, 
 
 ### At rollout
 - Set the elevation type per rule in the Windows elevation rules policy, with a file path users cannot modify and a certificate or file hash.
-- Set child process behaviour to Require rule to elevate or Deny all on these rules, not to allow child processes to run elevated.
 - Assign the policy to the smallest user or device group that needs the app.
 
 ### After rollout
@@ -203,8 +200,8 @@ If nobody acts, nothing changes: rules keep the elevation type they were given, 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which files an elevation rules policy elevates, and whether each rule uses Elevate as current user</strong><br><small>Group</small><br><small class="controls__note">New rules default to User confirmed. The request body sets templateReference; Graph beta lists endpointSecurityEndpointPrivilegeManagement as the template family for EPM elevation rules.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Endpoint security › Endpoint Privilege Management › Policies › Create Policy › Windows › Windows elevation rules policy › Create › Basics › Configuration settings › Edit instance › Elevation type <a href="https://learn.microsoft.com/intune/epm/create-elevation-rules" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/configurationPolicies</code> <a href="https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which administrators can create and assign EPM policies (Endpoint Privilege Manager or Endpoint Security Manager role)</strong><br><small>Tenant</small><br><small class="controls__note">Both roles include all Endpoint Privilege Management Policy Authoring rights. Assigning roles needs Intune Role Administrator or a custom role with Roles rights.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › All roles › role › Assignments › + Assign › Basics › Admin Groups › Add groups › group › Scope (Groups) <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceManagement/roleAssignments</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which files an elevation rules policy elevates, and whether each rule uses Elevate as current user</strong><br><small>Group</small><br><small class="controls__note">New rules default to User confirmed. The cited Graph create operation creates the policy container; it does not document setting a rule's file criteria or Elevate as current user value.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Endpoint security › Endpoint Privilege Management › Policies › Create Policy › Windows › Windows elevation rules policy › Create › Basics › Configuration settings › Edit instance › Rule properties › Elevation conditions › Elevation type <a href="https://learn.microsoft.com/intune/epm/create-elevation-rules" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which administrators can create and assign EPM policies (Endpoint Privilege Manager or Endpoint Security Manager role)</strong><br><small>Tenant</small><br><small class="controls__note">Both roles include all Endpoint Privilege Management Policy Authoring rights. Assigning roles needs Intune Role Administrator or a custom role with Roles &gt; Assign, Create, Delete, Read and Update, plus Organization &gt; Read.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › All roles › role › Assignments › + Assign › Basics › Admin Groups › Add groups › group › Scope (Groups) <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceManagement/roleAssignments</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Record of elevations by user, including elevation type</strong><br><small>Tenant</small><br><small class="controls__note">Needs the View Reports permission. Data is processed once every 24 hours and retained for 30 days.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Endpoint security › Endpoint Privilege Management › Reports › Elevation report by user <a href="https://learn.microsoft.com/intune/epm/monitor-reports" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>GET /beta/deviceManagement/privilegeManagementElevations</code> <a href="https://learn.microsoft.com/graph/api/intune-devices-privilegemanagementelevation-list?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Restriction on which elevation types an EPM policy author may choose</strong><br><small>Tenant</small><br><small class="controls__note">EPM permissions are granted per policy authoring right (View Reports, Read, Create, Update, Delete, Assign), not per elevation type.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -212,7 +209,6 @@ If nobody acts, nothing changes: rules keep the elevation type they were given, 
 
 - Elevation rules only take effect on devices that have a Windows elevation settings policy that enables EPM ([manage elevation settings](https://learn.microsoft.com/intune/epm/manage-elevation-settings)). That policy's Reporting scope decides what elevation data devices report to Intune.
 - A deny rule for the same file takes precedence over a rule that allows elevation.
-- The Graph create operation creates the whole elevation rules policy; the Graph reference does not name the setting that holds a rule's elevation type, so test any scripted policy against one built in the admin centre.
 - Viewing EPM reports needs the Endpoint Privilege Management Policy Authoring > View Reports permission; without it the privilegeManagementElevations endpoint returns HTTP 403.
 
 ## Open questions
@@ -228,14 +224,9 @@ cost: Low. The option sits inside Endpoint Privilege Management, which Microsoft
 impact: Low. Only users of the specific apps an administrator moves to this elevation type notice, through a credential prompt and the app keeping their own profile and settings.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters; summary / default: Existing rules are guaranteed to keep their assigned elevation types when this change arrives, so nothing changes if nobody acts. | Found: Searched: '"Elevate as current user" existing rules unchanged rollout default'; read create-elevation-rules, overview and deployment-planning. No passage describes preservation of existing rules. | Fix: Replace 'If nobody acts, nothing changes: rules keep the elevation type they were given, and new rules start as User confirmed.' with 'New rules start as User confirmed; an administrator can change the elevation type when configuring the rule.' Replace the summary's 'Nothing changes until an admin picks it in a rule' with 'Admins select this type per rule'.
-- [contradicted, blocker] controls[0].api; Governance controls table and notes / command: POST /beta/deviceManagement/configurationPolicies configures which files elevate and whether a rule uses Elevate as current user. | Found: Create a new deviceManagementConfigurationPolicy object. ... templateReference | deviceManagementConfigurationPolicyTemplateReference | Template reference information | Fix: Set controls[0].api to null and replace the automation note with 'The cited Graph create operation creates the policy container; it does not document setting a rule's file criteria or Elevate as current user value.' Remove the instruction to test this container-creation call as if it configured the elevation type. | Source: https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta
-- [contradicted, blocker] controls[1].note; Governance controls table / role: Role assignment requires Intune Role Administrator or a custom role with Roles rights. | Found: A custom role that includes the following permissions and actions: Roles: Assign; Create; Delete; Read; Update. Organization: Read | Fix: Replace the sentence with 'Assigning roles needs Intune Role Administrator or a custom role with Roles > Assign, Create, Delete, Read and Update, plus Organization > Read.' | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Intune navigation reaches the rule's Elevation type setting. | Found: select Edit instance to open its Rule properties page ... Elevation conditions are conditions that define how a file runs ... Elevation type | Fix: Use 'Endpoint security > Endpoint Privilege Management > Policies > Create Policy > Windows > Windows elevation rules policy > Create > Basics > Configuration settings > Edit instance > Rule properties > Elevation conditions > Elevation type'. The omitted page and heading are pass-through context, not missing choices. | Source: https://learn.microsoft.com/intune/epm/create-elevation-rules
-- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/deviceManagement/roleAssignments creates an Intune role assignment. | Found: POST https://graph.microsoft.com/v1.0/deviceManagement/roleAssignments ... members | String collection | Indicates the list of role member security group Entra IDs. | Fix: Add to controls[1].note: 'The request body sets members to the security-group IDs receiving the role assignment; resourceScopes identifies the scope groups.' | Source: https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist instructs administrators to set Child process behavior, but the table has no row for that control. | Found: Set child process behaviour to Require rule to elevate or Deny all on these rules ... Table rows cover file/elevation type, administrators, reports and a missing type restriction; none names Child process behavior. | Fix: Remove the checklist bullet beginning 'Set child process behaviour' because it names a control without a corresponding table row; retain the existing explanation in Risk assessment.
+- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: POST /v1.0/deviceManagement/roleAssignments creates a role assignment to control administrative role membership. | Found: POST https://graph.microsoft.com/v1.0/deviceManagement/roleAssignments ... members | String collection | Indicates the list of role member security group Entra IDs. | Fix: Keep the call unchanged and append to controls[1].note: 'The request body's members property lists the role-member security group Entra IDs.' Apply the same note to the rendered table. | Source: https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0
+- [supported, minor] Governance guidance: Before rollout, role-review bullet / admin-path: Tenant administration > Roles is the entry area for reviewing assignments of Endpoint Privilege Manager or Endpoint Security Manager. | Found: go to Tenant administration > Roles > All roles. ... Select the role you want to assign and then select Assignments > + Assign. | Fix: Replace 'through Tenant administration > Roles' with 'through Tenant administration > Roles > All roles > role > Assignments'. The existing controls[1] row already covers role assignments; no new row is needed. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role
 -->

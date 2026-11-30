@@ -1,0 +1,824 @@
+{
+  "slug": "microsoft-defender-for-office-365-overview-dashboard",
+  "roadmapId": 497548,
+  "title": "Microsoft Defender for Office 365: Overview dashboard of protection effectiveness and risky allows",
+  "status": "held",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 51: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-30",
+    "reasons": [
+      "1 blocking finding (claim 37)",
+      "4 major findings"
+    ]
+  },
+  "counts": {
+    "claims": 59,
+    "confirmed": 52,
+    "unconfirmed": 5,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 4,
+    "minor": 4
+  },
+  "summary": "Hold: the access guidance omits Microsoft's qualification that legacy Email & collaboration roles are unavailable in new Plan 2 organisations and their permissions page disappears when Unified RBAC is activated. The dashboard descriptions and roadmap facts are supported, but several absolute assurances about unchanged data access and behaviour exceed the documentation.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "The Overview dashboard in the Microsoft Defender portal summarises Defender for Office 365 email protection effectiveness for administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "The Microsoft Defender for Office 365 Overview dashboard in the Microsoft Defender portal shows the effectiveness of Defender for Office 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The dashboard opens at Microsoft Defender portal > Email & collaboration > Overview or https://security.microsoft.com/emailandcollaborationoverviewreport.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "You open the dashboard in the Defender portal at Email & collaboration > Overview, or directly at https://security.microsoft.com/emailandcollaborationoverviewreport.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "The dashboard shows the last 30 days by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "By default, the data on the page is shown for the last 30 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The four dashboard areas are Defender for Office 365 summary, Optimize, Risky allows and Insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "The information on the Overview page is organized into the following areas:\n- Defender for Office 365 summary\n- Optimize section\n- Risky allows section\n- Insights section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing: Defender for Office 365 summary",
+      "type": "behaviour",
+      "claim": "Pre-delivery on the Phish / Malware Efficacy card means detected before reaching the mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "Pre-delivery: Items detected before they reach the recipient's mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing: Defender for Office 365 summary",
+      "type": "behaviour",
+      "claim": "Post-delivery on the efficacy card means removed after delivery through zero-hour auto purge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "Post-delivery: Items removed after the item was delivered to the recipient's mailbox via zero-hour auto purge (ZAP).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing: Defender for Office 365 summary",
+      "type": "behaviour",
+      "claim": "Uncaught is the third efficacy category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "Uncaught: Delivered items that ZAP identified but failed to remove.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing: Defender for Office 365 summary",
+      "type": "behaviour",
+      "claim": "Threat detections breaks message counts down into malware, phish, spam, impersonation, detonation, ZAP and non-Microsoft solutions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "The graph on the Threat detections card shows the number of messages detected by the following technologies during the review period selected. ... Malware ... Phish ... Spam ... Impersonation ... Detonation ... Zap ... Non-Microsoft Solutions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing: Optimize; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Priority accounts card shows how many priority accounts are designated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "The graph on the Priority accounts card shows how many message senders you designated as priority accounts to receive tailored protection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing: Optimize",
+      "type": "behaviour",
+      "claim": "The maximum number of priority accounts is 250.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "The maximum number of priority accounts is 250.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: Optimize",
+      "type": "behaviour",
+      "claim": "The posture card shows the percentage of users protected by Safe Links and Safe Attachments policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "The graph on the Policy recommendations card shows the number of users directly protected by Safe Links and Safe Attachments policies as a percentage of the total number of users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: Optimize",
+      "type": "behaviour",
+      "claim": "The policy coverage numbers derive from two Microsoft Secure Score recommended actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "The numbers are taken from whether the following recommended actions in Microsoft Secure Score have the Status value Completed:\n- Safe Links: Create Safe Links policies for email messages\n- Safe Attachments: Ensure Safe Attachments policy is enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing: Risky allows; Why it matters",
+      "type": "behaviour",
+      "claim": "Messages allowed counts messages that bypassed protection through user or organisation allow entries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "The Messages allowed card shows the count of messages allowed by user or organization allow entries that bypass protection",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: Risky allows; controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Tenant allow types reports URL, file hash, sender and IP allow entries that let bad mail reach mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "The Tenant allow types card shows a table with the types of allow entries in the Tenant Allow/Block List that let bad mail get delivered to user mailboxes:\n- Allow type column:\n    - URL\n    - File hash\n    - Sender\n    - IP allow",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What's changing: Risky allows; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Exchange transport rules card shows rule IDs and counts for mail flow rules that allowed messages otherwise blocked.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "The Exchange transport rules card shows the mail flow rules (also known as transport rules) that allowed messages that would otherwise be blocked:\n- Rule ID\n- Messages allowed: The number of messages allowed during the review period selected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: Insights",
+      "type": "behaviour",
+      "claim": "Insights includes top trending attack types.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "The graph on the Top trending attacks card shows the most encountered phishing attack types by volume for the review period selected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: Insights",
+      "type": "behaviour",
+      "claim": "Emerging threats shows campaigns observed by Microsoft security researchers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "The Emerging threats card shows any notable campaigns observed by Microsoft security researchers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; What's changing: Insights; Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Secure Email Gateway performance compares Defender for Office 365 effectiveness with other secure email gateways.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "The graph on the Microsoft 365 Secure Email Gateway performance card compares the effectiveness of Defender for Office 365 against other secure email gateways.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: Insights",
+      "type": "behaviour",
+      "claim": "The gateway comparison normalises missed phish and malware per 1,000 active users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "To ensure fairness, the number of missed phish and malware messages is normalized per 1,000 active users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; Risk assessment: Change & support; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "False negatives undetected by Microsoft are excluded from efficacy unless submitted, which enables their inclusion in Uncaught.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "False negatives undetected by Microsoft aren't included in the efficacy calculations. Submitting undetected entities enables us to include those counts in the Uncaught calculations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "admin-path",
+      "claim": "Add employees opens Priority accounts in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "To designate more accounts, select Add employees to go to the Priority accounts page in the Microsoft 365 admin center at https://admin.cloud.microsoft/?#/priorityaccounts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Autonomy & actions; Governance controls; Why it matters",
+      "type": "admin-path",
+      "claim": "Review rules opens the Rules page in the Exchange admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "Select Review rules to go to the Rules page in the Exchange admin center (EAC) at https://admin.cloud.microsoft/exchange#/transportrules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is July CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record has no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Why it matters; Open questions",
+      "type": "date",
+      "claim": "The Learn dashboard description is later than the roadmap record.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "<meta name=\"ms.date\" content=\"2025-08-01T00:00:00Z\" />; <meta name=\"updated_at\" content=\"2026-11-04T13:35:00Z\" />",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "The dashboard is available to its permitted audience without an administrator enabling the dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-defender-for-office-365",
+      "quote": "If you have the necessary permissions, you can view and download these reports in the Microsoft Defender portal. ... An Overview dashboard for Microsoft 365 is available at Email & collaboration > Overview",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.model; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The dashboard belongs to the reports available with Defender for Office 365 Plan 1 or Plan 2, making included the applicable licensing model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-defender-for-office-365",
+      "quote": "In organizations with Microsoft Defender for Office 365 Plan 1 or Plan 2 ... a variety of security-related reports are available. ... An Overview dashboard for Microsoft 365 is available at Email & collaboration > Overview",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The reports page gives Microsoft 365 E3/G3, Business Premium and E5/A5/G5 as examples of subscriptions with the named plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-defender-for-office-365",
+      "quote": "In organizations with Microsoft Defender for Office 365 Plan 1 or Plan 2 (for example, Microsoft 365 E3/G3, Microsoft 365 Business Premium, or Microsoft 365 E5/A5/G5) a variety of security-related reports are available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Defender for Office 365 is also available as an add-on subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-about",
+      "quote": "Defender for Office 365 is also available as an add-on subscription to many Microsoft 365 subscriptions with cloud mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "The dashboard's own page names no separate licence and does not resolve whether built-in-protection-only tenants see it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Defender for Office 365 Overview dashboard licensing price meter. Opened learn.microsoft.com/defender-office-365/{reports-mdo-email-collaboration-dashboard,reports-defender-for-office-365,mdo-about}; dashboard page gives no licence or built-in-only entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: Plan 2 extra; Scope: Prerequisites",
+      "type": "licensing",
+      "claim": "The appendix's advanced hunting efficacy query is provided for organisations with Defender for Office 365 Plan 2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+      "quote": "Organizations with Defender for Office 365 Plan 2 can use the following query in advanced hunting to generate the same data on the Phish / Malware Efficacy card.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no dashboard-specific meter or separate charge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Defender for Office 365 Overview dashboard licensing price meter. Opened learn.microsoft.com/defender-office-365/{reports-mdo-email-collaboration-dashboard,reports-defender-for-office-365,mdo-about}; no dashboard-specific price or meter was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note; Scope: Who sees it; Governance controls; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Email & collaboration role groups are an available route for granting dashboard access, with Security Reader preferred for read-only access.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-portal-permissions",
+      "quote": "The Email & collaboration roles described on this page are the legacy model and aren't available for new Plan 2 organizations. ... If you activate Defender unified RBAC for Email & collaboration, the permissions page ... is no longer available in the Defender portal",
+      "severity": "blocker",
+      "fix": "Qualify the legacy role-group guidance, controls[0].note and the first Before rollout bullet: 'Use Email & collaboration role groups only in organisations where the legacy permissions model remains available. These roles are unavailable for new Plan 2 organisations; activating Unified RBAC removes the legacy permissions page from the Defender portal. Where Unified RBAC is active, use its report-viewing permissions instead.' Keep the documented legacy role names, but make their scope conditional. Source: https://learn.microsoft.com/defender-office-365/mdo-portal-permissions."
+    },
+    {
+      "n": 38,
+      "where": "Scope: Who sees it; Risk assessment: Data exposure; controls[1]",
+      "type": "role",
+      "claim": "Microsoft Entra Global Administrator, Security Administrator, Security Reader and Global Reader can view these reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-email-security",
+      "quote": "Membership in the Global Administrator, Security Administrator, Security Reader, or Global Reader roles in Microsoft Entra ID gives users the required permissions and permissions for other features in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope: Who sees it; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "When Unified RBAC is active, Core security Settings (read) or System settings/Read-only are documented report-viewing permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-email-security",
+      "quote": "Authorization and settings/Security Settings/Core security Settings (read) or Authorization and settings/System settings/Read-only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope: Report actions",
+      "type": "role",
+      "claim": "Create schedule and Request report require Organization Management or Global Administrator where those actions are available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-email-security",
+      "quote": "Membership in the Organization Management role group or in the Global Administrator role is required to use the Create schedule or Request report actions in reports (where available).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "The Microsoft Entra roles also grant permissions for other Microsoft 365 features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-email-security",
+      "quote": "Membership in the Global Administrator, Security Administrator, Security Reader, or Global Reader roles in Microsoft Entra ID gives users the required permissions and permissions for other features in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Unified RBAC applies when Email & collaboration > Defender for Office 365 permissions is Active and affects the Defender portal, not PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-email-security",
+      "quote": "If Email & collaboration > Defender for Office 365 permissions is Active. Affects the Defender portal only, not PowerShell",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The legacy role membership route is Permissions > Email & collaboration roles > Roles > role group > Edit role group > Choose members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-portal-permissions",
+      "quote": "Select Edit role group at the top of the flyout. In the edit role group wizard that opens, select the Choose members tab. ... If there are no role group members, select Choose members. ... If there are existing role group members, select Edit",
+      "severity": "minor",
+      "fix": "The printed path reaches the correct tab but stops before its membership editor. Extend it to 'Permissions > Email & collaboration roles > Roles > role group > Edit role group > Choose members > Edit > Add' for a populated group. Note that an empty group uses 'Choose members' instead of 'Edit', and removing members uses 'Remove' instead of 'Add'. Retain the legacy-model qualification specified separately."
+    },
+    {
+      "n": 44,
+      "where": "controls[0].api; controls[0].note",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity <role group> -Member <security principal> adds role-group members, and both parameters apply in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... [-Identity] <RoleGroupIdParameter> ... -Member <SecurityPrincipalIdParameter>; Identity and Member: Applicable: ... Security & Compliance",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Tenant-scope Entra role assignment is reached through Identity > Roles & admins > role > Add assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Browse to Identity > Roles & admins. ... Select a role name to open the role. ... Select Add assignments and then select the users, groups, or agent identities you want to assign to this role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].api; controls[1].note",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns an Entra role using principalId and roleDefinitionId.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments\n{\n    \"@odata.type\": \"#microsoft.graph.unifiedRoleAssignment\",\n    \"principalId\": \"<Object ID of user or group>\",\n    \"roleDefinitionId\": \"<ID of role definition>\",\n    \"directoryScopeId\": \"/\"\n}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].ui; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "File entries can be removed at Email & collaboration > Policies & rules > Threat policies > Rules > Tenant Allow/Block Lists > Files > entry > Delete.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-files-configure",
+      "quote": "go to Email & collaboration > Policies & rules > Threat policies > Rules section > Tenant Allow/Block Lists. ... Select the Files tab. ... Select the entry from the list ... In the details flyout that opens, select Delete at the top of the flyout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].api; controls[2].note",
+      "type": "command",
+      "claim": "Remove-TenantAllowBlockListItems -ListType FileHash -Ids <Identity value> removes file hash entries in Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-files-configure",
+      "quote": "In Exchange Online PowerShell, use the following syntax to delete file hash entries from the Tenant Allow/Block List. ... Remove-TenantAllowBlockListItems -ListType FileHash <-Ids <Identity value> | -Entries <Value>>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[3]; Governance controls; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "No dashboard-specific tenant show/hide switch or individual-card hiding setting is documented on the UI or API surfaces.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Defender for Office 365 Overview dashboard enable disable hide setting API; Defender Office 365 Overview dashboard PowerShell Graph API disable hide cards. Opened Learn's dashboard and email-report permissions pages; no such switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The dashboard reads nothing those roles could not already see in the email security reports.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Defender Office 365 Overview dashboard read-only data permissions; Overview dashboard Defender reads reports. Opened Learn's dashboard and email security reports pages; neither establishes complete historical data-access equivalence.",
+      "severity": "major",
+      "fix": "Remove 'It reads nothing those roles could not already see in the email security reports.' Retain the verified description of the dashboard's displayed information and its viewing permissions."
+    },
+    {
+      "n": 51,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "The dashboard moves no data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Defender Office 365 Overview dashboard read-only data permissions; Overview dashboard Defender reads reports. Opened learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard; it describes displayed metrics, not data movement or processing boundaries.",
+      "severity": "minor",
+      "fix": "Remove 'and moves no data' from the risk rationale. The documentation does not state a data-movement guarantee."
+    },
+    {
+      "n": 52,
+      "where": "summary; Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The dashboard is strictly read-only, takes no action and changes no policy.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Defender for Office 365 Overview dashboard read-only actions. Opened learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard; it documents reporting cards and navigation buttons but does not state these absolute guarantees.",
+      "severity": "major",
+      "fix": "Remove 'read-only' from the summary, 'not a configuration change' from Why it matters, 'No change: the dashboard takes no action' from Autonomy & actions and 'it changes no policy' from the risk rationale. Keep the documented reporting descriptions and the specific destinations of Review rules and Add employees."
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The dashboard introduces no change to identity or sign-in.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Defender Office 365 Overview dashboard read-only data permissions; Defender for Office 365 Overview dashboard no action default. Opened Learn's dashboard and Defender portal permissions pages; neither states unchanged identity or sign-in behaviour.",
+      "severity": "major",
+      "fix": "Remove 'No change to identity or sign-in.' Keep the following sentence describing the documented access mechanisms, with the legacy-model qualification."
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Learn does not identify which gateways are compared or the source of their missed-message figures.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Secure Email Gateway performance data source gateways; Defender Office 365 Overview dashboard Secure Email Gateway performance comparison source. Opened Learn's dashboard Insights section; it gives normalisation but no gateway list or source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The file-entry control does not manage sender, URL or IP entries, which have their own Tenant Allow/Block List tabs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-about",
+      "quote": "Email attachments and URLs: An allow entry is created and the entry appears on the Files or URLs tab ... IP addresses ... on the IP addresses tab ... the sender email address or domain ... appears on the Domains & addresses tab",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-about to sources; it documents the distinct tabs supporting this statement."
+    },
+    {
+      "n": 56,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Allow entries and mail flow rules are a common reason phishing reaches mailboxes.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Defender Office 365 allow lists mail flow rules common reason phishing delivered. Read learn.microsoft.com/defender-office-365/create-safe-sender-lists-in-office-365 search excerpt and tenant-allow-block-list-about; they establish exposure, not its prevalence.",
+      "severity": "major",
+      "fix": "Remove the clause 'which are a common reason phishing reaches mailboxes'. The remaining sentence accurately describes the documented bypass counts."
+    },
+    {
+      "n": 57,
+      "where": "Governance guidance: At rollout; controls",
+      "type": "consistency",
+      "claim": "The checklist asks Exchange administrators to review mail flow rules, but the controls table has no mail flow rule control row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Pass the mail flow rule IDs on the Exchange transport rules card to the Exchange administrators for review. / Controls cover legacy role groups, Entra roles, file hash entry removal and an absent dashboard switch, but not mail flow rules.",
+      "severity": "minor",
+      "fix": "Remove the At rollout bullet 'Pass the mail flow rule IDs on the Exchange transport rules card to the Exchange administrators for review.' This resolves the checklist/table mismatch without adding an unverified control row."
+    },
+    {
+      "n": 58,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2025-06-26T23:15:17.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-06-26T23:15:17\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[0].note; Scope: Who sees it; Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "The documented legacy email-report viewing groups are Organization Management, Security Administrator, Security Reader and Global Reader.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/reports-email-security",
+      "quote": "Email & collaboration permissions in the Microsoft Defender portal: Membership in any of the following role groups:\n- Organization Management\n- Security Administrator\n- Security Reader\n- Global Reader",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T20:07:56.516Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/reports-mdo-email-collaboration-dashboard",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/reports-email-security",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/reports-defender-for-office-365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/mdo-about",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/mdo-portal-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=497548",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-files-configure",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Who can view the dashboard through Email & collaboration role group membership",
+        "docs": "https://learn.microsoft.com/defender-office-365/mdo-portal-permissions",
+        "reachable": true,
+        "segments": [
+          "Permissions",
+          "Email & collaboration roles",
+          "Roles",
+          "role group",
+          "Edit role group",
+          "Choose members"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Who can view the dashboard through Email & collaboration role group membership",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "reachable": true,
+        "token": "Add-RoleGroupMember",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Who can view the dashboard through a Microsoft Entra role (Security Reader, Global Reader and others)",
+        "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "reachable": true,
+        "segments": [
+          "Identity",
+          "Roles & admins",
+          "role",
+          "Add assignments"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Who can view the dashboard through a Microsoft Entra role (Security Reader, Global Reader and others)",
+        "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "reachable": true,
+        "token": "/v1.0/roleManagement/directory",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Removal of file hash allow entries counted on the Tenant allow types card",
+        "docs": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-files-configure",
+        "reachable": true,
+        "segments": [
+          "Email & collaboration",
+          "Policies & rules",
+          "Threat policies",
+          "Rules",
+          "Tenant Allow/Block Lists",
+          "Files",
+          "entry",
+          "Delete"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Removal of file hash allow entries counted on the Tenant allow types card",
+        "docs": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-files-configure",
+        "reachable": true,
+        "token": "Remove-TenantAllowBlockListItems",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}
