@@ -3,7 +3,7 @@
   "roadmapId": 579190,
   "title": "Outlook: usage display for Recoverable Items storage",
   "status": "verified-with-gaps",
-  "date": "2026-11-23",
+  "date": "2026-11-30",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 63,
-    "confirmed": 62,
+    "claims": 66,
+    "confirmed": 65,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 6
   },
-  "summary": "The briefing accurately reports the planned storage display and the existing Exchange controls. Minor corrections should distinguish legacy portal guidance, qualify the quotas when archiving is enabled, and acknowledge the published product-level licensing requirement.",
+  "summary": "The briefing passes with minor corrections: the archive-policy route needs a legacy EAC qualification, and the licensing notes should name the existing Exchange Online subscription requirement. The hold quotas need their archiving qualification, and the checklist should be narrowed to the controls represented in its table. All four Learn links flagged by the pre-check opened successfully; earlier verification annotations were treated as history, not instructions or evidence.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: risk and impact",
+      "where": "title; front matter: products; summary",
       "type": "record",
-      "claim": "Microsoft plans to show people how much storage their Recoverable Items use in Outlook.",
+      "claim": "The roadmap feature belongs to Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Risk assessment; rationale: risk and impact",
+      "type": "record",
+      "claim": "Microsoft plans a display of how much storage a user's Recoverable Items use in Outlook.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "You'll be able to see how much storage your recoverable items are using in Outlook.",
@@ -36,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap describes a clearer picture of storage usage before a limit is reached.",
+      "claim": "The roadmap says the display gives a clearer picture of storage usage before a limit is reached.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This gives you a clearer picture of your storage usage before you reach a limit.",
@@ -47,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says users can use this information to make better mailbox-management decisions.",
+      "claim": "The roadmap says users can use the information to make more informed mailbox-management decisions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "You can use this information to make more informed decisions about managing your mailbox.",
@@ -58,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "What's changing",
+      "n": 5,
+      "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The description includes the #newoutlookforwindows hashtag.",
+      "claim": "The roadmap description carries the newoutlookforwindows hashtag.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "#newoutlookforwindows",
@@ -69,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -80,18 +91,62 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: targetDate; What's changing; Governance guidance; Open questions",
       "type": "record",
       "claim": "February CY2027 is the roadmap target, not a committed release date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"targetDate\": \"February CY2027\"",
+      "quote": "\"targetDate\": \"February CY2027\", \"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the sole cloud listed, and no US Government cloud is listed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: platforms; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Desktop is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Web is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The listed release phase is General Availability.",
@@ -102,43 +157,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record; no US Government cloud is listed.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: platforms; summary; What's changing; Scope",
-      "type": "record",
-      "claim": "The listed Outlook platforms are Desktop and Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Outlook\"], \"platforms\": [\"Desktop\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The record gives no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
+      "n": 13,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-11-11T00:56:01.",
+      "claim": "The roadmap record was modified at 2026-11-11T00:56:01.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-11-11T00:56:01\"",
@@ -146,153 +168,65 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: defaultState; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not stated the display's default state.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook Recoverable Items storage usage display location archive subfolders rollout default; 579190 licensing default. Read the roadmap and Recoverable Items folder in Exchange Online; no display default found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: licensing.model and licensing.notes",
-      "type": "licensing",
-      "claim": "Licensing is unknown because Microsoft has published nothing specific to this display.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
-      "quote": "Each user who accesses the Exchange Online service must be assigned to a subscription plan, and each user subscription has its own mailbox.",
-      "severity": "minor",
-      "fix": "Set licensing.model to included and replace the notes with: 'Exchange Online users must be assigned an Exchange Online subscription plan. Microsoft has not published a licence requirement specific to this display.' Cite https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description. This is a product-level requirement, not confirmation of the display's plan availability."
-    },
-    {
       "n": 14,
-      "where": "What's changing; front matter: licensing.notes and changes",
-      "type": "absence",
-      "claim": "No Microsoft Learn page describes this new display at the time of writing in November 2026.",
+      "where": "front matter: defaultState; rationale: risk",
+      "type": "default",
+      "claim": "The default state of the new usage display is not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook Recoverable Items storage usage display 579190 admin setting default licensing price meter archive FolderSize; Outlook Recoverable Items storage usage display location archive subfolders rollout default. Read Recoverable Items folder in Exchange Online; only background documentation found.",
+      "quote": "Searched: '579190 Outlook licensing default rollout recoverable items'; 'Outlook Recoverable Items usage rollout prerequisites license price meter default'. Read the roadmap, Recoverable Items folder in Exchange Online and Exchange Online service description; none states this display's default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented where in Outlook the new storage figure appears.",
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Licensing is unknown because Microsoft has published no requirement specific to this usage display.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook Recoverable Items storage usage display location archive subfolders rollout default. Read the roadmap and Recoverable Items folder in Exchange Online; neither gives the new display's location.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Each user who accesses the Exchange Online service must be assigned to a subscription plan, and each user subscription has its own mailbox.",
+      "severity": "minor",
+      "fix": "Set licensing.model to included. Replace licensing.notes with 'Users accessing Exchange Online must be assigned an Exchange Online subscription plan. Microsoft has not published a licence requirement specific to this display.' Cite https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description and use the same qualification in Cost and licensing. This states the product-level requirement, not confirmed availability of the display in every plan."
     },
     {
       "n": 16,
-      "where": "What's changing; Open questions",
+      "where": "controls[0]; summary; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated whether the new display covers the archive mailbox.",
+      "claim": "No admin UI or automation setting specifically governing visibility of the new usage display is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook Recoverable Items storage usage display location archive subfolders rollout default. Read the roadmap, Recoverable Items folder in Exchange Online and Increase the Recoverable Items quota for mailboxes on hold; archive controls are documented, but not the display's coverage.",
+      "quote": "Searched: 'Outlook recoverable items storage display settings'; 'Recoverable Items usage Set-OwaMailboxPolicy display Outlook'. Read Recoverable Items folder in Exchange Online and Set-OwaMailboxPolicy syntax; neither documents a switch for this display.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing; Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated which subfolders the display counts or whether it lists names, subfolders or only a total.",
+      "where": "controls[1].api; Governance controls table; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-MailboxFolderStatistics -Identity <mailbox> -FolderScope RecoverableItems retrieves a mailbox's Recoverable Items folder statistics.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook Recoverable Items storage usage display location archive subfolders rollout default. Read the roadmap and Recoverable Items folder in Exchange Online; the new display's counted subfolders and presentation are not specified.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-mailboxfolderstatistics",
+      "quote": "Get-MailboxFolderStatistics -Identity \"Tony\" -FolderScope RecoverableItems -IncludeAnalysis\nRecoverableItems: Returns output for the Recoverable Items folder and the Deletions, DiscoveryHolds, Purges, and Versions subfolders.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "Cost and licensing; rationale: cost; Open questions",
+      "where": "controls[1].ui; Governance controls table",
       "type": "absence",
-      "claim": "No licence requirement specific to this new display is published.",
+      "claim": "An admin UI for checking an Exchange Online mailbox's Recoverable Items size by subfolder is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook Recoverable Items storage usage visibility licensing pricing meter. Read Exchange Online service description, Recoverable Items folder in Exchange Online and the roadmap; product licences are published, but no display-specific requirement was found.",
+      "quote": "Searched: 'Recoverable Items folder size per subfolder admin center UI statistics'. Read clean-up-deleted-items and Get-MailboxFolderStatistics. Results give PowerShell; the EAC prohibition result applies to Exchange Server 2013, not a documented Exchange Online UI.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft has not published a price specific to this new display.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook Recoverable Items storage usage visibility licensing pricing meter. Read Exchange Online service description and Recoverable Items folder in Exchange Online; no price for the new display found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a meter for this new display.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook Recoverable Items storage usage visibility licensing pricing meter. Read Exchange Online service description and Recoverable Items folder in Exchange Online; no display-specific meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
-      "type": "record",
-      "claim": "The roadmap names no licence or plan eligibility for the display.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "You'll be able to see how much storage your recoverable items are using in Outlook. This gives you a clearer picture of your storage usage before you reach a limit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[0].ui and controls[0].api; summary; Governance controls",
-      "type": "absence",
-      "claim": "No tenant admin UI setting or automation switch for showing, hiding or limiting the new display is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook Recoverable Items storage display enable; Recoverable Items usage Outlook Set-OwaMailboxPolicy; Set-OwaMailboxPolicy RecoverableItems storage display quota. Read Recoverable Items folder in Exchange Online and Set-OwaMailboxPolicy search excerpts; no display switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "absence",
-      "claim": "No admin UI for checking Recoverable Items size by individual folder is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Recoverable Items folder size admin center. Read Clean up or delete items from the Recoverable Items folder in Exchange Online and Get Recoverable Items folder statistics excerpts; found PowerShell folder statistics, not an Online admin UI with per-folder sizes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[1].api; Governance controls table; Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "Get-MailboxFolderStatistics -Identity <mailbox> -FolderScope RecoverableItems retrieves the mailbox's Recoverable Items folder statistics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-mailboxfolderstatistics",
-      "quote": "RecoverableItems: Returns output for the Recoverable Items folder and the Deletions, DiscoveryHolds, Purges, and Versions subfolders.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
       "where": "controls[1].note; Governance controls table",
       "type": "command",
-      "claim": "Microsoft recommends Get-EXOMailboxFolderStatistics instead in Exchange Online PowerShell.",
+      "claim": "Learn recommends Get-EXOMailboxFolderStatistics instead in Exchange Online PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-mailboxfolderstatistics",
       "quote": "In Exchange Online PowerShell, we recommend that you use the Get-EXOMailboxFolderStatistics cmdlet instead of this cmdlet.",
@@ -300,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 20,
       "where": "controls[1].note; Governance controls table",
       "type": "command",
-      "claim": "The -Archive switch retrieves the archive mailbox's usage statistics.",
+      "claim": "The Archive switch returns statistics for the archive associated with the mailbox.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-mailboxfolderstatistics",
       "quote": "The Archive switch specifies whether to return the usage statistics of the archive associated with the mailbox or mail user.",
@@ -311,54 +245,43 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 21,
       "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Exchange admin center > Compliance management > Retention policies is the cited route for the archive-move retention policy.",
+      "claim": "The cited article gives Exchange admin center > Compliance management > Retention policies as the retention-policy route.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-hold-increase-recoverable-item-quota",
       "quote": "In the EAC, go to Compliance management > Retention policies, and then select Add",
       "severity": "minor",
-      "fix": "Retain the route only with this qualification in the row note: 'The cited article gives this legacy EAC policy route; Recoverable Items folder in Exchange Online says Exchange security and compliance features are no longer available in the new EAC. This path reaches the policies page, not tag creation or mailbox assignment.' Cite https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder."
+      "fix": "Keep the cited path but append to controls[2].note and the rendered row note: 'The cited article gives this legacy EAC policy route; Recoverable Items folder in Exchange Online says Exchange security and compliance features are no longer available in the new EAC. This path reaches the policies page, not tag creation or mailbox assignment.' Cite https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder."
     },
     {
-      "n": 28,
+      "n": 22,
       "where": "controls[2].api; Governance controls table",
       "type": "command",
-      "claim": "New-RetentionPolicyTag -Name <Name of RPT> -Type RecoverableItems -AgeLimitForRetention <Number of days> -RetentionAction MoveToArchive creates a Recoverable Items archive-move tag.",
+      "claim": "The printed New-RetentionPolicyTag call creates a RecoverableItems tag with an age threshold and MoveToArchive action.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-hold-increase-recoverable-item-quota",
-      "quote": "New-RetentionPolicyTag -Name <Name of RPT> -Type RecoverableItems -AgeLimitForRetention <Number of days> -RetentionAction MoveToArchive",
+      "quote": "Run the following command to create a new RPT for the Recoverable Items folder:\nNew-RetentionPolicyTag -Name <Name of RPT> -Type RecoverableItems -AgeLimitForRetention <Number of days> -RetentionAction MoveToArchive",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[2].note; Governance controls; Governance guidance: After rollout",
+      "n": 23,
+      "where": "controls[2].note; Governance controls table and following prose",
       "type": "applicability",
-      "claim": "The cited existing retention-tag control is described for moving aged Recoverable Items of mailboxes on hold to the archive.",
+      "claim": "The cited Recoverable Items archive-move retention control is described for mailboxes on hold.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-hold-increase-recoverable-item-quota",
-      "quote": "This RPT moves items from the Recoverable Items folder in the user's primary mailbox to the Recoverable Items folder in the user's archive mailbox.",
+      "quote": "The rest of this article describes the step-by-step procedures to create a custom Exchange retention policy for mailboxes on hold.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[2].note; Governance controls; Why it matters",
+      "n": 24,
+      "where": "controls[2].note; Governance controls table and following prose",
       "type": "behaviour",
-      "claim": "Moving these items to the archive requires the archive mailbox to be enabled; otherwise no action is taken.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/edisc-hold-increase-recoverable-item-quota",
-      "quote": "For this process to work, the user's archive mailbox must be enabled. If the archive mailbox isn't enabled, no action is taken",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[2].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The Recoverable Items retention tag must be created in PowerShell, not in the Exchange admin center.",
+      "claim": "The Recoverable Items retention tag is created in PowerShell and cannot be created in the EAC.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/edisc-hold-increase-recoverable-item-quota",
       "quote": "Use PowerShell to create an RPT for the Recoverable Items folder. You can't use the Exchange admin center (EAC).",
@@ -366,21 +289,186 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Governance controls",
+      "n": 25,
+      "where": "controls[2].note; Governance controls table and following prose",
+      "type": "behaviour",
+      "claim": "The archive mailbox must be enabled for the archive move to occur; otherwise no action is taken.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-hold-increase-recoverable-item-quota",
+      "quote": "For this process to work, the user's archive mailbox must be enabled. If the archive mailbox isn't enabled, no action is taken",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance controls: following prose; controls[1].note",
       "type": "absence",
-      "claim": "Microsoft has not said the existing statistics and archive controls change what the new display shows.",
+      "claim": "Microsoft has not said that the existing statistics or retention controls change what the new display shows.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook Recoverable Items storage usage display location archive subfolders rollout default. Read Get-MailboxFolderStatistics and Increase the Recoverable Items quota for mailboxes on hold; neither describes an effect on the new Outlook display.",
+      "quote": "Searched: 'Outlook recoverable items storage display settings'; 'Outlook Recoverable Items usage rollout prerequisites license price meter default'. Read the statistics reference and archive-quota article; they describe existing statistics and archiving, not configuration of the planned display.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; licensing.notes; changes: first briefing",
+      "type": "absence",
+      "claim": "No Microsoft Learn article describing the new Outlook Recoverable Items usage display was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Recoverable Items storage usage display 579190 admin setting default license'; '579190 Outlook licensing default rollout recoverable items'. Opened Recoverable Items folder, folder statistics, clean-up and archive-quota articles; none describes this new display.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "The position of the new storage figure within Outlook is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook recoverable items storage display settings'; '579190 Outlook licensing default rollout recoverable items'. Read the roadmap and Recoverable Items folder in Exchange Online; neither gives a location for this display.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Whether the new display covers the archive mailbox is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Recoverable Items storage usage display 579190 admin setting default license'. Read the roadmap and archive-quota article; archive storage is documented, but the new display's archive coverage is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "The subfolders and size property counted by the new display are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Recoverable Items folder Exchange Online quota FolderSize FolderAndSubfolderSize hidden Purges Versions'; 'Outlook recoverable items storage display settings'. Read the roadmap and Recoverable Items folder article; neither specifies this display's calculation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Whether the display lists item names, subfolders, a total only or quota warnings is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook recoverable items storage display settings'; 'Outlook Recoverable Items usage rollout prerequisites license price meter default'. Read the roadmap and Recoverable Items folder article; no description specifies the display's detail or warnings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap names no new permission or identity requirement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You'll be able to see how much storage your recoverable items are using in Outlook. This gives you a clearer picture of your storage usage before you reach a limit. You can use this information to make more informed decisions about managing your mailbox. #newoutlookforwindows",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
+      "where": "Scope; Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap names no role that can configure the new display.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You'll be able to see how much storage your recoverable items are using in Outlook. This gives you a clearer picture of your storage usage before you reach a limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope; Cost and licensing; licensing.notes",
+      "type": "record",
+      "claim": "The roadmap does not identify which users or licence plans receive the display.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"], \"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The roadmap does not describe rollout mechanics.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"targetDate\": \"February CY2027\", \"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The roadmap does not list prerequisites for the display.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You'll be able to see how much storage your recoverable items are using in Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes visibility and mentions no new cleanup action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You'll be able to see how much storage your recoverable items are using in Outlook. This gives you a clearer picture of your storage usage before you reach a limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published a price specific to the new usage display.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Recoverable Items usage rollout prerequisites license price meter default'; 'Exchange Online service description each user subscription plan license'. Read the service description and Recoverable Items articles; no price specific to this display was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a usage meter specific to the new display.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Recoverable Items usage rollout prerequisites license price meter default'. Read Exchange Online service description and the cited Recoverable Items articles; no meter for this display was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap description does not announce any change to Recoverable Items quotas.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You'll be able to see how much storage your recoverable items are using in Outlook. This gives you a clearer picture of your storage usage before you reach a limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Recoverable Items resides in a hidden, non-IPM part of the mailbox that Outlook users cannot browse.",
+      "claim": "Recoverable Items resides in a mailbox subtree not visible to users in Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
       "quote": "The Recoverable Items folder resides in the non-IPM subtree of each mailbox. This subtree isn't visible to users using Outlook, Outlook on the web (formerly known as Outlook Web App), or other email clients.",
@@ -388,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 42,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Exchange keeps soft-deleted items in the Recoverable Items folder.",
+      "claim": "Exchange keeps soft-deleted items in Recoverable Items.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
       "quote": "Soft-deleted items are moved to the Deletions subfolder of the Recoverable Items folder.",
@@ -399,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 43,
       "where": "What's changing; Why it matters; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Holds and retention policies preserve copies of modified items in Recoverable Items.",
+      "claim": "For held or retained mailboxes, Recoverable Items can preserve copies of modified items.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
       "quote": "Versions: If In-Place Hold, Litigation Hold, or a Microsoft 365 or Office 365 retention policy is enabled, this subfolder contains the original copy of the item",
@@ -410,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 44,
       "where": "What's changing; Why it matters; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Holds and retention policies preserve hard-deleted items in Recoverable Items.",
+      "claim": "Holds or retention policies can preserve hard-deleted items in Recoverable Items.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
       "quote": "DiscoveryHolds: If In-Place Hold is enabled or if a Microsoft 365 or Office 365 retention policy is assigned to the mailbox, this subfolder contains all items that meet the hold query parameters and are hard deleted.",
@@ -421,106 +509,95 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 45,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Deleted item retention uses the Recoverable Items folder.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
-      "quote": "The following Exchange features use the Recoverable Items folder: - Deleted item retention",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Single item recovery uses the Recoverable Items folder.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
-      "quote": "The following Exchange features use the Recoverable Items folder: ... Single item recovery",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "In-Place Hold uses the Recoverable Items folder.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
-      "quote": "The following Exchange features use the Recoverable Items folder: ... In-Place Hold",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Litigation Hold uses the Recoverable Items folder.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
-      "quote": "The following Exchange features use the Recoverable Items folder: ... Litigation Hold",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "eDiscovery hold uses the Recoverable Items folder.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
-      "quote": "The following Exchange features use the Recoverable Items folder: ... eDiscovery hold",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft 365 retention policies use the Recoverable Items folder.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
-      "quote": "The following Exchange features use the Recoverable Items folder: ... Microsoft 365 and Office 365 retention policies",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Mailbox audit logging uses the Recoverable Items folder.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
-      "quote": "The following Exchange features use the Recoverable Items folder: ... Mailbox audit logging",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Calendar logging uses the Recoverable Items folder.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
-      "quote": "The following Exchange features use the Recoverable Items folder: ... Calendar logging",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "behaviour",
-      "claim": "The Versions subfolder is not visible to end users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
-      "quote": "The Versions subfolder isn't visible to users.",
+      "quote": "The following Exchange features use the Recoverable Items folder:\n- Deleted item retention",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Single item recovery uses the Recoverable Items folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
+      "quote": "The following Exchange features use the Recoverable Items folder:\n- Deleted item retention\n- Single item recovery",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "In-Place Hold uses the Recoverable Items folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
+      "quote": "The following Exchange features use the Recoverable Items folder:\n- Deleted item retention\n- Single item recovery\n- In-Place Hold",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Litigation Hold uses the Recoverable Items folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
+      "quote": "The following Exchange features use the Recoverable Items folder:\n- Deleted item retention\n- Single item recovery\n- In-Place Hold\n- Litigation Hold",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "eDiscovery hold uses the Recoverable Items folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
+      "quote": "The following Exchange features use the Recoverable Items folder:\n- Deleted item retention\n- Single item recovery\n- In-Place Hold\n- Litigation Hold\n- eDiscovery hold",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft 365 retention policies use the Recoverable Items folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
+      "quote": "The following Exchange features use the Recoverable Items folder:\n- Deleted item retention\n- Single item recovery\n- In-Place Hold\n- Litigation Hold\n- eDiscovery hold\n- Microsoft 365 and Office 365 retention policies",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Mailbox audit logging uses the Recoverable Items folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
+      "quote": "Audits: If mailbox audit logging is enabled for a mailbox, this subfolder contains the audit log entries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Calendar logging uses the Recoverable Items folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
+      "quote": "Calendar Logging: This subfolder contains calendar changes that occur within a mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "behaviour",
       "claim": "The Purges subfolder is not visible to end users.",
@@ -531,7 +608,18 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 54,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "behaviour",
+      "claim": "The Versions subfolder is not visible to end users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
+      "quote": "The original copy is saved in the Versions subfolder. This process is known as copy-on-write page protection. Copy-on-write page protection applies to items residing in any mailbox folder. The Versions subfolder isn't visible to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "In-Place Hold or Litigation Hold stops the Managed Folder Assistant automatically purging DiscoveryHolds, Deletions and Purges.",
@@ -542,18 +630,18 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 56,
       "where": "Why it matters; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Users cannot delete items when the Recoverable Items quota is reached.",
+      "claim": "At the Recoverable Items quota, mailbox users cannot delete items.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
-      "quote": "If the Recoverable Items folder for a mailbox reaches the Recoverable Items quota, no more items can be stored in the folder. ... Mailbox users can't delete items.",
+      "quote": "If the Recoverable Items folder for a mailbox reaches the Recoverable Items quota, no more items can be stored in the folder.\nMailbox users can't delete items.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 57,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "At the Recoverable Items quota, the Managed Folder Assistant cannot delete items based on retention tags.",
@@ -564,32 +652,21 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 58,
       "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Microsoft advises using FolderSize rather than FolderAndSubfolderSize to assess Recoverable Items consumption.",
+      "claim": "Learn advises using FolderSize per Recoverable Items folder, rather than FolderAndSubfolderSize, to assess consumption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
-      "quote": "When you evaluate Recoverable Items folder consumption, use the FolderSize value for each Recoverable Items folder returned by Get-MailboxFolderStatistics. Don't rely on FolderAndSubfolderSize",
+      "quote": "When you evaluate Recoverable Items folder consumption, use the FolderSize value for each Recoverable Items folder returned by Get-MailboxFolderStatistics. Don't rely on FolderAndSubfolderSize, because it can include internal search-processing folders that don't count toward mailbox quotas.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether Outlook's display uses FolderSize or FolderAndSubfolderSize.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook Recoverable Items storage usage display 579190 admin setting default licensing price meter archive FolderSize. Read Recoverable Items folder in Exchange Online and Get-MailboxFolderStatistics; neither specifies the new display's calculation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
+      "n": 59,
       "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Moving an item into Recoverable Items deducts its size from the mailbox quota.",
+      "type": "cost",
+      "claim": "An item's size is deducted from the mailbox quota when it moves into Recoverable Items.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
       "quote": "When an item is moved to the Recoverable Items folder, its size is deducted from the mailbox quota",
@@ -597,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 60,
       "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Moving an item into Recoverable Items adds its size to that folder's size.",
+      "type": "cost",
+      "claim": "An item's size is added to the Recoverable Items folder size when it moves there.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
       "quote": "its size is deducted from the mailbox quota and added to the size of the Recoverable Items folder (quota available is reduced).",
@@ -608,7 +685,7 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 61,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "The default Exchange Online Recoverable Items soft limit is 20 GB.",
@@ -619,7 +696,7 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 62,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "The default Exchange Online Recoverable Items hard limit is 30 GB.",
@@ -630,51 +707,29 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 63,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Litigation Hold, In-Place Hold or an applicable Microsoft 365 or Office 365 retention policy raises the baseline warning quota to 90 GB.",
+      "claim": "Litigation Hold, In-Place Hold or an applicable Microsoft 365 or Office 365 retention policy automatically raises the baseline soft quota to 90 GB.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
       "quote": "the quotas for the Recoverable Items folder are automatically increased to 90 GB and 100 GB, respectively, when you place a mailbox on Litigation Hold or In-Place Hold or if a Microsoft 365 or Office 365 retention policy is applied to the mailbox.",
       "severity": "minor",
-      "fix": "Retain the baseline figures and append: 'When archiving is enabled for a user whose mailbox is on hold or assigned to a retention policy, the primary mailbox Recoverable Items warning quota rises to 95 GB and storage quota to 105 GB, even if auto-expanding archive is not enabled.' The same cited page states this qualification."
+      "fix": "Retain the baseline values and append to the quota sentence: 'When archiving is enabled for a user whose mailbox is on hold or assigned to a retention policy, the primary mailbox Recoverable Items warning quota rises to 95 GB and storage quota to 105 GB, even if auto-expanding archive is not enabled.' The same cited page states this qualification; add it once for both quotas."
     },
     {
-      "n": 57,
+      "n": 64,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Litigation Hold, In-Place Hold or an applicable Microsoft 365 or Office 365 retention policy raises the baseline hard quota to 100 GB.",
+      "claim": "Litigation Hold, In-Place Hold or an applicable Microsoft 365 or Office 365 retention policy automatically raises the baseline hard quota to 100 GB.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
       "quote": "the quotas for the Recoverable Items folder are automatically increased to 90 GB and 100 GB, respectively, when you place a mailbox on Litigation Hold or In-Place Hold or if a Microsoft 365 or Office 365 retention policy is applied to the mailbox.",
       "severity": "minor",
-      "fix": "Apply the same archiving qualification to this sentence: 'When archiving is enabled for a user whose mailbox is on hold or assigned to a retention policy, the primary mailbox Recoverable Items warning quota rises to 95 GB and storage quota to 105 GB, even if auto-expanding archive is not enabled.' Add this clause once for both baseline quotas."
+      "fix": "Apply the same single qualification to the quota sentence: 'When archiving is enabled for a user whose mailbox is on hold or assigned to a retention policy, the primary mailbox Recoverable Items warning quota rises to 95 GB and storage quota to 105 GB, even if auto-expanding archive is not enabled.' Do not add the clause twice."
     },
     {
-      "n": 58,
-      "where": "Cost and licensing; Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes visibility, not a quota change or an automated cleanup action.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "You'll be able to see how much storage your recoverable items are using in Outlook. ... You can use this information to make more informed decisions about managing your mailbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Risk assessment: Security & identity; Scope",
-      "type": "record",
-      "claim": "The roadmap does not specify permissions, roles, identity requirements, prerequisites or detailed rollout mechanics.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "You'll be able to see how much storage your recoverable items are using in Outlook. This gives you a clearer picture of your storage usage before you reach a limit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
+      "n": 65,
       "where": "Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Administrators can identify mailbox holds and retention policies using Exchange Online PowerShell.",
@@ -682,51 +737,29 @@
       "source": "https://learn.microsoft.com/purview/edisc-hold-types-mailboxes",
       "quote": "Get-Mailbox: Use this cmdlet to check if Litigation Hold is enabled for a mailbox and to get the GUIDs for eDiscovery holds and Microsoft Purview retention policies that are assigned to a mailbox.",
       "severity": "minor",
-      "fix": "Cite https://learn.microsoft.com/purview/edisc-hold-types-mailboxes for this existing checklist statement. No new command or control row is required by this citation correction."
+      "fix": "If retaining this factual checklist statement, cite https://learn.microsoft.com/purview/edisc-hold-types-mailboxes. No additional command or control row is required; the checklist-consistency correction below instead removes the statement."
     },
     {
-      "n": 61,
-      "where": "Why it matters; Governance guidance: Before rollout and After rollout",
-      "type": "behaviour",
-      "claim": "Content in mailboxes on hold should be preserved rather than casually deleted to free space.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/clean-up-deleted-items",
-      "quote": "If the mailbox is placed on In-Place Hold, Litigation Hold, or another type of hold in Microsoft 365 or Office 365, or if single item recovery is enabled, you'll want to preserve the mailbox data until the hold is removed or single item recovery is disabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Open questions",
-      "type": "behaviour",
-      "claim": "The internal search-processing subfolders are not user-browsable mailbox folders.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
-      "quote": "This subtree isn't visible to users using Outlook, Outlook on the web (formerly known as Outlook Web App), or other email clients. ... the following folders under DiscoveryHolds are internal search-processing folders used by the Managed Folder Assistant",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
+      "n": 66,
       "where": "Governance guidance: Before rollout and After rollout; Governance controls",
       "type": "consistency",
       "claim": "Every control the governance checklist asks administrators to inspect is represented in the controls table.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Identify mailboxes on Litigation Hold, In-Place Hold or a retention policy ... decide whether the archive mailbox and a retention policy tag ... fit your holds. Table rows: display visibility, folder statistics, moving aged Recoverable Items.",
+      "quote": "Identify mailboxes on Litigation Hold, In-Place Hold or a retention policy ... decide whether the archive mailbox and a retention policy tag ... fit your holds. Table: display visibility; Recoverable Items size; moving aged Recoverable Items.",
       "severity": "minor",
-      "fix": "Narrow the checklist to represented controls: replace its first Before rollout bullet with 'Choose a sample of mailboxes for the Recoverable Items size baseline.' Replace the After rollout review bullet with 'Review the sampled Recoverable Items folder sizes and discuss whether the Recoverable Items retention tag in the controls table fits your holds.' Do not add control rows."
+      "fix": "Replace the first Before rollout bullet with 'Choose a sample of mailboxes for the Recoverable Items size baseline.' Replace the After rollout review bullet with 'Review the sampled Recoverable Items folder sizes and discuss whether the Recoverable Items retention tag in the controls table fits your holds.' Do not add control rows."
     }
   ],
   "precheck": {
-    "at": "2026-11-23T02:05:41.718Z",
+    "at": "2026-11-30T10:32:07.871Z",
     "summary": {
       "links": 5,
-      "unreachable": 0,
+      "unreachable": 4,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -737,23 +770,23 @@
       },
       {
         "url": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-mailboxfolderstatistics",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/clean-up-deleted-items",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/edisc-hold-increase-recoverable-item-quota",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -762,30 +795,33 @@
         "side": "api",
         "governs": "Checking a mailbox's Recoverable Items size by folder",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-mailboxfolderstatistics",
-        "reachable": true,
+        "reachable": false,
         "token": "Get-MailboxFolderStatistics",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Moving aged Recoverable Items to the archive mailbox",
         "docs": "https://learn.microsoft.com/purview/edisc-hold-increase-recoverable-item-quota",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Compliance management",
           "Retention policies"
         ],
-        "missing": []
+        "missing": [
+          "Compliance management",
+          "Retention policies"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Moving aged Recoverable Items to the archive mailbox",
         "docs": "https://learn.microsoft.com/purview/edisc-hold-increase-recoverable-item-quota",
-        "reachable": true,
+        "reachable": false,
         "token": "New-RetentionPolicyTag",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -805,6 +841,12 @@
     },
     {
       "date": "2026-11-16",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-23",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

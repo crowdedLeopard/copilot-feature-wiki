@@ -3,7 +3,7 @@
   "roadmapId": 560702,
   "title": "Microsoft Teams: Security detections report in the Teams admin center",
   "status": "verified",
-  "date": "2026-11-23",
+  "date": "2026-11-30",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 65,
-    "confirmed": 65,
+    "claims": 66,
+    "confirmed": 66,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its roadmap facts, report details, admin paths and protection command are supported by Microsoft's documentation. It correctly distinguishes product-level Teams licensing from unpublished report-specific requirements and leaves the report's default state unstated.",
+  "summary": "The briefing passes: the roadmap details, report behaviour, admin paths and file-protection command are supported by the sources checked. All four Learn pages flagged by the pre-check opened successfully; searches did not establish a report-specific licence, default or automation operation.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Microsoft Teams has a new Security detections report in the Teams admin center.",
+      "claim": "The roadmap describes a new Security Detection Report in the Teams admin center.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "A new Security Detection Report in the Teams admin center provides a centralized view of messaging security detections",
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap provides no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -83,7 +83,7 @@
       "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -103,31 +103,31 @@
     },
     {
       "n": 8,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-09-01T23:00:02.",
+      "where": "controls[0].ui; Governance controls; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The report is reached in Teams admin center through Analytics & reports > Protection reports > View reports > Report > Security detections.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-09-01T23:00:02\"",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
+      "quote": "In the left navigation of the Teams admin center, go to **Analytics & reports** > **Protection reports**. On the **View reports** tab, under **Report**, select **Security detections**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing; Why it matters; Scope; rationale: risk",
+      "where": "What's changing; Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "The report centralizes security detections generated for Teams communications in the organization.",
+      "claim": "The report provides a centralised view of security detections generated for Teams communications, including potentially malicious conversations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "The Security detections report in the Microsoft Teams admin center helps you investigate security detections generated for Teams communications in your organization.",
+      "quote": "This report provides a centralized view of security detections across Teams, enabling you to review potentially malicious conversations",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing",
+      "where": "What's changing; Why it matters; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Administrators can use the report to review potentially malicious conversations.",
+      "claim": "Admins can investigate detection details in the report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
       "quote": "enabling you to review potentially malicious conversations, investigate detection details, and export the results to a CSV file for further analysis.",
@@ -136,20 +136,9 @@
     },
     {
       "n": 11,
-      "where": "What's changing; Why it matters",
+      "where": "summary; What's changing; Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "Administrators can investigate detection details using the report.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "enabling you to review potentially malicious conversations, investigate detection details, and export the results to a CSV file for further analysis.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "summary; What's changing; Governance controls",
-      "type": "behaviour",
-      "claim": "The report supports exporting results to CSV.",
+      "claim": "The report results can be exported to a CSV file.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
       "quote": "export the results to a CSV file for further analysis.",
@@ -157,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "summary; What's changing; Scope",
       "type": "behaviour",
       "claim": "The report includes impersonation detections generated by Teams security protections.",
@@ -168,10 +157,21 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "summary; What's changing; Scope",
       "type": "behaviour",
-      "claim": "The report includes malicious URL detections generated by Teams security protections.",
+      "claim": "The report includes malicious URL detections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
+      "quote": "The report includes detections generated by Teams security protections, such as impersonation, malicious URL, and weaponizable file detections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; Scope; Governance controls",
+      "type": "behaviour",
+      "claim": "The report includes weaponizable file detections.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
       "quote": "The report includes detections generated by Teams security protections, such as impersonation, malicious URL, and weaponizable file detections.",
@@ -180,12 +180,12 @@
     },
     {
       "n": 15,
-      "where": "summary; What's changing; Scope; Governance controls",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The report includes weaponizable file detections generated by Teams security protections.",
+      "claim": "The report chart counts security detections in the selected date range.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "The report includes detections generated by Teams security protections, such as impersonation, malicious URL, and weaponizable file detections.",
+      "quote": "**Chart**: The chart displays the number of security detections generated during the selected date range.",
       "severity": null,
       "fix": null
     },
@@ -193,10 +193,10 @@
       "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The chart counts security detections generated during the selected date range.",
+      "claim": "The report table displays individual detections in that period.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "Chart: The chart displays the number of security detections generated during the selected date range.",
+      "quote": "**Table**: The table displays the individual security detections that occurred during the same time period.",
       "severity": null,
       "fix": null
     },
@@ -204,18 +204,7 @@
       "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The table lists individual security detections from the selected date range.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "Table: The table displays the individual security detections that occurred during the same time period.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Each detection has a detection date and time.",
+      "claim": "Each detection row shows its detection date.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
       "quote": "Detection date | Date and time when the security detection was triggered.",
@@ -223,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 18,
       "where": "What's changing; Risk assessment: Data exposure; rationale: impact",
       "type": "behaviour",
       "claim": "The table shows the sender's display name.",
@@ -234,8 +223,8 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 19,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: impact",
       "type": "behaviour",
       "claim": "The table shows the sender's email when available.",
       "status": "supported",
@@ -245,21 +234,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The table identifies the detection type.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "Detection type | The type of the security detection triggered, such as Impersonation, Malicious URL, or Weaponizable File.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
+      "n": 20,
       "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: impact",
       "type": "behaviour",
-      "claim": "The report identifies the recipient associated with a detection.",
+      "claim": "The table identifies the recipient associated with a detection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
       "quote": "Recipient | The recipient associated with the detection.",
@@ -267,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "For group chats, channels and meetings, the report shows the conversation type instead of every recipient.",
+      "claim": "For group chats, channels or meetings, the report shows the conversation type rather than every recipient.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
       "quote": "For group chats, channels, or meetings, the report displays the conversation type instead of listing all recipients.",
@@ -278,18 +256,18 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 22,
       "where": "What's changing; Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The report records whether an impersonation detection's recipient accepted, blocked or unblocked the conversation.",
+      "claim": "For impersonation detections, the report shows whether the recipient accepted, blocked or unblocked the conversation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "Indicates whether the recipient Accepted, Blocked or Unblocked the conversation after an Impersonation detection was presented",
+      "quote": "Recipient action | Indicates whether the recipient **Accepted**, **Blocked** or **Unblocked** the conversation after an **Impersonation** detection was presented",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The recipient action includes its date and time.",
@@ -300,13 +278,35 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 24,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Recipient action is available only for impersonation detections and is blank for other detection types.",
+      "claim": "Recipient action is blank for detection types other than impersonation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "This information is available only for Impersonation detections. For other detection types, this field is blank.",
+      "quote": "This information is available only for **Impersonation** detections. For other detection types, this field is blank.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The chart and table have separate export options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
+      "quote": "The report provides two separate export options:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The chart export downloads chart data for the selected date range.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
+      "quote": "**Chart export** downloads the chart data for the selected date range.",
       "severity": null,
       "fix": null
     },
@@ -314,73 +314,62 @@
       "n": 27,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The chart and table have separate export options for their respective data.",
+      "claim": "The table export downloads detection records displayed for the selected date range.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "Chart export downloads the chart data for the selected date range. Table export downloads the detection records displayed in the table for the selected date range.",
+      "quote": "**Table export** downloads the detection records displayed in the table for the selected date range. The exported CSV file includes all columns shown in the report",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "What's changing",
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "The table's exported CSV includes all columns shown in the report.",
+      "claim": "Sender MRI is an additional field available in the exported CSV.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "The exported CSV file includes all columns shown in the report, as well as additional investigation fields",
+      "quote": "Sender MRI^1^ | The Microsoft Resource Identifier (MRI) of the sender. ... ^1^Available only in the exported CSV file.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Sender MRI is an additional investigation field available only in the exported CSV.",
+      "claim": "Recipient email is an additional field available in the exported CSV.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "Sender MRI¹ | The Microsoft Resource Identifier (MRI) of the sender. ... ¹Available only in the exported CSV file.",
+      "quote": "Recipient email^1^ | Email address of the recipient. ... ^1^Available only in the exported CSV file.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: Before rollout; rationale: risk",
       "type": "behaviour",
-      "claim": "Recipient email is an additional field available only in the exported CSV.",
+      "claim": "Recipient ID is an additional recipient identifier available in the exported CSV.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "Recipient email¹ | Email address of the recipient. ... ¹Available only in the exported CSV file.",
+      "quote": "Recipient ID^1^ | Unique identifier of the recipient. ... ^1^Available only in the exported CSV file.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Recipient ID is an additional field available only in the exported CSV.",
+      "claim": "Thread ID is an additional conversation identifier available in the exported CSV.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "Recipient ID¹ | Unique identifier of the recipient. ... ¹Available only in the exported CSV file.",
+      "quote": "Thread ID^1^ | Unique identifier of the conversation thread. ... ^1^Available only in the exported CSV file.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Thread ID is an additional field available only in the exported CSV.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "Thread ID¹ | Unique identifier of the conversation thread. ... ¹Available only in the exported CSV file.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
       "where": "Why it matters; Risk assessment: Autonomy & actions; Governance controls",
       "type": "behaviour",
-      "claim": "Administrators can use Sender MRI when blocking a sender on the Teams admin center's External Access page.",
+      "claim": "Admins can use Sender MRI to block the sender on the Teams admin center External Access page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
       "quote": "Admins can use this identifier when blocking the sender on the External Access page of the Teams admin center.",
@@ -388,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 33,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Administrators can use Thread ID to locate a conversation during Microsoft Purview eDiscovery investigations.",
+      "claim": "Admins can use Thread ID to locate the conversation in investigations such as Microsoft Purview eDiscovery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
       "quote": "Admins can use this value to locate the conversation during investigations, such as Microsoft Purview eDiscovery.",
@@ -399,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 34,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "A Teams for personal use sender's email may be unavailable because of the sender's privacy settings.",
+      "claim": "A Teams for personal use sender's email may be unavailable because of their privacy settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
       "quote": "For users of Teams for personal use, this value might be unavailable depending on the sender's privacy settings.",
@@ -410,54 +399,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "The Teams reporting reference lists the report as available in Public.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
-      "quote": "Report | Public | GCC | GCCH | DoD ... Security detections report | Yes | No | No | No",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "The Teams reporting reference lists the report as unavailable in GCC.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
-      "quote": "Report | Public | GCC | GCCH | DoD ... Security detections report | Yes | No | No | No",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "The Teams reporting reference lists the report as unavailable in GCC High.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
-      "quote": "Report | Public | GCC | GCCH | DoD ... Security detections report | Yes | No | No | No",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "The Teams reporting reference lists the report as unavailable in DoD.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
-      "quote": "Report | Public | GCC | GCCH | DoD ... Security detections report | Yes | No | No | No",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope",
+      "n": 35,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls",
       "type": "role",
-      "claim": "The reporting reference authorizes the Teams or Skype for Business administrator role to access reports.",
+      "claim": "The Teams reporting reference names Teams or Skype for Business administrator as an eligible reporting role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
       "quote": "To access the reports, you must be assigned one of the following roles: Teams or Skype for Business administrator.",
@@ -465,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope",
+      "n": 36,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls",
       "type": "role",
-      "claim": "Global reader can access only tenant-level aggregate reporting, without per-user or team data.",
+      "claim": "The reporting reference permits Global reader only tenant-level aggregate data, with no per-user or team data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
       "quote": "Global reader (only tenant-level aggregate and no per-user or team data).",
@@ -476,43 +421,76 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The report is reached in Teams admin center at Analytics & reports > Protection reports > View reports > Report > Security detections.",
+      "n": 37,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The reporting reference lists Security detections report as available in Public.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "In the left navigation of the Teams admin center, go to Analytics & reports > Protection reports. On the View reports tab, under Report, select Security detections.",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+      "quote": "| Report | Public | GCC | GCCH | DoD | What's measured? | ... | Security detections report | Yes | No | No | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The reporting reference lists Security detections report as unavailable in GCC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+      "quote": "| Report | Public | GCC | GCCH | DoD | What's measured? | ... | Security detections report | Yes | No | No | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The reporting reference lists Security detections report as unavailable in GCC High.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+      "quote": "| Report | Public | GCC | GCCH | DoD | What's measured? | ... | Security detections report | Yes | No | No | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The reporting reference lists Security detections report as unavailable in DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+      "quote": "| Report | Public | GCC | GCCH | DoD | What's measured? | ... | Security detections report | Yes | No | No | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].governs; controls[1].scope; Governance controls",
+      "type": "behaviour",
+      "claim": "Weaponizable File Protection blocks messages containing listed file types in chats and channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+      "quote": "automatically blocks messages containing potentially weaponizable file types in chats and channels. ... Once enabled, all users in the tenant will have file protection applied to their Teams messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].ui; Governance controls; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "File protection is configured in Teams admin center at Messaging settings > Messaging safety > Scan messages for file types that are not allowed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+      "quote": "In the left navigation, select **Messaging settings**. Scroll down to **Messaging safety** settings. Turn on the setting: **Scan messages for file types that are not allowed**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "controls[0].api; Governance controls table and prose",
-      "type": "absence",
-      "claim": "No PowerShell or Microsoft Graph operation is documented for viewing or exporting this report as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/graph \"Teams\" \"security detections report\"; site:learn.microsoft.com/powershell/module/microsoftteams \"security detections report\". Read security-detections-report, teams-reporting-reference and Set-CsTeamsMessagingConfiguration; no report operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "File protection is configured in Teams admin center at Messaging settings > Messaging safety > Scan messages for file types that are not allowed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-      "quote": "In the left navigation, select Messaging settings. Scroll down to Messaging safety settings. Turn on the setting: Scan messages for file types that are not allowed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[1].api; Governance controls table",
+      "where": "controls[1].api; Governance controls",
       "type": "command",
-      "claim": "Set-CsTeamsMessagingConfiguration -FileTypeCheck \"Enabled\" -Identity Global enables file protection using the Teams PowerShell module.",
+      "claim": "The Teams module command Set-CsTeamsMessagingConfiguration -FileTypeCheck \"Enabled\" -Identity Global enables file protection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
       "quote": "You can also configure file protection using PowerShell with the Teams module: Set-CsTeamsMessagingConfiguration -FileTypeCheck \"Enabled\" -Identity Global",
@@ -520,43 +498,21 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[1].governs; Governance controls table",
-      "type": "behaviour",
-      "claim": "Weaponizable File Protection blocks messages containing listed file types in chats and channels.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-      "quote": "Enhanced security protection in Microsoft Teams automatically blocks messages containing potentially weaponizable file types in chats and channels.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[1].scope; Governance controls table",
-      "type": "applicability",
-      "claim": "Weaponizable File Protection is a tenant-wide setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-      "quote": "Once enabled, all users in the tenant will have file protection applied to their Teams messages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
+      "n": 44,
       "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
-      "claim": "The Weaponizable File Protection row configures the protection rather than the Security detections report.",
+      "claim": "FileTypeCheck configures the protection rather than the reporting view.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration?view=teams-ps",
-      "quote": "-FileTypeCheck ... This setting enables weaponizable file detection in Teams messages in the tenant.",
+      "quote": "This setting enables weaponizable file detection in Teams messages in the tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[1].note; Governance controls table",
+      "n": 45,
+      "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "The file protection feature page says its blocked file-type list is not configurable.",
+      "claim": "The Weaponizable File Protection feature page says administrators cannot currently configure the blocked file-type list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
       "quote": "The list of blocked file types isn't currently configurable by administrators.",
@@ -564,32 +520,32 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "The PowerShell reference documents CustomBlockList with FileTypeBlockList when FileTypeCheck is Enabled.",
+      "n": 46,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "In contrast, the PowerShell reference documents CustomBlockList with FileTypeBlockList when FileTypeCheck is Enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration?view=teams-ps",
-      "quote": "This setting applies only when FileTypeCheck is set to Enabled. This setting applies only when FileTypeCustomizationSetting is set to CustomBlockList.",
+      "quote": "This setting applies only when FileTypeCheck is set to Enabled. ... When this setting is set to *CustomBlockList*, *FileTypeBlockList* must contain at least one string.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 47,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated the report's default availability or whether it needs enabling.",
+      "type": "default",
+      "claim": "Microsoft has not stated the report's default state or whether enabling it is required.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Security detections report\" \"default\" enable settings automatic actions; Teams Security detections report enable disable default automatically available. Read roadmap, security-detections-report and teams-reporting-reference; no report default or enablement requirement stated.",
+      "quote": "Searched: Teams \"Security detections report\" \"default\"; report license pricing prerequisites enabled default retention date range. Read roadmap, security-detections-report and teams-reporting-reference; no report rollout default stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 48,
       "where": "front matter: licensing.model and notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The included licensing model rests on Teams being licensed through qualifying Microsoft 365 offerings or a standalone Teams SKU.",
+      "claim": "The included model reflects Teams product-level licensing through qualifying Microsoft 365 offerings or a standalone Teams SKU.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
       "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
@@ -597,131 +553,153 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 49,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "No licence requirement specific to the Security detections report is published.",
+      "claim": "A licence requirement specific to the Security detections report is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Security detections report\" \"license\" \"price\" meter; Teams Security detections report licensing pricing billing cap. Read Teams service description, security-detections-report and teams-reporting-reference; no report-specific licence stated.",
+      "quote": "Searched: Teams \"Security detections report\" \"license\"; report license pricing prerequisites enabled default retention date range. Read security-detections-report, teams-reporting-reference and teams-service-description; no report-specific licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing; Scope",
+      "type": "absence",
+      "claim": "The report's own Learn page lists no prerequisites.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Security detections report\" license pricing prerequisites enabled default retention date range. Read security-detections-report in full; it contains overview, viewing steps, export behaviour and column definitions, without prerequisites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Teams reporting reference states reporting roles but names no licence requirement for this report.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams \"Security detections report\" \"license\". Read teams-reporting-reference in full, including How to access the reports and its Security detections row; no licence requirement for this report appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No price specific to the report is documented at the time of writing in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Security detections report\" license pricing prerequisites enabled default retention date range. Read security-detections-report, teams-reporting-reference and teams-service-description; no report-specific price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to the report is documented at the time of writing in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Security detections report\" license pricing prerequisites enabled default retention date range; Teams report PowerShell Microsoft Graph API export. Read report, reporting reference and Teams service description; no report meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "Cost and licensing; Scope",
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The Security detections report page lists no prerequisites.",
+      "claim": "No spending or usage cap specific to the report is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Security detections report enable disable default automatically available. Read the full security-detections-report page, from Overview through its CSV footnote; no prerequisites section or prerequisite requirement appears.",
+      "quote": "Searched: \"Security detections report\" license pricing prerequisites enabled default retention date range. Read security-detections-report, teams-reporting-reference and teams-service-description; no spending or usage cap for this report found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Cost and licensing",
+      "where": "Governance controls",
       "type": "absence",
-      "claim": "The reporting reference does not name a licence for opening this report.",
+      "claim": "Learn documents no setting of the report's own.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Security detections report\" \"license\" \"price\" meter. Read teams-reporting-reference, including How to access the reports and the Security detections row; access requirements name roles, not a licence for this report.",
+      "quote": "Searched: Teams \"Security detections report\" \"default\"; \"Security detections report\" conceal user names anonymous FileTypeCheck enable automatic actions. Read report, reporting reference and Set-CsTeamsMessagingConfiguration; no report-specific switch found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Cost and licensing; rationale: cost",
+      "where": "controls[0].api; Governance controls",
       "type": "absence",
-      "claim": "No meter specific to this report is documented as of November 2026.",
+      "claim": "No PowerShell or Microsoft Graph operation for viewing or exporting this report is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Security detections report\" \"license\" \"price\" meter; Teams Security detections report licensing pricing billing cap. Read security-detections-report, teams-reporting-reference and Teams service description; no report meter found.",
+      "quote": "Searched: MicrosoftTeams PowerShell \"security detections report\"; Microsoft Graph Teams security detections report API. Read report, Set-CsTeamsMessagingConfiguration and Graph reports API overview excerpt; results describe other reports, not this operation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "Cost and licensing",
+      "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "No price specific to this report is documented as of November 2026.",
+      "claim": "No autonomous action by the report is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Security detections report\" \"license\" \"price\" meter; Teams Security detections report licensing pricing billing cap. Read security-detections-report, teams-reporting-reference and Teams service description; no report-specific price found.",
+      "quote": "Searched: \"Security detections report\" conceal user names anonymous FileTypeCheck enable automatic actions. Read security-detections-report and teams-reporting-reference; report actions are review, investigation and export, not autonomous response.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "Cost and licensing",
+      "where": "Governance controls",
       "type": "absence",
-      "claim": "No spending cap for this report is documented as of November 2026.",
+      "claim": "Learn does not describe the precise relationship between the File Protection setting and the report.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Security detections report licensing pricing billing cap. Read security-detections-report, teams-reporting-reference and Teams service description; no report-specific spending cap found.",
+      "quote": "Searched: \"Security detections report\" conceal user names anonymous FileTypeCheck enable automatic actions. Read report, weaponizable-file-protection-teams and Set-CsTeamsMessagingConfiguration; report lists file detections but no configuration dependency.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "No autonomous action by the report itself is documented.",
+      "where": "Governance guidance: At rollout; Open questions",
+      "type": "behaviour",
+      "claim": "The report provides predefined date ranges, with Last 7 days and Last 30 days documented as examples.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Security detections report\" \"default\" enable settings automatic actions. Read security-detections-report and teams-reporting-reference; report operations describe viewing, investigating and exporting, not autonomous remediation.",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
+      "quote": "Under **Date range**, select a predefined time range. For example, **Last 7 days** or **Last 30 days**. Select **Run report**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "Governance controls",
+      "where": "Open questions",
       "type": "absence",
-      "claim": "Learn documents no setting belonging to the report itself.",
+      "claim": "The report page does not specify the maximum lookback available.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Security detections report enable disable default automatically available; site:learn.microsoft.com/powershell/module/microsoftteams \"security detections report\". Read security-detections-report, teams-reporting-reference and Set-CsTeamsMessagingConfiguration; no report switch found.",
+      "quote": "Searched: \"Security detections report\" license pricing prerequisites enabled default retention date range. Read security-detections-report in full; it gives Last 7 days and Last 30 days as examples, without a maximum date range.",
       "severity": null,
       "fix": null
     },
     {
       "n": 61,
-      "where": "Governance controls",
+      "where": "Open questions",
       "type": "absence",
-      "claim": "Learn does not describe the relationship between the file protection setting and the report's operation.",
+      "claim": "The retention period for this report's detection records remains an open question.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Security detections report Weaponizable File Protection setting relationship. Read security-detections-report, weaponizable-file-protection-teams and Set-CsTeamsMessagingConfiguration; no report dependency on the protection setting specified.",
+      "quote": "Searched: \"Security detections report\" license pricing prerequisites enabled default retention date range. Read report and reporting reference; retention results concern Defender or other workloads, not this Teams admin center report.",
       "severity": null,
       "fix": null
     },
     {
       "n": 62,
-      "where": "Open questions; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The report page gives Last 7 days and Last 30 days as examples of predefined date ranges.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "Under Date range, select a predefined time range. For example, Last 7 days or Last 30 days.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Open questions",
-      "type": "absence",
-      "claim": "The maximum report lookback and detection-record retention period are not published for this report.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Security detections report\" retention date range maximum. Read security-detections-report and teams-reporting-reference; neither gives a maximum lookback or retention period. Defender for Office 365 retention results concern a different reporting product.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
       "where": "Open questions",
       "type": "behaviour",
-      "claim": "The reporting reference's concealment note names the Teams user activity, device usage and usage reports.",
+      "claim": "The reporting reference names three other Teams reports in its note about concealing user-specific information.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
       "quote": "Enabling this setting de-identifies user, group, and site name information in the Teams user activity report, Teams device usage report, and Teams usage report.",
@@ -729,26 +707,59 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Open questions",
-      "type": "absence",
-      "claim": "Whether usage-report name concealment also applies to the Security detections report remains unconfirmed.",
+      "n": 63,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The exported CSV includes every column shown in the report.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Security detections report\" conceal anonymous \"FileTypeCheck\". Read security-detections-report and teams-reporting-reference: concealment is described for usage reports and three named Teams reports, not clearly for this security report.",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
+      "quote": "The exported CSV file includes all columns shown in the report",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[1].scope; Governance controls",
+      "type": "applicability",
+      "claim": "Enabled Weaponizable File Protection applies to all users in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
+      "quote": "Once enabled, all users in the tenant will have file protection applied to their Teams messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Each detection row shows its detection type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
+      "quote": "Detection type | The type of the security detection triggered, such as **Impersonation**, **Malicious URL**, or **Weaponizable File**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-23T09:37:27.130Z",
+    "at": "2026-11-30T10:32:06.561Z",
     "summary": {
       "links": 6,
-      "unreachable": 0,
+      "unreachable": 4,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -759,23 +770,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration?view=teams-ps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
@@ -789,7 +800,7 @@
         "side": "ui",
         "governs": "Viewing and exporting security detections in Teams",
         "docs": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Analytics & reports",
           "Protection reports",
@@ -797,29 +808,39 @@
           "Report",
           "Security detections"
         ],
-        "missing": []
+        "missing": [
+          "Analytics & reports",
+          "Protection reports",
+          "View reports",
+          "Report",
+          "Security detections"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Weaponizable File Protection, which blocks messages with listed file types in chats and channels",
         "docs": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Messaging settings",
           "Messaging safety",
           "Scan messages for file types that are not allowed"
         ],
-        "missing": []
+        "missing": [
+          "Messaging settings",
+          "Messaging safety",
+          "Scan messages for file types that are not allowed"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Weaponizable File Protection, which blocks messages with listed file types in chats and channels",
         "docs": "https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsMessagingConfiguration",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -829,6 +850,12 @@
       "date": "2026-11-23",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-23",
+      "status": "verified",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

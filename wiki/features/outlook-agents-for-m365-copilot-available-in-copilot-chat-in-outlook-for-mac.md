@@ -93,15 +93,17 @@ changes:
     note: "Corrected after the independent check: default state is now on, per Learn; availability guidance covers organisations not yet migrated to unified app management; action is act-now; billing-report checklist items removed."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0

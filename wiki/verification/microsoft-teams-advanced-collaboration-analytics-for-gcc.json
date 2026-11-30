@@ -2,61 +2,99 @@
   "slug": "microsoft-teams-advanced-collaboration-analytics-for-gcc",
   "roadmapId": 493742,
   "title": "Microsoft Teams: advanced collaboration analytics for GCC",
-  "status": "held",
+  "status": "verified",
   "date": "2026-11-30",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-11-30",
-    "reasons": [
-      "1 blocking finding (claim 50)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 56,
-    "confirmed": 54,
+    "claims": 60,
+    "confirmed": 60,
     "unconfirmed": 0,
-    "contradicted": 2,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 2
+    "minor": 0
   },
-  "summary": "Hold: the briefing leaves the dashboard's administrator role undocumented, but Microsoft documents Teams Administrator access to all Teams admin center reports and explicitly excludes Teams Reader from the advanced collaboration insights dashboard. The roadmap facts, report paths, Graph operation and existing-feature licensing are supported. Minor corrections should clarify the general reports setting's reach and remove the external-access checklist step that has no control row.",
+  "summary": "The briefing passes: its roadmap facts, report controls and administrator roles match the sources checked. It accurately distinguishes the existing feature's Teams Premium requirements and documented behaviour from the GCC release details Microsoft has not yet stated.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary",
+      "where": "summary; What's changing; rationale: impact",
       "type": "record",
-      "claim": "The roadmap feature is Microsoft Teams: Advanced Collaboration Analytics for GCC.",
+      "claim": "Microsoft plans advanced collaboration analytics that gives Teams administrators insights into external collaboration.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"title\": \"Microsoft Teams: Advanced Collaboration Analytics for GCC\"",
+      "quote": "Advanced Collaboration Analytics for GGC provides Teams admins with insights into external collaboration patterns",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing; summary",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "The planned feature gives Teams admins insights into external collaboration covering teams, federated domains, channels, guests and internal users.",
+      "claim": "The roadmap's planned insights cover teams.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "provides Teams admins with insights into external collaboration patterns - covering teams, federated domains, channels, guests, and internal users",
+      "quote": "covering teams, federated domains, channels, guests, and internal users",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing; Risk assessment: Security & identity",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap describes recommended actions to enhance security for external collaboration.",
+      "claim": "The roadmap's planned insights cover federated domains.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "covering teams, federated domains, channels, guests, and internal users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap's planned insights cover channels.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "covering teams, federated domains, channels, guests, and internal users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap's planned insights cover guests.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "covering teams, federated domains, channels, guests, and internal users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap's planned insights cover internal users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "covering teams, federated domains, channels, guests, and internal users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Risk assessment: Security & identity; Open questions",
+      "type": "record",
+      "claim": "The roadmap plans recommended actions to enhance security for external collaboration.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "along with recommended actions to enhance security for external collaboration.",
@@ -64,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 8,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -75,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: targetDate; summary; What's changing; Scope; changes",
+      "n": 9,
+      "where": "front matter: targetDate; summary; What's changing; Scope",
       "type": "record",
-      "claim": "March CY2027 is the roadmap target, not a committed availability date.",
+      "claim": "The roadmap targets March CY2027 rather than committing to that delivery date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"targetDate\": \"March CY2027\"",
@@ -86,7 +124,51 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 10,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "title; front matter: clouds; summary; Scope",
+      "type": "record",
+      "claim": "The roadmap item lists GCC as its cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Teams: Advanced Collaboration Analytics for GCC\"; \"clouds\": [ \"GCC\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "title; front matter: products; Scope",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [ \"Microsoft Teams\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap gives no preview date.",
@@ -97,54 +179,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: clouds; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC as its cloud.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Web as its platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: products; Scope",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Teams.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
+      "n": 15,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap was modified at 2026-09-09T22:36:54.",
+      "claim": "The roadmap modification timestamp is 2026-09-09T22:36:54.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-09-09T22:36:54\"",
@@ -152,32 +190,32 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Microsoft Learn documents an existing feature named Advanced collaboration analytics for Microsoft Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
-      "quote": "Advanced collaboration analytics gives you visibility into your organization’s external collaboration habits.",
+      "quote": "Advanced collaboration analytics for Microsoft Teams\nAdvanced collaboration analytics gives you visibility into your organization’s external collaboration habits.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; controls[0].note; Open questions",
+      "n": 17,
+      "where": "controls[0].note; What's changing",
       "type": "absence",
-      "claim": "The feature's Learn page is not GCC-specific and does not establish whether the planned GCC dashboard matches the existing feature.",
+      "claim": "The existing feature's Learn page does not specifically describe the GCC release.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: advanced collaboration analytics GCC default rollout licensing; advanced collaboration analytics GCC Teams Premium licenses. Opened Advanced collaboration analytics, Teams Premium licensing and Premium overview; none specifies the GCC dashboard's design.",
+      "quote": "Searched: \"advanced collaboration analytics\" \"GCC\" licensing rollout default; read learn.microsoft.com/microsoftteams/advanced-collaboration-analytics in full. It contains no GCC-specific section or release qualification.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
-      "where": "controls[0].ui; What's changing; Governance guidance: At rollout; controls table",
+      "n": 18,
+      "where": "controls[0].ui; What's changing; Governance guidance: At rollout; rendered controls table",
       "type": "admin-path",
-      "claim": "The existing collaboration reports are at Teams admin center > Dashboard > Collaboration activity.",
+      "claim": "Administrators view the existing reports in Teams admin center > Dashboard > Collaboration activity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
       "quote": "Advanced collaboration analytics can be found in the Teams admin center dashboard on the Collaboration activity tab.",
@@ -185,21 +223,65 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "controls[0].api; controls table; Open questions",
+      "n": 19,
+      "where": "controls[0].api; rendered controls table; Open questions",
       "type": "absence",
-      "claim": "An API or automation operation for accessing the advanced collaboration reports is not yet documented.",
+      "claim": "Microsoft has not documented an API or automation equivalent for the Collaboration activity dashboard reports.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams advanced collaboration analytics Graph reports API Get-Cs collaboration activity; advanced collaboration analytics API PowerShell export report. Opened feature page, Graph reports API overview and beta reportRoot; no operation for these reports was found.",
+      "quote": "Searched: Teams advanced collaboration analytics report API Graph PowerShell export collaboration activity dashboard; \"collaboration activity\" \"analytics\" \"API\" Teams PowerShell. Read feature page and Graph reportRoot beta; results document other Teams usage reports, not this dashboard.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
+      "n": 20,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The documented licensing model for the existing feature is the Teams Premium add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
+      "quote": "Microsoft Teams Premium is a Teams add-on license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "summary; licensing.notes; controls[0].note; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The existing feature requires a Teams Premium licence for each user administrators want insights about.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
+      "quote": "Advanced collaboration analytics requires a Teams Premium license for each user you want to receive insights about.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap item names no licence for the GCC release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Advanced Collaboration Analytics for GGC provides Teams admins with insights into external collaboration patterns - covering teams, federated domains, channels, guests, and internal users - along with recommended actions to enhance security for external collaboration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: defaultState; What's changing",
+      "type": "default",
+      "claim": "Microsoft has not stated the GCC release's default state on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: advanced collaboration analytics GCC default rollout recommended actions Teams Premium licensing; \"advanced collaboration analytics\" \"GCC\" licensing rollout default. Read roadmap, feature and licensing pages; no GCC arrival default is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The inactive teams card covers teams inactive for 30 or 60 days.",
+      "claim": "The existing Inactive teams card reports teams inactive for 30 or 60 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
       "quote": "It shows you how many teams in your organization have been inactive for the last 30 or 60 days.",
@@ -207,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 25,
       "where": "What's changing; Why it matters; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The external domains card shows inactive allowed external domains.",
+      "claim": "The existing dashboard reports inactive allowed external domains.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
       "quote": "The Inactive external domains activity card shows how many domains are allowed and how many of your allowed domains have been active and inactive for the last 30 or 60 days.",
@@ -218,32 +300,32 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 26,
       "where": "What's changing; Why it matters; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Teams are categorized by user composition, including guests and external shared channel users.",
+      "claim": "The dashboard categorises teams by user type, including guests and external shared channel users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
-      "quote": "The Teams by user type card shows how many active teams have a particular user composition: Your users only; Your users and guests; Your users and external shared channel users; All user types",
+      "quote": "The Teams by user type card shows how many active teams have a particular user composition:\nYour users only\nYour users and guests\nYour users and external shared channel users\nAll user types",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
+      "n": 27,
       "where": "What's changing; Why it matters; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Channels are categorized by user composition, including guests or external channel participants.",
+      "claim": "The dashboard categorises channels by user type, including guests or external channel participants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
-      "quote": "Standard and private channels: Only your users; Your users and guests. Shared channels: Only your users; Your users and external channel participants",
+      "quote": "Standard and private channels\nOnly your users\nYour users and guests\nShared channels\nOnly your users\nYour users and external channel participants",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 28,
       "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "A card identifies teams with the most external user and guest collaboration.",
+      "claim": "A dashboard card identifies teams with the most external user and guest collaboration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
       "quote": "The Teams with the most external user and guest activity card shows you which teams in your organization have the most collaboration with guests and external shared channel users for the last 7 or 30 days.",
@@ -251,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 29,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "A card identifies users with the most external user and guest collaboration.",
+      "claim": "A dashboard card identifies users with the most external user and guest collaboration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
       "quote": "The Users with the most external user and guest collaboration card shows you which of your users have the most collaboration with guests and external shared channel users for the last 7 or 30 days.",
@@ -262,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 30,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "A card identifies guests with the most external user and guest collaboration.",
+      "claim": "A dashboard card identifies guests with the most external user and guest collaboration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
       "quote": "The Guest with the most external user and guest collaboration card shows you which guests have the most collaboration with other guests or external shared channel users over the last 7 or 30 days.",
@@ -273,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 31,
       "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "Reports show only users and teams owned by the organization.",
+      "claim": "Reports show users owned by the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
       "quote": "Reports only show users and teams owned by your organization",
@@ -284,43 +366,65 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 32,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Reports show teams owned by the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
+      "quote": "Reports only show users and teams owned by your organization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Report counts can include activities in cross-tenant collaborations.",
+      "claim": "Report counts can include activity in cross-tenant collaborations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
-      "quote": "the counts could include activities in cross-tenant collaborations.",
+      "quote": "Reports only show users and teams owned by your organization, but the counts could include activities in cross-tenant collaborations.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Risk assessment: Security & identity; Open questions",
+      "n": 34,
+      "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft has not specified the roadmap's recommended security actions or how they are produced.",
+      "claim": "The feature's Learn page does not describe the roadmap's recommended actions under that name.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Collaboration activity admin role recommended actions analytics; Teams advanced collaboration analytics recommended security actions GCC rollout default automatically. Opened feature page and Teams Premium overview; no specification of the roadmap's recommended actions was found.",
+      "quote": "Searched: \"advanced collaboration analytics\" \"recommended actions\" security. Read learn.microsoft.com/microsoftteams/advanced-collaboration-analytics in full; no recommended-actions section or phrase appears; it describes archiving.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 35,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described what the GCC roadmap's security recommendations are or how they are produced.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"advanced collaboration analytics\" \"recommended actions\" security; Teams advanced collaboration analytics GCC recommended actions security automatically rollout. Read feature page and Premium overview search excerpts; no mechanism for the GCC recommendations is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The inactive teams report has an Action column that lets an admin archive a team.",
+      "claim": "The inactive teams report provides an Action column for archiving a team directly.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
-      "quote": "To archive an inactive team, under the Action column, select the bin icon. In the Archive team? dialog box, select Archive.",
+      "quote": "You can also archive the team directly from the report.\nTo archive an inactive team, under the Action column, select the bin icon.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 37,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Archiving a team has no impact on its connected workloads.",
+      "claim": "Archiving a team from the report has no impact on connected workloads.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
       "quote": "However, archiving a team has no impact on the connected workloads.",
@@ -328,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 38,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Archiving makes the team itself read-only.",
+      "claim": "The archived team itself becomes read-only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
       "quote": "Only the team itself will become read-only.",
@@ -339,43 +443,21 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "front matter: defaultState; What's changing",
-      "type": "default",
-      "claim": "The default state on arrival for the planned GCC release is not stated.",
+      "n": 39,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Data for the existing feature takes 30 days after licences are purchased to become available.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: advanced collaboration analytics GCC default rollout licensing; advanced collaboration analytics default GCC. Read roadmap description and opened feature page, Premium licensing and overview; none states the GCC release's arrival default.",
+      "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
+      "quote": "Note that it takes 30 days after licenses are purchased for the data to be available.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Why it matters; rationale: impact",
-      "type": "absence",
-      "claim": "The feature is not described as changing anything for end users.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams advanced collaboration analytics recommended security actions GCC rollout default automatically. Read roadmap and feature page; opened Teams Premium overview, whose analytics row says No end-user control. No end-user behavior change is described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source says existing behavior changes when the GCC feature arrives.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: advanced collaboration analytics GCC default rollout licensing; Teams advanced collaboration analytics recommended security actions GCC rollout default automatically. Read roadmap and opened feature and Premium overview pages; no existing-behavior change is specified.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
+      "n": 40,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "default",
-      "claim": "Data in the cards showing the most external user and guest collaboration is hidden by default for privacy reasons.",
+      "claim": "Data in the existing external user and guest collaboration cards is hidden by default for privacy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
       "quote": "Note that for privacy reasons the data is hidden by default in this card. To reveal the data, see Show user details in the reports.",
@@ -383,21 +465,54 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Data exposure; controls[1].scope; Governance controls; rationale: risk",
+      "n": 41,
+      "where": "controls[1]; Risk assessment: Data exposure; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Revealing names is governed by an organization-wide Microsoft 365 reports setting that also applies to Teams admin center reports.",
+      "claim": "The organisation-wide Microsoft 365 reports setting governs revealing names in these dashboard cards.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "Other reports, such as some reports in the Microsoft Teams admin center, follow this organization setting.",
+      "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
+      "quote": "Note that for privacy reasons the data is hidden by default in this card. To reveal the data, see Show user details in the reports.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[1].note; Scope; Governance controls; controls table",
+      "n": 42,
+      "where": "controls[1].ui; rendered controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The concealment control is at Microsoft 365 admin center > Settings > Org Settings > Services > Reports > Conceal user, group, and site names in all reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "In the navigation menu, select Settings.\nSelect Org Settings.\nOn the Services tab, select Reports.\nIn the Reports panel, uncheck the checkbox next to Conceal user, group, and site names in all reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].api; rendered controls table",
+      "type": "command",
+      "claim": "PATCH /v1.0/admin/reportSettings updates the tenant-level report privacy setting through Microsoft Graph.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update",
+      "quote": "Update tenant-level settings for Microsoft 365 reports.\nPATCH https://graph.microsoft.com/v1.0/admin/reportSettings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].note; rendered controls table",
+      "type": "command",
+      "claim": "The request body uses displayConcealedNames to set name concealment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update",
+      "quote": "displayConcealedNames | Boolean | If set to true, all reports conceal user information such as usernames, groups, and sites. If false, all reports show identifiable information. This property represents a setting in the Microsoft 365 admin center. Required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note; Scope; Governance controls; rendered controls table",
       "type": "role",
-      "claim": "Global administrators can change the reports setting to display concealed information.",
+      "claim": "The usage reports page authorises Global administrators to change the setting to reveal concealed names.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
       "quote": "Global administrators can update the settings to display concealed information if your organization's privacy practices allow it.",
@@ -405,7 +520,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 46,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Showing identifiable user information is logged in the Microsoft Purview portal audit log.",
@@ -416,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "The inactive external domains card is available only when an allowlist is configured in external access.",
+      "n": 47,
+      "where": "Risk assessment: Security & identity",
+      "type": "availability",
+      "claim": "The inactive external domains card is available only when an external access allowlist is configured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
       "quote": "This card is only available if you've configured an allowlist in external access.",
@@ -427,21 +542,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 48,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Data becomes available 30 days after licenses are purchased.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
-      "quote": "Note that it takes 30 days after licenses are purchased for the data to be available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Dashboard card layout customizations are not saved across sessions.",
+      "claim": "Dashboard card layout customisations are not saved across sessions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
       "quote": "Card location customizations on dashboard aren't saved across sessions.",
@@ -449,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 49,
       "where": "Risk assessment: Change & support; Open questions",
       "type": "behaviour",
-      "claim": "CSV download has not been enabled for the existing feature.",
+      "claim": "CSV download is not enabled for the existing dashboard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
       "quote": "CSV download hasn't been enabled.",
@@ -460,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 50,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Large events have a small chance of data categorization error.",
+      "claim": "Large events have a small chance of data categorisation error in the existing feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
       "quote": "Large events have a small chance of data categorization error. For example, a large team with few guests might not be categorized as \"with guest users.\"",
@@ -471,32 +575,21 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Change & support; Open questions",
+      "n": 51,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated whether the GCC release will have the existing feature's known issues.",
+      "claim": "Microsoft has not stated whether the GCC release matches the existing cards, known issues and dashboard roles.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: advanced collaboration analytics GCC default rollout licensing; advanced collaboration analytics GCC Teams Premium licenses. Opened feature page and Premium overview; the known issues are not qualified for the planned GCC release.",
+      "quote": "Searched: \"advanced collaboration analytics\" \"GCC\" licensing rollout default; Teams advanced collaboration analytics GCC recommended actions security automatically rollout. Read feature, licensing and Teams administrator roles pages; none specifies GCC parity for cards, issues or roles.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "licensing.notes; summary; controls[0].note; Cost and licensing; Scope; Governance controls; rationale: cost",
-      "type": "licensing",
-      "claim": "The existing feature's Learn page requires a Teams Premium license for each user the admin wants insights about.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
-      "quote": "Advanced collaboration analytics requires a Teams Premium license for each user you want to receive insights about.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
+      "n": 52,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Teams Premium licensing page says customers must acquire and assign Teams Premium licenses to each tenant user for its use of Advanced collaboration analytics.",
+      "claim": "The licensing page says customers must acquire and assign Teams Premium licences to each user in their tenant for that user's use of advanced collaboration analytics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "Customers must acquire and assign Teams Premium licenses to each user in their tenant for its use of Advanced collaboration analytics.",
@@ -504,51 +597,29 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 53,
       "where": "Cost and licensing",
       "type": "availability",
-      "claim": "GCC is among the tenant types that can purchase Teams Premium.",
+      "claim": "GCC is among the tenant types eligible to purchase Teams Premium.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "The tenant requirement is: Must be a commercial, worldwide public sector, EDU, GCC, GCC High, DoD, or non-profit tenant.",
+      "quote": "The tenant requirement is:\nMust be a commercial, worldwide public sector, EDU, GCC, GCC High, DoD, or non-profit tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "record",
-      "claim": "The roadmap record names no license for the GCC release.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Advanced Collaboration Analytics for GGC provides Teams admins with insights into external collaboration patterns - covering teams, federated domains, channels, guests, and internal users - along with recommended actions to enhance security for external collaboration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Cost and licensing; Open questions; rationale: cost",
+      "n": 54,
+      "where": "Cost and licensing; rationale: cost; Open questions",
       "type": "absence",
-      "claim": "A licensing statement specific to this GCC roadmap release is not published.",
+      "claim": "A licensing statement specific to the GCC release of advanced collaboration analytics is not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: advanced collaboration analytics GCC Teams Premium licenses; advanced collaboration analytics GCC default rollout licensing. Opened feature page, Teams Premium licensing and overview; found existing-feature requirements and GCC purchase eligibility, not a release-specific statement.",
+      "quote": "Searched: \"advanced collaboration analytics\" \"GCC\" licensing rollout default. Read feature and Teams Premium licensing pages; they state the existing feature's Premium requirement and GCC purchase eligibility, but no separate GCC-release licensing terms.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "Add-on is the licensing model for the documented existing feature.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Microsoft Teams Premium is a Teams add-on license that allows organizations with Microsoft 365 subscriptions to enhance their Teams experience",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
+      "n": 55,
       "where": "Cost and licensing; Open questions",
       "type": "date",
       "claim": "As of April 1, 2026, some features previously available only with Teams Premium are included with Teams Enterprise.",
@@ -559,103 +630,70 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "Medium cost reflects add-on licensing for users covered by the existing feature's published requirement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
-      "quote": "Advanced collaboration analytics requires a Teams Premium license for each user you want to receive insights about.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Scope; Open questions: administrator role",
-      "type": "absence",
-      "claim": "Learn does not name an administrator role needed to view the Collaboration activity tab, leaving the viewing role an open question.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Teams Administrator: Access all reports in the Microsoft Teams admin center. Teams Reader: Cannot access the advanced collaboration insights dashboard",
-      "severity": "blocker",
-      "fix": "Replace 'Learn does not name an admin role needed to view the Collaboration activity tab.' with 'The Teams Administrator role can access all reports in the Teams admin center; the Teams Reader role cannot access the advanced collaboration insights dashboard.' Cite https://learn.microsoft.com/microsoftteams/using-admin-roles. Narrow the corresponding open question to 'Will the GCC release use the existing dashboard's documented administrator roles?'"
-    },
-    {
-      "n": 51,
-      "where": "controls[1].ui; controls table",
-      "type": "admin-path",
-      "claim": "The names setting is at Microsoft 365 admin center > Settings > Org Settings > Services > Reports > Conceal user, group, and site names in all reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "In the navigation menu, select Settings. ... Select Org Settings. ... On the Services tab, select Reports. ... In the Reports panel, uncheck the checkbox next to Conceal user, group, and site names in all reports.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[1].api; controls table",
-      "type": "command",
-      "claim": "PATCH /v1.0/admin/reportSettings updates the tenant-level reports setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update",
-      "quote": "Update tenant-level settings for Microsoft 365 reports. ... PATCH https://graph.microsoft.com/v1.0/admin/reportSettings",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[1].note; controls table",
-      "type": "command",
-      "claim": "The request body property displayConcealedNames controls concealment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update",
-      "quote": "displayConcealedNames | Boolean | If set to true, all reports conceal user information such as usernames, groups, and sites. If false, all reports show identifiable information.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[1].note; controls table",
-      "type": "applicability",
-      "claim": "The correctly documented general reports setting is qualified as not confirmed for GCC.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "Admins can use an API in all environments to change this setting without needing to visit the Microsoft 365 admin center.",
-      "severity": "minor",
-      "fix": "Replace 'Not confirmed for GCC.' with 'The usage reports page documents changing this organization setting by API in all environments; the GCC collaboration dashboard itself remains a planned release.'"
-    },
-    {
-      "n": 55,
-      "where": "Governance guidance: Before rollout; Governance controls",
-      "type": "consistency",
-      "claim": "The governance checklist asks admins to review external access configuration, but no control row covers external access.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Review your external access configuration, because the inactive external domains card needs an allowlist to appear. ... Where admins view collaboration activity reports ... Whether reports conceal user, group and site names",
-      "severity": "minor",
-      "fix": "Remove the Before rollout bullet 'Review your external access configuration, because the inactive external domains card needs an allowlist to appear.' Keep the documented allowlist prerequisite in Risk assessment; do not add a control row."
-    },
-    {
       "n": 56,
       "where": "Scope",
+      "type": "role",
+      "claim": "The Teams Administrator role can access all reports in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+      "quote": "Teams Administrator ... Access all reports in the Microsoft Teams admin center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Scope",
+      "type": "role",
+      "claim": "The Teams Reader role cannot access the advanced collaboration insights dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+      "quote": "Teams Reader ... Users assigned this role cannot do the following tasks: ... Cannot access the advanced collaboration insights dashboard",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Scope",
       "type": "absence",
-      "claim": "Rollout mechanics for the GCC release are not stated.",
+      "claim": "Rollout mechanics beyond the roadmap target are not stated for this GCC release.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: advanced collaboration analytics GCC default rollout licensing; Teams advanced collaboration analytics recommended security actions GCC rollout default automatically. Read roadmap and opened feature page, Premium licensing and overview; no GCC rollout mechanics were found.",
+      "quote": "Searched: Teams advanced collaboration analytics GCC recommended actions security automatically rollout; \"advanced collaboration analytics\" \"GCC\" licensing rollout default. Read roadmap and feature page; no release channel, phased rollout window or enablement sequence is stated for GCC.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Why it matters; rationale: impact",
+      "type": "absence",
+      "claim": "The sources do not describe this GCC release as changing end-user behaviour or replacing existing behaviour on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: advanced collaboration analytics GCC default rollout recommended actions Teams Premium licensing. Read roadmap and feature page; they describe administrator insights, reports and manual archiving, not a change to end-user behaviour on GCC arrival.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft describes Collaboration activity as reports rather than a policy enforcing external collaboration restrictions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
+      "quote": "You can use this information to facilitate successful collaboration and mitigate potential risks that come with allowing external collaboration.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-30T06:52:40.010Z",
+    "at": "2026-11-30T10:32:03.679Z",
     "summary": {
-      "links": 5,
-      "unreachable": 4,
+      "links": 6,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -666,23 +704,28 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/adminreportsettings-update",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -691,22 +734,19 @@
         "side": "ui",
         "governs": "Where admins view collaboration activity reports",
         "docs": "https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Dashboard",
           "Collaboration activity"
         ],
-        "missing": [
-          "Dashboard",
-          "Collaboration activity"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether reports conceal user, group and site names",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Org Settings",
@@ -714,22 +754,16 @@
           "Reports",
           "Conceal user, group, and site names in all reports"
         ],
-        "missing": [
-          "Settings",
-          "Org Settings",
-          "Services",
-          "Reports",
-          "Conceal user, group, and site names in all reports"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether reports conceal user, group and site names",
         "docs": "https://learn.microsoft.com/graph/api/adminreportsettings-update",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/admin/reportSettings",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -738,6 +772,12 @@
     {
       "date": "2026-11-23",
       "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-30",
+      "status": "held",
       "version": 1,
       "model": "gpt-6.1-sol"
     }

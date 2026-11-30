@@ -61,19 +61,23 @@ changes:
     note: "Corrected three statements: automatic expiry is now attributed to the downgrade page only, a non-matching version falls back to BrowserExecutableFolder or the Evergreen Runtime, and only executable names are read from Task Manager."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-30"
+    note: "Corrected the roadmap's expiry description: N-1 pins stay on the same version, now N-2, at the first new release and auto-update at the following one."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 72
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "59c14c586150c918756910796681aa38"
+  contradicted: 0
+  attempts: 0
+  hash: "75ed26db503a6f681bf020e94e54fa6d"
 ---
 
 ## What's changing
@@ -82,7 +86,7 @@ Administrators can now tell one Windows app to use an earlier version of the Web
 
 The control is the **Configure per-application WebView2 downgrade version** policy (`DowngradeVersion`) in `MSEdgeWebView2.admx`. Each entry maps an app, by its Application User Model ID (AUMID) or executable name such as `ms-teams.exe`, to an exact four-part Runtime version such as `151.0.2178.0`. The Edge Updater downloads that version and installs it side by side with the current Runtime, and the WebView2 Loader sends only the named app to it. Other WebView2 apps on the device keep the latest Runtime. Microsoft describes it as a last-resort recovery tool and states that it is not a version-pinning mechanism.
 
-The roadmap record and Microsoft Learn differ on the range and expiry. The roadmap item describes N-1 or N-2, with a downgrade expiring at each new release (N-1 pins auto-update at the next release, N-2 pins revert to the current version). The Learn page and the policy reference support N-1 through N-4. The Learn downgrade page says the downgrade expires once four newer major versions have shipped beyond the pinned one. They also differ on the minimum version: the policy reference lists Windows 149 or later, the downgrade page lists Runtime 152.0.4191.53 or later and SDK 1.0.4191.47 or later.
+The roadmap record and Microsoft Learn differ on the range and expiry. The roadmap item describes N-1 or N-2, with a downgrade expiring at each new release (N-1 pins remain on the same version, now N-2, at the first new release and auto-update at the following release; N-2 pins revert to the current version). The Learn page and the policy reference support N-1 through N-4. The Learn downgrade page says the downgrade expires once four newer major versions have shipped beyond the pinned one. They also differ on the minimum version: the policy reference lists Windows 149 or later, the downgrade page lists Runtime 152.0.4191.53 or later and SDK 1.0.4191.47 or later.
 
 The roadmap item is marked Launched, General Availability, with a target of June CY2026, for the Worldwide (Standard Multi-Tenant) cloud.
 
@@ -166,8 +170,9 @@ cost: Low. No licence or price is published for the policy; the documented costs
 impact: Low. Administrators and the users of the one app they target notice; other WebView2 apps on the device stay on the latest Runtime.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: roadmap expiry parenthetical / record: The roadmap says N-1 pins auto-update at the next release. | Found: apps pinned to N-1 remain on the same version (now N-2) and auto-update in the next release | Fix: Replace 'N-1 pins auto-update at the next release' with 'N-1 pins remain on the same version, now N-2, at the first new release and auto-update at the following release'. Keep this explicitly attributed to the roadmap.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Why it matters / behaviour: Outlook, including the new Outlook for Windows, uses WebView2. | Found: As highlighted earlier, new Outlook is a native application, based on WebView2. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/outlook/overview-new-outlook-windows to sources to support the reference to new Outlook in Why it matters. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/overview-new-outlook-windows
+- [supported, minor] What's changing; Risk assessment; Open questions / behaviour: The Learn downgrade page says expiry occurs once four newer major versions have shipped beyond the pinned version. | Found: Once four subsequent new major versions release beyond the downgraded version, the downgrade expires. Example: If you downgrade to version 150 while 154 is current (150 is N-4), and then version 155 is released, version 150 is now five versions behind | Fix: Replace the four-newer-major-versions sentence with: 'The Learn downgrade page says the downgrade expires when the pinned version falls outside N-1 through N-4; its example keeps version 150 valid while 154 is current and expires it when 155 releases.' Keep the roadmap expiry description and the existing open question. Source: https://learn.microsoft.com/deployedge/webview2-downgrade-runtime. | Source: https://learn.microsoft.com/deployedge/webview2-downgrade-runtime
 -->

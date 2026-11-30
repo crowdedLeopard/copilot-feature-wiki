@@ -3,7 +3,7 @@
   "roadmapId": 532720,
   "title": "Microsoft Teams: organisation evaluation score for third-party apps and agents",
   "status": "verified-with-gaps",
-  "date": "2026-11-23",
+  "date": "2026-11-30",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,40 +14,51 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 60,
-    "confirmed": 58,
-    "unconfirmed": 1,
+    "claims": 70,
+    "confirmed": 67,
+    "unconfirmed": 2,
     "contradicted": 1,
     "blocker": 0,
-    "major": 1,
+    "major": 2,
     "minor": 1
   },
-  "summary": "The briefing passes: its admin paths, PowerShell operation, licensing treatment and roadmap facts are supported. Narrow the promise that editing requirements recalculates every score; Microsoft documents a change to the calculation, not a universal recalculation guarantee.",
+  "summary": "The briefing passes: the roadmap facts, control paths, PowerShell parameters and product-level licensing are supported, and the cited pages are accessible. Microsoft does not explicitly say that changing requirements recalculates every score or that allowing or blocking an app leaves its score unchanged; those statements need narrowing. Instructions in the historical verifier comment were ignored.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "The change is Microsoft Teams organization evaluation scoring for apps and agents.",
+      "where": "title; What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft calls the feature Organization Evaluation Score for Apps and Agents.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Microsoft Teams: Organization Evaluation Score for Apps and Agents",
+      "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
+      "quote": "Organization Evaluation Score for Apps and Agents",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: status; What's changing",
+      "where": "front matter: products; Scope",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap item concerns Microsoft Teams.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"products\": [\n    \"Microsoft Teams\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\",\n  \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is February CY2026.",
@@ -58,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record gives no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -69,54 +80,65 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "\"Worldwide (Standard Multi-Tenant)\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap phases are General Availability and Targeted Release.",
+      "claim": "The roadmap lists GCC.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\",\n    \"GCC\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "front matter: roadmapModified",
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-10-14T23:01:02.",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-14T23:01:02\"",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "summary; What's changing; Governance guidance",
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"General Availability\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"Targeted Release\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Teams admin center lets admins choose organizational security, compliance and permission requirements for app and agent evaluation.",
+      "claim": "Admins can select security, compliance and permission requirements for evaluating third-party apps and agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
       "quote": "The organization’s app approval criteria lets admins select the security, compliance, and permission related requirements that matter most to their organization and see how apps or agents measure up against those requirements.",
@@ -124,90 +146,68 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "controls[0].ui; What's changing; Governance guidance; Governance controls",
-      "type": "admin-path",
-      "claim": "The evaluation criteria page is Teams admin center > Teams apps > Evaluation score settings.",
+      "n": 12,
+      "where": "controls[0].scope; What's changing",
+      "type": "applicability",
+      "claim": "Evaluation score settings define the organization's evaluation criteria.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
-      "quote": "Sign in to Microsoft Teams admin center. In the left navigation, go to Teams apps. Select Evaluation score settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "controls[0].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft documents no PowerShell, Graph or other API that configures these evaluation criteria.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Evaluation score settings PowerShell MicrosoftTeams Graph API trust requirements; site:learn.microsoft.com/powershell/module/microsoftteams evaluation score; Teams organization evaluation criteria trust score Microsoft Graph API configure requirements. Read feature page and results.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: defaultState; summary; Why it matters; Open questions; rationale: risk",
-      "type": "default",
-      "claim": "Microsoft has not stated what happens on arrival if no administrator configures evaluation score settings.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Evaluation score settings default automatically configured. Read roadmap description, org-trust-standard, and the Trust Score entries in teams-admin and governmentchannel; none states the initial configuration or score display when nobody configures requirements.",
+      "quote": "From this page, admins can define and manage the organization’s evaluation criteria.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included under the product's existing Teams licence, with no feature-specific entitlement published.",
+      "where": "controls[0].ui; What's changing; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "Evaluation requirements are managed in Teams admin center > Teams apps > Evaluation score settings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
+      "quote": "Sign in to Microsoft Teams admin center. ... In the left navigation, go to Teams apps. ... Select Evaluation score settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Users generally need a Teams license to use Teams.",
+      "where": "controls[0].api; Governance controls table and prose; Open questions",
+      "type": "absence",
+      "claim": "No PowerShell, Graph or other API for configuring these evaluation criteria is documented at the time of writing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "You manage access to Teams at the user level by assigning or removing a Microsoft Teams product license.",
+      "source": null,
+      "quote": "Searched: Teams evaluation requirements score PowerShell Graph API; \"Evaluation score settings\" \"PowerShell\" MicrosoftTeams; \"org-trust-standard\" \"Graph\" API. Read org-trust-standard and Teams PowerShell Overview; no relevant criteria-setting operation found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Joining Teams meetings anonymously is an exception to the user Teams-license requirement.",
+      "where": "Cost and licensing; Scope: Roles; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "The Manage apps overview states that a Teams Administrator role is needed to use Teams admin center.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "To use Teams admin center, you must have a Teams Administrator role.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "No licence or add-on specific to evaluation scores is published.",
+      "where": "controls[0].note; Scope: Roles; Governance controls table",
+      "type": "role",
+      "claim": "Teams Administrator can manage everything in Teams admin center, including evaluation score settings.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams evaluation score license pricing meter. Read org-trust-standard, user-access and the Overview of all add-on licenses in microsoft-teams-add-on-licensing; none names an evaluation-score licence or add-on.",
+      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+      "quote": "Teams Administrator ... Everything in the Microsoft Teams admin center and associated PowerShell controls",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No price or meter specific to evaluation scores is published in the feature documentation or found by targeted search.",
+      "where": "Scope: Roles; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "The Manage apps overview allows some higher-privilege admins to accomplish app and agent governance tasks.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams evaluation score license pricing meter. Read org-trust-standard, user-access, Teams add-on licensing overview and search results; no feature price or meter appeared. Teams interoperability pricing results describe communication APIs, not evaluation criteria.",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Some admins with a higher privilege role can accomplish agent and app governance tasks but we recommend using the lower privilege role where possible.",
       "severity": null,
       "fix": null
     },
@@ -215,7 +215,7 @@
       "n": 18,
       "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Evaluation score settings offers a predefined requirement list.",
+      "claim": "Evaluation score settings offers a predefined list of requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
       "quote": "Review the predefined list of available security, compliance, and permission related requirements.",
@@ -224,53 +224,86 @@
     },
     {
       "n": 19,
-      "where": "controls[0].note; Governance guidance: At rollout",
+      "where": "controls[0].note; Governance guidance: At rollout; Governance controls table",
       "type": "behaviour",
-      "claim": "Admins can add evaluation requirements and save their selection.",
+      "claim": "Admins can add evaluation requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
-      "quote": "On the Evaluation score settings page, select Add. The Add a requirement page opens and displays a list of predefined security, compliance, and permission related requirements to choose from. Select Save to save the selected requirements.",
+      "quote": "On the Evaluation score settings page, select Add.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "controls[0].note; Governance guidance: After rollout",
+      "where": "controls[0].note; Governance controls table",
       "type": "behaviour",
       "claim": "Admins can edit evaluation requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
-      "quote": "On the Evaluation score settings page, select the requirement you want to change. Select Edit. Make the necessary changes and select Save.",
+      "quote": "On the Evaluation score settings page, select the requirement you want to change. ... Select Edit.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "controls[0].note; Governance guidance: After rollout",
+      "where": "controls[0].note; Governance controls table",
       "type": "behaviour",
       "claim": "Admins can remove evaluation requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
-      "quote": "On the Evaluation score settings page, select the requirement you want to remove. Select the remove icon.",
+      "quote": "On the Evaluation score settings page, select the requirement you want to remove. ... Select the remove icon.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "controls[0].note; Governance guidance: Before rollout",
+      "where": "controls[0].note; Governance guidance: Before rollout; Governance controls table",
       "type": "behaviour",
-      "claim": "Admins can download the selected requirements as CSV.",
+      "claim": "Admins can download the selected requirement set as CSV.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
-      "quote": "Admins can download the finalized set of organization requirements from the Evaluation score settings page. On the Evaluation score settings page, select the excel icon. Listed requirements will be downloaded in the CSV format.",
+      "quote": "Admins can download the finalized set of organization requirements from the Evaluation score settings page. ... Listed requirements will be downloaded in the CSV format.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "What's changing; Governance guidance: At rollout; rationale: risk",
+      "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Configured requirements drive the new Evaluation score column on Manage apps.",
+      "claim": "Selected requirements are saved using Save.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
+      "quote": "Select Save to save the selected requirements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Changing requirements changes how evaluation scores are calculated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
+      "quote": "Adding, editing, or removing requirements changes how evaluation scores are calculated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Changing evaluation requirements does not change the app's underlying security, compliance or permission data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
+      "quote": "It doesn't change the underlying security, compliance, permission related data provided by the app or agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Governance guidance: At rollout; rationale: risk and impact",
+      "type": "behaviour",
+      "claim": "Configured requirements drive an Evaluation score column on Manage apps in Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
       "quote": "Based on the requirements that are configured on the Evaluation score settings page, your organization specific evaluation score is made available through a new Evaluation score column in the Manage apps page in the Teams admin center.",
@@ -278,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing",
+      "n": 27,
+      "where": "What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The score is the percentage of selected requirements met by an eligible app or agent.",
+      "claim": "The Evaluation score is the percentage of selected requirements met by an eligible app or agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
       "quote": "The Evaluation score column shows the percentage of selected requirements that are met for each eligible app or agent.",
@@ -289,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 28,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Admins can sort apps and agents by evaluation score.",
+      "claim": "Admins can sort apps and agents by Evaluation score.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
       "quote": "Apps and agents are sorted by their evaluation score in ascending or descending order, based on count of requirements that are met.",
@@ -300,51 +333,51 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Manage apps has an Evaluation requirements met filter.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
-      "quote": "On the Manage apps page, select the Filter icon. Select Evaluation requirements met value from the Filter dropdown.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The evaluation filter supports greater than or equal to a specified percentage as separate conditions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
-      "quote": "Choose one of the following conditions: Greater than a specified percentage; Equal to a specified percentage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
+      "n": 29,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "Selecting an app or agent under Teams apps > Manage apps leads to its details page and Evaluation score report tab.",
+      "claim": "The Manage apps filter Evaluation requirements met supports greater than a specified percentage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
-      "quote": "In the Teams admin center, go to Teams apps > Manage apps. Select an app or agent. On the app details page, review the Evaluation score shown on the app card. Select the Evaluation score report tab.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The report identifies each configured requirement by name.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
-      "quote": "Name: The configured requirement.",
+      "quote": "Select Evaluation requirements met value from the Filter dropdown. ... Greater than a specified percentage",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The Evaluation requirements met filter also supports equal to a specified percentage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
+      "quote": "Choose one of the following conditions: ... Equal to a specified percentage",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Risk assessment: Security & identity; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "An app's Evaluation score report tab is reached through Teams apps > Manage apps > app details.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
+      "quote": "In the Teams admin center, go to Teams apps > Manage apps. ... Select an app or agent. ... Select the Evaluation score report tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The report lists each configured requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
+      "quote": "The Score requirements results section provides a detailed breakdown of each configured requirement, including: Name: The configured requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The report shows each requirement's configured value.",
@@ -355,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 34,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Met, Not met and No data are distinct requirement statuses in the report.",
+      "claim": "The report distinguishes Met, Not met and No data statuses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
       "quote": "Status: Whether the requirement is Met, Not met, or No data, based on the underlying metadata.",
@@ -366,21 +399,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Why it matters; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "A configured parameter unavailable for an app or agent receives No data rather than Not met.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
-      "quote": "If a configured security, compliance, permission related parameter isn't available for the selected app or agent, the status is shown as no data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
+      "n": 35,
       "where": "What's changing; Scope: What is scored",
       "type": "availability",
-      "claim": "Only third-party apps and agents are eligible for evaluation scores.",
+      "claim": "Scores are shown only for third-party apps and agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
       "quote": "Evaluation scores are shown only for apps and agents that meet all of the following conditions: The app or agent is a third-party application",
@@ -388,21 +410,21 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 36,
       "where": "What's changing; Scope: What is scored",
       "type": "availability",
-      "claim": "Score eligibility requires security and compliance data to be available.",
+      "claim": "Scoring eligibility requires security and compliance data to be available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
-      "quote": "Evaluation scores are shown only for apps and agents that meet all of the following conditions: ... Security and compliance data is available for the app",
+      "quote": "Security and compliance data is available for the app",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 37,
       "where": "What's changing; Why it matters; Risk assessment; Scope",
       "type": "availability",
-      "claim": "Apps already made available in the organization for anyone to install or use are outside the scoring conditions.",
+      "claim": "Apps already available in the organization for installation or use by anyone are outside scoring eligibility.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
       "quote": "The app isn't already available in the organization for installation or use by anyone",
@@ -410,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 38,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Scores reflect currently available security, compliance and permission metadata.",
+      "claim": "Scores reflect existing security, compliance and permissions metadata.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
       "quote": "Evaluation scores reflect the security, compliance, permissions related metadata currently available",
@@ -421,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 39,
       "where": "What's changing; Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Scores may change when underlying app or agent data changes.",
+      "claim": "Scores may change when underlying metadata changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
       "quote": "Evaluation scores reflect the security, compliance, permissions related metadata currently available and may change in future, if underlying data changes.",
@@ -432,32 +454,21 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Adding, editing or removing requirements changes how scores are calculated.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
-      "quote": "Adding, editing, or removing requirements changes how evaluation scores are calculated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Changing requirements does not change the app's or agent's underlying security, compliance or permission data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
-      "quote": "It doesn't change the underlying security, compliance, permission related data provided by the app or agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 40,
-      "where": "Risk assessment: Security & identity; Autonomy & actions; Governance controls",
+      "where": "Why it matters; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The score and report inform an admin decision rather than themselves constituting app approval.",
+      "claim": "An unavailable configured parameter is shown as No data, not Not met.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
+      "quote": "If a configured security, compliance, permission related parameter isn't available for the selected app or agent, the status is shown as no data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Autonomy & actions; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "The evaluation report informs an admin's separate availability decision rather than granting approval itself.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
       "quote": "This detailed view helps admins understand exactly which requirements an app or agent satisfies and where gaps exist before deciding whether to make the app or agent available in the organization.",
@@ -465,131 +476,65 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[1].governs; Risk assessment: Autonomy & actions; Governance controls",
-      "type": "applicability",
-      "claim": "The existing allow or block control manages individual app or agent availability separately from score review.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "You can allow or block specific agents and apps on either the Manage apps page or in the app details page.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 42,
-      "where": "controls[1].ui; Governance controls",
+      "where": "controls[1].ui; Risk assessment: Autonomy & actions; Governance guidance; Governance controls",
       "type": "admin-path",
-      "claim": "The allow or block route is Teams admin center > Teams apps > Manage apps > app > Allow or Block.",
+      "claim": "Individual apps and agents can be allowed or blocked in Teams admin center > Teams apps > Manage apps > app > Allow or Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. Select the app on the Manage apps page and select Allow or Block option.",
+      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. ... Select the app on the Manage apps page and select Allow or Block option.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "controls[1].api; Governance controls",
+      "where": "controls[1].api; Governance controls table and prose",
       "type": "command",
-      "claim": "MicrosoftTeams PowerShell Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> changes the app's tenant state.",
+      "claim": "MicrosoftTeams PowerShell provides Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> to change app state in the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Update-M365TeamsApp -Id <String> [-IsBlocked <Boolean>] ... -Id: Application ID of Microsoft Teams app. -IsBlocked: The state of the app in the tenant.",
+      "quote": "Update-M365TeamsApp ... -Id <String> ... [-IsBlocked <Boolean>] ... -IsBlocked: The state of the app in the tenant. ... Type: Boolean",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "controls[0].note; Scope: Roles; Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "Teams Administrator can manage everything in Teams admin center, including evaluation score settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Teams Administrator ... Everything in the Microsoft Teams admin center and associated PowerShell controls",
-      "severity": null,
-      "fix": null
+      "where": "controls[1].note; Governance controls table and prose",
+      "type": "behaviour",
+      "claim": "Allowing or blocking an individual app does not change its evaluation score.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams evaluation score allow block app change score. Read org-trust-standard, manage-apps and Update-M365TeamsApp. They document availability changes and scoring eligibility, not a guarantee that an allow/block decision leaves a score unchanged.",
+      "severity": "major",
+      "fix": "Delete 'does not change it' from the existing allow or block row's note. Replace 'That row governs availability of the app, not the evaluation score itself.' with 'That row governs availability of the app; evaluation criteria are configured separately on Evaluation score settings.'"
     },
     {
       "n": 45,
-      "where": "Cost and licensing; Scope: Roles; Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "Manage apps names Teams Administrator for Teams admin center access and allows some higher-privilege admins to perform governance tasks.",
+      "where": "controls[1].note; Governance guidance: At rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Allowing an app also requires org-wide app settings to permit its use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks but we recommend using the lower privilege role where possible.",
+      "quote": "To allow an agent or app, you must do all of the following settings. ... Org-wide app settings ... Use this setting to allow use of relevant apps in your org.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Scope: What is scored; Open questions",
-      "type": "default",
-      "claim": "In Microsoft 365 Government GCC, GCC High and DoD Teams deployments, third-party agents and apps are blocked by default.",
+      "where": "controls[1].note; Governance guidance: At rollout; Governance controls",
+      "type": "applicability",
+      "claim": "App-centric user access is another prerequisite for allowing an app's use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "In a Microsoft 365 Government - GCC, GCCH and DoD deployment of Teams, all third-party agents and apps are blocked by default.",
+      "quote": "To allow an agent or app, you must do all of the following settings. ... App centric managemen ... User-level ... Let all users or let specific users use an app.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "Teams admin release notes list the feature under March 25, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
-      "quote": "March 25, 2026 ... Organization Trust Score for apps and agents",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "Government Channel release notes list the feature under Teams admin: April 08 for GCC customers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/governmentchannel",
-      "quote": "Teams admin: April 08 ... GCC Customers ... Organization Trust score for apps and agents",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Microsoft's release notes call the evaluation feature a Trust Score.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
-      "quote": "the system will automatically assess each app and agent—generating a Trust Score and detailed evaluation report tailored to those requirements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Per-user availability is defined separately through app-centric management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "Use agent and app assignment through app centric management to define user access for agents and apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
       "where": "controls[1].note; Governance guidance: At rollout; Governance controls",
       "type": "applicability",
-      "claim": "Allowing an app also requires org-wide settings and app-centric user access to permit it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "To allow an agent or app, you must do all of the following settings. ... Org-wide app settings | Org-level ... App centric managemen | User-level | Let all users or let specific users use an app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[1].note; Governance guidance: At rollout; Governance controls",
-      "type": "applicability",
-      "claim": "Before unified app management migration, app allow or block settings must be synchronized across Teams admin center and Microsoft 365 admin center Integrated apps.",
+      "claim": "Before unified app management migration, allow or block settings must be synchronized in Teams admin center and Microsoft 365 admin center > Integrated apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "If your organization isn't migrated to unified app management, allow or block the agent or app in Teams admin center and under the Integrated apps page in Microsoft 365 admin center.",
@@ -597,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 48,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "After unified app management migration, either admin center can manage app allow or block settings.",
+      "claim": "After unified app management migration, either admin center can manage allow or block settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "If your organization is migrated to unified app management, allow or block the agent or app in Teams admin center or under the Integrated apps page in Microsoft 365 admin center.",
@@ -608,10 +553,186 @@
       "fix": null
     },
     {
+      "n": 49,
+      "where": "Scope: What is scored; Open questions",
+      "type": "default",
+      "claim": "The Manage apps overview states that third-party apps and agents are blocked by default in GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "In a Microsoft 365 Government - GCC, GCCH and DoD deployment of Teams, all third-party agents and apps are blocked by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Each organizational user generally needs a Teams license before using Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Joining Teams meetings anonymously is an exception to the general Teams user-license requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included under the product's existing Teams-license requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No license or add-on specific to evaluation scores is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Evaluation score\" \"Teams\" \"license\"; Teams evaluation score default settings licence pricing. Read org-trust-standard, user-access and Microsoft Teams add-on licenses; none names a license specific to evaluation scores.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 54,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The feature's Learn page publishes no license requirement for evaluation scores.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams evaluation score license pricing. Read the entire Organization Evaluation Score for Apps and Agents page and relevant licensing search results; the feature page contains no license requirement, price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "front matter: defaultState; summary; Why it matters; Open questions; rationale: risk",
+      "type": "default",
+      "claim": "Microsoft has not stated what evaluation scores do on arrival if no admin configures the settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Evaluation score settings\" \"default\"; Teams evaluation score default enabled settings. Read roadmap, org-trust-standard and the relevant Teams admin/Government release-note entries; no initial scoring behavior without configuration is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Why it matters",
+      "type": "record",
+      "claim": "The roadmap describes replacing manual trust-data review with automated assessment against admin-defined requirements.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Today, IT admins manually review trust data for Teams apps and agents in the Teams admin center to ensure they meet organizational security, privacy, and compliance standards. This feature introduces a scalable, automated evaluation process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Why it matters",
+      "type": "record",
+      "claim": "The roadmap presents evaluation scores and reports as enabling faster, more consistent decision-making.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This enables faster, more consistent decision-making by clearly identifying which apps and agents meet the organization’s standards and where further review is needed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Teams admin release notes list this feature under March 25, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "March 25, 2026 ... Organization Trust Score for apps and agents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Government Channel release notes list this feature under Teams admin: April 08 for GCC customers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/governmentchannel",
+      "quote": "Teams admin: April 08 ... GCC Customers ... Organization Trust score for apps and agents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Teams admin release notes call the score a Trust Score.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "generating a Trust Score and detailed evaluation report tailored to those requirements",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Government Channel release notes also call the score a Trust Score.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/governmentchannel",
+      "quote": "generating a Trust Score and a detailed evaluation report tailored to those requirements",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "The feature's Learn page does not describe reading organizational content.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams organization evaluation score organizational content end users data access. Read org-trust-standard in full; it describes app security/compliance/permissions metadata, not reading organizational content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "rationale: impact",
+      "type": "absence",
+      "claim": "The feature's Learn page describes no change for end users.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams organization evaluation score organizational content end users data access. Read org-trust-standard in full; its changes are admin settings, scores, filters and reports, with no described end-user change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "App developer contact information can be obtained from the app details page.",
+      "claim": "Editing or removing a requirement recalculates every score.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams evaluation score requirements recalculate every score. Read org-trust-standard and returned excerpts. Microsoft says changes alter how scores are calculated, but does not state that every score is recalculated.",
+      "severity": "major",
+      "fix": "Replace the bullet with 'Review the requirement list when policy changes, because editing or removing a requirement changes how evaluation scores are calculated.'"
+    },
+    {
+      "n": 65,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "App details pages provide publisher contact information for queries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "For direct support requests and inquiry about agent or app updates, contact the app developer at their website address available at the following two places: App details page of the app in Manage apps page in Teams admin center.",
@@ -619,81 +740,70 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "The feature's Learn page does not describe reading organizational content.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: organizational content, data, metadata in the full org-trust-standard page. It describes security, compliance and permission metadata and does not describe reading tenant content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "rationale: impact",
-      "type": "absence",
-      "claim": "The feature's Learn page describes no change for end users.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: end users, users, availability in the full org-trust-standard page. It describes admin settings, a Manage apps column, filters and a report before an admin availability decision; no end-user experience change is described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Editing or removing a requirement recalculates every score.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Evaluation score Teams recalculate. Read org-trust-standard and returned excerpts. Microsoft states that changes alter how scores are calculated, but does not state that every score is recalculated.",
-      "severity": "major",
-      "fix": "Replace the bullet with 'Review the requirement list when policy changes, because editing or removing a requirement changes how evaluation scores are calculated.' https://learn.microsoft.com/microsoftteams/org-trust-standard"
-    },
-    {
-      "n": 58,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The allow or block row governs availability, not the evaluation criteria or score calculation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "This cmdlet allows administrators to modify app state, availability and installation status by adding or removing users and groups or changing assignment type or installation status.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[0].scope; controls[0].governs",
-      "type": "applicability",
-      "claim": "The evaluation criteria are organizational, tenant-scoped requirements.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
-      "quote": "admins can define an organization’s app approval criteria and use it to evaluate apps or agents before allowing them in their tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
+      "n": 66,
       "where": "Governance guidance: At rollout; Governance controls table",
       "type": "consistency",
-      "claim": "The checklist tells admins to check org-wide app settings and app-centric user access, but those distinct controls have no table rows.",
+      "claim": "The checklist's org-wide app settings and app-centric user-access checks are represented by distinct control rows.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Use Manage apps for allow or block decisions, checking org-wide app settings and app-centric user access as well; ... The table has only evaluation requirements and individual app Allow or Block rows.",
+      "quote": "At rollout: 'checking org-wide app settings and app-centric user access as well'; the table has only evaluation-requirements and individual app Allow or Block rows.",
       "severity": "minor",
-      "fix": "Remove 'checking org-wide app settings and app-centric user access as well' from the At rollout checklist bullet. Keep these verified prerequisites in the existing allow or block row's note and Governance controls prose; do not add rows."
+      "fix": "Remove 'checking org-wide app settings and app-centric user access as well' from the At rollout bullet. Keep these prerequisites in the existing allow or block row's note and Governance controls prose; do not add rows."
+    },
+    {
+      "n": 67,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-10-14T23:01:02.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-10-14T23:01:02\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The feature's Learn page publishes no price for evaluation scores.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams evaluation score default enabled settings licence license pricing; \"Evaluation score\" \"Teams\" \"license\". Read org-trust-standard and licensing results; the feature page gives no price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to evaluation scores is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams evaluation score default enabled settings licence license pricing. Read org-trust-standard, user-access, Microsoft Teams add-on licenses and pricing search results; no evaluation-score meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Per-user app availability is set separately through app-centric management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Use agent and app assignment through app centric management to define user access for agents and apps.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-23T02:05:36.851Z",
+    "at": "2026-11-30T10:32:06.309Z",
     "summary": {
       "links": 8,
-      "unreachable": 0,
+      "unreachable": 6,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -704,13 +814,13 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-apps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
@@ -719,23 +829,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/user-access",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/teams-admin",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/governmentchannel",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -744,34 +854,41 @@
         "side": "ui",
         "governs": "Which requirements the organisation scores apps and agents against",
         "docs": "https://learn.microsoft.com/microsoftteams/org-trust-standard",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Teams apps",
           "Evaluation score settings"
         ],
-        "missing": []
+        "missing": [
+          "Teams apps",
+          "Evaluation score settings"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether an individual app or agent is allowed or blocked for the organisation",
         "docs": "https://learn.microsoft.com/microsoftteams/manage-apps",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Teams apps",
           "Manage apps",
           "Allow or Block"
         ],
-        "missing": []
+        "missing": [
+          "Teams apps",
+          "Manage apps",
+          "Allow or Block"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether an individual app or agent is allowed or blocked for the organisation",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-        "reachable": true,
+        "reachable": false,
         "token": "Update-M365TeamsApp",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -781,6 +898,12 @@
       "date": "2026-11-22",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-23",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -17,8 +17,8 @@ impact: "low"
 defaultState: "admin-opt-in"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Not yet published. The Learn page for Weaponizable File Protection names no licence, and neither the roadmap record nor Microsoft's notice MC1509801 mentions a charge."
+  model: "included"
+  notes: "Teams users need a Microsoft Teams licence, except for joining meetings anonymously. Microsoft Learn names no requirement specific to customising Weaponizable File Protection at the time of writing (November 2026)."
 audiences: ["m365-admin","security","change-adoption"]
 tags: ["teams","admin-controls","powershell","governance","weaponizable-file-protection"]
 sources:
@@ -30,6 +30,18 @@ sources:
     kind: "learn"
   - title: "Set-CsTeamsMessagingConfiguration"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration"
+    kind: "learn"
+  - title: "Use Microsoft Teams administrator roles to manage Teams"
+    url: "https://learn.microsoft.com/microsoftteams/using-admin-roles"
+    kind: "learn"
+  - title: "Security detections report in Microsoft Teams"
+    url: "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report"
+    kind: "learn"
+  - title: "Audit log activities"
+    url: "https://learn.microsoft.com/purview/audit-log-activities#teams-activities"
+    kind: "learn"
+  - title: "Manage Teams licenses"
+    url: "https://learn.microsoft.com/microsoftteams/user-access"
     kind: "learn"
   - title: "Microsoft Teams: Customize blocked file extensions for Weaponizable File Protection"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=571298"
@@ -71,7 +83,7 @@ controls:
     note: "No per-user or per-group list is documented; the setting is a tenant messaging configuration."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-11-16"
+updated: "2026-11-30"
 roadmapModified: "2026-11-03T00:14:11"
 changes:
   - date: "2026-11-16"
@@ -80,19 +92,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 62 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected: named the Teams Administrator role, the Security detections report and the TeamsAdminAction audit event, reworded the autonomy bullet, and set licensing to the Teams licence."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 58
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "ce9bade5b3d46f290bf8afd236689332"
+  claims: 68
+  confirmed: 68
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "d3a9a95cc085b5eae5065f0331341be4"
 ---
 
 ## What's changing
@@ -125,7 +141,7 @@ If nobody acts, the tenant stays on the Microsoft-recommended list and behaviour
 
 **Autonomy & actions**
 
-- No change: the feature blocks messages on a list and takes no autonomous action beyond that.
+- Teams automatically scans messages for weaponizable extensions and blocks delivery when it detects a blocked file type.
 
 **Change & support**
 
@@ -134,7 +150,7 @@ If nobody acts, the tenant stays on the Microsoft-recommended list and behaviour
 
 ## Cost and licensing
 
-The Learn page for Weaponizable File Protection names no licence and no prerequisites, and neither the roadmap record nor MC1509801 mentions a charge. Licensing is not yet published, so do not state in a budget request that the feature is included or free.
+Teams users need a Microsoft Teams licence, except for joining meetings anonymously ([Manage Teams licenses](https://learn.microsoft.com/microsoftteams/user-access)). The Learn page for Weaponizable File Protection names no licence and no prerequisites, and neither the roadmap record nor MC1509801 mentions a charge. No requirement specific to customising Weaponizable File Protection is published at the time of writing (November 2026), so do not state in a budget request that the feature is free.
 
 The cost the sources do show is indirect: administrator time to decide the list, test it and maintain it, plus a short communication to Teams users if you change it. No meter, cap or budget control is documented for this feature at the time of writing (November 2026).
 
@@ -144,7 +160,7 @@ The roadmap item lists Worldwide (Standard Multi-Tenant) as the only cloud, and 
 
 The setting applies to the tenant: the Learn page says that once file protection is enabled, all users in the tenant have it applied to their Teams messages. It affects chats and channels. The customisation applies only when file protection (`FileTypeCheck`) is Enabled, which is its documented default.
 
-Microsoft's notice MC1509801 gives the rollout as early to mid-December 2026 for General Availability in Worldwide. The role needed to change the setting is not stated on the pages read.
+Microsoft's notice MC1509801 gives the rollout as early to mid-December 2026 for General Availability in Worldwide. The Teams Administrator role can manage messaging and all org-wide settings in the Teams admin center and associated PowerShell controls ([Use Microsoft Teams administrator roles to manage Teams](https://learn.microsoft.com/microsoftteams/using-admin-roles)).
 
 ## Governance guidance
 
@@ -182,28 +198,23 @@ Microsoft's notice MC1509801 gives the rollout as early to mid-December 2026 for
 
 The documented way to customise the list is PowerShell on the tenant's messaging configuration; no Teams admin center path for customising the list is documented at the time of writing (November 2026). Microsoft's notice mentions screenshots of a customise view, which are not reproduced here. `FileTypeBlockList` takes effect only when `FileTypeCheck` is Enabled and `FileTypeCustomizationSetting` is `CustomBlockList`. Setting `MicrosoftRecommendedBlockList` clears the custom list.
 
-The cmdlet reference lists these parameters as not available in GCC, GCCH and DOD. The pages read do not name the role required to run the cmdlet or change the setting, so check Teams role documentation before delegating.
+The cmdlet reference lists these parameters as not available in GCC, GCCH and DOD. The Teams Administrator role can manage messaging and all org-wide settings in the Teams admin center and associated PowerShell controls ([Use Microsoft Teams administrator roles to manage Teams](https://learn.microsoft.com/microsoftteams/using-admin-roles)).
 
 ## Open questions
 
-- Which admin role is required to customise the list, and will the Teams admin center expose it under Messaging settings > Messaging safety? Watch the Learn page and MC1509801.
+- Will the Teams admin center expose customising the list under Messaging settings > Messaging safety? Watch the Learn page and MC1509801.
 - In an external chat where the other organisation uses the default list and yours uses a custom one, which list decides whether a message is blocked? Watch the Learn page's external collaboration section.
-- Is any licence required for Weaponizable File Protection or for customising it? Watch the Learn page.
-- Are blocked messages, or changes to the custom list, recorded in an audit log or report that an administrator can search? Watch the Learn page and Message center.
+- Is any licence beyond a Teams licence required for Weaponizable File Protection or for customising it? Watch the Learn page.
+- What detail about `FileTypeCustomizationSetting` and `FileTypeBlockList` appears in TeamsAdminAction records? Microsoft documents TeamsAdminAction for Teams administrators updating, adding or deleting Teams settings or configurations through PowerShell, Admin Center or API ([Audit log activities](https://learn.microsoft.com/purview/audit-log-activities#teams-activities)). The [Security detections report](https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report) in the Teams admin center includes weaponizable file detections and supports CSV export. Watch the Learn page and Message center.
 
 <!-- rationale
 risk: Low. Tenants stay on the Microsoft-recommended list by default, so nothing weakens until an administrator edits the list; the exposure comes from a custom list that blocks fewer types.
-cost: Low. The only cost the sources show is administrator time to decide and maintain a list; no licence or meter is mentioned, and licensing is not yet published.
+cost: Low. The only cost the sources show is administrator time to decide and maintain a list; users need a Teams licence, and no licence or meter specific to this feature is published.
 impact: Low. Microsoft's notice says the user experience does not change; administrators who choose to customise the list are the people who notice.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no autonomous action beyond blocking messages based on a list. | Found: Searched: Teams Weaponizable File Protection autonomous actions. Read the feature page, cmdlet reference and MC1509801. They describe scanning, blocking and notifications but do not state an exhaustive boundary on autonomous actions. | Fix: Replace the bullet with: 'Teams automatically scans messages for weaponizable extensions and blocks delivery when it detects a blocked file type.' The cited https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams supports this wording.
-- [contradicted, blocker] Scope; Governance controls; Open questions: admin role / absence: The administrator role able to change the setting is treated as undocumented. | Found: Teams Administrator: Everything in the Microsoft Teams admin center and associated PowerShell controls, including: Manage messaging, including messaging policies. Manage all org-wide settings | Fix: Replace the role-gap sentences with: 'The Teams Administrator role can manage messaging and all org-wide settings in the Teams admin center and associated PowerShell controls.' Cite https://learn.microsoft.com/microsoftteams/using-admin-roles. Remove the role portion of the first open question, retaining only the question about the customisation UI path. Do not claim this is a documented minimum role specific to the new parameters. | Source: https://learn.microsoft.com/microsoftteams/using-admin-roles
-- [contradicted, blocker] Open questions: blocked messages / absence: Whether administrators can review blocked weaponizable-file detections in a report is treated as an open documentation gap. | Found: The report includes detections generated by Teams security protections, such as impersonation, malicious URL, and weaponizable file detections. | Fix: Remove the blocked-message reporting portion of the final open question. Replace it with: 'The Security detections report in the Teams admin center includes weaponizable file detections and supports CSV export.' Cite https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report. Do not describe the report as retaining the blocked message content. | Source: https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report
-- [contradicted, blocker] Open questions: changes to the custom list / absence: Whether Teams configuration changes are recorded in a searchable audit log is treated as undocumented for custom-list changes. | Found: Teams Admin Action | TeamsAdminAction | Logged when a Teams admin performs actions like updating, adding, or deleting Teams related settings or configurations using admin tools like PowerShell, Admin Center, API, etc. | Fix: Replace the configuration-auditing gap with: 'Microsoft documents TeamsAdminAction for Teams administrators updating, adding or deleting Teams settings or configurations through PowerShell, Admin Center or API.' Cite https://learn.microsoft.com/purview/audit-log-activities#teams-activities. If retaining an open question, narrow it to: 'What detail about FileTypeCustomizationSetting and FileTypeBlockList appears in TeamsAdminAction records?' | Source: https://learn.microsoft.com/purview/audit-log-activities#teams-activities
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost / licensing: Licensing is unknown because no requirement specific to this customisation feature is published. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to included. Replace the notes and unqualified 'Licensing is not yet published' wording with: 'Teams users need a Microsoft Teams licence, except for joining meetings anonymously. No requirement specific to customising Weaponizable File Protection was found at the time of checking (November 2026).' Cite https://learn.microsoft.com/microsoftteams/user-access. Narrow the licensing open question and cost rationale to feature-specific requirements; keep the warning not to promise that the feature is free. | Source: https://learn.microsoft.com/microsoftteams/user-access
+- [supported, minor] controls[2].api / command: Set-CsTeamsMessagingConfiguration -FileTypeCheck Enabled|Disabled -Identity Global switches tenant protection using the Teams module. | Found: You can also configure file protection using PowerShell with the Teams module: Set-CsTeamsMessagingConfiguration -FileTypeCheck "Enabled" -Identity Global | Fix: Add to controls[2].note: 'The feature page demonstrates -Identity Global; the cmdlet reference's Identity description instead says using Identity also requires Tenant, although Tenant is not listed in its syntax.' The reference at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration allows Enabled and Disabled. | Source: https://learn.microsoft.com/microsoftteams/weaponizable-file-protection-teams
 -->

@@ -75,15 +75,17 @@ changes:
     note: "Corrected after verification: removed the unsupported no-action and no-change statements, recorded Teams product-level licensing, updated the Weaponizable File Protection note, and trimmed checklist items without matching control rows."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0

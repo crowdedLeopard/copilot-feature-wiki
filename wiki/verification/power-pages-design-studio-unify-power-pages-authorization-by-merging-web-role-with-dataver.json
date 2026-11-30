@@ -3,7 +3,7 @@
   "roadmapId": 576750,
   "title": "Power Pages: enhanced authorisation maps web roles and site users to Dataverse security",
   "status": "verified-with-gaps",
-  "date": "2026-11-23",
+  "date": "2026-11-30",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,24 +22,13 @@
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: the roadmap facts, site enablement path, licensing and authorization behaviour are supported. The Site table reference confirms the PATCH operation and enhancedauthorization field despite the automatic pre-check. A minor checklist/table mismatch remains for permission and auditing controls.",
+  "summary": "The briefing passes: Microsoft documentation supports the per-site control, permission model, auditing qualification and licensing statements. The governance checklist still names permission and auditing controls missing from its controls table; this is a minor completeness finding.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; Scope",
-      "type": "record",
-      "claim": "The feature is for Power Pages.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Power Pages\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "front matter: status",
       "type": "record",
-      "claim": "The roadmap status is in-development.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -47,7 +36,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "General availability is targeted for November CY2026.",
@@ -58,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "The roadmap preview target is July CY2026.",
+      "claim": "The preview target is July CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"July CY2026\"",
@@ -69,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: releasePhase",
       "type": "record",
       "claim": "The roadmap lists General Availability and Preview release phases.",
@@ -80,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: clouds; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -91,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: platforms",
       "type": "record",
       "claim": "The roadmap lists the Web platform.",
@@ -102,21 +91,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-10-16T19:08:35.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-16T19:08:35\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing; Governance controls",
+      "n": 7,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Power Pages continues to use contacts and web roles to define access with enhanced authorization.",
+      "claim": "Power Pages continues to use contacts as site users under enhanced authorisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
       "quote": "When enhanced authorization is enabled, Power Pages continues to use site users (contacts) and web roles to define access.",
@@ -124,10 +102,21 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "title; summary; What's changing; rationale: impact",
+      "n": 8,
+      "where": "What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "Each contact is mapped to a corresponding Dataverse system user.",
+      "claim": "Power Pages continues to use web roles to define access under enhanced authorisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+      "quote": "When enhanced authorization is enabled, Power Pages continues to use site users (contacts) and web roles to define access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Each contact is mapped to a Dataverse system user when enhanced authorisation is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
       "quote": "With enhanced authorization enabled, each contact is mapped to a corresponding system user in Dataverse.",
@@ -135,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "title; summary; What's changing; rationale: impact",
+      "n": 10,
+      "where": "title; summary; What's changing; Why it matters; rationale: impact",
       "type": "behaviour",
-      "claim": "Each web role is associated with a corresponding Dataverse security role.",
+      "claim": "Each web role is mapped to a corresponding Dataverse security role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
       "quote": "Each web role is associated with a corresponding Dataverse security role",
@@ -146,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 11,
       "where": "summary; What's changing; Risk assessment; Governance controls",
       "type": "behaviour",
-      "claim": "Permission evaluation shifts directly to Dataverse based on the site user's roles.",
+      "claim": "Dataverse evaluates permissions directly using the site user's roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
       "quote": "When you enable enhanced authorization, permission evaluation shifts directly to Dataverse. In this model, Dataverse evaluates permissions based on the site user's roles",
@@ -157,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Risk assessment",
+      "n": 12,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Dataverse returns only records that the site user is permitted to access.",
+      "claim": "Dataverse returns only records the site user is permitted to access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
       "quote": "Dataverse evaluates permissions based on the site user's roles and returns only the records the user is allowed to access.",
@@ -168,32 +157,21 @@
       "fix": null
     },
     {
+      "n": 13,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Enhanced authorisation replaces the extra Power Pages permission check previously performed using an elevated application user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+      "quote": "Power Pages evaluates table and record permissions after data retrieval from Dataverse by using the Power Pages application user that runs with elevated privilege ... This change removes the extra permission checking layer at Power Pages",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The standard model checks permissions in Power Pages after retrieval using an elevated application user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
-      "quote": "In the standard authorization model, Power Pages evaluates table and record permissions after data retrieval from Dataverse by using the Power Pages application user that runs with elevated privilege",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Enhanced authorization removes the extra permission-checking layer in Power Pages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
-      "quote": "This change removes the extra permission checking layer at Power Pages and ensures alignment with Dataverse's native security model.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Dataverse operations execute on behalf of the site user through impersonation rather than the application user.",
+      "claim": "Dataverse operations execute through impersonation on behalf of the site user rather than the application user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
       "quote": "Dataverse operations execute on behalf of the site user by using impersonation rather than the application user.",
@@ -201,8 +179,8 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "n": 15,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
       "claim": "Registered plug-ins run as the calling user unless explicitly configured otherwise.",
       "status": "supported",
@@ -212,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 16,
       "where": "summary; What's changing; Why it matters; Governance guidance",
       "type": "behaviour",
-      "claim": "When table auditing is enabled, operations from the Power Pages site track under the respective site user.",
+      "claim": "With Dataverse table auditing enabled, operations from the Power Pages site are tracked under the respective site user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
       "quote": "When auditing is enabled on a Dataverse table, any operation performed from the Power Pages site tracks under the respective site user.",
@@ -223,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Risk assessment; Governance guidance",
+      "n": 17,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Power Pages Web API column-level permissions are bypassed with enhanced authorization.",
+      "claim": "Power Pages Web API column-level permissions are bypassed with enhanced authorisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
       "quote": "Column level permissions that you configure in the Power Pages for Web API are bypassed, and Dataverse column security profiles are used instead.",
@@ -234,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 18,
       "where": "What's changing; Risk assessment; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Dataverse column security profiles apply instead of Power Pages Web API column permissions.",
+      "claim": "Dataverse column security profiles apply instead of the Power Pages Web API column permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
       "quote": "Column level permissions that you configure in the Power Pages for Web API are bypassed, and Dataverse column security profiles are used instead.",
@@ -245,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 19,
       "where": "What's changing; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "Enabling the feature requires Power Pages Core version 1.1.2605.258 or later.",
+      "claim": "Enabling enhanced authorisation requires Power Pages Core version 1.1.2605.258 or later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
       "quote": "Power Pages Core: version 1.1.2605.258 or later",
@@ -256,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 20,
       "where": "What's changing; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "Enabling the feature requires Dataverse Base Portal version 9.3.2605.265 or later.",
+      "claim": "Enabling enhanced authorisation requires Dataverse Base Portal version 9.3.2605.265 or later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
       "quote": "Dataverse Base Portal: version 9.3.2605.265 or later",
@@ -267,43 +245,32 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "controls[0].ui; What's changing; Scope; Governance controls",
+      "n": 21,
+      "where": "controls[0].ui; What's changing; Governance controls",
       "type": "admin-path",
       "claim": "The site control is reached in Power Pages through environment > site > ... > Admin center > Edit (next to site details) > Enable Enhanced Authorization.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse#enable-enhanced-authorization",
-      "quote": "Sign in to Power Pages and select the environment. Open the Power Pages Admin center by selecting the ellipsis (...) next to the site and selecting Admin center in the drop-down. Select Edit next to the site details. Select the Enable Enhanced Authorization check box and save.",
+      "quote": "Open the Power Pages Admin center by selecting the ellipsis (...) next to the site and selecting Admin center in the drop-down. Select Edit next to the site details. Select the Enable Enhanced Authorization check box and save.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "controls[0].api; Governance controls; changes: latest note",
+      "n": 22,
+      "where": "controls[0].api; Governance controls",
       "type": "command",
-      "claim": "PATCH /powerpagesites(<powerpagesiteid>) is the documented Site table update operation, with enhancedauthorization named as the request-body property.",
+      "claim": "PATCH /powerpagesites(<powerpagesiteid>) updates the site's enhancedauthorization field, without documenting the migration workflow.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/powerpagesite",
-      "quote": "`Update`Event: True | `PATCH` /powerpagesites(*powerpagesiteid*)See Update; Writable columns/attributes: content, datamodelversion, enhancedauthorization",
+      "quote": "Update: PATCH /powerpagesites(powerpagesiteid). Writable columns/attributes: These columns/attributes return true for either IsValidForCreate or IsValidForUpdate (usually both). enhancedauthorization",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The Site table reference documents the writable enhancedauthorization field, not a migration workflow.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/powerpagesite",
-      "quote": "Writable columns/attributes: These columns/attributes return true for either IsValidForCreate or IsValidForUpdate (usually both). Listed by SchemaName. enhancedauthorization",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
+      "n": 23,
       "where": "controls[0].note",
-      "type": "behaviour",
-      "claim": "enhancedauthorization value 0 is Disabled.",
+      "type": "command",
+      "claim": "The enhancedauthorization choice value 0 is Disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/powerpagesite",
       "quote": "enhancedauthorization Choices/Options: 0 | Disabled",
@@ -311,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 24,
       "where": "controls[0].note",
-      "type": "behaviour",
-      "claim": "enhancedauthorization value 1 is Migration in progress.",
+      "type": "command",
+      "claim": "The enhancedauthorization choice value 1 is Migration in progress.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/powerpagesite",
       "quote": "enhancedauthorization Choices/Options: 1 | Migration in progress",
@@ -322,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 25,
       "where": "controls[0].note",
-      "type": "behaviour",
-      "claim": "enhancedauthorization value 2 is Migration Failed.",
+      "type": "command",
+      "claim": "The enhancedauthorization choice value 2 is Migration Failed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/powerpagesite",
       "quote": "enhancedauthorization Choices/Options: 2 | Migration Failed",
@@ -333,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 26,
       "where": "controls[0].note",
-      "type": "behaviour",
-      "claim": "enhancedauthorization value 3 is Enabled.",
+      "type": "command",
+      "claim": "The enhancedauthorization choice value 3 is Enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/powerpagesite",
       "quote": "enhancedauthorization Choices/Options: 3 | Enabled",
@@ -344,21 +311,32 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "front matter: defaultState; Scope; rationale: risk",
-      "type": "default",
-      "claim": "Enhanced authorization is admin-opt-in per site; existing authorization remains until it is enabled.",
+      "n": 27,
+      "where": "controls[0].note",
+      "type": "absence",
+      "claim": "The Site table reference does not document the enhanced-authorisation migration workflow.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
-      "quote": "When you enable enhanced authorization, permission evaluation shifts directly to Dataverse. Open the Power Pages Admin center ... Select the Enable Enhanced Authorization check box and save.",
+      "source": null,
+      "quote": "Searched: Power Pages enhancedauthorization PATCH powerpagesites migration workflow enable authorization. Read Site table reference matches for enhancedauthorization, Migration, Update and PATCH; feature page and Learn results document UI enablement, not an API migration workflow.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "n": 28,
+      "where": "front matter: defaultState; Scope; rationale: risk",
+      "type": "default",
+      "claim": "Enhanced authorisation is an admin-opt-in control enabled per site rather than automatically replacing current authorisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+      "quote": "When you enable enhanced authorization, permission evaluation shifts directly to Dataverse. Follow these steps to enable the enhanced authorization model: ... Select the Enable Enhanced Authorization check box and save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The feature is included under Power Pages licensing and its system users require no additional licensing.",
+      "claim": "Enhanced authorisation is included under Power Pages licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
       "quote": "These system users are managed internally, don't provide direct access to Dataverse, and don't require additional licensing. Access continues to be governed by Power Pages licensing.",
@@ -366,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "front matter: licensing.notes; Cost and licensing; Why it matters",
+      "n": 30,
+      "where": "front matter: licensing.notes; Why it matters; Cost and licensing",
       "type": "behaviour",
-      "claim": "The created system users are managed internally.",
+      "claim": "The created Dataverse system users are managed internally.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
       "quote": "These system users are managed internally",
@@ -377,10 +355,21 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 31,
       "where": "front matter: licensing.notes",
       "type": "behaviour",
-      "claim": "The created system users do not provide direct Dataverse access.",
+      "claim": "These system users do not provide direct access to Dataverse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+      "quote": "These system users are managed internally, don't provide direct access to Dataverse",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The system users created for enhanced authorisation require no additional licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
       "quote": "These system users are managed internally, don't provide direct access to Dataverse, and don't require additional licensing.",
@@ -388,7 +377,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 33,
       "where": "Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "Site access continues to be governed by Power Pages licensing.",
@@ -399,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment; Why it matters; Governance guidance",
+      "n": 34,
+      "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Multiple system users can be created for a contact that accesses more than one site.",
+      "claim": "Multiple system user records may be created for one contact with access to multiple sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
       "quote": "Multiple system user records can be created for a single contact if the same user has access to more than one site.",
@@ -410,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "rationale: impact; Governance controls",
+      "n": 35,
+      "where": "Governance controls; rationale: impact",
       "type": "behaviour",
-      "claim": "Existing role definitions continue to work through their mapping to Dataverse security roles.",
+      "claim": "Existing role definitions and their table permissions continue to work through the mapped security roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
       "quote": "Permissions defined in web roles (such as table and column access) are reflected in these security roles. This mapping ensures that existing role definitions continue to work while enabling enforcement through Dataverse.",
@@ -421,10 +410,21 @@
       "fix": null
     },
     {
+      "n": 36,
+      "where": "Risk assessment: Change & support",
+      "type": "availability",
+      "claim": "Microsoft Learn documents enhanced authorisation as a preview feature despite the roadmap's general availability target.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+      "quote": "This is a preview feature. Preview features aren't meant for production use and might have restricted functionality.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 37,
       "where": "Risk assessment: Change & support",
       "type": "record",
-      "claim": "Microsoft says no migration is required.",
+      "claim": "Microsoft says no migration of existing contacts and web roles is required.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "No Migration Required: Existing contact and web role records automatically sync with system user and security role tables.",
@@ -444,20 +444,31 @@
     },
     {
       "n": 39,
-      "where": "Risk assessment: Change & support; sources",
-      "type": "availability",
-      "claim": "Learn describes enhanced authorization as a preview feature.",
+      "where": "controls[1].ui; controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft has not documented tenant or environment enforcement of enhanced authorisation on either the UI or automation surface.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
-      "quote": "This is a preview feature.",
+      "source": null,
+      "quote": "Searched: Power Pages enhanced authorization tenant report enforcement policy Power Platform administration PowerShell API; Power Pages enhanced authorization tenant environment enforcement policy report. Read feature, admin-center, pac power-pages and Power Apps PowerShell text.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
       "where": "Governance controls",
+      "type": "absence",
+      "claim": "No tenant-wide enhanced-authorisation report is documented as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages enhanced authorization tenant report enforcement policy Power Platform administration PowerShell API. Read feature and admin-center pages and pac power-pages reporting excerpts; results describe security scans, exceptions and cross-tenant isolation, not this report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls",
       "type": "role",
-      "claim": "Power Platform administrators can list all websites in their tenant.",
+      "claim": "Power Platform administrators can view the list of all websites in their tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/power-platform-admin-center",
       "quote": "If you are a service administrator (Dynamics 365 administrator or Power Platform administrator), you can view the list of all websites in your tenant.",
@@ -465,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 42,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Administrators can open website details from the Power Platform admin center.",
+      "claim": "Administrators can open site details from the Power Platform admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/power-platform-admin-center",
       "quote": "Select a website. Select the ellipse ..., and then select Manage. ... From here you can configure website details",
@@ -476,46 +487,35 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[1].ui; controls[1].api; Governance controls",
-      "type": "absence",
-      "claim": "No tenant-wide or environment-wide enhanced-authorization enforcement control is documented as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages enhanced authorization tenant environment enforce all sites policy report Power Platform API pac admin; Power Pages enhanced authorization tenant-wide report enforce environment policy enhancedauthorization. Read feature, Site table, admin-center and CLI excerpts; no such policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 43,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "No tenant-wide enhanced-authorization report is documented as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages enhanced authorization tenant-wide report enforce environment policy enhancedauthorization. Read feature, Site table, admin-center, CoE inventory and Power Pages inventory excerpts; generic site inventories exist, but no enhanced-authorization-specific tenant report was documented.",
-      "severity": null,
-      "fix": null
+      "where": "Governance guidance; Governance controls table",
+      "type": "consistency",
+      "claim": "The governance checklist's permission and auditing checks have corresponding controls-table rows.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: Review Web API column permissions and plan column security profiles; Check that auditing is enabled; Verify access for each web role; Review audit logs. Table: Enhanced authorization for a site; Tenant or environment enforcement of enhanced authorization.",
+      "severity": "minor",
+      "fix": "Remove the checklist bullets 'Review Web API column permissions and plan column security profiles', 'Check that auditing is enabled on the Dataverse tables whose site-user entries you intend to rely on', 'Verify access for each web role', and 'Review audit logs for site-user entries on tables where auditing is enabled'. These controls have no table rows; do not add rows during correction."
     },
     {
       "n": 44,
-      "where": "Governance guidance; Governance controls table",
-      "type": "consistency",
-      "claim": "The checklist asks readers to review permission and auditing controls that have no rows in the controls table.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Review Web API column permissions and plan column security profiles. Check that auditing is enabled ... Verify access for each web role. Review audit logs ... Table rows: Enhanced authorization for a site; Tenant or environment enforcement of enhanced authorization.",
-      "severity": "minor",
-      "fix": "Remove the checklist bullets 'Review Web API column permissions and plan column security profiles', 'Check that auditing is enabled on the Dataverse tables whose site-user entries you intend to rely on', 'Verify access for each web role', and 'Review audit logs for site-user entries on tables where auditing is enabled'. These controls have no table rows; do not add rows during correction."
+      "where": "Why it matters",
+      "type": "record",
+      "claim": "Microsoft's planned removal of redundant permission checks supports performance and compliance.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This means fewer redundant checks in Power Pages, reducing complexity and improving performance. Businesses gain consistent access control, enhanced auditing for compliance, and faster data operations",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-23T03:15:50.171Z",
+    "at": "2026-11-30T10:32:08.409Z",
     "summary": {
       "links": 5,
-      "unreachable": 0,
+      "unreachable": 4,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
       "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
@@ -523,8 +523,8 @@
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=576750",
@@ -533,18 +533,18 @@
       },
       {
         "url": "https://learn.microsoft.com/power-pages/admin/power-platform-admin-center",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/powerpagesite",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse#enable-enhanced-authorization",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -553,20 +553,24 @@
         "side": "ui",
         "governs": "Enhanced authorization for a site",
         "docs": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse#enable-enhanced-authorization",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Admin center",
           "Edit",
           "Enable Enhanced Authorization"
         ],
-        "missing": []
+        "missing": [
+          "Admin center",
+          "Edit",
+          "Enable Enhanced Authorization"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Enhanced authorization for a site",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/powerpagesite",
-        "reachable": true,
+        "reachable": false,
         "token": "PATCH /powerpagesites(<powerpagesiteid>)",
         "found": false
       }
@@ -590,6 +594,12 @@
       "date": "2026-11-23",
       "status": "held",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-23",
+      "status": "verified-with-gaps",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

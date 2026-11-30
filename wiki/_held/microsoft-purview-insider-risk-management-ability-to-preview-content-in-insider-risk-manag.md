@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
-  notes: "Learn says Insider Risk Management is offered as part of a wide selection of Microsoft 365 subscriptions and that users need the appropriate licences. A licence or meter specific to content preview is not yet published."
+  notes: "Insider Risk Management is included in Microsoft 365 E5/A5/G5 and the other plans listed in Microsoft's Purview service description. Learn says users need the appropriate licences. A licence or meter specific to content preview is not yet published."
 audiences: ["compliance","security","m365-admin"]
 tags: ["insider-risk-management","purview","role-groups","privacy","least-privilege","gcc","gcc-high","dod"]
 sources:
@@ -46,6 +46,9 @@ sources:
   - title: "Add-RoleGroupMember"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember"
     kind: "learn"
+  - title: "Microsoft Purview service description"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description"
+    kind: "learn"
 videos: []
 related: ["insider-risk-management","microsoft-purview-insider-risk-management-unified-alert-queue","microsoft-purview-insider-risk-management-enhanced-user-profile-in-irm-alerts","microsoft-purview-insider-risk-management-expanding-note-capabilities-across-alerts-and-ca","microsoft-purview-insider-risk-management-irm-alerts-in-xdr"]
 controls:
@@ -67,7 +70,7 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-11-30"
 roadmapModified: "2026-08-28T21:59:29"
 changes:
   - date: "2026-11-23"
@@ -76,19 +79,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 59 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 62 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected held statements: removed claims that alert access defines who can preview content and that preview widens the audience; narrowed Scope and rationales; added Purview service description licensing; removed two checklist items without control rows."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 71 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 57
-  unconfirmed: 3
-  contradicted: 2
-  attempts: 1
-  hash: "dc8646ea55275f120c797e7acf04f546"
+  claims: 71
+  confirmed: 70
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 2
+  hash: "54406d5802e1ea178e2f5a8f831994a7"
 ---
 
 ## What's changing
@@ -103,14 +110,14 @@ The roadmap record gives the status as Launched, with a preview date of April CY
 
 ## Why it matters
 
-This moves the first look at the underlying content from the case stage to the alert stage. An analyst or investigator can open the file or email behind an activity and settle a false positive quickly, which cuts triage time. It also means more people read real content earlier, for users who are pseudonymised by default in the rest of the product.
+This brings content review into the alert stage without creating a case. Investigators can preview supported content to help identify false positives. Reviewers can read supported content at the alert stage, for users who are pseudonymised by default in the rest of the product.
 
-Microsoft has not stated what happens on arrival, such as whether the capability is on for every tenant or needs enabling, so no source says existing behaviour changes. Decide now who in your tenant holds the alert-handling role groups, because that membership is the practical boundary for who can reach this content.
+Microsoft has not stated what happens on arrival, such as whether the capability is on for every tenant or needs enabling, so no source says existing behaviour changes. Review alert-handling role group membership and test which accounts can preview content.
 
 ## Risk assessment
 
 **Data exposure**
-- Content preview shows the content behind SharePoint, OneDrive for Business and Exchange activities inside the alert, before a case exists. Anyone who can open the alert's Activity explorer may therefore see file or email content for the users in the alert.
+- Content preview shows the content behind SharePoint, OneDrive for Business and Exchange activities inside the alert, before a case exists.
 - Preview is not available for endpoint, browser, removable media or deletion activities, so it does not widen what analysts can read for those events.
 
 **Security & identity**
@@ -122,17 +129,17 @@ Microsoft has not stated what happens on arrival, such as whether the capability
 
 **Change & support**
 - The Learn section is labelled preview while the roadmap says Launched, so behaviour and limits may still change.
-- Microsoft Learn documents no setting to turn Content preview off separately. The practical control is role group membership, and role group changes can take up to 30 minutes to apply.
+- Microsoft Learn documents no setting to turn Content preview off separately. Role group membership governs alert access; Content preview permissions are not specified. Role group changes can take up to 30 minutes to apply.
 
 ## Cost and licensing
 
-Learn's planning page says Microsoft offers Insider Risk Management as part of a wide selection of Microsoft 365 licensing subscriptions, and the getting-started page says administrators need to verify a supported subscription and assign the appropriate licences to users. Content preview is a part of the Activity explorer inside that solution.
+Learn's planning page says Microsoft offers Insider Risk Management as part of a wide selection of Microsoft 365 licensing subscriptions, and the getting-started page says administrators need to verify a supported subscription and assign the appropriate licences to users. Insider Risk Management is included in Microsoft 365 E5/A5/G5 and the other plans listed in Microsoft's Purview service description. Content preview is a part of the Activity explorer inside that solution.
 
 Learn also says some Insider Risk Management indicators are only available with the pay-as-you-go billing model. The Content preview section does not tie preview to a pay-as-you-go meter, and a licence or meter specific to content preview is not yet published. Indirect cost is analyst time and any change to role group membership.
 
 ## Scope
 
-**Who:** people in the Insider Risk Management role groups that handle alerts. Learn's Activity explorer text addresses investigators and analysts; which role groups can use Content preview itself is not yet documented.
+**Who:** Learn describes Content preview for investigators; its role-group permission mapping is not yet documented.
 
 **Where:** the Activity explorer tab of an alert in the Microsoft Purview portal, in both the Standard and Triage Agent dashboard views, for the supported SharePoint, OneDrive for Business and Exchange activities only.
 
@@ -144,7 +151,6 @@ Learn also says some Insider Risk Management indicators are only available with 
 
 ### Before rollout
 - Review who sits in the Insider Risk Management, Insider Risk Management Analysts and Insider Risk Management Investigators role groups, and remove anyone who does not triage alerts.
-- Decide whether alert reviewers should see content for every user in scope, and if not, check how administrative units limit restricted administrators.
 - Brief analysts and investigators on which activities support preview and which do not, so a missing preview is not read as a fault.
 
 ### At rollout
@@ -153,7 +159,6 @@ Learn also says some Insider Risk Management indicators are only available with 
 
 ### After rollout
 - Review role group membership on a regular schedule, using the roles groups page and, where scripted, the role group cmdlet.
-- Check the Insider Risk Management audit log for alert-related activity by reviewers, and confirm with your own test whether a preview appears there.
 
 ## Governance controls
 
@@ -167,7 +172,7 @@ Learn also says some Insider Risk Management indicators are only available with 
 </tbody>
 </table>
 
-Content preview has no documented control of its own, so role group membership is the control in use. Per Learn's permissions table, the Insider Risk Management Admins group does not have *Access & investigate alerts*, while the Insider Risk Management, Analysts and Investigators groups do. Whether those groups can all use Content preview is not yet documented.
+Content preview has no documented control of its own; role group membership governs alert access. Per Learn's permissions table, the Insider Risk Management Admins group does not have *Access & investigate alerts*, while the Insider Risk Management, Analysts and Investigators groups do. Whether those groups can all use Content preview is not yet documented.
 
 If you scope people with administrative units, restricted administrators are limited as Learn describes under administrative units. The Insider Risk Management audit log is turned on automatically and cannot be disabled; its Alerts category is documented, but Learn does not say whether a content preview is recorded.
 
@@ -179,19 +184,13 @@ If you scope people with administrative units, restricted administrators are lim
 - Will a licence or meter specific to Content preview be published once it leaves preview on Learn?
 
 <!-- rationale
-risk: Medium. Alert reviewers can read the content behind an alert before any case exists, and Microsoft Learn documents no separate switch for it; access follows the Insider Risk Management role groups.
+risk: Medium. Investigators can preview supported content within an alert before creating a case; Microsoft Learn documents no separate switch.
 cost: Low. The only cost the sources show is admin and analyst time, plus the Insider Risk Management licence the tenant already needs; no licence or meter specific to content preview is published.
-impact: Low. Only people who work Insider Risk Management alerts (analysts and investigators) see the preview; other users notice nothing.
+impact: Low. The documented preview is an investigator-facing capability inside Insider Risk Management alerts.
 -->
 
 <!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first sentence / behaviour: Before this change, the first look at underlying content happened at the case stage rather than the alert stage. | Found: Searched: Insider Risk Management content preview previously case first content review. Read activities and content-explorer; they establish alert preview and case content review, not that every earlier first look required a case. | Fix: Replace the first sentence with: 'This brings content review into the alert stage without creating a case.'
-- [unsupported, blocker] Data exposure; Why it matters; Change & support; Scope: Who; Governance controls; rationales: risk and impact / applicability: Anyone with alert Activity explorer access may preview content, so alert-handling role-group membership defines the preview audience and access boundary. | Found: Searched: Insider Risk Management Content preview enable permissions; Content preview autonomous actions permissions analysts. Read activities, permissions and content-explorer; alert access is documented, but no text says it is sufficient for preview access. | Fix: Remove 'Anyone who can open the alert's Activity explorer may therefore see file or email content for the users in the alert.' In Why it matters, replace 'An analyst or investigator can open the file or email behind an activity and settle a false positive quickly, which cuts triage time.' with 'Investigators can preview supported content to help identify false positives.' Replace the membership-boundary sentence with 'Review alert-handling role group membership and test which accounts can preview content.' Replace 'The practical control is role group membership' with 'Role group membership governs alert access; Content preview permissions are not specified.' Replace the first Governance controls sentence with 'Content preview has no documented control of its own; role group membership governs alert access.' Narrow Scope: Who to 'Learn describes Content preview for investigators; its role-group permission mapping is not yet documented.' Set the risk rationale to 'Medium. Investigators can preview supported content within an alert before creating a case; Microsoft Learn documents no separate switch.' Set the impact rationale to 'Low. The documented preview is an investigator-facing…
-- [unsupported, major] Why it matters: first paragraph / behaviour: Content preview means more people can read real content than before. | Found: Searched: Insider Risk Management content preview previously case first content review; Content preview enable permissions. Read activities, permissions and content-explorer; no passage establishes that the preview audience is larger than the previous content-review audience. | Fix: Replace 'It also means more people read real content earlier, for users who are pseudonymised by default in the rest of the product.' with 'Reviewers can read supported content at the alert stage, for users who are pseudonymised by default in the rest of the product.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: Content preview is included as an option inside the licensed Insider Risk Management solution. | Found: | Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management | ... | Insider Risk Management | Included | | Fix: Keep licensing.model as included. Add to licensing notes and Cost and licensing: 'Insider Risk Management is included in Microsoft 365 E5/A5/G5 and the other plans listed in Microsoft's Purview service description.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description in sources. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The instruction to check administrative-unit scoping has no corresponding controls-table row. | Found: check how administrative units limit restricted administrators. ... Controls: Who can access and investigate Insider Risk Management alerts; A separate switch for Content preview in Activity explorer | Fix: Remove the Before rollout bullet beginning 'Decide whether alert reviewers should see content for every user in scope'. Retain the documented administrative-unit explanations elsewhere.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The instruction to check the Insider Risk Management audit log has no corresponding controls-table row. | Found: Check the Insider Risk Management audit log for alert-related activity by reviewers ... Controls: Who can access and investigate Insider Risk Management alerts; A separate switch for Content preview in Activity explorer | Fix: Remove the After rollout bullet beginning 'Check the Insider Risk Management audit log'. Retain the documented audit-log facts and the open question about Content preview logging.
+- [unsupported, blocker] Scope: Where / availability: Content preview is available for the supported SharePoint, OneDrive for Business and Exchange activities only. | Found: Searched: "Content preview" "Insider Risk Management" supported activities only; opened insider-risk-management-activities. Learn says supported activities involve accessing or transmitting content, "including" the listed services; it does not state an exhaustive "only" restriction. | Fix: In Scope, replace "for the supported SharePoint, OneDrive for Business and Exchange activities only" with "for supported activities, including the SharePoint, OneDrive for Business and Exchange activities listed above". Learn's supported-activities list at https://learn.microsoft.com/purview/insider-risk-management-activities is introduced with "including", not an exclusive restriction.
 -->

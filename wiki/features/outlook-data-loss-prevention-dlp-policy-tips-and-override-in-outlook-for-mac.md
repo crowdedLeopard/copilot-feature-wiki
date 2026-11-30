@@ -88,15 +88,17 @@ changes:
     note: "Corrected the override control's Purview portal path to include the Custom template and wizard choices (the last step is now in the note), and added the Start with the basics step to the Cloud Policy path."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -195,8 +197,8 @@ cost: Low. Learn documents no meter or separate price for Mac policy tips; the c
 impact: Low. Only Mac Outlook users in the groups an admin targets see the tips, and only when they match a DLP rule; admins choose the pilot scope.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: The printed Purview portal route reaches Policy tips in the documented oversharing rule creation procedure. | Found: Select Full directory under Admin units. ... Select only the Exchange email location. ... On the Define policy settings page, select Create or customize advanced DLP rules. ... Select Create rule. ... Set the User notifications toggle to On. ... Select Policy tips | Fix: Extend controls[1].ui.path to 'Data loss prevention > Policies > + Create policy > Custom > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only) > Allow override from M365 services'. Keep the note that this is the oversharing procedure, not a Mac-specific route. Source: https://learn.microsoft.com/purview/dlp-osp-get-started. | Source: https://learn.microsoft.com/purview/dlp-osp-get-started
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Purview portal route reaches Policy tips in the documented oversharing rule creation procedure. | Found: Select Full directory under Admin units. ... Set the User notifications toggle to On. ... Select Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only). | Fix: Set controls[1].ui.path and the rendered route to 'Data loss prevention > Policies > + Create policy > Custom > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only) > Allow override from M365 services'. Keep the note identifying this as the oversharing procedure, not a Mac-specific route. Source: https://learn.microsoft.com/purview/dlp-osp-get-started. | Source: https://learn.microsoft.com/purview/dlp-osp-get-started
 -->

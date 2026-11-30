@@ -91,19 +91,23 @@ changes:
     note: "First briefing for the Desktop roadmap item; Microsoft also lists the feature as Mac (555886) and Web (555891), and the release notes cover Windows and Mac."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected the controls notes: licence assignment governs Microsoft 365 Copilot (Premium), not all Copilot access, since Basic users have Copilot in PowerPoint; removed an unsupported checklist step on labelling mail."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 58
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "2cbfdfa6bc88c4dcdf633c3687413e92"
+  contradicted: 0
+  attempts: 0
+  hash: "8112e44f21aaefaa291baaf010bd5936"
 ---
 
 ## What's changing
@@ -154,7 +158,7 @@ No meter or charge specific to this feature is published at the time of writing 
 
 ### Before rollout
 - Check which users hold a Microsoft Copilot licence in the Microsoft 365 admin center, since the overview lists email grounding through Work IQ under Microsoft 365 Copilot (Premium).
-- Identify the sensitivity labels whose emails should never feed slides, and confirm those labels are applied to mail.
+- Identify the sensitivity labels whose emails should never feed slides.
 - Create a Purview DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location with a Content contains > Sensitivity labels rule for those labels.
 
 ### At rollout
@@ -178,7 +182,7 @@ No meter or charge specific to this feature is published at the time of writing 
 </tbody>
 </table>
 
-Neither row is a switch for this capability. Licence assignment decides who has Copilot at all, and the DLP label rule decides which labelled emails and files Copilot may not process across Microsoft 365 Copilot, Copilot Chat, Cowork and Copilot in Word, Excel, and PowerPoint. Creating or editing a DLP policy for the Copilot location needs one of the roles the Purview DLP page lists, such as Microsoft Entra AI Admin or Purview Data Security AI Admin. The same page describes a preview DLP condition, Email is received from > External users, that excludes external email from grounding; the page says it applies to Microsoft 365 Copilot and Copilot Chat and does not name Copilot in PowerPoint.
+Neither row is a switch for this capability. Licence assignment governs entitlement to Microsoft 365 Copilot (Premium), not all Copilot access: Microsoft 365 Copilot (Basic) users can use Copilot in Word, Excel, PowerPoint and OneNote without the Copilot add-on licence. The DLP label rule decides which labelled emails and files Copilot may not process across Microsoft 365 Copilot, Copilot Chat, Cowork and Copilot in Word, Excel, and PowerPoint. Creating or editing a DLP policy for the Copilot location needs one of the roles the Purview DLP page lists, such as Microsoft Entra AI Admin or Purview Data Security AI Admin. The same page describes a preview DLP condition, Email is received from > External users, that excludes external email from grounding; the page says it applies to Microsoft 365 Copilot and Copilot Chat and does not name Copilot in PowerPoint.
 
 ## Open questions
 
@@ -193,11 +197,8 @@ cost: Medium. Microsoft lists grounding in emails through Work IQ under Microsof
 impact: Medium. Licensed users who build decks in PowerPoint on desktop notice it, and only when they reference an email in a prompt.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: prose / licensing: Licence assignment decides who has Copilot at all. | Found: You don't have the Microsoft 365 Copilot add-on license but can use Copilot in Word, Excel, PowerPoint, and OneNote. | Fix: Replace 'Licence assignment decides who has Copilot at all' with 'Licence assignment governs entitlement to Microsoft 365 Copilot (Premium), not all Copilot access: Microsoft 365 Copilot (Basic) users can use Copilot in Word, Excel, PowerPoint and OneNote without the Copilot add-on licence.' This distinction is documented at https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Purview path reaches the Copilot policy location used for sensitivity-label exclusions. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: The path stops at location selection. Extend controls[1].ui.path to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Content contains > Sensitivity labels', using the condition documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control the checklist asks administrators to check is represented in the controls table. | Found: Checklist: 'confirm those labels are applied to mail'. The table lists licence assignment, DLP processing exclusions and the absence of an email-reference switch, not sensitivity-label application to mail. | Fix: Remove 'and confirm those labels are applied to mail' from the Before rollout bullet. The remaining instruction to identify labels is supported by the existing DLP row; no additional control row is requested.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Purview path Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork reaches the DLP policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. 3. Select the Custom template, then Custom policy. 4. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Extend controls[1].ui.path and the matching table path to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. The cited page instructs adding that condition to exclude labelled items; the current path stops at the correct location before the condition. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

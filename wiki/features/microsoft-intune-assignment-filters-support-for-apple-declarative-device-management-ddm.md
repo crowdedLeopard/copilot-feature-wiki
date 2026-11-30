@@ -37,6 +37,12 @@ sources:
   - title: "What's new in Microsoft Intune"
     url: "https://learn.microsoft.com/intune/whats-new/"
     kind: "learn"
+  - title: "Collect Device Properties With Intune Properties Catalog"
+    url: "https://learn.microsoft.com/intune/device-configuration/collect-device-properties"
+    kind: "learn"
+  - title: "Assign device profiles in Microsoft Intune"
+    url: "https://learn.microsoft.com/intune/device-configuration/assign-device-profile"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 536575"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=536575"
     kind: "roadmap"
@@ -56,7 +62,7 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Assignments > Edit filter"
+      path: "Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Basics > Configuration settings > Scope tags > Assignments > Edit filter"
       docs: "https://learn.microsoft.com/intune/fundamentals/filters/overview"
     api:
       kind: "powershell"
@@ -94,19 +100,23 @@ changes:
     note: "New briefing: Learn already lists Settings catalog (DDM) as filter-capable while the roadmap item remains In development; adds filter and assignment controls with Graph calls."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 55 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected: removed the claim that a device must be in an assigned group before a filter can include it; expanded the new-policy wizard path; added the User Enrollment MDM fallback and two Intune sources."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 54
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "3cad6cab97cd39ff130df93150a7ef5a"
+  contradicted: 0
+  attempts: 0
+  hash: "fd87076bd270620e439a4f5c0e08f3d3"
 ---
 
 ## What's changing
@@ -150,7 +160,7 @@ The risk is a filter that matches the wrong devices. An exclude filter that is t
 ## Scope
 
 - **Devices:** iOS/iPadOS and macOS devices enrolled in Intune (the record lists iOS and Mac). Filters for managed devices need the device to be enrolled.
-- **Policies:** settings catalog policies that use DDM, which Learn lists as **Settings catalog (DDM)**. iOS/iPadOS 15+ devices enrolled with User Enrollment use DDM automatically for settings catalog settings.
+- **Policies:** settings catalog policies that use DDM, which Learn lists as **Settings catalog (DDM)**. iOS/iPadOS 15+ devices enrolled with User Enrollment use DDM automatically for settings catalog settings. If DDM does not work, these devices use Apple's standard MDM protocol.
 - **Roles:** the filters page asks you to sign in as an Intune administrator. Creating a settings catalog policy needs at least the **Policy and Profile Manager** built-in role.
 - **Clouds:** Worldwide, GCC, GCC High and DoD, per the roadmap record.
 - **Release:** general availability, target January CY2026, status In development.
@@ -177,14 +187,14 @@ The risk is a filter that matches the wrong devices. An exclude filter that is t
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which devices in an assigned group receive an Apple DDM settings catalog policy (include or exclude filter)</strong><br><small>Group</small><br><small class="controls__note">Target carries DeviceAndAppManagementAssignmentFilterId and DeviceAndAppManagementAssignmentFilterType. For an existing policy, open it and go to Properties &gt; Assignments &gt; Edit.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Manage devices › Configuration › Create › New policy › platform › Settings catalog › Create › Assignments › Edit filter <a href="https://learn.microsoft.com/intune/fundamentals/filters/overview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-MgBetaDeviceManagementConfigurationPolicyAssignment -DeviceManagementConfigurationPolicyId &lt;string&gt; -Target &lt;IMicrosoftGraphDeviceAndAppManagementAssignmentTarget&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devicemanagement/new-mgbetadevicemanagementconfigurationpolicyassignment?view=graph-powershell-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which devices in an assigned group receive an Apple DDM settings catalog policy (include or exclude filter)</strong><br><small>Group</small><br><small class="controls__note">Target carries DeviceAndAppManagementAssignmentFilterId and DeviceAndAppManagementAssignmentFilterType. For an existing policy, open it and go to Properties &gt; Assignments &gt; Edit.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Manage devices › Configuration › Create › New policy › platform › Settings catalog › Create › Basics › Configuration settings › Scope tags › Assignments › Edit filter <a href="https://learn.microsoft.com/intune/fundamentals/filters/overview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-MgBetaDeviceManagementConfigurationPolicyAssignment -DeviceManagementConfigurationPolicyId &lt;string&gt; -Target &lt;IMicrosoftGraphDeviceAndAppManagementAssignmentTarget&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devicemanagement/new-mgbetadevicemanagementconfigurationpolicyassignment?view=graph-powershell-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which iOS/iPadOS or macOS devices a filter matches (platform and rule)</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets platform (iOS or macOS) and rule. Up to 200 filters per tenant, 3,072 characters each.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Assignment filters › Create › Managed devices › Basics › Rules <a href="https://learn.microsoft.com/intune/fundamentals/filters/overview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/assignmentFilters</code> <a href="https://learn.microsoft.com/graph/api/intune-policyset-deviceandappmanagementassignmentfilter-create?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which policies and groups use a filter, and in which mode</strong><br><small>Tenant</small><br><small class="controls__note">The filter's payloads property lists its associated assignments.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Assignment filters › filter › Associated Assignments <a href="https://learn.microsoft.com/intune/fundamentals/filters/overview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>GET /beta/deviceManagement/assignmentFilters/{deviceAndAppManagementAssignmentFilterId}</code> <a href="https://learn.microsoft.com/graph/api/intune-policyset-deviceandappmanagementassignmentfilter-get?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 - Assignment filters are reusable: changing a filter's rule changes targeting for every policy and app that uses it. The **Associated Assignments** tab shows which ones.
-- A filter narrows an assignment to a group; it does not replace the group. A device must be in an assigned group before a filter can include it.
+- A filter narrows an assignment to a group; it does not replace the group.
 - The filters page asks for an Intune administrator; settings catalog policies need at least the **Policy and Profile Manager** role. Filters can carry scope tags for distributed IT groups.
 - The Graph calls are on the `/beta/` endpoint, which Microsoft says is subject to more frequent change, and need an active Intune licence for the tenant.
 
@@ -199,16 +209,4 @@ The risk is a filter that matches the wrong devices. An exclude filter that is t
 risk: Low. A filter only narrows which devices in an assigned group get a DDM policy, and nothing is filtered until an administrator adds one; the exposure is a mistaken exclude filter leaving devices without a policy.
 cost: Low. Intune requires a licence for every user or device it manages, and the filters documentation names no further plan; the cost is administrator time to design and test filters.
 impact: Low. Only Intune administrators who assign Apple DDM policies notice the option; users see a change only if a filter alters which policies reach their device.
--->
-
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls / applicability: A device must be in an assigned group before a filter can include it. | Found: If a user has multiple devices on the same platform, then you can use assignment filters on the group assignment. ... When you assign a policy for that user, you can use assignment filters to target only the organization-owned device. | Fix: Remove 'A device must be in an assigned group before a filter can include it.' Retain 'A filter narrows an assignment to a group; it does not replace the group.' | Source: https://learn.microsoft.com/intune/device-configuration/assign-device-profile
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / date: Microsoft announced general availability of operatingSystemVersion filters in August 2026. | Found: Week of August 25, 2026 (Service release 2608) ... The operatingSystemVersion property in assignment filters is now generally available for managed devices and managed apps. | Fix: Retain the August 2026 announcement, but add: 'The filter properties reference still labels operatingSystemVersion as public preview: https://learn.microsoft.com/intune/fundamentals/filters/ref-device-properties.' Add that reference to sources. | Source: https://learn.microsoft.com/intune/whats-new/
-- [supported, minor] Risk assessment: Data exposure / behaviour: Filters use device properties that Intune already collects on Apple devices. | Found: On Android and Apple devices, device properties are collected automatically. | Fix: Add https://learn.microsoft.com/intune/device-configuration/collect-device-properties to sources to support the existing-device-properties premise. | Source: https://learn.microsoft.com/intune/device-configuration/collect-device-properties
-- [supported, minor] Scope: Policies / behaviour: Configuring settings catalog settings on iOS/iPadOS 15+ User Enrollment devices automatically uses DDM. | Found: When you configure settings on iOS/iPadOS 15+ devices enrolled using User Enrollment, you're automatically using DDM. If DDM doesn't work, these devices use Apple's standard MDM protocol. | Fix: Append to the User Enrollment sentence: 'If DDM does not work, these devices use Apple's standard MDM protocol.' | Source: https://learn.microsoft.com/intune/device-configuration/settings-catalog/
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The new settings catalog policy route reaches Edit filter through Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Assignments. | Found: Select Devices > Manage devices > Configuration > Create > New policy. ... Profile type: Select Settings catalog. ... Select Create. ... In Assignments, select the users or groups that receive your profile. | Fix: Expand controls[0].ui.path to 'Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Basics > Configuration settings > Scope tags > Assignments > Edit filter'. The cited filters overview supplies Edit filter; the already-cited settings catalog page supplies the wizard route. | Source: https://learn.microsoft.com/intune/device-configuration/settings-catalog/
-- [supported, minor] controls[0].note; Governance controls table / admin-path: An existing configuration policy's assignment editor is at Properties > Assignments > Edit after opening the policy. | Found: Select Devices > Manage devices > Configuration. All the profiles are listed. ... Select the profile you want to assign > Properties > Assignments > Edit | Fix: Add https://learn.microsoft.com/intune/device-configuration/assign-device-profile to sources for the existing configuration policy route; retain the note's Properties > Assignments > Edit. | Source: https://learn.microsoft.com/intune/device-configuration/assign-device-profile
 -->

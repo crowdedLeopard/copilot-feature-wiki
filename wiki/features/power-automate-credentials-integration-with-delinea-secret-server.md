@@ -116,15 +116,17 @@ changes:
     note: "Corrected after verification: cost rating changed to variable to reflect the documented pay-as-you-go flow-run meters; unattended licensing wording, credential-sharing path and note adjusted."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-11-23"
+  status: "verified-with-gaps"
+  date: "2026-11-30"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -229,4 +231,10 @@ For CyberArk, the application and its certificate are configured per machine or 
 risk: Medium. The feature would let unattended desktop flows retrieve machine credentials from an external vault, and Microsoft Learn documents no setup path, admin switch or permission model for it at the time of writing (November 2026).
 cost: Variable. In pay-as-you-go environments, the preview Power Automate flow-run meters charge $0.60 per attended desktop run unless the user has attended RPA entitlement, and $3.00 per unattended run. No separate Delinea-provider meter or provider-specific licensing is published.
 impact: Low. Admins, security teams and makers who run desktop flows would notice; end users would not, and the roadmap item describes an additional credential provider, not a change to existing flows.
+-->
+
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Data exposure / behaviour: The Azure Key Vault guide documents Get credential use in a desktop flow with a sensitive produced variable. | Found: Define the name of the variable you create. This variable is marked as "sensitive" and can't be changed. This means the value of this variable isn't stored in the logs. | Fix: Add after the existing-credentials discussion: "The Azure Key Vault guide also retains a limitation saying 'Currently, this feature is available only for desktop flow connections', despite documenting Get credential use in desktop flows." The conflicting passages are at https://learn.microsoft.com/power-automate/desktop-flows/create-azurekeyvault-credential; Secure your data also documents use in desktop flows. | Source: https://learn.microsoft.com/power-automate/desktop-flows/create-azurekeyvault-credential
 -->

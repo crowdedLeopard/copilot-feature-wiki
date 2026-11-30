@@ -87,18 +87,20 @@ changes:
     note: "Corrected the first sentence of Why it matters to name the documented deletion routes (manual deletion in Glint and Microsoft Entra delete signals) instead of HR-system deletions."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-23"
+  status: "held"
+  date: "2026-11-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "f89d55b1839b478f496bf3349162f2fa"
 ---
 
@@ -188,4 +190,10 @@ Microsoft Learn documents no API for these settings at the time of writing (Nove
 risk: Medium. The default retains data, but setting it to Off erases survey responses and identifiers after a 30-day soft-delete, and Learn says permanently deleted data can't be restored.
 cost: Low. The only cost the pages show is admin time to review the setting; the Viva Glint licensing page names no separate charge for this control.
 impact: Low. Viva Glint admins configure it; survey takers and report readers notice only if the setting is Off and a deleted user's data disappears from reports.
+-->
+
+<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Scope: parenthetical manual-deletion path / admin-path: Scope gives People > Actions > Delete User as the manual-deletion route. | Found: From the admin dashboard, select the **Configuration** symbol, then in **Employees** choose **People**. ... On the user's profile, select **Delete User** from the **Actions** dropdown menu. | Fix: Remove '(People > Actions > Delete User)' from Scope. The complete checked route already appears in controls[1]: Viva Glint admin dashboard > Configuration > Employees > People > user > Actions > Delete User. | Source: https://learn.microsoft.com/viva/glint/setup/raw-data-request-response
 -->

@@ -2,8 +2,8 @@
   "slug": "microsoft-viva-viva-glint-enhanced-multiple-choice-questions-with-up-to-500-options",
   "roadmapId": 569606,
   "title": "Viva Glint: multiple-choice questions with up to 500 options",
-  "status": "verified",
-  "date": "2026-11-23",
+  "status": "verified-with-gaps",
+  "date": "2026-11-30",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 41,
-    "confirmed": 41,
+    "claims": 43,
+    "confirmed": 42,
     "unconfirmed": 0,
-    "contradicted": 0,
+    "contradicted": 1,
     "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "The briefing distinguishes the roadmap's planned search behaviour from the CSV capability already described in Learn. Its licensing, roles, reporting safeguards and live-survey restrictions are supported, and targeted searches found no separate feature switch or feature-specific charge.",
+  "summary": "The briefing passes: Microsoft Learn supports CSV upload and the 500-option limit, and the roadmap facts match the supplied record. No separate feature switch or charge was found; the checklist names the CSV upload field without representing that editable field in the controls table.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; title",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap plans multiple-choice questions with up to 500 options for Viva Glint administrators.",
+      "claim": "The roadmap plans Viva Glint multiple-choice questions with up to 500 options.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Viva Glint administrators will be able to create multiple-choice questions with up to 500 options",
@@ -39,10 +39,10 @@
       "n": 2,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap plans uploading response options using a CSV file.",
+      "claim": "The roadmap plans upload of response options using a CSV file.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "upload options using a CSV file.",
+      "quote": "and upload options using a CSV file.",
       "severity": null,
       "fix": null
     },
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "What's changing; Why it matters; Governance guidance",
       "type": "record",
-      "claim": "The roadmap describes survey-taker search and filtering for questions containing more than 50 options.",
+      "claim": "The roadmap says survey takers can search available responses for questions containing more than 50 options.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "For questions containing more than 50 options, survey takers can search and filter the available responses",
@@ -59,6 +59,17 @@
     },
     {
       "n": 4,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap says survey takers can filter available responses for questions containing more than 50 options.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "For questions containing more than 50 options, survey takers can search and filter the available responses",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap says reporting will support the expanded option set.",
@@ -69,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: status; What's changing; Governance guidance; Open questions",
       "type": "record",
-      "claim": "The roadmap record still lists the feature as In development.",
+      "claim": "The supplied roadmap record remains In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -80,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap target is September CY2026, a month already past on the November 2026 run date.",
+      "claim": "The roadmap target is September CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"September CY2026\"",
@@ -91,7 +102,18 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "The September CY2026 target month has passed by November 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2026\" (before the supplied run date, 2026-11-30).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -102,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) only.",
@@ -113,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -124,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 12,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap publishes no preview date.",
@@ -135,21 +157,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Why it matters",
+      "n": 13,
+      "where": "What's changing; rationale: risk",
       "type": "behaviour",
-      "claim": "Learn documents CSV upload to add multiple-choice response options in bulk rather than individually.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/questions-setup",
-      "quote": "Survey admins can upload a CSV file to add multiple choice response options in bulk, rather than entering each option individually.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Learn documents support for up to 500 options per question.",
+      "claim": "Learn documents support for up to 500 options per multiple-choice question.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/questions-setup",
       "quote": "Supports up to 500 options per question.",
@@ -157,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; controls[0].note; rationale: risk; rationale: impact",
+      "n": 14,
+      "where": "What's changing; controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "CSV upload for option fields is documented as an editable Multiple Choice question field.",
+      "claim": "CSV upload for option fields is an editable multiple-choice question field.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/questions-setup",
       "quote": "| CSV upload for option fields | Survey admins can upload a CSV file to add multiple choice response options in bulk, rather than entering each option individually. Supports up to 500 options per question. | Multiple Choice | Editable |",
@@ -168,7 +179,40 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Survey admins can add multiple-choice response options in bulk rather than entering each option individually.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/questions-setup",
+      "quote": "Survey admins can upload a CSV file to add multiple choice response options in bulk, rather than entering each option individually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Survey admins choose whether to use CSV upload while editing questions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/questions-setup",
+      "quote": "In the Edit Question pane, change information in editable fields. [...] CSV upload for option fields [...] Multiple Choice | Editable",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The documented CSV capability is user-opt-in because survey authors choose to use its editable field and no separate admin switch was found.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/questions-setup",
+      "quote": "Survey admins can upload a CSV file to add multiple choice response options in bulk [...] Multiple Choice | Editable. Searched: Viva Glint multiple choice 500 options CSV upload enable disable switch search filter rollout; no separate switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "What's changing; Scope",
       "type": "applicability",
       "claim": "The Questions setup documentation applies only to Engagement survey programs.",
@@ -179,150 +223,40 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The Questions setup page directs 360 feedback programs to separate documentation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/questions-setup",
-      "quote": "If you are creating a 360 feedback program, please refer to the 360-specific documentation",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "absence",
-      "claim": "Learn does not yet describe survey-taker search and filtering for long response lists.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint multiple choice 500 options search filter rollout 360. Read Questions setup, Multiple Choice Question Report and 360 Survey Questions setup; none documents survey-taker search of long option lists.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "Rollout mechanics for response search are not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint multiple choice 500 options search filter rollout 360. Read Questions setup and the roadmap record; neither states how response search rolls out.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "The documented CSV capability is user-opt-in: survey authors choose to use the editable upload field.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/questions-setup",
-      "quote": "Survey admins can upload a CSV file to add multiple choice response options in bulk, rather than entering each option individually.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The capability is included within Viva Glint's product entitlement, which requires a Viva Suite or Viva Glint subscription plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
-      "quote": "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint.",
+      "quote": "If you are creating a 360 feedback program, please refer to the 360-specific documentation here.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Individual user licence assignment is not required for using Viva Glint.",
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "absence",
+      "claim": "Learn does not yet describe respondent search and filter behaviour for long option lists.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
-      "quote": "Individual user license assignment isn't required for using Viva Glint.",
+      "source": null,
+      "quote": "Searched: Viva Glint multiple choice 500 options CSV upload enable disable switch search filter rollout; Viva Glint 500 options CSV upload pricing meter license 360 surveys search filter. Read Questions setup, Multiple Choice Question Report and 360 Questions setup; no respondent search description.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Individual user licence assignment is required for the Pulse-Glint integration.",
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "Rollout mechanics for respondent search are not stated.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
-      "quote": "Individual user license assignment is required if you're planning on using the Pulse-Glint integration to take actions with Viva Pulse after Viva Glint engagement surveys.",
+      "source": null,
+      "quote": "Searched: Viva Glint multiple choice 500 options CSV upload enable disable switch search filter rollout. Read Questions setup and roadmap record; neither gives rollout mechanics for response search.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "summary; front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "A licence specific to the 500-option capability is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint 500 multiple choice options CSV pricing licensing charge meter. Read Viva Glint licensing and Questions setup; the former states the product subscription requirement and neither names a feature-specific licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "A price or charge specific to the 500-option capability is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint 500 multiple choice options CSV pricing licensing charge meter. Read Questions setup and Viva Glint licensing; neither publishes a price or charge for the 500-option capability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The Questions setup page gives no price or meter for CSV upload.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint 500 multiple choice options CSV pricing licensing charge meter. Read the full Questions setup page, including Editable question fields; it describes CSV upload but gives no price or billing meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls",
-      "type": "role",
-      "claim": "Viva Glint Service Administrators set up programs, surveys, distribution lists and reporting features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/start/role-definitions",
-      "quote": "Sets up programs and surveys, distribution lists, and reporting features",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Scope",
-      "type": "role",
-      "claim": "The Questions setup page is written for a Viva Glint Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/questions-setup",
-      "quote": "As a Microsoft Viva Glint Administrator, use the Questions section to manage survey items",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "The Microsoft 365 Global Administrator or Viva Glint Tenant Administrator assigns the Viva Glint Service Administrator role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/start/role-definitions",
-      "quote": "Assigned by the M365 Global Administrator or the Viva Glint Tenant Administrator to have responsibility for admin tasks in the Viva Glint platform",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The Multiple Choice Question Report lists response options vertically.",
@@ -333,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 23,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The report shows response percentages broken down by the attribute selected for the section.",
+      "claim": "The report shows percentages broken down by the attribute selected for the section.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/multi-choice-report",
       "quote": "Horizontally, each response shows a percentage broken down by the attribute selected for the section.",
@@ -344,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 24,
       "where": "Risk assessment: Data exposure",
       "type": "default",
       "claim": "The default minimum response threshold for multiple-choice items is five.",
@@ -355,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 25,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Responses below a team's minimum response threshold are aggregated and rolled up to the next level rather than reported for that team.",
+      "claim": "Responses for a team below its minimum response threshold are aggregated and rolled up to the next level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/privacy-protection-reporting",
       "quote": "If the minimum response threshold isn't met for a user's team, their responses aren't reported. Instead, responses are aggregated with and rolled up to the next level.",
@@ -366,43 +300,142 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Change & support",
+      "n": 26,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new identity, permission, sign-in or data source.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Viva Glint administrators will be able to create multiple-choice questions with up to 500 options and upload options using a CSV file. For questions containing more than 50 options, survey takers can search and filter the available responses",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity; Scope; controls[0].note",
+      "type": "role",
+      "claim": "Viva Glint Service Administrators set up programs and surveys, distribution lists and reporting features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/start/role-definitions",
+      "quote": "Viva Glint Service Administrator [...] Sets up programs and surveys, distribution lists, and reporting features",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes no automated action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Viva Glint administrators will be able to create multiple-choice questions with up to 500 options and upload options using a CSV file. [...] Reporting will support the expanded option set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Overwriting an existing option with a different label causes reporting trend issues.",
+      "claim": "Relabelling an existing response option causes trend issues in reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/questions-setup",
       "quote": "Overwriting an existing option with a different/new label causes trend issues in reports and confusion in raw data exports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Relabelling an existing response option causes confusion in raw data exports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/questions-setup",
+      "quote": "Overwriting an existing option with a different/new label causes trend issues in reports and confusion in raw data exports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Change & support",
+      "type": "admin-path",
+      "claim": "Learn tells admins to use '+ Add new choice' to add a response option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/questions-setup",
+      "quote": "To add a new response option to Multiple Choice/Multi-Select questions, always use the \"+ Add new choice\" feature. Switch the \"Show\" toggle to \"Hide\" to retire an option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Multiple-choice option fields are disabled until the survey is no longer live.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/change-live-survey",
+      "quote": "You can edit language text, instruction text, and comment placeholder text only. Other fields are disabled and can't be edited until the survey is no longer live.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Relabelling an existing option causes confusion in raw data exports.",
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature is included within the Viva Glint product requirement for a Viva Suite or Viva Glint subscription plan.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/questions-setup",
-      "quote": "Overwriting an existing option with a different/new label causes trend issues in reports and confusion in raw data exports.",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Microsoft instructs administrators to use '+ Add new choice' to add a multiple-choice response option.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Individual user licence assignment is not required for Viva Glint itself.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/questions-setup",
-      "quote": "To add a new response option to Multiple Choice/Multi-Select questions, always use the \"+ Add new choice\" feature.",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "Individual user license assignment isn't required for using Viva Glint. [...] Individual user license assignment is required if you're planning on using the Pulse-Glint integration to take actions with Viva Pulse after Viva Glint engagement surveys.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
+      "where": "summary; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No feature-specific licence, charge, price or meter is published for the 500-option CSV capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint 500 options CSV upload pricing meter license 360 surveys search filter; site:learn.microsoft.com/viva/glint licensing Viva Suite subscription individual user license assignment. Read Questions setup and Viva Glint licensing; no feature-specific licence, price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].ui and api; summary; Governance controls",
+      "type": "absence",
+      "claim": "No tenant or survey-level UI or automation switch is documented for the 500-option limit, CSV upload or long-list search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint multiple choice 500 options CSV upload enable disable switch search filter rollout; Viva Glint multiple choice question options API Microsoft Graph PowerShell settings CSV. Read Questions setup, roles and Advanced Configuration search excerpts; no separate switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance guidance: Before rollout; controls",
+      "type": "consistency",
+      "claim": "Every control the governance checklist tells the reader to check is represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check whether the CSV upload field appears on a multiple-choice question in the Viva Glint app [...] Controls: Tenant or survey-level switch for long option lists, CSV option upload and search; ui: null; api: null.",
+      "severity": "minor",
+      "fix": "The Before rollout step 'Check whether the CSV upload field appears on a multiple-choice question in the Viva Glint app' has no row for that editable question field; the existing row describes a separate enablement switch, not CSV authoring."
+    },
+    {
+      "n": 38,
       "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Microsoft instructs administrators to switch the Show toggle to Hide to retire an option.",
+      "type": "admin-path",
+      "claim": "Learn tells admins to switch 'Show' to 'Hide' to retire a response option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/questions-setup",
       "quote": "Switch the \"Show\" toggle to \"Hide\" to retire an option.",
@@ -410,77 +443,66 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Multiple-choice options should not be adjusted during a live survey and their editing fields are disabled until it is no longer live.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/change-live-survey",
-      "quote": "don't adjust any rating scale or multiple-choice options. ... You can edit language text, instruction text, and comment placeholder text only. Other fields are disabled and can't be edited until the survey is no longer live.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Survey authors update translations for questions used in multiple languages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/questions-setup",
-      "quote": "If your survey uses multiple languages, select each language from the Language dropdown menu to update translations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Security & identity; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes a question-type enhancement without naming a new identity, permission, sign-in or data source.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Viva Glint administrators will be able to create multiple-choice questions with up to 500 options and upload options using a CSV file.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 39,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap item describes no automated action.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Individual user licence assignment is required for the Pulse-Glint integration.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "For questions containing more than 50 options, survey takers can search and filter the available responses, making longer lists faster and easier to navigate. Reporting will support the expanded option set.",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "Individual user license assignment is required if you're planning on using the Pulse-Glint integration to take actions with Viva Pulse after Viva Glint engagement surveys.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "controls[0]: ui and api; summary; Governance controls",
-      "type": "absence",
-      "claim": "No tenant or survey-level UI switch or automation for enabling or disabling the long-list limit, CSV upload or response search is documented.",
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Microsoft 365 Global Administrators or Viva Glint Tenant Administrators assign Viva Glint Service Administrators.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint 500 options CSV enable disable tenant survey switch PowerShell Graph API; site:learn.microsoft.com/graph Viva Glint survey question options CSV settings API. Read Questions setup and Advanced Configuration search excerpts; no separate switch or operation found.",
+      "source": "https://learn.microsoft.com/viva/glint/start/role-definitions",
+      "quote": "Viva Glint Service Administrator [...] Assigned by the M365 Global Administrator or the Viva Glint Tenant Administrator to have responsibility for admin tasks in the Viva Glint platform",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
+      "where": "Scope",
+      "type": "role",
+      "claim": "The Questions setup page is addressed to a Viva Glint Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/questions-setup",
+      "quote": "As a Microsoft Viva Glint Administrator, use the Questions section to manage survey items",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "Scope; Open questions",
       "type": "absence",
-      "claim": "Learn does not state that the 500-option limit applies outside the Engagement programs covered by Questions setup, such as 360.",
+      "claim": "Learn does not state that the 500-option limit applies outside Engagement survey programs, including 360.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Glint multiple choice 500 options search filter rollout 360. Read Questions setup and Microsoft Viva Glint 360 Survey Questions setup; the former limits its documentation to Engagement and the latter does not state a 500-option limit.",
+      "quote": "Searched: Viva Glint 500 options CSV upload pricing meter license 360 surveys search filter. Read Questions setup and 360 Survey Questions setup; the former applies only to Engagement, and the latter describes rating and open-ended questions without a 500-option limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Question editing in multilingual surveys includes updating translations for each language.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/questions-setup",
+      "quote": "If your survey uses multiple languages, select each language from the Language dropdown menu to update translations.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-23T20:02:43.084Z",
+    "at": "2026-11-30T10:32:06.899Z",
     "summary": {
       "links": 8,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
@@ -495,38 +517,38 @@
       },
       {
         "url": "https://learn.microsoft.com/viva/glint/setup/questions-setup",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/glint/start/role-definitions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/glint/reports/multi-choice-report",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/glint/setup/360-add-edit-cycle-questions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/glint/setup/privacy-protection-reporting",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/glint/setup/change-live-survey",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [],
@@ -537,6 +559,12 @@
       "date": "2026-11-23",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-23",
+      "status": "verified",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

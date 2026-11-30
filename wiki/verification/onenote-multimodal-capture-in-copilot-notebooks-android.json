@@ -3,7 +3,7 @@
   "roadmapId": 567895,
   "title": "OneNote for Android: multimodal capture in Copilot Notebooks",
   "status": "verified-with-gaps",
-  "date": "2026-11-23",
+  "date": "2026-11-30",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,19 +14,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 74,
-    "confirmed": 73,
+    "claims": 73,
+    "confirmed": 72,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: the roadmap, Capture licence requirements and documented control routes support its actionable claims. Two minor corrections remain: acknowledge the conflicting Microsoft storage descriptions, and narrow the checklist's policy test to the control actually shown in its table.",
+  "summary": "The briefing passes: the Android availability, licence requirements and general Cloud Policy path and beta API are supported. Microsoft documentation disagrees about notebook storage, which the briefing should acknowledge, and its policy-testing checklist includes a mobile Capture control absent from the table.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope",
+      "where": "title; summary; What's changing",
       "type": "availability",
       "claim": "Multimodal capture is now available in OneNote Copilot Notebooks for Android.",
       "status": "supported",
@@ -37,20 +37,9 @@
     },
     {
       "n": 2,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap products are OneNote and Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"OneNote\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "Multimodal capture lets users transcribe audio.",
+      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Capture lets users transcribe audio.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Multimodal capture enables users to transcribe audio, take images, and type notes in a single session.",
@@ -58,10 +47,21 @@
       "fix": null
     },
     {
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Capture lets users take photographs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Use the multimodal capture feature to record audio, take pictures, and type notes.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 4,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "Multimodal capture lets users take images.",
+      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Capture lets users type notes.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Multimodal capture enables users to transcribe audio, take images, and type notes in a single session.",
@@ -70,9 +70,9 @@
     },
     {
       "n": 5,
-      "where": "summary; What's changing; Risk assessment",
-      "type": "record",
-      "claim": "Multimodal capture lets users type notes.",
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "Audio transcription, images and typed notes can be combined in a single Capture session.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Multimodal capture enables users to transcribe audio, take images, and type notes in a single session.",
@@ -81,20 +81,20 @@
     },
     {
       "n": 6,
-      "where": "summary; What's changing; Risk assessment",
-      "type": "record",
-      "claim": "Audio, images and typed notes can be combined in one capture session.",
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Copilot creates a structured Copilot Page from the Capture session.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Multimodal capture enables users to transcribe audio, take images, and type notes in a single session.",
+      "quote": "Copilot then creates a structured Copilot Page with insights and user-captured content, saved to a user-selected Copilot Notebook.",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "What's changing; Why it matters; Risk assessment",
-      "type": "record",
-      "claim": "Copilot creates a structured Copilot Page from the captured inputs.",
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The generated Copilot Page contains insights.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Copilot then creates a structured Copilot Page with insights and user-captured content, saved to a user-selected Copilot Notebook.",
@@ -103,20 +103,9 @@
     },
     {
       "n": 8,
-      "where": "What's changing; Risk assessment",
-      "type": "record",
-      "claim": "The generated Copilot Page includes insights.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Copilot then creates a structured Copilot Page with insights and user-captured content, saved to a user-selected Copilot Notebook.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing; Why it matters; Risk assessment",
+      "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "The generated page contains the transcript, photos and notes captured by the user.",
+      "claim": "The generated page contains the user's transcript, photographs and notes.",
       "status": "supported",
       "source": "https://support.microsoft.com/Microsoft-365-Copilot/capture-conversations-copilot-notebooks",
       "quote": "Copilot creates a structured Copilot Page with your transcript, photos, notes, and key insights, and saves it in your selected notebook for you to access from any Copilot Notebooks endpoint.",
@@ -124,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
-      "type": "record",
-      "claim": "The generated Copilot Page is saved to the Copilot Notebook the user selects.",
+      "n": 9,
+      "where": "summary; What's changing; Why it matters; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Copilot saves the generated page to the notebook the user selects.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Copilot then creates a structured Copilot Page with insights and user-captured content, saved to a user-selected Copilot Notebook.",
@@ -135,10 +124,21 @@
       "fix": null
     },
     {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes Capture as designed for offline work moments.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Designed for capturing offline work moments—including in-person conversations, whiteboard sessions, and personal notes.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 11,
       "where": "What's changing; Why it matters; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes capture of offline work moments including in-person conversations, whiteboard sessions and personal notes.",
+      "claim": "The roadmap includes in-person conversations among Capture's intended scenarios.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Designed for capturing offline work moments—including in-person conversations, whiteboard sessions, and personal notes.",
@@ -147,6 +147,28 @@
     },
     {
       "n": 12,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap includes whiteboard sessions among Capture's intended scenarios.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Designed for capturing offline work moments—including in-person conversations, whiteboard sessions, and personal notes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap includes personal notes among Capture's intended scenarios.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Designed for capturing offline work moments—including in-person conversations, whiteboard sessions, and personal notes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "What's changing; Risk assessment: Change & support; Scope",
       "type": "record",
       "claim": "The roadmap says this capability is already generally available on OneNote for iPhone and iPad.",
@@ -157,95 +179,7 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: status; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap status is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: targetDate; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap target is September CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"September CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap preview date is August CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"August CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform list is Android.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: releasePhase; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "The record lists General Availability and Preview as release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "The record does not assign its two release phases to particular users.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"], \"platforms\": [\"Android\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-09-28T22:58:08.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-09-28T22:58:08\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
       "where": "What's changing; Scope",
       "type": "date",
       "claim": "The Capture support article was last updated in November 2026.",
@@ -256,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 16,
       "where": "What's changing; Scope",
       "type": "availability",
-      "claim": "The support article instead describes phased Capture availability beginning on iPhone and iPad.",
+      "claim": "The Capture support article describes phased availability beginning on iPhone and iPad, unlike the roadmap and Android release notes.",
       "status": "supported",
       "source": "https://support.microsoft.com/Microsoft-365-Copilot/capture-conversations-copilot-notebooks",
       "quote": "The Capture feature is rolling out in phases and will first be available in OneNote for iPhone and iPad. If you don't see Capture, it may not be available to you yet.",
@@ -267,32 +201,32 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 17,
       "where": "What's changing",
       "type": "absence",
-      "claim": "The November Capture support article gives no Android instructions.",
+      "claim": "The November 2026 Capture support article gives no Android instructions.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OneNote Android multimodal Capture Copilot Notebooks default administrator enable policy Graph PowerShell. Opened Capture support article in full: instructions cover iPhone/iPad and Windows, not Android; read Android release-note excerpt.",
+      "quote": "Searched: OneNote Android Capture Copilot Notebooks default automatically admin policy transcription pricing meter credit rate; opened Capture support article in full: instructions are for iPhone/iPad and Windows, not Android.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
+      "n": 18,
       "where": "What's changing; Scope",
       "type": "date",
-      "claim": "The Android release-note entry is under 27 October 2026, after the September roadmap target.",
+      "claim": "The Android Capture release-note entry appears under 27 October 2026, later than the September roadmap target.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "October 27, 2026\nUpdates released between October 13, 2026, and October 27, 2026.\nOneNote\nMultimodal capture in Copilot Notebooks (Android)",
+      "quote": "## October 27, 2026\nUpdates released between October 13, 2026, and October 27, 2026.\n### OneNote\n1. **Multimodal capture in Copilot Notebooks (Android)** [Android]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 19,
       "where": "What's changing",
       "type": "date",
-      "claim": "That release-note section covers updates released between 13 and 27 October 2026.",
+      "claim": "The release notes describe updates released between 13 and 27 October 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Updates released between October 13, 2026, and October 27, 2026.",
@@ -300,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 20,
       "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The release notes tell users to open OneNote on Android and select a Copilot Notebook.",
+      "type": "admin-path",
+      "claim": "The Android release notes direct users to open OneNote on Android and select a Copilot Notebook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Open OneNote on your Android device and select a Copilot Notebook.",
@@ -311,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 21,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The release notes tell users to use multimodal capture to record audio, take pictures and type notes.",
+      "claim": "The Android instructions tell users to use multimodal capture to record audio, take pictures and type notes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Use the multimodal capture feature to record audio, take pictures, and type notes.",
@@ -322,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 22,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The release notes tell users to review the structured Copilot Page created from their inputs.",
+      "claim": "The Android instructions tell users to review the structured Copilot Page created from their inputs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Review the structured Copilot Page created from your inputs.",
@@ -333,43 +267,120 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing; Governance controls",
-      "type": "absence",
-      "claim": "The Copilot Pages and Notebooks administration documentation does not describe OneNote capture.",
+      "n": 23,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: OneNote Android multimodal Capture Copilot Notebooks default administrator enable policy Graph PowerShell; Capture Copilot Notebooks Graph policy. Opened cpcn-admin-configuration, cpcn-requirements and cpcn-compliance-summary: no OneNote Capture mechanism or enforcement.",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is September CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is August CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"August CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Android as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: releasePhase; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists both General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not assign the two release phases to particular user groups.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "front matter: defaultState; summary; Why it matters; Open questions",
-      "type": "default",
-      "claim": "Microsoft has not stated the default state of Android Capture on arrival.",
+      "where": "Scope",
+      "type": "record",
+      "claim": "The roadmap lists no cloud other than Worldwide (Standard Multi-Tenant).",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: OneNote Android multimodal Capture Copilot Notebooks default administrator enable policy Graph PowerShell; Capture in Copilot Notebooks for mobile devices policy default enabled Android. Read roadmap, Android release-note excerpts, Capture support and Cloud Policy overview: no Android Capture default.",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Why it matters; Open questions",
+      "where": "What's changing; Governance controls",
       "type": "absence",
-      "claim": "Microsoft has not stated a required administrator action or deadline for Android Capture in the supplied evidence.",
+      "claim": "The cited Copilot Pages and Notebooks administration pages do not describe OneNote Capture.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OneNote Android multimodal Capture Copilot Notebooks default administrator enable policy Graph PowerShell. Read roadmap, Android release-note excerpts and Capture support article: no required admin action or deadline. Pre-check supplies no Message Center post.",
+      "quote": "Searched: \"Capture in Copilot Notebooks for mobile devices\" Android policy default Graph API; read cpcn-admin-configuration, cpcn-requirements, cpcn-compliance-summary and overview-cloud-policy. None describes OneNote Capture.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "summary; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "where": "front matter: defaultState; summary; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated Android Capture's default on arrival or a required administrator rollout action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneNote Android Capture Copilot Notebooks default automatically admin policy; \"Capture in Copilot Notebooks for mobile devices\" Android policy default Graph API. Read roadmap, Android release notes, Capture support and Cloud Policy pages; no Android Capture default or required rollout action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "summary; Why it matters; Risk assessment: Data exposure; Governance controls; rationale: risk",
       "type": "admin-path",
-      "claim": "Microsoft documents Capture in Copilot Notebooks for mobile devices as a Cloud Policy setting to manage Capture.",
+      "claim": "Microsoft documents a Cloud Policy setting named Capture in Copilot Notebooks for mobile devices to manage Capture.",
       "status": "supported",
       "source": "https://support.microsoft.com/Microsoft-365-Copilot/capture-conversations-copilot-notebooks",
       "quote": "If you're the IT admin for your organization, you can use Capture in Copilot Notebooks for mobile devices Cloud Policy to manage this feature.",
@@ -377,21 +388,21 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 34,
       "where": "controls[0].note; Why it matters; Risk assessment; Governance controls; Open questions; rationale: risk",
       "type": "absence",
-      "claim": "The documentation gives no Android-specific Capture enforcement description for either Cloud Policy setting.",
+      "claim": "Android-specific Capture enforcement by the mobile Capture policy or the general Pages and Notebooks policy is not described.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Capture in Copilot Notebooks for mobile devices policy default enabled Android; OneNote Android multimodal Capture Copilot Notebooks default administrator enable policy Graph PowerShell. Opened Capture support, cpcn-admin-configuration, Cloud Policy overview and UTCM Copilot resources.",
+      "quote": "Searched: \"Capture in Copilot Notebooks for mobile devices\" Android policy default Graph API. Read Capture support, cpcn-admin-configuration, overview-cloud-policy and utcm-copilot-resources; the support article describes iOS/Windows and does not identify Android enforcement.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 35,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Audio processed during a Capture session is deleted immediately after transcription.",
+      "claim": "Audio data processed during a Capture session is deleted immediately after transcription.",
       "status": "supported",
       "source": "https://support.microsoft.com/Microsoft-365-Copilot/capture-conversations-copilot-notebooks",
       "quote": "Audio data processed during a Capture session is deleted immediately after transcription and therefore can't be used for any other purpose.",
@@ -399,21 +410,21 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 36,
       "where": "Risk assessment: Data exposure; Cost and licensing; Open questions",
       "type": "behaviour",
-      "claim": "Learn's storage page says Copilot Notebooks are stored in OneDrive for Business.",
+      "claim": "Learn's storage page says current Copilot Notebooks are stored in OneDrive for Business.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-storage",
       "quote": "Pages and Notebooks are stored in OneDrive for Business: the same visible file system where Word, Excel, and PowerPoint files live.",
       "severity": "minor",
-      "fix": "Add: 'Microsoft's storage page describes OneDrive for Business for current notebooks, while its admin, requirements and compliance pages still describe SharePoint Embedded storage; these Microsoft pages disagree.' The conflicting cited pages are https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration, https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements and https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary."
+      "fix": "Add: 'Microsoft's storage page describes OneDrive for Business for current notebooks, while its admin, requirements and compliance pages still describe SharePoint Embedded storage; these Microsoft pages disagree.' The other cited pages are https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration, https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements and https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary."
     },
     {
-      "n": 36,
+      "n": 37,
       "where": "Risk assessment: Data exposure; Cost and licensing; Open questions",
       "type": "behaviour",
-      "claim": "The storage page says notebooks created before November 2025 remain in a user-owned SharePoint Embedded container.",
+      "claim": "Learn's storage page says notebooks created before November 2025 remain in SharePoint Embedded.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-storage",
       "quote": "Copilot Pages and Copilot Notebooks created before November 2025 continue to be stored in the user-owned SharePoint Embedded container. These legacy Copilot Pages and legacy Copilot Notebooks haven't moved to OneDrive for Business.",
@@ -421,32 +432,21 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Data exposure",
-      "type": "cost",
-      "claim": "The storage page documents different quota treatment for current and legacy notebooks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-storage",
-      "quote": "Quota | Counts against user's OneDrive storage limit\nQuota | Counts against your organization's SharePoint storage quota",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 38,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The storage page documents different recycle-bin behaviour for OneDrive and legacy SharePoint Embedded notebooks.",
+      "claim": "Quota and recycle-bin behaviour differ between current OneDrive notebooks and legacy SharePoint Embedded notebooks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-storage",
-      "quote": "Deleted pages and notebooks can be found in the OneDrive recycle bin.\nNo end-user recycle bin for Copilot Notebooks stored",
+      "quote": "Counts against user's OneDrive storage limit; Deleted pages and notebooks can be found in the OneDrive recycle bin. Legacy: Counts against your organization's SharePoint storage quota; No end-user recycle bin for Copilot Notebooks stored.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Risk assessment: Data exposure; rationale: risk",
+      "where": "Risk assessment: Data exposure; Why it matters; rationale: risk",
       "type": "applicability",
-      "claim": "The compliance summary says Purview retention policies configured for all SharePoint sites are enforced for all Copilot Pages and Notebooks.",
+      "claim": "Purview retention policies configured for all SharePoint sites are enforced for Copilot Pages and Copilot Notebooks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
       "quote": "Retention policies from Microsoft Purview Data Lifecycle Management configured for all SharePoint sites are enforced for all Copilot Pages and Copilot Notebooks.",
@@ -457,18 +457,18 @@
       "n": 40,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "applicability",
-      "claim": "The compliance summary documents DLP rules as enforced for Copilot Pages and Notebooks.",
+      "claim": "DLP rules are enforced for Copilot Pages and Copilot Notebooks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
-      "quote": "This article details the capabilities available and not available yet for Copilot Pages and Copilot Notebooks.\nData Loss Prevention (DLP): Rules enforced with end-user policy tip support.",
+      "quote": "Data Loss Prevention (DLP): Rules enforced with end-user policy tip support.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
       "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "The compliance summary says Copilot Notebooks do not have container sensitivity labels.",
+      "type": "behaviour",
+      "claim": "Copilot Notebooks do not have container sensitivity labels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
       "quote": "Copilot Notebooks don't have container sensitivity labels because they share a container with all Copilot Pages.",
@@ -479,29 +479,18 @@
       "n": 42,
       "where": "Risk assessment: Security & identity; Cost and licensing",
       "type": "licensing",
-      "claim": "The requirements page text says users need the Microsoft Copilot or Copilot Chat license for Copilot Notebooks.",
+      "claim": "Learn's requirements prose says users need the Microsoft Copilot or Copilot Chat license for Copilot Notebooks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
-      "quote": "Copilot Notebooks\nUsers need the Microsoft Copilot or Copilot Chat license.",
+      "quote": "### Copilot Notebooks\nUsers need the Microsoft Copilot or Copilot Chat license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The requirements page's at-a-glance table names the Microsoft Copilot license for Copilot Notebooks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
-      "quote": "Copilot Notebooks license | Microsoft Copilot license",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
       "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Users for whom OneDrive creation is disabled cannot create Copilot Pages or Notebooks regardless of the Cloud Policy setting.",
+      "type": "applicability",
+      "claim": "Users for whom OneDrive creation is disabled cannot create Copilot Pages or Copilot Notebooks regardless of the Cloud Policy setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "If your organization disabled the creation of OneDrive, regardless of the setting noted here, these people in your organization can't create Copilot Pages or Copilot Notebooks.",
@@ -509,21 +498,21 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 44,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "The release-note description for Android Capture describes no actions in other systems.",
+      "claim": "The Android Capture release-note entry describes no actions taken in other systems.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: site:learn.microsoft.com/microsoft-365/copilot/release-notes 27 October 2026 capture. Read complete Android Capture entry in search excerpt: records/transcribes audio, adds images/notes, creates a structured page and saves it to a chosen notebook; no other-system action described.",
+      "quote": "Searched: release-notes \"27 October 2026\" \"capture\" Android. Read the full Android Capture search excerpt: its described operations record/transcribe audio, add images/notes and save organized content to Copilot Notebooks; no action in another system is described.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 45,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The admin page says a Cloud Policy change takes up to 90 minutes to be reflected when policy configurations already existed.",
+      "claim": "A Cloud Policy change takes up to 90 minutes to be reflected when policy configurations already existed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "If there were existing policy configurations before the change, the change takes up to 90 minutes to be reflected.",
@@ -531,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 46,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The admin page says a Cloud Policy change takes up to 24 hours to be reflected when no policy configurations existed.",
+      "claim": "A Cloud Policy change takes up to 24 hours to be reflected when no policy configurations existed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "If there were no policy configurations before the change, the change takes up to 24 hours to be reflected.",
@@ -542,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "n": 47,
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The Capture article requires a Microsoft Copilot license to use Copilot Notebooks.",
+      "claim": "Capture is included within the Copilot Notebooks licence entitlement described by Microsoft.",
       "status": "supported",
       "source": "https://support.microsoft.com/Microsoft-365-Copilot/capture-conversations-copilot-notebooks",
       "quote": "A Microsoft Copilot license is required to use Copilot Notebooks, and an active SharePoint or OneDrive license is required to create notebooks.",
@@ -553,13 +542,24 @@
       "fix": null
     },
     {
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The Capture support article requires a Microsoft Copilot license to use Copilot Notebooks.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/Microsoft-365-Copilot/capture-conversations-copilot-notebooks",
+      "quote": "A Microsoft Copilot license is required to use Copilot Notebooks",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 49,
       "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "The Capture article requires an active SharePoint or OneDrive license to create notebooks.",
+      "claim": "The Capture support article requires an active SharePoint or OneDrive license to create notebooks.",
       "status": "supported",
       "source": "https://support.microsoft.com/Microsoft-365-Copilot/capture-conversations-copilot-notebooks",
-      "quote": "A Microsoft Copilot license is required to use Copilot Notebooks, and an active SharePoint or OneDrive license is required to create notebooks.",
+      "quote": "an active SharePoint or OneDrive license is required to create notebooks.",
       "severity": null,
       "fix": null
     },
@@ -576,31 +576,20 @@
     },
     {
       "n": 51,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "Capture is an included capability within the licensed Copilot Notebooks product, rather than a separately stated Capture entitlement.",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No price, meter or credit rate specific to Capture audio transcription is published in the checked Microsoft documentation.",
       "status": "supported",
-      "source": "https://support.microsoft.com/Microsoft-365-Copilot/capture-conversations-copilot-notebooks",
-      "quote": "A Microsoft Copilot license is required to use Copilot Notebooks, and an active SharePoint or OneDrive license is required to create notebooks.",
+      "source": null,
+      "quote": "Searched: \"Capture\" \"Copilot Notebooks\" transcription price meter credits billing. Read Capture support, cpcn-requirements and billing search excerpts (Billing rates and management; usage-based billing overview/setup). No Capture transcription price, meter or rate was stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No Capture-specific price, audio-transcription meter or credit rate is published at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Notebooks Capture audio transcription pricing meter credits license. Opened Capture support, Copilot licensing and pay-as-you-go meters; read usage-based billing services excerpt. None names a Capture transcription price, meter or rate.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
       "where": "Cost and licensing; Governance guidance: After rollout; rationale: cost",
       "type": "cost",
-      "claim": "The storage page says current Copilot Notebooks count against the user's OneDrive storage limit.",
+      "claim": "Learn's storage page says current Copilot Notebooks count against the user's OneDrive storage limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-storage",
       "quote": "Quota | Counts against user's OneDrive storage limit",
@@ -608,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 53,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The storage page says legacy notebooks count against the organisation's SharePoint storage quota.",
+      "claim": "Learn's storage page says legacy notebooks created before November 2025 count against the organisation's SharePoint storage quota.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-storage",
       "quote": "All legacy Copilot Pages and legacy Copilot Notebooks count against your organization's SharePoint storage quota.",
@@ -619,21 +608,21 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 54,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Captured pages and images saved with them add content to the storage that the documented quotas count.",
+      "claim": "Captured pages and images saved with them contribute to notebook storage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-storage",
-      "quote": "Pages and Notebooks are stored in OneDrive for Business: the same visible file system where Word, Excel, and PowerPoint files live.\nQuota | Counts against user's OneDrive storage limit",
+      "quote": "Pages and Notebooks are stored in OneDrive for Business: the same visible file system where Word, Excel, and PowerPoint files live. Quota | Counts against user's OneDrive storage limit",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 55,
       "where": "Scope",
       "type": "licensing",
-      "claim": "The requirements page requires an Exchange Online mailbox for full functionality including @mentions.",
+      "claim": "Learn's requirements page requires an Exchange Online mailbox for full functionality including @mentions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
       "quote": "For full functionality including @mentions, users need an Exchange Online mailbox. Users with Exchange On-Premises mailboxes have limited capabilities.",
@@ -641,43 +630,43 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 56,
       "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "The Microsoft 365 Apps admin center path is Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks.",
+      "claim": "The general setting is in Microsoft 365 Apps admin center > Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "Select Customization from the left pane. Select Policy Management. Create a new policy configuration or edit an existing one. From the Choose the scope dropdown list ... In Configure Settings ... Create and view Copilot Pages and Copilot Notebooks",
+      "quote": "Select Customization from the left pane. Select Policy Management. Create a new policy configuration or edit an existing one. From the Choose the scope dropdown list... In Configure Settings... Create and view Copilot Pages and Copilot Notebooks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply a desired-state baseline once using applyOnce mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "Create a new configurationMonitor object... applies a desired-state baseline once in applyOnce mode. POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "controls[0].api",
+      "where": "controls[0].note; Governance controls",
       "type": "command",
-      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply the specified Pages and Notebooks policy baseline using applyOnce.",
+      "claim": "The Graph route and applyOnce functionality are preview functionality in Microsoft Graph beta.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "applies a desired-state baseline once in applyOnce mode.\nPOST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "This article lists the Copilot resource types supported in preview for monitoring and snapshots through the Tenant Configuration Management (TCM) APIs in Microsoft Graph beta. These resources also support remediation and applyOnce.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "controls[0].note; Governance controls",
-      "type": "command",
-      "claim": "The configuration monitor's mode property supports applyOnce, and this Graph route is preview beta.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.\nmode ... The possible values are: monitorOnly, applyOnce, unknownFutureValue.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
       "where": "controls[0].note",
       "type": "command",
-      "claim": "The baseline resource type for the Pages and Notebooks policy is microsoft.copilot.copilotpagesnotebooks.",
+      "claim": "The resource type for the Pages and Notebooks setting is microsoft.copilot.copilotpagesnotebooks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "\"resourceType\": \"microsoft.copilot.copilotpagesnotebooks\", \"resourceVersion\": 1, \"properties\": { \"value\": \"1\" }",
@@ -685,21 +674,21 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 60,
       "where": "controls[0].note",
       "type": "command",
-      "claim": "The baseline value property uses 0 to disable the Pages and Notebooks setting.",
+      "claim": "The resource's value property set to 0 disables the setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "value | Write | String ... 0 disables the setting; 1 enables the setting.",
+      "quote": "value | Write | String | Allows or prevents creating and viewing Copilot Pages and Copilot Notebooks through Microsoft 365 Copilot Chat and Copilot Actions. 0 disables the setting; 1 enables the setting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[0].scope; controls[0].note; Governance controls",
+      "n": 61,
+      "where": "controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "TCM supports these Copilot Cloud Policy resources only in tenant-level policies in the Microsoft 365 Apps admin center.",
+      "claim": "TCM supports these Copilot Cloud Policy settings only in tenant-level policies in Microsoft 365 Apps admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center.",
@@ -707,21 +696,21 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 62,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The TCM operation fails for this resource if the setting is configured in any group-level policy.",
+      "claim": "TCM operations fail for a resource if its setting is configured in any group-level policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "ensure that the target setting isn't configured in any group-level policy in that admin center. If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource.",
+      "quote": "Before using TCM, ensure that the target setting isn't configured in any group-level policy in that admin center. If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
+      "n": 63,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "The Cloud Policy setting can be scoped to groups through the admin centre.",
+      "claim": "The Cloud Policy setting can be scoped to groups in the admin centre.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "From the Choose the scope dropdown list, choose either All users or select the group for which you want to apply the policy.",
@@ -729,32 +718,10 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Create and view Copilot Pages and Copilot Notebooks has Enabled, Disabled and Not configured options.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "For Create and view Copilot Pages and Copilot Notebooks\nEnabled ... Disabled ... Not configured",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Governance guidance: Before rollout",
-      "type": "default",
-      "claim": "Not configured leaves Copilot Pages and Notebooks creation and integration available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "Not configured: Copilot Pages and Copilot Notebooks creation and integration are available to the users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
+      "n": 64,
       "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "Disabling the general creation policy prevents creation of new Copilot Pages and Notebooks.",
+      "type": "behaviour",
+      "claim": "Disabling the general Cloud Policy setting prevents users creating new Copilot Pages or Notebooks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "When creation is disabled, users are unable to create new Copilot Pages or Notebooks.",
@@ -762,10 +729,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 65,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "When creation is disabled, the Notebooks module is hidden in the Microsoft Copilot app.",
+      "claim": "Disabling creation hides the Notebooks module in the Microsoft Copilot app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "The Pages module is visible in the Microsoft Copilot app, but the Notebooks module is hidden, preventing users from accessing existing Notebooks through the Copilot App.",
@@ -773,10 +740,10 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 66,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Disabling the creation policy does not delete existing Copilot Pages and Notebooks.",
+      "claim": "Disabling creation does not delete existing Copilot Pages and Notebooks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "Existing Copilot Pages and Notebooks aren't deleted. Users can still view and edit existing items if they have permission.",
@@ -784,10 +751,43 @@
       "fix": null
     },
     {
+      "n": 67,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Enabled is a documented state of the general policy and makes creation and integration available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Enabled: Copilot Pages and Copilot Notebooks creation and integration are available to the users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Disabled is a documented state of the general policy and makes creation and integration unavailable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Disabled: Copilot Pages and Copilot Notebooks creation and integration aren't available to the users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance guidance: Before rollout",
+      "type": "default",
+      "claim": "Not configured leaves Copilot Pages and Copilot Notebooks creation and integration available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Not configured: Copilot Pages and Copilot Notebooks creation and integration are available to the users.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 70,
       "where": "Governance controls",
       "type": "availability",
-      "claim": "The support article says Windows policy controls will be available as Capture reaches broader availability.",
+      "claim": "The Capture support article says Windows policy controls will become available as Capture reaches broader availability.",
       "status": "supported",
       "source": "https://support.microsoft.com/Microsoft-365-Copilot/capture-conversations-copilot-notebooks",
       "quote": "Windows policy controls will be available as the feature reaches broader availability.",
@@ -798,10 +798,10 @@
       "n": 71,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "The Capture support article itself gives no admin navigation path for the mobile Capture policy.",
+      "claim": "The Capture support article names the mobile Capture policy but gives no admin navigation path for it.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Capture in Copilot Notebooks for mobile devices Cloud Policy Android default pricing transcription. Opened Capture support article in full and its Cloud Policy overview link: the support article names the setting and links the general overview but gives no admin path itself.",
+      "quote": "Searched: \"Capture in Copilot Notebooks for mobile devices\" Android policy default Graph API. Read Capture support article in full: its admin note names the policy and links to Cloud Policy overview, without giving an admin navigation path.",
       "severity": null,
       "fix": null
     },
@@ -809,43 +809,32 @@
       "n": 72,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "The Capture support article itself gives no API for the mobile Capture policy.",
+      "claim": "The Capture support article gives no API for the mobile Capture policy.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Capture Copilot Notebooks Graph policy; OneNote Android multimodal Capture Copilot Notebooks default administrator enable policy Graph PowerShell. Opened Capture support, configuration monitor reference and UTCM Copilot resources: support article gives no Capture API.",
+      "quote": "Searched: \"Capture in Copilot Notebooks for mobile devices\" Android policy default Graph API. Read Capture support article in full and utcm-copilot-resources; the support article's admin note gives no API.",
       "severity": null,
       "fix": null
     },
     {
       "n": 73,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The low cost rating describes indirect costs of adding Capture for already entitled Copilot Notebook users, not a documented new Capture charge.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/Microsoft-365-Copilot/capture-conversations-copilot-notebooks",
-      "quote": "A Microsoft Copilot license is required to use Copilot Notebooks, and an active SharePoint or OneDrive license is required to create notebooks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
       "where": "Governance guidance: After rollout",
       "type": "consistency",
-      "claim": "The checklist asks readers to test the Cloud Policy settings, including the separate mobile Capture policy, although the controls table contains only the general Pages and Notebooks setting.",
+      "claim": "The checklist asks readers to test Cloud Policy settings, including the separate mobile Capture policy, although only the general Pages and Notebooks policy has a controls-table row.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Test whether the Cloud Policy settings stop capture on Android before relying on them.\nThe article gives no admin path or API for it and no Android-specific enforcement description, so it is not a table row here.",
+      "quote": "Test whether the Cloud Policy settings stop capture on Android before relying on them. The article gives no admin path or API for it and no Android-specific enforcement description, so it is not a table row here.",
       "severity": "minor",
       "fix": "Replace the After rollout policy-test bullet with: 'Test whether the Create and view Copilot Pages and Copilot Notebooks Cloud Policy setting stops capture on Android before relying on it.'"
     }
   ],
   "precheck": {
-    "at": "2026-11-23T06:06:30.310Z",
+    "at": "2026-11-30T10:32:07.404Z",
     "summary": {
       "links": 9,
-      "unreachable": 6,
+      "unreachable": 3,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
       "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
@@ -868,13 +857,13 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-storage",
@@ -883,8 +872,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
@@ -903,7 +892,7 @@
         "side": "ui",
         "governs": "Whether users can create and view Copilot Pages and Copilot Notebooks",
         "docs": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Customization",
           "Policy Management",
@@ -912,14 +901,7 @@
           "Configure Settings",
           "Create and view Copilot Pages and Copilot Notebooks"
         ],
-        "missing": [
-          "Customization",
-          "Policy Management",
-          "policy configuration",
-          "Choose the scope",
-          "Configure Settings",
-          "Create and view Copilot Pages and Copilot Notebooks"
-        ]
+        "missing": []
       },
       {
         "index": 0,
@@ -938,6 +920,12 @@
       "date": "2026-11-23",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-23",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

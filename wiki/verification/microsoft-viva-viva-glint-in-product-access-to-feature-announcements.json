@@ -2,35 +2,52 @@
   "slug": "microsoft-viva-viva-glint-in-product-access-to-feature-announcements",
   "roadmapId": 569435,
   "title": "Viva Glint: announcement icon in the product header for service administrators",
-  "status": "verified-with-gaps",
-  "date": "2026-11-23",
+  "status": "held",
+  "date": "2026-11-30",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [
-    "claim 30: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+    "claim 39: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
   ],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-30",
+    "reasons": [
+      "1 blocking finding (claim 31)"
+    ]
+  },
   "counts": {
-    "claims": 39,
-    "confirmed": 36,
-    "unconfirmed": 1,
+    "claims": 42,
+    "confirmed": 38,
+    "unconfirmed": 2,
     "contradicted": 2,
-    "blocker": 0,
+    "blocker": 1,
     "major": 0,
     "minor": 3
   },
-  "summary": "The briefing passes: the planned header link, roadmap details, product licensing and administrator assignment path are supported. Microsoft recommends no more than five service administrators but does not establish that this is the typical number; the email-notification and sender-allowlisting checklist steps also have no corresponding control rows.",
+  "summary": "Hold: the briefing presents the announcement icon as on by default, but Microsoft describes who will see it without stating whether any configuration is required. The roadmap facts, licensing and administrator-assignment path check out; the claimed typical administrator count and two checklist steps also need correction.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "where": "title; front matter: products; What's changing",
       "type": "record",
-      "claim": "Microsoft plans a new announcement icon for Viva Glint service administrators.",
+      "claim": "This roadmap change belongs to Microsoft Viva and concerns Viva Glint.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Viva\"]; \"title\": \"Microsoft Viva: Viva Glint – In-product access to feature announcements\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Scope; controls[0].governs; rationale: impact",
+      "type": "record",
+      "claim": "Viva Glint service administrators are the audience named as seeing the icon.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Viva Glint service administrators will see a new announcement icon in the product header that links directly to the Viva Glint Tech Community blog.",
@@ -38,10 +55,10 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "title; summary; What's changing; Governance guidance",
+      "n": 3,
+      "where": "title; summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "The planned announcement icon is in the product header.",
+      "claim": "Microsoft plans a new announcement icon.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Viva Glint service administrators will see a new announcement icon in the product header",
@@ -49,21 +66,32 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "n": 4,
+      "where": "title; summary; What's changing; Governance guidance",
       "type": "record",
-      "claim": "The icon links directly to the Viva Glint Tech Community blog.",
+      "claim": "The planned announcement icon is in the Viva Glint product header.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "links directly to the Viva Glint Tech Community blog.",
+      "quote": "a new announcement icon in the product header",
       "severity": null,
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "The planned icon links directly to the Viva Glint Tech Community blog.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "that links directly to the Viva Glint Tech Community blog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "What's changing",
       "type": "record",
-      "claim": "Microsoft's stated aim is easier discovery of product news, feature announcements and best practices.",
+      "claim": "Microsoft's stated aim is to make product news, feature announcements and best practices easier to discover.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This makes it easier to discover product news, feature announcements, and best practices.",
@@ -71,32 +99,32 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: status; What's changing; Governance guidance; Open questions",
       "type": "record",
-      "claim": "The supplied roadmap record still lists the item as In development.",
+      "claim": "The supplied roadmap record lists the item as In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\", \"modified\": \"2026-08-20T22:38:45\"",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap target is September CY2026, already past at the November 2026 run date, not a confirmed ship date.",
+      "claim": "The roadmap target is September CY2026, a month already past at the November 2026 run date, not a confirmed ship date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"September CY2026\", \"status\": \"In development\"",
+      "quote": "\"targetDate\": \"September CY2026\"; \"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
+      "n": 9,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record provides no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -104,285 +132,65 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the sole cloud listed, without asserting other clouds are excluded.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The listed platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Web\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing; Risk assessment; rationale: risk",
+      "where": "Scope",
       "type": "record",
-      "claim": "The roadmap does not describe a setting for the icon.",
+      "claim": "The roadmap lists no other clouds, without declaring the feature unavailable elsewhere.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Viva Glint service administrators will see a new announcement icon in the product header that links directly to the Viva Glint Tech Community blog. This makes it easier to discover product news, feature announcements, and best practices.",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "Scope",
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The supplied record gives no rollout mechanics.",
+      "claim": "The roadmap names the Web platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"description\": \"Viva Glint service administrators will see a new announcement icon in the product header that links directly to the Viva Glint Tech Community blog. This makes it easier to discover product news, feature announcements, and best practices.\"",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; Governance guidance; Open questions",
-      "type": "behaviour",
-      "claim": "Learn already documents service administrators opening the newsletter through a newsletter link in the product header.",
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/newsletter-register",
-      "quote": "Service administrators can access the Viva Glint newsletter directly from the product header. Select the newsletter link in the header to open the newsletter and stay informed about product updates and announcements.",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Learn does not establish whether its newsletter link is the same control as the roadmap announcement icon.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-08-20T22:38:45.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint announcement icon newsletter product header hide disable setting default automatically; \"Viva Glint\" \"announcement icon\" default rollout enable. Opened Learn newsletter-register and manage-general-settings; neither identifies the newsletter link as the announcement icon.",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-20T22:38:45\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: defaultState; Why it matters; Risk assessment",
-      "type": "default",
-      "claim": "The planned icon reaches service administrators on arrival without a documented prior configuration step, rated on.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Viva Glint service administrators will see a new announcement icon in the product header that links directly to the Viva Glint Tech Community blog.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The in-product header element uses the product's existing Viva Suite or Viva Glint subscription requirement, represented by included.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
-      "quote": "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Individual user licence assignment is not required for using Viva Glint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
-      "quote": "Individual user license assignment isn't required for using Viva Glint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: licensing.notes; Cost and licensing; changes",
-      "type": "absence",
-      "claim": "No separate licence specific to the header icon is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint announcement icon newsletter header licensing price meter. Opened Learn glint-order-teams and newsletter-register; read introduction-viva-glint search results. Product subscriptions are documented, but no icon-specific licence is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No separate meter, price or charge for the icon is published; the known indirect cost is administrator time.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint announcement icon newsletter header licensing price meter. Opened Learn glint-order-teams and newsletter-register and read the roadmap record; none publishes an icon-specific meter, price or charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Why it matters; Scope; rationale: impact",
-      "type": "role",
-      "claim": "Service administrators are the owners of the Viva Glint app and take responsibility for its administrative tasks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
-      "quote": "Users in this role are the \"owners\" of the Viva Glint app, having access to all administrative functionality and all survey data within the app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[0].note; Scope; Governance controls",
-      "type": "role",
-      "claim": "A Microsoft 365 Global Administrator or Viva Glint Tenant Administrator assigns or removes Service Administrators.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
-      "quote": "Users can only be added/removed to this role by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator from the Microsoft 365 Admin Center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Scope; Governance controls",
-      "type": "admin-path",
-      "claim": "Service Administrators can only be added or removed from the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
-      "quote": "Users can only be added/removed to this role by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator from the Microsoft 365 Admin Center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[0].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "The assignment path is Microsoft 365 admin center > Settings > Viva > Viva Glint > Assign Glint service admin > Add users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
-      "quote": "Go to Settings and select Viva. In the list of applications, select Viva Glint. Select Assign Glint service admin and choose Add users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "No scripted equivalent for assigning the Viva Glint Service Administrator role is documented on Learn.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint Service Administrator role assign Microsoft Graph PowerShell API; \"Viva Glint\" \"Service Administrator\" \"Graph\". Opened post-provisioning-next-steps; read role-definitions and Graph role/app-role reference excerpts. No operation identifies this Service Administrator assignment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[1].ui and api; summary; Why it matters; Risk assessment; Governance controls",
-      "type": "absence",
-      "claim": "No UI or API switch to hide the announcement icon is documented in November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint announcement icon newsletter product header hide disable setting default automatically; \"Viva Glint\" \"announcement icon\" default rollout enable. Opened Learn newsletter-register and manage-general-settings. No header-icon hiding control or automation was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].governs and note; Governance controls",
-      "type": "applicability",
-      "claim": "Service Administrator role assignment identifies the icon's intended audience, rather than being an icon on/off setting.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Viva Glint service administrators will see a new announcement icon in the product header that links directly to the Viva Glint Tech Community blog.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Following the external Microsoft Tech Community blog starts with signing in to Microsoft Tech Community.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/newsletter-register",
-      "quote": "Step 1: Sign in to Microsoft Tech Community. Sign in to Microsoft Tech Community. Step 2: Follow the Viva Glint blog. Open the Viva Glint Blog.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Blog email updates require following the blog and turning on Get Email Notifications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/newsletter-register",
-      "quote": "Following the blog alone isn't enough. You must also enable notification settings to receive emails when new content is published. Turn on Get Email Notifications.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Security & identity; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Viva Glint blog notifications use notifications@communityhub.microsoft.com, which Microsoft advises allowlisting if necessary.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/newsletter-register",
-      "quote": "If email notifications are configured but you're not receiving them, your organization may need to allowlist the sender domain. Add notifications@communityhub.microsoft.com to your approved email sender domain list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "rationale: impact",
-      "type": "behaviour",
-      "claim": "Viva Glint service administrators are typically no more than five people.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Viva Glint Service Administrator role assign Microsoft Graph PowerShell API; \"Viva Glint\" \"Service Administrator\" \"Graph\". Opened post-provisioning-next-steps and read role-definitions excerpts. They recommend no more than five admins, not an observed typical population.",
-      "severity": "minor",
-      "fix": "Remove ', who are the owners of the app and typically no more than five people' from the impact rationale. The remaining sentence is: 'Low. Only Viva Glint service administrators are named as seeing the icon.'"
-    },
-    {
-      "n": 31,
-      "where": "Governance guidance: At rollout; Governance controls table",
-      "type": "consistency",
-      "claim": "The checklist directs readers to configure blog email notifications, but the controls table has no row for that control.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "At rollout: 'follow the blog and turn on Get Email Notifications.' The table contains only Service Administrator assignment and the absent announcement-icon hiding switch.",
-      "severity": "minor",
-      "fix": "The At rollout notification-setting step has no control row. Narrow it to reference-only advice: 'Point administrators who want email alerts to the Viva Glint newsletter page.'"
-    },
-    {
-      "n": 32,
-      "where": "Governance guidance: After rollout; Governance controls table",
-      "type": "consistency",
-      "claim": "The checklist directs readers to change an approved sender list, but the controls table has no allowlisting row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "After rollout: 'Add notifications@communityhub.microsoft.com to your approved sender list if administrators report that blog emails do not arrive.' Neither table row covers an approved sender list.",
-      "severity": "minor",
-      "fix": "The After rollout approved-sender-list step has no control row. Replace it with: 'Refer administrators whose blog emails do not arrive to the Not receiving notifications? section of the Viva Glint newsletter page.'"
-    },
-    {
-      "n": 33,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap describes no new data access, including survey, employee or attribute data access.",
+      "claim": "The roadmap description gives no setting or administrator enablement step for the icon.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Viva Glint service administrators will see a new announcement icon in the product header that links directly to the Viva Glint Tech Community blog. This makes it easier to discover product news, feature announcements, and best practices.",
@@ -390,7 +198,29 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 16,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no data read by the icon and mentions no survey, employee or attribute data.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Viva Glint service administrators will see a new announcement icon in the product header that links directly to the Viva Glint Tech Community blog. This makes it easier to discover product news, feature announcements, and best practices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes no change for survey takers, managers or other roles.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Viva Glint service administrators will see a new announcement icon in the product header that links directly to the Viva Glint Tech Community blog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "Risk assessment: Security & identity; rationale: risk",
       "type": "record",
       "claim": "The roadmap names no new permission or role.",
@@ -401,68 +231,277 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 19,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes a link, not an agent or an automated action.",
+      "claim": "The roadmap describes a link rather than an agent or automated action.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "a new announcement icon in the product header that links directly to the Viva Glint Tech Community blog.",
+      "quote": "a new announcement icon in the product header that links directly to the Viva Glint Tech Community blog",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The record gives no rollout mechanics, release channel or prerequisites.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]; \"releasePhase\": [\"General Availability\"]; \"targetDate\": \"September CY2026\"; \"moreInfoLink\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Governance guidance: At rollout; Open questions",
+      "type": "behaviour",
+      "claim": "Learn already documents a newsletter link in the product header that service administrators can select.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/newsletter-register",
+      "quote": "Service administrators can access the Viva Glint newsletter directly from the product header. Select the newsletter link in the header to open the newsletter and stay informed about product updates and announcements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Learn does not identify the documented newsletter link as the roadmap's announcement icon.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint announcement icon header hide disable default service administrators; \"Viva Glint\" \"newsletter\" \"header\" settings default hide. Opened newsletter-register and manage-general-settings; neither equates the newsletter link with the announcement icon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Viva Glint blog is hosted on Microsoft Tech Community rather than inside the Viva Glint app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/newsletter-register",
+      "quote": "access the Viva Glint blog (https://techcommunity.microsoft.com/category/viva-glint/blog/viva_glint_blog)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Learn's instructions for following the blog begin with signing in to Microsoft Tech Community.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/newsletter-register",
+      "quote": "Step 1: Sign in to Microsoft Tech Community\nSign in to Microsoft Tech Community.\nStep 2: Follow the Viva Glint blog",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Security & identity; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Learn identifies notifications@communityhub.microsoft.com for blog notifications and recommends allowlisting it when configured emails do not arrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/newsletter-register",
+      "quote": "If email notifications are configured but you're not receiving them, your organization may need to allowlist the sender domain. Add notifications@communityhub.microsoft.com to your approved email sender domain list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The header element is inside Viva Glint, whose existing Viva Suite or Viva Glint subscription requirement supports the included licensing model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Individual user licence assignment is not required for using Viva Glint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "Individual user license assignment isn't required for using Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence specific to the header icon.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint licensing subscription plan newsletter header notifications communityhub; \"Viva Glint\" \"announcement\" \"icon\" licensing price meter hide disable. Opened glint-order-teams and newsletter-register and read the roadmap; no icon-specific licence is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter specific to the header icon.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Glint\" \"announcement\" \"icon\" licensing price meter hide disable. Opened glint-order-teams and newsletter-register and read the roadmap; no icon-specific billing meter is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price or charge specific to the header icon.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Glint\" \"announcement\" \"icon\" licensing price meter hide disable. Opened glint-order-teams and newsletter-register and read the roadmap; no icon-specific price or charge is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: defaultState; Why it matters; Risk assessment: Change & support",
+      "type": "default",
+      "claim": "The announcement icon is on by default and will appear for service administrators without configuration.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Viva Glint announcement icon header hide disable default service administrators; \"Viva Glint\" \"newsletter\" \"header\" settings default hide. Read roadmap, newsletter-register and manage-general-settings; none explicitly states automatic rollout or enablement requirements for this icon.",
+      "severity": "blocker",
+      "fix": "Set defaultState to \"unknown\". Replace the second Why it matters paragraph with: \"Microsoft has not stated whether the announcement icon appears without configuration. Microsoft Learn documents no setting that hides the icon at the time of writing (November 2026).\" Replace 'nothing needs configuring first' in Change & support with 'no configuration requirement is documented'."
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Scope; rationale: impact",
+      "type": "role",
+      "claim": "Viva Glint Service Administrators own the app and are responsible for its administrative tasks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Users in this role are the \"owners\" of the Viva Glint app, having access to all administrative functionality and all survey data within the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "A Microsoft 365 Global Administrator or Viva Glint Tenant Administrator assigns or removes Viva Glint Service Administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Users can only be added/removed to this role by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator from the Microsoft 365 Admin Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope; Governance controls",
+      "type": "admin-path",
+      "claim": "Learn says the Microsoft 365 admin center is the only surface for adding or removing users from the Service Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Users can only be added/removed to this role by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator from the Microsoft 365 Admin Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The role-assignment UI is Microsoft 365 admin center > Settings > Viva > Viva Glint > Assign Glint service admin > Add users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Go to Settings and select Viva.\nIn the list of applications, select Viva Glint.\nSelect Assign Glint service admin and choose Add users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes no change for survey takers, managers or other roles.",
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "Learn documents no scripted equivalent for assigning the Viva Glint Service Administrator role.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Viva Glint service administrators will see a new announcement icon in the product header that links directly to the Viva Glint Tech Community blog. This makes it easier to discover product news, feature announcements, and best practices.",
+      "source": null,
+      "quote": "Searched: Viva Glint Service Administrator role assignment Microsoft Graph PowerShell API; \"Viva Glint\" \"Service Administrator\" \"Graph\" assignment API. Opened post-provisioning-next-steps; read role-definitions and Entra permissions excerpts. No call for this app role was documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Scope",
-      "type": "record",
-      "claim": "The supplied record gives no release channel.",
+      "where": "controls[1]; summary; Why it matters; Risk assessment; Governance guidance; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no UI or automation switch to hide the announcement icon as of November 2026.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\" ], \"platforms\": [ \"Web\" ]",
+      "source": null,
+      "quote": "Searched: Viva Glint announcement icon header hide disable default service administrators; \"Viva Glint\" \"newsletter\" \"header\" settings default hide. Opened newsletter-register and manage-general-settings; no UI or automation switch to hide the icon.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Scope",
-      "type": "record",
-      "claim": "The supplied record gives no prerequisites.",
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The documented assignment control sets membership of the Service Administrator role, rather than an icon on/off setting.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"description\": \"Viva Glint service administrators will see a new announcement icon in the product header that links directly to the Viva Glint Tech Community blog. This makes it easier to discover product news, feature announcements, and best practices.\"",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Select Assign Glint service admin and choose Add users.\nSearch for and select Service Admin users.\nSelect Add to assign users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Viva.",
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Viva Glint service administrators are typically no more than five people.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Viva Glint\" \"Service Administrator\" \"typically\" five. Opened post-provisioning-next-steps and read role-definitions excerpts. The pages recommend no more than five administrators; neither reports a typical actual population.",
+      "severity": "minor",
+      "fix": "Replace the impact rationale with: \"Low. Only Viva Glint service administrators are named as seeing the icon.\""
+    },
+    {
+      "n": 40,
+      "where": "Governance guidance: At rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist tells readers to configure blog email notifications, but that control has no table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "At rollout: 'follow the blog and turn on Get Email Notifications.' The controls table contains only Service Administrator assignment and the absent icon-hiding switch.",
+      "severity": "minor",
+      "fix": "Replace the At rollout email-alert step with: \"Point administrators who want email alerts to the Viva Glint newsletter page.\""
+    },
+    {
+      "n": 41,
+      "where": "Governance guidance: After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist tells readers to change the approved sender list, but that control has no table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "After rollout: 'Add notifications@communityhub.microsoft.com to your approved sender list'. The controls table contains only Service Administrator assignment and the absent icon-hiding switch.",
+      "severity": "minor",
+      "fix": "Replace the After rollout approved-sender-list step with: \"Refer administrators whose blog emails do not arrive to the Not receiving notifications? section of the Viva Glint newsletter page.\""
+    },
+    {
+      "n": 42,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Learn tells administrators seeking blog email alerts to follow the blog and enable Get Email Notifications.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [ \"Microsoft Viva\" ]",
+      "source": "https://learn.microsoft.com/viva/glint/setup/newsletter-register",
+      "quote": "To receive updates about Viva Glint features, announcements, and newsletters, follow the Viva Glint blog and configure email notifications.\nTurn on Get Email Notifications.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-23T14:03:17.883Z",
+    "at": "2026-11-30T10:32:07.008Z",
     "summary": {
       "links": 4,
-      "unreachable": 0,
+      "unreachable": 3,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -475,18 +514,18 @@
       },
       {
         "url": "https://learn.microsoft.com/viva/glint/setup/newsletter-register",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -495,7 +534,7 @@
         "side": "ui",
         "governs": "Who holds the Viva Glint Service Administrator role, the audience for the icon",
         "docs": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Viva",
@@ -503,10 +542,23 @@
           "Assign Glint service admin",
           "Add users"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Viva",
+          "Viva Glint",
+          "Assign Glint service admin",
+          "Add users"
+        ]
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-11-23",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

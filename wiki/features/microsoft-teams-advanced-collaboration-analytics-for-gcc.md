@@ -37,6 +37,9 @@ sources:
   - title: "Update adminReportSettings"
     url: "https://learn.microsoft.com/graph/api/adminreportsettings-update"
     kind: "learn"
+  - title: "Use Microsoft Teams administrator roles to manage Teams"
+    url: "https://learn.microsoft.com/microsoftteams/using-admin-roles"
+    kind: "learn"
 videos: []
 related: ["usage-reports"]
 controls:
@@ -58,10 +61,10 @@ controls:
       kind: "graph"
       call: "PATCH /v1.0/admin/reportSettings"
       docs: "https://learn.microsoft.com/graph/api/adminreportsettings-update"
-    note: "Request body sets displayConcealedNames. The usage reports page says Global administrators can change the setting. Not confirmed for GCC."
+    note: "Request body sets displayConcealedNames. The usage reports page says Global administrators can change the setting."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-11-30"
 roadmapModified: "2026-09-09T22:36:54"
 changes:
   - date: "2026-11-23"
@@ -70,19 +73,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected the admin roles: Teams Administrator can access all Teams admin center reports and Teams Reader cannot access the collaboration insights dashboard; removed a GCC caveat and an external access checklist item."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 54
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "d7a917c702280b43a46183e9151b1f85"
+  contradicted: 0
+  attempts: 0
+  hash: "9984d44c0e469a2c15856e112d8cecf0"
 ---
 
 ## What's changing
@@ -130,14 +137,13 @@ Indirect cost is admin time to review the reports and act on external domains, g
 
 The roadmap lists the cloud as GCC and the platform as Web, with the product Microsoft Teams. Rollout mechanics are not stated; the roadmap target is March CY2027.
 
-    Learn says reports cover users and teams owned by your organisation, and that a Teams Premium licence is needed for each user you want insights about. Learn does not name an admin role needed to view the Collaboration activity tab. Showing user names in the reports needs a Global administrator, according to the usage reports page.
+Learn says reports cover users and teams owned by your organisation, and that a Teams Premium licence is needed for each user you want insights about. The Teams Administrator role can access all reports in the Teams admin center; the Teams Reader role cannot access the advanced collaboration insights dashboard ([Use Microsoft Teams administrator roles to manage Teams](https://learn.microsoft.com/microsoftteams/using-admin-roles)). Showing user names in the reports needs a Global administrator, according to the usage reports page.
 
 ## Governance guidance
 
 ### Before rollout
 - Decide which users the reports should cover and whether Teams Premium licences are justified for them, using the Teams Premium licensing page.
 - Confirm the current org-wide setting for concealing user, group and site names in reports (row 2 of the controls table) and decide who may reveal names.
-- Review your external access configuration, because the inactive external domains card needs an allowlist to appear.
 
 ### At rollout
 - Open the Collaboration activity tab in the Teams admin center dashboard and check which cards appear in GCC.
@@ -156,7 +162,7 @@ The roadmap lists the cloud as GCC and the platform as Web, with the product Mic
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Where admins view collaboration activity reports</strong><br><small>Tenant</small><br><small class="controls__note">Page describes the existing feature and is not specific to GCC. Needs a Teams Premium licence for each covered user.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Dashboard › Collaboration activity <a href="https://learn.microsoft.com/microsoftteams/advanced-collaboration-analytics" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether reports conceal user, group and site names</strong><br><small>Tenant</small><br><small class="controls__note">Request body sets displayConcealedNames. The usage reports page says Global administrators can change the setting. Not confirmed for GCC.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org Settings › Services › Reports › Conceal user, group, and site names in all reports <a href="https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/admin/reportSettings</code> <a href="https://learn.microsoft.com/graph/api/adminreportsettings-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether reports conceal user, group and site names</strong><br><small>Tenant</small><br><small class="controls__note">Request body sets displayConcealedNames. The usage reports page says Global administrators can change the setting.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org Settings › Services › Reports › Conceal user, group, and site names in all reports <a href="https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/admin/reportSettings</code> <a href="https://learn.microsoft.com/graph/api/adminreportsettings-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -166,7 +172,7 @@ The Collaboration activity reports are a view, not a policy: Learn describes lic
 
 - Does the GCC release match Learn's description of the Collaboration activity cards, and which cards or known issues differ? Watch the Learn page and the roadmap item.
 - What are the "recommended actions to enhance security for external collaboration" the roadmap mentions, and does the report apply any of them itself?
-- Which admin role can view the Collaboration activity tab, and is it separate from the roles that can archive a team?
+- Will the GCC release use the existing dashboard's documented administrator roles?
 - Will GCC tenants need Teams Premium licences for each covered user, as Learn says for the existing feature, and what applies after the April 1, 2026 licensing change?
 - Is an API or export available for the report data, given that Learn says CSV download is not yet enabled for the existing feature?
 
@@ -174,13 +180,4 @@ The Collaboration activity reports are a view, not a policy: Learn describes lic
 risk: Low. The feature is a set of admin reports; Learn says user names in the report cards are hidden by default, so exposure rests on an org-wide report setting.
 cost: Medium. Learn's page for the existing feature requires a Teams Premium licence for each user you want insights about; a GCC-specific licence statement is not yet published.
 impact: Low. Teams admins who read the reports notice it; the roadmap describes insights for admins, not a change for end users.
--->
-
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope; Open questions: administrator role / absence: Learn does not name an administrator role needed to view the Collaboration activity tab, leaving the viewing role an open question. | Found: Teams Administrator: Access all reports in the Microsoft Teams admin center. Teams Reader: Cannot access the advanced collaboration insights dashboard | Fix: Replace 'Learn does not name an admin role needed to view the Collaboration activity tab.' with 'The Teams Administrator role can access all reports in the Teams admin center; the Teams Reader role cannot access the advanced collaboration insights dashboard.' Cite https://learn.microsoft.com/microsoftteams/using-admin-roles. Narrow the corresponding open question to 'Will the GCC release use the existing dashboard's documented administrator roles?' | Source: https://learn.microsoft.com/microsoftteams/using-admin-roles
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; controls table / applicability: The correctly documented general reports setting is qualified as not confirmed for GCC. | Found: Admins can use an API in all environments to change this setting without needing to visit the Microsoft 365 admin center. | Fix: Replace 'Not confirmed for GCC.' with 'The usage reports page documents changing this organization setting by API in all environments; the GCC collaboration dashboard itself remains a planned release.' | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The governance checklist asks admins to review external access configuration, but no control row covers external access. | Found: Review your external access configuration, because the inactive external domains card needs an allowlist to appear. ... Where admins view collaboration activity reports ... Whether reports conceal user, group and site names | Fix: Remove the Before rollout bullet 'Review your external access configuration, because the inactive external domains card needs an allowlist to appear.' Keep the documented allowlist prerequisite in Risk assessment; do not add a control row.
 -->

@@ -91,10 +91,12 @@ changes:
     note: "Corrected after verification: the Teams app row now gives the Update-M365TeamsApp cmdlet and its documented -IsBlocked caveat instead of saying no automation is documented."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

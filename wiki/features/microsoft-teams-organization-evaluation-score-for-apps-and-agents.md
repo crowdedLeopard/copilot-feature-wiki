@@ -81,16 +81,18 @@ changes:
     note: "Corrected the No data wording, stated the Teams Administrator role, qualified allow or block with org-wide settings, app-centric access and unified app management, and set licensing to included under the Teams licence."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 60 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 70 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 58
-  unconfirmed: 1
+  claims: 70
+  confirmed: 67
+  unconfirmed: 2
   contradicted: 1
   attempts: 0
   hash: "a53dd9367a96709f65b25c6a806675b6"
@@ -195,10 +197,11 @@ cost: Low. The only cost the sources show is admin time to choose requirements a
 impact: Low. The score appears in the Teams admin center for admins who review apps and agents; the Learn page describes no change for end users.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Governance guidance: After rollout / behaviour: Editing or removing a requirement recalculates every score. | Found: Searched: Evaluation score Teams recalculate. Read org-trust-standard and returned excerpts. Microsoft states that changes alter how scores are calculated, but does not state that every score is recalculated. | Fix: Replace the bullet with 'Review the requirement list when policy changes, because editing or removing a requirement changes how evaluation scores are calculated.' https://learn.microsoft.com/microsoftteams/org-trust-standard
+- [unsupported, major] controls[1].note; Governance controls table and prose / behaviour: Allowing or blocking an individual app does not change its evaluation score. | Found: Searched: Teams evaluation score allow block app change score. Read org-trust-standard, manage-apps and Update-M365TeamsApp. They document availability changes and scoring eligibility, not a guarantee that an allow/block decision leaves a score unchanged. | Fix: Delete 'does not change it' from the existing allow or block row's note. Replace 'That row governs availability of the app, not the evaluation score itself.' with 'That row governs availability of the app; evaluation criteria are configured separately on Evaluation score settings.'
+- [unsupported, major] Governance guidance: After rollout / behaviour: Editing or removing a requirement recalculates every score. | Found: Searched: Teams evaluation score requirements recalculate every score. Read org-trust-standard and returned excerpts. Microsoft says changes alter how scores are calculated, but does not state that every score is recalculated. | Fix: Replace the bullet with 'Review the requirement list when policy changes, because editing or removing a requirement changes how evaluation scores are calculated.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist tells admins to check org-wide app settings and app-centric user access, but those distinct controls have no table rows. | Found: Use Manage apps for allow or block decisions, checking org-wide app settings and app-centric user access as well; ... The table has only evaluation requirements and individual app Allow or Block rows. | Fix: Remove 'checking org-wide app settings and app-centric user access as well' from the At rollout checklist bullet. Keep these verified prerequisites in the existing allow or block row's note and Governance controls prose; do not add rows.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist's org-wide app settings and app-centric user-access checks are represented by distinct control rows. | Found: At rollout: 'checking org-wide app settings and app-centric user access as well'; the table has only evaluation-requirements and individual app Allow or Block rows. | Fix: Remove 'checking org-wide app settings and app-centric user access as well' from the At rollout bullet. Keep these prerequisites in the existing allow or block row's note and Governance controls prose; do not add rows.
 -->

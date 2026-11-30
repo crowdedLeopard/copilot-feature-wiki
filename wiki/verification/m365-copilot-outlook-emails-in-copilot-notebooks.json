@@ -1,0 +1,892 @@
+{
+  "slug": "m365-copilot-outlook-emails-in-copilot-notebooks",
+  "roadmapId": 564910,
+  "title": "Copilot Notebooks: add Outlook emails as references",
+  "status": "held",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-30",
+    "reasons": [
+      "2 blocking findings (claims 37, 40)"
+    ]
+  },
+  "counts": {
+    "claims": 68,
+    "confirmed": 65,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 1,
+    "minor": 8
+  },
+  "summary": "Hold: the briefing treats Copilot DLP coverage as undocumented even though Microsoft describes coverage for Copilot email processing and reasoning experiences, which includes this feature's case. The roadmap facts and printed commands are supported, but conflicting Microsoft storage and licensing documentation also needs to be acknowledged.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Users can add chosen Outlook emails as references in Copilot Notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Users can now add Outlook emails as knowledge sources within Copilot Notebooks across Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "Copilot grounds notebook responses in the added email content alongside files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "By adding emails as knowledge sources, users can connect context from their emails directly to their projects, enriching notebooks beyond files alone",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Email references enrich downstream outputs such as presentations and briefs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "This update enables Copilot to use email content to provide richer context for outputs like presentations and briefs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "The user opens a notebook, selects Add content, chooses Outlook emails and picks relevant emails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "1. Open a Copilot Notebook in Microsoft 365.\n2. Select Add content and choose Outlook emails.\n3. Pick relevant emails to include as references in your notebook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The release notes say notebooks previously included only files and other documents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Previously, notebooks included only files and other documents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The feature is listed in the release notes update ending August 25, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "## August 25, 2026\n\nUpdates released between August 11, 2026, and August 25, 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Scope: Platforms",
+      "type": "availability",
+      "claim": "The release notes list Outlook Emails in Copilot Notebooks for Windows and web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "**Outlook Emails in Copilot Notebooks** [Windows, Web]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: status; summary; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "Roadmap item 564910 is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 564910, \"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap general availability target is July CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: clouds; summary; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap platforms are Desktop and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-08-10T22:43:02.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-10T22:43:02\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "Email references are user-opt-in: eligible notebook users choose which emails to add without an email-specific admin enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Select Add content and choose Outlook emails.\nPick relevant emails to include as references in your notebook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Not configured leaves Copilot Pages and Copilot Notebooks available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Not configured: Copilot Pages and Copilot Notebooks creation and integration are available to the users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].ui; Governance controls: table",
+      "type": "admin-path",
+      "claim": "The notebook policy is at Microsoft 365 Apps admin center > Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Select Customization from the left pane.\nSelect Policy Management.\nIn Configure Settings, choose one of the following settings:\nFor Create and view Copilot Pages and Copilot Notebooks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].api",
+      "type": "absence",
+      "claim": "Automation for the group-scoped notebook availability policy is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Cloud Policy service officeClientConfiguration Microsoft Graph API PowerShell create policy configurations Create and view Copilot Pages and Copilot Notebooks. Opened Cloud Policy overview and TCM Copilot resources; TCM explicitly fails for group-level settings.",
+      "severity": "minor",
+      "fix": "Keep the group-scoped API side null, but add to its note: 'No group-scoped automation is documented. Microsoft Graph TCM supports this setting in preview only in tenant-level policies and fails when the setting is configured in a group-level policy.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources."
+    },
+    {
+      "n": 19,
+      "where": "controls[1]; summary; What's changing; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no separate admin UI or API switch for Outlook emails as notebook references as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Notebooks Outlook emails references admin disable policy setting license; Cloud Policy service officeClientConfiguration Microsoft Graph API PowerShell create policy configurations. Opened notebook admin policies, Cloud Policy overview and TCM resources; no email-specific switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "The notebook admin policies article lists two Cloud Policy settings, neither specific to email references.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Create and view Copilot Pages and Copilot Notebooks\nEnable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Email references are included in the product-level notebook entitlement, described as Microsoft Copilot or Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "Users need the Microsoft Copilot or Copilot Chat license.",
+      "severity": "minor",
+      "fix": "Keep included and the requirements-page attribution, but add: 'Microsoft's TCM Copilot resources reference instead says Copilot Notebooks require a Microsoft 365 Copilot license; the requirements and sharing articles include Copilot Chat.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://support.microsoft.com/en-us/topic/how-to-share-a-microsoft-365-copilot-notebook-e8faaac5-4976-402d-b0a3-ea61f01555ff."
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The requirements summary table says Microsoft Copilot license for Copilot Notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "| Copilot Notebooks license | Microsoft Copilot license |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "The requirements licence section says Microsoft Copilot or Copilot Chat license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "Users need the Microsoft Copilot or Copilot Chat license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "No licensing requirement specific to email references is published on the notebook requirements page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Notebooks Outlook emails references admin disable policy setting license. Opened notebook requirements and Share a Microsoft Copilot Notebook; these give notebook-level entitlements, not an email-reference licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The notebook requirements page names a licence and no meter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Notebooks Outlook emails references admin disable policy setting license. Read the entire notebook requirements page: licence, network, WebSocket and Exchange Online sections; it names no meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot Notebooks can be shared.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-permission",
+      "quote": "Copilot Notebooks can be shared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "People a notebook is shared with gain access to its referenced files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-permission",
+      "quote": "Anyone you share with gains access to all the files referenced in the notebook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Access to linked files is granted automatically where possible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-permission",
+      "quote": "Access to linked files is granted automatically where possible. Some linked files might remain restricted if permissions can't be updated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "availability",
+      "claim": "Copilot Notebooks do not support external sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-permission",
+      "quote": "Copilot Notebooks don't support external sharing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Risk assessment: Data exposure; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not documented what recipients gain access to from an email reference in a shared notebook.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Notebooks Outlook email references sharing recipients email content copied storage DLP; \"Copilot Notebooks\" \"email\" \"sharing\". Opened notebook permissions and Share a Microsoft Copilot Notebook; neither describes email-reference access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Externally received emails can be added as notebook references and become notebook grounding material.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Copilot Notebooks\" \"Outlook\" \"external emails\"; Copilot Notebooks Outlook email references sharing recipients email content copied storage DLP. Read release notes and Copilot DLP article; neither explicitly states notebook support for externally received references.",
+      "severity": "major",
+      "fix": "Replace the categorical statement with advice: 'In the pilot, test whether an externally received email can be added as a notebook reference and used for grounding.'"
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure; controls[2].governs; Governance guidance",
+      "type": "applicability",
+      "claim": "A Copilot-location DLP policy with the sensitivity-label condition excludes matching labelled files and emails from processing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "create DLP policies that use the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location with the Content contains > Sensitivity labels condition to exclude items from being processed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "date",
+      "claim": "The sensitivity-label DLP coverage includes emails sent on or after January 1, 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Emails sent on or after January 1, 2025.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].note; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The label-exclusion article names Microsoft 365 Copilot, Copilot Chat, Cowork and Copilot in Word, Excel and PowerPoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "This feature is available in Microsoft 365 Copilot, Copilot Chat, Cowork, and Copilot in Word, Excel, and PowerPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].note; Why it matters; Risk assessment",
+      "type": "absence",
+      "claim": "The cited Copilot DLP article does not explicitly name Copilot Notebooks.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Notebooks\" \"DLP\" \"email\". Read the Copilot DLP article, including coverage of email and file content and external-email processing; Copilot Notebooks is not named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].note; Governance controls: table",
+      "type": "applicability",
+      "claim": "The general Copilot DLP control is shown with a note suggesting notebook coverage is unconfirmed because notebooks are not named.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "A rule configured to protect items with sensitivity labels applies to Microsoft 365 Copilot, Copilot Chat, and Cowork and supports the following content:",
+      "severity": "minor",
+      "fix": "Replace the note's sentence ending 'Copilot Notebooks is not named' with: 'The documented reach is Microsoft 365 Copilot, Copilot Chat and Cowork processing supported files and emails sent on or after January 1, 2025; matching items may still appear in citations, but their content is not used in responses.' Keep the pilot-test advice."
+    },
+    {
+      "n": 37,
+      "where": "rationale: risk; Open questions; Governance guidance: At rollout",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether its sensitivity-label Copilot DLP control covers notebook email grounding.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "A rule configured to protect items with sensitivity labels applies to Microsoft 365 Copilot, Copilot Chat, and Cowork and supports the following content:\nFile items, which are stored and items that are actively open.\nEmails sent on or after January 1, 2025.",
+      "severity": "blocker",
+      "fix": "Remove the claim that general sensitivity-label DLP applicability is undocumented. Replace it with: 'Microsoft documents sensitivity-label exclusion for Microsoft 365 Copilot processing supported files and emails sent on or after January 1, 2025. Test enforcement with notebook email references in your tenant.' Remove this alleged documentation gap from the risk rationale."
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; Risk assessment: Security & identity; Governance controls",
+      "type": "availability",
+      "claim": "The external-email DLP condition is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "## Block external email from being processed (preview)\n\nThis feature is in preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "Email is received from > External users excludes external email from grounding in Microsoft 365 Copilot and Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "When the policy detects that an email was received from a sender outside your organization's accepted domains, Copilot excludes that email from grounding, summarization, and citation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity; Open questions; Governance guidance: After rollout",
+      "type": "absence",
+      "claim": "Microsoft does not say whether the external-email DLP condition covers Copilot email reasoning inside notebooks.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "This feature is in preview. It applies to Microsoft 365 Copilot and Copilot Chat, including email summarization and reasoning experiences that use email data.",
+      "severity": "blocker",
+      "fix": "Replace the coverage caveat with: 'The preview external-email condition applies to Microsoft 365 Copilot and Copilot Chat email summarization and reasoning experiences that use email data. Check whether preview rollout has reached your tenant and test notebook email references.' In After rollout, replace 'extend the policy if notebooks are covered' with 'retest notebook references when the condition leaves preview'. Reword the open question as a tenant-enforcement test, not an undocumented general reach."
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Conditional Access applies only at the entire Microsoft Copilot app level for Pages and Notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
+      "quote": "Only applies at the app level. Because Copilot Pages and Copilot Notebooks are features of the Microsoft Copilot app, Conditional Access applies to the entire app",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "The compliance summary says Information Barriers are not supported for Pages and Notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
+      "quote": "Information Barriers are not supported for content stored in SharePoint Embedded containers. Copilot Pages and Copilot Notebooks use SharePoint Embedded for storage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The release notes describe user selection of emails and no new autonomous behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Notebooks Outlook emails references release notes August 25 2026. Opened and read the Outlook Emails in Copilot Notebooks entry: Add content, choose Outlook emails, pick references; no autonomous action is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "behaviour",
+      "claim": "Copilot Notebooks are stored in a user-owned SharePoint Embedded container.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "Copilot Pages and Copilot Notebooks are stored in a user-owned SharePoint Embedded container that's also used by Loop My workspace.",
+      "severity": "minor",
+      "fix": "Add the conflicting storage source and replace the unqualified storage sentence with: 'The requirements article describes SharePoint Embedded storage, but the storage article says notebooks created before November 2025 remain there and newer notebooks are stored in OneDrive for Business.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage. Remove the assumption of a SharePoint Embedded destination from the email-copy open question."
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The notebook container appears with the application name Loop.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "Across the SharePoint admin center, PowerShell, and Purview audit data, this container's application name is always Loop",
+      "severity": "minor",
+      "fix": "Qualify this sentence as 'For the legacy SharePoint Embedded containers described by the storage article, the application name is Loop.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage and retain the requirements article's conflicting general storage description."
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Change & support; Cost and licensing: Indirect costs",
+      "type": "cost",
+      "claim": "Notebook storage counts against the organisation's SharePoint quota.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "Storage counts against your organization's SharePoint quota.",
+      "severity": "minor",
+      "fix": "Replace the unqualified quota statement with: 'The requirements article says SharePoint quota; the storage article distinguishes legacy notebooks, which use SharePoint quota, from newer notebooks, which count against the user's OneDrive storage limit.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage."
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Copilot Notebooks create .pod files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "Copilot Pages create .page files and Copilot Notebooks create .pod files",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether adding an email copies its content into notebook storage.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Notebooks\" \"email\" \"stored\"; Copilot Notebooks Outlook email references sharing recipients email content copied storage DLP. Opened notebook requirements, storage, permissions and release notes; no email-copy mechanism is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "The compliance summary says retention policies configured for all SharePoint sites are enforced for all Copilot Notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
+      "quote": "Retention policies from Microsoft Purview Data Lifecycle Management configured for all SharePoint sites are enforced for all Copilot Pages and Copilot Notebooks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "There is no end-user recycle bin for Copilot Notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
+      "quote": "No end-user recycle bin for Copilot Notebooks",
+      "severity": "minor",
+      "fix": "Replace the unqualified sentence with: 'The compliance summary says notebooks have no end-user recycle bin; the storage article instead says newer notebooks can be found in the OneDrive recycle bin and limits the no-recycle-bin statement to legacy SharePoint Embedded notebooks.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage."
+    },
+    {
+      "n": 51,
+      "where": "Scope: Users",
+      "type": "licensing",
+      "claim": "An Exchange Online mailbox is required for Copilot experiences using email, calendar, meeting or other mailbox data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "An Exchange Online mailbox is required for experiences that use email, calendar, meeting, or other mailbox data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope: Users",
+      "type": "applicability",
+      "claim": "Users whose OneDrive creation is disabled cannot create notebooks regardless of the notebook policy setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "If your organization disabled the creation of OneDrive, regardless of the setting noted here, these people in your organization can't create Copilot Pages or Copilot Notebooks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].note; Scope: Roles",
+      "type": "role",
+      "claim": "Office Apps Administrator is the recommended role for Cloud Policy management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Office Apps Administrator (Recommended) | This role can manage Office apps cloud services, including policy and settings management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Security Administrator is supported for accessing and managing Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "You can use the following built-in Microsoft Entra roles for accessing and managing the feature:\nSecurity Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Global Administrator is also a supported Cloud Policy role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Global Administrator | This role can manage all aspects of Microsoft Entra ID and Microsoft services that use Microsoft Entra identities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Disabling the notebook creation policy prevents creation of new notebooks and also disables Copilot Pages creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "When creation is disabled, users are unable to create new Copilot Pages or Notebooks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling creation hides the Notebooks module in the Microsoft Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "The Pages module is visible in the Microsoft Copilot app, but the Notebooks module is hidden, preventing users from accessing existing Notebooks through the Copilot App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Existing notebooks are not deleted when creation is disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Existing Copilot Pages and Notebooks aren't deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Notebook sharing links stop working when creation is disabled through the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Sharing links to Copilot Notebooks don't work when creation is disabled via the policy in this article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Policy changes take up to 90 minutes when policy configurations already existed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "If there were existing policy configurations before the change, the change takes up to 90 minutes to be reflected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Policy changes take up to 24 hours when no policy configurations existed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "If there were no policy configurations before the change, the change takes up to 24 hours to be reflected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[0].scope; Governance controls",
+      "type": "applicability",
+      "claim": "Cloud Policy can target Microsoft Entra groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Cloud Policy Service supports the use of Microsoft Entra groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Lower Cloud Policy priority numbers are evaluated first when configurations overlap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "In Cloud Policy, lower priority numbers are evaluated first.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "The Copilot DLP location is available only in the Custom policy template.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "The Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location is only available in the Custom policy template.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Selecting the Copilot DLP location disables all other policy locations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "When you select the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location, all other locations for that policy are disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[2].ui; Governance controls: table",
+      "type": "admin-path",
+      "claim": "The Purview path through Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork reaches the DLP policy location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Go to Data Loss Prevention > Policies and select + Create policy.\nSelect the Custom template, then Custom policy.\nOn the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on.",
+      "severity": "minor",
+      "fix": "The path correctly reaches the policy location but stops before configuring label exclusion. Retain it and expand the note to: 'Add a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' These labels are documented in the cited article's Supported conditions and actions table."
+    },
+    {
+      "n": 67,
+      "where": "controls[2].api; Governance controls: table",
+      "type": "command",
+      "claim": "New-DLPComplianceRule with -Name, -Policy, -AdvancedRule and -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"}) creates the Copilot label-exclusion rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+      "quote": "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[2].note; Governance controls: table",
+      "type": "admin-path",
+      "claim": "The DLP sensitivity-label rule condition is Content contains > Sensitivity labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Content contains > Sensitivity labels | Prevent Copilot and Cowork from processing content",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T10:32:00.433Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=564910",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-permission",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users can create and view Copilot Notebooks, and so add emails to them",
+        "docs": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+        "reachable": true,
+        "segments": [
+          "Customization",
+          "Policy Management",
+          "policy configuration",
+          "Choose the scope",
+          "Configure Settings",
+          "Create and view Copilot Pages and Copilot Notebooks"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether Copilot processes emails and files carrying chosen sensitivity labels",
+        "docs": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "reachable": true,
+        "segments": [
+          "Data Loss Prevention",
+          "Policies",
+          "+ Create policy",
+          "Custom",
+          "Custom policy",
+          "Locations",
+          "Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether Copilot processes emails and files carrying chosen sensitivity labels",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+        "reachable": true,
+        "token": "New-DLPComplianceRule",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

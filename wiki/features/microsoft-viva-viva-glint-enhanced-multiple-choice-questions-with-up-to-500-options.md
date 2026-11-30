@@ -67,17 +67,19 @@ changes:
     note: "Corrected after the independent check: default state now user-opt-in, live-survey and small-group reporting guidance now follow Learn, and the unsupported 'nothing to turn off centrally' wording is removed."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-23"
+  status: "verified-with-gaps"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 41
+  claims: 43
+  confirmed: 42
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "1555f8edcede34de8c52d9b78e90b51e"
 ---
@@ -163,4 +165,10 @@ Microsoft Learn documents no tenant or survey-level switch for the 500-option li
 risk: Low. It extends an existing question type inside Viva Glint, and no new data source or access is described; Learn describes CSV upload as an editable question field that survey authors choose to use.
 cost: Low. Viva Glint's licensing page names a Viva Suite or Viva Glint subscription; no charge specific to this feature is published, so the known cost is admin time to build and test long lists.
 impact: Low. The documented CSV capability is chosen by survey authors when editing multiple-choice questions.
+-->
+
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: Every control the governance checklist tells the reader to check is represented in the controls table. | Found: Check whether the CSV upload field appears on a multiple-choice question in the Viva Glint app [...] Controls: Tenant or survey-level switch for long option lists, CSV option upload and search; ui: null; api: null. | Fix: The Before rollout step 'Check whether the CSV upload field appears on a multiple-choice question in the Viva Glint app' has no row for that editable question field; the existing row describes a separate enablement switch, not CSV authoring.
 -->

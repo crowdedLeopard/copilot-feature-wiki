@@ -76,15 +76,17 @@ changes:
     note: "Corrected after the independent check: added Microsoft's documented Capture Cloud Policy setting, the audio-deletion statement and the Capture licence requirements, and removed the Purview checklist step."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
+  claims: 73
+  confirmed: 72
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -187,9 +189,9 @@ cost: Low. Microsoft's Capture article requires a Microsoft Copilot license for 
 impact: Medium. Users of Copilot Notebooks in OneNote for Android are the ones who notice, and the people they record in meetings are affected by what is captured and where it is saved.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; Cost and licensing; Open questions / behaviour: Learn's storage page says Copilot Notebooks are stored in OneDrive for Business. | Found: Pages and Notebooks are stored in OneDrive for Business: the same visible file system where Word, Excel, and PowerPoint files live. | Fix: Add: 'Microsoft's storage page describes OneDrive for Business for current notebooks, while its admin, requirements and compliance pages still describe SharePoint Embedded storage; these Microsoft pages disagree.' The conflicting cited pages are https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration, https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements and https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks readers to test the Cloud Policy settings, including the separate mobile Capture policy, although the controls table contains only the general Pages and Notebooks setting. | Found: Test whether the Cloud Policy settings stop capture on Android before relying on them. The article gives no admin path or API for it and no Android-specific enforcement description, so it is not a table row here. | Fix: Replace the After rollout policy-test bullet with: 'Test whether the Create and view Copilot Pages and Copilot Notebooks Cloud Policy setting stops capture on Android before relying on it.'
+- [supported, minor] Risk assessment: Data exposure; Cost and licensing; Open questions / behaviour: Learn's storage page says current Copilot Notebooks are stored in OneDrive for Business. | Found: Pages and Notebooks are stored in OneDrive for Business: the same visible file system where Word, Excel, and PowerPoint files live. | Fix: Add: 'Microsoft's storage page describes OneDrive for Business for current notebooks, while its admin, requirements and compliance pages still describe SharePoint Embedded storage; these Microsoft pages disagree.' The other cited pages are https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration, https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements and https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks readers to test Cloud Policy settings, including the separate mobile Capture policy, although only the general Pages and Notebooks policy has a controls-table row. | Found: Test whether the Cloud Policy settings stop capture on Android before relying on them. The article gives no admin path or API for it and no Android-specific enforcement description, so it is not a table row here. | Fix: Replace the After rollout policy-test bullet with: 'Test whether the Create and view Copilot Pages and Copilot Notebooks Cloud Policy setting stops capture on Android before relying on it.'
 -->

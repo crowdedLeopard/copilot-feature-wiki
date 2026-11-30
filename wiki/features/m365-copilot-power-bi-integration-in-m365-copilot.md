@@ -108,19 +108,23 @@ changes:
     note: "New briefing: Power BI answers in Microsoft 365 Copilot, with the Microsoft 365 and Fabric settings that govern them and how queries consume capacity."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 87 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected who manages each semantic model's Copilot access setting (model owners or users with Write permission), and removed checklist steps that had no matching control row."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 85
+  claims: 104
+  confirmed: 104
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "89b84b422c1878ccd434708fa6fa62c3"
+  contradicted: 0
+  attempts: 0
+  hash: "f8e9848aa041e7db6819b1e77b9e81e9"
 ---
 
 ## What's changing
@@ -175,19 +179,14 @@ Because the Microsoft 365 setting is on by default and the roadmap item is rolli
 
 ### Before rollout
 - Decide which users should get Power BI answers in Copilot, and set **Fabric data in Microsoft Copilot** to All users, Specific groups or No users in the Microsoft 365 admin center (row 1).
-- Review workspace roles, sharing and RLS on the semantic models behind your most sensitive reports, since Copilot answers from whatever each user can already query.
-- Check that sensitive Power BI reports and semantic models carry sensitivity labels, so Copilot conversations and exports inherit them.
 - Agree with the Fabric administrator whether **Share Fabric data with your Microsoft 365 services** should stay on for Copilot search and the attachment menu (row 2).
 
 ### At rollout
 - Decide, for a Fabric tenant outside the United States or European Union, whether to allow cross-geography processing (row 3), recording it as a data residency decision.
 - Ask owners of semantic models not meant for Copilot to turn off read-only users' AI access on those models (row 4), remembering it is set separately on each model.
-- Tell users to paste or attach the report they mean, as Microsoft advises when Copilot picks the wrong one.
 
 ### After rollout
-- Watch query load and throttling on capacities hosting popular semantic models in the Microsoft Fabric Capacity Metrics app.
-- Track adoption under Reports > Usage > Microsoft Copilot in the Microsoft 365 admin center.
-- Use Microsoft Purview Audit, where auditing is enabled, to investigate Copilot interactions involving sensitive data.
+- Tell users to paste or attach the report they mean, as Microsoft advises when Copilot picks the wrong one.
 
 ## Governance controls
 
@@ -205,7 +204,7 @@ Because the Microsoft 365 setting is on by default and the roadmap item is rolli
 
 Rows 1 to 3 are tenant settings in two portals and act independently. Row 1 is the decisive switch: if it is off, Copilot cannot use Fabric data in its responses. Row 2 governs only background metadata sharing; turning it off does not stop answers from reports a user links or names, and changes can take up to 24 hours. Row 3 applies only to Fabric tenants outside the United States and European Union.
 
-Row 4 is a per-model setting held by model owners, not administrators, and is not inherited by models built on another model. Turning it off hides restricted models and reports from search for all users, but users with Build or Write permission can still reach them directly.
+Row 4 is a per-model setting managed by model owners or users with Write permission, and is not inherited by models built on another model. Turning it off hides restricted models and reports from search for all users, but users with Build or Write permission can still reach them directly.
 
 Microsoft's pages name the Microsoft 365 setting three ways: **Fabric data in Microsoft Copilot**, **Fabric data available in M365 Copilot** and **Fabric data available in Microsoft Copilot**. The Fabric REST call updates any tenant setting by its name; the request body sets enabled.
 
@@ -222,10 +221,8 @@ cost: Medium. Needs a Microsoft 365 Copilot Premium licence, and each question r
 impact: Medium. Microsoft 365 Copilot licence holders who can open Power BI reports notice it, along with the owners of busy semantic models and capacities.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: Row 4 / role: The per-model setting is held by model owners, not administrators. | Found: A user's role in a workspace implicitly grants them permissions on the semantic models in the workspace ... Write ... Admin [yes] ... Allows user to edit semantic model settings, except scheduled refresh, credentials, and automatic aggregations. | Fix: Replace 'Row 4 is a per-model setting held by model owners, not administrators' with 'Row 4 is a per-model setting managed by model owners or users with Write permission', consistent with https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models. Do not imply that administrators with Write permission are excluded. | Source: https://learn.microsoft.com/power-bi/connect-data/service-datasets-permissions
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance; Governance controls / consistency: Every control the governance checklist asks readers to review, check or monitor appears in the controls table. | Found: Checklist: Review workspace roles, sharing and RLS; Check ... sensitivity labels; Watch ... Capacity Metrics app; Track adoption ...; Use Microsoft Purview Audit. Table: user availability, metadata sharing, cross-geography processing and model AI access only. | Fix: The checklist steps reviewing workspace roles, sharing and RLS, checking sensitivity labels, monitoring Capacity Metrics, tracking Copilot adoption and using Purview Audit have no corresponding control rows. Remove these checklist bullets if keeping the current table; do not add unverified rows.
+- [supported, minor] controls[2].ui; Governance controls: row 3 / admin-path: The cross-geography processing setting is under Microsoft Fabric > OneLake catalog > Govern > Configurations > Tenant settings. | Found: Copilot in Fabric and Agent settings are controlled by the Copilot and AI tenant settings group. ... Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance | Fix: Set controls[2].ui.path to "OneLake catalog > Govern > Configurations > Tenant settings > Copilot and AI > Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance". The entry route is documented at https://learn.microsoft.com/fabric/admin/about-tenant-settings; the setting and its group are documented at https://learn.microsoft.com/fabric/admin/service-admin-portal-copilot. Both sources are already cited. | Source: https://learn.microsoft.com/fabric/admin/service-admin-portal-copilot
 -->

@@ -98,15 +98,17 @@ changes:
     note: "Correction: narrowed the JWKS statement, said the OpenID Connect governance control is a protocol control that blocks sign-in through that protocol, extended two admin paths, and read licensing as included in Power Pages capacity licensing."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -216,8 +218,9 @@ cost: Low. A licence or price specific to this feature is not yet published; the
 impact: Low. Site makers and identity administrators notice it when connecting a provider that encrypts ID tokens; the roadmap says sign-in flows are not changed for existing users.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: second row / admin-path: Existing OpenID Connect provider claims mappings are reached in design studio through Security > Identity providers > provider > Edit configuration > Registration claims mapping / Login claims mapping. | Found: Additional settings in Power Pages Registration claims mapping and Login claims mapping | Fix: In controls[1].ui.path and the rendered row, use 'Security > Identity providers > provider > More Commands (...) > Edit configuration > Additional settings > Registration claims mapping / Login claims mapping'. The editing route is documented at the already-cited https://learn.microsoft.com/power-pages/security/authentication/configure-site#edit-an-identity-provider; the setting labels are at https://learn.microsoft.com/power-pages/security/authentication/openid-provider. | Source: https://learn.microsoft.com/power-pages/security/authentication/openid-provider
+- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: OpenID Connect governance is reached in Power Platform admin center through Manage > Products > Power Pages > Settings > Authentication > OpenID Connect > environment > Manage > site preference. | Found: In the left navigation pane, select Manage. Under Products, select Power Pages. Select the Settings tab. ... Under Authentication, select the authentication option you want to manage. Select an environment, and then select Manage. | Fix: Keep the documented control path. Add to the governance notes: 'The release-plan page gives a different route, Manage > Power Pages > Governance settings > Authentication providers; this briefing uses the Settings > Authentication route documented in the authentication governance article.' Cite https://learn.microsoft.com/power-platform/release-plan/2025wave2/power-pages/manage-external-authentication-provider-governance. | Source: https://learn.microsoft.com/power-pages/security/external-auth-control
+- [supported, minor] controls[1].ui; Governance controls: second row / admin-path: Existing provider claims mappings are reached through Security > Identity providers > provider > Edit configuration > Registration claims mapping / Login claims mapping. | Found: Additional settings in Power Pages ... Registration claims mapping and Login claims mapping | Fix: Replace controls[1].ui.path and the rendered path with 'Security > Manage > Identity providers > provider > More Commands (...) > Edit configuration > Additional settings > Registration claims mapping / Login claims mapping'. The already-cited https://learn.microsoft.com/power-pages/security/authentication/configure-site documents Manage and the editing route; the provider article documents the additional-setting labels. | Source: https://learn.microsoft.com/power-pages/security/authentication/openid-provider
 -->

@@ -140,19 +140,23 @@ changes:
     note: "Corrected after the independent check: Full Access and Send as now carry the hidden-from-address-lists restriction, shared-mailbox licensing is qualified for larger, archived or held mailboxes, and the automatic signing and encryption notes give the reference's wording."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 81 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-11-30"
+    note: "Corrected the shared-mailbox licensing sentence: licences are required when increasing the archive mailbox size, not for archiving as such, and might be required for advanced features."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 79
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
-  contradicted: 2
-  attempts: 3
-  hash: "01a2636e97f5d5624a30450da3c33106"
+  contradicted: 0
+  attempts: 0
+  hash: "2abe2b832cb065361e89ecf1f75bebce"
 ---
 
 ## What's changing
@@ -188,7 +192,7 @@ Microsoft has not stated what happens on arrival, and no source says existing S/
 
 ## Cost and licensing
 
-**Licence.** The [Exchange Online service description](https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description) lists S/MIME as available (Yes) in every plan column of its feature table, from Microsoft 365 Business Basic to Exchange Online Kiosk. The same page says "User subscriptions are not required for conference rooms and shared mailboxes", which licensed users access through delegation. That holds for basic shared-mailbox access: [About shared mailboxes in Microsoft 365](https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes) says additional licences are required for a shared mailbox with more than 50 GB, with in-place archiving, on litigation hold, or for advanced features. The [Outlook for Windows access page](https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook) says that to use any version of Outlook with a work or school mailbox, users need the correct Microsoft 365 or Office 365 licence.
+**Licence.** The [Exchange Online service description](https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description) lists S/MIME as available (Yes) in every plan column of its feature table, from Microsoft 365 Business Basic to Exchange Online Kiosk. The same page says "User subscriptions are not required for conference rooms and shared mailboxes", which licensed users access through delegation. That holds for basic shared-mailbox access: [About shared mailboxes in Microsoft 365](https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes) says additional licences are required for a shared mailbox with more than 50 GB, when increasing its archive mailbox size, or on litigation hold. For advanced features, additional licences might be required. The [Outlook for Windows access page](https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook) says that to use any version of Outlook with a work or school mailbox, users need the correct Microsoft 365 or Office 365 licence.
 
 **Meter.** The service description publishes no meter or add-on for S/MIME; it is listed as a feature of the Exchange Online plans above.
 
@@ -258,12 +262,10 @@ cost: Low. S/MIME is listed for every plan in the Exchange Online service descri
 impact: Medium. Noticed by people who work from shared or delegated mailboxes in organisations that use S/MIME, such as help desks and executive assistants.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Licence / licensing: Additional licences are required for a shared mailbox with in-place archiving. | Found: Shared mailbox with in-place archiving: To increase the size of the archive mailbox, an Exchange Online Plan 2 license or an Exchange Online Plan 1 license with an Exchange Online Archiving add-on license is required. | Fix: Replace 'with in-place archiving' in the additional-licence sentence with 'when increasing its archive mailbox size', preserving the source's qualification. The front-matter wording 'can need licences' can remain. | Source: https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes
-- [contradicted, blocker] Cost and licensing: Licence / licensing: Additional licences are required for advanced features on a shared mailbox. | Found: To apply advanced features such as Microsoft Defender for Office 365, Microsoft Purview eDiscovery (Premium), or retention policies, licenses might be required. | Fix: Remove 'or for advanced features' from the sentence asserting required licences. Add: 'For advanced features, additional licences might be required.' Keep the existing About shared mailboxes citation; its wording is conditional, not universal. | Source: https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / date: The Outlook release notes record S/MIME signing and encryption support on 28 February 2025. | Found: February 28, 2025 S/MIME: S/MIME (Secure/Multipurpose Internet Mail extensions) signing and encryption is now supported. | Fix: After the release-note sentence add: 'Microsoft's Security and compliance in new Outlook for Windows page still describes S/MIME encryption as "Coming soon to new Outlook", in contrast to these release notes.' Cite https://learn.microsoft.com/microsoft-365-apps/outlook/security/security-compliance#encrypt-messages. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
-- [supported, minor] Governance controls / applicability: Set-OwaMailboxPolicy SMimeEnabled is functional only in Exchange Server 2010 and is not an Exchange Online control. | Found: This parameter is functional only in Exchange Server 2010. | Fix: After the SMimeEnabled sentence add: 'The Map classic Outlook policies to new Outlook page nevertheless recommends Set-OwaMailboxPolicy -SMimeEnabled for S/MIME, conflicting with the cmdlet reference.' Keep the existing citations to both pages; do not prescribe that parameter for Exchange Online. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps
+- [supported, minor] What's changing; title; summary; Risk assessment; Governance guidance / record: Microsoft plans to let users encrypt S/MIME messages from shared and delegated mailboxes. | Found: Users will be able to sign, encrypt, decrypt, and reply to S/MIME-protected messages while working from shared and delegated mailboxes. | Fix: After the roadmap description, add: 'The general About shared mailboxes page still says email sent from a shared mailbox cannot be encrypted; this briefing reports the roadmap's planned extension, not current availability.' Cite https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes.
+- [supported, minor] What's changing / date: The Outlook release notes record S/MIME signing and encryption support on 28 February 2025. | Found: February 28, 2025 ... S/MIME (Secure/Multipurpose Internet Mail extensions) signing and encryption is now supported. | Fix: Add to the release-note sentence: 'The Security and compliance in new Outlook page still labels S/MIME encryption "Coming soon", unlike these release notes.' Cite https://learn.microsoft.com/microsoft-365-apps/outlook/security/security-compliance#encrypt-messages. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
+- [supported, minor] Governance controls / applicability: Set-OwaMailboxPolicy's SMimeEnabled parameter is functional only in Exchange Server 2010 and is not an Exchange Online control. | Found: This parameter is functional only in Exchange Server 2010. | Fix: Append: 'The Map classic Outlook policies to new Outlook page recommends SMimeEnabled, but the cmdlet reference says it is functional only in Exchange Server 2010.' Retain the reference-based warning and cite https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps
 -->

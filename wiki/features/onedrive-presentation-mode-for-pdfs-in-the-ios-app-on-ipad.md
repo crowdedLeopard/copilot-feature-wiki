@@ -48,10 +48,12 @@ changes:
     note: "New briefing: presentation mode for PDFs in OneDrive for iPad, rolling out from early December 2026 per MC1558041."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -148,10 +150,10 @@ cost: Low. The only cost the sources show is admin time to brief helpdesk and up
 impact: Low. Only users who open and present PDFs in the OneDrive app on iPad notice it, and they choose to use it by selecting the Presentation button.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Governance guidance: At rollout / behaviour: The Presentation button appears when an app update reaches the iPad user. | Found: Searched: OneDrive iPad Presentation button PDF presentation mode app version release; OneDrive presentation mode licensing pricing app update iPad version. Read roadmap, MC1558041, PDF features and OneDrive deployment/update excerpts; no iPad app-update delivery mechanism stated. | Fix: Replace the first At rollout bullet with: 'Check with a pilot iPad user that the Presentation button appears in the PDF viewer during rollout, which Microsoft says begins in early December 2026 and is expected to complete by late December 2026.'
+- [unsupported, major] Governance guidance: At rollout / behaviour: The Presentation button appears once an app update reaches the iPad user. | Found: Searched: OneDrive iPad PDF Presentation button app update version release presentation mode. Read roadmap, MC1558041, PDF features and returned release-note excerpts; none states an iPad app-update delivery mechanism for this feature. | Fix: Replace the first At rollout bullet with: 'Check with a pilot iPad user that the Presentation button appears in the PDF viewer during rollout, which Microsoft says begins in early December 2026 and is expected to complete by late December 2026.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost / licensing: Licensing is unknown because Microsoft has not published a licence specific to presentation mode. | Found: OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan. | Fix: Set licensing.model to included. Replace 'Not yet published' in licensing.notes and the opening licensing sentence with: 'OneDrive is included in Microsoft 365 and Office 365 plans and SharePoint plans, or purchased as a standalone plan. Microsoft has not published licensing specific to presentation mode.' Cite https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description. Retain the narrower feature-specific gap in the rationale and open question. | Source: https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost / licensing: Licensing is unknown because Microsoft has not published licensing specific to presentation mode. | Found: OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan. | Fix: Set licensing.model to included. Replace 'Not yet published' in licensing.notes and the opening licensing sentence with: 'OneDrive is included in Microsoft 365 and Office 365 plans and SharePoint plans, or purchased as a standalone plan. Microsoft has not published licensing specific to presentation mode.' Cite https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description. Retain the narrower feature-specific gap in Open questions and the cost rationale. | Source: https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description
 -->

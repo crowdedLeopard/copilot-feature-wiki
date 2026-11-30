@@ -4,7 +4,7 @@ slug: "microsoft-purview-data-security-investigations-introduction-of-both-in-pr
 roadmapId: 518225
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "Data Security Investigations adds an in-product estimator for storage and compute unit costs and a per-investigation usage dashboard. No admin action is required; decide who holds the Admin role that opens the dashboard."
+summary: "Data Security Investigations adds an in-product estimator for storage and compute unit costs and a per-investigation usage dashboard. Decide who holds the Admin role that opens the dashboard."
 status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -105,19 +105,23 @@ changes:
     note: "Corrected held statements: storage and compute charges now tied to data added to scope and units used; removed unsupported estimator and identity claims; added the AI capacity role requirement and preview labels."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 84 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-30"
+    note: "Removed two unsupported statements about what happens on arrival: the summary no longer says no admin action is required, and Why it matters no longer says nothing changes if nobody acts."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-30"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 84
-  confirmed: 82
-  unconfirmed: 2
+  confirmed: 84
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "efcb9dd96aec6d848f206ad61938edab"
+  attempts: 0
+  hash: "1e4a39445b5dc5e2bba3c108add98d7e"
 ---
 
 ## What's changing
@@ -134,7 +138,7 @@ The roadmap item is **Launched**, with a preview date of November CY2025 and a g
 
 Data Security Investigations has no licence to budget against: data added to an investigation scope incurs storage charges per GB per month, compute units are charged as used, and the bill lands on an Azure subscription. Until spend shows up there, the security team running an incident and the people paying for it see different numbers. The estimator gives security leads a figure to put in a budget request before an investigation is opened, and the dashboard lets them attribute spend to individual investigations and processes, which the Purview **Usage center** (preview) does not: it lists Data Security Investigations with no detailed report and as not pausable.
 
-Nothing changes for users if nobody acts. The tools are there for people who already have Data Security Investigations permissions to open; what deserves a decision is who holds the Admin role that sees the dashboard, and whether finance gets alerts from Azure rather than relying on someone opening the dashboard.
+The tools are there for people who already have Data Security Investigations permissions to open; what deserves a decision is who holds the Admin role that sees the dashboard, and whether finance gets alerts from Azure rather than relying on someone opening the dashboard.
 
 ## Risk assessment
 
@@ -215,11 +219,4 @@ Nothing changes for users if nobody acts. The tools are there for people who alr
 risk: Low. The usage dashboard requires the Data Security Investigations Admin role, and the estimator calculates potential costs from fields the user completes.
 cost: Low. The billing page publishes no separate charge for the estimator or dashboard; the cost they report is Data Security Investigations' own pay-as-you-go storage meter and compute units, billed to a linked Azure subscription.
 impact: Low. Only Data Security Investigations users notice: analysts with investigation permissions see the estimator, and Data Security Investigations Admins see the dashboard.
--->
-
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary / default: No administrator action is required for this change. | Found: Searched: Data Security Investigations cost estimator usage dashboard enable disable admin switch default rollout no action required; "Data Security Investigations" "no admin action" cost estimator dashboard. Read billing and permissions; neither states that rollout requires no administrator action. | Fix: Remove 'No admin action is required;' from the summary. The billing page documents manual access with existing permissions, not a no-action rollout assurance.
-- [unsupported, blocker] Why it matters / default: Nothing changes for users if nobody acts. | Found: Searched: Data Security Investigations cost estimator usage dashboard enable disable admin switch default rollout no action required. Read roadmap, billing and permissions; these give manual usage procedures but do not state that existing user behaviour is unchanged on arrival. | Fix: Remove 'Nothing changes for users if nobody acts.' Keep the following sentence describing access for people with existing Data Security Investigations permissions.
 -->

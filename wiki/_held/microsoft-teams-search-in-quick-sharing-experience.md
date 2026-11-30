@@ -40,8 +40,11 @@ sources:
   - title: "Microsoft Teams service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description"
     kind: "learn"
-  - title: "Whether users see OneDrive and SharePoint entry points for attaching content in Teams chats and channels (PowerShell)"
+  - title: "Set-CsTeamsFilesPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy"
+    kind: "learn"
+  - title: "Get-CsTeamsFilesPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsfilespolicy"
     kind: "learn"
 videos: []
 related: ["microsoft-teams-add-alternate-text-to-images-shared-from-onedrive-and-sharepoint","microsoft-teams-new-sharing-panel-in-meetings-improved-content-discovery-and-ease-of-shari","guest-access"]
@@ -76,19 +79,23 @@ changes:
     note: "New briefing: search for cloud files when attaching in Teams chats and channels, with the Teams Files policy settings that sit around it."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 42 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected: added that private and shared channels each have their own SharePoint site, and reworded the NativeFileEntryPoints rollout step as a check rather than an assumption."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 40
+  claims: 54
+  confirmed: 52
   unconfirmed: 1
   contradicted: 1
-  attempts: 1
-  hash: "c6d6a35d3cd32cdd757565d53b226ac4"
+  attempts: 2
+  hash: "c3ebc7e7944d11c5317eccbca10608c1"
 ---
 
 ## What's changing
@@ -101,7 +108,7 @@ The roadmap item lists the change as **Rolling out**, with a target of June CY20
 
 ## Why it matters
 
-For most tenants this is a convenience change to a step users take many times a day, and the decisions it raises are about communication rather than configuration. Microsoft has not stated what happens on arrival, but no source says that what gets shared, or with whom, changes: attaching a file from a chat uploads it to the user's OneDrive, and from a channel to the team's SharePoint library, according to Microsoft's file collaboration guidance.
+For most tenants this is a convenience change to a step users take many times a day, and the decisions it raises are about communication rather than configuration. Microsoft has not stated what happens on arrival, but no source says that what gets shared, or with whom, changes: attaching a file from a chat uploads it to the user's OneDrive, and from a channel to the team's SharePoint library, according to Microsoft's file collaboration guidance. Private and shared channels each have their own SharePoint site for file storage and collaboration ([Intro to file collaboration in Microsoft 365](https://learn.microsoft.com/sharepoint/intro-to-file-collaboration)).
 
 The one thing worth checking is reach. A search that finds files faster also makes it easier to attach the wrong file, or a file from a library the user rarely opens, into a large channel or an external chat. The controls that decide what a shared file exposes are the existing OneDrive, SharePoint and Teams Files policy settings, not anything new in this feature.
 
@@ -143,7 +150,7 @@ The one thing worth checking is reach. A search that finds files faster also mak
 
 ### At rollout
 - Tell users, through your usual Teams adoption channel, that they can search for cloud files while attaching them and should check the file and the audience before sending.
-- Confirm that users with NativeFileEntryPoints disabled in their Teams Files policy do not see the new search.
+- Check whether users with NativeFileEntryPoints disabled in their Teams Files policy see the new search.
 
 ### After rollout
 - Watch help-desk tickets for files that users expect to find but cannot, and raise them with Microsoft support.
@@ -182,8 +189,6 @@ impact: Medium. Users notice it when they attach cloud files in chats and channe
 <!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters / behaviour: Attaching a file in a channel uploads it to the team's SharePoint library, without distinguishing channel types. | Found: Each private and shared channel has its own SharePoint site for file storage and collaboration. | Fix: Add the qualification immediately after the channel-storage statement: 'Private and shared channels each have their own SharePoint site for file storage and collaboration.' Cite https://learn.microsoft.com/sharepoint/intro-to-file-collaboration. | Source: https://learn.microsoft.com/sharepoint/intro-to-file-collaboration
-- [unsupported, blocker] Governance guidance: At rollout / applicability: Users with NativeFileEntryPoints disabled do not see the new quick sharing search. | Found: Searched: Teams quick sharing search enable disable admin center TeamsFilesPolicy NativeFileEntryPoints PowerShell Graph. Read Set-CsTeamsFilesPolicy and native-upload guidance; neither establishes that this setting hides the new search. The page itself calls this relationship unstated. | Fix: Replace 'Confirm that users with NativeFileEntryPoints disabled in their Teams Files policy do not see the new search.' with 'Check whether users with NativeFileEntryPoints disabled in their Teams Files policy see the new search.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout / command: Get-CsTeamsFilesPolicy without a selector retrieves all configured Teams Files policies for inspection. | Found: the Get-CsTeamsFilesPolicy cmdlet is called without any additional parameters; this returns a collection of all the teams files policies configured for use in your organization. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsfilespolicy to sources; it documents the unqualified command used to inspect every configured policy. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsfilespolicy
+- [contradicted, blocker] controls[2].governs; Governance controls: external-chat row / applicability: FileSharingInChatswithExternalUsers decides whether users can share files in chats with external users. | Found: If file sharing is disabled, users do not see the paperclip (Attach) icon in external chats but can still paste links and share it. Teams treats these links like any other link. | Fix: Replace controls[2].governs and the rendered row label with 'Whether users can attach files in chats with external (federated) users'. Add to its note: 'When disabled, users can still paste existing file links.' This qualification is documented at https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats. | Source: https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats
+- [unsupported, blocker] Governance guidance: Before rollout, first bullet / command: Checking each policy with Get-CsTeamsFilesPolicy establishes which users have native entry points enabled and external file sharing on. | Found: Searched: Get-CsTeamsFilesPolicy user policy assignments which users. Read Get-CsTeamsFilesPolicy: it lists policy instances. Get-CsUserPolicyAssignment search excerpts separately describe effective user assignments; no user-assignment output documented for Get-CsTeamsFilesPolicy. | Fix: Replace the first Before rollout bullet with 'Check each Teams Files policy with Get-CsTeamsFilesPolicy, so you know which policies enable OneDrive and SharePoint entry points and file attachments in external chats.' The reference at https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsfilespolicy documents policy configurations, not which users receive them.
 -->

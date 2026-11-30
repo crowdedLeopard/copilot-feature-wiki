@@ -3,7 +3,7 @@
   "roadmapId": 486696,
   "title": "Outlook for Mac: agents in Copilot Chat",
   "status": "verified",
-  "date": "2026-11-23",
+  "date": "2026-11-30",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 44,
-    "confirmed": 44,
+    "claims": 50,
+    "confirmed": 50,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: the roadmap facts, control paths, commands and licensing statements are supported. It correctly distinguishes included agents from pay-as-you-go agents and qualifies availability management for tenants not yet migrated to unified app management.",
+  "summary": "The briefing passes: the roadmap facts, agent controls, defaults and licensing are supported by the sources checked. The cited Learn pages opened successfully in this run; the briefing correctly distinguishes general agent guidance from the still-undocumented Mac-specific experience.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: risk",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "This item adds declarative agent support to Copilot Chat in Outlook for Mac.",
+      "claim": "This item adds declarative agent support in Copilot Chat in Outlook for Mac.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We will be adding declarative agents support in Copilot Chat in Outlook. This roadmap item tracks availability in Outlook for Mac.",
@@ -59,12 +59,12 @@
     },
     {
       "n": 4,
-      "where": "front matter: previewDate",
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The item lists Current Channel.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"releasePhase\": [\"Current Channel\", \"General Availability\"]",
       "severity": null,
       "fix": null
     },
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phases are Current Channel and General Availability.",
+      "claim": "The item lists General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"Current Channel\", \"General Availability\"]",
@@ -83,7 +83,7 @@
       "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed on this roadmap item.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the listed cloud; other clouds are not listed.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "front matter: platforms; Scope; rationale: impact",
       "type": "record",
-      "claim": "Mac is the only platform listed on this item.",
+      "claim": "Mac is the only platform listed for this item.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Mac\"]",
@@ -103,9 +103,20 @@
     },
     {
       "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-10-08T23:04:12.",
+      "claim": "The roadmap modification timestamp is 2026-10-08T23:04:12.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-10-08T23:04:12\"",
@@ -113,10 +124,21 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; rationale: risk",
+      "n": 10,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap item states no licence or price of its own.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We will be adding declarative agents support in Copilot Chat in Outlook. This roadmap item tracks availability in Outlook for Mac.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Declarative agents configure Copilot for scenarios by adding custom instructions, knowledge and actions.",
+      "claim": "A declarative agent configures Copilot for a scenario with custom instructions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/agents-overview",
       "quote": "Declarative agents enable you to configure Copilot for specific scenarios by adding custom instructions, additional knowledge, and actions to automate business processes.",
@@ -124,10 +146,32 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing",
+      "n": 12,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Declarative agents can add custom knowledge from Microsoft 365 data sources and Copilot connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/agents-overview",
+      "quote": "Custom knowledge to connect Microsoft 365 data sources (such as Teams messages, Copilot connectors, SharePoint, and OneDrive) or external data via Microsoft 365 Copilot connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Declarative agents can include custom actions integrating with APIs to interact with external systems.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/agents-overview",
+      "quote": "Custom actions to integrate with APIs to interact with external systems in real-time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Why it matters",
       "type": "availability",
-      "claim": "Microsoft Learn lists Outlook among the Microsoft 365 apps where declarative agents run.",
+      "claim": "Learn lists Outlook among the Microsoft 365 apps where declarative agents run.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/agents-overview",
       "quote": "Channels: Run in Microsoft 365 Copilot and Microsoft 365 apps like Teams, Word, Excel, and Outlook.",
@@ -135,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Copilot Chat users can discover and use agents from the chat experience.",
@@ -146,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 16,
       "where": "What's changing",
       "type": "applicability",
-      "claim": "Agent access can be controlled and configured in the Microsoft 365 admin center.",
+      "claim": "Access to agents in Copilot Chat is controlled and configured in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
       "quote": "Control and configure access to agents within the Microsoft 365 admin center.",
@@ -157,43 +201,32 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Declarative agents can use custom knowledge from Microsoft 365 data sources and Copilot connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/agents-overview",
-      "quote": "Custom knowledge to connect Microsoft 365 data sources (such as Teams messages, Copilot connectors, SharePoint, and OneDrive) or external data via Microsoft 365 Copilot connectors.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Declarative agents can include custom actions that integrate with APIs to interact with external systems.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/agents-overview",
-      "quote": "Custom actions to integrate with APIs to interact with external systems in real-time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Open questions",
+      "n": 17,
+      "where": "What's changing; Open questions; front matter: changes",
       "type": "absence",
-      "claim": "No Microsoft Learn page specifically describing this Mac agent-support item was found as of November 2026.",
+      "claim": "No Microsoft Learn page specifically documenting the Mac agent item was found as of November 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Outlook for Mac\" \"agents\" \"Copilot Chat\" 486696; \"486696\" \"declarative agents\" \"Outlook\" \"Mac\". Opened agents-overview, manage-agents-copilot-chat and Microsoft 365 Copilot release-notes; no feature-specific Mac page found.",
+      "quote": "Searched: \"486696\" \"Outlook\" Mac agents Copilot release notes; Outlook Mac declarative agents Copilot Chat 486696 Microsoft Learn. Opened Copilot release notes and agents-overview; results covered general agents or Mac chat, not this Mac agent item.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
+      "n": 18,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "The Microsoft 365 Copilot release notes have no entry for roadmap ID 486696 at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"486696\" \"Outlook\" Mac agents Copilot release notes. Opened https://learn.microsoft.com/microsoft-365/copilot/release-notes and searched its full fetched text for 486696, 481559 and Mac agent references; no 486696 entry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "The Copilot release notes document integrated declarative-agent extensibility for classic Outlook for Windows under roadmap ID 481559.",
+      "claim": "The release notes document integrated extensibility experience support for declarative agents in classic Outlook for Windows under roadmap ID 481559.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "We added integrated extensibility experience support for declarative agents in Copilot Chat in Outlook. This release note covers availability in classic Outlook for Windows. Roadmap ID: 481559",
@@ -201,43 +234,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "The cited Copilot release notes have no entry for roadmap ID 486696.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: fetched https://learn.microsoft.com/microsoft-365/copilot/release-notes for 486696, 481559 and Mac/declarative-agent combinations. Found Windows item 481559 twice and no 486696.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: defaultState; Why it matters; Open questions",
-      "type": "default",
-      "claim": "Included declarative agents are available by default subject to existing Teams and Microsoft 365 app store settings, supporting defaultState on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
-      "quote": "These agents are available by default and are found in the store based on your existing store settings for Teams and Microsoft 365 apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: licensing.model and notes; Scope",
-      "type": "licensing",
-      "claim": "The licensing model is mixed, with included agents and consumption billing depending on the user's licence and agent grounding.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
-      "quote": "Declarative agents that are grounded in instructions and public websites are included with Copilot Chat (Basic), and Microsoft 365 Copilot (Basic) and (Premium). Access to agents that use shared tenant data are pay-as-you-go only.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 20,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "front matter: licensing; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Instruction- and public-website-grounded declarative agents are included with Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) and (Premium).",
+      "claim": "Declarative agents grounded in instructions and public websites are included with Copilot Chat (Basic).",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
       "quote": "Declarative agents that are grounded in instructions and public websites are included with Copilot Chat (Basic), and Microsoft 365 Copilot (Basic) and (Premium).",
@@ -246,42 +246,53 @@
     },
     {
       "n": 21,
-      "where": "Cost and licensing",
+      "where": "front matter: licensing; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Agent use comes with the Microsoft 365 Copilot (Premium) licence.",
+      "claim": "Declarative agents grounded in instructions and public websites are included with Microsoft 365 Copilot (Basic).",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
-      "quote": "No action is needed to enable agents for Microsoft 365 Copilot (Premium). The use of agents comes with Microsoft 365 Copilot (Premium) license.",
+      "quote": "Declarative agents that are grounded in instructions and public websites are included with Copilot Chat (Basic), and Microsoft 365 Copilot (Basic) and (Premium).",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "Cost and licensing; Risk assessment: Data exposure; rationale: cost",
-      "type": "cost",
-      "claim": "For Basic licences, agents accessing shared tenant data such as SharePoint or Graph Connector content are billed based on metered consumption.",
+      "where": "front matter: licensing; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Declarative agents grounded in instructions and public websites are included with Microsoft 365 Copilot (Premium).",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
-      "quote": "For Copilot Chat (Basic) and Microsoft 365 (Basic) licenses, agents that access shared tenant data, such as SharePoint or Graph Connector content, are billed based on metered consumption.",
+      "quote": "Declarative agents that are grounded in instructions and public websites are included with Copilot Chat (Basic), and Microsoft 365 Copilot (Basic) and (Premium).",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The documented pay-as-you-go agent setup requires a new or existing Copilot Studio subscription.",
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Included declarative agents are available by default, supporting defaultState on with the stated store-settings qualification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
-      "quote": "You must set up or use an existing Copilot Studio subscription.",
+      "quote": "These agents are available by default and are found in the store based on your existing store settings for Teams and Microsoft 365 apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Existing Teams and Microsoft 365 app store settings determine which included agents are found in the store.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
+      "quote": "These agents are available by default and are found in the store based on your existing store settings for Teams and Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "Why it matters; Cost and licensing",
       "type": "default",
-      "claim": "Pay-as-you-go agents are off by default for Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) users.",
+      "claim": "Pay-as-you-go agents are off by default for Copilot Chat (Basic) users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
       "quote": "Pay-as-you-go agents are turned off by default for Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) users",
@@ -289,10 +300,65 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 26,
+      "where": "Why it matters; Cost and licensing",
+      "type": "default",
+      "claim": "Pay-as-you-go agents are off by default for Microsoft 365 Copilot (Basic) users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
+      "quote": "Pay-as-you-go agents are turned off by default for Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
       "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The use of agents comes with the Microsoft 365 Copilot (Premium) licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
+      "quote": "No action is needed to enable agents for Microsoft 365 Copilot (Premium). The use of agents comes with Microsoft 365 Copilot (Premium) license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing; Risk assessment: Data exposure; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "A pay-as-you-go billing policy budget triggers email notifications.",
+      "claim": "For Copilot Chat (Basic), agents accessing shared tenant data such as SharePoint or Graph Connector content are billed by metered consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
+      "quote": "For Copilot Chat (Basic) and Microsoft 365 (Basic) licenses, agents that access shared tenant data, such as SharePoint or Graph Connector content, are billed based on metered consumption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing; Risk assessment: Data exposure; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "For Microsoft 365 (Basic) licences, agents accessing shared tenant data are billed by metered consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
+      "quote": "For Copilot Chat (Basic) and Microsoft 365 (Basic) licenses, agents that access shared tenant data, such as SharePoint or Graph Connector content, are billed based on metered consumption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Pay-as-you-go agent billing needs a new or existing Copilot Studio subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
+      "quote": "You must set up or use an existing Copilot Studio subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "A budget on a pay-as-you-go billing policy triggers email notifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/setup-pay-as-you-go",
       "quote": "When you set a budget amount, it triggers email notifications based on your organization's spending relative to that limit.",
@@ -300,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 32,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "A billing policy budget does not enforce a spending cap or stop usage.",
+      "claim": "The billing policy budget is not enforced and does not stop usage when exceeded.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/setup-pay-as-you-go",
       "quote": "However, the system doesn't enforce the budget or prevent your organization from exceeding it. Usage can continue uninterrupted even after the budget is surpassed, ensuring no disruption to the service.",
@@ -311,43 +377,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "controls[0].note; Cost and licensing; Governance controls",
-      "type": "licensing",
-      "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The documented Graph block operation is a beta preview API.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/overview",
-      "quote": "Block (preview) | POST /copilot/admin/catalog/packages/{id}/block | Block a package to prevent its usage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Open questions",
-      "type": "behaviour",
-      "claim": "The documented beta block API is not supported in production applications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[0].ui; Governance guidance; Governance controls table",
+      "n": 33,
+      "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "The block control is reached through Microsoft 365 admin center > Agents > All agents > agent > Block.",
+      "claim": "The agent block control is at Microsoft 365 admin center > Agents > All agents > agent > Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "Select Agents > All agents. In the All agents page, select an agent from the list of agents. In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
@@ -355,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[0].api; Governance controls table",
+      "n": 34,
+      "where": "controls[0].api",
       "type": "command",
-      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package to prevent its use.",
+      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package to prevent its usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Block a Copilot package to prevent its usage. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
@@ -366,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[0].governs and scope; Risk assessment; Governance controls",
+      "n": 35,
+      "where": "controls[0].governs; Governance guidance",
       "type": "applicability",
-      "claim": "The agent block control restricts access across the whole organisation.",
+      "claim": "Blocking an agent restricts its access across the organization.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "Block and unblock | Restrict access to an agent across the organization, preventing any user from using it.",
@@ -377,21 +410,21 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Change & support; Governance controls",
+      "n": 36,
+      "where": "controls[0]; Risk assessment: Change & support; Governance controls",
       "type": "applicability",
-      "claim": "Blocking Agent Builder or Copilot Studio agents affects availability and functionality in Copilot and other hosts including Outlook.",
+      "claim": "Blocking agents created with Copilot Agent Builder or Copilot Studio affects Copilot and other host products including Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Blocking or unblocking an agent that you created by using Microsoft Copilot Agent Builder and Microsoft Copilot Studio affects its availability and functionality in Microsoft Copilot. It also affects availability and functionality in other host products, such as Microsoft Outlook",
+      "quote": "It also affects availability and functionality in other host products, such as Microsoft Outlook, Microsoft Teams, or other Microsoft 365 applications.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 37,
       "where": "controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "Blocking a SharePoint or Microsoft Foundry agent only affects its availability in Copilot Chat.",
+      "claim": "Blocking an agent created with SharePoint affects only its availability in Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
@@ -399,10 +432,43 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[1].ui; Governance controls table",
+      "n": 38,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Blocking an agent created with Microsoft Foundry affects only its availability in Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].note; Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "The Graph block operation is beta/preview, not an API supported for production use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].note; Cost and licensing; Governance controls",
+      "type": "licensing",
+      "claim": "The Package Management API requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "The printed Teams admin center path through Teams apps, Manage apps, the app, Users and groups, Availability and Edit availability reaches Available to.",
+      "claim": "Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to is the availability path.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "Select the Users and groups tab. Under Select to manage who this app is installed for or available to in your organization, select Availability. Select Edit availability. Select the required option from Available to menu.",
@@ -410,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[1].api; Governance controls table",
+      "n": 42,
+      "where": "controls[1].api",
       "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone is a MicrosoftTeams cmdlet call that sets the app's availability to Everyone.",
+      "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone sets app availability to Everyone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
       "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone\nUpdates the availability value for Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b) to Everyone.",
@@ -421,21 +487,54 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[1].governs; Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "App centric management lets administrators assign users or groups per app or Copilot agent to control who can add and use it.",
+      "n": 43,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The reference describes Update-M365TeamsApp as a Microsoft Teams app cmdlet in the MicrosoftTeams module.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "This functionality lets you specify which users and groups can use each app or a copilot agent and you can control it on a per-app basis. To allow users to add and use an app or a Copilot agent, you must assign users or groups to an app.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Module: MicrosoftTeams PowerShell module. This cmdlet updates app state and app available values for the Microsoft Teams app.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 44,
+      "where": "controls[1].governs; Risk assessment: Security & identity; Governance guidance",
+      "type": "applicability",
+      "claim": "App-centric management assigns users or groups per app or Copilot agent to control who can add and use it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "To allow users to add and use an app or a Copilot agent, you must assign users or groups to an app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note; Scope; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Before unified app management migration, apps and agents must be allowed in both Teams admin center and Microsoft 365 admin center Integrated apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "If your organization isn't migrated to unified app management, allow apps and Copilot agents in Teams admin center and under the Integrated apps page in Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope; Governance controls; Why it matters",
+      "type": "applicability",
+      "claim": "After unified app management migration, either admin center can manage availability across Teams, Outlook and Microsoft Copilot apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
+      "quote": "Ensures org-wide defaults for both admin centers are in sync and governs app availability across Teams, Outlook, and Microsoft Copilot apps",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
       "where": "controls[1].note; Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "App availability changes, including UI and PowerShell changes, can take up to 24 hours to apply.",
+      "claim": "UI or PowerShell availability changes can take up to 24 hours to apply.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "UI or PowerShell changes take up to 24 hours to apply to all users, consistent with anytime UI or PowerShell updates occur, not just immediately after migration completion.",
@@ -443,8 +542,8 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "n": 48,
+      "where": "Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
       "claim": "In rare cases availability changes can take up to six days to appear in the client.",
       "status": "supported",
@@ -454,70 +553,37 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[1].note; Scope; Governance guidance",
-      "type": "applicability",
-      "claim": "Before unified app management migration, apps and Copilot agents must be allowed in both Teams admin center and Microsoft 365 admin center Integrated apps.",
+      "n": 49,
+      "where": "front matter: licensing.model; Scope",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects included public-data agents and pay-as-you-go shared-tenant-data agents for Basic licences.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "If your organization isn't migrated to unified app management, allow apps and Copilot agents in Teams admin center and under the Integrated apps page in Microsoft 365 admin center.",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
+      "quote": "Agents that use public data are available for Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) licenses. Access to agents that use shared tenant data are pay-as-you-go only.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Scope; Governance controls",
-      "type": "applicability",
-      "claim": "After unified app management migration, either Teams admin center or Microsoft 365 admin center Integrated apps can manage availability.",
+      "n": 50,
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Variable cost reflects the documented pay-as-you-go metered consumption for shared-tenant-data agents on Basic licences.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "If your organization is migrated to unified app management, allow apps and Copilot agents in Teams admin center or under the Integrated apps page in Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The Update-M365TeamsApp reference describes the cmdlet as updating the Microsoft Teams app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "This cmdlet updates app state and app available values for the Microsoft Teams app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Why it matters; Scope; Governance controls",
-      "type": "applicability",
-      "claim": "Unified app management synchronises availability between the admin centres and governs availability across Teams, Outlook and Microsoft Copilot apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
-      "quote": "After your tenant is unified, all changes to org-wide settings, agent app, status, or availability in TAC are automatically synchronized in MAC and vice versa. Ensures org-wide defaults for both admin centers are in sync and governs app availability across Teams, Outlook, and Microsoft Copilot apps",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing",
-      "type": "record",
-      "claim": "The roadmap record specifies no feature-specific licence or price.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "We will be adding declarative agents support in Copilot Chat in Outlook. This roadmap item tracks availability in Outlook for Mac.",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
+      "quote": "For Copilot Chat (Basic) and Microsoft 365 (Basic) licenses, agents that access shared tenant data, such as SharePoint or Graph Connector content, are billed based on metered consumption.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-23T02:05:39.039Z",
+    "at": "2026-11-30T10:32:07.494Z",
     "summary": {
       "links": 11,
-      "unreachable": 0,
+      "unreachable": 9,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -528,13 +594,13 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/plugins/agents-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
@@ -543,38 +609,38 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/uam-tac-mac",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/setup-pay-as-you-go",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -583,29 +649,33 @@
         "side": "ui",
         "governs": "Whether an agent is blocked for the whole organisation, including in Outlook",
         "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Agents",
           "All agents",
           "Block"
         ],
-        "missing": []
+        "missing": [
+          "Agents",
+          "All agents",
+          "Block"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether an agent is blocked for the whole organisation, including in Outlook",
         "docs": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/copilot/admin",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which users and groups can use each agent",
         "docs": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Teams apps",
           "Manage apps",
@@ -615,16 +685,24 @@
           "Edit availability",
           "Available to"
         ],
-        "missing": []
+        "missing": [
+          "Teams apps",
+          "Manage apps",
+          "Users and groups",
+          "Select to manage who this app is installed for or available to in your organization",
+          "Availability",
+          "Edit availability",
+          "Available to"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which users and groups can use each agent",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-        "reachable": true,
+        "reachable": false,
         "token": "Update-M365TeamsApp",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -634,6 +712,12 @@
       "date": "2026-11-22",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-23",
+      "status": "verified",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

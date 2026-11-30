@@ -59,18 +59,20 @@ changes:
     note: "First briefing: a roadmap-described header icon for Viva Glint service administrators; no setting or separate licence is documented yet."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 39 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 42 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-23"
+  status: "held"
+  date: "2026-11-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 36
-  unconfirmed: 1
+  claims: 42
+  confirmed: 38
+  unconfirmed: 2
   contradicted: 2
-  attempts: 0
+  attempts: 1
   hash: "48406d8d597124e032d4d9dd2a026189"
 ---
 
@@ -162,10 +164,12 @@ cost: Low. Viva Glint already needs a Viva Suite or Viva Glint subscription; the
 impact: Low. Only Viva Glint service administrators, who are the owners of the app and typically no more than five people, are named as seeing the icon.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] front matter: defaultState; Why it matters; Risk assessment: Change & support / default: The announcement icon is on by default and will appear for service administrators without configuration. | Found: Searched: Viva Glint announcement icon header hide disable default service administrators; "Viva Glint" "newsletter" "header" settings default hide. Read roadmap, newsletter-register and manage-general-settings; none explicitly states automatic rollout or enablement requirements for this icon. | Fix: Set defaultState to "unknown". Replace the second Why it matters paragraph with: "Microsoft has not stated whether the announcement icon appears without configuration. Microsoft Learn documents no setting that hides the icon at the time of writing (November 2026)." Replace 'nothing needs configuring first' in Change & support with 'no configuration requirement is documented'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Viva Glint service administrators are typically no more than five people. | Found: Searched: Viva Glint Service Administrator role assign Microsoft Graph PowerShell API; "Viva Glint" "Service Administrator" "Graph". Opened post-provisioning-next-steps and read role-definitions excerpts. They recommend no more than five admins, not an observed typical population. | Fix: Remove ', who are the owners of the app and typically no more than five people' from the impact rationale. The remaining sentence is: 'Low. Only Viva Glint service administrators are named as seeing the icon.'
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist directs readers to configure blog email notifications, but the controls table has no row for that control. | Found: At rollout: 'follow the blog and turn on Get Email Notifications.' The table contains only Service Administrator assignment and the absent announcement-icon hiding switch. | Fix: The At rollout notification-setting step has no control row. Narrow it to reference-only advice: 'Point administrators who want email alerts to the Viva Glint newsletter page.'
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist directs readers to change an approved sender list, but the controls table has no allowlisting row. | Found: After rollout: 'Add notifications@communityhub.microsoft.com to your approved sender list if administrators report that blog emails do not arrive.' Neither table row covers an approved sender list. | Fix: The After rollout approved-sender-list step has no control row. Replace it with: 'Refer administrators whose blog emails do not arrive to the Not receiving notifications? section of the Viva Glint newsletter page.'
+- [unsupported, minor] rationale: impact / behaviour: Viva Glint service administrators are typically no more than five people. | Found: Searched: "Viva Glint" "Service Administrator" "typically" five. Opened post-provisioning-next-steps and read role-definitions excerpts. The pages recommend no more than five administrators; neither reports a typical actual population. | Fix: Replace the impact rationale with: "Low. Only Viva Glint service administrators are named as seeing the icon."
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist tells readers to configure blog email notifications, but that control has no table row. | Found: At rollout: 'follow the blog and turn on Get Email Notifications.' The controls table contains only Service Administrator assignment and the absent icon-hiding switch. | Fix: Replace the At rollout email-alert step with: "Point administrators who want email alerts to the Viva Glint newsletter page."
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist tells readers to change the approved sender list, but that control has no table row. | Found: After rollout: 'Add notifications@communityhub.microsoft.com to your approved sender list'. The controls table contains only Service Administrator assignment and the absent icon-hiding switch. | Fix: Replace the After rollout approved-sender-list step with: "Refer administrators whose blog emails do not arrive to the Not receiving notifications? section of the Viva Glint newsletter page."
 -->

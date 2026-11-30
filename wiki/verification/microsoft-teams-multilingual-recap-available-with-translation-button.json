@@ -1,0 +1,650 @@
+{
+  "slug": "microsoft-teams-multilingual-recap-available-with-translation-button",
+  "roadmapId": 567458,
+  "title": "Microsoft Teams: change the language of a multilingual intelligent meeting recap after it is generated",
+  "status": "held",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-30",
+    "reasons": [
+      "2 blocking findings (claims 35, 36)"
+    ]
+  },
+  "counts": {
+    "claims": 45,
+    "confirmed": 43,
+    "unconfirmed": 2,
+    "contradicted": 0,
+    "blocker": 2,
+    "major": 0,
+    "minor": 4
+  },
+  "summary": "Hold: the rollout guidance promises that the new translation button supports nine languages, although the documentation describes the automatic recap and the briefing itself leaves the button's languages unresolved. The cost rationale also treats an unpublished separate charge as proof that communication is the only new cost. The cited controls are documented, but conflicting Microsoft guidance about their effect needs to be acknowledged.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap plans to let users change the meeting recap's language after generation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "After meeting recap is automatically generated in the translation language chosen during the meeting, users can continue to change the language of the meeting recap after its generated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; summary",
+      "type": "record",
+      "claim": "The roadmap says the initial recap is generated automatically in the translation language chosen during the meeting.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "After meeting recap is automatically generated in the translation language chosen during the meeting",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is August CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2026\", \"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapId",
+      "type": "record",
+      "claim": "This is roadmap item 567458.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 567458; \"modified\": \"2026-08-12T22:47:48\"; \"products\": [\"Microsoft Teams\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Intelligent meeting recap for multilingual meetings translates the recap into each participant's language.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Intelligent meeting recap for multilingual meetings translates the meeting's recap into each participant's language.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Cost and licensing; Scope",
+      "type": "behaviour",
+      "claim": "The initial multilingual recap appears after the meeting in the language each participant selected for live translated transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "When the meeting ends, the recap appears in the language each participant selected for live translated transcription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Scope: Languages",
+      "type": "availability",
+      "claim": "The documented multilingual recap currently supports English, Spanish, Japanese, French, German, Portuguese, Italian, Mandarin (Simplified Chinese) and Korean.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Intelligent meeting recap for multilingual meetings currently supports translation in the following languages: English, Spanish, Japanese, French, German, Portuguese, Italian, Mandarin (Simplified Chinese), and Korean.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "The documented multilingual recap does not currently support events optimized for large audiences, such as town halls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Intelligent meeting recap for multilingual meetings doesn't currently support events optimized for large audiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters; Governance guidance; Open questions",
+      "type": "availability",
+      "claim": "Learn still labels multilingual recap Public preview while the roadmap lists Rolling out with General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "This feature is currently in Public preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The intelligent recap Learn page does not describe changing the language after recap generation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams \"recap\" \"change the language\" translation languages; \"recap\" \"translation button\" language Teams. Opened intelligent-recap-calls-meetings in full and previous-year-release-notes; text describes automatic translation, not the new button.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Intelligent recap requires a Microsoft 365 subscription including Teams, or Microsoft 365 without Teams plus a separate Teams license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "You must assign your users a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing; controls[0]; Scope; rationales",
+      "type": "licensing",
+      "claim": "Intelligent recap requires a Teams Premium or Microsoft Copilot license for each user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "You must assign a Teams Premium license or Microsoft Copilot license to your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; controls[0].note; Risk assessment; Cost and licensing",
+      "type": "licensing",
+      "claim": "The meeting or event organizer must have Teams Premium for attendees to use live translated transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "The meeting or event organizer must have a Teams Premium license for attendees to use live translated transcription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The 2025 Microsoft 365 Copilot release notes list translated multilingual intelligent recap under Copilot and Teams Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Translated Intelligent meeting recap for multilingual meetings (Copilot and Teams Premium)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "Intelligent recap is automatically available to users with its required licenses and policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Intelligent recap is automatically available to users in your organization with the following required licenses and policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; Why it matters; Risk assessment: Autonomy",
+      "type": "default",
+      "claim": "The new translation capability is user-opt-in: users choose whether to change their recap's language.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "users can continue to change the language of the meeting recap after its generated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Licenses can be assigned through Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page. Select a product. On the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a license to a user through Microsoft Graph PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].api; Governance controls table and prose; Governance guidance",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policyname> -AllowIntelligentRecap $false turns off intelligent recap for all meetings, whether transcripts are saved or not.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts",
+      "quote": "Turning off intelligent recap disables intelligent recap for all meetings, regardless of whether transcripts are saved. Set-CsTeamsMeetingPolicy -Identity <policyname> -AllowIntelligentRecap $false",
+      "severity": "minor",
+      "fix": "Keep the call, but append to controls[1].note and the governance paragraph: 'The Set-CsTeamsMeetingPolicy reference says AllowIntelligentRecap has not been fully released and the setting will have no effect, unlike this guidance.' Reference: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy."
+    },
+    {
+      "n": 24,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not documented a Teams admin center switch for turning intelligent recap on or off.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams admin center meeting policies AllowIntelligentRecap intelligent recap toggle Copilot and other AI. Opened intelligent-recap-without-saving-transcripts and enhanced-teams-experience; the disable guidance gives PowerShell, not an admin UI toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Meeting transcription is controlled at Teams admin center > Meetings > Meeting policies > policy > Transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy that you want to edit or create a new one. Toggle Transcription On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true allows transcription for the specified meeting policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Set-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowTranscription $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].note; Risk assessment; Governance guidance; Governance controls prose",
+      "type": "applicability",
+      "claim": "Turning Transcription off in the meeting policy turns off live translated transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "To turn off Live translated transcription, set Transcription to Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].governs and note; Scope: Prerequisites; Governance guidance",
+      "type": "applicability",
+      "claim": "Intelligent recap depends on transcription being allowed and becomes unavailable for users whose Transcription policy is off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/enhanced-teams-experience",
+      "quote": "If you toggle the Transcription setting to Off in your Meeting policies, intelligent meeting recap isn't available for users with this policy.",
+      "severity": "minor",
+      "fix": "Narrow controls[2].governs to 'Whether users can transcribe meetings, which transcript-based intelligent recap and live translated transcription depend on'; use 'transcript-based intelligent recap' in its note, the prerequisite and matching guidance. Add: 'The transcript-free recap page documents AI summaries even when recording and transcription are not enabled.' Cite the already listed https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts."
+    },
+    {
+      "n": 29,
+      "where": "Scope: Prerequisites",
+      "type": "applicability",
+      "claim": "A policy allowing recording is needed for the full intelligent recap experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "For the full recap experience for meetings and events, you must assign a policy that allows recording for your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Scope: Meeting types",
+      "type": "role",
+      "claim": "For Teams events, only organizers, co-organizers and presenters can access intelligent recap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "For Teams events, intelligent recap is available only to organizers, co-organizers, and presenters. Attendees don't have access to intelligent recap.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure",
+      "type": "admin-path",
+      "claim": "Users can share a meeting recap with specified external attendees using the Recap tab > Share > Share via Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "To share the recap via Outlook with specified external attendees, after the meeting, in the Recap tab, users can select Share > Share via Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[3]; summary; Why it matters; Governance controls prose",
+      "type": "absence",
+      "claim": "No separate admin UI or automation setting for the recap translation button is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams multilingual recap translation button change language admin policy PowerShell setting. Opened intelligent-recap-calls-meetings and intelligent-recap-without-saving-transcripts; searched Set-CsTeamsMeetingPolicy text for recap and translation; no button-specific setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "Microsoft has not published a price or license rule specific to the new translation button.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams multilingual intelligent recap translation button pricing license meter charge; Teams intelligent recap translation button separate license price consumption billing. Opened intelligent-recap-calls-meetings, enhanced-teams-experience and licensing-enhance-teams; no button-specific rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter for the recap translation feature is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams multilingual intelligent recap translation button pricing license meter charge; Teams intelligent recap translation button separate license price consumption billing. Read intelligent-recap-calls-meetings and licensing-enhance-teams; no recap-translation meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance guidance: At rollout; Open questions",
+      "type": "availability",
+      "claim": "The new button can switch a generated recap to another of the nine supported languages.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"recap\" \"translation button\" language Teams; Teams \"recap\" \"change the language\" translation languages. Read intelligent-recap-calls-meetings and previous-year-release-notes: nine languages describe automatic recap, not the button.",
+      "severity": "blocker",
+      "fix": "Replace the first At rollout bullet with: 'Tell licensed users that the roadmap describes changing a recap to another language after generation; the button's supported languages are not yet documented. The existing multilingual recap does not currently support town halls.' Keep the open question about the button's language list."
+    },
+    {
+      "n": 36,
+      "where": "rationale: cost",
+      "type": "cost",
+      "claim": "Because Microsoft publishes no separate charge for the button, communication is the only new cost.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams intelligent recap translation button separate license price consumption billing; Teams multilingual intelligent recap translation button pricing license meter charge. Read intelligent-recap-calls-meetings and licensing-enhance-teams; neither states the button has no additional charge.",
+      "severity": "blocker",
+      "fix": "Replace the cost rationale with: 'Low. Known indirect costs are communication and help-desk time for users already licensed for intelligent recap. Microsoft has not published a price or licence rule specific to the translation button.'"
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "The feature description does not document a change in who can read the recap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams recap on demand translation processing data location permissions sign in multilingual recap. Read intelligent-recap-calls-meetings and privacy/intelligent-recap; the latter gives general security and residency commitments, not a button-specific processing mechanism or new permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "The Teams Premium overview answers 'No, contact support for assistance' to whether admins can turn intelligent meeting recap on or off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/enhanced-teams-experience",
+      "quote": "Intelligent meeting recap | No, contact support for assistance.",
+      "severity": "minor",
+      "fix": "Append to that sentence: 'This conflicts with the transcript-free recap guidance, which documents Set-CsTeamsMeetingPolicy -Identity <policyname> -AllowIntelligentRecap $false.' Both pages are already cited."
+    },
+    {
+      "n": 39,
+      "where": "rationale: risk; Why it matters; Governance controls prose",
+      "type": "applicability",
+      "claim": "As part of intelligent recap, multilingual recap remains within the existing security boundaries and intelligent recap license and meeting-policy controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap",
+      "quote": "Intelligent recap automatically inherits your organization's security, compliance, and privacy policies for Microsoft Teams.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap to sources for the existing-security-boundaries premise. Keep the button-specific processing question open."
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/enhanced-teams-experience",
+      "quote": "Teams Premium is an add-on license that provides the following enhancements to Teams:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft Teams and Microsoft Copilot (Microsoft 365) as products.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-08-12T22:47:48.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-12T22:47:48\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No new sign-in, permission or connection is described for the translation button.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams recap on demand translation processing data location permissions sign in multilingual recap. Read intelligent-recap-calls-meetings and privacy/intelligent-recap; neither describes a new sign-in, permission or connection for the button.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The location and mechanism of on-demand recap translation processing are not described specifically for this button.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams recap on demand translation processing data location permissions sign in multilingual recap. Opened privacy/intelligent-recap in full: general security and residency commitments, but no button-specific processing location or storage/regeneration mechanism.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T10:32:05.392Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 5,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 2,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=567458",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/enhanced-teams-experience",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which users hold a Teams Premium or Microsoft Copilot licence, which intelligent recap requires",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "product",
+          "Assign licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which users hold a Teams Premium or Microsoft Copilot licence, which intelligent recap requires",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether intelligent recap, multilingual recap included, is available to users with a meeting policy",
+        "docs": "https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts",
+        "reachable": false,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": false
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether users can transcribe meetings, which intelligent recap and live translated transcription depend on",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "reachable": false,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Transcription"
+        ],
+        "missing": [
+          "Meetings",
+          "Meeting policies",
+          "Transcription"
+        ]
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users can transcribe meetings, which intelligent recap and live translated transcription depend on",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "reachable": false,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

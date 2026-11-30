@@ -1,0 +1,1222 @@
+{
+  "slug": "microsoft-intune-intune-suite-endpoint-privilege-management-on-single-session-azure-virtua",
+  "roadmapId": 399928,
+  "title": "Microsoft Intune: Endpoint Privilege Management on single-session Azure Virtual Desktop",
+  "status": "held",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-30",
+    "reasons": [
+      "9 blocking findings (claims 2, 4, 6, 8, 43, 57, 65, 66, 76)"
+    ]
+  },
+  "counts": {
+    "claims": 85,
+    "confirmed": 74,
+    "unconfirmed": 0,
+    "contradicted": 11,
+    "blocker": 9,
+    "major": 0,
+    "minor": 8
+  },
+  "summary": "Hold: four automation rows create a policy container rather than set the elevation controls they promise. The page also overstates the protection provided by deny rules and omits Microsoft's qualification that Windows 10 functionality is not guaranteed.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Intune path reaches the Endpoint Privilege Management enablement setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+      "quote": "On Basics, enter the following properties: ... On Configuration settings ... Endpoint Privilege Management: Set to Enabled (default).",
+      "severity": "minor",
+      "fix": "Use 'Endpoint security > Endpoint Privilege Management > Policies > Create Policy > Windows > Windows elevation settings policy > Create > Basics > Configuration settings > Endpoint Privilege Management'. Basics is a pass-through page for entering the policy name."
+    },
+    {
+      "n": 2,
+      "where": "controls[0].api; controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/configurationPolicies with technologies and templateReference enables EPM on targeted session hosts.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
+      "quote": "Create a new deviceManagementConfigurationPolicy object. ... technologies ... Technologies for this policy. ... templateReference ... Template reference information",
+      "severity": "blocker",
+      "fix": "Set controls[0].api to null and remove the note's claim that technologies and templateReference set enablement. This reference creates the policy object, not the enablement setting or its assignment; no EPM-specific enablement setting instance was verified. Keep the Policy Authoring permission note."
+    },
+    {
+      "n": 3,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Intune path reaches Default elevation response.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+      "quote": "On Basics, enter the following properties: ... On Configuration settings ... Default elevation response: Configure how this device manages elevation requests for files that don't match a rule",
+      "severity": "minor",
+      "fix": "Use 'Endpoint security > Endpoint Privilege Management > Policies > Create Policy > Windows > Windows elevation settings policy > Create > Basics > Configuration settings > Default elevation response'."
+    },
+    {
+      "n": 4,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/configurationPolicies sets the default response to elevation requests for files with no rule.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
+      "quote": "Create a new deviceManagementConfigurationPolicy object. ... settingCount ... Number of settings ... templateReference ... Template reference information",
+      "severity": "blocker",
+      "fix": "Set controls[1].api to null: the cited operation creates a policy container and documents no property that sets Default elevation response. A separate settings operation exists, but no EPM-specific default-response setting instance was verified."
+    },
+    {
+      "n": 5,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Intune path reaches Elevation type in an elevation rules policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/create-elevation-rules",
+      "quote": "On Basics ... On Configuration settings, add a rule ... select Edit instance to open its Rule properties page ... Elevation conditions ... Elevation type",
+      "severity": "minor",
+      "fix": "Use 'Endpoint security > Endpoint Privilege Management > Policies > Create Policy > Windows > Windows elevation rules policy > Create > Basics > Configuration settings > Edit instance > Rule properties > Elevation conditions > Elevation type'. The omitted items are pass-through pages or headings."
+    },
+    {
+      "n": 6,
+      "where": "controls[2].api; controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/configurationPolicies with templateReference determines which files run elevated and their elevation type.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
+      "quote": "Create a new deviceManagementConfigurationPolicy object. ... templateReference ... Template reference information",
+      "severity": "blocker",
+      "fix": "Set controls[2].api to null and remove the note's implication that templateReference sets file identification or elevation type. The reference creates the policy container; no EPM rule setting instance was verified."
+    },
+    {
+      "n": 7,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Intune path reaches Reporting scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+      "quote": "On Basics ... On Configuration settings ... Send elevation data for reporting: By default, this behavior is set to Yes. When set to yes, you can then configure a Reporting scope.",
+      "severity": "minor",
+      "fix": "Use 'Endpoint security > Endpoint Privilege Management > Policies > Create Policy > Windows > Windows elevation settings policy > Create > Basics > Configuration settings > Reporting scope'. Retain the note that this setting is shown when Send elevation data for reporting is Yes."
+    },
+    {
+      "n": 8,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/configurationPolicies sets how much elevation data session hosts report to Microsoft.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
+      "quote": "Create a new deviceManagementConfigurationPolicy object. ... settingCount ... Number of settings",
+      "severity": "blocker",
+      "fix": "Set controls[3].api to null: this operation creates a policy container, with no documented property selecting Reporting scope. A separate settings operation exists, but no EPM-specific reporting setting instance was verified."
+    },
+    {
+      "n": 9,
+      "where": "controls[4].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Endpoint security > Endpoint Privilege Management > Elevation requests is the UI location for support-approved request approval.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/manage-support-approvals",
+      "quote": "go to Endpoint security > Endpoint Privilege Management > Elevation requests tab. ... Selecting a row opens that entries elevation request properties ... they can select Approve or Deny.",
+      "severity": "minor",
+      "fix": "For the approval control use 'Endpoint security > Endpoint Privilege Management > Elevation requests > request > Approve'. The existing path correctly reaches the requests list but stops before the approval control."
+    },
+    {
+      "n": 10,
+      "where": "controls[4].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/elevationRequests/{privilegeManagementElevationRequestId}/approve approves an elevation request.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-epmgraphapiservice-privilegemanagementelevationrequest-approve?view=graph-rest-beta",
+      "quote": "approve action ... POST https://graph.microsoft.com/beta/deviceManagement/elevationRequests/{privilegeManagementElevationRequestId}/approve",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[5].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Tenant administration > Roles > All roles > Create > Basics > Permissions reaches custom Intune role permission selection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
+      "quote": "choose Tenant administration > Roles > All roles > Create. ... On the Basics page ... On the Permissions page, choose the permissions you want to use with this role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[5].api; controls[5].note; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/deviceManagement/roleDefinitions creates a role whose granted permissions are set through rolePermissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/deviceManagement/roleDefinitions ... rolePermissions ... List of Role Permissions this role is allowed to perform.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk and impact",
+      "type": "default",
+      "claim": "EPM on session hosts is admin-opt-in and does nothing until an administrator licenses it and assigns an enabling elevation settings policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "Intune provisions the components only when an elevation settings policy is received, and the policy expresses the intent to enable Endpoint Privilege management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.model and notes; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, with EPM included in named Microsoft 365 bundles and otherwise obtained through an add-on subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/planning-guide",
+      "quote": "Microsoft 365 E5 and E7 include everything in E3, plus Endpoint Privilege Management ... For customers on other plans, Suite is available as a separate subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap status remains In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026, which has passed as of the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: clouds; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "title; front matter: products; What's changing",
+      "type": "record",
+      "claim": "This Microsoft Intune roadmap item extends EPM elevation rules and policy to managing standard users on single-session Azure Virtual Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Intune: Intune Suite - Endpoint Privilege Management on single session Azure Virtual Desktop ... you can use Endpoint Privilege Management elevation rules and policy to more easily manage standard users on Azure Virtual Desktop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "EPM lets standard users run approved tasks with administrator privileges, including application installs and driver updates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/overview",
+      "quote": "users can run as a standard user (without administrator rights) and complete tasks that require elevated privileges. Tasks that commonly require administrative privileges are application installs ... updating device drivers",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "Learn documents AVD single-session VMs as supported even though the roadmap still says In development.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "Endpoint Privilege Management supports the following virtual platforms: ... Azure Virtual Desktop (AVD) single-session virtual machines (VMs)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The EPM planning page also lists Windows 365 as a supported virtual platform.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "Endpoint Privilege Management supports the following virtual platforms: ... Azure Virtual Desktop (AVD) single-session virtual machines (VMs) ... Windows 365",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Intune treats AVD personal VMs the same as Windows Enterprise physical desktops.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/solutions/azure-virtual-desktop",
+      "quote": "Intune treats Azure Virtual Desktop personal VMs the same as Windows Enterprise physical desktops.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Elevation settings policies enable EPM and set its default elevation response.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+      "quote": "Enable or disable EPM on a device. ... Set default rules for elevation requests for any files that don't match an elevation rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Why it matters",
+      "type": "applicability",
+      "claim": "The same EPM policy, reporting and approval mechanisms can be used for supported AVD session hosts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "Azure Virtual Desktop (AVD) single-session virtual machines (VMs) ... These policies are: Elevation settings policy ... Elevation rules policy ... Managed elevations vs unmanaged elevations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Elevation rules define file elevation behaviour using automatic, user confirmed, elevate as current user, support approved or deny types.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/overview",
+      "quote": "Elevation rules policy - defines elevation behavior for binaries or scripts based on criteria. ... Automatic ... User confirmed ... Elevate as Current User ... Support approved ... Deny",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Intune provisions EPM components only after a device receives an elevation settings policy expressing intent to enable EPM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "Intune provisions the components only when an elevation settings policy is received, and the policy expresses the intent to enable Endpoint Privilege management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; Why it matters; rationale: cost",
+      "type": "licensing",
+      "claim": "EPM requires a subscription in addition to Intune Plan 1 or Plan 2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "This feature requires a subscription in addition to Microsoft Intune Plan 1 or Plan 2.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "An EPM-elevated application has full administrative capability on the device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "The result is that the application has full administrative capability on the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure; controls[3].note",
+      "type": "default",
+      "claim": "Send elevation data for reporting defaults to Yes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+      "quote": "Send elevation data for reporting: By default, this behavior is set to Yes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure; controls[3].note",
+      "type": "default",
+      "claim": "The default Reporting scope is Diagnostic data and all endpoint elevations and sends elevation details to Microsoft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+      "quote": "Diagnostic data and all endpoint elevations - This option sends diagnostic data to Microsoft about the health of the client components AND data about all elevations happening on the endpoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Collected elevation reporting can include users' business justifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+      "quote": "Business justification ... User input is saved and can be reviewed through logs if the Reporting scope includes collection of endpoint elevations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Elevate as current user runs under the signed-in user's account and preserves the user's profile context.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "This type of elevation runs the elevated process under the signed-in user's own account ... This preserves the user's profile paths, environment variables, and personalized settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft states that Elevate as current user increases exposure to user-specific data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "Security tradeoff: Understand that this mode increases exposure to user-specific data. ... Use this mode only when virtual account elevation causes application failures.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Require user confirmation as the default elevation response allows users to request elevation of files without an elevation rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+      "quote": "The default elevation response applies to all files that don't match an elevation rule, as a result the Require user confirmation setting allows all files to be elevated by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends Deny all requests or Require support approval instead of Require user confirmation as the default response.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "Set the default elevation response to Require support approval or Deny rather than Require user confirmation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Rules that trust a publisher certificate let any application signed with it elevate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "How certificate rules can allow any app signed by that certificate to elevate. Exercise caution for vendors who might sign all their apps with the same certificate.",
+      "severity": "minor",
+      "fix": "Replace with 'Broad certificate rules can allow any app signed by that certificate to elevate.' The source describes a risk of broad rules, not an unconditional property of every rule that includes a certificate."
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends restricting rules to a file path that standard users cannot modify.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "specify a required File path ... when the path points to a location that standard users can't modify, such as a secured system directory.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Files located on network shares are not supported in EPM rule definitions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "Files located on network shares aren't supported and shouldn't be used in rule definitions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Automatic rules elevate applications without user input.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "For automatic elevation rules, EPM automatically elevates these applications without input from the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Deny rules always take precedence and provide a backstop for tools that must never run elevated.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/intune/epm/create-elevation-rules",
+      "quote": "Allow child processes to run elevated ... rule evaluation for the child process is skipped, including deny rules. This means a child process may run elevated even when an explicit deny rule exists for that process.",
+      "severity": "blocker",
+      "fix": "Replace the risk sentence with 'Deny rules take precedence when EPM evaluates rules for a file, but allowing child processes to run elevated skips that evaluation, including deny rules.' Replace the checklist clause 'add deny rules for tools that must never run elevated' with 'add deny rules for tools whose direct EPM elevation must be blocked'."
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "absence",
+      "claim": "Intune has no notification mechanism for administrators receiving new support-approved elevation requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/manage-support-approvals",
+      "quote": "Because Intune doesn't have a way to notify admins about new elevation requests, admins should plan to check the tab regularly for pending requests.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance controls",
+      "type": "applicability",
+      "claim": "Elevation settings, including the default response, are device-scoped and apply to all users on the device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+      "quote": "These client settings, including the default elevation response, are device-scoped and apply to all users on the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Trial",
+      "type": "licensing",
+      "claim": "The advanced-capability trial lasts 90 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/add-ons",
+      "quote": "Duration: 90 days",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Trial",
+      "type": "licensing",
+      "claim": "The trial covers up to 250 users per tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/add-ons",
+      "quote": "Maximum users: 250 per tenant",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Trial",
+      "type": "licensing",
+      "claim": "Each tenant can have one trial per advanced capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/add-ons",
+      "quote": "Trial limit: One trial per capability per tenant",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: Trial",
+      "type": "licensing",
+      "claim": "The trial is followed by a 30-day grace period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/add-ons",
+      "quote": "After the trial ends, a 30-day grace period begins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft's Dev Box guide assigns Microsoft Intune Endpoint Privilege Management licences to users in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/dev-box/how-to-elevate-privilege-dev-box",
+      "quote": "In the Microsoft 365 admin center, go to Billing > Your products, and select Microsoft Intune Endpoint Privilege Management. ... On the Users tab, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "Microsoft publishes no EPM licensing statement specific to Azure Virtual Desktop beyond the general EPM requirement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Endpoint Privilege Management\" \"Azure Virtual Desktop\" \"licensing\"'. Read EPM planning, FAQ, Intune licensing, add-ons and Dev Box licensing; results gave general EPM requirements, not AVD-specific EPM terms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope: Machines; Governance guidance: Before rollout",
+      "type": "availability",
+      "claim": "Intune supports single-session AVD VMs running Windows Enterprise and configured as personal remote desktops.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/solutions/azure-virtual-desktop",
+      "quote": "For single-session, Intune supports Azure Virtual Desktop VMs that are: ... Running Windows Enterprise. ... Set up as personal remote desktops in Azure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: Device requirements; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "EPM devices must be Microsoft Entra joined or Microsoft Entra hybrid joined.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "To use Endpoint Privilege Management, devices must be: ... Microsoft Entra joined or Microsoft Entra hybrid joined",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Device requirements; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "EPM requires devices enrolled in Intune or co-managed with Configuration Manager.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "Enrolled in Intune or Microsoft Configuration Manager co-managed (no workload requirements)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Scope: Device requirements; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Devices need clear connectivity to required EPM endpoints without SSL inspection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "Devices must also have clear line of sight (without SSL-Inspection) to the required endpoints for Endpoint Privilege Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope: Device requirements",
+      "type": "availability",
+      "claim": "EPM supports only 64-bit operating system architectures.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "Endpoint Privilege Management is only compatible with 64-bit Operating System Architectures, including Arm64.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Scope: Device requirements",
+      "type": "availability",
+      "claim": "The planning page lists supported Windows 11 and Windows 10 builds without qualifying Windows 10 support.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "On October 14, 2025, Windows 10 reached end of support ... Windows 10 is an allowed version in Intune ... functionality won't be guaranteed and can vary.",
+      "severity": "blocker",
+      "fix": "Replace 'the planning page lists the supported Windows 11 and Windows 10 builds' with 'the planning page lists eligible Windows 11 and Windows 10 builds, but says Windows 10 reached end of support on October 14, 2025 and its functionality is not guaranteed and can vary'."
+    },
+    {
+      "n": 58,
+      "where": "Scope: Multi-session; Open questions",
+      "type": "absence",
+      "claim": "The planning page lists single-session AVD VMs but does not list AVD multi-session hosts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Endpoint Privilege Management\" \"multi-session\"'. Read EPM planning's virtual-platform list and EPM FAQ: both name AVD single-session and Windows 365. General Intune multi-session guidance adds no EPM-specific support statement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Scope: Clouds; Open questions",
+      "type": "availability",
+      "claim": "The EPM planning page's cloud requirements list Public cloud, GCC High and DoD, without naming GCC separately.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "Cloud requirements ... Public cloud ... Sovereign cloud environments: ... U.S. Government Community Cloud (GCC) High ... U.S. Department of Defense (DoD)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[0].note; Scope: Roles; Governance guidance",
+      "type": "role",
+      "claim": "EPM policy authoring requires an Intune role with Endpoint Privilege Management Policy Authoring permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "Endpoint Privilege Management Policy Authoring - This permission is required to work with policy or data and reports for Endpoint Privilege Management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[5].note; Scope: Roles; Governance guidance",
+      "type": "role",
+      "claim": "Handling support-approved requests requires Endpoint Privilege Management Elevation Requests permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "Endpoint Privilege Management Elevation Requests - This permission is required to work with support approved elevation requests that are submitted by users for approval",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[4].note; Governance controls",
+      "type": "role",
+      "claim": "Reviewing and approving elevation requests requires view and manage rights for the Elevation Requests permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/manage-support-approvals",
+      "quote": "An Intune admin must have view and manage rights for the Endpoint Privilege Management Elevation Requests permission before they can review and approve elevation requests.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[4].note; Governance controls table",
+      "type": "applicability",
+      "claim": "Administrators can see and manage only elevation requests within their configured scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/manage-support-approvals",
+      "quote": "Admins can only view and manage requests that fall within their configured scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[5].note; Governance controls table",
+      "type": "role",
+      "claim": "Creating custom Intune roles requires the Intune Service Administrator role in Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
+      "quote": "To create, edit, or assign roles, your account must have the following role in Microsoft Entra ID: ... Intune Service Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls: opening sentence",
+      "type": "admin-path",
+      "claim": "All EPM controls live under Endpoint security > Endpoint Privilege Management.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
+      "quote": "In the Microsoft Intune admin center, choose Tenant administration > Roles > All roles > Create.",
+      "severity": "blocker",
+      "fix": "Replace 'All EPM controls live in the Microsoft Intune admin center under Endpoint security > Endpoint Privilege Management' with 'EPM policies are managed in the Microsoft Intune admin center under Endpoint security > Endpoint Privilege Management'. The page's own RBAC control is elsewhere."
+    },
+    {
+      "n": 66,
+      "where": "Governance controls: opening sentence",
+      "type": "applicability",
+      "claim": "All EPM controls are assigned to groups of users or devices.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/intune/epm/manage-support-approvals",
+      "quote": "Requests that are submitted require Intune administrators to approve the request on a case-by-case basis.",
+      "severity": "blocker",
+      "fix": "Narrow the opening sentence to 'EPM policies are managed in the Microsoft Intune admin center under Endpoint security > Endpoint Privilege Management and can be assigned to groups of users or devices, which is how AVD session hosts are brought into scope.' Group assignment describes policies, not approval decisions or every control."
+    },
+    {
+      "n": 67,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Elevation rules take effect only on devices also targeted by an elevation settings policy that enables EPM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/create-elevation-rules",
+      "quote": "For elevation rules to take effect, devices must have an elevation settings policy targeted that enables EPM.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Conflicting elevation settings policies cause the client to revert to its default behaviour until resolved.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "When a device receives two separate elevation settings policies with conflicting values, the EPM client reverts to the default client behavior until the conflict is resolved.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "An Enable Endpoint Privilege Management policy conflict resolves to enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "If Enable Endpoint Privilege Management is in conflict, the default behavior of the client is to Enable EPM.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling EPM deactivates its client components on the next policy sync.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+      "quote": "If a device has EPM disabled, the client components are deactivated on the next policy sync.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "EPM components are removed after a seven-day delay when disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+      "quote": "There's a delay of seven days before the EPM components are removed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "An elevation rules policy created in the Intune admin center can contain up to 100 elevation rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/create-elevation-rules",
+      "quote": "You can add up to 100 elevation rules per elevation rules policy from Microsoft Intune admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls; controls[0].note",
+      "type": "behaviour",
+      "claim": "The Graph configuration policy reference lists endpointPrivilegeManagement as a technologies value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
+      "quote": "technologies ... Technologies for this policy. Possible values are: ... enrollment, endpointPrivilegeManagement, unknownFutureValue",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "The endpointSecurityEndpointPrivilegeManagement template family is documented as the family for EPM elevation rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/intune-deviceconfigv2-devicemanagementconfigurationtemplatefamily?view=graph-rest-beta",
+      "quote": "endpointSecurityEndpointPrivilegeManagement | 17 | Template Family for EPM Elevation Rules",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The elevation request approval API is beta and Microsoft says Intune beta APIs are subject to more frequent change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-epmgraphapiservice-privilegemanagementelevationrequest-approve?view=graph-rest-beta",
+      "quote": "Microsoft supports Intune /beta APIs, but they are subject to more frequent change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Governance controls: final sentence",
+      "type": "role",
+      "claim": "Policies, reports and requests all require Endpoint Privilege Management Policy Authoring permission.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/intune/epm/manage-support-approvals",
+      "quote": "only Intune administrators who have the following role-based access control (RBAC) permissions in Intune can view and manage elevation requests: ... Endpoint Privilege Management Elevation Requests",
+      "severity": "blocker",
+      "fix": "Replace the final sentence with 'Policies and reports need Endpoint Privilege Management Policy Authoring; reviewing and approving elevation requests needs view and manage rights for Endpoint Privilege Management Elevation Requests.' Do not present Policy Authoring as the request permission."
+    },
+    {
+      "n": 77,
+      "where": "Governance guidance: At rollout and After rollout",
+      "type": "consistency",
+      "claim": "The checklist directs readers to build rules from and review the Elevation report, but the controls table has no reporting-access row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Build elevation rules policies from the Elevation report ... Review the Elevation report for unmanaged elevations ... The six table rows cover enablement, default response, rules, reporting scope, approvals and role creation, not report access.",
+      "severity": "minor",
+      "fix": "Remove the checklist phrases 'from the Elevation report' and the bullet 'Review the Elevation report for unmanaged elevations, which show users who still hold local administrator rights on the VM.' Those reporting-access steps have no corresponding control row."
+    },
+    {
+      "n": 78,
+      "where": "Governance guidance: Before rollout",
+      "type": "consistency",
+      "claim": "The checklist tells administrators to assign EPM licences, but the table contains no licence-assignment control.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Confirm which licence covers EPM in your tenant ... and assign it to the AVD users in scope. ... The controls table contains no licence-assignment row.",
+      "severity": "minor",
+      "fix": "Remove 'and assign it to the AVD users in scope' from the checklist bullet. Keep the advice to confirm the applicable licence; do not add a new control row as part of this correction."
+    },
+    {
+      "n": 79,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
+      "type": "date",
+      "claim": "Microsoft 365 E5 and E7 inclusion of EPM starts in July 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/planning-guide",
+      "quote": "Starting July 2026, Suite capabilities are distributed across Microsoft 365 license tiers: ... Microsoft 365 E5 and E7 include everything in E3, plus Endpoint Privilege Management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "front matter: licensing.notes; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "EPM can be licensed as a standalone add-on or as part of the Intune Suite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/dev-box/how-to-elevate-privilege-dev-box",
+      "quote": "Endpoint Privilege Management is an add-on to Microsoft Intune. Before you can use Endpoint Privilege Management, you must license the add-in in your tenant either standalone or as part of the Intune Suite.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "summary; What's changing; Why it matters; rationale: risk",
+      "type": "licensing",
+      "claim": "The tenant must license EPM before using its policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/overview",
+      "quote": "Before you can use Endpoint Privilege Management policies, you must license EPM in your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "controls[1].note; Governance controls table",
+      "type": "default",
+      "claim": "Not Configured for Default elevation response behaves as Deny all requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+      "quote": "Not Configured: This option functions the same as Deny all requests.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "controls[3].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Reporting scope is configurable when Send elevation data for reporting is Yes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+      "quote": "When set to yes, you can then configure a Reporting scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Unmanaged elevations can identify users exercising existing administrator rights outside EPM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "Unmanaged elevation: All file elevations that happen without use of Endpoint Privilege Management. These elevations can happen when a user with administrative rights uses the Windows default action of Run as administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "controls[0..3].scope; Governance controls",
+      "type": "applicability",
+      "claim": "EPM policies can be targeted to groups containing users or devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/overview",
+      "quote": "EPM can be configured using three types of policies, which all can be targeted at groups of users or devices:",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T10:32:02.140Z",
+    "summary": {
+      "links": 15,
+      "unreachable": 0,
+      "uiPaths": 6,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 6,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=399928",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/epm/deployment-planning",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/epm/overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/epm/create-elevation-rules",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/epm/manage-support-approvals",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/solutions/azure-virtual-desktop",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/fundamentals/planning-guide",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/fundamentals/add-ons",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/azure/dev-box/how-to-elevate-privilege-dev-box",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/intune-deviceconfigv2-devicemanagementconfigurationtemplatefamily?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-epmgraphapiservice-privilegemanagementelevationrequest-approve?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether EPM is enabled on targeted session hosts",
+        "docs": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+        "reachable": true,
+        "segments": [
+          "Endpoint security",
+          "Endpoint Privilege Management",
+          "Policies",
+          "Create Policy",
+          "Windows",
+          "Windows elevation settings policy",
+          "Create",
+          "Configuration settings",
+          "Endpoint Privilege Management"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether EPM is enabled on targeted session hosts",
+        "docs": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/configurationPolicies",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Default response to elevation requests for files with no rule",
+        "docs": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+        "reachable": true,
+        "segments": [
+          "Endpoint security",
+          "Endpoint Privilege Management",
+          "Policies",
+          "Create Policy",
+          "Windows",
+          "Windows elevation settings policy",
+          "Create",
+          "Configuration settings",
+          "Default elevation response"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Default response to elevation requests for files with no rule",
+        "docs": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/configurationPolicies",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which files may run elevated, and by which elevation type",
+        "docs": "https://learn.microsoft.com/intune/epm/create-elevation-rules",
+        "reachable": true,
+        "segments": [
+          "Endpoint security",
+          "Endpoint Privilege Management",
+          "Policies",
+          "Create Policy",
+          "Windows",
+          "Windows elevation rules policy",
+          "Create",
+          "Configuration settings",
+          "Edit instance",
+          "Elevation type"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which files may run elevated, and by which elevation type",
+        "docs": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/configurationPolicies",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "How much elevation data session hosts report to Microsoft",
+        "docs": "https://learn.microsoft.com/intune/epm/manage-elevation-settings",
+        "reachable": true,
+        "segments": [
+          "Endpoint security",
+          "Endpoint Privilege Management",
+          "Policies",
+          "Create Policy",
+          "Windows",
+          "Windows elevation settings policy",
+          "Create",
+          "Configuration settings",
+          "Reporting scope"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "How much elevation data session hosts report to Microsoft",
+        "docs": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationpolicy-create?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/configurationPolicies",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Approval of support-approved elevation requests",
+        "docs": "https://learn.microsoft.com/intune/epm/manage-support-approvals",
+        "reachable": true,
+        "segments": [
+          "Endpoint security",
+          "Endpoint Privilege Management",
+          "Elevation requests"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Approval of support-approved elevation requests",
+        "docs": "https://learn.microsoft.com/graph/api/intune-epmgraphapiservice-privilegemanagementelevationrequest-approve?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/elevationRequests",
+        "found": true
+      },
+      {
+        "index": 5,
+        "side": "ui",
+        "governs": "Which endpoint security permissions a custom Intune role grants",
+        "docs": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
+        "reachable": true,
+        "segments": [
+          "Tenant administration",
+          "Roles",
+          "All roles",
+          "Create",
+          "Basics",
+          "Permissions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 5,
+        "side": "api",
+        "governs": "Which endpoint security permissions a custom Intune role grants",
+        "docs": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/deviceManagement/roleDefinitions",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

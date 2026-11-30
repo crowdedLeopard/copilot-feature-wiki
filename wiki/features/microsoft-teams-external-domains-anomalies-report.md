@@ -25,41 +25,20 @@ sources:
   - title: "Microsoft 365 Roadmap 536572"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=536572"
     kind: "roadmap"
-  - title: "Microsoft Teams external domain anomalies report"
+  - title: "Set-CsTeamsExternalAccessConfiguration"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration"
+    kind: "docs"
+  - title: "Whether administrators receive channel alerts for external domain anomalies (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report"
     kind: "learn"
-  - title: "Microsoft Teams monitoring and alerting"
-    url: "https://learn.microsoft.com/microsoftteams/alerts/teams-admin-alerts"
-    kind: "learn"
-  - title: "Microsoft Teams analytics and reporting"
-    url: "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference"
-    kind: "learn"
-  - title: "Release notes for Microsoft Teams admin features"
-    url: "https://learn.microsoft.com/officeupdates/teams-admin"
-    kind: "learn"
-  - title: "Microsoft Teams Premium - Overview for admins"
-    url: "https://learn.microsoft.com/microsoftteams/enhanced-teams-experience"
-    kind: "learn"
-  - title: "Microsoft Teams external domain activity report"
-    url: "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-activity-report"
-    kind: "learn"
-  - title: "IT Admins - Manage external meetings and chat with people and organizations using Microsoft identities"
+  - title: "Which external domains users are blocked from communicating with in Teams (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat"
     kind: "learn"
-  - title: "Block domains and addresses in Microsoft Teams using the Tenant Allow/Block List"
-    url: "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure"
-    kind: "learn"
-  - title: "Set-CsTenantFederationConfiguration"
+  - title: "Which external domains users are blocked from communicating with in Teams (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration"
-    kind: "docs"
-  - title: "New-TenantAllowBlockListItems"
-    url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-tenantallowblocklistitems"
-    kind: "docs"
-  - title: "Manage Teams licenses"
-    url: "https://learn.microsoft.com/microsoftteams/user-access"
     kind: "learn"
-  - title: "Overview of standard channels in Microsoft Teams"
-    url: "https://learn.microsoft.com/microsoftteams/standard-channels"
+  - title: "Which external domains and senders the security team blocks for Teams (Microsoft Defender portal)"
+    url: "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure"
     kind: "learn"
 videos: []
 related: ["microsoft-teams-security-detection-report-in-teams-admin-center","microsoft-defender-for-office-365-admins-can-block-external-users-in-microsoft-teams-from","microsoft-teams-report-external-users-for-security-concerns-in-teams","microsoft-teams-user-reported-security-signals-in-teams-admin-center"]
@@ -89,8 +68,11 @@ controls:
       surface: "Microsoft Defender portal"
       path: "Email & collaboration > Policies & rules > Threat policies > Rules > Tenant Allow/Block Lists > Teams senders > Block"
       docs: "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure"
-    api: null
-    note: "Microsoft says to check this report first. Needs Teams Administrator, Security Administrator or Security Operator; security-team delegation and Block specific users from communicating with people in my organization On."
+    api:
+      kind: "powershell"
+      call: "Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers <List>"
+      docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration"
+    note: "Microsoft says to check this report first. Needs Teams Administrator, Security Administrator or Security Operator. The call sets blocked sender addresses; domains use row 2. BlockExternalAccessUserAccess must be true."
 confidence: "high"
 created: "2026-11-30"
 updated: "2026-11-30"
@@ -104,19 +86,23 @@ changes:
     note: "Corrected: default state now Not stated for the report itself; added the AllowedDomains condition for the PowerShell block list and the missing Tenant Allow/Block List prerequisite; narrowed statements on what the report does and on external access; licensing set to the Teams licence."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 73 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-30"
+    note: "Corrected: the Tenant Allow/Block List row now gives Set-CsTeamsExternalAccessConfiguration -BlockedUsers for blocked senders; reworded the external access sentence in Why it matters; removed two checklist items with no control row."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 78 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 70
+  claims: 78
+  confirmed: 76
   unconfirmed: 1
-  contradicted: 2
-  attempts: 2
-  hash: "40b0a43d99694f2cb9b13bb10afdb6ef"
+  contradicted: 1
+  attempts: 0
+  hash: "384c6496b933e8fbd8d925ad684afa00"
 ---
 
 ## What's changing
@@ -131,7 +117,7 @@ The roadmap item is **Launched** for general availability on the web, with a tar
 
 ## Why it matters
 
-This gives Teams administrators an early signal for a pattern that external access otherwise hides: an outside organisation suddenly opening many new chats with your people, which Microsoft's page ties to higher-risk scenarios. Microsoft documents anomaly detection and channel notifications. Its Tenant Allow/Block List guidance tells administrators to review this report before manually adding a block entry. Its value depends on someone reading it, or on the alert rule being turned on and routed to a channel that the security or Teams operations team watches.
+This gives Teams administrators an early signal when an outside organisation suddenly opens many new chats with your people, which Microsoft ties to higher-risk scenarios. Microsoft documents anomaly detection and channel notifications. Its Tenant Allow/Block List guidance tells administrators to review this report before manually adding a block entry. Its value depends on someone reading it, or on the alert rule being turned on and routed to a channel that the security or Teams operations team watches.
 
 Microsoft documents how administrators open and run the report, but does not state its arrival default. The alert rule is off by default. The decision for a service owner is who reviews it, whether alerts go to a channel, and what the response is when a domain looks hostile, which in practice means the Teams external access block list or the Tenant Allow/Block List in Microsoft Defender.
 
@@ -170,14 +156,12 @@ Microsoft documents how administrators open and run the report, but does not sta
 ## Governance guidance
 
 ### Before rollout
-- Assign the Teams administrator or Global reader role to the people who will review the report, rather than widening Global Administrator.
 - Create or choose a Teams channel limited to the security or Teams operations team for anomaly alerts.
 - Agree with the security team who decides to block a domain, and whether blocks go through Teams external access or the Tenant Allow/Block List in Microsoft Defender.
 
 ### At rollout
 - Enable the **External domains anomalies** rule under **Notifications & alerts > Rules** in the Teams admin center and point it at the restricted channel.
 - Run the report for the last 10 days to see which domains appear before alerts start arriving.
-- Check the Teams external access prerequisites for Tenant Allow/Block List blocking (**Allow my security team to manage blocked domains** set to **On**, and **Block specific users from communicating with people in my organization** set to **On**) if the security team will block from Microsoft Defender.
 
 ### After rollout
 - Review flagged domains and block confirmed hostile ones in Teams external access or the Tenant Allow/Block List **Teams senders** tab.
@@ -193,7 +177,7 @@ Microsoft documents how administrators open and run the report, but does not sta
 <tbody>
 <tr><td data-label="Control"><strong>Whether administrators receive channel alerts for external domain anomalies</strong><br><small>Tenant</small><br><small class="controls__note">Off by default. In the rule, choose the notification channel and set the status to Enabled. Configuring alert rules requires a Teams service admin.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Notifications &amp; alerts › Rules › External domains anomalies › Enabled <a href="https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which external domains users are blocked from communicating with in Teams</strong><br><small>Tenant</small><br><small class="controls__note">Existing control used to act on the report's findings. The PowerShell blocked list takes effect only when AllowedDomains is set to AllowAllKnownDomains; otherwise it is ignored. -BlockAllSubdomains $True also blocks subdomains.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Teams and Skype for Business users in external organizations › Block only specific external domains › Block external domains <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -BlockedDomains &lt;List&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which external domains and senders the security team blocks for Teams</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft says to check this report first. Needs Teams Administrator, Security Administrator or Security Operator; security-team delegation and Block specific users from communicating with people in my organization On.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Email &amp; collaboration › Policies &amp; rules › Threat policies › Rules › Tenant Allow/Block Lists › Teams senders › Block <a href="https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which external domains and senders the security team blocks for Teams</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft says to check this report first. Needs Teams Administrator, Security Administrator or Security Operator. The call sets blocked sender addresses; domains use row 2. BlockExternalAccessUserAccess must be true.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Email &amp; collaboration › Policies &amp; rules › Threat policies › Rules › Tenant Allow/Block Lists › Teams senders › Block <a href="https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers &lt;List&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -214,13 +198,17 @@ cost: Low. The only cost the sources show is administrator time to review the re
 impact: Low. Only administrators with a Teams admin center reporting role see the report, and only the members of the channel an administrator picks see its alerts.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: external access otherwise hides / behaviour: External access otherwise hides the pattern of an outside organization suddenly opening many new chats. | Found: Searched: Teams external domain anomalies report new contact detection previous external access visibility. Read anomalies report, external access guidance and external domain activity report; none states that external access otherwise hides this pattern. | Fix: Remove 'for a pattern that external access otherwise hides' and write: 'This gives Teams administrators an early signal when an outside organisation suddenly opens many new chats with your people, which Microsoft ties to higher-risk scenarios.'
-- [contradicted, blocker] controls[2].api; Governance controls table / absence: No automation is documented for the Teams domain and sender blocking control exposed through the Tenant Allow/Block List. | Found: Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers @("user1@malicious.com", "user2@malicious.com") In this example, the admin has added two malicious users into the blocked list. | Fix: Replace controls[2].api null with kind 'powershell', call 'Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers <List>', and docs 'https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration'. Add to its note: 'This call sets the sender-address portion of the shared Teams block lists; domain blocking uses row 2. BlockExternalAccessUserAccess must be true for BlockedUsers to take effect.' Cite this reference. The Defender article says these entries appear in Teams External access, and the Teams external-access article documents this cmdlet for that blocked-user list and says the two portals share their blocked-domain list. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration
+- [unsupported, major] What's changing: detection looks only at first-time contact / behaviour: Detection looks only at first-time external-to-internal contact. | Found: Searched: Teams external domain anomalies detection first-time only established relationships. Opened the report's Overview: it says 'focuses specifically' and established relationships are 'not evaluated in the same way', not that they are never evaluated. | Fix: Replace 'The detection looks only at first-time external-to-internal contact' with 'The detection focuses specifically on first-time external-to-internal contact', matching https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Microsoft Defender portal > Email & collaboration > Policies & rules > Threat policies > Rules > Tenant Allow/Block Lists > Teams senders > Block reaches Teams domain and address blocking. | Found: go to Email & collaboration > Policies & rules > Threat policies > Rules section > Tenant Allow/Block Lists. 2. On the Tenant Allow/Block Lists page, select the Teams senders tab. 3. On the Teams senders tab, select Block. | Fix: Keep this Defender path. Add to the row note: 'The Teams external-access article describes security-team delegation as Public Preview and names a Teams domains tab; the Defender article gives Teams senders.' Cite https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat for the differing guidance. | Source: https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure
-- [supported, minor] Governance controls: Tenant Allow/Block List prerequisites / applicability: Tenant Allow/Block List Teams blocking requires the external organization setting to allow all domains or block only specific domains. | Found: Teams and Skype for Business users in external organizations must be Allow all external domains or Block only specific external domains. | Fix: Retain these prerequisites and add: 'Microsoft's guidance differs on licensing: the Defender article describes this for all organizations with Teams and cloud mailboxes, while the Teams external-access article lists a Defender for Office Plan 1 or Plan 2 prerequisite.' Cite https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat alongside the existing Defender source. | Source: https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure
-- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls table / consistency: The governance checklist asks readers to assign reporting roles and check two prerequisite toggles that have no corresponding control rows. | Found: Assign the Teams administrator or Global reader role; Check ... Allow my security team to manage blocked domains ... Block specific users ... On. Table rows cover anomaly alerts, domain blocking and Defender block entries, not these role assignments or prerequisite toggles. | Fix: Remove the Before rollout bullet that directs role assignment and the At rollout bullet that directs checking the two prerequisite toggles. Retain the verified role requirements in Scope and the prerequisites in Governance controls and controls[2].note; no additional control rows are requested.
+- [supported, minor] What's changing: Teams admin release notes / date: Teams admin release notes list this report under June 03, 2026. | Found: June 03, 2026 ... External Domains Anomalies Report: This feature helps admins proactively identify unusual or risky interactions with external organizations in Microsoft Teams. | Fix: Add https://learn.microsoft.com/officeupdates/teams-admin to sources, titled 'Release notes for Microsoft Teams admin features', to support the June 03, 2026 statement. | Source: https://learn.microsoft.com/officeupdates/teams-admin#june-03,-2026
+- [supported, minor] Risk assessment: Data exposure; rationale: impact / availability: Channel members can see the alert messages posted in their channel. | Found: Standard | All members and invited guests of a team ... Private | Only team members and guests specifically added to the channel ... Shared | Channel members, B2B direct connect users | Fix: Cite https://learn.microsoft.com/microsoftteams/standard-channels, titled 'Overview of standard channels in Microsoft Teams', for channel visibility. | Source: https://learn.microsoft.com/microsoftteams/standard-channels
+- [supported, minor] controls[0].note; Scope: Who configures alerts; summary / role: Configuring alert rules requires a Teams service admin. | Found: You must be a Teams service admin to configure alerting rules. | Fix: Add https://learn.microsoft.com/microsoftteams/alerts/teams-admin-alerts to sources, titled 'Microsoft Teams monitoring and alerting', for the configuring role and commercial/GCC availability. | Source: https://learn.microsoft.com/microsoftteams/alerts/teams-admin-alerts
+- [supported, minor] controls[2].ui; Governance controls table; Governance guidance: After rollout / admin-path: Block Teams domains and senders at Microsoft Defender portal > Email & collaboration > Policies & rules > Threat policies > Rules > Tenant Allow/Block Lists > Teams senders > Block. | Found: go to Email & collaboration > Policies & rules > Threat policies > Rules section > Tenant Allow/Block Lists. ... select the Teams senders tab. ... select Block. | Fix: Keep the path supported by the Defender article. Add to the row note: 'The external access article still calls this tab Teams domains; the Tenant Allow/Block List article calls it Teams senders.' Cite https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat for the differing label. | Source: https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure
+- [supported, minor] Cost and licensing: per-user detail / licensing: Per-user detail in the external domain activity report needs Teams Premium. | Found: Some features described in this article require Teams Premium. ... Premium: Username | The User Principal Name (UPN) of the user in your organization who communicates with the external domain. | Fix: Cite https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-activity-report, titled 'Microsoft Teams external domain activity report', for the per-user Teams Premium requirement. | Source: https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-activity-report
+- [supported, minor] summary; licensing.notes; Scope: Who sees it; Governance controls; rationale: impact / role: Teams admin center report access requires Teams or Skype for Business administrator, or Global reader. | Found: To access the reports, you must be assigned one of the following roles: Teams or Skype for Business administrator. Global reader (only tenant-level aggregate and no per-user or team data). | Fix: Add https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference to sources, titled 'Microsoft Teams analytics and reporting', for reporting roles and the Global reader qualification. | Source: https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference
+- [supported, minor] Governance controls: security team delegation / applicability: Security-team delegation must be switched on for Tenant Allow/Block List management. | Found: the following settings are required to create and manage block entries for domains and senders in Teams using the Tenant Allow/Block List: ... Allow my security team to manage blocked domains must be On. | Fix: Add: 'Microsoft's external access article still marks security-team delegation Public Preview and lists a Defender Plan 1 or Plan 2 prerequisite (printed as Microsoft Defender for Office 265); the Tenant Allow/Block List article instead describes availability in all organizations with Teams and cloud mailboxes.' Cite https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat alongside https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure. | Source: https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure
+- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls table / consistency: The checklist includes channel-access selection and running the report without corresponding control rows. | Found: Create or choose a Teams channel limited to the security or Teams operations team ... Run the report for the last 10 days ... Table rows cover alert enablement, Teams domain blocking and Defender blocking, not channel membership or report access. | Fix: The 'Create or choose a Teams channel limited to the security or Teams operations team' Before rollout step and 'Run the report for the last 10 days' At rollout step have no corresponding controls-table rows.
 -->

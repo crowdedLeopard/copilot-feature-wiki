@@ -66,18 +66,20 @@ changes:
     note: "First briefing for the GCC, GCC High and DoD web item; the Mac and Worldwide item 552595 is listed separately."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-23"
+  status: "held"
+  date: "2026-11-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
+  claims: 67
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 5
+  attempts: 1
   hash: "0d7febf632fec5658e7d3c68e7260aa7"
 ---
 
@@ -174,9 +176,14 @@ cost: Low. Microsoft's Copilot overview lists Outlook email drafting among the i
 impact: Medium. Users who compose email in Outlook on the web with Copilot in GCC, GCC High and DoD tenants would notice a changed drafting experience; the roadmap item names no other audience.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Data exposure; rationale: risk / absence: Microsoft has not described which data conversational drafting reads beyond the email being written. | Found: Draft with Copilot: Generates full-length email drafts from prompts based on thread context and organizational information. | Fix: Replace the broad absence in Data exposure and the risk rationale with 'The roadmap does not describe the data used by this government-cloud item.' Microsoft already describes thread context and organizational information for Outlook drafting generally; do not imply that no product guidance exists. | Source: https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-outlook-07420c70-099e-4552-8522-7d426712917b
+- [contradicted, blocker] summary; licensing.notes; Cost and licensing; Scope: Licences; Governance guidance; Open questions / absence: No Microsoft page states how conversational Outlook drafting is divided between users with and without the add-on licence. | Found: If you don't have a Microsoft Copilot add-on license ... you can use Copilot Chat in Outlook to ask questions about your inbox, calendar, meetings and other limited data ... "Draft an email update summarizing the customer escalations from this week." | Fix: Replace the repeated broad licensing gap with 'The cited overview does not distinguish this government-cloud roadmap item from existing Outlook drafting.' Microsoft's Outlook chat page documents drafting without the add-on and broader enterprise-data access with it; do not describe the product-level split as unpublished. | Source: https://support.microsoft.com/Outlook/copilot-outlook/chat-with-copilot-in-outlook
+- [contradicted, blocker] Scope: Rollout mechanics and prerequisites / absence: Neither the roadmap nor Learn states rollout mechanics for the Outlook Copilot experience. | Found: Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization. | Fix: Replace 'Rollout mechanics and prerequisites. Not stated by the roadmap or on Learn.' with 'The roadmap supplies no feature-specific rollout procedure or prerequisites.' Learn documents general Copilot deployment mechanics; it does not establish this government item's window. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
+- [contradicted, blocker] Scope: Rollout mechanics and prerequisites / absence: Microsoft documentation does not state prerequisites for the Outlook Copilot experience. | Found: Microsoft Copilot works with supported versions of classic Outlook and new Outlook for Windows and Mac. The user must have an Exchange Online mailbox for mailbox-grounded experiences. | Fix: Replace 'Rollout mechanics and prerequisites. Not stated by the roadmap or on Learn.' with 'The roadmap supplies no feature-specific rollout procedure or prerequisites.' This preserves the narrower gap without denying the documented product requirements. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope; front matter: changes / record: Roadmap item 552595 describes the same conversational email drafting feature separately. | Found: "id": 552595, "title": "Outlook: Draft, edit and format emails conversationally with Copilot in Outlook" | Fix: Add a roadmap source titled 'Microsoft 365 Roadmap 552595' with URL https://www.microsoft.com/microsoft-365/roadmap?id=552595 for the separate entry discussed in What's changing.
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist tells administrators to check user Copilot licence assignments, but the controls table contains no licence-assignment row. | Found: Check which users in the GCC, GCC High or DoD tenant hold a Microsoft 365 Copilot licence ... Controls table: Whether the Copilot app is blocked in Outlook and the Microsoft Copilot application. | Fix: Remove the 'Check which users in the GCC, GCC High or DoD tenant hold a Microsoft 365 Copilot licence' bullet from Before rollout: that control has no table row. Do not add a row.
+- [supported, minor] What's changing; Scope; front matter: changes / record: Roadmap item 552595 separately describes the same conversational drafting feature. | Found: "id": 552595, "title": "Outlook: Draft, edit and format emails conversationally with Copilot in Outlook" | Fix: Add the source 'Microsoft 365 Roadmap 552595', https://www.microsoft.com/microsoft-365/roadmap?id=552595, for the separately described item.
+- [contradicted, minor] Governance guidance: Before rollout / consistency: The licence-assignment check in the governance checklist has no corresponding controls-table row. | Found: Check which users in the GCC, GCC High or DoD tenant hold a Microsoft 365 Copilot licence ... Controls table: Whether the Copilot app is blocked in Outlook and the Microsoft Copilot application. | Fix: Remove the Before rollout bullet beginning 'Check which users in the GCC, GCC High or DoD tenant hold a Microsoft 365 Copilot licence'. Do not add a controls row.
 -->
