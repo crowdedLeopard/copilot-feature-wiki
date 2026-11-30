@@ -58,19 +58,23 @@ changes:
     note: "Corrected: live transcripts are documented as on by default on desktop, voice features currently need a Microsoft Copilot licence, the impact wording no longer limits subtitles to the quick composer, and the audio-storage note now covers feedback audio."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-30"
+    note: "Corrected: the page no longer says supported languages are unstated; it gives the voice FAQ's statement that voice works in all languages Microsoft Copilot supports."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-30"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "c26d9a4cf59acfb86cfc2b091721edb9"
+  contradicted: 0
+  attempts: 0
+  hash: "a432dcc94660d5ae82e18f8c33c50da1"
 ---
 
 ## What's changing
@@ -105,7 +109,8 @@ Microsoft documents live transcripts as on by default on desktop; users can turn
 **Change & support**
 
 - Microsoft Learn states there is no feature-specific toggle for admins to disable voice chat today. A separate control for subtitles is not yet documented.
-- Whether subtitles cover the user's speech, Copilot's replies or both, and which languages they support, is not stated.
+- Whether subtitles cover the user's speech, Copilot's replies or both is not stated.
+- Microsoft's voice FAQ says voice features are available in all languages supported by Microsoft Copilot; some words may be more prone to language or pronunciation errors.
 
 ## Cost and licensing
 
@@ -156,19 +161,11 @@ The same Windows page says web grounding for voice can be disabled by turning of
 ## Open questions
 
 - Is the "quick composer" the lightweight prompt box opened by the Copilot key or Win+C, or a different surface? Watch the Windows and Copilot Chat page on Microsoft Learn.
-- Do subtitles cover the user's speech, Copilot's spoken replies, or both, and in which languages?
+- Do subtitles cover the user's speech, Copilot's spoken replies, or both?
 - Will Microsoft add an admin control for voice chat or its subtitles? Watch Message center and the Copilot settings page.
 
 <!-- rationale
 risk: Low. Subtitles display a voice conversation the user is already having; Microsoft's Windows page says voice chat transcripts are stored and managed like regular Copilot conversations, and the roadmap describes no new data access.
 cost: Low. The only cost the sources show is help-desk and communication time. A price or licence rule specific to subtitles is not yet published; the Copilot requirements page sets the licence rules for Copilot and Copilot Chat.
 impact: Low. This roadmap item concerns users who start voice chats from the quick composer on desktop; nothing in the record changes what voice chat can reach or do.
--->
-
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support; Open questions / absence: The languages supported by voice subtitles are not stated. | Found: Voice features are available in all languages supported by Microsoft Copilot. For a complete list, see Supported languages for Microsoft Copilot. Some words may be more prone to language or pronunciation errors. | Fix: Remove the language-availability absence from Risk assessment and Open questions. Replace it in Risk assessment with: 'Microsoft's voice FAQ says voice features are available in all languages supported by Microsoft Copilot; some words may be more prone to language or pronunciation errors.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64. Retain the separate question about whose speech is displayed. | Source: https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: The Windows page says no user or Copilot audio is stored, with the briefing reporting the voice FAQ's feedback exception. | Found: No user or Copilot audio is stored. | Fix: Add: 'Microsoft's Get started with Copilot Voice page describes work-or-school audio storage more broadly: user and Copilot audio are temporarily stored for feedback, accessed only if feedback is submitted, and deleted after 48 hours.' Cite https://support.microsoft.com/microsoft-365-copilot/get-started-with-voice-features-in-microsoft-365-copilot alongside the Windows page and FAQ. | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
 -->

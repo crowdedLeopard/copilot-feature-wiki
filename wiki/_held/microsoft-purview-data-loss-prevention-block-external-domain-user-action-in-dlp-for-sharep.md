@@ -64,18 +64,20 @@ changes:
     note: "Corrected the New-DlpComplianceRule BlockAccessScope descriptions, the policy location wording, and the impact rationale."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 52 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-23"
+  status: "held"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 47
+  claims: 52
+  confirmed: 49
   unconfirmed: 1
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "b6f2febd6859e035afa670d5a40a649c"
 ---
 
@@ -173,12 +175,12 @@ cost: Low. The only cost the sources show is admin time to build and test rules;
 impact: Low. Compliance admins configure it. External collaborators can notice when a matching file stops opening; Learn notes that users in neither list are also blocked by default when a file matches both an allow rule and a block rule. User notifications are not supported.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: A person using a different address or a different domain is not covered by an entry for the original one. | Found: Searched: Purview DLP block specific external domain user SMTP different address block domain user matching. Opened dlp-policy-reference and dlp-create-policy-spo-odb-external; neither states this generalization about alternate identities. | Fix: Remove 'A person using a different address or a different domain is not covered by an entry for the original one;' and retain the advice that the list needs maintaining as partners and guests change.
+- [contradicted, blocker] controls[0].ui; Governance controls table / admin-path: The printed route reaches the action through a single Custom step followed by Create rule in the Microsoft Purview policy wizard. | Found: Select Custom from both the Categories list and the Regulations list. On the Customize advanced DLP rules page, select + Create rule. | Fix: Replace the path in both places with 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories: Custom > Regulations: Custom > Assign admin units > Choose where to apply the policy > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > Actions > Restrict access or encrypt the content in Microsoft 365 locations > Block access for specific external domains or users'. The cited procedure requires two separate Custom selections, not one; the other added steps make the wizard route explicit. Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
+- [unsupported, major] Risk assessment: Security & identity / behaviour: A person using a different address or domain is not covered by an entry for the original address or domain. | Found: Searched: Purview SharePoint OneDrive DLP block specific external user domain SMTP different address alternate identity matching. Read dlp-policy-reference and dlp-create-policy-spo-odb-external; neither states this generalization about alternate identities. | Fix: Remove 'A person using a different address or a different domain is not covered by an entry for the original one;' and retain the advice to maintain the list as partners and guests change.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Governance guidance: Before rollout / behaviour: Domain IS NOT and User IS NOT can add allow entries that override a block entry. | Found: (Optional) Use Domain IS NOT or User IS NOT to add allow entries that override a block entry. | Fix: The cited procedure supports this wording, but its following note says block wins when an entry appears in both lists. Replace the first Before rollout bullet with 'List the external domains and guest addresses to block, and any proposed allow entries; test overlaps because Learn says block wins when an entry is in both lists.' | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft Purview portal route reaches the specific external domain or user action in a custom policy. | Found: Select Custom from both the Categories list and the Regulations list. On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. | Fix: Expand the path to 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories: Custom > Regulations: Custom > Assign admin units > Choose where to apply the policy > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > Actions > Restrict access or encrypt the content in Microsoft 365 locations > Block access for specific external domains or users'. The omitted policy-scope selections and preselected advanced-rules option do not invalidate the printed route. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: Every control the governance checklist asks the reader to configure appears in the controls table. | Found: Checklist: 'Turn on alerts to admins for the rule'. The only controls row covers 'Which external domains or users a DLP rule blocks from SharePoint and OneDrive files'. | Fix: The checklist step 'Turn on alerts to admins for the rule' has no corresponding controls-table row. Remove this configuration instruction from the checklist; retain the supported statement that alerting is available.
+- [supported, minor] What's changing; Governance guidance: Before rollout / behaviour: Domain IS NOT or User IS NOT can add allow entries for domains or users that would otherwise match a block entry. | Found: (Optional) Use Domain IS NOT or User IS NOT to add allow entries that override a block entry. if a user or domain appears in both allow and block lists, the block takes effect (most restrictive wins). | Fix: Replace the first Before rollout bullet with 'List the external domains and guest addresses to block, and any proposed allow entries; test overlaps because Learn says block wins when an entry is in both lists.' This retains the documented allow-list capability without implying that allow entries always override blocks. Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
+- [contradicted, minor] Governance guidance; Governance controls / consistency: Every control the governance checklist asks the reader to configure or review has a controls-table row. | Found: Checklist: 'Turn on alerts to admins for the rule'; 'Review DLP alerts and audit records'. The only controls row is 'Which external domains or users a DLP rule blocks from SharePoint and OneDrive files'. | Fix: Remove the Before rollout bullet beginning 'Decide which content the rule covers', remove 'and keep a broader block for any content where the preview gap is unacceptable' from the following bullet, remove the At rollout bullet beginning 'Turn on alerts to admins', and remove the After rollout bullet beginning 'Review DLP alerts and audit records'. These name controls without rows. Retain the supported explanations in the body; do not add rows.
 -->

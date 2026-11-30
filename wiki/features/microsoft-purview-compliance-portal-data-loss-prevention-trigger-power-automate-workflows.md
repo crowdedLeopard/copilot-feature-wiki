@@ -67,10 +67,12 @@ changes:
     note: "Corrected after verification: data policy suspension of flows now stated from Learn, plan price claim removed, cost raised to medium, API side set to Not yet documented, and the control's docs link and path updated."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -173,8 +175,8 @@ cost: Medium. Existing DLP customers need no additional Purview licence, but cus
 impact: Low. Mainly DLP policy authors and flow builders notice it; a manager receives an email only if the notify-manager template is linked to a rule.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft Purview portal path reaches the Start a Power Automate workflow rule action. | Found: DLP rule authoring page: Add Start a Power Automate workflow as an action, and then create the workflow using a template or a custom workflow using DLP trigger. | Fix: Include the omitted scope steps and headings: Data loss prevention > Policies > + Create policy > Enterprise applications & devices > Custom > Custom > Assign admin units > location > Define policy settings > Create or customize advanced DLP rules > Create rule > Actions > Add an action > Start a Power Automate workflow. The preceding route is documented at https://learn.microsoft.com/purview/dlp-create-policy-cc-email, already cited; the final action is documented at the existing docs URL. Update both the structured path and rendered table. | Source: https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft Purview portal route reaches the Start a Power Automate workflow rule action. | Found: DLP rule authoring page: Add Start a Power Automate workflow as an action, and then create the workflow using a template or a custom workflow using DLP trigger. | Fix: Replace the structured and rendered paths with 'Data loss prevention > Policies > + Create policy > Enterprise applications & devices > Custom > Custom > Assign admin units > location > Define policy settings > Create or customize advanced DLP rules > Create rule > Actions > Add an action > Start a Power Automate workflow'. The omitted scope steps and headings are documented at https://learn.microsoft.com/purview/dlp-create-policy-cc-email, already cited; the final action is documented at https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started. The automatic pre-check's missing labels are present on the former page. | Source: https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started
 -->

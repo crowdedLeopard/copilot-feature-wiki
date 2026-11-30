@@ -4,7 +4,7 @@ slug: "onedrive-find-your-group-sites-faster-with-the-new-my-sites-tab-in-onedri
 roadmapId: 566531
 topic: "modern-work"
 products: ["OneDrive"]
-summary: "Microsoft plans a My Sites tab in the OneDrive iOS app that lists every group-connected SharePoint site a user owns or belongs to. It follows existing group membership; no admin action is required, but stale memberships become easier to see."
+summary: "Microsoft plans a My Sites tab in the OneDrive iOS app that lists every group-connected SharePoint site a user owns or belongs to. It follows existing group membership; Microsoft has not stated how it is enabled, but stale memberships become easier to see."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -61,18 +61,18 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Teams & groups > Active teams & groups > group > Membership > Members"
+      path: "Teams & groups > Active teams & groups > group > Membership > Members > Add"
       docs: "https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups"
     api:
       kind: "graph"
       call: "POST /v1.0/groups/{group-id}/members/$ref"
       docs: "https://learn.microsoft.com/graph/api/group-post-members"
-    note: "Group members become site members. Admin centre changes need Exchange, Groups or User administrator. The request body sets @odata.id to the member to add."
+    note: "Group members become site members. Admin centre changes need Exchange, Groups or User administrator. X beside a member removes them. The request body sets @odata.id to the member to add."
   - governs: "Which apps an Intune app protection policy protects on iOS, including OneDrive"
     scope: "app"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Apps > Protection > Create policy > iOS/iPadOS > Apps > Target policy to"
+      path: "Apps > Protection > Create policy > iOS/iPadOS > Basics > Apps > Target policy to"
       docs: "https://learn.microsoft.com/intune/app-management/protection/create-policy"
     api:
       kind: "graph"
@@ -88,19 +88,23 @@ changes:
     note: "New briefing: My Sites tab planned for OneDrive on iPhone and iPad, with group membership and app protection as the controls."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 41 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected the summary, which said no admin action is required: Microsoft has not stated how the tab is enabled. Completed the group membership and Intune app protection admin paths."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 44 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 40
+  claims: 44
+  confirmed: 43
   unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "d1cd2d398ce85d1179a87666241c074a"
+  attempts: 0
+  hash: "c4b98be5fd53bdc55d45c0da7e954a9a"
 ---
 
 ## What's changing
@@ -169,8 +173,8 @@ Microsoft has not stated what happens on arrival or whether administrators can h
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether the My Sites tab appears in OneDrive for iOS</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no admin centre setting, PowerShell or Graph property, or app configuration key for this tab at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users are owners or members of a Microsoft 365 group, and so which group-connected sites they own or belong to</strong><br><small>Group</small><br><small class="controls__note">Group members become site members. Admin centre changes need Exchange, Groups or User administrator. The request body sets @odata.id to the member to add.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Teams &amp; groups › Active teams &amp; groups › group › Membership › Members <a href="https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/groups/{group-id}/members/$ref</code> <a href="https://learn.microsoft.com/graph/api/group-post-members" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which apps an Intune app protection policy protects on iOS, including OneDrive</strong><br><small>App</small><br><small class="controls__note">Existing control that targets apps; Core Microsoft Apps includes OneDrive. The request body sets apps. The Graph API for Intune requires an active Intune licence.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Protection › Create policy › iOS/iPadOS › Apps › Target policy to <a href="https://learn.microsoft.com/intune/app-management/protection/create-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceAppManagement/managedAppPolicies/{managedAppPolicyId}/targetApps</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-managedappprotection-targetapps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users are owners or members of a Microsoft 365 group, and so which group-connected sites they own or belong to</strong><br><small>Group</small><br><small class="controls__note">Group members become site members. Admin centre changes need Exchange, Groups or User administrator. X beside a member removes them. The request body sets @odata.id to the member to add.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Teams &amp; groups › Active teams &amp; groups › group › Membership › Members › Add <a href="https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/groups/{group-id}/members/$ref</code> <a href="https://learn.microsoft.com/graph/api/group-post-members" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which apps an Intune app protection policy protects on iOS, including OneDrive</strong><br><small>App</small><br><small class="controls__note">Existing control that targets apps; Core Microsoft Apps includes OneDrive. The request body sets apps. The Graph API for Intune requires an active Intune licence.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Protection › Create policy › iOS/iPadOS › Basics › Apps › Target policy to <a href="https://learn.microsoft.com/intune/app-management/protection/create-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceAppManagement/managedAppPolicies/{managedAppPolicyId}/targetApps</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-managedappprotection-targetapps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -191,11 +195,10 @@ cost: None. The OneDrive service description lists mobile features as available 
 impact: Medium. People who use OneDrive on iPhone or iPad see a new tab; users on other platforms and administrators see no change.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary / default: No admin action is required for the My Sites tab. | Found: Searched: OneDrive iOS "My Sites" tab default automatic rollout version group-connected sites. Read the roadmap, Deploy OneDrive apps by using Intune and managed-iOS configuration documentation; none states no admin action is required. | Fix: Replace 'no admin action is required' in the summary with 'Microsoft has not stated how it is enabled'. Keep defaultState as 'unknown' and retain the body's uncertainty about arrival.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on the user's behalf. | Found: Searched: "My Sites" "OneDrive" iOS autonomous actions on behalf user permissions. Read roadmap and OneDrive API permissions search excerpts: the roadmap describes browsing and navigation; general API permissions do not establish this tab's behaviour. | Fix: Replace 'No change: the tab lists and opens sites; nothing acts on the user's behalf.' with 'The roadmap describes users browsing sites and opening their default document libraries; it describes no autonomous action.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance guidance / admin-path: Group membership is managed in Microsoft 365 admin center via Teams & groups > Active teams & groups > group > Membership > Members. | Found: expand Teams & groups ... Active teams & groups ... Click the name of the group ... On the Membership tab ... Owners or Members. ... Choose Add to add someone or click X to remove someone. | Fix: Complete the member-management path as 'Teams & groups > Active teams & groups > group > Membership > Members > Add' for adding a member, and state that X beside a member removes them, as documented at https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups. | Source: https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups
-- [supported, minor] controls[2].ui / admin-path: Intune app targeting is configured at Apps > Protection > Create policy > iOS/iPadOS > Apps > Target policy to. | Found: Select Apps > Protection. ... Select Create policy ... iOS/iPadOS ... On the Basics page ... Click Next to display the Apps page. ... In the Target policy to dropdown box, choose | Fix: Include the skipped wizard page: 'Apps > Protection > Create policy > iOS/iPadOS > Basics > Apps > Target policy to', as documented at https://learn.microsoft.com/intune/app-management/protection/create-policy. Names, descriptions and Next remain procedure details, not path labels. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance / admin-path: Group members can be added in Microsoft 365 admin center through Teams & groups > Active teams & groups > group > Membership > Members > Add. | Found: expand Teams & groups, and then click Active teams & groups. Click the name of the group you want to manage On the Membership tab, choose if you want to manage Owners or Members. Choose Add to add someone | Fix: Keep the path supported by manage-groups. Add to this row's note: 'Microsoft's add-or-remove-members-from-groups page labels the same member-add step Add members, whereas manage-groups labels it Add.' Cite https://learn.microsoft.com/microsoft-365/admin/create-groups/add-or-remove-members-from-groups, which is already in sources. | Source: https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups
 -->

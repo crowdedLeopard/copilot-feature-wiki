@@ -48,15 +48,17 @@ changes:
     note: "New briefing: roadmap-only description of the planned AI DLP Policy Optimizer; Microsoft Learn does not yet document it."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
 version: 1
 verification:
   status: "verified"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 40
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -40,6 +40,9 @@ sources:
   - title: "Supported Copilot resources for Tenant Configuration Management (preview)"
     url: "https://learn.microsoft.com/graph/utcm-copilot-resources"
     kind: "learn"
+  - title: "Overview of Cloud Policy service for Microsoft 365"
+    url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+    kind: "learn"
   - title: "Whether users can create and view Copilot Pages and Copilot Notebooks (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true"
     kind: "learn"
@@ -62,7 +65,7 @@ controls:
       kind: "graph"
       call: "POST /beta/admin/configurationManagement/configurationMonitors"
       docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true"
-    note: "Default Enabled. API is preview: the request body sets mode to applyOnce with resource microsoft.copilot.copilotpagesnotebooks (value 0 or 1); tenant-level policy only; AI Administrator."
+    note: "Default Enabled. Preview API: body sets mode applyOnce, resource microsoft.copilot.copilotpagesnotebooks (0 or 1); tenant-level policy only; fails if set in any group-level policy; AI Administrator."
   - governs: "Which users hold a licence that gives them Copilot Notebooks"
     scope: "user"
     ui:
@@ -88,19 +91,23 @@ changes:
     note: "New briefing: Add to > Notebook from Search Quick Access, launched, with the Copilot Notebooks policy and licence controls."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 52 statements contradicted, 4 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected: the Graph route now notes it fails if the setting is in any group-level policy; sharing statements now say referenced files open to recipients only where permissions can be updated; removed unsupported sign-in and two-click claims."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 52
-  confirmed: 46
-  unconfirmed: 4
-  contradicted: 2
-  attempts: 1
-  hash: "6c4e030f7dcc221d5409fc73a78b8077"
+  confirmed: 51
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "f3142c55b8460cb802ad055a39c89411"
 ---
 
 ## What's changing
@@ -113,7 +120,7 @@ The roadmap item is **Launched**, General Availability, with a target of Novembe
 
 ## Why it matters
 
-The feature makes it quicker to pull a file into a notebook, and that matters because of how notebook sharing works: Microsoft's permissions page says anyone a notebook is shared with gains access to all the files referenced in it, with access to linked files granted automatically where possible. A reference added in two clicks from Search is therefore also a file that will be opened up to whoever the notebook is later shared with. Expect some users to be surprised that sharing a notebook changed a file's permissions.
+The feature makes it quicker to pull a file into a notebook, and that matters because of how notebook sharing works: Microsoft's permissions page says anyone a notebook is shared with gains access to all the files referenced in it, with access to linked files granted automatically where possible. A file added from Search can therefore become accessible to notebook recipients when its permissions can be updated. Expect some users to be surprised that sharing a notebook changed a file's permissions.
 
 If nobody acts, the option is there for every user who can use Copilot Notebooks. The documented admin levers over it are the policy that governs Copilot Notebooks as a whole and the licence that gives users Notebooks.
 
@@ -123,7 +130,7 @@ If nobody acts, the option is there for every user who can use Copilot Notebooks
 - Sharing a notebook grants the people it is shared with access to all its referenced files, where permissions can be updated. Faster reference-adding from Search means more files are likely to be in notebooks that get shared. Copilot Notebooks don't support external sharing, so this widens access inside the organisation, not to guests.
 
 **Security & identity**
-- No change: the feature adds no new sign-in, permission or identity. Notebooks and their content sit in the user-owned SharePoint Embedded container that Loop My workspace also uses.
+- Notebooks and their content sit in the user-owned SharePoint Embedded container that Loop My workspace also uses.
 
 **Autonomy & actions**
 - No change: the user chooses each item and each notebook; Copilot takes no action on its own here.
@@ -154,7 +161,7 @@ If nobody acts, the option is there for every user who can use Copilot Notebooks
 - Check the **Create and view Copilot Pages and Copilot Notebooks** setting in Cloud Policy for any group that should not use notebooks.
 
 ### At rollout
-- Tell notebook users that sharing a notebook gives the recipients access to every file referenced in it, including files added from Search.
+- Tell notebook users that sharing a notebook grants access to referenced files where possible, including files added from Search; some files remain restricted if permissions cannot be updated.
 - Point users to the Add to > Notebook option in Search Quick Access as the quicker route, so support calls are about sharing rather than navigation.
 
 ### After rollout
@@ -168,13 +175,13 @@ If nobody acts, the option is there for every user who can use Copilot Notebooks
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can create and view Copilot Pages and Copilot Notebooks</strong><br><small>Group</small><br><small class="controls__note">Default Enabled. API is preview: the request body sets mode to applyOnce with resource microsoft.copilot.copilotpagesnotebooks (value 0 or 1); tenant-level policy only; AI Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&amp;preserve-view=true" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create and view Copilot Pages and Copilot Notebooks</strong><br><small>Group</small><br><small class="controls__note">Default Enabled. Preview API: body sets mode applyOnce, resource microsoft.copilot.copilotpagesnotebooks (0 or 1); tenant-level policy only; fails if set in any group-level policy; AI Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&amp;preserve-view=true" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users hold a licence that gives them Copilot Notebooks</strong><br><small>User</small><br><small class="controls__note">Needs at least License or User Administrator. Governs all of Copilot Notebooks, not this option alone.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for adding references from Search Quick Access</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting for this option alone at the time of writing (November 2026); the Notebooks policy above is the nearest control.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-The Cloud Policy setting switches all of Copilot Notebooks, not the Search route alone. When it is disabled, the Notebooks module is hidden, existing notebooks aren't deleted and sharing links to notebooks don't work. Policies apply by priority when several cover the same users; lower numbers are evaluated first. The Graph route through Tenant Configuration Management is in preview, works only where the setting is in a tenant-level policy, and needs the AI Administrator role for the signed-in user.
+The Cloud Policy setting switches all of Copilot Notebooks, not the Search route alone. When it is disabled, the Notebooks module is hidden, existing notebooks aren't deleted and sharing links to notebooks don't work. Policies apply by priority when several cover the same users; lower numbers are evaluated first. The Graph route through Tenant Configuration Management is in preview, works only where the setting is in a tenant-level policy, and needs the AI Administrator role for the signed-in user. Before using TCM, ensure this setting is not configured in any group-level policy in the Microsoft 365 Apps admin center; if it is, applyOnce fails for this resource.
 
 ## Open questions
 
@@ -189,15 +196,10 @@ cost: Low. Copilot Notebooks needs a Microsoft Copilot licence, and Microsoft pu
 impact: Low. Only people who use Copilot Notebooks and open the context menu on a Quick Access item in Search notice the new Add to > Notebook option.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Governance controls / applicability: The Graph route works only where the setting is in a tenant-level policy, without stating the additional prohibition on any group-level configuration. | Found: Before using TCM, ensure that the target setting isn't configured in any group-level policy in that admin center. If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource. | Fix: Append to controls[0].note and the final Governance controls paragraph: 'Before using TCM, ensure this setting is not configured in any group-level policy in the Microsoft 365 Apps admin center; if it is, applyOnce fails for this resource.' Source: https://learn.microsoft.com/graph/utcm-copilot-resources. | Source: https://learn.microsoft.com/graph/utcm-copilot-resources
-- [contradicted, blocker] Why it matters: second sentence; Governance guidance: At rollout / behaviour: Every referenced file will be opened up to whoever receives the notebook, including a file added from Search. | Found: Access to linked files is granted automatically where possible. Some linked files might remain restricted if permissions can't be updated. | Fix: Replace the sentence beginning 'A reference added in two clicks' with 'A file added from Search can therefore become accessible to notebook recipients when its permissions can be updated.' Replace the At rollout sharing bullet with 'Tell notebook users that sharing a notebook grants access to referenced files where possible, including files added from Search; some files remain restricted if permissions cannot be updated.' Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-permission. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-permission
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The feature adds no new sign-in. | Found: Searched: Copilot Notebooks Quick Access permissions sign; Copilot Notebooks Quick Access two clicks sign-in identity. Opened release notes, cpcn-requirements and cpcn-permission; no passage states that this change adds no sign-in. | Fix: Remove 'No change: the feature adds no new sign-in, permission or identity.' Keep the documented storage sentence.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The feature adds no new permission. | Found: Searched: Copilot Notebooks Quick Access permissions sign; Copilot Notebooks Quick Access context menu disabled policy sign-in permissions references context chats outputs. Opened release notes and cpcn-permission; neither states that this change adds no permission. | Fix: Remove 'No change: the feature adds no new sign-in, permission or identity.' Keep the documented storage sentence.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The feature adds no new identity. | Found: Searched: Copilot Notebooks Quick Access two clicks sign-in identity. Opened release notes, cpcn-requirements and cpcn-permission; no passage describes an unchanged execution identity for this route. | Fix: Remove 'No change: the feature adds no new sign-in, permission or identity.' Keep the documented storage sentence.
-- [unsupported, major] Why it matters / behaviour: Adding the reference from Search takes two clicks. | Found: Searched: Copilot Notebooks Quick Access two clicks sign-in identity. Opened the feature entry in release notes, including Try this; it describes the menu and notebook choice but does not state a two-click count. | Fix: Remove 'in two clicks'. The replacement sentence supplied for the sharing finding already removes this unsupported count.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Copilot takes no action on its own here. | Found: Searched: Microsoft 365 Copilot Notebooks Quick Access autonomous automatically add references. Read release-notes and cpcn-admin-configuration; they document user selections, not an explicit guarantee of no autonomous action. | Fix: Replace the Autonomy & actions bullet with 'The documented route requires the user to select a Quick Access item and choose the destination notebook.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The listed Microsoft 365 Apps admin center path reaches Create and view Copilot Pages and Copilot Notebooks. | Found: Select Customization from the left pane. Select Policy Management. Create a new policy configuration or edit an existing one. From the Choose the scope dropdown list, choose either All users or select the group for which you want to apply the policy. In Configure Settings | Fix: Add https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy to sources: its Steps for creating a policy configuration section identifies config.office.com as the Microsoft 365 Apps admin center. Keep the existing path; the cited Notebooks policy page supplies its setting label and steps. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+- [supported, minor] controls[0].api; controls[0].note; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors with mode applyOnce applies the desired-state Notebooks policy. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors An active `applyOnce` monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Keep the call. Replace 'body sets mode applyOnce, resource microsoft.copilot.copilotpagesnotebooks (0 or 1)' in the note with 'body sets mode applyOnce and baseline resourceType microsoft.copilot.copilotpagesnotebooks, resourceVersion 1, properties.value "0" to disable or "1" to enable', as documented at https://learn.microsoft.com/graph/utcm-copilot-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true
 -->

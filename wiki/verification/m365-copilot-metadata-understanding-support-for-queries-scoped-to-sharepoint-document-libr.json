@@ -1,0 +1,773 @@
+{
+  "slug": "m365-copilot-metadata-understanding-support-for-queries-scoped-to-sharepoint-document-libr",
+  "roadmapId": 516044,
+  "title": "Microsoft 365 Copilot: column metadata used when a prompt is scoped to a SharePoint library or folder",
+  "status": "held",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-30",
+    "reasons": [
+      "3 blocking findings (claims 28, 31, 34)"
+    ]
+  },
+  "counts": {
+    "claims": 52,
+    "confirmed": 47,
+    "unconfirmed": 4,
+    "contradicted": 1,
+    "blocker": 3,
+    "major": 1,
+    "minor": 1
+  },
+  "summary": "Hold: the three client object model assignments are presented as search controls, but their cited references document only Boolean properties, not what setting them does. The feature description, roadmap facts and UI paths are supported; the advice about column filters also goes beyond the documentation.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists the feature as Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; summary; What's changing; Scope; Open questions; rationale: impact",
+      "type": "record",
+      "claim": "Web is the listed platform; the roadmap does not list desktop or mobile.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap products are SharePoint and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"SharePoint\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-09-16T22:57:03.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-16T22:57:03\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "On the web, attaching a SharePoint library or folder or providing its URL lets Copilot use column metadata alongside file content to constrain and rank results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftsearch/semantic-index-for-copilot",
+      "quote": "When a user attaches a SharePoint document library or folder, or provides its URL in a Copilot prompt, the grounding step includes that scope and uses the library's column metadata alongside file content to constrain and rank results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft's release notes say Copilot previously did not use this metadata.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Previously, Copilot did not use this metadata, limiting contextual understanding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The feature is on without an admin enablement step, as part of automatically enabled semantic indexing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftsearch/semantic-index-for-copilot",
+      "quote": "There's no administrative involvement required to enable semantic indexing, as the service is automatically enabled by Microsoft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; controls[4].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Semantic indexing is an improvement to Microsoft 365 Search and cannot be disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftsearch/semantic-index-for-copilot",
+      "quote": "Semantic indexing is an improvement to Microsoft 365 Search and can't be disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[4]; summary; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant-wide or per-user switch specifically for column metadata in library- or folder-scoped queries.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot metadata scoped SharePoint library folder tenant per-user disable Graph switch'; opened semantic-index-for-copilot Administration and read search results. Controls found govern Copilot in SharePoint or other products, not this scoped-query metadata option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Why it matters; Risk assessment; Scope; controls[0].governs; controls[1].governs",
+      "type": "applicability",
+      "claim": "The relevant site or library must remain searchable for its content and column metadata to be available to Copilot when attached.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftsearch/semantic-index-for-copilot",
+      "quote": "To benefit from metadata-aware scoped queries, ensure that the relevant SharePoint site or library remains searchable (Search and offline availability is set to allow search) so that both content and column metadata are available to Copilot when users attach that library or folder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Indexing does not change access permissions or grant new access to content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftsearch/semantic-index-for-copilot",
+      "quote": "It's important to note that indexing data doesn't change access permissions to content and doesn't change the principles of how users should share information with colleagues.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Why it matters; Risk assessment: Data exposure and Security & identity; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot and its index only surface content the current user is authorised to access, using existing Microsoft 365 access controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftsearch/semantic-index-for-copilot",
+      "quote": "Microsoft Copilot presents only data that each individual can access using the same underlying controls for data access used in other Microsoft 365 services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Setting the site's search availability to No excludes it from Microsoft Search and semantic index search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftsearch/semantic-index-for-copilot",
+      "quote": "select No for Allow this site to appear in search results to exclude it from both Microsoft Search and the semantic index search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "There is no option to exclude results from Microsoft Search only or semantic indexing only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftsearch/semantic-index-for-copilot",
+      "quote": "There's no option to exclude results from Microsoft Search only or semantic indexing only; actions apply to both at the same time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature is included within Microsoft 365 Copilot, whose semantic indexing page names a paid Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftsearch/semantic-index-for-copilot",
+      "quote": "Users can interact with the semantic index initially through Microsoft Copilot integration. We generate a semantic index for users with a paid Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) cannot use organisational data via Microsoft Graph when interacting with Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) can't use organizational data via Microsoft Graph when interacting with Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Premium) can use organisational data via Microsoft Graph.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Premium) uses both web and organizational data via Microsoft Graph and pulls information automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Premium users can specify files to focus on without manually uploading them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You can specify the files to focus on, but you don't need to upload them manually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.notes; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence specifically for this metadata-understanding feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Copilot SharePoint library folder scoped queries additional license price meter billing'; read semantic-index-for-copilot, copilot-overview and copilot-license-options search excerpt. These name product licences, not a separate licence for scoped metadata.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate charge or meter is documented for this feature in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Copilot SharePoint library folder scoped queries additional license price meter billing'; read semantic indexing, Copilot overview, usage-based-billing-manage-copilot-credits and billing search results. Retrieval API and SharePoint Embedded meters concern other operations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Semantic indexing does not affect storage quotas.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftsearch/semantic-index-for-copilot",
+      "quote": "Semantic indexing works only with content to which your users already have permission and doesn't affect storage quotas.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft describes no new library action for this metadata-grounding enhancement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot SharePoint library folder column metadata semantic indexing NoCrawl search settings'; read semantic indexing and the release-notes entry for this feature. Both describe retrieval and grounding, not new actions against the library.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The site's search availability control is at site > Settings > Site settings > Search > Search and offline availability > Indexing Site Content > Allow this site to appear in Search results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/make-site-content-searchable",
+      "quote": "On the site, select Settings ... and then select Site settings. ... Under Search, click Search and offline availability. ... In the Indexing Site Content section, under Allow this site to appear in Search results, select Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Microsoft.SharePoint.Client.Web.NoCrawl = true performs the site's search-exclusion control.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'SharePoint CSOM Web.NoCrawl List.NoCrawl Field.NoCrawl true exclude search indexing' and '\"Web.NoCrawl\" \"true\" search'; opened the cited Web.NoCrawl reference. It gives a Boolean getter/setter but no statement of the exclusion effect or meaning of true.",
+      "severity": "blocker",
+      "fix": "Set controls[0].api to null and remove its assignment from the rendered table. Replace the CSOM sentence in this row's note with 'The Web.NoCrawl reference documents a Boolean property but does not describe its effect.' In Governance controls, replace the sentence beginning 'The client object model rows give' with 'The NoCrawl reference pages document Boolean properties without describing their effects.'"
+    },
+    {
+      "n": 29,
+      "where": "controls[0].note; controls[2].note; Scope",
+      "type": "role",
+      "claim": "Changing site search availability or excluded search columns requires Manage Permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/make-site-content-searchable",
+      "quote": "To change this setting, you must have the Manage Permissions permission level. This permission level is included in the \"Site Name\" Owner group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The library search control follows library > Settings > Site settings > Site Administration > Site Libraries and lists > Customize library > General Settings > Advanced settings > Search > Allow items from this document library to appear in search results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/make-site-content-searchable",
+      "quote": "Under Site Administration, click Site Libraries and lists. ... Click an item from the list, for example, Customize \"Shared Documents.\" ... On the List Settings page, under General Settings, click Advanced settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Microsoft.SharePoint.Client.List.NoCrawl = true performs the library's search-exclusion control.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'SharePoint CSOM Web.NoCrawl List.NoCrawl Field.NoCrawl true exclude search indexing' and '\"List.NoCrawl\" specifies crawled search'; opened the cited List.NoCrawl reference. It documents a Boolean getter/setter, not its effect on search or the meaning of true.",
+      "severity": "blocker",
+      "fix": "Set controls[1].api to null and remove its assignment from the rendered table. Replace the CSOM sentence in this row's note with 'The List.NoCrawl reference documents a Boolean property but does not describe its effect.' Do not present the property as a verified search-exclusion operation."
+    },
+    {
+      "n": 32,
+      "where": "controls[1].note; Scope",
+      "type": "role",
+      "claim": "Changing the library search setting requires Manage Lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/make-site-content-searchable",
+      "quote": "To change this setting, you must have the Manage Lists permission level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Column exclusion is at site > Settings > Site settings > Search > Searchable columns > Excluded Columns from Search Indexing > Excluded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/make-site-content-searchable",
+      "quote": "Under Search, click Searchable columns. ... In the Excluded Columns from Search Indexing section, under Excluded, check the box next to the Column Name for the column you want to exclude in search results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Microsoft.SharePoint.Client.Field.NoCrawl = true excludes a column from search indexing.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'SharePoint CSOM Web.NoCrawl List.NoCrawl Field.NoCrawl true exclude search indexing' and '\"Field.NoCrawl\" exclude search indexing'; opened the cited Field.NoCrawl reference. It gives a Boolean getter/setter but no description linking true to column exclusion.",
+      "severity": "blocker",
+      "fix": "Set controls[2].api to null and remove its assignment from the rendered table. Replace the CSOM sentence in this row's note with 'The Field.NoCrawl reference documents a Boolean property but does not describe its effect.' Do not present the property as a verified column-exclusion operation."
+    },
+    {
+      "n": 35,
+      "where": "controls[2].note",
+      "type": "availability",
+      "claim": "Searchable columns is visible only on sites with the classic publishing feature enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/make-site-content-searchable",
+      "quote": "The option is only visible for sites with the classic publishing feature enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].note",
+      "type": "admin-path",
+      "claim": "If Searchable columns is not visible, the page can be opened directly at the site's /_layouts/15/NoCrawlSettings.aspx.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/make-site-content-searchable",
+      "quote": "If the option is not visible navigate directly to <Site URL>>/_layouts/15/NoCrawlSettings.aspx.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not state whether excluding an individual column from search indexing removes it from scoped Copilot answers.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot SharePoint scoped column metadata excluded columns supported column types'; read semantic-index-for-copilot and make-site-content-searchable. The former names site/library searchability; the latter describes column exclusion in search, not scoped Copilot queries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Restricted Content Discovery is configured in SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "In the SharePoint admin center, expand Sites and select Active sites. Select the site you want to configure. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[3].note",
+      "type": "licensing",
+      "claim": "Restricted Content Discovery requires the organisation to be licensed for Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Ensure your organization has a Microsoft Copilot license. Restricted Content Discovery is intended for Microsoft Copilot deployment and governance scenarios.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[3].note",
+      "type": "licensing",
+      "claim": "Restricted Content Discovery requires SharePoint Advanced Management to be available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "You can configure Restricted Content Discovery if your organization is licensed for Copilot and has SharePoint Advanced Management available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope",
+      "type": "role",
+      "claim": "Only SharePoint administrators manage Restricted Content Discovery by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[3].governs and note; Governance guidance",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery limits site content discovery in organisation-wide search and Microsoft Copilot discovery scenarios.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery affects organization-wide search experiences (SharePoint home, Office.com, Bing) and Microsoft Copilot discovery scenarios, including experiences that rely on tenant-wide content discovery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[3].governs",
+      "type": "behaviour",
+      "claim": "Restricted Content Discovery removes AI entry points, including creating agents, from restricted SharePoint sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Users don't see entry points such as the Copilot button, AI actions menus (including creating agents), or Create pages with AI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[3].note; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not explicitly state whether Restricted Content Discovery covers an attached library in a scoped Copilot query.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Restricted Content Discovery explicitly attached library folder Copilot scoped queries'; read restricted-content-discovery and results. The FAQ excludes content already in use, such as an open document, but does not explicitly classify an attached library or folder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "The documentation does not explicitly settle whether Basic users receive this library- and folder-scoped metadata grounding.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Copilot SharePoint library folder scoped queries additional license price meter billing'; read semantic indexing and Copilot overview. Paid indexing and Basic's explicitly supplied content are discussed, but Basic entitlement to scoped library metadata is not stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "Microsoft publishes no list of column types used as signals for this scoped-query feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot SharePoint scoped column metadata excluded columns supported column types'; read semantic indexing and the feature's release notes. Column-type lists found apply to autofill or view creation, not this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Column filters in the prompt help scoped Copilot queries.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"column metadata\" \"Copilot\" \"filter\"'; read the feature's release-notes entry and semantic indexing. They describe metadata signals and referencing documents, not column-filter support in prompts. Other filter results concern different products.",
+      "severity": "major",
+      "fix": "Remove ', and that column filters in the prompt help' from the At rollout bullet. Retain the supported statement that attaching a library or folder, or pasting its URL, lets Copilot use its columns."
+    },
+    {
+      "n": 49,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The Web.NoCrawl reference documents a settable Boolean CSOM property and provides no description.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.web.nocrawl?view=sharepoint-csom",
+      "quote": "Namespace: Microsoft.SharePoint.Client ... public bool NoCrawl { get; set; } ... Property Value Boolean",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The List.NoCrawl reference documents a settable Boolean CSOM property and provides no description.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.list.nocrawl?view=sharepoint-csom",
+      "quote": "Namespace: Microsoft.SharePoint.Client ... public bool NoCrawl { get; set; } ... Property Value Boolean",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The Field.NoCrawl reference documents a settable Boolean CSOM property and provides no description.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.field.nocrawl?view=sharepoint-csom",
+      "quote": "Namespace: Microsoft.SharePoint.Client ... public bool NoCrawl { get; set; } ... Property Value Boolean",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance guidance: Before rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist asks readers to check library permissions, but the controls table has no permissions row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "confirm their permissions match who should see those values. ... Controls table: site search, library search, column exclusion, Restricted Content Discovery and an absent metadata switch.",
+      "severity": "minor",
+      "fix": "The Before rollout instruction 'confirm their permissions match who should see those values' has no matching controls row. Remove that clause; do not add a new row during correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T03:44:13.589Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 3,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=516044",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftsearch/semantic-index-for-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/make-site-content-searchable",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.web.nocrawl?view=sharepoint-csom",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.list.nocrawl?view=sharepoint-csom",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.field.nocrawl?view=sharepoint-csom",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a site's content, and so its libraries' column metadata, is available to Copilot and search",
+        "docs": "https://learn.microsoft.com/sharepoint/make-site-content-searchable",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Site settings",
+          "Search",
+          "Search and offline availability",
+          "Indexing Site Content",
+          "Allow this site to appear in Search results"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether a site's content, and so its libraries' column metadata, is available to Copilot and search",
+        "docs": "https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.web.nocrawl?view=sharepoint-csom",
+        "reachable": true,
+        "token": "Microsoft.SharePoint.Client.Web.NoCrawl =",
+        "found": false
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether a library's items appear in search, and so are available when the library is attached",
+        "docs": "https://learn.microsoft.com/sharepoint/make-site-content-searchable",
+        "reachable": true,
+        "segments": [
+          "library",
+          "Settings",
+          "Site settings",
+          "Site Administration",
+          "Site Libraries and lists",
+          "Customize library",
+          "General Settings",
+          "Advanced settings",
+          "Search",
+          "Allow items from this document library to appear in search results"
+        ],
+        "missing": [
+          "Customize library"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether a library's items appear in search, and so are available when the library is attached",
+        "docs": "https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.list.nocrawl?view=sharepoint-csom",
+        "reachable": true,
+        "token": "Microsoft.SharePoint.Client.List.NoCrawl =",
+        "found": false
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which columns are excluded from search indexing",
+        "docs": "https://learn.microsoft.com/sharepoint/make-site-content-searchable",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Site settings",
+          "Search",
+          "Searchable columns",
+          "Excluded Columns from Search Indexing",
+          "Excluded"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which columns are excluded from search indexing",
+        "docs": "https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.field.nocrawl?view=sharepoint-csom",
+        "reachable": true,
+        "token": "Microsoft.SharePoint.Client.Field.NoCrawl =",
+        "found": false
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether a site's content is discoverable by Microsoft Copilot and its agent features show",
+        "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+        "reachable": true,
+        "segments": [
+          "Sites",
+          "Active sites",
+          "Settings",
+          "Restrict content from Microsoft Copilot"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether a site's content is discoverable by Microsoft Copilot and its agent features show",
+        "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+        "reachable": true,
+        "token": "Set-SPOSite",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

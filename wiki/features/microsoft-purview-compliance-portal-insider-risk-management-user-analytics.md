@@ -104,19 +104,23 @@ changes:
     note: "New briefing: user-level Insider Risk Management insights in DLP, Communication Compliance and Defender, with the two settings that turn them on."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 71 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected: the Actor details section is on the DLP alert details page, not the alerts queue; widened the roles that can enable analytics, noted the Defender article's prerelease warning, and removed two checklist steps with no matching control."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
+  claims: 68
   confirmed: 68
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "20c137905e7e11945894657354695adf"
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "5d9b08ef4e110f21dfa7a97e6c52cb2e"
 ---
 
 ## What's changing
@@ -143,14 +147,14 @@ Microsoft documents this as something an administrator enables, and no source sa
 - Microsoft has not stated whether usernames shown in DLP, Communication Compliance and Defender keep Insider Risk Management's default pseudonymisation.
 
 **Security & identity**
-- Only members of the *Insider Risk Management* or *Insider Risk Management Admins* role group, or a Microsoft 365 *Global admin*, can turn on user-level analytics. Administrators restricted by administrative units cannot access analytics insights.
-- Viewing insider risk data in Defender advanced hunting requires the *Insider Risk Management Analyst* or *Insider Risk Management Investigator* role.
+- The analytics page lists the Insider Risk Management and Insider Risk Management Admins role groups, or a Microsoft 365 Global admin, for enabling user-level analytics. The permissions page also grants Microsoft Entra Compliance Administrator and Microsoft Purview Organization Management and Compliance Administrator the same solution permissions as Insider Risk Management Admins. Administrators restricted by administrative units cannot access analytics insights.
+- Viewing insider risk data in Defender advanced hunting requires the *Insider Risk Management Analyst* or *Insider Risk Management Investigator* role. The cited Defender integration article warns that some information relates to a prereleased product and may change before commercial release.
 
 **Autonomy & actions**
 - No change: Microsoft describes the insights as context that helps analysts prioritise alerts. It describes no action that the feature takes on users.
 
 **Change & support**
-- The DLP alerts queue gains an **Insider risk severity** column (High, Medium, Low or None) and an **Actor details** section. *None* can mean the user is in no Insider Risk Management policy, so analysts need to know that None does not mean no risk.
+- The DLP alerts queue gains an **Insider risk severity** column (High, Medium, Low or None). The DLP alert details page gains an **Actor details** section. *None* can mean the user is in no Insider Risk Management policy, so analysts need to know that None does not mean no risk.
 - Turning analytics off stops analytics insight reports from updating.
 
 ## Cost and licensing
@@ -173,8 +177,6 @@ Microsoft documents this as something an administrator enables, and no source sa
 
 ### Before rollout
 - Decide with privacy, HR and legal stakeholders whether insider risk severity for users outside any policy should be visible to DLP and Communication Compliance reviewers.
-- List the members of the DLP alert and Communication Compliance Analyst and Investigator role groups, because they will see the shared data.
-- Confirm that audit logging is on, since Insider Risk Management uses audit logs for user insights.
 - Check the *Insider Risk Management* and *Insider Risk Management Admins* role groups, so only intended administrators can change the **Analytics** and **Data sharing** settings.
 
 ### At rollout
@@ -214,16 +216,11 @@ Both settings in the first two rows have to be on for insights to reach DLP, Com
 <!-- rationale
 risk: Low. Microsoft documents user analytics as two settings an administrator turns on; once on, people with DLP alert permissions see users' insider risk severity and 90 to 120 days of exfiltration activity.
 cost: Low. Insider Risk Management is included in the Microsoft 365 E5/A5/G5 and Purview Suite plans the service description lists; no separate charge for user analytics is published, so the known cost is admin and privacy-review time.
-impact: Low. Only security and compliance analysts notice: DLP alerts, Communication Compliance alerts and Defender user pages gain insider risk severity and activity context. End users see nothing.
+impact: Low. Only security and compliance analysts notice: DLP alerts, Communication Compliance alerts and Defender user pages gain insider risk severity and activity context.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support / behaviour: The DLP alerts queue gains an Actor details section. | Found: An Actor details section is added to the DLP Alert details page. | Fix: Replace 'The DLP alerts queue gains an **Insider risk severity** column (High, Medium, Low or None) and an **Actor details** section.' with 'The DLP alerts queue gains an **Insider risk severity** column (High, Medium, Low or None). The DLP alert details page gains an **Actor details** section.' | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-share-data
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity; Scope; controls[0].note / role: Only Insider Risk Management or Insider Risk Management Admins members, or a Microsoft 365 Global admin, can enable user-level analytics. | Found: To enable insider risk user-level analytics, you must be a member of the Insider Risk Management, Insider Risk Management Admins, or Microsoft 365 Global admin role group. | Fix: Replace the sentence beginning 'Only' with 'The analytics page lists the Insider Risk Management and Insider Risk Management Admins role groups, or a Microsoft 365 Global admin, for enabling user-level analytics. The permissions page also grants Microsoft Entra Compliance Administrator and Microsoft Purview Organization Management and Compliance Administrator the same solution permissions as Insider Risk Management Admins.' The other page is https://learn.microsoft.com/purview/insider-risk-management-permissions. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-analytics
-- [supported, minor] Risk assessment: Security & identity / role: Viewing insider risk data in Defender advanced hunting requires the Insider Risk Management Analyst or Insider Risk Management Investigator role. | Found: To access insider risk data in advanced hunting, users must have the following Microsoft Purview Insider Risk Management roles: - Insider Risk Management Analyst - Insider Risk Management Investigator | Fix: Add immediately after this sentence: 'The cited Defender integration article warns that some information relates to a prereleased product and may change before commercial release.' This is the warning at https://learn.microsoft.com/defender-xdr/irm-investigate-alerts-defender. | Source: https://learn.microsoft.com/defender-xdr/irm-investigate-alerts-defender
-- [unsupported, minor] rationale: impact / behaviour: End users see nothing from this feature. | Found: Searched: Insider Risk Management user analytics end users notification automatic action remediation. Opened analytics, sharing, configure and Defender integration; these document analyst experiences but do not explicitly assure that end users see nothing. | Fix: Remove 'End users see nothing.' from the impact rationale. Keep the supported description of DLP alerts, Communication Compliance alerts and Defender user pages receiving insider risk context.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every governance checklist control appears in the controls table. | Found: List the members of the DLP alert and Communication Compliance Analyst and Investigator role groups Confirm that audit logging is on The table has analytics, sharing, IRM scanning, IRM role membership and analytics notifications, but no DLP/CC permissions or audit-logging rows. | Fix: The checklist steps for taking stock of DLP alert and Communication Compliance role membership and checking audit logging have no corresponding table rows. Remove these two checklist bullets to make the checklist match the existing table without adding unverified controls.
+- [supported, minor] controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance / role: The analytics page permits the Insider Risk Management and Insider Risk Management Admins role groups or Microsoft 365 Global admin to enable user-level analytics. | Found: To enable insider risk user-level analytics, you must be a member of the Insider Risk Management, Insider Risk Management Admins, or Microsoft 365 Global admin role group. | Fix: Keep the analytics page's role list. Add: 'The Microsoft privacy guide separately says that, by default, global administrators do not have access to Insider Risk Management and Communication Compliance features.' Cite https://learn.microsoft.com/purview/insider-risk-solution-privacy, which says 'By default, global administrators don't have access to insider risk management and communication compliance features.' | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-analytics
 -->

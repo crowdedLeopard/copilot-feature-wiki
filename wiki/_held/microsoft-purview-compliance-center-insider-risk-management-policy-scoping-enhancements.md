@@ -37,6 +37,9 @@ sources:
   - title: "Microsoft Purview service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-insider-risk-management"
     kind: "learn"
+  - title: "Learn about Microsoft Purview billing models"
+    url: "https://learn.microsoft.com/purview/purview-billing-models"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 484081"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=484081"
     kind: "roadmap"
@@ -96,19 +99,23 @@ changes:
     note: "New briefing: include and exclude scoping, adaptive scopes and non-mail-enabled security groups in Insider Risk Management policies."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 59 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected: pay-as-you-go cost now cites the documented processing-unit billing rule; removed unsupported 'no new data' and 'no automated action' statements and the policy-health checklist step; narrowed the impact rationale."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 59 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 59
-  confirmed: 54
-  unconfirmed: 3
-  contradicted: 2
-  attempts: 1
-  hash: "f3d18212f7a9b99d3672bc117471f46d"
+  confirmed: 58
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 2
+  hash: "0f9f979ed534ab11871d272929d0799c"
 ---
 
 ## What's changing
@@ -128,7 +135,7 @@ The scoping options are choices in the policy workflow and take effect when an a
 ## Risk assessment
 
 **Data exposure**
-- No new data is read: the change alters which users a policy scores, not which signals it collects.
+- The change alters which users a policy covers.
 
 **Security & identity**
 - Excluding users or groups removes them from that policy's scoring. An exclusion of a broad group (for example, all executives) creates a blind spot that only another policy would cover; review exclusions with the Insider Risk Management role group owners.
@@ -136,7 +143,7 @@ The scoping options are choices in the policy workflow and take effect when an a
 - Adaptive scopes follow Microsoft Entra attributes, so whoever can change those attributes can move users in or out of an adaptive-scoped policy.
 
 **Autonomy & actions**
-- No change: scoping does not add any automated action.
+- Scope is set by an administrator in the policy workflow; the controls table below gives where.
 
 **Change & support**
 - A newly created adaptive scope can take up to five days to populate, so a policy pointed at it may show fewer users than expected at first.
@@ -146,7 +153,7 @@ The scoping options are choices in the policy workflow and take effect when an a
 
 The [Microsoft Purview service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#microsoft-purview-insider-risk-management) lists Insider Risk Management as Included for Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW, Microsoft Defender + Purview Suite FLW and Microsoft 365 E5/A5/F5/G5 Insider Risk Management, and says policies must be assigned to users. The [Get started](https://learn.microsoft.com/purview/insider-risk-management-configure) page tells administrators to verify a supported subscription and assign the appropriate licences to users.
 
-No meter or separate price for policy scoping is published. The same page notes that some Insider Risk Management indicators are only available with the pay-as-you-go billing model; whether widening a policy's scope raises pay-as-you-go usage for those indicators is not stated. The indirect cost is admin time, plus checking that users brought into scope through new groups or adaptive scopes hold an eligible licence.
+No meter or separate price for policy scoping is published. The same page notes that some Insider Risk Management indicators are only available with the pay-as-you-go billing model. For pay-as-you-go indicators, charges depend on processed activity: according to [Learn about Microsoft Purview billing models](https://learn.microsoft.com/purview/purview-billing-models), a data security processing unit represents the compute required to process 10,000 user activities for the non-Microsoft 365 indicators selected in data theft and data leak policies, and billing is based on the number of processing units utilized. More processed activity can mean more charges. The indirect cost is admin time, plus checking that users brought into scope through new groups or adaptive scopes hold an eligible licence.
 
 ## Scope
 
@@ -170,7 +177,6 @@ No meter or separate price for policy scoping is published. The same page notes 
 - Avoid non-mail-enabled security groups in policies scoped by administrative units, where the workflow does not allow them.
 
 ### After rollout
-- Check each policy's health on the policy dashboard for "No users or groups are included in this policy".
 - Review exclusions each quarter with the *Insider Risk Management* role group owners and remove any without a current reason.
 - Expect a delay after removing users from an included security group before scoring stops.
 
@@ -193,24 +199,21 @@ Policy scope is set in the policy workflow. To change an existing policy, the [C
 ## Open questions
 
 - When will Microsoft remove the preview label from the **Exclude users and groups** page, given the roadmap item is marked Launched? Watch the Get started with Insider Risk Management page.
-- Does widening a policy's scope through groups or adaptive scopes increase pay-as-you-go usage for indicators billed that way? Watch the Insider Risk Management pay-as-you-go report and Purview billing pages.
 - Will Microsoft publish a PowerShell or Graph method for setting policy scope and exclusions, so scope can be audited and changed by script?
 - When will non-mail-enabled security groups be selectable in policies scoped by administrative units?
 
 <!-- rationale
 risk: Low. The new scoping options apply only when an administrator chooses them in the policy workflow; the main exposure is an exclusion that leaves users' activity unscored.
 cost: Low. Insider Risk Management is included in Microsoft 365 E5/A5/G5 and the Purview suites listed in the service description; the cost here is admin time to redesign policy scope and keep licences aligned with who is monitored.
-impact: Low. Only Insider Risk Management administrators see the change, in the policy workflow; monitored users see nothing new.
+impact: Low. The new options are configured in the administrator policy workflow.
 -->
 
 <!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: No new data is read by this change. | Found: Searched: 'Insider Risk Management policy scoping enhancements no new data automated actions monitored users'; read configure and policies. They describe scope and indicators, not an assurance of unchanged data collection. | Fix: Replace the bullet with 'The change alters which users a policy covers.' Remove the assurance that no new data is read.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Scoping adds no automated action. | Found: Searched: 'Insider Risk Management policy scoping enhancements no new data automated actions monitored users'; read configure and policies. No passage states that the enhancement adds no automated action. | Fix: Remove 'No change: scoping does not add any automated action.'
-- [contradicted, blocker] Cost and licensing; Open questions / absence: Microsoft has not stated whether widening policy scope raises pay-as-you-go usage for billed indicators. | Found: For Insider Risk Management, a processing unit represents the compute required to process 10,000 such user activities. Billing is based on the number of processing units utilized. | Fix: Replace the absence sentence with 'For pay-as-you-go indicators, charges depend on processed activity: a data security processing unit represents 10,000 user activities for the documented non-Microsoft 365 indicators in data theft and data leak policies. More processed activity can mean more charges.' Cite https://learn.microsoft.com/purview/purview-billing-models. Remove the corresponding Open questions bullet. | Source: https://learn.microsoft.com/purview/purview-billing-models
+- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: The exclusion route goes directly from the selected policy template to Exclude users and groups (optional) (preview) > Add groups to exclude. | Found: 8. On the Users and groups page, select one of the following options: ... Include all users and groups. ... Include specific users and groups. ... 9. Use the Exclude users and groups (optional) (preview) page if you want to exclude certain users or groups from the policy scope. | Fix: Replace controls[1].ui.path and its rendered table path with 'Insider Risk Management > Policies > Create policy > Policy template > category > template > Name and description > Users and groups > Include all users and groups > Exclude users and groups (optional) (preview) > Add groups to exclude'. Add to the note: 'This route excludes groups from an all-users policy; Include specific users and groups is the alternative inclusion choice. Where admin units exist, the Admin units page appears before Users and groups.' Source: https://learn.microsoft.com/purview/insider-risk-management-configure. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Only Insider Risk Management administrators see the change and monitored users see nothing new. | Found: Searched: 'Insider Risk Management policy scoping enhancements no new data automated actions monitored users'; read configure and policies. Neither states that monitored users see nothing new or that only administrators see effects. | Fix: Replace the impact rationale with 'Low. The new options are configured in the administrator policy workflow.'
-- [supported, minor] controls[2].ui / admin-path: Adaptive user scope creation is reached through Microsoft Purview portal > Settings > Roles and scopes > Adaptive scopes > + Create scope. | Found: Sign in to the Microsoft Purview portal > Settings > Roles and scopes > Adaptive scopes. ... select + Create scope. ... Select the type of scope, and then select the attributes or properties you want to use to build the dynamic membership. | Fix: For an unrestricted user scope, extend the path to 'Settings > Roles and scopes > Adaptive scopes > + Create scope > Full directory > Users'. Add to the note: 'Select the attributes and values defining membership in the creation workflow. Administrators assigned administrative units must select one of those units instead of Full directory.' | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
-- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist tells readers to check policy health, but the controls table has no policy-health row. | Found: Check each policy's health on the policy dashboard for "No users or groups are included in this policy". The table contains policy inclusion, policy exclusion, adaptive scope membership and role group membership only. | Fix: Remove the policy-health checklist bullet; it names a monitoring control with no row in the controls table.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The inclusion control is reached through Insider Risk Management > Policies > Create policy > Policy template > category > template > Users and groups > Include specific users and groups. | Found: On the Name and description page, complete the following fields: ... On the Users and groups page, select one of the following options: ... Include specific users and groups. Select this option to define which users or groups are included in the policy. | Fix: Add the intervening wizard heading in front matter and the rendered table: 'Insider Risk Management > Policies > Create policy > Policy template > category > template > Name and description > Users and groups > Include specific users and groups'. Retain the note about the conditional Admin units page. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
+- [supported, minor] controls[2].ui; Scope; Governance guidance / admin-path: Adaptive user scopes are configured through Microsoft Purview portal > Settings > Roles and scopes > Adaptive scopes > + Create scope. | Found: Sign in to the Microsoft Purview portal > Settings > Roles and scopes > Adaptive scopes. ... On the Adaptive scopes page, select + Create scope. ... Select the type of scope, and then select the attributes or properties you want to use to build the dynamic membership. | Fix: The route correctly enters the wizard but stops before choosing a user scope and its membership attributes. Extend controls[2].ui.path and the rendered route to 'Settings > Roles and scopes > Adaptive scopes > + Create scope > Users > Add attribute'. Add to the note: 'First assign an administrative unit in the wizard; if your account has assigned administrative units, you must select one. Otherwise, keep Full directory when not restricting membership. Select Users, choose the attributes and enter their values.' Source: https://learn.microsoft.com/purview/purview-adaptive-scopes. | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
+- [supported, minor] Governance guidance: Before rollout / admin-path: Adaptive scope members can be checked in Scope details after navigating to Settings > Roles and scopes > Adaptive scopes. | Found: Select Settings > Roles and scopes > Adaptive scopes. ... Select an existing adaptive scope from the list. ... From the Details flyout pane, select Scope details. ... A list of scope members is shown. | Fix: Replace 'check their members in Scope details' with 'check their members at Settings > Roles and scopes > Adaptive scopes > scope > Details > Scope details'. Source: https://learn.microsoft.com/purview/purview-adaptive-scopes. | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
 -->

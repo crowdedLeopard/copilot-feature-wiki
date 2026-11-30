@@ -1,0 +1,853 @@
+{
+  "slug": "microsoft-purview-compliance-portal-insider-risk-management-user-exclusion",
+  "roadmapId": 412942,
+  "title": "Microsoft Purview Insider Risk Management: exclude users and groups from a policy",
+  "status": "held",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-30",
+    "reasons": [
+      "3 blocking findings (claims 37, 39, 59)",
+      "3 major findings"
+    ]
+  },
+  "counts": {
+    "claims": 63,
+    "confirmed": 57,
+    "unconfirmed": 3,
+    "contradicted": 3,
+    "blocker": 3,
+    "major": 3,
+    "minor": 0
+  },
+  "summary": "Hold: the new-policy route skips required wizard choices, and the existing-policy documentation link does not show the exclusion control. The roadmap, licensing, permissions and audit-log details are supported, but claims about excluded-group membership updates and administrator self-exclusion go beyond the documentation.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What's changing; title",
+      "type": "record",
+      "claim": "Roadmap item 412942 introduces the ability to exclude users and groups from IRM policies.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This introduces the ability to exclude users and groups from IRM policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Insider Risk Management identifies risks such as data theft, leaks and security violations.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Purview Insider Risk Management correlates various signals to identify potential malicious or inadvertent insider risks such as IP theft, data leakage, and security violations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is June CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on February 6, 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-06T23:15:31\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Users and groups selected for exclusion are outside the individual policy's scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "Use the Exclude users and groups (optional) (preview) page if you want to exclude certain users or groups from the policy scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The exclusion control is admin-opt-in: the optional step excludes users and groups selected by the administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "Use the Exclude users and groups (optional) (preview) page if you want to exclude certain users or groups from the policy scope. ... Select Add users to exclude or Add groups to exclude to select the users or groups that you want to exclude.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope; Risk assessment; controls[0].note",
+      "type": "behaviour",
+      "claim": "Learn still labels the exclusion page preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "Use the Exclude users and groups (optional) (preview) page",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "Add users to exclude is the selector for excluding users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "Select Add users to exclude or Add groups to exclude to select the users or groups that you want to exclude.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "Add groups to exclude is the selector for excluding groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "Select Add users to exclude or Add groups to exclude to select the users or groups that you want to exclude.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft's example excludes executive-level sales managers from an organisation-wide policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "For example, you might want to create a policy that detects potentially risky actions for people in the whole organization but excludes executive-level sales managers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; What's changing; Risk assessment; Governance guidance",
+      "type": "availability",
+      "claim": "A policy scoped by admin units can exclude only users and groups within that scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "If your policy is scoped by one or more admin units, you can only exclude users or groups that are within the admin unit scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; controls[1].note",
+      "type": "behaviour",
+      "claim": "Editing a policy returns to the remaining configuration workflow, including the exclusion step.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+      "quote": "Follow the remaining steps to configure your Insider Risk Management policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "An existing policy's template cannot be edited.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+      "quote": "You can't edit the Policy template or Name field.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "An existing policy's name cannot be edited.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+      "quote": "You can't edit the Policy template or Name field.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Global exclusions are a separate setting for excluding items such as file types and domains from scoring.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions",
+      "quote": "Use the Global exclusions setting in Microsoft Purview Insider Risk Management to exclude items from being scored by Insider Risk Management policies. ... you might want to exclude certain file types or domains",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2]; Risk assessment; Scope; rationale: impact",
+      "type": "role",
+      "claim": "The Insider Risk Management role group can configure policies and settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Actions | Insider Risk Management | Insider Risk Management Admins ... Configure policies and settings | Yes | Yes | No | No | No | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].note; Risk assessment; Scope",
+      "type": "role",
+      "claim": "The Insider Risk Management Admins role group can configure policies and settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Actions | Insider Risk Management | Insider Risk Management Admins ... Configure policies and settings | Yes | Yes | No | No | No | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment; Scope",
+      "type": "role",
+      "claim": "Global Administrator has the same solution permissions as Insider Risk Management Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Members of the following roles ... have the same solution permissions included with the Insider Risk Management Admins role group: ... Microsoft Entra ID Global Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment; Scope",
+      "type": "role",
+      "claim": "Compliance Administrator has the same solution permissions as Insider Risk Management Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Members of the following roles ... have the same solution permissions included with the Insider Risk Management Admins role group: ... Microsoft Entra ID Compliance Administrator ... Microsoft Purview Compliance Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment; Scope",
+      "type": "role",
+      "claim": "Organization Management has the same solution permissions as Insider Risk Management Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Members of the following roles ... have the same solution permissions included with the Insider Risk Management Admins role group: ... Microsoft Purview Organization Management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Scope",
+      "type": "role",
+      "claim": "Role-group members restricted by admin units can configure policies only within their assigned scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Scoped in the following table means that the admin actions for that role are limited by their assigned admin unit. ... Configure policies | Scoped | Scoped | Never allowed | Never allowed | Never allowed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "Policy group selection supports Microsoft 365 groups, Distribution groups and mail-enabled and non-mail-enabled Security groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "Insider Risk Management supports selection of following types of groups in policies - Microsoft 365 groups, Distribution groups, and Security groups (both mail-enabled and non-mail-enabled types)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "Non-mail-enabled Security groups cannot be selected for policies scoped by admin units.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "with a limitation that non-mail-enabled Security groups cannot be selected if your policy is scoped by one or more admin units.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The exclusion option is inside the licensed IRM policy workflow, with IRM included in the listed Microsoft 365 and Purview plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management ... Insider Risk Management | Included",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Insider Risk Management policies must be assigned to users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Insider Risk Management policies must be created in the Microsoft Purview compliance portal and assigned to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Administrators must verify that the organisation has a supported subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "To access and use Insider Risk Management, administrators need to verify their organization has a supported subscription and assign the appropriate licenses to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Administrators must assign the appropriate licences to users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "To access and use Insider Risk Management, administrators need to verify their organization has a supported subscription and assign the appropriate licenses to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Some Insider Risk Management indicators require pay-as-you-go billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "Some indicators included in Insider Risk Management are only available if you enable the pay-as-you-go billing model for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate charge for the exclusion option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management user exclusions pricing meter pay as you go charges excluded users billing. Read configure, Purview service description and purview-billing-models; no separate exclusion price was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate meter for exclusions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management user exclusions pricing meter pay as you go charges excluded users billing. Read configure, service description and purview-billing-models; indicators have processing-unit billing, not an exclusion-option meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not state whether excluding users changes pay-as-you-go usage.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management user exclusions pricing meter pay as you go charges excluded users billing. Read configure and purview-billing-models; billed activity processing is described, but the effect of user exclusions is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The new-policy exclusion route goes directly from Create policy to Exclude users and groups (optional) (preview).",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "On the Policy template page, choose a policy category and then select the template for the new policy. ... On the Users and groups page, select one of the following options:",
+      "severity": "blocker",
+      "fix": "Replace controls[0].ui.path and the rendered route with 'Insider Risk Management > Policies > Create policy > Policy template > policy category > template > Name and description > Admin units (if shown) > Users and groups > inclusion option > Exclude users and groups (optional) (preview) > Add users to exclude or Add groups to exclude'. Keep the configure docs URL. The category/template and inclusion-option selections cannot be omitted as if the exclusion page immediately follows Create policy."
+    },
+    {
+      "n": 38,
+      "where": "controls[0].api; controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No documented PowerShell or Microsoft Graph operation sets a policy's excluded users and groups.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: IRM policy exclude users groups PowerShell Set-InsiderRiskPolicy Graph API; exchangepowershell Insider policy exclude; graph insiderRisk policy exclude (Learn site queries). Read configure, policies and scc-powershell; no matching operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The existing-policy route goes directly from Edit policy to the exclusion page, documented at the policies URL.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+      "quote": "On the policy details page, select Edit policy. ... On the Name and description page ... Follow the remaining steps to configure your Insider Risk Management policy.",
+      "severity": "blocker",
+      "fix": "Replace controls[1].ui.path and the rendered route with 'Insider Risk Management > Policies > policy > Edit policy > Name and description > Admin units (if shown) > Users and groups > inclusion option > Exclude users and groups (optional) (preview) > Add users to exclude or Add groups to exclude'. Set controls[1].ui.docs and the corresponding table link to https://learn.microsoft.com/purview/insider-risk-management-configure. Retain the policies source for the entry route: it links to the remaining workflow but does not itself show the exclusion control."
+    },
+    {
+      "n": 40,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Purview role-membership route is Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Select Settings ... select Roles and groups, then select Roles groups ... Select the Insider Risk Management role group, then select Edit. ... Select Choose users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].api; Governance controls",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"Insider Risk Management\" -Member \"<user-UPN>\" adds a user to that role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "The Identity parameter specifies the role group to add a member to. ... The Member parameter specifies who you want to add to the role group. ... User ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "The role-group membership cmdlet can be run in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "-Identity ... Applicable: ... Exchange Online, Security & Compliance ... -Member ... Applicable: ... Exchange Online, Security & Compliance",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Purview audit-log route is Insider Risk Management > Insider risk audit log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
+      "quote": "To view feature activity detected for Insider Risk Management, go to the Insider risk audit log link in the top-right area of any Insider Risk Management tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[3].note; Governance controls",
+      "type": "default",
+      "claim": "The Insider Risk Management audit log is automatically enabled and cannot be disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
+      "quote": "Your organization automatically enables the Insider Risk Management audit log and you can't disable it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[3].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Insider Risk Management audit log retains information for 180 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
+      "quote": "The audit log keeps information for 180 days (about six months). After 180 days, the log permanently deletes data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[3].note; Governance controls",
+      "type": "role",
+      "claim": "Viewing and exporting the audit log require Insider Risk Management or Insider Risk Management Auditors membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
+      "quote": "To view and export data from the audit log, assign users to the Insider Risk Management or Insider Risk Management Auditors role groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[3].governs; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "The audit log records who changed policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
+      "quote": "you see Policies as the category when policy change activities were performed. ... Activity performed by: The user name of the user that performed the identified risk activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Insider Risk Management audit log is independent of the Microsoft 365 audit log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
+      "quote": "The Insider Risk Management audit log isn't associated with the Microsoft 365 audit log. They're independent auditing systems that capture information on separate areas.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling Microsoft 365 auditing does not disable Insider Risk Management activity auditing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
+      "quote": "Disabling Microsoft 365 auditing doesn't impact activity auditing within Insider Risk Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[3].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph API is documented for reading the Insider risk audit log.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: IRM insider risk audit log read export PowerShell Microsoft Graph API; site:learn.microsoft.com/powershell insider risk audit log; site:learn.microsoft.com/graph insider risk audit log. Read audit-log and scc-powershell; Graph results concern alerts and hunting, not this audit log.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document how quickly membership changes to an excluded group take effect.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: IRM excluded group membership changes exclusion processing time existing alerts activation start scoring; IRM excluded groups membership; IRM excluded groups changes. Read configure, policies and policy-timeframes search excerpts; timing concerns included groups, not excluded groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Security & identity; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Changes to an excluded group's membership alter who the policy leaves out.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: IRM excluded groups membership; IRM excluded groups changes. Read configure, policies and policy-timeframes excerpts; no excluded-group reevaluation rule. Open questions also asks whether membership is reevaluated or fixed when saved.",
+      "severity": "major",
+      "fix": "Replace 'Confirm the owners of any excluded group, since membership changes alter who the policy leaves out' with 'Confirm the owners of any excluded group and how membership changes affect its exclusions'. Replace 'Excluding a group hands part of the decision to whoever manages that group's membership' with 'Review who manages an excluded group's membership'. Keep the existing open question; do not assert dynamic reevaluation."
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The exclusion option takes no action of its own.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management exclude users action. Read configure and policies; the exclusion step describes selecting users outside scope, not a statement that the feature takes no action of its own.",
+      "severity": "major",
+      "fix": "Replace 'No change: the option changes which users a policy scores and takes no action of its own' with 'The option changes which users and groups are in the policy scope'."
+    },
+    {
+      "n": 54,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Policy editors can exclude themselves.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management exclude themselves. Read configure, policies and permissions; they establish policy-editor permissions and user selection but do not state a self-exclusion rule.",
+      "severity": "major",
+      "fix": "Remove ', or themselves' from 'the people who can edit policies can also exclude colleagues, or themselves'."
+    },
+    {
+      "n": 55,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "Learn documents a processing delay when a user is removed from an included security group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "Removing a user from an included security group can take time to process. Until the service processes the change, activities can continue to receive risk scores and contribute to alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "Learn does not state how long a user exclusion takes to apply.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: IRM excluded group membership changes exclusion processing time existing alerts activation start scoring; IRM exclusion apply alerts delay. Read configure, policies and policy-timeframes excerpts; no user-exclusion application interval.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "Learn does not specify the effect of exclusions on existing alerts and the activation window.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: IRM excluded group membership changes exclusion processing time existing alerts activation start scoring; IRM exclusion apply alerts delay. Read configure, policies, users and policy-timeframes excerpts; included-group removal is described, but user exclusions are not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "The precedence between policy exclusions and Start scoring activity for users is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: IRM excluded group membership changes exclusion processing time existing alerts activation start scoring. Read policies Immediately start scoring user activity and configure exclusion step; neither specifies precedence when a manually added user is excluded.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Role-group members can be listed using the abbreviated Settings > Roles and groups route.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "select Roles and groups, then select Roles groups in the left navigation pane. ... Select the Insider Risk Management role group, then select Edit. ... Select Choose users",
+      "severity": "blocker",
+      "fix": "Replace 'in Settings > Roles and groups' with 'under Settings > Roles and groups > Roles groups > role group > Edit > Choose users'. The current abbreviated route stops before the role-group list and omits the selectable Roles groups page."
+    },
+    {
+      "n": 60,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap description says rollout continues after further review.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "After further review, we continue rolling this out.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The exclusion page follows Users and groups in the policy workflow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "8. On the Users and groups page, select one of the following options: ... 9. Use the Exclude users and groups (optional) (preview) page",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Policy change activities appear in the audit log's Policies category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
+      "quote": "For example, you see Policies as the category when policy change activities were performed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "The Insider risk audit log supports filtering by category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
+      "quote": "You can filter identified risk activities by the Category, Date range, and Activity performed by fields.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T03:44:14.403Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=412942",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which users and groups a new Insider Risk Management policy excludes",
+        "docs": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+        "reachable": true,
+        "segments": [
+          "Insider Risk Management",
+          "Policies",
+          "Create policy",
+          "Exclude users and groups"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users and groups an existing Insider Risk Management policy excludes",
+        "docs": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+        "reachable": true,
+        "segments": [
+          "Insider Risk Management",
+          "Policies",
+          "Edit policy",
+          "Exclude users and groups"
+        ],
+        "missing": [
+          "Exclude users and groups"
+        ]
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Who can configure Insider Risk Management policies, including their exclusions",
+        "docs": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Roles and groups",
+          "Roles groups",
+          "Insider Risk Management",
+          "Edit",
+          "Choose users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Who can configure Insider Risk Management policies, including their exclusions",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "reachable": true,
+        "token": "Add-RoleGroupMember",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Record of who changed an Insider Risk Management policy",
+        "docs": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
+        "reachable": true,
+        "segments": [
+          "Insider Risk Management",
+          "Insider risk audit log"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

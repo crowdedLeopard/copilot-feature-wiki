@@ -78,15 +78,17 @@ changes:
     note: "Correction: fixed the policy-creation path, removed the unverified PowerShell parameter and the external-recipient claim, dropped the audit-ingestion checklist step and lowered risk to low."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 65
+  confirmed: 64
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -193,9 +195,9 @@ cost: Low. The Learn page names no licence or meter for these notifications; the
 impact: Medium. Only people who receive DLP notification emails for OneDrive and SharePoint rule matches see the actions, and only where an admin has added them to the email.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Purview route through Data loss prevention, Policies, custom policy creation and advanced rules ends at User Notifications. | Found: Select Data loss prevention > Policies > + Create policy. ... Select Enterprise applications & devices. ... Select Custom from both the Categories list and the Regulations list. ... select + Create rule. ... Set the User Notifications toggle to On. | Fix: Use 'Data loss prevention > Policies > + Create policy > Enterprise applications & devices > Custom (Categories) > Custom (Regulations) > Assign admin units > Choose where to apply the policy > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > + Create rule > User Notifications > Preview and edit notification email'. The creation steps are at https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external and the final step at the already-cited https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips. Retain the note that actions are selected in the email configuration. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist tells administrators to decide notification recipients, but no controls row governs recipient selection. | Found: Decide who receives the emails per rule ...; table rows: Which remediation actions a DLP rule's email notification offers to users; Audit records of actions users take from notification emails. | Fix: Remove the Before rollout checklist bullet 'Decide who receives the emails per rule: the content owner, last modifier, site owner or a named user, as individuals and not groups.' Recipient configuration has no corresponding controls row; retain the supported recipient facts in Scope and Risk assessment.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview policy-creation route through custom templates and advanced rules reaches User Notifications. | Found: Select Data loss prevention > Policies > + Create policy. ... Select Enterprise applications & devices. ... Select Custom from both the Categories list and the Regulations list. ... select + Create rule. ... Set the User Notifications toggle to On. | Fix: Use 'Data loss prevention > Policies > + Create policy > Enterprise applications & devices > Custom (Categories) > Custom (Regulations) > Assign admin units > Choose where to apply the policy > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > + Create rule > User Notifications > Preview and edit notification email'. The creation route is documented at https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external and the final button at the already-cited https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips. Retain the note that actions are selected when configuring the email. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist tells administrators to decide notification recipients, but the controls table has no recipient-selection row. | Found: Decide who receives the emails per rule: the content owner, last modifier, site owner or a named user ...; table rows: Which remediation actions a DLP rule's email notification offers to users; Audit records of actions users take from notification emails. | Fix: Remove the Before rollout checklist bullet 'Decide who receives the emails per rule: the content owner, last modifier, site owner or a named user, as individuals and not groups.' Retain the supported recipient facts in Risk assessment and Scope; do not add a controls row.
 -->

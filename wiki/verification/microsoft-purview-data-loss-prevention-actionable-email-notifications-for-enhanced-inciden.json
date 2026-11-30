@@ -3,7 +3,7 @@
   "roadmapId": 527831,
   "title": "Microsoft Purview DLP: remediation actions inside email notifications",
   "status": "verified-with-gaps",
-  "date": "2026-11-23",
+  "date": "2026-11-30",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 60,
-    "confirmed": 59,
+    "claims": 65,
+    "confirmed": 64,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing's remediation actions, licensing background, opt-in configuration and audit guidance are supported. It correctly reports the disagreement between the launched roadmap status and Learn's preview label. Minor corrections should complete the notification settings route and reconcile the recipient-selection checklist with the controls table.",
+  "summary": "The briefing's actionable-email behavior, licensing background, audit controls and roadmap facts are supported. Two minor corrections remain: complete the notification configuration route, and remove the recipient-selection checklist step that has no corresponding controls row.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "This feature belongs to Microsoft Purview Data Loss Prevention.",
+      "claim": "This change belongs to Microsoft Purview Data Loss Prevention.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Purview: Data Loss Prevention- Actionable Email Notifications for Enhanced Incident Remediation",
@@ -37,83 +37,6 @@
     },
     {
       "n": 2,
-      "where": "front matter: status; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap status is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: targetDate; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap target is January CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: clouds; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap lists GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-08-14T21:56:10.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-08-14T21:56:10\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
       "where": "summary; What's changing; Why it matters",
       "type": "record",
       "claim": "End users can take remediation actions directly from their mailbox.",
@@ -124,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "summary; What's changing; Scope",
+      "n": 3,
+      "where": "summary; What's changing; Scope: Locations",
       "type": "record",
-      "claim": "The actions concern files on OneDrive and SharePoint that caused a policy match.",
+      "claim": "The actions concern SharePoint files that caused a policy match.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The end users will be able take remediation actions on files on OneDrive and SharePoint that caused a policy match.",
@@ -135,10 +58,120 @@
       "fix": null
     },
     {
+      "n": 4,
+      "where": "summary; What's changing; Scope: Locations",
+      "type": "record",
+      "claim": "The actions concern OneDrive files that caused a policy match.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The end users will be able take remediation actions on files on OneDrive and SharePoint that caused a policy match.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope: Clouds and platform",
+      "type": "record",
+      "claim": "The roadmap lists GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope: Clouds and platform",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 11,
-      "where": "front matter: defaultState; summary; Scope; rationale: risk and impact",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-08-14T21:56:10.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-14T21:56:10\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; controls[0].governs",
+      "type": "behaviour",
+      "claim": "Administrators can add remediation controls to customized notification emails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
+      "quote": "Admins can add controls to customized email notifications. These controls enable users to fix the issue that caused the DLP policy match or otherwise remediate issues on OneDrive folders or SharePoint sites directly from the email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Actions are selected in the email notification configured for an individual rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
+      "quote": "You can create a custom email notification template for end user email notifications for each rule. ... To make these options available to your users in notification emails, select them when you configure the email notification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; summary; Scope: Who sees it; rationale: risk and impact",
       "type": "default",
-      "claim": "Actions become available to notification recipients only after an administrator selects them in the notification configuration.",
+      "claim": "The actions are admin-opt-in: users get the options where an administrator adds them to the notification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
       "quote": "To make these options available to your users in notification emails, select them when you configure the email notification.",
@@ -146,29 +179,7 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; controls[0].note",
-      "type": "behaviour",
-      "claim": "Administrators add the controls to customised email notifications configured per DLP rule.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
-      "quote": "You can create a custom email notification template for end user email notifications for each rule. ... Admins can add controls to customized email notifications.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Learn lists six controls: stop sharing, delete, apply a sensitivity or retention label, override, report false positive and report unable to take action.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
-      "quote": "The controls are: ... Stop sharing file ... Delete file ... Apply sensitivity or retention label on the file ... Override the policy ... Report false positive ... Report unable to take action",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
+      "n": 15,
       "where": "What's changing; Risk assessment: Security & identity; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Stop sharing file removes any sharing access and links on the file.",
@@ -179,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Delete file deletes the file.",
@@ -190,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The label action opens the OneDrive or SharePoint location for the user to apply a sensitivity or retention label rather than applying it itself.",
+      "claim": "Apply sensitivity or retention label on the file opens its OneDrive or SharePoint location so the user can apply a label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
       "quote": "Apply sensitivity or retention label on the file: Opens the OneDrive or SharePoint folder or site where the file is located so the user can apply the sensitivity or the retention label.",
@@ -201,7 +212,29 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The Apply label email action does not itself apply the label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
+      "quote": "Opens the OneDrive or SharePoint folder or site where the file is located so the user can apply the sensitivity or the retention label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Override the policy from email requires a business justification.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
+      "quote": "Override the policy: Requires the end user to add business justification and overrides the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
       "claim": "Override the policy overrides the policy.",
@@ -212,18 +245,7 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The email override action requires a business justification.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
-      "quote": "Override the policy: Requires the end user to add business justification and overrides the policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
+      "n": 21,
       "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Report false positive requires the user to enter a justification.",
@@ -234,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Report false positive notifies the administrator through the audit log.",
+      "claim": "Report false positive notifies the administrator via the audit log.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
       "quote": "Report false positive: Requires the end user to enter the justification and notifies the admin via audit log.",
@@ -245,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Report unable to take action requires the user to enter a justification.",
@@ -256,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Report unable to take action notifies the administrator through the audit log.",
+      "claim": "Report unable to take action notifies the administrator via the audit log.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
       "quote": "Report unable to take action: Requires the end user to enter the justification and notifies the admin via audit log.",
@@ -267,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "What's changing; Cost and licensing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Adding actions restricts email body formatting to markdown.",
+      "claim": "Only markdown can format the email body when actions are added.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
       "quote": "Only markdown mode can be used to format the email body if you add actions to the email.",
@@ -278,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Scope",
+      "n": 26,
+      "where": "What's changing; Scope: Locations",
       "type": "availability",
-      "claim": "Custom notification templates are available for policies scoped to Exchange, SharePoint and OneDrive locations.",
+      "claim": "Custom notification templates are available for policies scoped to Exchange, SharePoint and OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
       "quote": "You can create a custom email notification template for end user email notifications for each rule. ... This option is available for policies scoped to the Exchange, SharePoint, and OneDrive locations.",
@@ -289,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Risk assessment: Change & support; Scope; Open questions",
+      "n": 27,
+      "where": "What's changing; Scope: Rollout; Risk assessment: Change & support",
       "type": "availability",
-      "claim": "Learn still marks actionable email notifications for OneDrive and SharePoint as preview.",
+      "claim": "Learn still labels actionable email notifications for OneDrive and SharePoint as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
       "quote": "Actionable email notifications for OneDrive and SharePoint workloads are in preview.",
@@ -300,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 28,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
       "claim": "Notification emails are sent unprotected.",
@@ -311,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 29,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The notification body can use the %%Filename%% token.",
+      "claim": "The notification body supports the %%Filename%% token.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
       "quote": "%%Filename%% | For SharePoint and OneDrive matches, this token shows the document name. For Exchange, it shows the email attachment name.",
@@ -322,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The %%MatchedSITAndSurroundingcontext%% token provides matched sensitive information types and redacted values.",
+      "claim": "The %%MatchedSITAndSurroundingcontext%% token includes matched sensitive information types and redacted values.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
       "quote": "%%MatchedSITAndSurroundingcontext%% | The matched SITs and the redacted values.",
@@ -333,21 +355,54 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment: Data exposure; Scope; Governance guidance: Before rollout",
+      "n": 31,
+      "where": "Risk assessment: Data exposure; Scope: Who sees it; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Per-rule recipients can include the content owner, last modifier, site owner or a specific user.",
+      "claim": "The content owner can be chosen as a notification recipient per rule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
-      "quote": "For each rule in a DLP policy, you can: ... Send the notification to the people you choose. These people can include the owner of the content, the person who last modified the content, the owner of the site where the content is stored, or a specific user.",
+      "quote": "For each rule in a DLP policy, you can: ... Send the notification to the people you choose. These people can include the owner of the content",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Data exposure; Scope; Governance guidance: Before rollout",
+      "n": 32,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Email notification recipients must be individuals, not groups or distribution lists.",
+      "claim": "The last modifier can be chosen as a notification recipient per rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
+      "quote": "These people can include the owner of the content, the person who last modified the content, the owner of the site where the content is stored, or a specific user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The site owner can be chosen as a notification recipient per rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
+      "quote": "These people can include the owner of the content, the person who last modified the content, the owner of the site where the content is stored, or a specific user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure; Scope: Who sees it; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "A specific user can be chosen as a notification recipient per rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
+      "quote": "These people can include the owner of the content, the person who last modified the content, the owner of the site where the content is stored, or a specific user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure; Scope: Who sees it; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Notification recipients must be individuals, not groups or distribution lists.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
       "quote": "You can send email notifications only to individual recipients, not to groups or distribution lists.",
@@ -355,7 +410,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 36,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "External senders receive a templated notification without full details.",
@@ -366,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 37,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Only new content triggers an email notification.",
+      "claim": "Only new content triggers a notification email.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
       "quote": "Only new content triggers an email notification.",
@@ -377,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 38,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Editing existing content triggers policy tips rather than notification emails, so those edits do not generate emails with action buttons.",
+      "claim": "Editing existing content triggers policy tips rather than emails, so edits do not generate an actionable notification email.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
       "quote": "Editing existing content triggers policy tips, but not email notifications.",
@@ -388,117 +443,139 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Governance guidance: After rollout; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Override, false-positive and unable-to-act actions have the audit operation name DLPInfo.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
-      "quote": "Override, Report false positive, Report unable to take action: Activities - operation names = DLPInfo, Record types = ComplianceDLPSharePoint",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Override, false-positive and unable-to-act actions have the audit record type ComplianceDLPSharePoint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
-      "quote": "Override, Report false positive, Report unable to take action: Activities - operation names = DLPInfo, Record types = ComplianceDLPSharePoint",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Delete, stop-sharing and apply-label actions have the audit record type SharepointFileOperation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
-      "quote": "Delete, Stop share, Apply label: Record types = SharepointFileOperation",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "front matter: licensing.model; licensing.notes; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing model is included in the product's existing DLP entitlement, with Microsoft 365 E3 and E5 among the qualifying licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Which licenses provide the rights for a user to benefit from the service? ... Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The listed DLP licences include Microsoft 365 E5/A5/G5/E3/A3/G3, Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2, Office 365 E5/A5/G5/E3/A3/G3 and Microsoft Purview Suite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2; Office 365 E5/A5/G5/E3/A3/G3; Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 39,
-      "where": "Cost and licensing; rationale: cost",
+      "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "The actionable email notification Learn page names no licence.",
+      "claim": "The feature is described as user-initiated actions, with no agent or autonomous remediation described.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview actionable email notifications licensing pricing; opened dlp-use-notifications-and-policy-tips in full and the Purview service description. The notification article states no licence.",
+      "quote": "Searched: DLP actionable email notifications automatic agent recovery delete. Read dlp-use-notifications-and-policy-tips: six user controls, with no agent or autonomous action described.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Cost and licensing; rationale: cost",
+      "where": "Risk assessment: Autonomy & actions; Open questions",
       "type": "absence",
-      "claim": "The actionable email notification Learn page names no meter.",
+      "claim": "The notification documentation does not describe recovery after its Delete file action.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview actionable email notifications licensing pricing; opened dlp-use-notifications-and-policy-tips in full and purview-billing-models. The notification article states no meter.",
+      "quote": "Searched: DLP actionable email notifications automatic agent recovery delete; Purview actionable email notifications override policy AllowOverride deleted file recovery GCC clouds. Read dlp-use-notifications-and-policy-tips; no recovery procedure for this action.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost; Open questions",
-      "type": "absence",
-      "claim": "A licence specific to actionable email notifications is not yet published.",
+      "where": "front matter: licensing.model; licensing.notes; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model reflects a new notification option inside licensed Microsoft Purview DLP.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview actionable email notifications licensing pricing; opened notification guidance, the Purview service description's DLP entitlement section and purview-billing-models. No separate actionable-notification licence stated.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Which licenses provide the rights for a user to benefit from the service? ... Microsoft 365 E5/A5/G5/E3/A3/G3 ... Users benefit from DLP for Exchange Online, SharePoint Online, and OneDrive for Business when their emails and files are being inspected for sensitive information",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
       "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "A price specific to actionable email notifications is not yet published.",
+      "type": "licensing",
+      "claim": "The DLP service description lists Microsoft 365 E5, A5, G5, E3, A3, G3 and Business Premium as qualifying licences.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview actionable email notifications licensing pricing; opened notification guidance, the Purview service description and purview-billing-models. No feature-specific price found.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
       "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "A meter specific to actionable email notifications is not yet published.",
+      "type": "licensing",
+      "claim": "The DLP service description lists SharePoint Online Plan 2, OneDrive for Business (Plan 2) and Exchange Online Plan 2 as qualifying licences.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview actionable email notifications license pricing meter GCC recovery automatic default; Purview actionable email notifications licensing pricing. Opened notification guidance, service description and purview-billing-models; no meter for these notifications.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5/E3/A3/G3, Microsoft 365 Business Premium, SharePoint Online Plan 2, OneDrive for Business (Plan 2), Exchange Online Plan 2",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The DLP service description lists Office 365 E5, A5, G5, E3, A3 and G3 as qualifying licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Office 365 E5/A5/G5/E3/A3/G3",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The DLP service description includes Microsoft Purview Suite among the qualifying licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A licence specific to actionable DLP notifications is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview actionable email notifications licensing price meter requirements; actionable email notifications licensing cost price Microsoft Purview DLP. Read dlp-use-notifications-and-policy-tips and Microsoft Purview service description; only general DLP licensing found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "A price specific to actionable DLP notifications is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview actionable email notifications licensing price meter requirements; actionable email notifications licensing cost price Microsoft Purview DLP. Read notification documentation and Purview service description; no feature-specific price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A meter specific to actionable DLP notifications is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview actionable email notifications licensing price meter requirements; actionable email notifications licensing cost price Microsoft Purview DLP. Read notification documentation and Purview service description; no meter for this notification feature found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The notification Learn page itself names no licence or meter for actionable emails.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview actionable email notifications licensing price meter requirements. Read the full dlp-use-notifications-and-policy-tips article, including its actionable email section; no licence or meter is named for these actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Clouds and platform; Open questions",
+      "type": "absence",
+      "claim": "The notification Learn page names no cloud for actionable DLP notifications.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview actionable email notifications override policy AllowOverride deleted file recovery GCC clouds. Read dlp-use-notifications-and-policy-tips in full; it names no GCC, GCC High, DoD or other cloud availability for these actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
       "where": "Scope: Roles; Governance guidance: Before rollout",
       "type": "role",
       "claim": "The policy creation and deployment account must belong to Compliance administrator, Compliance data administrator, Information Protection, Information Protection Admin or Security administrator.",
@@ -509,120 +586,21 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 52,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The Purview route through Data loss prevention, Policies, custom policy creation and advanced rules ends at User Notifications.",
+      "claim": "The printed Purview policy-creation route through custom templates and advanced rules reaches User Notifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external",
       "quote": "Select Data loss prevention > Policies > + Create policy. ... Select Enterprise applications & devices. ... Select Custom from both the Categories list and the Regulations list. ... select + Create rule. ... Set the User Notifications toggle to On.",
       "severity": "minor",
-      "fix": "Use 'Data loss prevention > Policies > + Create policy > Enterprise applications & devices > Custom (Categories) > Custom (Regulations) > Assign admin units > Choose where to apply the policy > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > + Create rule > User Notifications > Preview and edit notification email'. The creation steps are at https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external and the final step at the already-cited https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips. Retain the note that actions are selected in the email configuration."
-    },
-    {
-      "n": 46,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "No documented operation with an explained effect is supplied for configuring these remediation actions through automation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: NotifyEmailOnedriveRemediationActions Set-DlpComplianceRule actionable notification actions PowerShell. Read Set-DlpComplianceRule syntax and parameter section, plus New-DlpComplianceRule search excerpt; neither explains the parameter's effect or accepted action values.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[0].note; Governance controls; Open questions",
-      "type": "command",
-      "claim": "Set-DlpComplianceRule lists the parameter -NotifyEmailOnedriveRemediationActions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
-      "quote": "[-NotifyEmailOnedriveRemediationActions <NotifyEmailRemediationActions>]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[0].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The Set-DlpComplianceRule reference does not explain what -NotifyEmailOnedriveRemediationActions sets.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: NotifyEmailOnedriveRemediationActions Set-DlpComplianceRule actionable notification actions PowerShell. Opened the reference and searched that parameter; its description is '{{ Fill NotifyEmailOnedriveRemediationActions Description }}', followed by properties.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Audit searches are reached in the Microsoft Purview portal through Audit > Search.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "Sign in to the Microsoft Purview portal. ... Select the Audit solution card. ... On the Search page, configure the following search criteria as applicable.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Search-UnifiedAuditLog searches the audit log.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "The underlying cmdlet used to search the audit log is an Exchange Online cmdlet, which is Search-UnifiedAuditLog. That means you can use this cmdlet to search the audit log instead of using the search tool on the Audit page in the Microsoft Purview portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "Search-UnifiedAuditLog runs in Exchange Online PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "You have to run this cmdlet in Exchange Online PowerShell.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Governance controls; controls[1].note",
-      "type": "role",
-      "claim": "Portal audit search requires the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log.",
-      "severity": null,
-      "fix": null
+      "fix": "Use 'Data loss prevention > Policies > + Create policy > Enterprise applications & devices > Custom (Categories) > Custom (Regulations) > Assign admin units > Choose where to apply the policy > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > + Create rule > User Notifications > Preview and edit notification email'. The creation route is documented at https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external and the final button at the already-cited https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips. Retain the note that actions are selected when configuring the email."
     },
     {
       "n": 53,
-      "where": "controls[1].note; Governance controls table",
-      "type": "role",
-      "claim": "Access to audit cmdlets requires Audit Logs or View-Only Audit Logs roles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The audit row monitors records rather than restricting or reversing remediation actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "Search in Microsoft Purview Audit (Standard) and Audit (Premium) gives your organization access to critical audit log event data so you can gain insight and further investigate user activities.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
       "where": "controls[0].note; Governance controls",
       "type": "admin-path",
-      "claim": "Preview and edit notification email opens customised template configuration while creating or editing a policy rule.",
+      "claim": "Preview and edit notification email is available when creating or editing a rule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
       "quote": "Select Preview and edit notification email to create a customized template when you edit or create a rule in a policy.",
@@ -630,63 +608,140 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "n": 54,
+      "where": "controls[0].note; Governance controls; Open questions",
+      "type": "command",
+      "claim": "Set-DlpComplianceRule lists -NotifyEmailOnedriveRemediationActions without explaining what it sets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "### -NotifyEmailOnedriveRemediationActions ... {{ Fill NotifyEmailOnedriveRemediationActions Description }} ... Type: NotifyEmailRemediationActions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].api; Governance controls table",
       "type": "absence",
-      "claim": "The notification page does not describe recovery after Delete file.",
+      "claim": "No documented automation call explains how to select these remediation actions.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview actionable email delete recovery automation. Opened dlp-use-notifications-and-policy-tips in full; its Delete file description says only 'Deletes the file' and gives no recovery procedure.",
+      "quote": "Searched: Purview actionable email notifications NotifyEmailOnedriveRemediationActions PowerShell configure actions; NotifyEmailOnedriveRemediationActions values configure. Read Set-DlpComplianceRule and New-DlpComplianceRule excerpts; parameter exists but its behavior and values are not explained.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Audit > Search in the Microsoft Purview portal reaches audit search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Sign in to the Microsoft Purview portal. Select the Audit solution card. ... On the Search page, configure the following search criteria as applicable",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "No autonomous agent or automated execution is described for these user-triggered email actions.",
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog is the PowerShell command for searching the unified audit log.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview actionable email delete recovery automation. Read the roadmap and the full notification page; both describe end-user actions from email, not autonomous agents or automated execution.",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "The underlying cmdlet used to search the audit log is an Exchange Online cmdlet, which is Search-UnifiedAuditLog. That means you can use this cmdlet to search the audit log instead of using the search tool on the Audit page in the Microsoft Purview portal.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "summary; Why it matters",
-      "type": "absence",
-      "claim": "No source says existing notification emails gain these actions without an administrator editing their configuration.",
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog must run in Exchange Online PowerShell.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: actionable email notifications default; Purview DLP actionable email notifications remediation actions licensing NotifyEmailOnedriveRemediationActions default. Read roadmap and notification guidance; Learn says select options when configuring the email to make them available.",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "You have to run this cmdlet in Exchange Online PowerShell.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Scope: Clouds and platform; Open questions",
-      "type": "absence",
-      "claim": "The notification Learn page names no cloud availability.",
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Portal audit search requires Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview actionable email notifications license pricing meter GCC recovery automatic default. Read dlp-use-notifications-and-policy-tips in full; it names no GCC, GCC High, DoD or other cloud availability for these actions.",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
+      "where": "controls[1].note; Governance controls table",
+      "type": "role",
+      "claim": "Access to audit cmdlets requires the Audit Logs or View-Only Audit Logs roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance guidance: After rollout; Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "Override, false-positive and unable-to-act actions are searchable as the DLPInfo operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
+      "quote": "Override, Report false positive, Report unable to take action: Activities - operation names = DLPInfo, Record types = ComplianceDLPSharePoint",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance guidance: After rollout; controls[1].governs",
+      "type": "applicability",
+      "claim": "Override, false-positive and unable-to-act actions use the ComplianceDLPSharePoint audit record type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
+      "quote": "Override, Report false positive, Report unable to take action: Activities - operation names = DLPInfo, Record types = ComplianceDLPSharePoint",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: After rollout; controls[1].governs",
+      "type": "applicability",
+      "claim": "Delete, Stop share and Apply label actions use the SharepointFileOperation audit record type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips",
+      "quote": "Delete, Stop share, Apply label: Record types = SharepointFileOperation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The audit search row monitors records rather than restricting or reversing remediation actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Search in Microsoft Purview Audit (Standard) and Audit (Premium) gives your organization access to critical audit log event data so you can gain insight and further investigate user activities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
       "where": "Governance guidance: Before rollout; Governance controls",
       "type": "consistency",
-      "claim": "The checklist tells administrators to decide notification recipients, but no controls row governs recipient selection.",
+      "claim": "The checklist tells administrators to decide notification recipients, but the controls table has no recipient-selection row.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Decide who receives the emails per rule ...; table rows: Which remediation actions a DLP rule's email notification offers to users; Audit records of actions users take from notification emails.",
+      "quote": "Decide who receives the emails per rule: the content owner, last modifier, site owner or a named user ...; table rows: Which remediation actions a DLP rule's email notification offers to users; Audit records of actions users take from notification emails.",
       "severity": "minor",
-      "fix": "Remove the Before rollout checklist bullet 'Decide who receives the emails per rule: the content owner, last modifier, site owner or a named user, as individuals and not groups.' Recipient configuration has no corresponding controls row; retain the supported recipient facts in Scope and Risk assessment."
+      "fix": "Remove the Before rollout checklist bullet 'Decide who receives the emails per rule: the content owner, last modifier, site owner or a named user, as individuals and not groups.' Retain the supported recipient facts in Risk assessment and Scope; do not add a controls row."
     }
   ],
   "precheck": {
-    "at": "2026-11-23T07:58:55.509Z",
+    "at": "2026-11-30T03:44:33.412Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -782,6 +837,12 @@
       "date": "2026-11-23",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-23",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

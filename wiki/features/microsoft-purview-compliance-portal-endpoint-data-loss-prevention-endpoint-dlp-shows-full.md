@@ -54,15 +54,17 @@ changes:
     note: "First briefing: roadmap-only description of the full target path in Activity explorer; Learn does not yet describe it."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 40
+  claims: 50
+  confirmed: 48
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -150,9 +152,9 @@ cost: Low. Microsoft publishes no separate licence or meter for this change; End
 impact: Low. The change appears in Activity explorer, which is used by compliance and security staff holding the roles Microsoft lists; end users are not described as seeing anything different.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: The checklist tells readers to review and remove Activity explorer role access, but the controls table contains no access-control row. | Found: Review who holds the Information Protection roles and the Microsoft 365 roles that Learn lists for Activity explorer, and remove access nobody needs. / The only control row governs how much of the target address Activity explorer shows. | Fix: Remove the first Before rollout checklist bullet about reviewing and removing role access; retain the documented role information in Scope and Governance controls. Do not add an unverified control row.
-- [contradicted, minor] front matter: action / consistency: The review action rating treats this display change as an optional capability or a new control. | Found: action: "review" / Endpoint DLP events in Activity explorer are to show the full path of the target domain, not just the domain name. / Tell compliance and security analysts that Endpoint DLP events may show a longer target value than before. | Fix: Change action from "review" to "prepare": the standard places a redesign of existing behaviour that needs low-risk communication in prepare, including when its default state is unknown.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The governance checklist recommends reviewing and removing Activity explorer role access, but the table provides no row for that control. | Found: Review who holds the Information Protection roles and the Microsoft 365 roles that Learn lists for Activity explorer, and remove access nobody needs. / How much of the target address Activity explorer shows for Endpoint DLP events | Fix: Remove the first Before rollout bullet, beginning 'Review who holds the Information Protection roles'. Retain the documented role information in Scope and Governance controls; do not add a control row.
+- [contradicted, minor] front matter: action / consistency: The review action rating classifies this existing display change as an optional capability or a new control. | Found: action: "review" / Endpoint DLP events in Activity explorer are to show the full path of the target domain, not just the domain name. / Tell compliance and security analysts that Endpoint DLP events may show a longer target value than before. | Fix: Change action from 'review' to 'prepare': the standard assigns prepare to a redesign of existing behaviour that needs low-risk communication, including when the default is unknown.
 -->

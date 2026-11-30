@@ -1,0 +1,839 @@
+{
+  "slug": "microsoft-purview-compliance-portal-information-protection-enhanced-classification-support",
+  "roadmapId": 366697,
+  "title": "Microsoft Purview: Thai word breaker for sensitive information type keywords in Exchange, Teams, SharePoint and OneDrive",
+  "status": "held",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-30",
+    "reasons": [
+      "1 blocking finding (claim 14)",
+      "4 major findings"
+    ]
+  },
+  "counts": {
+    "claims": 60,
+    "confirmed": 54,
+    "unconfirmed": 5,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 4,
+    "minor": 3
+  },
+  "summary": "Hold: the briefing reports June 2025 as the actual launch month, but the record gives only a target month and a current Launched status. Its exact description of previous matching and assurances about unchanged data access, storage and actions also go beyond the evidence. The documented keyword and testing controls are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; What's changing",
+      "type": "record",
+      "claim": "Microsoft Purview classification has a Thai word breaker.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "we have added a new feature, Word-Breaker, to our existing Thai Language support in Classification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Thai sentences do not have spaces between words.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Words in Thai language sentences do not have spaces between them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Previously a Thai SIT keyword had to be entered exactly as it would appear in running text to match.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Purview Thai sensitive information types keywords previously exact match running text Word-Breaker 366697 launch June 2025; read the roadmap and SIT overview, custom SIT and PowerShell creation pages. None states this exact-match requirement.",
+      "severity": "major",
+      "fix": "Replace the historical explanation with: 'The roadmap says classification previously relied on adding the right keywords when creating a sensitive information type.'"
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; controls[0].note; Why it matters",
+      "type": "record",
+      "claim": "The roadmap describes spaces being added automatically to Thai keywords.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "with this feature, spaces will be added automatically in keywords",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; rationale: risk",
+      "type": "record",
+      "claim": "Microsoft says the change improves match accuracy.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "which will ensure higher match accuracy across all cloud locations (Exchange, Teams, One Drive, SharePoint).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "title; summary; What's changing; Scope: Locations",
+      "type": "record",
+      "claim": "The item covers Exchange, Teams, OneDrive and SharePoint.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "across all cloud locations (Exchange, Teams, One Drive, SharePoint).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is June CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is June CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"June CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The record lists General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: platforms; What's changing; Scope: Platform",
+      "type": "record",
+      "claim": "The record lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modified timestamp is 2026-02-05T00:15:27.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-05T00:15:27\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: changes[0].note",
+      "type": "date",
+      "claim": "The feature launched in June CY2025.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '366697' 'June' '2025' and Purview Thai Word-Breaker 366697 launch June 2025; read the supplied roadmap record. It gives targetDate June CY2025 and current status Launched, not the actual launch month.",
+      "severity": "blocker",
+      "fix": "Replace 'launched June CY2025' with 'roadmap status Launched; target and preview dates June CY2025'."
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Sensitive information types are pattern-based classifiers used to recognize sensitive data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about",
+      "quote": "Sensitive information types (SITs) are pattern-based classifiers. They detect sensitive information like social security, credit card, or bank account numbers to identify sensitive items",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this Thai word-breaker feature, and the cited SIT pages do not mention Thai word breaking.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview' 'Thai' 'word' 'breaker'; Purview Thai word breaker classification tenant enable disable setting PowerShell keyword dictionary built-in sensitive information type. Read SIT overview, custom SIT, dictionary and Thai population identification pages; no feature description found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "For double-byte languages such as Chinese, Japanese and Korean, Purview adds a space between each word.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type",
+      "quote": "Microsoft Purview supports creating custom SITs that use double-byte character languages, such as Chinese, Japanese, and Korean. Because these languages don't use delimiters the way that single-byte languages do, Purview adds a space between each word",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The documented double-byte handling removes punctuation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type",
+      "quote": "It also removes special characters, such as punctuation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Open questions: string match",
+      "type": "behaviour",
+      "claim": "Microsoft recommends string match instead of word match for double-byte keyword lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type",
+      "quote": "We recommend using a string match instead of a word match in a keyword list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The Thai population identification code SIT includes Thai keywords.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-defn-thai-population-identification-code",
+      "quote": "A keyword from `Keyword_Thai_Citizen_Id` is found. ... บัตรประชาชน ... รหัสบัตรประชาชน",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Scope: Content; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the Thai word breaker applies to built-in SITs.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Thai word breaker classification built-in sensitive information type; 'Purview' 'Thai' 'word' 'breaker'. Opened SIT overview, custom SIT and Thai population identification code pages; none specifies word-breaker applicability to built-in SITs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].note; Scope: Content; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the Thai word breaker applies to keyword dictionaries.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Thai word breaker classification tenant enable disable setting PowerShell keyword dictionary built-in sensitive information type. Opened Create a keyword dictionary, New-DlpKeywordDictionary and custom SIT pages; dictionary language support does not state Thai word breaking.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Scope: Locations",
+      "type": "record",
+      "claim": "Endpoint Thai classification support is covered by separate roadmap item 365059.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Record 365059: \"title\": \"Microsoft Purview compliance portal: Information Protection - Enhanced Classification Support for Thai Language in Endpoint\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Roadmap item 365059 also lists GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Record 365059: \"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "Endpoint DLP covers Windows and macOS devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "Endpoint data loss prevention (Endpoint DLP) extends the activity monitoring and protection capabilities of DLP to Windows 10/11, macOS (the three latest released major versions) devices",
+      "severity": "minor",
+      "fix": "Remove the parenthetical '(Windows and macOS devices)': roadmap item 365059 itself does not specify those operating systems, and the supporting general Endpoint DLP page is not cited."
+    },
+    {
+      "n": 26,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The Thai word breaker is on without administrator action in the roadmap's Worldwide scope.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"; \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]; \"with this feature, spaces will be added automatically in keywords\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0]; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No tenant UI setting or cmdlet to enable or disable the Thai word breaker is documented as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Thai word breaker classification tenant enable disable setting PowerShell; Purview Thai word breaker Security Compliance PowerShell Set-DlpSensitiveInformationTypeRulePackage enable disable. Read SIT creation and Set-DlpSensitiveInformationTypeRulePackage; no word-breaker switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing model is included in the existing licence for the Purview solution using the SIT.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft-teams",
+      "quote": "Office 365 and Microsoft 365 E3 include DLP protection for SharePoint, OneDrive, and Exchange. ... Support for DLP protection in Teams Chat requires an E5 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 and Microsoft 365 E3 include DLP protection for Exchange, SharePoint and OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft-teams",
+      "quote": "Office 365 and Microsoft 365 E3 include DLP protection for SharePoint, OneDrive, and Exchange.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The cited Teams DLP page states that Teams chat DLP requires an E5 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft-teams",
+      "quote": "Support for DLP protection in Teams Chat requires an E5 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The custom SIT page refers readers to Enterprise Plans and Service Descriptions for licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type",
+      "quote": "For information on licensing, see - Microsoft 365 Enterprise Plans - Microsoft 365 Service Descriptions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licence specific to the Thai word breaker is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Thai word breaker licensing price meter prerequisites keyword variants guidance; 'Thai' 'classification' 'licensing' Purview. Read custom SIT, Teams DLP, Purview billing models and service-description search excerpts; no Thai-specific entitlement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft documents no meter for the Thai word breaker.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Thai word breaker licensing price meter prerequisites keyword variants guidance; 'Thai' 'classification' 'licensing' Purview. Opened Learn about Microsoft Purview billing models and SIT creation pages; no Thai-word-breaker meter listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate charge for the Thai word breaker.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Thai word breaker licensing price meter prerequisites keyword variants guidance. Read Purview billing models, custom SIT and Teams DLP pages; no separate Thai-word-breaker charge found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "No prerequisites specific to the word breaker itself are stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Thai word breaker licensing price meter prerequisites keyword variants guidance; 'Purview' 'Thai' 'word' 'breaker'. Read supplied record and custom SIT, SIT overview and testing pages; no prerequisite specific to the word breaker found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The word breaker does not change what content Purview reads and reads no new data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Purview Thai word breaker no change data access storage actions sensitive information type matching exact keywords. Read the record and SIT overview and creation pages; they describe keyword matching, not a guarantee of unchanged content access.",
+      "severity": "major",
+      "fix": "Replace 'No change: the word breaker affects how keywords are matched, not what content Purview reads or where it is stored' with 'The roadmap describes a change to keyword matching.' Remove 'it reads no new data' from the risk rationale."
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The word breaker does not change where Purview stores content.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Purview Thai word breaker no change data access storage actions sensitive information type matching exact keywords. Read the record and SIT overview and creation pages; no statement about this feature's content storage was found.",
+      "severity": "major",
+      "fix": "Remove 'or where it is stored' as part of replacing the Data exposure sentence with 'The roadmap describes a change to keyword matching.'"
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap item describes no new identity, permission or role.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "we have added a new feature, Word-Breaker, to our existing Thai Language support in Classification. ... spaces will be added automatically in keywords",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: impact",
+      "type": "behaviour",
+      "claim": "DLP policies can use SIT matches to perform their configured actions, including blocking and notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft-teams",
+      "quote": "Content contains any of these sensitive information types ... Block only people outside your organization ... Notify users in Office 365 with a policy tip ... Notify these people",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The Thai word-breaker feature adds no policy actions.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Purview Thai word breaker no change data access storage actions sensitive information type matching exact keywords. Read the roadmap, SIT overview and Teams DLP page; none explicitly establishes that this feature adds no actions.",
+      "severity": "major",
+      "fix": "Replace 'The action is whatever the policy already says; this feature adds none' with 'The roadmap describes improved keyword matching; it does not describe new policy actions.'"
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn gives no guidance on removing keyword variants written for unspaced Thai.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Thai word breaker licensing price meter prerequisites keyword variants guidance; Purview Thai sensitive information types keywords previously exact match running text. Read SIT overview, custom SIT and keyword dictionary pages; variants guidance concerns Chinese/Japanese, not Thai.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The Purview portal route to a custom SIT keyword list is Information Protection > Classifiers > Sensitive info types > Create sensitive info type > Create pattern > Primary element > Keyword list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type",
+      "quote": "navigate to Information Protection > Classifiers > Sensitive info types and choose Create sensitive info type. ... Choose Create pattern. ... Choose and define the Primary element. The primary element can be ... a Keyword list",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "New-DlpSensitiveInformationTypeRulePackage -FileData ([System.IO.File]::ReadAllBytes('PathToUnicodeXMLFile')) imports a custom SIT rule package containing its keywords.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type-in-scc-powershell",
+      "quote": "Upload your rule package ... Save it as an .xml file with Unicode encoding. ... New-DlpSensitiveInformationTypeRulePackage -FileData ([System.IO.File]::ReadAllBytes('PathToUnicodeXMLFile'))",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "Custom SIT rule-package importing uses Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type-in-scc-powershell",
+      "quote": "you should use Security & Compliance PowerShell to import your custom sensitive information types",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The XML rule package holds the custom SIT's keywords.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type-in-scc-powershell",
+      "quote": "Keywords are included as a list of Term elements in a Group element. The Group element has a matchStyle attribute with two possible values",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Purview keyword-dictionary route is Information Protection > Classifiers > Sensitive info types > Create sensitive info type > Create pattern > Add a Primary element > Keyword dictionary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-create-a-keyword-dictionary",
+      "quote": "On the Define patterns for this sensitive info type page, choose + Create pattern. ... Choose Add a Primary element and select Keyword dictionary. ... On the Add a keyword dictionary flyout",
+      "severity": "minor",
+      "fix": "Replace the route with 'Information Protection > Classifiers > Sensitive info types > Create sensitive info type > Define patterns for this sensitive info type > Create pattern > New pattern > Add a Primary element > Keyword dictionary > Add a keyword dictionary'. This restores the documented wizard headings and reaches the flyout for entering or uploading terms."
+    },
+    {
+      "n": 47,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "New-DlpKeywordDictionary -Name <dictionary name> -FileData <UTF-16 encoded terms> creates a dictionary containing the supplied terms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpkeyworddictionary",
+      "quote": "The FileData parameter specifies the terms that are used in the DLP keyword dictionary. This parameter requires a comma-separated list of values that's binary encoded in UTF-16.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "New-DlpKeywordDictionary is available only in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpkeyworddictionary",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[3].ui; Governance controls table; Risk assessment; Governance guidance",
+      "type": "admin-path",
+      "claim": "The Purview testing route is Information Protection > Classifiers > Sensitive info types > sensitive information type > Test.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-test-a-sit",
+      "quote": "Sign in to the Microsoft Purview portal > Information Protection > Classifiers > Sensitive info types and choose the sensitive information type from the list to open the details pane. Choose Test.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[3].api; Governance controls table; Risk assessment; Governance guidance",
+      "type": "command",
+      "claim": "Test-DataClassification -TextToClassify <text> returns SIT match counts and confidence for supplied text.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/test-dataclassification",
+      "quote": "Use the Test-DataClassification cmdlet to find the confidence and count of a sensitive information type that's found in a specified text string. ... The TextToClassify parameter specifies the text string for which classification results need to be shown.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[3].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The testing command reads classification results rather than changing a SIT.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/test-dataclassification",
+      "quote": "This cmdlet lets you know the classification results that are returned by the Microsoft classification engine in specific text. The classification results include the sensitive type, its count, and confidence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[3].note; Scope: Roles; Governance controls table",
+      "type": "role",
+      "claim": "The SIT UI test requires one of the listed Purview role groups, including Compliance Administrator or Information Protection Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-test-a-sit",
+      "quote": "The account you use must be assigned one of these role groups in the Microsoft Purview portal: - Compliance Administrator ... - Information Protection Admins",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[3].note; Scope: Roles; Governance controls table",
+      "type": "role",
+      "claim": "The testing account additionally needs one of the listed Exchange roles or role groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-test-a-sit",
+      "quote": "The account you use to perform tests of SITs must be assigned one of these roles in the Microsoft Purview and one of these roles or role groups in Exchange.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[3].note; Governance controls table; Governance controls prose",
+      "type": "behaviour",
+      "claim": "The UI upload test supports only unencrypted files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-test-a-sit",
+      "quote": "This procedure is only supported for unencrypted files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[3].note; Governance controls table; Governance controls prose",
+      "type": "behaviour",
+      "claim": "The UI test processes one uploaded file at a time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-test-a-sit",
+      "quote": "Upload a file and choose Test. (You can only upload and test one file at a time.)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "The UI SIT test does not refresh classification of existing SharePoint or OneDrive files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-test-a-sit",
+      "quote": "It tests the SIT against the file you upload; it doesn't refresh classification for existing SharePoint or OneDrive files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "Portal-created custom SITs are stored in Microsoft.SCCManaged.CustomRulePack.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type",
+      "quote": "The custom SITs are added to the Microsoft.SCCManaged.CustomRulePack rule package.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "A dictionary created with New-DlpKeywordDictionary is usable in policies after a custom SIT references its GUID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpkeyworddictionary",
+      "quote": "After you create a custom sensitive information type that specifies the identity (GUID value) of the DLP keyword dictionary, the dictionary appears in your list of sensitive information types, and you can use it in policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Why it matters; Governance guidance; Open questions",
+      "type": "applicability",
+      "claim": "SITs are used by DLP, auto-labeling, Communication Compliance and Insider Risk Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about",
+      "quote": "Sensitive information types are used in - Microsoft Purview Data Loss Prevention policies ... - Insider risk management - Communication compliance - Auto-labeling policies",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance guidance: Before rollout and After rollout",
+      "type": "consistency",
+      "claim": "The checklist's policy inventory, DLP alert review and confidence-level adjustment instructions are not all represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'the DLP and auto-labelling policies that use them'; 'Review DLP alerts'; 'adjust keywords or confidence levels'. Table: tenant word-breaker switch, SIT keyword list, keyword dictionary, and SIT testing.",
+      "severity": "minor",
+      "fix": "Before rollout's DLP/auto-labelling policy inventory and After rollout's DLP alert review and confidence-level adjustment have no corresponding rows. Remove those checklist instructions; retain the existing SIT keyword inventory and testing guidance. Do not add control rows during this correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T03:44:11.823Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=366697",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sit-defn-thai-population-identification-code",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-microsoft-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sit-test-a-sit",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type-in-scc-powershell",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sit-create-a-keyword-dictionary",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpkeyworddictionary",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/test-dataclassification",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which Thai keywords a custom sensitive information type matches (keyword list)",
+        "docs": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type",
+        "reachable": true,
+        "segments": [
+          "Information Protection",
+          "Classifiers",
+          "Sensitive info types",
+          "Create sensitive info type",
+          "Create pattern",
+          "Primary element",
+          "Keyword list"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which Thai keywords a custom sensitive information type matches (keyword list)",
+        "docs": "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type-in-scc-powershell",
+        "reachable": true,
+        "token": "New-DlpSensitiveInformationTypeRulePackage",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which Thai terms a keyword dictionary holds",
+        "docs": "https://learn.microsoft.com/purview/sit-create-a-keyword-dictionary",
+        "reachable": true,
+        "segments": [
+          "Information Protection",
+          "Classifiers",
+          "Sensitive info types",
+          "Create sensitive info type",
+          "Create pattern",
+          "Add a Primary element",
+          "Keyword dictionary"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which Thai terms a keyword dictionary holds",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpkeyworddictionary",
+        "reachable": true,
+        "token": "New-DlpKeywordDictionary",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Testing how a sensitive information type matches Thai sample content",
+        "docs": "https://learn.microsoft.com/purview/sit-test-a-sit",
+        "reachable": true,
+        "segments": [
+          "Information Protection",
+          "Classifiers",
+          "Sensitive info types",
+          "sensitive information type",
+          "Test"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Testing how a sensitive information type matches Thai sample content",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/test-dataclassification",
+        "reachable": true,
+        "token": "Test-DataClassification",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

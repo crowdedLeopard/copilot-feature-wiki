@@ -77,19 +77,23 @@ changes:
     note: "New briefing for roadmap item 557178: Teams meeting recordings inheriting the meeting's sensitivity label."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected the label policy propagation time to 24 hours, or 24 to 48 hours for group or replication changes; removed two checklist items that named controls not in the table."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 54 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 55
-  unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "a3867cfa8d01dfee537f8d6365614ddc"
+  claims: 54
+  confirmed: 53
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 2
+  hash: "a1d94f62b5f1c647d72fffb6fe4d8c5d"
 ---
 
 ## What's changing
@@ -145,18 +149,16 @@ A licence statement specific to **Apply meeting label to artifacts** is not yet 
 
 ### Before rollout
 - Check the tenant's MP4 setting with `Get-SPOTenant | Select-Object EnableSensitivityLabelForVideoFiles`, and note that the same setting changes Clipchamp project labelling.
-- List the meeting labels in use and which of them apply encryption; confirm each encrypting one uses **Assign permissions now**.
 - Decide which label policies, and so which organisers and participants, should get **Apply meeting label to artifacts**.
 - Brief the helpdesk that encrypted recordings play in SharePoint, Teams and Clipchamp but cannot be downloaded.
 
 ### At rollout
 - Run `Set-SPOTenant -EnableSensitivityLabelForVideoFiles $true`, once per geo-location in Multi-Geo tenants.
 - Select **Apply meeting label to artifacts** in the chosen label policy in the Microsoft Purview portal.
-- Allow up to 24 hours for label policy changes to reach apps and services before testing with a labelled, recorded meeting.
+- Allow 24 hours for label policy changes to propagate before testing; changes involving new groups, group membership or network replication can take 24–48 hours.
 
 ### After rollout
 - Open a few recordings of labelled meetings and confirm the label in the file's **Details** pane.
-- Relabel recordings of meetings whose label was changed after the recording was saved.
 - Track requests to relabel recordings so they can be downloaded; frequent requests suggest an encrypting meeting label is too strict for recorded meetings.
 
 ## Governance controls
@@ -189,7 +191,7 @@ impact: Medium. Noticed by organisers and attendees of labelled meetings that ar
 <!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: At rollout / date: Label policy changes take up to 24 hours to reach apps and services. | Found: However, there are some scenarios where label and label policy changes can take effect much faster or be longer than 24 hours. ... these changes might take 24-48 hours. | Fix: Replace the bullet with: 'Allow 24 hours for label policy changes to propagate before testing; changes involving new groups, group membership or network replication can take 24–48 hours.' See https://learn.microsoft.com/purview/create-sensitivity-labels#when-to-expect-new-labels-and-changes-to-take-effect. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [unsupported, blocker] Why it matters: second paragraph / default: Recordings should be expected to stay unlabelled until an administrator selects the policy option and enables MP4 support. | Found: Searched: 'Apply meeting label to artifacts' default enabled selected. Read the roadmap, sensitivity-labels-meetings and create-sensitivity-labels. Conditional requirements are documented, but no source states that the option and MP4 support start unconfigured in the reader's tenant. | Fix: Replace the first sentence of this paragraph with: 'Microsoft has not stated whether the setting is selected on arrival. Check the label policy option and the tenant's MP4 support setting before assuming whether recordings will inherit a label.' Keep defaultState as unknown.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance; Governance controls table / consistency: The checklist's controls for configuring label encryption and manually relabelling files are represented in the controls table. | Found: confirm each encrypting one uses Assign permissions now; Relabel recordings of meetings whose label was changed ... The table contains only meeting artifact inheritance and MP4 label support. | Fix: The Before rollout bullet beginning 'List the meeting labels in use' and the After rollout bullet beginning 'Relabel recordings' name controls with no table row. Remove these two checklist bullets; retain the verified encryption and relabelling explanations in Risk assessment. Do not add control rows.
+- [supported, minor] controls[0].ui / admin-path: The Purview route is Solutions > Information Protection > Publishing policies > Publish label > Apply meeting label to artifacts. | Found: Solutions > Information Protection > Publishing policies. ... select Publish label to start the Create policy configuration. ... On the Choose sensitivity labels to publish page, select the Choose sensitivity labels to publish link. | Fix: Clarify the route for the existing policies discussed in the prose as 'Solutions > Information Protection > Publishing policies > policy > Edit Policy > Apply meeting label to artifacts'. The publishing-policy navigation and Edit Policy button are documented at https://learn.microsoft.com/purview/create-sensitivity-labels#publish-sensitivity-labels-by-creating-a-label-policy; the final setting is documented at the existing docs URL. Both pages are already cited. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
 -->

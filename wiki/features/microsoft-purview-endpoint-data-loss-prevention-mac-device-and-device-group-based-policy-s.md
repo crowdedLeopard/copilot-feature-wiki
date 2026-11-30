@@ -58,6 +58,9 @@ sources:
   - title: "Manage rules for dynamic membership groups in Microsoft Entra ID"
     url: "https://learn.microsoft.com/entra/identity/users/groups-dynamic-membership"
     kind: "learn"
+  - title: "What are the default user permissions in Microsoft Entra ID?"
+    url: "https://learn.microsoft.com/entra/fundamentals/users-default-permissions"
+    kind: "learn"
 videos: []
 related: ["endpoint-dlp","microsoft-purview-endpoint-data-loss-prevention-device-health-reporting-dashboard-559267","microsoft-purview-endpoint-data-loss-prevention-endpoint-dlp-device-status-api-542792","microsoft-purview-endpoint-data-loss-prevention-allow-customer-to-scope-jit-audit-to-speci"]
 controls:
@@ -93,19 +96,23 @@ changes:
     note: "Corrected: removed unsupported claims about older-build and Entra-registered Macs dropping out of policies and about checking build and join state in Purview; completed both admin paths; narrowed Entra group checklist steps."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 54 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-30"
+    note: "Corrected: replaced the claim that Entra group owners control a device-scoped policy's reach with the documented role requirement; described the device onboarding page as showing status, sync and Valid user rather than policy coverage; removed an Entra group checklist step."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
+  claims: 52
   confirmed: 51
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 2
-  hash: "a12ea7e8c53cd329f233c001ef172ef8"
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "1a8735765775bc6f1fea58ad94f242a6"
 ---
 
 ## What's changing
@@ -127,7 +134,7 @@ The cost of that precision is a second condition that must hold for a policy to 
 ## Risk assessment
 
 **Data exposure**
-- A device-scoped policy is enforced only when both the user and the device are in scope, so a Mac missing from the device group is not covered by that policy. Check coverage per device on **Settings > Device onboarding > Devices** (controls table).
+- A device-scoped policy is enforced only when both the user and the device are in scope, so a Mac missing from the device group is not covered by that policy. Review device configuration status, policy sync status and Valid user on **Settings > Device onboarding > Devices** (controls table).
 - Device scoping does not support Microsoft Entra registered devices, so Macs that are only Entra registered are outside what device scope can target.
 
 **Security & identity**
@@ -160,7 +167,6 @@ Indirect costs are admin time: building and maintaining Entra ID device groups, 
 ### Before rollout
 - Identify which Endpoint DLP rules need to differ by device (shared Macs, kiosk devices, finance machines) and which can stay user-scoped.
 - Confirm that Macs meet the documented build 101.25072 prerequisite and that devices are not merely Microsoft Entra registered before using device scope.
-- Confirm that the Microsoft Entra ID dynamic device groups the policies will use are ready before scoping a policy to them.
 
 ### At rollout
 - Create the device-scoped policy in the Purview portal under **Specific devices and device groups** on the **Devices** location, and keep the walkthrough's default of running it in simulation mode first.
@@ -168,7 +174,7 @@ Indirect costs are admin time: building and maintaining Entra ID device groups, 
 
 ### After rollout
 - Review the **Valid user** attribute and policy sync status for scoped Macs on the device onboarding page, or query the `DeviceInfo` table's `DlpInfo` column through advanced hunting.
-- Confirm that scoped Macs still show as in scope after Mac fleet changes, because a device that leaves the group drops out of the policy.
+- After Mac fleet changes, review device-group membership against the policy's selected device scope.
 
 ## Governance controls
 
@@ -182,7 +188,7 @@ Indirect costs are admin time: building and maintaining Entra ID device groups, 
 </tbody>
 </table>
 
-Device scope works alongside user scope: Microsoft documents that a policy applies only where both match, so narrowing either side narrows coverage. The policy wizard also offers **Exclude devices and device groups** under **All devices and device groups** for the opposite case. The device groups themselves are managed in Microsoft Entra ID, outside Purview, so the Entra group owners and administrators effectively control a device-scoped policy's reach.
+Device scope works alongside user scope: Microsoft documents that a policy applies only where both match, so narrowing either side narrows coverage. The policy wizard also offers **Exclude devices and device groups** under **All devices and device groups** for the opposite case. The device groups themselves are managed in Microsoft Entra ID, outside Purview. [Owners of dynamic membership groups must have the Groups Administrator, Intune Administrator, or User Administrator role](https://learn.microsoft.com/entra/fundamentals/users-default-permissions) to edit rules for dynamic membership groups.
 
 The Security & Compliance PowerShell references for New-DlpCompliancePolicy and Set-DlpCompliancePolicy describe the Endpoint DLP location parameters as taking user accounts, and document no parameter for device or device-group scope at the time of writing (November 2026). The Set-DlpCompliancePolicy parameters for the Endpoint DLP location require the Compliance Administrator or Compliance Data Administrator role in Microsoft Entra ID.
 
@@ -199,11 +205,9 @@ cost: Low. Endpoint DLP is included in Microsoft 365 E5/A5/G5 and the Purview an
 impact: Low. The new scoping option is an administrator configuration control. End users notice only if a device-scoped policy is set up and changes which rules apply on their Mac.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: paragraph after table / role: Entra group owners, as well as administrators, effectively control the reach of a policy scoped through their dynamic device groups. | Found: Owners of dynamic membership groups must have the Groups Administrator, Intune Administrator, or User Administrator role to edit rules for dynamic membership groups. | Fix: Replace 'The device groups themselves are managed in Microsoft Entra ID, outside Purview, so the Entra group owners and administrators effectively control a device-scoped policy's reach.' with 'The device groups themselves are managed in Microsoft Entra ID, outside Purview. Owners of dynamic membership groups need the Groups Administrator, Intune Administrator, or User Administrator role to edit their membership rules; ownership alone does not grant that authority.' Cite https://learn.microsoft.com/entra/fundamentals/users-default-permissions. | Source: https://learn.microsoft.com/entra/fundamentals/users-default-permissions
-- [unsupported, blocker] Risk assessment: Data exposure; Governance guidance: After rollout / applicability: Device onboarding can confirm device-scoped policy coverage and show that a scoped Mac remains in device scope after fleet changes. | Found: Searched: Purview Endpoint DLP device onboarding view device policy in scope device group membership coverage Valid user. Read dlp-edlp-tshoot-sync and device-scoping walkthrough; search returned device health reports. Found user validity and sync status, not per-policy device-scope confirmation. | Fix: Replace 'Check coverage per device on Settings > Device onboarding > Devices (controls table).' with 'Review device configuration status, policy sync status and Valid user on Settings > Device onboarding > Devices (controls table).' Replace 'Confirm that scoped Macs still show as in scope after Mac fleet changes, because a device that leaves the group drops out of the policy.' with 'After Mac fleet changes, review device-group membership against the policy's selected device scope.' The documented status fields at https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync do not confirm membership in a particular policy's device scope.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist tells administrators to check Entra dynamic device groups, but that control has no row in the controls table. | Found: Confirm that the Microsoft Entra ID dynamic device groups the policies will use are ready before scoping a policy to them. ... Table rows: Which devices and device groups an Endpoint DLP policy applies to; Per-device configuration status, policy sync status and valid user for Endpoint DLP. | Fix: The Before rollout step 'Confirm that the Microsoft Entra ID dynamic device groups the policies will use are ready before scoping a policy to them' has no corresponding Entra group-management row. Remove that checklist bullet rather than adding an unverified control row.
+- [supported, minor] Risk assessment: Data exposure / admin-path: Settings > Device onboarding > Devices is the route given in the prose for reviewing per-device status and Valid user. | Found: Sign in to the Microsoft Purview portal > Settings ... > Device onboarding > Devices. ... Select a device to open the details pane for more information on the specific device attributes under Device details. | Fix: Replace the shortened prose path with 'Microsoft Purview portal > Settings > Device onboarding > Devices > device > Device details', matching controls[1].ui. | Source: https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync
+- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls table / consistency: The checklist names simulation mode and reviewing Entra device-group membership, but the controls table has no rows for those controls. | Found: keep the walkthrough's default of running it in simulation mode first; After Mac fleet changes, review device-group membership against the policy's selected device scope. Table rows cover device scope and per-device monitoring. | Fix: In At rollout, remove ', and keep the walkthrough's default of running it in simulation mode first'. Remove the After rollout bullet 'After Mac fleet changes, review device-group membership against the policy's selected device scope.' Do not add control rows.
 -->

@@ -2,40 +2,55 @@
   "slug": "m365-app-add-references-to-your-copilot-notebooks-from-the-quick-access-section-in-search",
   "roadmapId": 510099,
   "title": "Microsoft 365 Copilot app: add Search Quick Access items to a Copilot Notebook",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-11-30",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-11-30",
-    "reasons": [
-      "2 blocking findings (claims 27, 36)",
-      "4 major findings"
-    ]
-  },
+  "hold": null,
   "counts": {
     "claims": 52,
-    "confirmed": 46,
-    "unconfirmed": 4,
-    "contradicted": 2,
-    "blocker": 2,
-    "major": 4,
+    "confirmed": 51,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
     "minor": 1
   },
-  "summary": "The roadmap facts, navigation and commands are supported. Hold because the Graph automation omits a prerequisite that makes it fail when the setting also exists in a group policy, and some sharing statements promise access even when file permissions cannot be updated. The claims about unchanged sign-in, permissions and identity are not documented.",
+  "summary": "The briefing passes: its rollout facts, controls and qualified sharing guidance are supported by Microsoft sources. Remove the unsupported assurance about autonomous actions and name the deciding request-body property in the preview Graph control.",
   "claims": [
     {
       "n": 1,
+      "where": "title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The feature adds references to Copilot Notebooks from Search Quick Access in the Microsoft 365 Copilot app.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can quickly add references to a Copilot Notebook through the Quick Access section in Search on the M365 Copilot app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The record lists Microsoft 365 app and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft 365 app\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap item is launched.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -43,7 +58,18 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is November CY2025.",
@@ -54,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 6,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap gives no preview date.",
@@ -65,21 +91,10 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -87,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists Desktop and Web.",
@@ -98,21 +113,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap products are Microsoft 365 app and Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft 365 app\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
+      "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-09-16T22:57:03.",
+      "claim": "The roadmap record was modified on 2026-09-16T22:57:03.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-09-16T22:57:03\"",
@@ -120,32 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "title; summary; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "Users can add references to Copilot Notebooks from Quick Access in Search in the Microsoft 365 Copilot app.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can quickly add references to a Copilot Notebook through the Quick Access section in Search on the M365 Copilot app.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
-      "where": "What's changing; Governance guidance; Risk assessment: Autonomy & actions",
+      "where": "What's changing; rationale: risk",
       "type": "behaviour",
-      "claim": "The user opens Search, opens an item's Quick Access context menu, selects Add to > Notebook and chooses the notebook.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Open the Microsoft Copilot app and go to Search.\nIn the Quick Access section, click the context menu (…) next to an item.\nSelect Add to > Notebook and choose the desired Copilot Notebook.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Adding a reference by this route does not require opening the notebook first.",
+      "claim": "Users can add a reference from Search without first opening the notebook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Users can now add references directly to their Copilot Notebooks from the Quick Access section in Search on the Microsoft Copilot app.",
@@ -153,10 +135,21 @@
       "fix": null
     },
     {
+      "n": 11,
+      "where": "What's changing; Governance guidance; rationale: impact",
+      "type": "admin-path",
+      "claim": "The user route is Microsoft Copilot app > Search > Quick Access item context menu > Add to > Notebook > desired notebook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Open the Microsoft Copilot app and go to Search.\nIn the Quick Access section, click the context menu (…) next to an item.\nSelect Add to > Notebook and choose the desired Copilot Notebook.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 12,
-      "where": "What's changing; rationale: risk",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Previously, adding references required navigating multiple menus in the notebook interface.",
+      "claim": "Previously, adding references required navigating multiple menus within the notebook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Previously, adding references required navigating through multiple menus within the notebook interface.",
@@ -166,30 +159,8 @@
     {
       "n": 13,
       "where": "What's changing",
-      "type": "date",
-      "claim": "The September 23, 2026 release notes list this feature.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#september-23,-2026",
-      "quote": "## September 23, 2026\n### Microsoft 365 Copilot app\n1. **Add references to your Copilot Notebooks from the Quick Access section in Search on the Microsoft Copilot app** [Web]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Scope; Open questions",
-      "type": "availability",
-      "claim": "The release-note entry is tagged Web, unlike the roadmap's Desktop and Web list.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "**Add references to your Copilot Notebooks from the Quick Access section in Search on the Microsoft Copilot app** [Web]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Notebook references provide context for Copilot chats and outputs.",
+      "claim": "References supply context for notebook chats and outputs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "By adding emails as knowledge sources, users can connect context from their emails directly to their projects, enriching notebooks beyond files alone and improving downstream outputs like presentations and briefs.",
@@ -197,10 +168,32 @@
       "fix": null
     },
     {
+      "n": 14,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The release notes describe this option as available now.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Users can now add references directly to their Copilot Notebooks from the Quick Access section in Search on the Microsoft Copilot app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].note; What's changing",
+      "type": "default",
+      "claim": "Create and view Copilot Pages and Copilot Notebooks is enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "| **Copilot Pages and Copilot Notebooks creation** | Cloud Policy: *Create and view Copilot Pages and Copilot Notebooks* | Enabled |",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 16,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope",
       "type": "default",
-      "claim": "The option is available without admin opt-in to users who can already use Copilot Notebooks.",
+      "claim": "The option is available to users who can use Copilot Notebooks without an administrator enabling this shortcut.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Users can now add references directly to their Copilot Notebooks from the Quick Access section in Search on the Microsoft Copilot app.",
@@ -209,207 +202,31 @@
     },
     {
       "n": 17,
-      "where": "controls[0].note; What's changing",
-      "type": "default",
-      "claim": "The Create and view Copilot Pages and Copilot Notebooks policy is enabled by default.",
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The release notes list the feature under September 23, 2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "| **Copilot Pages and Copilot Notebooks creation** | Cloud Policy: *Create and view Copilot Pages and Copilot Notebooks* | Enabled |",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#september-23,-2026",
+      "quote": "## September 23, 2026\n### Microsoft 365 Copilot app\n1. **Add references to your Copilot Notebooks from the Quick Access section in Search on the Microsoft Copilot app** [Web]",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "This new reference-adding option is included within the licence required for Copilot Notebooks, rather than having a separately published entitlement.",
+      "where": "What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "The release-note entry is tagged Web, rather than Desktop and Web as on the roadmap.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
-      "quote": "### Copilot Notebooks\nUsers need the [Microsoft Copilot or Copilot Chat license](/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing).",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "**Add references to your Copilot Notebooks from the Quick Access section in Search on the Microsoft Copilot app** [Web]",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions",
-      "type": "licensing",
-      "claim": "The requirements page names the Microsoft Copilot or Copilot Chat license for Copilot Notebooks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
-      "quote": "Users need the [Microsoft Copilot or Copilot Chat license](/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
-      "type": "licensing",
-      "claim": "The TCM resources page instead says Copilot Notebooks require a Microsoft 365 Copilot license.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "Copilot Notebooks also require a Microsoft 365 Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Cost and licensing; front matter: licensing.notes; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate licence or meter specifically for adding notebook references from Search as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Notebooks Quick Access Search add references licensing meter pricing. Opened release notes, cpcn-requirements, microsoft-365-copilot-licensing and copilot/plan/pay-as-you-go-meters; no route-specific charge found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The listed Microsoft 365 Apps admin center path reaches Create and view Copilot Pages and Copilot Notebooks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "Select Customization from the left pane.\nSelect Policy Management.\nCreate a new policy configuration or edit an existing one.\nFrom the Choose the scope dropdown list, choose either All users or select the group for which you want to apply the policy.\nIn Configure Settings",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy to sources: its Steps for creating a policy configuration section identifies config.office.com as the Microsoft 365 Apps admin center. Keep the existing path; the cited Notebooks policy page supplies its setting label and steps."
-    },
-    {
-      "n": 23,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply a baseline once when mode is applyOnce.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
-      "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors\nThe monitor mode. The possible values are: monitorOnly, applyOnce, unknownFutureValue.\nAn active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "The baseline resource for this setting is microsoft.copilot.copilotpagesnotebooks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "\"resourceType\": \"microsoft.copilot.copilotpagesnotebooks\",\n\"resourceVersion\": 1,\n\"properties\": {\n  \"value\": \"1\"\n}",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "The resource's value property uses 0 to disable and 1 to enable the setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "| value | Write | String | Allows or prevents creating and viewing Copilot Pages and Copilot Notebooks through Microsoft 365 Copilot Chat and Copilot Actions. `0` disables the setting; `1` enables the setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].note; Governance controls",
-      "type": "availability",
-      "claim": "The TCM Graph route is in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "This article lists the Copilot resource types supported in preview for monitoring and snapshots through the Tenant Configuration Management (TCM) APIs in Microsoft Graph beta. These resources also support remediation and applyOnce.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "The Graph route works only where the setting is in a tenant-level policy, without stating the additional prohibition on any group-level configuration.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "Before using TCM, ensure that the target setting isn't configured in any group-level policy in that admin center. If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource.",
-      "severity": "blocker",
-      "fix": "Append to controls[0].note and the final Governance controls paragraph: 'Before using TCM, ensure this setting is not configured in any group-level policy in the Microsoft 365 Apps admin center; if it is, applyOnce fails for this resource.' Source: https://learn.microsoft.com/graph/utcm-copilot-resources."
-    },
-    {
-      "n": 28,
-      "where": "controls[0].note; Governance controls",
-      "type": "role",
-      "claim": "AI Administrator is the least-privileged signed-in user role for applying this Copilot resource once.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "For remediation and applyOnce, AI Administrator is the least-privileged Microsoft Entra role for the signed-in user. This role requirement applies to the user, not to the TCM service principal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses is the licence-assignment path.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "In the admin center, go to the Users > Active users page.\nSelect the row of the user that you want to assign a license to.\nIn the right pane, select Licenses and Apps.\nExpand the Licenses section, select the boxes for the licenses that you want to assign, then select Save changes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-MgUserLicense with UserId, AddLicenses containing SkuId and empty RemoveLicenses assigns a licence to a user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[1].note; Scope: Roles",
-      "type": "role",
-      "claim": "Assigning licences requires at least License or User Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "You must be at least a License or User Administrator to assign licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[0].governs and scope; Scope; Why it matters; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "The Cloud Policy setting controls Copilot Notebooks generally and can be scoped to a group, rather than controlling only this Search route.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "IT administrators can control creation and use of Copilot Pages and Copilot Notebooks through Cloud Policy settings.\nFrom the Choose the scope dropdown list, choose either All users or select the group for which you want to apply the policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[1].governs, scope and note; Scope; Why it matters; Governance guidance",
-      "type": "applicability",
-      "claim": "User licence assignment governs access to Copilot Notebooks as a product, not just this option.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
-      "quote": "### Copilot Notebooks\nUsers need the [Microsoft Copilot or Copilot Chat license](/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[2].ui and api; controls[2].note; Governance controls table",
-      "type": "absence",
-      "claim": "No separate admin UI or API switch is documented for adding references from Search Quick Access.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Notebooks Search Quick Access Add to Notebook admin policy disable setting API; Quick Access Notebook configuration Graph disable reference Search. Opened cpcn-admin-configuration and utcm-copilot-resources; no route-specific switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "summary; Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "where": "summary; Why it matters; Risk assessment: Data exposure; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "Sharing a notebook grants access to referenced files automatically where their permissions can be updated.",
+      "claim": "Sharing a notebook grants recipients access to its referenced files where permissions can be updated, including files added from Search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-permission",
       "quote": "Anyone you share with gains access to all the files referenced in the notebook.\nAccess to linked files is granted automatically where possible. Some linked files might remain restricted if permissions can't be updated.",
@@ -417,20 +234,20 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Why it matters: second sentence; Governance guidance: At rollout",
+      "n": 20,
+      "where": "Why it matters; Governance guidance",
       "type": "behaviour",
-      "claim": "Every referenced file will be opened up to whoever receives the notebook, including a file added from Search.",
-      "status": "contradicted",
+      "claim": "Some referenced files remain restricted if their permissions cannot be updated.",
+      "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-permission",
-      "quote": "Access to linked files is granted automatically where possible. Some linked files might remain restricted if permissions can't be updated.",
-      "severity": "blocker",
-      "fix": "Replace the sentence beginning 'A reference added in two clicks' with 'A file added from Search can therefore become accessible to notebook recipients when its permissions can be updated.' Replace the At rollout sharing bullet with 'Tell notebook users that sharing a notebook grants access to referenced files where possible, including files added from Search; some files remain restricted if permissions cannot be updated.' Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-permission."
+      "quote": "Some linked files might remain restricted if permissions can't be updated.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 37,
+      "n": 21,
       "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
+      "type": "availability",
       "claim": "Copilot Notebooks do not support external sharing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-permission",
@@ -439,32 +256,43 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 22,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Copilot Notebooks are stored in the user-owned SharePoint Embedded container shared with Loop My workspace.",
+      "claim": "Notebooks are stored in the user-owned SharePoint Embedded container shared with Loop My workspace.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "Copilot Pages (.page files) and Copilot Notebooks are stored in the same user-owned SharePoint Embedded container used by Loop My workspace.",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-permission",
+      "quote": "Copilot Pages and Copilot Notebooks are stored in user-owned SharePoint Embedded containers. In the SharePoint admin center and PowerShell, these containers have an application name of `Loop` because the user-owned container is shared with Loop My workspace.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "n": 23,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The notebook container appears as Loop in SharePoint admin center, PowerShell and Purview audit data.",
+      "claim": "The user chooses the Quick Access item and destination notebook.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "In the SharePoint admin center, PowerShell, and Purview audit data, this container always appears with an application name of Loop",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "In the Quick Access section, click the context menu (…) next to an item.\nSelect Add to > Notebook and choose the desired Copilot Notebook.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 24,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Copilot takes no action on its own here.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot Notebooks Quick Access autonomous automatically add references. Read release-notes and cpcn-admin-configuration; they document user selections, not an explicit guarantee of no autonomous action.",
+      "severity": "major",
+      "fix": "Replace the Autonomy & actions bullet with 'The documented route requires the user to select a Quick Access item and choose the destination notebook.'"
+    },
+    {
+      "n": 25,
       "where": "Risk assessment: Change & support; Governance controls",
       "type": "behaviour",
-      "claim": "Disabling the policy hides the Notebooks module in the Microsoft Copilot app.",
+      "claim": "Disabling the Notebooks policy hides the Notebooks module in the Microsoft Copilot app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "The Pages module is visible in the Microsoft Copilot app, but the Notebooks module is hidden, preventing users from accessing existing Notebooks through the Copilot App.",
@@ -472,7 +300,227 @@
       "fix": null
     },
     {
+      "n": 26,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document the Quick Access menu's behaviour for users whose Notebooks policy is disabled.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Notebook references context chats outputs Quick Access disabled menu; Quick Access Notebooks disabled menu. Read release-notes and cpcn-admin-configuration, including its disabled-user section; neither describes that context menu when blocked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "The notebook container appears as Loop in SharePoint admin center, PowerShell and Purview audit data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "In the SharePoint admin center, PowerShell, and Purview audit data, this container always appears with an application name of `Loop` — there's no separate Copilot Pages or Copilot Notebooks application filter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost",
+      "type": "licensing",
+      "claim": "The requirements page names the Microsoft Copilot or Copilot Chat license for Copilot Notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "### Copilot Notebooks\nUsers need the Microsoft Copilot or Copilot Chat license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "The TCM resources page says Copilot Notebooks require a Microsoft 365 Copilot license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "Copilot Notebooks also require a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "This option is included within the licence entitlement for Copilot Notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "### Copilot Notebooks\nUsers need the Microsoft Copilot or Copilot Chat license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a separate licence specific to adding references from Search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Notebooks add references Search Quick Access license pricing meter Copilot Chat; Copilot Search Quick Access Notebook feature separate license meter. Read release-notes, cpcn-requirements, Microsoft Copilot licensing and copilot-search-faq; no separate shortcut licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a meter specific to adding references from Search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot Notebooks Search references pricing metered license requirements; Copilot Search Quick Access Notebook feature separate license meter. Read release-notes, cpcn-requirements, Microsoft Copilot licensing and copilot-search-faq; no shortcut meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Cloud Policy route is Microsoft 365 Apps admin center > Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Select Customization from the left pane.\nSelect Policy Management.\nCreate a new policy configuration or edit an existing one.\nFrom the Choose the scope dropdown list\nIn Configure Settings, choose one of the following settings:\nFor Create and view Copilot Pages and Copilot Notebooks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].api; controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors with mode applyOnce applies the desired-state Notebooks policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
+      "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors\nAn active `applyOnce` monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
+      "severity": "minor",
+      "fix": "Keep the call. Replace 'body sets mode applyOnce, resource microsoft.copilot.copilotpagesnotebooks (0 or 1)' in the note with 'body sets mode applyOnce and baseline resourceType microsoft.copilot.copilotpagesnotebooks, resourceVersion 1, properties.value \"0\" to disable or \"1\" to enable', as documented at https://learn.microsoft.com/graph/utcm-copilot-resources."
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "The microsoft.copilot.copilotpagesnotebooks resource accepts values 0 and 1 to disable and enable the setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "\"resourceType\": \"microsoft.copilot.copilotpagesnotebooks\",\n\"resourceVersion\": 1,\n\"properties\": { \"value\": \"1\" }\n`0` disables the setting; `1` enables the setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].scope; Governance guidance",
+      "type": "applicability",
+      "claim": "Cloud Policy can scope the Notebooks setting to a group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "From the Choose the scope dropdown list, choose either All users or select the group for which you want to apply the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "TCM supports the Copilot settings only in tenant-level policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "applyOnce fails for this resource when the target setting is configured in any group-level policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "Before using TCM, ensure that the target setting isn't configured in any group-level policy in that admin center. If it is, monitoring, snapshots, remediation, and `applyOnce` fail for that resource.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "AI Administrator is the least-privileged signed-in user role for applyOnce.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "For remediation and `applyOnce`, AI Administrator is the least-privileged Microsoft Entra role for the signed-in user. This role requirement applies to the user, not to the TCM service principal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Licence assignment is at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Users > Active users page.\nSelect the row of the user that you want to assign a license to.\nIn the right pane, select Licenses and Apps.\nExpand the Licenses section",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 41,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence using Microsoft Graph PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].note; Scope",
+      "type": "role",
+      "claim": "Licence assignment requires at least License Administrator or User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].note; Why it matters; Scope",
+      "type": "applicability",
+      "claim": "The licence controls access to Copilot Notebooks generally rather than just the shortcut.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "### Copilot Notebooks\nUsers need the Microsoft Copilot or Copilot Chat license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].ui; controls[2].api; controls[2].note; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft documents no separate UI or API switch for adding references from Search Quick Access.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Notebooks Search Quick Access Add to Notebook disable setting policy Graph; Microsoft 365 Copilot Notebooks Search Quick Access separate admin control disable API. Read release-notes, cpcn-admin-configuration and utcm-copilot-resources; no shortcut-specific switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters; Scope; Governance controls; controls[2].note",
+      "type": "applicability",
+      "claim": "The Cloud Policy setting governs Copilot Notebooks as a whole, rather than the Search route alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "**Disabled**: Copilot Pages and Copilot Notebooks creation and integration aren't available to the users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Disabling the policy does not delete existing notebooks.",
@@ -483,7 +531,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 47,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Notebook sharing links do not work when creation is disabled by this policy.",
@@ -494,32 +542,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "A policy change can take up to 90 minutes where policy configurations already existed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "If there were existing policy configurations before the change, the change takes up to 90 minutes to be reflected.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "A policy change can take up to 24 hours where no policy configurations previously existed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "If there were no policy configurations before the change, the change takes up to 24 hours to be reflected.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
+      "n": 48,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Cloud Policy evaluates lower priority numbers first when multiple policies cover the same users.",
+      "claim": "When policies overlap, priority determines which applies, with lower numbers evaluated first.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "If two or more policy configurations are applicable to the same set of users, the one with the higher priority is applied.\nIn Cloud Policy, lower priority numbers are evaluated first.",
@@ -527,87 +553,54 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "The Quick Access menu's behaviour when the Notebooks policy is disabled is not documented.",
+      "n": 49,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Policy changes can take up to 90 minutes when policy configurations already existed.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Notebooks Quick Access context menu disabled policy sign-in permissions references context chats outputs; Copilot Notebooks Quick Access disabled policy context menu. Opened cpcn-admin-configuration and release notes; neither states how this menu behaves for blocked users.",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "If there were existing policy configurations before the change, the change takes up to 90 minutes to be reflected.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The feature adds no new sign-in.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Copilot Notebooks Quick Access permissions sign; Copilot Notebooks Quick Access two clicks sign-in identity. Opened release notes, cpcn-requirements and cpcn-permission; no passage states that this change adds no sign-in.",
-      "severity": "major",
-      "fix": "Remove 'No change: the feature adds no new sign-in, permission or identity.' Keep the documented storage sentence."
-    },
-    {
-      "n": 48,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The feature adds no new permission.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Copilot Notebooks Quick Access permissions sign; Copilot Notebooks Quick Access context menu disabled policy sign-in permissions references context chats outputs. Opened release notes and cpcn-permission; neither states that this change adds no permission.",
-      "severity": "major",
-      "fix": "Remove 'No change: the feature adds no new sign-in, permission or identity.' Keep the documented storage sentence."
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The feature adds no new identity.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Copilot Notebooks Quick Access two clicks sign-in identity. Opened release notes, cpcn-requirements and cpcn-permission; no passage describes an unchanged execution identity for this route.",
-      "severity": "major",
-      "fix": "Remove 'No change: the feature adds no new sign-in, permission or identity.' Keep the documented storage sentence."
-    },
-    {
       "n": 50,
-      "where": "Risk assessment: Autonomy & actions",
+      "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The documented reference-adding workflow is initiated by the user rather than an autonomous Copilot action.",
+      "claim": "Policy changes can take up to 24 hours when no policy configurations previously existed.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "In the Quick Access section, click the context menu (…) next to an item.\nSelect Add to > Notebook and choose the desired Copilot Notebook.",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "If there were no policy configurations before the change, the change takes up to 24 hours to be reflected.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Adding the reference from Search takes two clicks.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Copilot Notebooks Quick Access two clicks sign-in identity. Opened the feature entry in release notes, including Try this; it describes the menu and notebook choice but does not state a two-click count.",
-      "severity": "major",
-      "fix": "Remove 'in two clicks'. The replacement sentence supplied for the sharing finding already removes this unsupported count."
-    },
-    {
-      "n": 52,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "The Cloud Policy documentation instructs administrators to sign in with Microsoft 365 admin credentials.",
+      "claim": "The Cloud Policy instructions ask administrators to sign in with Microsoft 365 admin credentials.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "Sign in to https://config.office.com/ with your Microsoft 365 admin credentials.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].note; Governance controls",
+      "type": "availability",
+      "claim": "The Graph route through Tenant Configuration Management is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "This article lists the Copilot resource types supported in preview for monitoring and snapshots through the Tenant Configuration Management (TCM) APIs in Microsoft Graph beta. These resources also support remediation and applyOnce.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-30T02:11:57.675Z",
+    "at": "2026-11-30T03:44:08.120Z",
     "summary": {
-      "links": 10,
+      "links": 11,
       "unreachable": 0,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 0,
@@ -643,6 +636,11 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
         "ok": true,
         "status": 200
       },
@@ -719,5 +717,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-11-30",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

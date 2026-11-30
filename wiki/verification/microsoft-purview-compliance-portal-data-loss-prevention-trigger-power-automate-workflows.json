@@ -3,7 +3,7 @@
   "roadmapId": 380721,
   "title": "Microsoft Purview DLP: start a Power Automate workflow when a rule matches (GCC, GCC High, DoD)",
   "status": "verified-with-gaps",
-  "date": "2026-11-23",
+  "date": "2026-11-30",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,13 +22,24 @@
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing is supported by the roadmap record and Microsoft Learn, including the licensing requirements and flow-suspension behavior. The administration path reaches the documented action but should include the intervening scope steps and headings.",
+  "summary": "The briefing passes: its roadmap facts, licensing requirements and documented workflow behaviour are supported. The admin route reaches the correct action, but should include the omitted scope steps and headings; government-cloud rollout and the workflow parameter's configuration remain undocumented in the sources checked.",
   "claims": [
     {
       "n": 1,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "The roadmap item concerns Microsoft Purview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Purview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
       "where": "summary; What's changing; title",
       "type": "record",
-      "claim": "The roadmap plans a new DLP rule action that triggers custom Power Automate workflows when a DLP rule is violated.",
+      "claim": "The roadmap introduces a DLP rule action that triggers custom Power Automate workflows when a DLP rule is violated.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This introduces a new DLP rule action to trigger custom Power automate workflows when a DLP rule is violated.",
@@ -36,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "front matter: status; What's changing; Scope; Risk assessment",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -47,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is September CY2026.",
@@ -58,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: clouds; title; summary; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists GCC, GCC High and DoD.",
@@ -69,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -80,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: releasePhase; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists General Availability and Preview release phases.",
@@ -91,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -102,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-07-15T22:55:27.",
@@ -113,21 +124,21 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "What's changing; Risk assessment: Change & support",
-      "type": "date",
-      "claim": "The September 2026 target month has passed as of the November 23, 2026 run.",
+      "type": "record",
+      "claim": "The target month has passed as of November 2026 while the supplied record still says In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"September CY2026\"",
+      "quote": "\"status\": \"In development\"; \"targetDate\": \"September CY2026\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "n": 11,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn already describes triggering custom Power Automate workflows as a DLP rule action.",
+      "claim": "Microsoft Learn already describes triggering custom Power Automate workflows as a DLP rule action.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
       "quote": "With Power Automate integration, you can now trigger custom Power Automate workflows as a DLP rule action.",
@@ -135,31 +146,130 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Scope; Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "The feature's Learn page names no cloud, leaving its US Government availability unconfirmed by that page.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview connector DLP policy violation trigger premium connector government Power Automate. Opened dlp-powerautomate-int-get-started in full; it contains no cloud availability statement.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 12,
-      "where": "What's changing; Open questions",
+      "where": "What's changing; Scope; Risk assessment; Open questions",
       "type": "absence",
-      "claim": "The feature's Learn page does not label the integration preview or generally available.",
+      "claim": "The integration's Learn page names no cloud, so it does not establish US Government availability.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview DLP Power Automate workflow tenant switch default existing rules rollout TriggerPowerAutomateFlow. Opened dlp-powerautomate-int-get-started in full; it gives no preview or GA label.",
+      "quote": "Searched: Microsoft Purview connector Power Automate premium DLP policy violation trigger fields government GCC. Opened dlp-powerautomate-int-get-started in full; it names no cloud. Government search results about other Purview integrations do not establish this DLP action's availability.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; Governance guidance: At rollout; controls[0]",
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "The integration's Learn page does not label the feature preview or generally available.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: DLP Power Automate integration rollout default existing rules. Opened dlp-powerautomate-int-get-started in full; no preview or general-availability designation appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The feature's arrival default is not stated, represented as unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DLP Power Automate workflow default enabled rollout tenant switch TriggerPowerAutomateFlow configure parameter; DLP Power Automate integration rollout default existing rules. Read the roadmap and dlp-powerautomate-int-get-started; neither states an arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Mixed licensing reflects inclusion for existing DLP customers and a Power Automate plan requirement for premium connectors in custom flows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
+      "quote": "Power Automate integration in Microsoft Purview DLP is available for all existing DLP customers with no other Purview license requirements. The access premium connectors when configuring custom flows you need a Power Automate plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "Existing DLP customers need no other Purview licence for this integration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
+      "quote": "Power Automate integration in Microsoft Purview DLP is available for all existing DLP customers with no other Purview license requirements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "summary; licensing.notes; Cost and licensing: Power Automate; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Accessing premium connectors while configuring custom flows requires a Power Automate plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
+      "quote": "The access premium connectors when configuring custom flows you need a Power Automate plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "licensing.notes; Cost and licensing; Governance guidance: Before rollout; rationale: cost",
+      "type": "licensing",
+      "claim": "A Power Automate licence is not needed to access the templates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
+      "quote": "A Power Automate licenses is not needed to access the templates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Microsoft Purview portal route reaches the Start a Power Automate workflow rule action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
+      "quote": "DLP rule authoring page: Add Start a Power Automate workflow as an action, and then create the workflow using a template or a custom workflow using DLP trigger.",
+      "severity": "minor",
+      "fix": "Replace the structured and rendered paths with 'Data loss prevention > Policies > + Create policy > Enterprise applications & devices > Custom > Custom > Assign admin units > location > Define policy settings > Create or customize advanced DLP rules > Create rule > Actions > Add an action > Start a Power Automate workflow'. The omitted scope steps and headings are documented at https://learn.microsoft.com/purview/dlp-create-policy-cc-email, already cited; the final action is documented at https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started. The automatic pre-check's missing labels are present on the former page."
+    },
+    {
+      "n": 20,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "A documented automation operation explaining how to configure the linked workflow is absent, so the API side is null.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: TriggerPowerAutomateFlow DLP workflow value. Read Set-DlpComplianceRule's syntax and parameter entry and New-DlpComplianceRule search excerpts. Both list String, but no workflow value/configuration semantics; Set's description is a placeholder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "Set-DlpComplianceRule lists -TriggerPowerAutomateFlow with a String argument.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "[-TriggerPowerAutomateFlow <String>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Governance controls",
       "type": "behaviour",
+      "claim": "The Set-DlpComplianceRule workflow parameter description remains a placeholder in the reference checked in November 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
+      "quote": "{{ Fill TriggerPowerAutomateFlow Description }}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Governance guidance: At rollout; Governance controls",
+      "type": "admin-path",
       "claim": "A rule author adds Start a Power Automate workflow as an action on the DLP rule authoring page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
@@ -168,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Why it matters",
+      "n": 24,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The author can create the workflow from a template or create a custom workflow.",
+      "claim": "The workflow can be created using a template or as a custom workflow.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
       "quote": "then create the workflow using a template or a custom workflow using DLP trigger.",
@@ -179,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 25,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Custom workflows use a DLP trigger provided by the Microsoft Purview connector.",
+      "claim": "The DLP trigger is provided as part of the Microsoft Purview connector.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
       "quote": "Create a custom workflow using the DLP trigger provided as part of Microsoft Purview connector.",
@@ -190,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 26,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Power Automate workflow linked to a DLP rule can be selected or updated like any other rule action.",
+      "claim": "A workflow linked to a DLP rule can be selected like another rule action.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
       "quote": "You can select or update the Power Automate workflow linked to a DLP rule just like any other rule action.",
@@ -201,7 +311,18 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 27,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A workflow linked to a DLP rule can be updated like another rule action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
+      "quote": "You can select or update the Power Automate workflow linked to a DLP rule just like any other rule action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "What's changing; Scope; Governance guidance: At rollout",
       "type": "availability",
       "claim": "Exchange emails are a supported policy location.",
@@ -212,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 29,
       "where": "What's changing; Scope",
       "type": "availability",
-      "claim": "Files in SharePoint Online are a supported policy location.",
+      "claim": "Files in SharePoint Online and OneDrive are supported policy locations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
       "quote": "Files in SharePoint Online & OneDrive",
@@ -223,21 +344,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 30,
       "where": "What's changing; Scope",
       "type": "availability",
-      "claim": "Files in OneDrive are a supported policy location.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
-      "quote": "Files in SharePoint Online & OneDrive",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "Windows devices running 24H2 and above are a supported policy location.",
+      "claim": "Windows devices on 24H2 and above are a supported policy location.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
       "quote": "Windows devices (24H2 and above)",
@@ -245,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Governance guidance: At rollout",
+      "n": 31,
+      "where": "What's changing; Governance guidance",
       "type": "behaviour",
-      "claim": "The feature page describes the template Notify manager when a DLP policy is violated.",
+      "claim": "The integration page describes the Notify manager when a DLP policy is violated template.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
       "quote": "The following Power Automate template is available to support process automation for DLP rule violations: Notify manager when a DLP policy is violated",
@@ -256,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Governance guidance: After rollout; rationale: impact",
+      "n": 32,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: impact",
       "type": "behaviour",
-      "claim": "When the notify-manager flow is configured and selected, an email is sent to the violating user's manager.",
+      "claim": "When the notify-manager flow is configured and selected, the violating user's manager receives an email.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
       "quote": "When the Notify manager when a DLP policy is violated flow is configured and selected, the manager of the violating user is sent an email message",
@@ -267,21 +377,21 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 33,
       "where": "What's changing; Risk assessment: Data exposure; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The notify-manager email contains the user name.",
+      "claim": "The template's notification includes the user name.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
-      "quote": "the manager of the violating user is sent an email message with the following information about the event: User name",
+      "quote": "the following information about the event: User name",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
+      "n": 34,
       "where": "What's changing; Risk assessment: Data exposure; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The notify-manager email contains the policy name.",
+      "claim": "The template's notification includes the policy name.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
       "quote": "Policy name",
@@ -289,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 35,
       "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The sender can be customized by editing the workflow in Power Automate.",
+      "claim": "The notification sender can be customized by editing the workflow in Power Automate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
       "quote": "You can customize the sender and add additional information by editing the workflow in Power Automate.",
@@ -300,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 36,
       "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Additional information can be added by editing the workflow in Power Automate.",
+      "claim": "Additional notification information can be added by editing the workflow in Power Automate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
       "quote": "You can customize the sender and add additional information by editing the workflow in Power Automate.",
@@ -311,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 37,
       "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "For SharePoint and OneDrive files, workflows execute only for new or modified content.",
+      "claim": "SharePoint and OneDrive workflows execute only for new or modified content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
       "quote": "For files in SharePoint and OneDrive, Power Automate workflows are executed only for new or modified content.",
@@ -322,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 38,
       "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Preexisting SharePoint and OneDrive files matching a rule do not trigger a flow.",
+      "claim": "Preexisting matching SharePoint and OneDrive files do not trigger a flow.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
       "quote": "Preexisting files matching the rules don't trigger a flow.",
@@ -333,10 +443,43 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 39,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No checked source says that existing DLP rules change on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: DLP Power Automate integration rollout default existing rules. Read the roadmap and dlp-powerautomate-int-get-started; neither describes automatic modification of existing DLP rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Data exposure; Why it matters; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "Custom-flow builders choose available Power Automate connectors and configure the workflow's tasks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
+      "quote": "Create a flow that performs one or more tasks after a data loss prevention event. Choose from available Power Automate connectors for your flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "The integration page does not enumerate the event fields passed by the DLP trigger.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Purview connector DLP event fields. Read dlp-powerautomate-int-get-started in full and search excerpts for DLP alert fields; the integration page specifies notification contents, not the trigger payload, and alert fields do not establish that payload.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "Risk assessment: Security & identity; Scope; Governance controls",
       "type": "role",
-      "claim": "Using the integration as a rule action does not change the required DLP policy-authoring role.",
+      "claim": "Using the integration as a DLP rule action does not change the role required for DLP policy authoring.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
       "quote": "There is no change to required role for DLP policy authoring in Microsoft Purview portal to use Power Automate integration as a DLP rule action.",
@@ -344,43 +487,32 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Security & identity; Governance controls",
+      "n": 43,
+      "where": "Risk assessment: Security & identity",
       "type": "default",
-      "claim": "By default a Power Automate flow is available only to its creator, who must share it for other administrators to access and use it.",
+      "claim": "A Power Automate flow is by default available only to its creator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
-      "quote": "By default, a Power Automate flow is only available to the user who created it. For other administrators to access and use a flow, the flow creator must share it.",
+      "quote": "By default, a Power Automate flow is only available to the user who created it.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment: Data exposure; Why it matters; Governance controls",
+      "n": 44,
+      "where": "Risk assessment: Security & identity; Governance controls",
       "type": "behaviour",
-      "claim": "Custom-flow builders select the available Power Automate connectors used by their flow.",
+      "claim": "The creator must share a flow for other administrators to access and use it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
-      "quote": "Choose from available Power Automate connectors for your flow.",
+      "quote": "For other administrators to access and use a flow, the flow creator must share it.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Data exposure; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "The feature page does not list the DLP trigger's event-field schema beyond describing the template email's user name and policy name.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft Purview\" connector \"DLP\" trigger fields. Opened dlp-powerautomate-int-get-started in full; it names the template's two email fields but publishes no trigger payload schema.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
+      "n": 45,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Power Automate's troubleshooting page says the service suspends a flow that violates a DLP policy.",
+      "claim": "Power Automate suspends a flow that violates a Power Platform DLP policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/power-platform/power-automate/flow-run-issues/triggers-troubleshoot",
       "quote": "If your flow violates a DLP policy, the service suspends the flow and the trigger doesn't fire.",
@@ -388,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 46,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The trigger does not fire when the flow is suspended for violating a DLP policy.",
+      "claim": "The trigger does not fire when its flow is suspended for a DLP violation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/power-platform/power-automate/flow-run-issues/triggers-troubleshoot",
       "quote": "If your flow violates a DLP policy, the service suspends the flow and the trigger doesn't fire.",
@@ -399,21 +531,32 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 47,
       "where": "Risk assessment: Autonomy & actions",
       "type": "applicability",
       "claim": "Power Platform data policies govern connector combinations in Power Automate flows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/dlp-impact-policies-apps-flows",
-      "quote": "If you've disallowed certain connectors to be used together in an environment by classifying them as Business or Non-Business, or marked certain connectors as Blocked by using tenant-level or environment-level data policies",
+      "quote": "Power Automate makers will see the following error when they try to save a flow that uses connectors that don't belong together or have been blocked by data policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 48,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "A flow using blocked connectors or connectors that cannot be used together is suspended and cannot execute until its maker resolves the violation.",
+      "claim": "A flow using blocked connectors or disallowed connector combinations is marked Suspended.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/dlp-impact-policies-apps-flows",
+      "quote": "The flow itself will be saved, but it will be marked as Suspended and won't be executed unless the maker resolves the data policy violation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "A flow suspended for a connector data-policy violation cannot execute until that violation is resolved.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/dlp-impact-policies-apps-flows",
       "quote": "A background system process marks the flow as Suspended, and the flow won't be executed until the maker resolves the data policy violation.",
@@ -421,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 50,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Runtime flow suspension is not instantaneous.",
+      "claim": "Runtime suspension following a data-policy change is not instantaneous.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/dlp-impact-policies-apps-flows",
       "quote": "The flow and app suspension process works in a polling mode. This change isn't instantaneous.",
@@ -432,241 +575,65 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 51,
       "where": "Risk assessment: Change & support",
       "type": "absence",
-      "claim": "The integration page does not name one place to see both the Purview rule and its Power Automate flow.",
+      "claim": "The integration page does not name one place to view both the Purview rule and its Power Automate flow.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview DLP Power Automate workflow tenant switch default existing rules rollout TriggerPowerAutomateFlow. Opened dlp-powerautomate-int-get-started in full; no combined rule-and-flow monitoring view is named.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "summary; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The integration is available to existing DLP customers without additional Purview licensing requirements.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
-      "quote": "Power Automate integration in Microsoft Purview DLP is available for all existing DLP customers with no other Purview license requirements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "summary; licensing.notes; Cost and licensing; Governance guidance: Before rollout; rationale: cost",
-      "type": "licensing",
-      "claim": "Accessing premium connectors when configuring custom flows requires a Power Automate plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
-      "quote": "The access premium connectors when configuring custom flows you need a Power Automate plan.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "licensing.notes; Cost and licensing; Governance guidance: Before rollout; rationale: cost",
-      "type": "licensing",
-      "claim": "A Power Automate license is not required to access the templates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
-      "quote": "A Power Automate licenses is not needed to access the templates.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "The feature page does not classify the Microsoft Purview connector as premium or standard.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview connector DLP policy violation trigger premium connector government Power Automate. Opened dlp-powerautomate-int-get-started in full; it discusses premium connectors without classifying the Purview connector.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The feature page publishes no action-specific price or meter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview DLP Power Automate integration workflow action price meter licensing tenant prerequisites. Opened dlp-powerautomate-int-get-started in full; its licensing section gives no action-specific price or meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The mixed licensing model reflects existing DLP entitlement plus a Power Automate plan when custom flows need premium connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
-      "quote": "available for all existing DLP customers with no other Purview license requirements. The access premium connectors when configuring custom flows you need a Power Automate plan.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "front matter: defaultState; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "The sources do not explicitly state the integration's arrival default.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Purview\" \"DLP\" \"Power Automate\" \"default\" \"rollout\"; Purview DLP Power Automate workflow tenant switch default existing rules rollout TriggerPowerAutomateFlow. Read the record and integration page; neither states an arrival default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "The sources do not say existing DLP rules change when the capability arrives.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview DLP Power Automate workflow tenant switch default existing rules rollout TriggerPowerAutomateFlow. Read the roadmap record and integration page; neither describes an automatic modification of existing rules.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "The feature page does not describe a release channel.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Purview\" \"DLP\" \"Power Automate\" \"default\" \"rollout\". Opened dlp-powerautomate-int-get-started in full; it gives no release channel.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "The feature page does not describe a rollout wave.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Purview\" \"DLP\" \"Power Automate\" \"default\" \"rollout\". Opened dlp-powerautomate-int-get-started in full; it gives no rollout wave.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "The feature page does not describe a tenant prerequisite for receiving the rollout.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview DLP Power Automate integration workflow action price meter licensing tenant prerequisites. Read the integration page: it lists licensing, permissions and supported locations, but no tenant rollout prerequisite.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The printed Microsoft Purview portal path reaches the Start a Power Automate workflow rule action.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
-      "quote": "DLP rule authoring page: Add Start a Power Automate workflow as an action, and then create the workflow using a template or a custom workflow using DLP trigger.",
-      "severity": "minor",
-      "fix": "Include the omitted scope steps and headings: Data loss prevention > Policies > + Create policy > Enterprise applications & devices > Custom > Custom > Assign admin units > location > Define policy settings > Create or customize advanced DLP rules > Create rule > Actions > Add an action > Start a Power Automate workflow. The preceding route is documented at https://learn.microsoft.com/purview/dlp-create-policy-cc-email, already cited; the final action is documented at the existing docs URL. Update both the structured path and rendered table."
-    },
-    {
-      "n": 51,
-      "where": "controls[0].api; controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "No usable configuration operation for linking the workflow is documented by the placeholder parameter reference.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"TriggerPowerAutomateFlow\" configuration workflow value; Purview DLP Power Automate workflow tenant switch default existing rules rollout TriggerPowerAutomateFlow. Read Set-DlpComplianceRule: parameter description is a placeholder, with no workflow value semantics.",
+      "quote": "Searched: Purview DLP Power Automate workflow integration tenant prerequisites rollout default enable disable audit monitoring. Read dlp-powerautomate-int-get-started in full; it describes rule linking and flow editing but no unified monitoring view.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "controls[0].note; Governance controls",
-      "type": "command",
-      "claim": "Set-DlpComplianceRule lists -TriggerPowerAutomateFlow as a String parameter, with an unfilled description.",
+      "where": "Cost and licensing: Power Automate; Open questions",
+      "type": "absence",
+      "claim": "The integration page does not say whether the Microsoft Purview connector is premium.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule",
-      "quote": "[-TriggerPowerAutomateFlow <String>]\n{{ Fill TriggerPowerAutomateFlow Description }}",
+      "source": null,
+      "quote": "Searched: Microsoft Purview connector premium triggers. Read dlp-powerautomate-int-get-started and searched the full Premium tier connector catalogue for Microsoft Purview, purview and DLP; no classification of this DLP connector was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "Governance controls",
+      "where": "Cost and licensing: Power Automate",
       "type": "absence",
-      "claim": "Learn documents no separate tenant-wide switch for this rule action.",
+      "claim": "The integration page names no meter for the DLP rule action.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview DLP Power Automate workflow tenant switch default existing rules rollout TriggerPowerAutomateFlow. Read the integration page and Set-DlpComplianceRule parameter section; no separate tenant-wide action switch was documented.",
+      "quote": "Searched: Purview Power Automate meter pricing DLP. Read dlp-powerautomate-int-get-started and pay-as-you-go meters search excerpts. The feature page names no meter; general optional premium-flow meters are not a separate DLP-action meter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Compliance administrator is one role group that can create and deploy DLP policies.",
+      "where": "Cost and licensing: Power Automate",
+      "type": "absence",
+      "claim": "The integration page names no price for the DLP rule action.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
-      "quote": "The account you use to create and deploy policies must be a member of one of these role groups: Compliance administrator",
+      "source": null,
+      "quote": "Searched: Purview Power Automate meter pricing DLP. Read dlp-powerautomate-int-get-started and pay-as-you-go meters search excerpts. The feature page gives licence requirements but no price for the rule action.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Governance controls",
+      "where": "Governance controls; Governance guidance: At rollout",
       "type": "role",
-      "claim": "Compliance data administrator is one role group that can create and deploy DLP policies.",
+      "claim": "The DLP policy creation page requires membership in Compliance administrator, Compliance data administrator, Information Protection, Information Protection Admin or Security administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
-      "quote": "The account you use to create and deploy policies must be a member of one of these role groups: ... Compliance data administrator",
+      "quote": "The account you use to create and deploy policies must be a member of one of these role groups: Compliance administrator; Compliance data administrator; Information Protection; Information Protection Admin; Security administrator",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Information Protection is one role group that can create and deploy DLP policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
-      "quote": "The account you use to create and deploy policies must be a member of one of these role groups: ... Information Protection",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Information Protection Admin is one role group that can create and deploy DLP policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
-      "quote": "The account you use to create and deploy policies must be a member of one of these role groups: ... Information Protection Admin",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Security administrator is one role group that can create and deploy DLP policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
-      "quote": "The account you use to create and deploy policies must be a member of one of these role groups: ... Security administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
       "where": "Scope",
-      "type": "behaviour",
-      "claim": "The integration page refers readers to Power Automate documentation for information about Power Automate roles.",
+      "type": "role",
+      "claim": "The integration page refers readers to Power Automate documentation for Power Automate roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
       "quote": "See Get started with Power Automate for information about Power Automate roles.",
@@ -674,19 +641,52 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Scope; Why it matters; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Using the integration involves DLP rule configuration and workflow creation, which need not be performed by the same person.",
+      "n": 57,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "The integration page does not describe a release channel.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-powerautomate-int-get-started",
-      "quote": "For other administrators to access and use a flow, the flow creator must share it.",
+      "source": null,
+      "quote": "Searched: DLP Power Automate integration rollout default existing rules. Read dlp-powerautomate-int-get-started in full; no release channel is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "The integration page does not describe a rollout wave.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: DLP Power Automate integration rollout default existing rules. Read dlp-powerautomate-int-get-started in full; no rollout waves or tenant rollout schedule are described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "The integration page describes no tenant prerequisite for rollout, beyond the licensing, permissions and supported locations already reported.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DLP Power Automate workflow integration tenant prerequisites rollout default enable disable audit monitoring. Read dlp-powerautomate-int-get-started's Before you begin and Create a workflow sections; no tenant rollout-enablement prerequisite is specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "No separate tenant-wide switch for this DLP rule action is documented in the Microsoft Learn sources checked in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DLP Power Automate workflow default enabled rollout tenant switch TriggerPowerAutomateFlow configure parameter; Purview Power Automate tenant switch. Read dlp-powerautomate-int-get-started and Set-DlpComplianceRule; found no separate tenant-wide integration switch.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-23T20:02:41.439Z",
+    "at": "2026-11-30T03:44:29.152Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -768,6 +768,12 @@
       "date": "2026-11-23",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-23",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -87,10 +87,12 @@ changes:
     note: "Corrected the override requirement to include BlockAccessScope, and restated licensing: DLP for Exchange Online plans are published, the Mac advanced policy-tip entitlement is not."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -197,8 +199,8 @@ cost: Low. The documented cost is admin time to enable the tip UI and tune rules
 impact: Low. Mac users in the groups an administrator targets see tips where a DLP rule matches; the roadmap lists the Worldwide cloud and Learn documents the tip UI as off by default.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table and prose / admin-path: The Purview route through DLP Policies, the Custom policy wizard, Exchange email and Create rule reaches User notifications and Policy tips for configuring rule override. | Found: Set the User notifications toggle to On. Select Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only). If already selected, uncheck the Allow override from M365 services option. | Fix: Extend controls[1].ui.path and the rendered table to 'Data loss prevention > Policies > + Create policy > Custom > Custom > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Policy tips > Allow override from M365 services'. The cited walkthrough documents this option; select it when override is intended rather than following the walkthrough's no-override example. | Source: https://learn.microsoft.com/purview/dlp-osp-get-started
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Purview Custom-policy route reaches User notifications and Policy tips for configuring override. | Found: Set the User notifications toggle to On. Select Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only). If already selected, uncheck the Allow override from M365 services option. | Fix: Extend controls[1].ui.path and its rendered table to 'Data loss prevention > Policies > + Create policy > Custom > Custom > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Policy tips > Allow override from M365 services'. This is the override option documented at https://learn.microsoft.com/purview/dlp-osp-get-started; select it when override is intended rather than following the walkthrough's no-override example. | Source: https://learn.microsoft.com/purview/dlp-osp-get-started
 -->

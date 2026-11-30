@@ -77,17 +77,19 @@ changes:
     note: "New briefing on DLP email notifications that carry remediation actions for OneDrive and SharePoint files."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 82
+  claims: 64
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 2
   attempts: 0
   hash: "e7396be8be7ef62b2ddd8a34e75db43d"
 ---
@@ -183,9 +185,10 @@ cost: Low. The Learn page for the feature names no licence or meter, so the know
 impact: Medium. Users who receive DLP notification emails for SharePoint or OneDrive rules see new action controls, and the compliance team sees the resulting audit records and false-positive reports.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: table / admin-path: The printed Microsoft Purview portal creation path reaches a rule's User Notifications control. | Found: On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. Select Next. On the Customize advanced DLP rules page, select + Create rule. Set the User Notifications toggle to On. | Fix: In both copies, use 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Custom > Custom > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > User Notifications'. This restores the named wizard headings at https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external; omitted selections of administrative scope and policy locations are permitted scope-selection omissions. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
-- [contradicted, minor] front matter: risk; rationale: risk / consistency: Medium risk is assigned on the basis of actions users can take after an administrator enables them. | Found: risk: "medium"; defaultState: "admin-opt-in"; rationale: "Medium. Once an admin adds the actions, a recipient can delete a file, stop its sharing or override the policy from the email"; Why it matters: "Nothing reaches users until an admin selects the actions". | Fix: Set risk to 'low' and replace its rationale with 'Low. Actionable notifications reach users only after an administrator selects the actions in the email configuration; leaving this new option unconfigured adds no remediation actions.' The assessment scale rates the change before administrator action and explicitly places admin-opt-in changes in low risk.
+- [supported, minor] controls[0].ui; Governance controls: table / admin-path: The printed Microsoft Purview portal creation path reaches a rule's User Notifications settings. | Found: On the **Define policy settings** page, the **Create or customize advanced DLP rules** option should already be selected. Select **Next**. On the **Customize advanced DLP rules** page, select **+ Create rule**. Set the **User Notifications** toggle to **On**. | Fix: In both copies, replace the path with 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Custom > Custom > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > User Notifications > Preview and edit notification email'. The wizard headings are at https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external and the final template control is at the already-cited https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
+- [contradicted, minor] front matter: risk; rationale: risk / consistency: The medium risk rating is justified by actions available only after administrator opt-in. | Found: risk: medium; defaultState: admin-opt-in; rationale: Medium. Once an admin adds the actions, a recipient can delete a file, stop its sharing or override the policy from the email. | Fix: Set risk to 'low' and replace the risk rationale with 'Low. Actionable notifications reach users only after an administrator selects the actions in the email configuration; leaving this new option unconfigured adds no remediation actions.' The assessment scale rates the exposure before administrator action and places admin-opt-in changes in low risk.
+- [contradicted, minor] Governance controls: tenant-wide switch statement / consistency: The prose reports an absent tenant-wide switch without a corresponding controls row. | Found: The actions are chosen per rule inside the custom email notification; no separate tenant-wide switch is described on the Learn page. The table contains only custom end-user notification and audit-record rows. | Fix: Remove the clause '; no separate tenant-wide switch is described on the Learn page', leaving 'The actions are chosen per rule inside the custom email notification.' This removes a volunteered control absence that has no table row, without adding a row.
 -->

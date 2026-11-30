@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "act-now"
 licensing:
   model: "included"
-  notes: "Microsoft's overview ties automatic grounding of Copilot Chat in organisational data to the Microsoft 365 Copilot (Premium) licence or usage-based billing; Microsoft Copilot is available with Microsoft 365 E7 or as an add-on. Nothing specific to scanned PDFs is published."
+  notes: "Microsoft's overview ties automatic grounding of Copilot Chat in organisational data to the Microsoft 365 Copilot (Premium) licence, including usage-based billing capabilities that also require that licence; Microsoft Copilot is available with Microsoft 365 E7 or as an add-on. Nothing specific to scanned PDFs is published."
 audiences: ["m365-admin","service-owner","security","end-user"]
 tags: ["copilot-chat","m365-copilot","copilot-search","microsoft-365-files","sharepoint","onedrive","oversharing","restricted-content-discovery"]
 sources:
@@ -89,19 +89,23 @@ changes:
     note: "Corrected the held page: narrowed the rollout gap to this improvement, reworded the licence-assignment note to the overview's Work IQ on/off wording, and dropped the audit-review clause from the checklist."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-30"
+    note: "Corrected the held page: usage-based billing is now shown as also requiring the Microsoft 365 Copilot (Premium) licence; removed unsupported claims about how scanned files are kept; dropped the access-check clause from the Before rollout step."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-30"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 52
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 2
-  hash: "2071e4455bb05bca5d68cccebf22723c"
+  claims: 57
+  confirmed: 57
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "244fc153237c5fb0ec9b41d615ad55a8"
 ---
 
 ## What's changing
@@ -114,7 +118,7 @@ The roadmap record gives the status as Rolling out, with a target of October CY2
 
 ## Why it matters
 
-Scanned PDFs are often the least reviewed files in a tenant: signed contracts, HR forms, invoices and archived records, frequently kept in libraries with broad access. Once Copilot Chat can match on their contents, a prompt about a supplier or a person can return a scan that the user could always open but would never have found. Any oversharing on those libraries becomes visible through Copilot Chat rather than through a file browser.
+Prioritise scanned contracts, HR forms, invoices and archived records for an access review. Once Copilot Chat can match on their contents, a prompt about a supplier or a person can return a scan that the user could always open but would never have found. Any oversharing on those libraries becomes visible through Copilot Chat rather than through a file browser.
 
 Microsoft has not stated what happens on arrival, and no switch is documented. Plan on the basis that the roadmap item is rolling out now and that no source says existing permissions change: the work is an access review of scanned content and a briefing for the service desk, not a configuration change.
 
@@ -135,7 +139,7 @@ Microsoft has not stated what happens on arrival, and no switch is documented. P
 
 ## Cost and licensing
 
-**Licence.** Microsoft has published no licence specific to this feature. The Learn page "License options for Microsoft Copilot" says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education plans. The "Microsoft Copilot overview" says responses grounded in organisational data are automatic via Microsoft Graph and Work IQ with the Microsoft 365 Copilot (Premium) licence and with usage-based billing capabilities; with the Basic licences, users must upload files with the prompt, use Copilot Chat with open content in Outlook and Teams, or use a pay-as-you-go agent.
+**Licence.** Microsoft has published no licence specific to this feature. The Learn page "License options for Microsoft Copilot" says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education plans. The "Microsoft Copilot overview" says responses grounded in organisational data are automatic via Microsoft Graph and Work IQ with the Microsoft 365 Copilot (Premium) licence and with usage-based billing capabilities; with the Basic licences, users must upload files with the prompt, use Copilot Chat with open content in Outlook and Teams, or use a pay-as-you-go agent. Usage-based billing capabilities also require a Microsoft 365 Copilot (Premium) licence.
 
 **Meter.** No meter or price for scanned-PDF matching is published.
 
@@ -152,7 +156,7 @@ Microsoft has not stated what happens on arrival, and no switch is documented. P
 ## Governance guidance
 
 ### Before rollout
-- Identify SharePoint libraries that hold scanned contracts, HR forms or invoices, and check who can read them.
+- Identify SharePoint libraries that hold scanned contracts, HR forms or invoices.
 - Decide which of those sites are not ready to be discoverable through Copilot and list them for Restricted Content Discovery.
 - Brief the service desk that Copilot Chat may now return scanned PDFs for words that appear only in the scanned page.
 
@@ -194,14 +198,4 @@ The other two rows are existing controls, not switches for this feature. Restric
 risk: Medium. Scanned PDFs that were hard to find become search targets in Copilot Chat, so files that are already overshared are more likely to surface; no setting specific to this feature is documented.
 cost: Low. Microsoft publishes no licence, meter or price specific to this improvement; the known cost is admin time to review access to libraries that hold scanned documents.
 impact: Medium. Copilot Chat users who search their work files notice different results; administrators and site owners handle any questions about scans that start to appear.
--->
-
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence / licensing: Usage-based billing capabilities are an alternative to the Microsoft 365 Copilot (Premium) licence for automatic organisational grounding. | Found: To use usage-based billing capabilities, you must have a Microsoft 365 Copilot (Premium) license. | Fix: Replace 'the Microsoft 365 Copilot (Premium) licence or usage-based billing' in licensing.notes with 'the Microsoft 365 Copilot (Premium) licence, including usage-based billing capabilities that also require that licence'. In Cost and licensing, append 'Usage-based billing capabilities also require a Microsoft 365 Copilot (Premium) licence.' Source: https://learn.microsoft.com/copilot/plan/copilot-overview#usage-based-billing. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-- [unsupported, major] Why it matters: first paragraph / behaviour: Scanned PDFs are often the least reviewed files in a tenant. | Found: Searched: Microsoft 365 scanned PDF contracts HR invoices archived records least reviewed broad access oversharing. Read Manage access to files and sites and contracts-management search excerpts; neither establishes that scanned PDFs are the least reviewed files. | Fix: Remove 'Scanned PDFs are often the least reviewed files in a tenant'. Replace the first sentence with the advice 'Prioritise scanned contracts, HR forms, invoices and archived records for an access review.'
-- [unsupported, major] Why it matters: first paragraph / behaviour: Scanned contracts, HR forms, invoices and archived records are frequently kept in libraries with broad access. | Found: Searched: Microsoft 365 scanned PDF contracts HR invoices archived records least reviewed broad access oversharing. Read Manage access to files and sites and contracts-management search excerpts; general oversharing guidance does not establish this frequency for scanned-document libraries. | Fix: Remove 'frequently kept in libraries with broad access' from the first sentence. If applying the preceding finding, use only 'Prioritise scanned contracts, HR forms, invoices and archived records for an access review.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist tells readers to check library access permissions, but the controls table has no permissions-control row. | Found: Identify SharePoint libraries that hold scanned contracts, HR forms or invoices, and check who can read them. Table rows: scanned-PDF matching switch; Restricted Content Discovery; direct licence assignment. | Fix: The Before rollout step 'check who can read them' names an access-permissions control absent from the table. Remove that clause from this checklist step; do not add an unverified control row.
 -->

@@ -37,6 +37,12 @@ sources:
   - title: "Microsoft Purview service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description"
     kind: "learn"
+  - title: "Get started with sensitivity labels"
+    url: "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels#permissions-required-to-create-and-manage-sensitivity-labels"
+    kind: "learn"
+  - title: "Set-LabelPolicy"
+    url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap 555857"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=555857"
     kind: "roadmap"
@@ -74,19 +80,23 @@ changes:
     note: "New briefing for roadmap item 555857: Loop meeting notes inherit the meeting's sensitivity label through the Apply meeting label to artifacts policy setting."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 52 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected after the independent check: replaced the claim that unlabelled notes rely on manual labelling, removed the client-side framing and the 'no other action' wording, narrowed the impact rationale and the PowerShell absence note."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 48
-  unconfirmed: 3
-  contradicted: 1
-  attempts: 1
-  hash: "a502a5f8bbe388916b08d900af432442"
+  claims: 57
+  confirmed: 57
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "4258c5158ffc5a43b28837f4b0e0012c"
 ---
 
 ## What's changing
@@ -95,11 +105,11 @@ Loop meeting notes created for a Teams meeting can now take the meeting's sensit
 
 The roadmap item states that this happens when admins enable label inheritance in the sensitivity label policy: any labelled meeting then applies the same label to its Loop meeting notes, and Copilot and agent responses based on those notes reflect the meeting's sensitivity. Microsoft Learn documents the control as the label policy setting **Apply meeting label to artifacts**. For Teams meetings it applies the meeting's label to recordings and their transcripts (.mp4 files) and to meeting notes (.loop files) at the time the artifact is saved to SharePoint or OneDrive. If the meeting label changes later, the label on the notes does not change with it.
 
-This item is the Teams client side of the change, for Android, Desktop, iOS and Mac. The roadmap record lists it as Launched, General Availability, with a target of June CY2026, for Worldwide (Standard Multi-Tenant). Microsoft Learn still marks the **Apply meeting label to artifacts** setting as in preview at the time of writing (November 2026). The policy setting itself is covered in the [Purview briefing on meeting artifact inheritance](/features/microsoft-purview-information-protection-sensitivity-label-inheritance-for-teams-me-558686/).
+The Teams roadmap item lists Android, Desktop, iOS and Mac. The roadmap record lists it as Launched, General Availability, with a target of June CY2026, for Worldwide (Standard Multi-Tenant). Microsoft Learn still marks the **Apply meeting label to artifacts** setting as in preview at the time of writing (November 2026). The policy setting itself is covered in the [Purview briefing on meeting artifact inheritance](/features/microsoft-purview-information-protection-sensitivity-label-inheritance-for-teams-me-558686/).
 
 ## Why it matters
 
-Meeting notes often hold decisions, names and follow-up actions that are more sensitive than the invite. Without inheritance, the notes of a confidential meeting do not take its label, so they rely on whoever writes them to label them by hand. With the setting selected, the notes pick up the meeting's encryption, so Microsoft 365 Copilot summarises them only for users who hold the EXTRACT usage right, as Learn documents for encrypted Loop components and pages.
+Meeting notes often hold decisions, names and follow-up actions that are more sensitive than the invite. Meeting-label inheritance applies the meeting label to notes when they are saved. With the setting selected, the notes pick up the meeting's encryption, so Microsoft 365 Copilot summarises them only for users who hold the EXTRACT usage right, as Learn documents for encrypted Loop components and pages.
 
 The roadmap item ties the behaviour to an admin enabling it in the label policy, so nothing changes in a tenant until a compliance administrator selects the setting. The work is in checking that your meeting labels are ones Loop can carry: Loop does not support labels that use user-defined permissions, an expiry other than Never or Double Key Encryption.
 
@@ -114,7 +124,7 @@ The roadmap item ties the behaviour to an admin enabling it in the label policy,
 - Encrypted Loop content is summarised by Microsoft 365 Copilot only for users granted the EXTRACT usage right, so label permissions decide who gets Copilot answers from the notes.
 
 **Autonomy & actions**
-- No change: the setting copies an existing label onto a file at save time and takes no other action.
+- The setting applies the meeting label to meeting artifacts when they are saved to SharePoint or OneDrive.
 
 **Change & support**
 - Learn says Microsoft Planner and Microsoft To Do stop synchronising a Loop component or page that a label encrypts. Expect questions if follow-up tasks in encrypted meeting notes stop appearing in Planner or To Do.
@@ -162,7 +172,7 @@ A licence statement specific to **Apply meeting label to artifacts** is not yet 
 </tbody>
 </table>
 
-The first row is the control for this feature; the second is a tenant prerequisite without which Loop files cannot be labelled at all. The same policy setting also governs recordings and transcripts; Learn says .mp4 files are not labelled unless MP4 support is enabled. Turning on labels for SharePoint and OneDrive from the portal needs a global administrator; the PowerShell route needs SharePoint admin privileges. Microsoft Learn documents no Security & Compliance PowerShell setting for **Apply meeting label to artifacts** at the time of writing (November 2026).
+The first row is the control for this feature; the second is a tenant prerequisite without which Loop files cannot be labelled at all. The same policy setting also governs recordings and transcripts; Learn says .mp4 files are not labelled unless MP4 support is enabled. Turning on labels for SharePoint and OneDrive from the portal needs a global administrator; the PowerShell route needs SharePoint admin privileges. The [create-sensitivity-labels page](https://learn.microsoft.com/purview/create-sensitivity-labels) says all portal settings can be scripted, but the Set-LabelPolicy reference does not name a parameter or advanced-setting key for **Apply meeting label to artifacts** at the time of writing (November 2026).
 
 ## Open questions
 
@@ -174,18 +184,5 @@ The first row is the control for this feature; the second is a tenant prerequisi
 <!-- rationale
 risk: Low. The roadmap item says inheritance applies when admins enable it in the sensitivity label policy, and its effect is to add the meeting's protection to notes that would otherwise carry none from the meeting.
 cost: Low. It works only for meetings that already carry a label, which the Purview service description ties to Microsoft 365 E5-level suites plus Teams Premium; no separate licence or meter for this setting is published.
-impact: Low. Only participants in labelled meetings, in tenants where an admin selects the setting, see labelled meeting notes; everyone else sees no change.
--->
-
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters / behaviour: Without meeting-label inheritance, meeting notes rely on their writer to label them by hand. | Found: Mandatory labeling and a default document label are supported as settings from a label publishing policy. | Fix: Replace 'Without inheritance, the notes of a confidential meeting do not take its label, so they rely on whoever writes them to label them by hand.' with 'Meeting-label inheritance applies the meeting label to notes when they are saved.' The current sentence wrongly excludes Loop's documented default document label. | Source: https://learn.microsoft.com/purview/sensitivity-labels-loop
-- [unsupported, major] What's changing / behaviour: This roadmap item is specifically the Teams client side of the change. | Found: Searched: "Loop meeting notes" "sensitivity" "inheritance" Teams client; read the roadmap record and sensitivity-labels-meetings. They identify Teams and list platforms, but do not describe a client-side/server-side implementation split. | Fix: Replace 'This item is the Teams client side of the change, for Android, Desktop, iOS and Mac.' with 'The Teams roadmap item lists Android, Desktop, iOS and Mac.'
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The setting takes no other action beyond copying an existing label onto a file at save time. | Found: Searched: "Apply meeting label to artifacts" actions save label; opened sensitivity-labels-meetings and read the search results. Microsoft describes applying labels at save time, not an exhaustive guarantee that the setting takes no other action. | Fix: Replace 'No change: the setting copies an existing label onto a file at save time and takes no other action.' with 'The setting applies the meeting label to meeting artifacts when they are saved to SharePoint or OneDrive.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls / admin-path: The control is in Microsoft Purview portal > Solutions > Information Protection > Publishing policies > Publish label > Apply meeting label to artifacts. | Found: Sign in to the Microsoft Purview portal > Solutions > Information Protection > Publishing policies. On the Label policies page, select Publish label to start the Create policy configuration. | Fix: The missing navigation words are documented on the already-cited create-sensitivity-labels page. Expand the path to 'Solutions > Information Protection > Publishing policies > Publish label > Choose sensitivity labels to publish > label > Apply meeting label to artifacts'; retain the meetings documentation link for the setting. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
-- [supported, minor] controls[0].api; Governance controls; Open questions / absence: No specific Security & Compliance PowerShell setting for Apply meeting label to artifacts is documented. | Found: Searched: "Apply meeting label to artifacts" "Set-LabelPolicy" AdvancedSettings; opened Set-LabelPolicy, searched artifacts/inherit/meeting, and read create-sensitivity-labels. No deciding parameter or advanced-setting key was found. | Fix: Qualify the prose: 'The create-sensitivity-labels page says all portal settings can be scripted, but the Set-LabelPolicy reference does not name a parameter or advanced-setting key for Apply meeting label to artifacts at the time of writing (November 2026).' Keep controls[0].api null.
-- [unsupported, minor] rationale: impact / behaviour: Only meeting participants see labelled meeting notes; everyone else sees no change. | Found: Searched: "Loop meeting notes" sensitivity label access nonparticipants sharing; opened sensitivity-labels-meetings and sensitivity-labels-loop, and read Loop permissions search results. No source limits visibility of labelled notes exclusively to participants. | Fix: Replace the impact rationale with 'Low. The change is admin-opt-in and affects Loop notes from labelled meetings in the policy's scope.' Retain the low impact rating; remove the unsupported participant-only guarantee.
-- [supported, minor] summary; Why it matters / role: A compliance administrator can configure the label policy. | Found: Another option is to add users to the Compliance Data Administrator, Compliance Administrator, or Security Administrator role group. These permissions are required only to create and configure sensitivity labels and their label policies. | Fix: Add https://learn.microsoft.com/purview/get-started-with-sensitivity-labels#permissions-required-to-create-and-manage-sensitivity-labels to sources for the compliance administrator role claim. | Source: https://learn.microsoft.com/purview/get-started-with-sensitivity-labels#permissions-required-to-create-and-manage-sensitivity-labels
+impact: Low. The change is admin-opt-in and affects Loop notes from labelled meetings in the policy's scope.
 -->

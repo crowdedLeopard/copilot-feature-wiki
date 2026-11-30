@@ -113,15 +113,17 @@ changes:
     note: "Correction: billing must be enabled before Work IQ API use (default now admin opt-in), consumption report described by service with its permissions, and checklist limited to controls in the table."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 105 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 93
+  claims: 105
+  confirmed: 104
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -225,9 +227,9 @@ cost: Variable. Work IQ API use is metered in Copilot Credits, with no separate 
 impact: Low. Developers who build against the endpoints and the billing administrators who fund them notice it. The roadmap description describes no end-user change. Microsoft says customers using Work IQ API through custom or third-party agents need administrators to configure billing and access to continue using those solutions.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: second paragraph / behaviour: For overlapping policies for the same service, the policy with the highest per-user limit applies. | Found: 1. Highest per-user limit 2. If tied, the largest overall policy limit 3. If still tied, the most recently created policy. If a policy doesn't have a per-user limit set, the system uses its overall policy limit as the per-user value for this comparison. | Fix: Replace the policy-selection sentence with: 'For the same service, the policy with the highest per-user limit applies; a policy without a per-user limit uses its overall policy limit for this comparison. Ties go to the largest overall policy limit, then the most recently created policy.' Keep the existing statement that settings are not combined. Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits#users-in-multiple-policies. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
-- [contradicted, minor] Governance guidance: After rollout; controls table / consistency: The checklist tells administrators to check the billing method, but no controls-table row covers that setting. | Found: Investigate QuotaExhausted errors by checking the policy's service selection, limits and billing method. | Table rows cover service selection, monthly and per-user limits, and consumption reporting, but not billing method. | Fix: Remove 'and billing method' from the After rollout checklist bullet so it reads: 'Investigate `QuotaExhausted` errors by checking the policy's service selection and limits.' Do not add a controls-table row.
+- [supported, minor] Governance controls: second paragraph / behaviour: For overlapping policies for the same service, the policy with the highest per-user limit applies. | Found: 1. Highest per-user limit 2. If tied, the largest overall policy limit 3. If still tied, the most recently created policy. If a policy doesn't have a per-user limit set, the system uses its overall policy limit as the per-user value for this comparison. | Fix: Replace the policy-selection sentence with: 'For the same service, the policy with the highest per-user limit applies; a policy without a per-user limit uses its overall policy limit for this comparison. Ties go to the largest overall policy limit, then the most recently created policy.' Keep the statement that settings are not combined. Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits#users-in-multiple-policies. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [contradicted, minor] Governance guidance: After rollout; controls table / consistency: The checklist tells administrators to check the billing method, but no controls-table row covers that setting. | Found: Investigate `QuotaExhausted` errors by checking the policy's service selection, limits and billing method. | Table rows cover service selection, monthly and per-user limits, and consumption reporting, not billing method. | Fix: Remove 'and billing method' from the After rollout checklist bullet so it reads: 'Investigate `QuotaExhausted` errors by checking the policy's service selection and limits.' Do not add a controls-table row.
 -->

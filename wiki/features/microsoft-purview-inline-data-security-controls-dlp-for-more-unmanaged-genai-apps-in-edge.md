@@ -12,7 +12,7 @@ platforms: ["Web"]
 targetDate: "January CY2026"
 previewDate: "November CY2025"
 risk: "medium"
-cost: "low"
+cost: "variable"
 impact: "medium"
 defaultState: "unknown"
 action: "review"
@@ -45,6 +45,12 @@ sources:
     kind: "learn"
   - title: "Search the audit log"
     url: "https://learn.microsoft.com/purview/audit-search"
+    kind: "learn"
+  - title: "Audit logs for Copilot and AI applications"
+    url: "https://learn.microsoft.com/purview/audit-copilot"
+    kind: "learn"
+  - title: "Learn about Microsoft Purview billing models"
+    url: "https://learn.microsoft.com/purview/purview-billing-models"
     kind: "learn"
 videos: []
 related: ["microsoft-purview-data-loss-prevention-expanded-inline-protection-for-unmanaged-apps-in-ed","microsoft-purview-data-loss-prevention-new-policy-configuration-options-available-for-inli","microsoft-purview-data-loss-prevention-upgraded-inline-protection-for-microsoft-entra-mana","endpoint-dlp","auditing"]
@@ -103,19 +109,23 @@ changes:
     note: "Corrected the simulation-mode row to start at Data loss prevention > Policies with a note on the wizard order, and removed two checklist items with no matching control row."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 110 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-30"
+    note: "Cost moved to variable: audit logs for non-Microsoft AI interactions through browser DLP are billed pay-as-you-go. Noted the permissions auto-deletion needs, and removed the multi-admin approval checklist item."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 114 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 110
-  confirmed: 108
+  claims: 114
+  confirmed: 114
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "0d4c591389ac3af66c26b303be4654bb"
+  contradicted: 0
+  attempts: 0
+  hash: "535bab286f711b6c93834ec68c9a4188"
 ---
 
 ## What's changing
@@ -157,7 +167,7 @@ Microsoft has not stated what happens on arrival for tenants that already have s
 
 **Licence.** The Microsoft Purview service description lists "Purview Data Loss Prevention (DLP) inline data protection for data sharing to cloud apps in the browser" as Included for Microsoft 365 E5/A5, Microsoft Purview Suite/EDU/FLW, Microsoft Defender + Purview Suite FLW and Microsoft 365 E5/A5/F5 Information Protection and Governance, and for Office 365 E5/A5. The Learn page on browser DLP points to the Microsoft 365 plans and service descriptions for licensing.
 
-**Meter.** The collection policy reference lists three pay-as-you-go collection data sources: Copilot experiences, Enterprise AI, and unmanaged cloud app activity detected through non-Microsoft SASE and secure enterprise browser integrations. Edge for Business is not among them. A price or meter specific to the added apps is not yet published.
+**Meter.** The collection policy reference lists three pay-as-you-go collection data sources: Copilot experiences, Enterprise AI, and unmanaged cloud app activity detected through non-Microsoft SASE and secure enterprise browser integrations. Edge for Business is not among them. Auditing non-Microsoft AI interactions uses pay-as-you-go billing based on the number of audit records ingested; this is separate from the included inline browser DLP entitlement. [Audit logs for Copilot and AI applications](https://learn.microsoft.com/purview/audit-copilot) counts third-party AI apps audited through network/browser DLP among these interactions, and [Learn about Microsoft Purview billing models](https://learn.microsoft.com/purview/purview-billing-models) states that pay-as-you-go billing mechanisms are Azure based. A price or meter specific to the added apps is not yet published.
 
 **Indirect costs.** Plan admin time to review scope and run simulation, and helpdesk time for users blocked in other browsers. Activation needs Directory Reader, Microsoft Edge administration and Microsoft Intune administration permissions on the admin who saves the policy or resyncs.
 
@@ -176,7 +186,6 @@ Microsoft has not stated what happens on arrival for tenants that already have s
 ### Before rollout
 - Compare the supported-app list on the Learn browser DLP page with the AI sites your users reach, noting that the Copilot and ChatGPT entries cover consumer versions.
 - Confirm that the admin who will save the first policy holds Directory Reader, Microsoft Edge administration and Microsoft Intune administration.
-- Check with the Intune team whether multi-admin approval is in use, since unmanaged-app inline protection does not support it.
 
 ### At rollout
 - Create the policy under **Inline web traffic** with **All unmanaged AI apps**, scoped to a pilot group and enforced in **Edge for Business** (controls table, row 1).
@@ -202,7 +211,7 @@ Microsoft has not stated what happens on arrival for tenants that already have s
 </tbody>
 </table>
 
-Scope, rules and actions live in the Purview policy; the auto-created Edge configuration policies, Intune policies and security groups update from it and are deleted only when every Purview collection and DLP policy targeting unmanaged apps in Edge for Business is deleted. Users are scoped with **Edit scope** > **Include only specific** > **+ Add inclusions** in the policy wizard. Row 1's cmdlet creates the policy on the browser enforcement plane; rules and actions are set separately. The resync in row 3 does not create or update policies or groups where the admin lacks the required permissions. Policy sync status shows N/A for these policies; activation failures surface in the Purview portal instead.
+Scope, rules and actions live in the Purview policy; the auto-created Edge configuration policies, Intune policies and security groups update from it and are deleted only when every Purview collection and DLP policy targeting unmanaged apps in Edge for Business is deleted. Activating auto-deletion also requires the admin to have all the required permissions. Users are scoped with **Edit scope** > **Include only specific** > **+ Add inclusions** in the policy wizard. Row 1's cmdlet creates the policy on the browser enforcement plane; rules and actions are set separately. The resync in row 3 does not create or update policies or groups where the admin lacks the required permissions. Policy sync status shows N/A for these policies; activation failures surface in the Purview portal instead.
 
 ## Open questions
 
@@ -213,17 +222,13 @@ Scope, rules and actions live in the Purview policy; the auto-created Edge confi
 
 <!-- rationale
 risk: Medium. A Block policy also blocks Firefox and other browsers for users in scope, and Microsoft has not stated when apps added to the supported list reach existing policies scoped to All unmanaged AI apps.
-cost: Low. The Microsoft Purview service description lists inline DLP for cloud apps in the browser as Included in Microsoft 365 E5/A5, Purview Suite and Office 365 E5/A5; the known cost is admin and helpdesk time.
+cost: Variable. Inline browser DLP is included in the listed licences, but audit logs for non-Microsoft AI interactions through browser DLP use pay-as-you-go billing based on audit records ingested.
 impact: Medium. Users inside a policy's scope who paste or upload to generative AI sites in Edge for Business see audits or blocks, and under a Block policy lose other browsers on managed devices.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The cost rating is low because the known cost is only admin and helpdesk time. | Found: Page: 'the known cost is admin and helpdesk time.' Learn: 'Audit logs for non-Microsoft AI applications use pay-as-you-go billing.' This includes 'third-party AI apps that are audited through network/browser Data Loss Prevention (DLP)'. | Fix: Set cost to 'variable' and replace the cost rationale with: 'Variable. Inline browser DLP is included in the listed licences, but audit logs for non-Microsoft AI interactions through browser DLP use pay-as-you-go billing based on audit records ingested.' Add to the Meter paragraph: 'Auditing non-Microsoft AI interactions uses pay-as-you-go billing based on the number of audit records ingested; this is separate from the included inline browser DLP entitlement.' Cite https://learn.microsoft.com/purview/audit-copilot and https://learn.microsoft.com/purview/purview-billing-models. The latter identifies this as Azure-based billing. Retain the narrower statement that no meter specific to the added-app expansion is published. | Source: https://learn.microsoft.com/purview/audit-copilot
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table; What's changing / admin-path: The printed Purview route selects All unmanaged AI apps and Edge for Business enforcement. | Found: Select Custom from the Categories list and then select Custom policy from the Regulations list. | Fix: Add the omitted Categories and Regulations headings: 'Data loss prevention > Policies > + Create policy > Inline web traffic > Categories > Custom > Regulations > Custom policy > + Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Choose where to enforce the policy > Edge for Business'. The intervening user/group scope selection may remain in the existing prose. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Data loss prevention > Policies is the starting page for configuring simulation or enforcement. | Found: Select Data loss prevention > Policies > + Create policy. ... On the Policy mode page, select Run the policy in simulation mode. | Fix: Keep the supported starting-page path, but replace the note's abbreviated UI instructions with: 'From Policies, select + Create policy > Inline web traffic; select Custom in Categories and Custom policy in Regulations. Select + Add cloud apps > Adaptive app scopes > All unmanaged AI apps, set user/group scope, and select Edge for Business on Choose where to enforce the policy. On Define policy settings retain Create or customize advanced DLP rules; on Customize advanced DLP rules select + Create rule, configure and save the rule, then select Policy mode > Run the policy in simulation mode.' Retain the existing statement about the cmdlet's Enable default. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
-- [supported, minor] Governance controls: prose / behaviour: Auto-created policies and groups are deleted only when all Purview collection and DLP policies targeting unmanaged apps in Edge are deleted. | Found: Automatically created policies can only be deleted by deleting all Microsoft Purview collection and DLP policies targeting unmanaged apps in Edge for Business. ... Activating auto-deletion of the policies requires the Admin to have all required permissions. | Fix: Add after the deletion sentence: 'Activating auto-deletion also requires the admin to have all the required permissions.' The same Directory Reader, Edge administration and Intune administration permissions are already described in this briefing. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-dlp-purview-configuration
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist asks readers to check Intune multi-admin approval, but the controls table contains no row for that control. | Found: Check with the Intune team whether multi-admin approval is in use ... Controls table: app scope/enforcement, simulation mode, Edge resync, audit search. | Fix: Remove the Before rollout bullet 'Check with the Intune team whether multi-admin approval is in use, since unmanaged-app inline protection does not support it.' Keep the supported exclusion in Scope and Risk assessment; do not add a control row.
+- [supported, minor] controls[0].ui; Governance controls table; What's changing; Governance guidance / admin-path: The printed Purview creation path selects All unmanaged AI apps and Edge for Business enforcement. | Found: Select + Add cloud apps > Adaptive app scopes 1. Select All unmanaged AI apps > Add. Unmanaged apps in the Generative AI category are included in this scope. | Fix: Include the omitted list headings and user-scope steps: 'Data loss prevention > Policies > + Create policy > Inline web traffic > Categories > Custom > Regulations > Custom policy > + Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edit scope > Include only specific > + Add inclusions > group > Choose where to enforce the policy > Edge for Business'. The cited procedure gives this pilot-group route; update the rendered row consistently. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
+- [supported, minor] controls[1].ui; controls[1].note; Governance controls table; Governance guidance / admin-path: Data loss prevention > Policies reaches the policy list, with simulation mode later in the cited creation wizard. | Found: Select Data loss prevention > Policies > + Create policy. On the Policy mode page, select Run the policy in simulation mode. | Fix: Extend the simulation row's path to 'Data loss prevention > Policies > + Create policy > Inline web traffic > Categories > Custom > Regulations > Custom policy > + Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edit scope > Include only specific > + Add inclusions > group > Choose where to enforce the policy > Edge for Business > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > + Create rule > Policy mode > Run the policy in simulation mode'. Keep the note that rule configuration precedes Policy mode, and update the rendered row consistently. The cited procedure documents this creation route; the current path stops early on the right page. | Source: https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge
 -->

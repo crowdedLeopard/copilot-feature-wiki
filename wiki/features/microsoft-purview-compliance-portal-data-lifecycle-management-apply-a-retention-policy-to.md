@@ -73,15 +73,17 @@ changes:
     note: "Correction: default state set to unknown (arrival default not stated), the content-access bullet narrowed to what Learn says, and the roadmap's Microsoft 365 Group wording corrected to an example, not an exclusive scope."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 62
+  claims: 67
+  confirmed: 66
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -192,9 +194,9 @@ cost: Low. The only cost the sources show is admin time and the Purview licences
 impact: Low. Compliance admins configure it; plan members would notice only if a policy they never saw removes or keeps tasks.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: Today's alternative / behaviour: An eDiscovery hold has no retention period. | Found: The start and end of the preservation period isn't configurable but dependent on individual administrator actions, without an option to automatically delete content when the hold is released. | Fix: Replace 'A hold is not a retention policy and has no retention period.' with 'An eDiscovery hold is not a retention policy: its preservation period has no configurable start or end and depends on administrator actions.' The distinction is documented at https://learn.microsoft.com/purview/retention#when-to-use-retention-policies-and-retention-labels-or-ediscovery-holds. | Source: https://learn.microsoft.com/purview/retention
-- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: The checklist tells readers to assign an administrative role group, but the controls table contains only retention-policy creation. | Found: Assign the Compliance Administrator role group, or a custom role group with the Retention Management role, only to the staff who will own Planner retention. / Creating a retention policy, the route for any Planner retention (no Planner location is named on the pages read) | Fix: The Before rollout role-group assignment step has no corresponding control row. Remove that assignment bullet; retain the verified role requirements in Scope and the existing retention-policy row's note.
+- [supported, minor] Governance controls: Today's alternative / behaviour: An eDiscovery hold has no retention period. | Found: The start and end of the preservation period isn't configurable but dependent on individual administrator actions, without an option to automatically delete content when the hold is released. | Fix: Replace 'A hold is not a retention policy and has no retention period.' with 'An eDiscovery hold is not a retention policy: its preservation period has no configurable start or end and depends on administrator actions.' See https://learn.microsoft.com/purview/retention#when-to-use-retention-policies-and-retention-labels-or-ediscovery-holds. | Source: https://learn.microsoft.com/purview/retention
+- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: The checklist tells readers to assign retention administrative role groups, but no control row covers role-group assignment. | Found: Assign the Compliance Administrator role group, or a custom role group with the Retention Management role ... / Creating a retention policy, the route for any Planner retention | Fix: Remove the Before rollout bullet beginning 'Assign the Compliance Administrator role group'. It has no corresponding control row; retain the role requirements in Scope and the existing control row's note.
 -->

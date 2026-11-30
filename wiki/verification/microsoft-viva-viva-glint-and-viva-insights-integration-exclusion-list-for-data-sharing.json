@@ -1,0 +1,921 @@
+{
+  "slug": "microsoft-viva-viva-glint-and-viva-insights-integration-exclusion-list-for-data-sharing",
+  "roadmapId": 559266,
+  "title": "Viva Glint and Viva Insights: exclude people and groups from Insights data shared with Glint",
+  "status": "held",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 64: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-30",
+    "reasons": [
+      "2 blocking findings (claims 18, 48)"
+    ]
+  },
+  "counts": {
+    "claims": 70,
+    "confirmed": 66,
+    "unconfirmed": 1,
+    "contradicted": 3,
+    "blocker": 2,
+    "major": 0,
+    "minor": 4
+  },
+  "summary": "Hold for corrections to the administration guidance: Get-VivaModuleFeature requires a module ID rather than discovering it, and the PowerShell documentation already identifies Global Administrators as an authorized role. The exclusion setting and roadmap facts are supported, but Microsoft does not establish that exclusions remove people's metrics from existing Glint reports.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap describes an exclusion list in Viva Feature Access Management managed by Viva Glint admins.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Viva Glint admins will be able to manage an exclusion list in Viva Feature Access Management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Viva.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Viva\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-06-15T23:00:45.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-15T23:00:45\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "An exclusion policy keeps selected people and groups out of Viva Insights data shared with Viva Glint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/export-insights-data-glint",
+      "quote": "To exclude specific users or groups from having their Insights data shared with Viva Glint, you can use the Viva Feature Access Management (VFAM) Feature setting 'Allow data sharing from Viva Insights'.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; controls[0].note; What's changing; Governance guidance",
+      "type": "admin-path",
+      "claim": "The exclusion feature is named 'Allow data sharing from Viva Insights'.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/export-insights-data-glint",
+      "quote": "Feature setting 'Allow data sharing from Viva Insights'",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].note; What's changing; Governance guidance",
+      "type": "admin-path",
+      "claim": "Access setting Off excludes the targeted people from sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/export-insights-data-glint",
+      "quote": "You can set the Access setting to 'Off' and then apply the access to Specific people and groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].note; What's changing; Governance guidance",
+      "type": "admin-path",
+      "claim": "The exclusion setting is applied to Specific people and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/export-insights-data-glint",
+      "quote": "You can set the Access setting to 'Off' and then apply the access to Specific people and groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "VFAM manages per-feature policies through the Microsoft 365 admin center or PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "To control access to specific Microsoft 365 and Microsoft Viva features, you can create and update policies in the Microsoft 365 admin center or in PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The VFAM policy path is Settings > Viva > Settings > Manage feature access > Create a policy > app > feature > Access setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "Select the Settings tab and select Manage feature access. ... Select Create a policy. ... select the app and feature ... Select the Access setting option and choose On or Off",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-VivaModuleFeaturePolicy with ModuleId, FeatureId, Name, IsFeatureEnabled $false, GroupIds and UserIds creates a disabling policy for the specified users and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy",
+      "quote": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId Reflection -Name UsersAndGroups -IsFeatureEnabled $false -GroupIds group1@contoso.com,group2@contoso.com,57680382-61a5-4378-85ad-f72095d4e9c3 -UserIds user1@contoso.com,user2@contoso.com",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Governance controls: final bullet",
+      "type": "command",
+      "claim": "Get-VivaModuleFeature returns a specified module's features and their IDs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "Use the Get-VivaModuleFeature PowerShell cmdlet to get a list of all of the features available in a specific Microsoft 365 app and their associated IDs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Governance guidance: At rollout; Governance controls table",
+      "type": "command",
+      "claim": "Get-VivaModuleFeature finds the module ID as well as the feature ID for the exclusion policy.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-vivamodulefeature",
+      "quote": "Get-VivaModuleFeature -ModuleId <String> ... The ModuleId parameter specifies the Viva module of the features that you want to view. ... Mandatory: True",
+      "severity": "blocker",
+      "fix": "Replace the module-discovery instruction in the row note, rendered table and At rollout bullet with: 'Once the module ID is confirmed, use Get-VivaModuleFeature -ModuleId <ModuleId> to find the feature ID before creating the policy.' The module is an input, not something this cmdlet discovers; see https://learn.microsoft.com/powershell/module/exchangepowershell/get-vivamodulefeature."
+    },
+    {
+      "n": 19,
+      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Tenant sharing consent is under Settings > Viva > Viva Insights > Add-on Plan > Manage data sharing with Glint > I authorize sharing data with Glint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/export-insights-data-glint",
+      "quote": "select Settings, then Viva. ... select Viva Insights. ... Select Add-on Plan, then select Manage data sharing with Glint. ... select I authorize sharing data with Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].note; Why it matters; Scope; rationale: risk",
+      "type": "role",
+      "claim": "Only the Microsoft 365 Global admin can enable tenant data sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/export-insights-data-glint",
+      "quote": "Only the Microsoft 365 Global admin can enable sharing of Viva Insights data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].note; Governance controls table",
+      "type": "role",
+      "claim": "Global Reader can view the sharing setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/export-insights-data-glint",
+      "quote": "The Global Reader, Exchange admin, and Insights admin have view privileges for the setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Governance controls table",
+      "type": "role",
+      "claim": "Exchange admin can view the sharing setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/export-insights-data-glint",
+      "quote": "The Global Reader, Exchange admin, and Insights admin have view privileges for the setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].note; Governance controls table",
+      "type": "role",
+      "claim": "Insights admin can view the sharing setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/export-insights-data-glint",
+      "quote": "The Global Reader, Exchange admin, and Insights admin have view privileges for the setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph operation for tenant Glint sharing consent is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Insights Glint consent sharing PowerShell Microsoft Graph API checkbox; Viva Glint Viva Insights authorize sharing consent Manage Integration PowerShell Graph API. Opened export-insights-data-glint, insights-to-glint and VFAM PowerShell references; no consent operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Configuration > Microsoft Viva Integrations > Viva Insights > Import Viva Insights data > Manage Integration reaches Glint's import management control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/insights-to-glint",
+      "quote": "select the Configuration symbol and then Viva Insights from the Microsoft Viva Integrations section. ... After closing the confirmation window, the Set up integration button now reads Manage Integration.",
+      "severity": "minor",
+      "fix": "Keep the path to Manage Integration, but clarify controls[2].note and its rendered note: 'For an existing integration, Manage Integration opens the Import Viva Insights data page. Use + Add attributes or an attribute's ellipses to edit or delete; use Enabled Programs to manage survey programs. Deleting an attribute deletes all its previously imported data.' These remaining steps are documented at https://learn.microsoft.com/viva/glint/setup/insights-to-glint."
+    },
+    {
+      "n": 26,
+      "where": "controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph operation for Glint's Manage Integration control is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint 'Manage Integration' API PowerShell attributes delete; Viva Glint Viva Insights authorize sharing consent Manage Integration PowerShell Graph API. Opened insights-to-glint and reviewed returned Learn integration and attribute-management excerpts; no operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].note; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "role",
+      "claim": "The Viva Glint admin sets up the integration and selects metrics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/export-insights-data-glint",
+      "quote": "The Viva Glint admin sets up the integration and adds the relevant metrics from Viva Insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Viva Glint stores its own copy of the shared Insights data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/insights-to-glint",
+      "quote": "Viva Glint stores a copy of the share Insights data",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Glint copy can be deleted at any time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/insights-to-glint",
+      "quote": "Viva Glint stores a copy of the share Insights data, which can be deleted from Viva Glint at any time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].note; Governance guidance: After rollout; Governance controls table",
+      "type": "behaviour",
+      "claim": "Deleting an imported attribute deletes all its previously imported data, not just selected employees' data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/insights-to-glint",
+      "quote": "By deleting an attribute, Viva Glint deletes all previously imported attribute data, and this data isn't included in future Viva Glint program cycles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The available shareable metrics are a fixed list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/export-insights-data-glint",
+      "quote": "It's a fixed list of metrics, and you can't change which metrics are available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "After-hours collaboration hours is a shareable individual work-pattern metric.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/insights-to-glint",
+      "quote": "After-hours collaboration hours | Number of hours that a person spent in meetings, emails, Teams chats, and Teams calls with at least one other person",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Meeting hours with manager 1:1 is a shareable individual work-pattern metric.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/insights-to-glint",
+      "quote": "Meeting hours with Manager 1:1 | Number of meeting hours involving only the person and their manager",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Internal network size is a shareable individual work-pattern metric.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/insights-to-glint",
+      "quote": "Internal network size | Number of people within the organization with whom a person had a reciprocal interaction in the past four weeks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Glint imports Insights metrics as employee attributes for selected survey programs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/insights-to-glint",
+      "quote": "Add a Viva Insights metric as an employee attribute. ... In the Select Programs and Cycles section, import data from previous cycles and set up automatic imports for future cycles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Glint receives metric data only for employees with a paid Viva Insights licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/export-insights-data-glint",
+      "quote": "Viva Glint only receives metric data for employees who have a paid Viva Insights license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The integration requires a purchased Viva Insights tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/insights-to-glint",
+      "quote": "To use this integration: ... Your organization purchased a Viva Insights tenant",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The integration requires Premium Viva Insights licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/insights-to-glint",
+      "quote": "To use this integration: ... Your organization purchased Premium Viva Insights licenses",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The exclusion option uses the licensing of the existing integration, with model included.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/insights-to-glint",
+      "quote": "To use this integration: ... Your organization purchased a Viva Insights tenant ... Your organization purchased Premium Viva Insights licenses",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "VFAM policy creation requires a supported version of Microsoft 365 or a Viva Suite licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "Policy creation requires the following elements: ... A supported version of Microsoft 365 or a Viva Suite license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing; front matter: licensing.notes; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter, price or charge specific to the exclusion policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint Insights exclusion list data sharing policy license pricing meter. Opened export-insights-data-glint, insights-to-glint and feature-access-management; none names an exclusion-policy meter, price or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing; front matter: licensing.notes; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no exclusion-list-specific licence requirement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint Insights exclusion list data sharing policy license pricing meter. Opened export-insights-data-glint, insights-to-glint and feature-access-management; integration and VFAM requirements are stated, but no separate exclusion-list licence is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Glint setup page places Insights-to-Glint sharing under the Microsoft Viva Preview Agreement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/insights-to-glint",
+      "quote": "Data sharing from Viva Insights to Viva Glint is a feature governed by the Microsoft Viva Preview Agreement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The integration enforces the higher of the Viva Insights and Viva Glint confidentiality thresholds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/insights-to-glint",
+      "quote": "The higher of the two thresholds is enforced when showing survey data. This rule includes both workplace pattern data from Viva Insights as well as sentiment data from Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Higher Insights confidentiality thresholds apply only to User Roles granted access to Insights attributes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/insights-to-glint",
+      "quote": "Higher Viva Insights thresholds are only enforced in Viva Glint for User Roles that are granted access to Viva Insights attributes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Security & identity; Governance guidance",
+      "type": "applicability",
+      "claim": "VFAM policies can target users and Microsoft Entra ID or Microsoft 365 groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "Select Everyone or Specific people and groups ... When you add users to or remove them from a Microsoft Entra ID or Microsoft 365 group, it can take up to 24 hours before changes to their feature access take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Group membership updates can take up to 24 hours, so exclusion coverage may be delayed for a new group member.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "When you add users to or remove them from a Microsoft Entra ID or Microsoft 365 group, it can take up to 24 hours before changes to their feature access take effect.",
+      "severity": "minor",
+      "fix": "Change 'so a new joiner in an excluded group is not covered at once' to 'so a new joiner in an excluded group may not be covered immediately'. Microsoft documents a possible delay, not a delay in every case."
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Security & identity; Scope; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Which admin role manages this VFAM feature is not yet documented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy",
+      "quote": "Currently, you need to be a member of the Global Administrators role or the roles that have been assigned at the feature level to run this cmdlet.",
+      "severity": "blocker",
+      "fix": "Narrow the absence throughout to: 'The feature-specific delegated role is not yet documented in the VFAM feature table. The PowerShell cmdlet permits Global Administrators or roles assigned at feature level; the roadmap names Viva Glint admins.' Ask only which delegated role and module apply, rather than implying that no authorized role is documented. Source: https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy."
+    },
+    {
+      "n": 49,
+      "where": "Scope: Who configures it",
+      "type": "role",
+      "claim": "Add-VivaModuleFeaturePolicy requires Global Administrators membership or a role assigned at feature level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy",
+      "quote": "Currently, you need to be a member of the Global Administrators role or the roles that have been assigned at the feature level to run this cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Who configures it",
+      "type": "absence",
+      "claim": "The VFAM feature table does not list Allow data sharing from Viva Insights.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Allow data sharing from Viva Insights' 'role' 'FeatureId'. Read the complete feature-access-management feature table: Glint lists Copilot in Viva Glint; Insights lists other features, but no Insights-to-Glint sharing feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The Glint setup page says the Glint-Insights integration is not currently available in GCC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/insights-to-glint",
+      "quote": "Integration of Viva Glint & Insights data is currently not available in GCC.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "VFAM access controls are unavailable in GCC-High.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "The access controls described in this document aren't available in GCC-High or DoD.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "VFAM access controls are unavailable in DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "The access controls described in this document aren't available in GCC-High or DoD.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "VFAM allows a maximum of 10 user/group policies per feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "You can assign a maximum of 10 policies per feature to users and groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Each policy can target at most 20 users or groups in total.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy",
+      "quote": "You can specify a maximum of 20 total users or groups (20 users and no groups, 10 users and 10 groups, etc.).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope: Timing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The general VFAM rule is that policy changes take effect within 24 hours unless a feature specifies otherwise.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "Changes to access policies take effect for the user within 24 hours, unless noted for a specific feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Scope: Timing; Open questions",
+      "type": "absence",
+      "claim": "The export page gives no exclusion-policy-specific propagation time.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Allow data sharing from Viva Insights' default role module FeatureId exclusion existing imported data license price. Read export-insights-data-glint: its about-two-hours answer concerns data export after integration setup, not exclusion-policy propagation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "The unified exclusion list is documented for Copilot, Agent and Consumption Dashboards and Viva Insights collaboration behavior reports, not specifically for Glint sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "exclude certain users from being included in the aggregated insights in the Microsoft Copilot Dashboard, Agent Dashboard, Consumption Dashboard, or Viva Insights behavior collaboration reports in advanced analysis",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Why it matters; Governance guidance: Before rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Tenant consent is required for sharing, and clearing its checkbox removes consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/export-insights-data-glint",
+      "quote": "First, to send Viva Insights data to Viva Glint, your Microsoft 365 Global Administrator must consent to share the data ... Remove consent ... Uncheck the box for I authorize sharing data with Glint. Select Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "An in-progress data-sharing request fails when the Global admin turns sharing off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/export-insights-data-glint",
+      "quote": "If the Microsoft 365 Global Admin turns off sharing the request will fail.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "User/group policies take precedence over tenant policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "Policy Scope Levels (Most to Least Restrictive): ... User or Group Policies ... Tenant Policy ... The most restrictive Policy Scope Level takes precedence first. Then within a single Policy Scope Level, the most restrictive Enablement Policy takes precedence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: risk; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated the exclusion control's default before an admin creates a policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Allow data sharing from Viva Insights' 'default'. Read roadmap description, export-insights-data-glint, insights-to-glint and feature-access-management; none states this control's initial enforcement or a rollout change to existing sharing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risk assessment: Data exposure; Governance guidance: After rollout; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not state whether a new exclusion removes previously imported Insights metrics for excluded people.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint Insights exclusion existing imported data remove metrics reports. Read export-insights-data-glint and insights-to-glint plus returned deletion excerpts; attribute deletion is documented, but exclusion-triggered removal of imported metrics is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Excluded employees' work-pattern metrics stop appearing as attributes in Glint reports.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Viva Glint Insights exclusion existing imported data remove metrics reports. Opened export-insights-data-glint and insights-to-glint; they document exclusion from shared data, not removal from existing reports, and the briefing itself leaves existing-data removal open.",
+      "severity": "minor",
+      "fix": "Replace 'Excluded employees' work-pattern metrics stop appearing as attributes in Glint reports, but nobody's day-to-day experience changes' with 'The control excludes selected people and groups from data shared with Glint; whether it removes previously imported data is not stated.'"
+    },
+    {
+      "n": 65,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist asks administrators to review VFAM change logs in Microsoft Purview, but the controls table has no audit row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Review the VFAM change logs in Microsoft Purview to see who created, changed or deleted the exclusion policy. The controls table contains only exclusion policies, tenant sharing consent and Glint import management.",
+      "severity": "minor",
+      "fix": "Remove the After rollout bullet directing readers to review VFAM change logs, because this checklist control has no corresponding table row. Do not add a new control row in this correction."
+    },
+    {
+      "n": 66,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The feature ID for Allow data sharing from Viva Insights is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Allow data sharing from Viva Insights' 'role' 'FeatureId'. Read export-insights-data-glint, feature-access-management, manage-access-policies and Get-VivaModuleFeature; none supplies this feature's ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "The module ID associated with the exclusion feature is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Allow data sharing from Viva Insights' default role module FeatureId. Read manage-access-policies: VivaGlint and VivaInsights are documented module IDs, but this feature is not assigned to either in the feature table or export page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "VFAM change logs in Microsoft Purview provide a history of policy creation, updates and deletions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "For a history of policy creation, updates, and deletions, see the Viva Feature Access Management (VFAM) change logs for your organization in Microsoft Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The most restrictive enablement policy wins within one policy scope level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "Then within a single Policy Scope Level, the most restrictive Enablement Policy takes precedence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "No source states that the new exclusion control automatically changes existing sharing on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Allow data sharing from Viva Insights' 'default'. Read roadmap description, export-insights-data-glint, insights-to-glint and feature-access-management; none states a rollout change to existing sharing.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T03:44:15.567Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=559266",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/admin/export-insights-data-glint",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/insights-to-glint",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/control-access-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/feature-access-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/manage-access-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which people and groups are excluded from Viva Insights data shared with Viva Glint",
+        "docs": "https://learn.microsoft.com/viva/control-access-admin-center",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Settings",
+          "Manage feature access",
+          "Create a policy",
+          "feature",
+          "Access setting"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which people and groups are excluded from Viva Insights data shared with Viva Glint",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy",
+        "reachable": true,
+        "token": "Add-VivaModuleFeaturePolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether Viva Insights data is shared with Viva Glint at all",
+        "docs": "https://learn.microsoft.com/viva/insights/advanced/admin/export-insights-data-glint",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Viva Insights",
+          "Add-on Plan",
+          "Manage data sharing with Glint",
+          "I authorize sharing data with Glint"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which Viva Insights attributes and survey programmes Viva Glint imports, and deletion of imported attributes",
+        "docs": "https://learn.microsoft.com/viva/glint/setup/insights-to-glint",
+        "reachable": true,
+        "segments": [
+          "Configuration",
+          "Microsoft Viva Integrations",
+          "Viva Insights",
+          "Import Viva Insights data",
+          "Manage Integration"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}
