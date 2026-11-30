@@ -68,18 +68,20 @@ changes:
     note: "New briefing: roadmap target March CY2027 for GCC; Learn's page for the existing feature sets the Teams Premium licence requirement."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-23"
+  status: "held"
+  date: "2026-11-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 50
+  claims: 56
+  confirmed: 54
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "d7a917c702280b43a46183e9151b1f85"
 ---
 
@@ -174,9 +176,11 @@ cost: Medium. Learn's page for the existing feature requires a Teams Premium lic
 impact: Low. Teams admins who read the reports notice it; the roadmap describes insights for admins, not a change for end users.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Scope; Open questions: administrator role / absence: Learn does not name an administrator role needed to view the Collaboration activity tab, leaving the viewing role an open question. | Found: Teams Administrator: Access all reports in the Microsoft Teams admin center. Teams Reader: Cannot access the advanced collaboration insights dashboard | Fix: Replace 'Learn does not name an admin role needed to view the Collaboration activity tab.' with 'The Teams Administrator role can access all reports in the Teams admin center; the Teams Reader role cannot access the advanced collaboration insights dashboard.' Cite https://learn.microsoft.com/microsoftteams/using-admin-roles. Narrow the corresponding open question to 'Will the GCC release use the existing dashboard's documented administrator roles?' | Source: https://learn.microsoft.com/microsoftteams/using-admin-roles
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note / applicability: The correctly documented general reports setting is marked as not confirmed for GCC. | Found: Admins can use an API in all environments to change this setting without needing to visit the Microsoft 365 admin center. | Fix: Replace 'Not confirmed for GCC.' with 'The usage reports page documents changing this organization setting by API in all environments; the GCC collaboration dashboard itself remains a planned release.' | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks admins to review external access configuration, but that control has no row in the controls table. | Found: Review your external access configuration, because the inactive external domains card needs an allowlist to appear. Where admins view collaboration activity reports Whether reports conceal user, group and site names | Fix: Remove the Before rollout bullet 'Review your external access configuration, because the inactive external domains card needs an allowlist to appear.' Keep the verified allowlist prerequisite in Risk assessment; do not add a control row.
+- [supported, minor] controls[1].note; controls table / applicability: The correctly documented general reports setting is qualified as not confirmed for GCC. | Found: Admins can use an API in all environments to change this setting without needing to visit the Microsoft 365 admin center. | Fix: Replace 'Not confirmed for GCC.' with 'The usage reports page documents changing this organization setting by API in all environments; the GCC collaboration dashboard itself remains a planned release.' | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The governance checklist asks admins to review external access configuration, but no control row covers external access. | Found: Review your external access configuration, because the inactive external domains card needs an allowlist to appear. ... Where admins view collaboration activity reports ... Whether reports conceal user, group and site names | Fix: Remove the Before rollout bullet 'Review your external access configuration, because the inactive external domains card needs an allowlist to appear.' Keep the documented allowlist prerequisite in Risk assessment; do not add a control row.
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 570468,
   "title": "Microsoft Teams: automatic recording and transcription options follow meeting policies",
   "status": "verified",
-  "date": "2026-11-23",
+  "date": "2026-11-30",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,142 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 90,
-    "confirmed": 90,
+    "claims": 91,
+    "confirmed": 91,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "Pass. The rollout dates, policy combinations, existing controls and licensing qualifications are supported by the supplied Microsoft notice, roadmap and Microsoft Learn. Searches found no documentation resolving the page's narrowly stated questions about the new menu.",
+  "summary": "The briefing accurately separates the planned policy-aligned menu from the existing controls documented on Microsoft Learn. The rollout dates, automatic enablement, recording and transcription controls, and licensing qualifications are supported; the remaining questions are appropriately limited to the new menu.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing",
+      "where": "title; summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "The roadmap item is Rolling out.",
+      "claim": "Organisers will see only automatic recording and transcription choices permitted by their meeting policies.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "quote": "Meeting organizers will only see automatic recording and transcription choices in Meeting Options that are allowed by their organization's existing meeting policies.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: targetDate; What's changing",
+      "where": "summary; What's changing; Why it matters; rationale: risk",
       "type": "record",
-      "claim": "The roadmap target is November CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"November CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "Targeted Release is a roadmap release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "General Availability is a roadmap release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: clouds; Scope",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed on the roadmap item.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Android is a roadmap platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Desktop is a roadmap platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "iOS is a roadmap platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Mac is a roadmap platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap gives no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "title; summary; What's changing; Why it matters; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "Organisers see only automatic recording and transcription choices permitted by their assigned meeting policies.",
-      "status": "supported",
-      "source": "Message Center post MC1508234",
-      "quote": "Microsoft Teams is updating the Record and transcribe automatically setting in Meeting options, so meeting organizers see only the automatic recording and transcription options permitted by their assigned Teams meeting policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "summary; What's changing; Why it matters; Risk assessment",
-      "type": "record",
-      "claim": "The new Record only choice automatically starts recording without starting transcription.",
+      "claim": "A new Record only choice starts recording automatically.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "A new Record only choice lets organizers automatically start recording without starting transcription.",
@@ -157,10 +47,21 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 3,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Record only does not start transcription.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "A new Record only choice lets organizers automatically start recording without starting transcription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "What's changing",
       "type": "record",
-      "claim": "Depending on policy, choices can include Record and transcribe, Transcribe only, Record only and Off.",
+      "claim": "The possible choices are Record and transcribe, Transcribe only, Record only and Off.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Depending on the organizer's policies, available choices can include Record and transcribe, Transcribe only, Record only, and Off.",
@@ -168,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Risk assessment; Governance guidance; rationale: impact",
+      "n": 5,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "The automatic setting is hidden when recording and transcription are both blocked by policy.",
+      "claim": "The automatic setting is hidden when both recording and transcription are blocked by policy.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When both recording and transcription are disabled by policy, the automatic setting is not shown.",
@@ -179,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 6,
       "where": "What's changing: policy combinations",
       "type": "record",
-      "claim": "When both policies allow their functions, all four automatic choices are available.",
+      "claim": "When recording and transcription are both allowed, all four automatic choices are available.",
       "status": "supported",
       "source": "Message Center post MC1508234",
       "quote": "AllowedAllowedRecord and transcribe; Transcribe only; Record only; Off",
@@ -190,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 7,
       "where": "What's changing: policy combinations",
       "type": "record",
-      "claim": "When recording is allowed and transcription blocked, Record only and Off are available.",
+      "claim": "When recording is allowed and transcription is blocked, the choices are Record only and Off.",
       "status": "supported",
       "source": "Message Center post MC1508234",
       "quote": "AllowedBlockedRecord only; Off",
@@ -201,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 8,
       "where": "What's changing: policy combinations",
       "type": "record",
-      "claim": "When recording is blocked and transcription allowed, Transcribe only and Off are available.",
+      "claim": "When recording is blocked and transcription is allowed, the choices are Transcribe only and Off.",
       "status": "supported",
       "source": "Message Center post MC1508234",
       "quote": "BlockedAllowedTranscribe only; Off",
@@ -212,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 9,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "record",
       "claim": "Policy evaluation respects policies assigned directly to the organiser.",
@@ -223,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 10,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "record",
       "claim": "Policy evaluation respects policies inherited through group assignment.",
@@ -234,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 11,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "record",
       "claim": "Policy evaluation respects the global policy.",
@@ -245,87 +146,120 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "rationale: risk; What's changing",
+      "n": 12,
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "Record only is available when recording is permitted by policy.",
+      "claim": "Microsoft says no administrator action is required.",
       "status": "supported",
       "source": "Message Center post MC1508234",
-      "quote": "A new Record only option will be available when recording is permitted by policy.",
+      "quote": "No admin action is required; the feature is enabled automatically as part of the service update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; What's changing; Why it matters; Governance controls; rationale: impact",
+      "type": "default",
+      "claim": "The menu change is on automatically without administrator action.",
+      "status": "supported",
+      "source": "Message Center post MC1508234",
+      "quote": "No admin action is required; the feature is enabled automatically as part of the service update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is November CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Android, Desktop, iOS and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed on the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap has no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-11-12T01:50:56.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-12T01:50:56\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing: rollout schedule",
+      "type": "record",
+      "claim": "The supplied notice was last updated on 10 November 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1508234",
+      "quote": "Updated November 10, 2026: We have updated the timeline.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "The menu change is on arrival without administrator action, rather than requiring administrator opt-in.",
-      "status": "supported",
-      "source": "Message Center post MC1508234",
-      "quote": "No admin action is required; the feature is enabled automatically as part of the service update.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "summary; What's changing",
+      "where": "What's changing: rollout schedule; Scope",
       "type": "record",
-      "claim": "Microsoft says no admin action is required.",
-      "status": "supported",
-      "source": "Message Center post MC1508234",
-      "quote": "No admin action is required; the feature is enabled automatically as part of the service update.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Scope",
-      "type": "record",
-      "claim": "Teams administrators managing recording and transcription policies are affected.",
-      "status": "supported",
-      "source": "Message Center post MC1508234",
-      "quote": "Teams administrators who manage meeting recording and transcription policies",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Scope; rationale: impact",
-      "type": "record",
-      "claim": "Meeting organisers configuring automatic recording or transcription in Meeting options are affected.",
-      "status": "supported",
-      "source": "Message Center post MC1508234",
-      "quote": "Meeting organizers who configure automatic recording or transcription settings in Meeting options",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "The notice lists desktop, web and mobile Teams clients that support Meeting options.",
-      "status": "supported",
-      "source": "Message Center post MC1508234",
-      "quote": "Teams desktop, web, and mobile clients that support Meeting Options.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The supplied notice was last updated on 10 November 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1508234",
-      "quote": "Updated November 10, 2026: We have updated the timeline. Thank you for your patience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "The notice schedules Targeted Release to begin in mid-November 2026.",
+      "claim": "Targeted Release begins in mid-November 2026.",
       "status": "supported",
       "source": "Message Center post MC1508234",
       "quote": "Targeted Release: Beginning in mid-November 2026 (previously early November)",
@@ -333,8 +267,8 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing; Scope",
+      "n": 23,
+      "where": "What's changing: rollout schedule; Scope",
       "type": "record",
       "claim": "Targeted Release is expected to complete by the end of November 2026.",
       "status": "supported",
@@ -344,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing; Scope",
+      "n": 24,
+      "where": "What's changing: rollout schedule; Scope",
       "type": "record",
-      "claim": "General Availability in Worldwide is scheduled to begin in early December 2026.",
+      "claim": "General Availability Worldwide begins in early December 2026.",
       "status": "supported",
       "source": "Message Center post MC1508234",
       "quote": "General Availability (Worldwide): Beginning in early December 2026",
@@ -355,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing; Scope",
+      "n": 25,
+      "where": "What's changing: rollout schedule; Scope",
       "type": "record",
-      "claim": "General Availability is expected to complete by mid-December 2026.",
+      "claim": "General Availability Worldwide is expected to complete by mid-December 2026.",
       "status": "supported",
       "source": "Message Center post MC1508234",
       "quote": "expected to complete by mid-December 2026",
@@ -366,8 +300,8 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What's changing",
+      "n": 26,
+      "where": "What's changing: rollout schedule",
       "type": "record",
       "claim": "The notice sets no act-by date.",
       "status": "supported",
@@ -377,8 +311,8 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "What's changing",
+      "n": 27,
+      "where": "What's changing: rollout schedule",
       "type": "record",
       "claim": "The notice's end date is 2027-01-15.",
       "status": "supported",
@@ -388,21 +322,76 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What's changing: Learn documentation gap",
-      "type": "absence",
-      "claim": "Learn does not yet describe the aligned menu, and the auto recording page mentions neither Record only nor Transcribe only.",
+      "n": 28,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The notice lists Teams desktop, web and mobile clients supporting Meeting Options.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams \"Record only\" \"Transcribe only\" automatic recording transcription policy; read manage-teams-auto-recording in full and Learn results for recording, transcription, sensitive-meeting options and Teams admin release notes; no new-menu description found.",
+      "source": "Message Center post MC1508234",
+      "quote": "Teams desktop, web, and mobile clients that support Meeting Options.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What's changing: Learn documentation gap",
+      "n": 29,
+      "where": "Scope: Affected",
+      "type": "record",
+      "claim": "Teams administrators managing recording and transcription policies are affected.",
+      "status": "supported",
+      "source": "Message Center post MC1508234",
+      "quote": "Teams administrators who manage meeting recording and transcription policies",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Scope: Affected",
+      "type": "record",
+      "claim": "Meeting organisers configuring automatic recording or transcription are affected.",
+      "status": "supported",
+      "source": "Message Center post MC1508234",
+      "quote": "Meeting organizers who configure automatic recording or transcription settings in Meeting options",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing: documentation boundary",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the new policy-aligned choices.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Record only automatic; Teams Transcribe only Record only policy. Opened manage-teams-auto-recording, meeting-recording, meeting-transcription-captions and manage-meeting-recording-options; no new choice matrix found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing: documentation boundary",
+      "type": "absence",
+      "claim": "The auto recording page does not mention Record only.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Record only automatic. Read the entire manage-teams-auto-recording page; Record only is absent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing: documentation boundary",
+      "type": "absence",
+      "claim": "The auto recording page does not mention Transcribe only.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Transcribe only Record only policy. Read the entire manage-teams-auto-recording page; Transcribe only is absent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing: documentation boundary",
       "type": "behaviour",
-      "claim": "The auto recording page says its setting does not apply to transcripts.",
+      "claim": "Learn says the documented auto recording setting does not apply to transcripts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording",
       "quote": "This setting doesn't apply to transcripts.",
@@ -410,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance",
+      "n": 35,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "When recording is on and transcription is off, no transcript file is stored beside the recording.",
+      "claim": "A recording made with transcription turned off has no transcript file stored next to it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "If recording is turned on, but transcription is turned off, the recording doesn't have a transcript file stored next to it.",
@@ -421,18 +410,18 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 36,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "With recording on and transcription off, captions cannot be enabled in Stream playback.",
+      "claim": "Captions cannot be turned on in Stream playback when transcription was off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "If recording is turned on, but transcription is turned off, the recording doesn't have a transcript file stored next to it. Also, when viewing the recording playback in Stream, captions can't be turned on.",
+      "quote": "Also, when viewing the recording playback in Stream, captions can't be turned on.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 37,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Private meeting recordings are uploaded to the organiser's OneDrive.",
@@ -443,7 +432,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 38,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Channel meeting recordings are stored in the channel's SharePoint site.",
@@ -454,43 +443,32 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 39,
       "where": "Risk assessment: Data exposure",
       "type": "absence",
-      "claim": "The sources specify no new storage location for this change.",
+      "claim": "The sources specify no new recording storage location for this change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams \"Record only\" \"Transcribe only\" automatic recording transcription policy; read the roadmap, MC1508234, meeting-recording and meeting-transcription-captions; no new-menu storage location stated.",
+      "quote": "Searched: Teams Record only automatic. Read roadmap 570468, MC1508234, meeting-recording, manage-meeting-recording-options and manage-teams-auto-recording; none introduces a storage location for the menu change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "The separate ExplicitRecordingConsent meeting policy applies to recording or transcription in meetings created by organisers assigned the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+      "quote": "To require participants to give their explicit consent to be recorded or transcribed in any meeting that organizers with this policy create",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
       "where": "Risk assessment: Security & identity",
-      "type": "command",
-      "claim": "The meeting policy parameter -ExplicitRecordingConsent manages explicit recording consent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "You can use the Teams admin center or the -ExplicitRecordingConsent parameter in the CsTeamsMeetingPolicy cmdlet to manage recording consent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "The recording agreement policy applies to recording or transcription in meetings created by organisers assigned that policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "For organizers with this policy, all their meetings require participants to provide consent to be recorded and transcribed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The recording agreement documentation says everyone joining an auto-recorded meeting is muted with cameras off when the agreement policy is on.",
+      "claim": "When recording agreement is on, everyone joining an auto-recorded meeting is muted.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
       "quote": "In auto-recorded meetings, everyone who joins is muted with their cameras off.",
@@ -498,10 +476,21 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 42,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "When recording agreement is on, everyone joining an auto-recorded meeting has their camera off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "In auto-recorded meetings, everyone who joins is muted with their cameras off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "An automatic option starts its recording or transcription without a participant manually starting that operation.",
+      "claim": "An automatic option starts its selected recording or transcription without a participant manually starting it.",
       "status": "supported",
       "source": "Message Center post MC1508234",
       "quote": "Teams will introduce a new Record only option that automatically starts meeting recording without starting transcription.",
@@ -509,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 44,
       "where": "Risk assessment: Autonomy & actions",
       "type": "default",
-      "claim": "When the auto recording policy is enabled, the automatic meeting option is Off by default.",
+      "claim": "With the documented auto recording policy enabled, the meeting option is Off by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording",
       "quote": "When you turn on the auto recording policy for an organizer, the meeting option for Record and transcribe automatically is Off by default.",
@@ -520,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 45,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Organisers must enable automatic recording and transcription for each meeting they want automatically recorded and transcribed.",
+      "claim": "Organisers must enable the documented automatic meeting setting separately for each meeting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording",
       "quote": "Organizers must manually enable Record and transcribe automatically setting for each meeting they want recorded and transcribed automatically.",
@@ -531,32 +520,21 @@
       "fix": null
     },
     {
+      "n": 46,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "default",
+      "claim": "For webinars and town halls, the documented automatic setting is On by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording",
+      "quote": "For webinars and town halls, the setting is On by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 47,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "default",
-      "claim": "The existing automatic setting is On by default for webinars.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording",
-      "quote": "For webinars and town halls, the setting is On by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "default",
-      "claim": "The existing automatic setting is On by default for town halls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording",
-      "quote": "For webinars and town halls, the setting is On by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Change & support; Governance guidance",
+      "where": "Risk assessment: Change & support",
       "type": "record",
-      "claim": "Microsoft recommends informing organisers about Record only.",
+      "claim": "Microsoft recommends informing meeting organisers about Record only.",
       "status": "supported",
       "source": "Message Center post MC1508234",
       "quote": "Inform meeting organizers about the new Record only option.",
@@ -564,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Risk assessment: Change & support; Governance guidance",
+      "n": 48,
+      "where": "Risk assessment: Change & support",
       "type": "record",
-      "claim": "Microsoft recommends communicating that assigned meeting policies now determine the automatic options.",
+      "claim": "Microsoft recommends communicating that available automatic choices now depend on assigned meeting policies.",
       "status": "supported",
       "source": "Message Center post MC1508234",
       "quote": "Communicate that available automatic recording and transcription options are now determined by the organizer's assigned Teams meeting policies.",
@@ -575,7 +553,7 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 49,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Teams users need a Teams license.",
@@ -586,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 50,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The licensing model is included in the Teams license the product already requires, with feature-specific licensing not published.",
+      "claim": "The new menu option is classified as included under the product's existing Teams license requirement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-access",
       "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
@@ -597,54 +575,54 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 51,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "No license requirement specific to the new menu or Record only is published beyond the stated existing licensing qualifications.",
+      "claim": "A licence requirement specific to the policy-aligned menu or Record only is not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams automatic recording transcription Record only pricing license meter Teams Premium; read user-access, manage-teams-auto-recording, manage-meeting-recording-options, teams-recording-policy and Premium licensing search excerpts; no new-menu license requirement found.",
+      "quote": "Searched: Teams automatic recording Record only Transcribe only Education A1 licensing; Teams automatic recording price license. Read user-access, manage-teams-auto-recording, teams-recording-policy and manage-meeting-recording-options; no menu-specific licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published a price specific to this menu change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams automatic recording price license; Teams Record only meter license. Read user-access, manage-teams-auto-recording, meeting-recording, roadmap 570468 and MC1508234; no menu-specific price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a meter specific to this menu change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Record only meter license; Teams automatic recording price license. Read user-access, manage-teams-auto-recording, meeting-recording, roadmap 570468 and MC1508234; no menu-specific meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
       "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft has not published a price specific to this menu change.",
+      "type": "record",
+      "claim": "The roadmap names no licence, price or meter for the change.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams automatic recording transcription Record only pricing license meter Teams Premium; read roadmap, MC1508234, user-access, auto recording and sensitive-meeting options pages; no menu-change price found.",
+      "source": "roadmap record",
+      "quote": "A new Record only choice lets organizers automatically start recording without starting transcription.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a meter specific to this menu change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams automatic recording transcription Record only pricing license meter Teams Premium; read roadmap, MC1508234, user-access, auto recording and sensitive-meeting options pages; no menu-change meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
       "where": "Cost and licensing",
       "type": "record",
-      "claim": "The roadmap item names neither a license nor a price or meter.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Meeting organizers will only see automatic recording and transcription choices in Meeting Options that are allowed by their organization's existing meeting policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Cost and licensing",
-      "type": "record",
-      "claim": "MC1508234 names neither a license nor a price or meter.",
+      "claim": "MC1508234 names no licence, price or meter for the change.",
       "status": "supported",
       "source": "Message Center post MC1508234",
       "quote": "No admin action is required; the feature is enabled automatically as part of the service update.",
@@ -652,19 +630,30 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 56,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The auto recording and recording policy pages name no license for the policy setting itself, apart from the separately explained meeting-template route.",
+      "claim": "The auto recording page names no licence for the basic policy setting, separately from its template requirement.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams automatic recording transcription Record only pricing license meter Teams Premium; read manage-teams-auto-recording and meeting-recording in full; only separate Premium template and organiser recording-control qualifications were named, not a license for the policy parameter.",
+      "quote": "Searched: Teams automatic recording price license. Read manage-teams-auto-recording in full; its licence statement concerns assigned meeting templates, not the basic AutoRecording policy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Cost and licensing; controls[0].note",
+      "n": 57,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The recording policies page names no licence for the basic recording policy setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams meeting-recording Meeting recording AllowCloudRecording; Teams automatic recording price license. Read meeting-recording in full; Premium is named for organiser control of who can record, not the basic Meeting recording toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing; controls[0].note; Open questions",
       "type": "licensing",
       "claim": "Only organisers with Teams Premium can use assigned meeting templates.",
       "status": "supported",
@@ -674,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 59,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
       "type": "licensing",
-      "claim": "Microsoft 365 Education A1 customers do not have the option to record and transcribe meetings automatically.",
+      "claim": "Customers with Microsoft 365 Education A1 cannot record and transcribe meetings automatically.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
       "quote": "Customers with a Microsoft 365 Education A1 subscription don't have the option to record and transcribe meetings automatically.",
@@ -685,10 +674,21 @@
       "fix": null
     },
     {
+      "n": 60,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Users assigned only an Edu A1 licence can record manually.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-recording-policy",
+      "quote": "Users assigned with Edu A1 license only, can record manually but can't use meeting options to auto-record.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 61,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Users assigned only an Edu A1 license can record manually.",
+      "claim": "Users assigned only an Edu A1 licence cannot use Meeting options to auto-record.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-recording-policy",
       "quote": "Users assigned with Edu A1 license only, can record manually but can't use meeting options to auto-record.",
@@ -698,117 +698,84 @@
     {
       "n": 62,
       "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Users assigned only an Edu A1 license cannot auto-record through meeting options.",
+      "type": "absence",
+      "claim": "Microsoft has not described how the aligned menu is presented to Edu A1 users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-recording-policy",
-      "quote": "Users assigned with Edu A1 license only, can record manually but can't use meeting options to auto-record.",
+      "source": null,
+      "quote": "Searched: Teams Record only Transcribe only automatic meeting options Education A1 new options. Read teams-recording-policy, manage-meeting-recording-options, manage-teams-auto-recording and MC1508234; no Edu A1 menu presentation found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 63,
       "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft has not described how the new aligned menu presents for Edu A1 users.",
+      "type": "behaviour",
+      "claim": "AllowCloudRecording neither configures nor validates recording storage.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Record only policy aligned automatic options sensitivity label meeting template interactions Edu A1 webinars town halls; read teams-recording-policy, manage-meeting-recording-options and auto recording; only the existing A1 exclusion was documented.",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+      "quote": "AllowCloudRecording controls whether users can record meetings; it doesn't configure or validate recording storage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "-AllowCloudRecording neither configures nor validates recording storage.",
+      "where": "Scope",
+      "type": "availability",
+      "claim": "Learn documents access to Record and transcribe automatically for meetings, webinars and town halls.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-      "quote": "-AllowCloudRecording controls whether users can record meetings; it doesn't configure or validate recording storage.",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording",
+      "quote": "You can control whether organizers have access to the Record and transcribe automatically setting in meeting options, webinars, and town halls.",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "Scope",
-      "type": "availability",
-      "claim": "Learn documents the existing Record and transcribe automatically setting for meetings.",
+      "where": "Scope; Open questions",
+      "type": "absence",
+      "claim": "Whether the new alignment and Record only extend to webinars and town halls is not documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording",
-      "quote": "You can control whether organizers have access to the Record and transcribe automatically setting in meeting options, webinars, and town halls.",
+      "source": null,
+      "quote": "Searched: Teams automatic recording Record only Transcribe only webinars town halls; Teams Transcribe only Record only policy. Read manage-teams-auto-recording, meeting-recording and MC1508234; existing event settings, not the new event menu, are described.",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
       "where": "Scope",
-      "type": "availability",
-      "claim": "Learn documents the existing automatic setting for webinars.",
+      "type": "record",
+      "claim": "The notice names no prerequisite for this change.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording",
-      "quote": "You can control whether organizers have access to the Record and transcribe automatically setting in meeting options, webinars, and town halls.",
+      "source": "Message Center post MC1508234",
+      "quote": "No admin action is required; the feature is enabled automatically as part of the service update.",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
       "where": "Scope",
-      "type": "availability",
-      "claim": "Learn documents the existing automatic setting for town halls.",
+      "type": "record",
+      "claim": "The notice names no specific administrator permission role.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording",
-      "quote": "You can control whether organizers have access to the Record and transcribe automatically setting in meeting options, webinars, and town halls.",
+      "source": "Message Center post MC1508234",
+      "quote": "Teams administrators who manage meeting recording and transcription policies",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
-      "where": "Scope; Open questions",
-      "type": "absence",
-      "claim": "Applicability of the new alignment and Record only to webinars and town halls is not yet documented.",
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Transcription must be enabled for the organiser.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Record only policy aligned automatic options sensitivity label meeting template interactions Edu A1 webinars town halls; read auto recording, recording and transcription pages and related search excerpts; they describe existing event controls, not the new menu's event scope.",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "For meetings and events to include transcripts, the organizer must have this setting turned on.",
       "severity": null,
       "fix": null
     },
     {
       "n": 69,
       "where": "Scope",
-      "type": "record",
-      "claim": "The notice specifies no prerequisite administrator role.",
-      "status": "supported",
-      "source": "Message Center post MC1508234",
-      "quote": "No admin action is required; the feature is enabled automatically as part of the service update.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Scope",
-      "type": "record",
-      "claim": "The notice specifies no prerequisite for deploying the service update.",
-      "status": "supported",
-      "source": "Message Center post MC1508234",
-      "quote": "No admin action is required; the feature is enabled automatically as part of the service update.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "Transcription must be enabled for the organiser for a meeting to include a transcript.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Transcription is both a per-organizer and per-user policy setting. For meetings and events to include transcripts, the organizer must have this setting turned on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Scope",
-      "type": "applicability",
+      "type": "behaviour",
       "claim": "Transcription must also be enabled for the user starting the recording or transcript.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
@@ -817,98 +784,21 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Meeting policies can be assigned to users or groups in the Teams admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-      "quote": "To specific users: Select your policy, select Manage users > Assign users ... To groups: Go to the Group policy assignment tab, select Add, enter the group name, select the policy name, and then select Apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Learn distinguishes the absence of an admin policy for enforcing Record and transcribe automatically from the PowerShell policy controlling access to that setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
-      "quote": "There isn't an admin policy for Record and transcribe automatically. However, to control whether organizers have the Record and transcribe automatically setting in their Meeting options, you can use the Auto recording policy in PowerShell.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The auto recording page requires PowerShell or a meeting template to manage the setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording",
-      "quote": "You must use PowerShell or a meeting template to manage this setting for organizers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "Governance controls; Open questions",
-      "type": "applicability",
-      "claim": "A meeting template can enforce automatic recording.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
-      "quote": "If there are certain types of meetings that should always be recorded, you can enforce this option by using a meeting template or a sensitivity label.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Governance controls; Open questions",
-      "type": "applicability",
-      "claim": "A sensitivity label can enforce automatic recording.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
-      "quote": "If there are certain types of meetings that should always be recorded, you can enforce this option by using a meeting template or a sensitivity label.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "Governance controls",
-      "type": "licensing",
-      "claim": "Meeting options in sensitivity labels and custom meeting templates require Teams Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-templates-sensitivity-labels-policies",
-      "quote": "Meeting options in sensitivity labels and custom meeting templates require Teams Premium.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "controls[0].note; Governance controls; Open questions",
+      "n": 70,
+      "where": "controls[0].ui; Governance controls: first row",
       "type": "absence",
-      "claim": "Microsoft has not described interactions of the newly aligned choices with AutoRecording, meeting templates or sensitivity labels.",
+      "claim": "No admin-centre UI is documented for the AutoRecording policy controlling access to the automatic setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams AutoRecording admin center UI disable automatic recording meeting templates sensitivity labels new options Record only; read manage-teams-auto-recording and meeting-templates-sensitivity-labels-policies; no new-menu interaction rules found.",
+      "quote": "Searched: Teams AutoRecording admin center disable. Read manage-teams-auto-recording and manage-meeting-recording-options; access is managed in PowerShell, while templates configure the meeting option rather than the policy's availability switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 80,
-      "where": "controls[0].ui; Governance controls table row 1",
-      "type": "absence",
-      "claim": "No admin UI for the AutoRecording meeting-policy parameter controlling availability is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams AutoRecording admin center UI disable automatic recording meeting templates sensitivity labels new options Record only; read manage-teams-auto-recording and manage-meeting-recording-options. They direct policy management to PowerShell; template enforcement is a separate control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "controls[0].api; Governance controls table row 1; Governance guidance",
+      "n": 71,
+      "where": "controls[0].api; Governance controls: first row; Governance guidance: Before rollout",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AutoRecording Enabled or Disabled controls whether organisers have the automatic setting.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AutoRecording Enabled or Disabled controls organiser access to the automatic setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording",
       "quote": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AutoRecording Enabled\nSet-CsTeamsMeetingPolicy -Identity <policy name> -AutoRecording Disabled",
@@ -916,87 +806,120 @@
       "fix": null
     },
     {
-      "n": 82,
-      "where": "controls[1].ui; Governance controls table row 2; Governance guidance",
-      "type": "admin-path",
-      "claim": "The recording toggle is at Teams admin center > Meetings > Meeting policies > policy > Meeting recording.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. ... Select an existing policy or create a new one. ... Turn the Meeting recording toggle On or Off.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "controls[1].api; Governance controls table row 2",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowCloudRecording $true or $false controls meeting recording permission.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-      "quote": "To manage meeting recording by using PowerShell, use the -AllowCloudRecording parameter in Set-CsTeamsMeetingPolicy. ... Set-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowCloudRecording $true",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "controls[2].ui; Governance controls table row 3; Governance guidance",
-      "type": "admin-path",
-      "claim": "The transcription toggle is at Teams admin center > Meetings > Meeting policies > policy > Transcription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. ... Select the policy that you want to edit or create a new one. ... Toggle Transcription On or Off.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "controls[2].api; Governance controls table row 3",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true or $false controls meeting transcription permission.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "To manage meeting transcription using PowerShell, use the -AllowTranscription parameter in Set-CsTeamsMeetingPolicy. ... Set-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowTranscription $true",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "controls[3].ui and controls[3].api; Governance controls",
-      "type": "absence",
-      "claim": "No separate tenant-wide UI or API switch for the new menu or Record only is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams \"Record only\" \"Transcribe only\" automatic recording transcription policy tenant switch; Teams AutoRecording admin center UI disable automatic recording; read MC1508234, auto recording, recording policies and Set-CsTeamsMeetingPolicy search excerpts; no separate new-menu switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "controls[0].scope and governs; Governance guidance",
+      "n": 72,
+      "where": "controls[0].scope; Governance controls",
       "type": "applicability",
-      "claim": "The existing AutoRecording policy controls availability for organisers and can apply to users or groups.",
+      "claim": "The AutoRecording policy is applied to users or groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording",
-      "quote": "You can only apply this policy setting to users and groups. ... If you turn off auto recording, organizers don't see Record and transcribe automatically in meeting options and can't set meetings to record automatically.",
+      "quote": "You can only apply this policy setting to users and groups.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 88,
-      "where": "controls[1].governs and scope; Governance controls; Governance guidance",
-      "type": "applicability",
-      "claim": "The existing user meeting-recording policy governs recording permission, the permission the notice says gates recording choices.",
+      "n": 73,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Learn distinguishes the absence of an admin enforcement policy for the meeting option from the AutoRecording access policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
+      "quote": "There isn't an admin policy for Record and transcribe automatically. However, to control whether organizers have the Record and transcribe automatically setting in their Meeting options, you can use the Auto recording policy in PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Learn says PowerShell or a meeting template must be used to manage the automatic setting for organisers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording",
+      "quote": "You must use PowerShell or a meeting template to manage this setting for organizers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[0].note; Open questions; Governance guidance: At rollout",
+      "type": "absence",
+      "claim": "Microsoft has not confirmed how AutoRecording interacts with the newly aligned menu.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams AutoRecording admin center disable; Teams Transcribe only Record only policy. Read manage-teams-auto-recording, Set-CsTeamsMeetingPolicy search excerpts and MC1508234; none describes AutoRecording's interaction with the new menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[1].ui; Governance controls: second row; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Meeting recording is at Teams admin center > Meetings > Meeting policies > policy > Meeting recording.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-      "quote": "-AllowCloudRecording controls whether users can record meetings; it doesn't configure or validate recording storage.",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select an existing policy or create a new one. Turn the Meeting recording toggle On or Off.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 89,
-      "where": "controls[2].governs and scope; Governance controls; Governance guidance",
+      "n": 77,
+      "where": "controls[1].api; Governance controls: second row",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowCloudRecording $true or $false controls meeting recording.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+      "quote": "To manage meeting recording by using PowerShell, use the -AllowCloudRecording parameter in Set-CsTeamsMeetingPolicy.\nSet-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowCloudRecording $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[1].governs; controls[1].scope; Governance controls",
       "type": "applicability",
-      "claim": "The existing user meeting-transcription policy governs transcription permission, the permission the notice says gates transcription choices.",
+      "claim": "The existing user recording policy governs meeting recording, which the notice says gates Record only and Record and transcribe.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+      "quote": "You can use the Microsoft Teams admin center or PowerShell to control whether your users can record meetings and events. Both the organizer and recording initiator need to have recording permissions to record the meeting or event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "controls[1].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not explicitly named AllowCloudRecording as the parameter meant by the notice's recording policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams meeting-recording Meeting recording AllowCloudRecording; Teams Transcribe only Record only policy. Read meeting-recording and MC1508234; the notice names the recording policy but not AllowCloudRecording or an exact toggle label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "controls[2].ui; Governance controls: third row; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Transcription is at Teams admin center > Meetings > Meeting policies > policy > Transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy that you want to edit or create a new one. Toggle Transcription On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "controls[2].api; Governance controls: third row",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true or $false controls meeting transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "To manage meeting transcription using PowerShell, use the -AllowTranscription parameter in Set-CsTeamsMeetingPolicy.\nSet-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowTranscription $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "controls[2].governs; controls[2].scope; Governance controls",
+      "type": "applicability",
+      "claim": "The existing user transcription policy governs meeting transcription, which the notice says gates Transcribe only and Record and transcribe.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "Transcription is both a per-organizer and per-user policy setting. For meetings and events to include transcripts, the organizer must have this setting turned on.",
@@ -1004,26 +927,114 @@
       "fix": null
     },
     {
-      "n": 90,
-      "where": "controls[1].note; controls[2].note; Governance controls; Open questions",
+      "n": 83,
+      "where": "controls[2].note; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not named the exact PowerShell policy parameters used by the newly aligned menu, so the page identifies that mapping as its reading of existing controls.",
+      "claim": "Microsoft has not explicitly named AllowTranscription as the parameter meant by the notice's transcription policy.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Set-CsTeamsMeetingPolicy AllowCloudRecording AllowTranscription AutoRecording Enabled Disabled parameter; read MC1508234, meeting-recording, meeting-transcription-captions and cmdlet excerpts; no new-menu parameter mapping stated.",
+      "quote": "Searched: Set-CsTeamsMeetingPolicy AutoRecording AllowCloudRecording AllowTranscription; Teams Transcribe only Record only policy. Read meeting-transcription-captions and MC1508234; the notice does not identify the transcription parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "controls[3].ui; controls[3].api; controls[3].note; Governance controls",
+      "type": "absence",
+      "claim": "No separate tenant-wide UI or API switch is documented to disable the new choices or Record only.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams automatic recording Record only admin center tenant switch; Teams AutoRecording admin center disable. Read manage-teams-auto-recording, meeting-recording, manage-meeting-recording-options, command syntax excerpts and MC1508234; no separate feature switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "A meeting template can enforce automatic meeting recording.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
+      "quote": "If there are certain types of meetings that should always be recorded, you can enforce this option by using a meeting template or a sensitivity label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "A sensitivity label can enforce automatic meeting recording.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
+      "quote": "If there are certain types of meetings that should always be recorded, you can enforce this option by using a meeting template or a sensitivity label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Governance controls",
+      "type": "licensing",
+      "claim": "Meeting options in sensitivity labels require Teams Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-templates-sensitivity-labels-policies",
+      "quote": "Meeting options in sensitivity labels and custom meeting templates require Teams Premium.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "Governance controls",
+      "type": "licensing",
+      "claim": "Custom meeting templates require Teams Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-templates-sensitivity-labels-policies",
+      "quote": "Meeting options in sensitivity labels and custom meeting templates require Teams Premium.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described how template or sensitivity-label enforcement interacts with the new choices.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Record only Transcribe only automatic meeting options sensitivity label template new options. Read manage-meeting-recording-options, meeting-templates-sensitivity-labels-policies, template overview excerpts and MC1508234; no new-choice interaction found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "Governance controls: closing sentence",
+      "type": "behaviour",
+      "claim": "Meeting policies can be assigned to individual users in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "To specific users: Select your policy, select Manage users > Assign users, enter the names of specific users in the search bar, select Add, and then select Apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Governance controls: closing sentence",
+      "type": "behaviour",
+      "claim": "Meeting policies can be assigned to groups in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "To groups: Select the Group policy assignment tab, select Add, enter the group name, select the policy name, and then select Apply.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-23T04:15:41.408Z",
+    "at": "2026-11-30T06:52:40.326Z",
     "summary": {
       "links": 10,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 3,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1039,33 +1050,33 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-recording-policy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/meeting-templates-sensitivity-labels-policies",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/user-access",
@@ -1074,8 +1085,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1084,53 +1095,61 @@
         "side": "api",
         "governs": "Whether organisers have the Record and transcribe automatically setting at all",
         "docs": "https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether users can record meetings, which gates Record only and Record and transcribe",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Meetings",
           "Meeting policies",
           "Meeting recording"
         ],
-        "missing": []
+        "missing": [
+          "Meetings",
+          "Meeting policies",
+          "Meeting recording"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether users can record meetings, which gates Record only and Record and transcribe",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether users can transcribe meetings, which gates Transcribe only and Record and transcribe",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Meetings",
           "Meeting policies",
           "Transcription"
         ],
-        "missing": []
+        "missing": [
+          "Meetings",
+          "Meeting policies",
+          "Transcription"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether users can transcribe meetings, which gates Transcribe only and Record and transcribe",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1170,6 +1189,12 @@
       "date": "2026-11-23",
       "status": "held",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-23",
+      "status": "verified",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

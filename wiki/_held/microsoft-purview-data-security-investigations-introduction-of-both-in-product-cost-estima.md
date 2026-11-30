@@ -25,6 +25,9 @@ sources:
   - title: "Billing in Data Security Investigations"
     url: "https://learn.microsoft.com/purview/data-security-investigations-billing"
     kind: "learn"
+  - title: "Learn about Data Security Investigations"
+    url: "https://learn.microsoft.com/purview/data-security-investigations"
+    kind: "learn"
   - title: "Assign permissions in Data Security Investigations"
     url: "https://learn.microsoft.com/purview/data-security-investigations-permissions"
     kind: "learn"
@@ -69,7 +72,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Data Security Investigations > Estimate storage and AI usage costs > Estimate costs"
+      path: "Data Security Investigations > Estimate storage and AI usage costs > Estimate costs > Calculate"
       docs: "https://learn.microsoft.com/purview/data-security-investigations-billing"
     api: null
     note: "Based on current storage and AI usage billing meters for a 30-day period. Usable before billing is configured."
@@ -98,19 +101,23 @@ changes:
     note: "New briefing: in-product cost estimator and per-investigation pay-as-you-go usage dashboard for Data Security Investigations, with role and Azure budget controls."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 82 statements contradicted, 7 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected held statements: storage and compute charges now tied to data added to scope and units used; removed unsupported estimator and identity claims; added the AI capacity role requirement and preview labels."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 84 statements contradicted, 2 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 71
-  unconfirmed: 7
-  contradicted: 4
-  attempts: 1
-  hash: "358d9d151242279480554a78543ea67a"
+  claims: 84
+  confirmed: 82
+  unconfirmed: 2
+  contradicted: 0
+  attempts: 2
+  hash: "efcb9dd96aec6d848f206ad61938edab"
 ---
 
 ## What's changing
@@ -125,7 +132,7 @@ The roadmap item is **Launched**, with a preview date of November CY2025 and a g
 
 ## Why it matters
 
-Data Security Investigations has no licence to budget against: every investigation adds storage charged per GB per month and compute units for AI analysis, and the bill lands on an Azure subscription. Until spend shows up there, the security team running an incident and the people paying for it see different numbers. The estimator gives security leads a figure to put in a budget request before an investigation is opened, and the dashboard lets them attribute spend to individual investigations and processes, which the Purview **Usage center** does not: it lists Data Security Investigations with no detailed report and as not pausable.
+Data Security Investigations has no licence to budget against: data added to an investigation scope incurs storage charges per GB per month, compute units are charged as used, and the bill lands on an Azure subscription. Until spend shows up there, the security team running an incident and the people paying for it see different numbers. The estimator gives security leads a figure to put in a budget request before an investigation is opened, and the dashboard lets them attribute spend to individual investigations and processes, which the Purview **Usage center** (preview) does not: it lists Data Security Investigations with no detailed report and as not pausable.
 
 Nothing changes for users if nobody acts. The tools are there for people who already have Data Security Investigations permissions to open; what deserves a decision is who holds the Admin role that sees the dashboard, and whether finance gets alerts from Azure rather than relying on someone opening the dashboard.
 
@@ -133,13 +140,12 @@ Nothing changes for users if nobody acts. The tools are there for people who alr
 
 **Data exposure**
 - The dashboard and its export list investigation names alongside spend. Names such as "Potential data theft" can reveal incidents under way. Access is limited to the Data Security Investigations Admin role, but the Compliance Administrator and Organization Management role groups include that role, so their members see it too.
-- The estimator reads no organisational content: it calculates from figures the analyst enters.
 
 **Security & identity**
-- No new identity or permission model. The dashboard follows the existing Data Security Investigations role groups; the Data Security Investigation Contributor role does not include dashboard access.
+- The dashboard requires the Data Security Investigations Admin role; the Data Security Investigation Contributor role does not include dashboard access.
 
 **Autonomy & actions**
-- No change: neither tool starts jobs, deletes investigations or changes billing settings.
+- The documented procedures calculate cost estimates and display or export usage data.
 
 **Change & support**
 - Estimates are forecasts from the current meters, not quotes. The billing page warns that the exact compute unit usage of an investigation is hard to determine in advance, so expect actual bills to differ.
@@ -153,12 +159,12 @@ Nothing changes for users if nobody acts. The tools are there for people who alr
 
 **Spend controls.** Microsoft recommends Azure budgets on the Data Security Investigations resource group with alerts at thresholds such as 50%, 75% or 90%. Azure budgets send notifications only: the budgets tutorial states that resources aren't affected and consumption isn't stopped. The Usage center lists Data Security Investigations as not pausable; the billing page's route to stop billing deletes every investigation.
 
-**Indirect costs.** Proactive AI insights from DSPM (Data Security Posture Management) create an investigation that refreshes every 24 hours and consumes storage and compute units continuously while enabled, so it belongs in any estimate.
+**Indirect costs.** [Proactive AI insights from DSPM (preview)](https://learn.microsoft.com/purview/data-security-investigations) (DSPM is Data Security Posture Management) create an investigation that refreshes every 24 hours and consumes storage and compute units continuously while enabled, so it belongs in any estimate.
 
 ## Scope
 
 - **Who sees it:** the estimator is used by an account with Data Security Investigations permissions; the dashboard only by holders of the Data Security Investigations Admin role, which the Data Security Investigations Admins, Compliance Administrator and Organization Management role groups carry.
-- **Prerequisites for billing:** an Azure subscription in the same tenant as Microsoft Purview, a resource group in it, the Global Administrator role and the resource group Owner or Contributor role. The estimator can be used before billing is configured.
+- **Prerequisites for billing:** an Azure subscription in the same tenant as Microsoft Purview, a resource group in it, the Global Administrator role and the resource group Owner or Contributor role. The estimator can be used before billing is configured. Configuring AI capacity also requires membership of the Data Security Investigations Admins role group.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists it.
 - **Platform:** web, in the Microsoft Purview portal.
 - **Release phase:** the record lists both General Availability and Preview.
@@ -177,7 +183,6 @@ Nothing changes for users if nobody acts. The tools are there for people who alr
 ### After rollout
 - Check the Pay-as-you-go usage dashboard weekly, allowing for its 48-hour delay, and compare per-investigation compute units with the estimates.
 - Export the dashboard monthly and reconcile the ConsumedUnits figures with the Azure invoice.
-- Delete completed investigations to stop their storage charges, after exporting any results needed.
 
 ## Governance controls
 
@@ -188,7 +193,7 @@ Nothing changes for users if nobody acts. The tools are there for people who alr
 <tbody>
 <tr><td data-label="Control"><strong>Who can open the Pay-as-you-go usage dashboard (Data Security Investigations Admins role group membership)</strong><br><small>Tenant</small><br><small class="controls__note">Compliance Administrator and Organization Management role groups also carry the Data Security Investigation Admin role. Changes can take up to 30 minutes to apply.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and groups › Role groups › Data Security Investigations Admins › Edit › Choose users <a href="https://learn.microsoft.com/purview/data-security-investigations-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;&lt;role-group&gt;&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Storage and compute unit spend per investigation</strong><br><small>Tenant</small><br><small class="controls__note">Data Security Investigation Admin role only. Billing data can take up to 48 hours to appear. Export gives a per-job file.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Security Investigations › Usage dashboard <a href="https://learn.microsoft.com/purview/data-security-investigations-billing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Estimate of monthly storage and AI costs before an investigation</strong><br><small>Tenant</small><br><small class="controls__note">Based on current storage and AI usage billing meters for a 30-day period. Usable before billing is configured.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Security Investigations › Estimate storage and AI usage costs › Estimate costs <a href="https://learn.microsoft.com/purview/data-security-investigations-billing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Estimate of monthly storage and AI costs before an investigation</strong><br><small>Tenant</small><br><small class="controls__note">Based on current storage and AI usage billing meters for a 30-day period. Usable before billing is configured.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Security Investigations › Estimate storage and AI usage costs › Estimate costs › Calculate <a href="https://learn.microsoft.com/purview/data-security-investigations-billing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Spending alerts on the resource group that Data Security Investigations bills to</strong><br><small class="controls__note">Alerts only: consumption is not stopped. The request body sets thresholds in properties.notifications.</small></td><td data-label="Admin UI"><strong>Azure portal</strong><br>Cost Management + Billing › Subscriptions › subscription › Resource groups › resource group › Budgets › Add <a href="https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PUT https://management.azure.com/{scope}/providers/Microsoft.Consumption/budgets/{budgetName}?api-version=2026-06-01</code> <a href="https://learn.microsoft.com/rest/api/consumption/budgets/create-or-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Pausing Data Security Investigations pay-as-you-go billing in the Usage center</strong><br><small>Tenant</small><br><small class="controls__note">The Usage center lists Data Security Investigations as not pausable. Stopping billing means deleting all investigations.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -207,7 +212,7 @@ Nothing changes for users if nobody acts. The tools are there for people who alr
 - Which parts of the roadmap item remain in preview, given the record lists both General Availability and Preview?
 
 <!-- rationale
-risk: Low. Both tools read billing data about investigations rather than organisational content, and the usage dashboard is limited to holders of the Data Security Investigations Admin role.
+risk: Low. The usage dashboard requires the Data Security Investigations Admin role, and the estimator calculates potential costs from fields the user completes.
 cost: Low. The billing page publishes no separate charge for the estimator or dashboard; the cost they report is Data Security Investigations' own pay-as-you-go storage meter and compute units, billed to a linked Azure subscription.
 impact: Low. Only Data Security Investigations users notice: analysts with investigation permissions see the estimator, and Data Security Investigations Admins see the dashboard.
 -->
@@ -215,20 +220,6 @@ impact: Low. Only Data Security Investigations users notice: analysts with inves
 <!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The estimator reads no organisational content. | Found: Searched: 'Data Security Investigations cost estimator reads content starts jobs deletes investigations changes billing'. Read the billing page's estimator procedure and the solution overview; neither states a no-content-access guarantee. | Fix: Remove 'The estimator reads no organisational content' and the estimator's no-content premise in the risk rationale. Keep the documented statement that the user completes fields and selects Calculate.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The change introduces no new identity model. | Found: Searched: 'Data Security Investigations estimator usage dashboard enable disable admin switch PowerShell Microsoft Graph API'. Read billing, permissions and the solution overview; they specify present access requirements but do not state identity-model continuity. | Fix: Remove 'No new identity' from the security and identity bullet; retain the documented dashboard role requirement.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The change introduces no new permission model. | Found: Searched: 'Data Security Investigations estimator usage dashboard enable disable admin switch PowerShell Microsoft Graph API'. Read billing and permissions; neither compares the permission model before and after this change. | Fix: Replace 'No new identity or permission model. The dashboard follows the existing Data Security Investigations role groups' with 'The dashboard requires the Data Security Investigations Admin role.'
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Neither tool starts jobs. | Found: Searched: 'Data Security Investigations cost estimator reads content starts jobs deletes investigations changes billing'. Read the billing page's estimator and dashboard procedures; neither states that these tools cannot start jobs. | Fix: Remove the claim that neither tool starts jobs. Replace the autonomy bullet with 'The documented procedures calculate cost estimates and display or export usage data.'
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Neither tool deletes investigations. | Found: Searched: 'Data Security Investigations cost estimator reads content starts jobs deletes investigations changes billing'. Read billing and investigation-settings search results; no passage states a no-deletion guarantee for both tools. | Fix: Remove the claim that neither tool deletes investigations; use the replacement autonomy bullet specified above.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Neither tool changes billing settings. | Found: Searched: 'Data Security Investigations cost estimator reads content starts jobs deletes investigations changes billing'. Read the billing page, including Configure billing and both tools' procedures; it does not state this prohibition. | Fix: Remove the claim that neither tool changes billing settings; use the replacement autonomy bullet specified above.
-- [contradicted, blocker] Why it matters / cost: Every investigation adds billable storage. | Found: Data storage charges start when you add items to the scope of an investigation. | Fix: Replace 'every investigation adds storage charged per GB per month and compute units for AI analysis' with 'data added to an investigation scope incurs storage charges per GB per month, and compute units are charged as used'. | Source: https://learn.microsoft.com/purview/data-security-investigations-billing
-- [contradicted, blocker] Why it matters / cost: Every investigation adds compute-unit charges. | Found: you can create a new investigation from the Insider Risk Management case to quickly review preliminary insights about the shared content. Before committing any additional compute resources or charges, you can decide if this content needs further analysis. | Fix: Use the replacement in the preceding finding: compute units are charged as used, not automatically for every investigation. | Source: https://learn.microsoft.com/purview/data-security-investigations
-- [contradicted, blocker] Scope: Prerequisites for billing / role: The listed billing prerequisites give the role requirements without an additional AI-capacity role-group qualification. | Found: To configure the AI capacity for Data Security Investigations, you must be a member of the Data Security Investigations Admins role group. | Fix: Append to the existing billing-prerequisites bullet: 'Configuring AI capacity also requires membership of the Data Security Investigations Admins role group.' | Source: https://learn.microsoft.com/purview/data-security-investigations-billing
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: definition / behaviour: Data Security Investigations supports searching, AI analysis and action on data involved in security incidents. | Found: Quickly and efficiently search, discover, and identify impacted data. Use deep content AI analysis to discover exact data risks hidden in data. Take action to reduce the impact of data security incidents and quickly mitigate ongoing risks. | Fix: Add https://learn.microsoft.com/purview/data-security-investigations to sources for the solution definition. | Source: https://learn.microsoft.com/purview/data-security-investigations
-- [supported, minor] controls[2].ui; What's changing; Governance controls table / admin-path: The estimator path is Data Security Investigations > Estimate storage and AI usage costs > Estimate costs in the Microsoft Purview portal. | Found: On the Estimate storage and AI usage costs card, select Estimate costs. Complete the required and optional fields Select Calculate. | Fix: The path opens the correct estimator page but stops before calculation. Set controls[2].ui.path to 'Data Security Investigations > Estimate storage and AI usage costs > Estimate costs > Calculate' and mirror it in the rendered table. | Source: https://learn.microsoft.com/purview/data-security-investigations-billing
-- [unsupported, minor] rationale: risk / behaviour: The estimator reads billing data about investigations. | Found: Searched: 'Data Security Investigations cost estimator reads content starts jobs deletes investigations changes billing'. Read the billing page; it documents entered fields and current billing meters, not reading existing investigations' billing data. | Fix: Replace the risk rationale with 'Low. The usage dashboard requires the Data Security Investigations Admin role, and the estimator calculates potential costs from fields the user completes.'
-- [supported, minor] Cost and licensing: Indirect costs / behaviour: Proactive AI insights from DSPM auto-create an investigation. | Found: If you enable proactive AI insights from DSPM, the auto-created investigation refreshes every 24 hours, incurring ongoing storage and AI compute charges. | Fix: Change 'Proactive AI insights from DSPM' to 'Proactive AI insights from DSPM (preview)' in the indirect-costs paragraph. The solution overview at https://learn.microsoft.com/purview/data-security-investigations identifies this capability as preview; cite that page. | Source: https://learn.microsoft.com/purview/data-security-investigations-billing
-- [supported, minor] controls[4].note; Why it matters; Cost and licensing; Governance controls / behaviour: The Usage center lists Data Security Investigations as not pausable. | Found: The Microsoft Purview Usage center feature is in preview. Feature name | Pausable | Detailed report available Data Security Investigations | No | No | Fix: At the first Usage center mention in Why it matters, change 'the Purview Usage center' to 'the Purview Usage center (preview)' to qualify its documented capabilities. | Source: https://learn.microsoft.com/purview/purview-billing-usage
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist's instruction to delete completed investigations has a corresponding control row. | Found: Delete completed investigations to stop their storage charges, after exporting any results needed. The controls table lists role membership, usage dashboard, estimator, budgets and an absent Usage center pause control, not investigation deletion. | Fix: Remove the 'Delete completed investigations' checklist bullet, which has no matching control row. Keep the verified storage-deletion explanation in Cost and licensing; do not add a new row.
+- [unsupported, blocker] summary / default: No administrator action is required for this change. | Found: Searched: Data Security Investigations cost estimator usage dashboard enable disable admin switch default rollout no action required; "Data Security Investigations" "no admin action" cost estimator dashboard. Read billing and permissions; neither states that rollout requires no administrator action. | Fix: Remove 'No admin action is required;' from the summary. The billing page documents manual access with existing permissions, not a no-action rollout assurance.
+- [unsupported, blocker] Why it matters / default: Nothing changes for users if nobody acts. | Found: Searched: Data Security Investigations cost estimator usage dashboard enable disable admin switch default rollout no action required. Read roadmap, billing and permissions; these give manual usage procedures but do not state that existing user behaviour is unchanged on arrival. | Fix: Remove 'Nothing changes for users if nobody acts.' Keep the following sentence describing access for people with existing Data Security Investigations permissions.
 -->

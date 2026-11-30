@@ -1,0 +1,999 @@
+{
+  "slug": "microsoft-purview-data-loss-prevention-ocr-cost-estimator-support-for-mac-endpoints",
+  "roadmapId": 489454,
+  "title": "Microsoft Purview: OCR cost estimator covers Mac devices in Endpoint DLP",
+  "status": "held",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-30",
+    "reasons": [
+      "3 blocking findings (claims 17, 19, 63)"
+    ]
+  },
+  "counts": {
+    "claims": 74,
+    "confirmed": 68,
+    "unconfirmed": 3,
+    "contradicted": 3,
+    "blocker": 3,
+    "major": 2,
+    "minor": 6
+  },
+  "summary": "Hold: the edit-scope and stop-estimation paths tell administrators to select Enable OCR, whereas Microsoft places those actions in the dropdown next to that button. The statement that turning OCR on permanently ends the opportunity to estimate is also unsupported. The cited Learn pages opened successfully, and the roadmap status, dates and availability match.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope: Devices",
+      "type": "record",
+      "claim": "Microsoft plans OCR cost estimator support for Mac endpoints.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Purview: Data Loss Prevention OCR Cost Estimator Support for MAC Endpoints",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is December CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope: Platform",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "licensing.notes; What's changing; Cost and licensing; controls[4].note; rationale: cost",
+      "type": "record",
+      "claim": "The roadmap says an Azure subscription for billing need not be set up before estimating OCR costs.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "you will no longer be required to set up an Azure Subscription for billing first and can accurately estimate the cost you would have incurred while using OCR.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says the estimator can be used for 30 days.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Cost Estimator can be used for 30 days",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap says the estimator will not scan images for sensitive content, rather than performing sensitive-content policy matching.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Cost Estimator can be used for 30 days and will not scan images for sensitive content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "The portal offers the OCR cost estimate for free.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "Under Estimate the cost of an OCR scan for free, select Try for free.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The estimator is admin-opt-in: it runs after an administrator starts it rather than automatically on arrival.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "Sign in to the Microsoft Purview portal. ... Under Estimate the cost of an OCR scan for free, select Try for free. ... In the flyout pane, select the locations where the files you want to scan are found and then choose Run estimation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The estimator's licensing model is unknown.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#which-users-need-a-license",
+      "quote": "Any user benefiting from the service requires a license. ... Users with a Purview role assigned for use in the Microsoft Purview portal.",
+      "severity": "minor",
+      "fix": "Set licensing.model to included rather than unknown for an option inside licensed Purview. Add to the notes: 'Microsoft Purview requires appropriate licenses for users benefiting from its services, including users assigned a Purview role. An estimator-specific license requirement is not published.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description#which-users-need-a-license and https://learn.microsoft.com/purview/purview-billing-models for the product's per-user Microsoft 365 E3/E5/A5/F5/G5 licensing model; do not imply that every listed plan covers every Purview workload."
+    },
+    {
+      "n": 14,
+      "where": "licensing.notes; Cost and licensing: Licence and Not yet published",
+      "type": "absence",
+      "claim": "The estimator Learn page names no license.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview OCR cost estimator licensing license requirements permissions role start estimation'; opened ocr-cost-estimator, ocr-learn-about, macOS onboarding and Microsoft 365 Security; read Purview service-description and billing-model search excerpts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].ui; What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The estimate starts through Microsoft Purview portal > Settings > Optical character recognition (OCR) > Estimate the cost of an OCR scan for free > Try for free; prose omits the section heading.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "Select Settings. ... Select Optical character recognition (OCR) ... Under Estimate the cost of an OCR scan for free, select Try for free. ... In the flyout pane, select the locations where the files you want to scan are found and then choose Run estimation.",
+      "severity": "minor",
+      "fix": "Use 'Settings > Optical character recognition (OCR) > Estimate the cost of an OCR scan for free > Try for free > Run estimation' for the starting path, including its shortened prose occurrences. Retain the note that locations are chosen in the flyout before Run estimation. Source: https://learn.microsoft.com/purview/ocr-cost-estimator."
+    },
+    {
+      "n": 16,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No documented API or PowerShell operation starts the estimator.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Security Compliance PowerShell OCR cost estimator start estimation edit scope stop estimation API Graph'; opened https://learn.microsoft.com/purview/ocr-cost-estimator; read Graph security API excerpts, which document protection scopes, not estimation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].ui; Governance controls table: Which locations a running estimate covers",
+      "type": "admin-path",
+      "claim": "Edit scope is reached by selecting Enable OCR after View estimation.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "On the Estimation page, select Edit scope from the dropdown menu next to Enable OCR.",
+      "severity": "blocker",
+      "fix": "Replace controls[1].ui.path with 'Settings > Optical character recognition (OCR) > Predict OCR cost estimate for free > View estimation > Edit scope'. Add to its note: 'Open the dropdown menu next to Enable OCR; do not select Enable OCR itself.' Source: https://learn.microsoft.com/purview/ocr-cost-estimator."
+    },
+    {
+      "n": 18,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No documented API or PowerShell operation changes estimator scope.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Security Compliance PowerShell OCR cost estimator start estimation edit scope stop estimation API Graph'; opened https://learn.microsoft.com/purview/ocr-cost-estimator; read Graph protection-scope excerpts, which do not configure estimator locations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[2].ui; Governance controls table: Whether an in-progress estimate keeps running",
+      "type": "admin-path",
+      "claim": "Stop estimation is reached by selecting Enable OCR after View estimation.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "On the Estimation page, Select Stop estimation from the dropdown menu next to Enable OCR.",
+      "severity": "blocker",
+      "fix": "Replace controls[2].ui.path with 'Settings > Optical character recognition (OCR) > Predict OCR cost estimate for free > View estimation > Stop estimation'. Add to its note: 'Open the dropdown menu next to Enable OCR; do not select Enable OCR itself.' Source: https://learn.microsoft.com/purview/ocr-cost-estimator."
+    },
+    {
+      "n": 20,
+      "where": "controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "No documented API or PowerShell operation stops the estimator.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Security Compliance PowerShell OCR cost estimator start estimation edit scope stop estimation API Graph'; opened https://learn.microsoft.com/purview/ocr-cost-estimator; read Graph security API excerpts; no estimator stop operation was returned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[3].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Tenant OCR settings are on Microsoft Purview portal > Settings > Optical character recognition (OCR).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "Sign in to the Microsoft Purview portal. ... Select Settings. ... Select Optical character recognition (OCR) to enter your OCR configuration settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[3].api; Governance controls",
+      "type": "absence",
+      "claim": "No documented API or PowerShell operation configures the Purview tenant OCR locations and groups shown in this row.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Security Compliance PowerShell configure tenant Optical character recognition OCR settings API'; opened ocr-learn-about and documentprocessing/ocr; read Set-SPOTenant OCR parameter excerpts, which concern Syntex SharePoint scope, not Purview groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[4].ui; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Document-processing billing is reached through Microsoft 365 admin center > Settings > Org settings > Services > Pay-as-you-go services > Billing > Document processing services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
+      "quote": "On the Services tab, select Pay-as-you-go services. ... On the Pay-as-you-go services page, on the Billing tab, select Document processing services. ... under Azure subscription, select the dropdown",
+      "severity": "minor",
+      "fix": "Extend controls[4].ui.path to 'Settings > Org settings > Services > Pay-as-you-go services > Billing > Document processing services > Set up billing and turn on services > Set up billing > Azure subscription'. Use that route in the subscription-linking checklist, which currently stops at Pay-as-you-go services. Source: https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing."
+    },
+    {
+      "n": 24,
+      "where": "controls[4].api",
+      "type": "absence",
+      "claim": "No documented PowerShell or API operation connects document-processing billing to an Azure subscription.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 document processing pay as you go connect Azure subscription billing PowerShell Graph API'; opened https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing; results gave portal setup and general Graph connection guidance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].note; What's changing; Scope: Devices; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The estimator scans selected locations such as Exchange, SharePoint, OneDrive, Teams and Endpoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "The tool scans your selected locations ... such as Exchange, SharePoint, OneDrive, Teams, and Endpoint ... In the flyout pane, select the locations where the files you want to scan are found and then choose Run estimation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Changing scope entails restarting estimation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "In the flyout pane, edit the locations with files that you wish to scan and then select Restart estimation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "A stopped estimate can be started again with Start estimation from the menu next to Enable OCR.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "On the Estimation page, select Start estimation from the dropdown menu next to Enable OCR.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Restarting estimation resets all dashboards.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "All dashboards are reset when you restart estimation. Use the download report of the scan history before restarting an estimation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].note; Scope: Limits; Governance controls; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "OCR and the estimator cannot run at the same time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "OCR and OCR cost estimator can't run at the same time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "summary; controls[0].note; What's changing; Why it matters; Scope; Open questions",
+      "type": "behaviour",
+      "claim": "The estimator can be used only once per customer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "OCR cost estimator can be used only once by a customer",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The estimator cannot be re-enabled for another estimation window.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "OCR cost estimator can be used only once by a customer and can't be re-enabled. ... You may pause the estimation any number of times",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Scope: Limits",
+      "type": "behaviour",
+      "claim": "Learn gives 90 days after activation to complete a 30-day estimation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "Once turned on, you will have 90 days to complete 30-day estimation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "date",
+      "claim": "Dashboard data is deleted 90 days after the estimator is first turned on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "The data from dashboards is deleted after 90 days from the date estimator is first turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The first estimation can take around 24 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "Running an OCR estimation can take around 24 hours to complete the first time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The dashboard refreshes daily after the first estimation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "After the first estimation completes, the dashboard is refreshed daily and can be viewed anytime.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; Scope: Prerequisites",
+      "type": "date",
+      "claim": "The estimator page's sole Endpoint prerequisite is the latest Windows Update released February 29, 2024 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "To enable the OCR cost estimator tool on Endpoint, you must first install the latest Windows Update released on February 29, 2024 or later.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Prerequisites; Open questions: macOS client version",
+      "type": "absence",
+      "claim": "A macOS client version specifically required for the estimator is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview OCR cost estimator macOS prerequisite client version data collected image counting telemetry'; opened https://learn.microsoft.com/purview/ocr-cost-estimator and https://learn.microsoft.com/purview/device-onboarding-macos-overview; no estimator macOS version stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The estimator Learn page uses Endpoint but does not mention macOS by name.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview OCR cost estimator macOS prerequisite client version data collected image counting telemetry'; read https://learn.microsoft.com/purview/ocr-cost-estimator in full: Endpoint is listed, but macOS is not named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing: Endpoint DLP definition",
+      "type": "applicability",
+      "claim": "Endpoint DLP applies DLP monitoring and protective policies on Windows and macOS devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/endpoint-dlp-learn-about",
+      "quote": "Endpoint data loss prevention (Endpoint DLP) extends the activity monitoring and protection capabilities of DLP to Windows 10/11, macOS (the three latest released major versions) devices",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/purview/endpoint-dlp-learn-about to sources for the Endpoint DLP definition."
+    },
+    {
+      "n": 40,
+      "where": "What's changing: OCR definition",
+      "type": "behaviour",
+      "claim": "Purview OCR reads text in images to identify sensitive information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "By using optical character recognition (OCR) scanning, Microsoft Purview can scan images for sensitive information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing: OCR definition; controls[3].note",
+      "type": "applicability",
+      "claim": "Configured OCR lets existing DLP, insider risk management and records management policies apply to image content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "Microsoft Purview applies your existing policies for data loss prevention (DLP), records management, and insider risk management (IRM) to images and text-based content. ... Select the locations where you want to scan images. ... Select the groups that you want included or excluded from OCR scans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing; Why it matters: OCR scanning stays off",
+      "type": "default",
+      "claim": "OCR is optional and stays off until enabled at tenant level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "OCR scanning is an optional feature that you must enable at the tenant level.",
+      "severity": "minor",
+      "fix": "Narrow 'OCR scanning stays off until it is enabled at tenant level' to 'Purview documents OCR scanning as an optional tenant-level feature.' Add: 'The document-processing OCR page separately says linking an Azure subscription automatically enables OCR for all SharePoint sites.' Cite https://learn.microsoft.com/microsoft-365/documentprocessing/ocr. This reports the different setup descriptions without promising that linking billing cannot start scanning."
+    },
+    {
+      "n": 43,
+      "where": "licensing.notes; controls[3].note; Cost and licensing: Meter for OCR itself",
+      "type": "licensing",
+      "claim": "OCR scanning requires pay-as-you-go billing through an Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "To use OCR scanning, your organization's Global admin needs to verify that an Azure pay-as-you-go subscription is in place. ... Because it's an optional feature, your Global admin must set up pay-as-you-go billing to enable OCR.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity; Scope: Who runs it",
+      "type": "role",
+      "claim": "The Compliance admin configures tenant OCR settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "The Compliance admin for your organization configures the OCR settings for your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[4].note; Scope: Who runs it; Governance controls",
+      "type": "role",
+      "claim": "Document-processing billing can be set up by a SharePoint Administrator or Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
+      "quote": "You must be a SharePoint Administrator or Global Administrator to be able to access the Microsoft 365 admin center and set up the service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[4].note; Scope: Who runs it; Governance controls",
+      "type": "role",
+      "claim": "Billing setup also requires owner or contributor rights on the Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
+      "quote": "You must have owner or contributor rights to the Azure subscription that you want to use for pay-as-you-go billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Why it matters; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Each image scanned by OCR counts as one transaction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "Each image scanned counts as one transaction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Change & support; Cost and licensing",
+      "type": "cost",
+      "claim": "OCR charges each PDF page separately.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "It also means that each page in a PDF file is charged separately.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: Meter for OCR itself",
+      "type": "behaviour",
+      "claim": "Endpoint OCR caching lasts 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "For Endpoint, the cache is maintained for 30 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: Meter for OCR itself",
+      "type": "behaviour",
+      "claim": "The Endpoint OCR cache is local to each device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "Caching is local to each endpoint device",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: Meter for OCR itself",
+      "type": "cost",
+      "claim": "The document-processing pricing page lists OCR at $0.001 per transaction in USD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "What's billed? (USD) ... Optical character recognition ... $0.001/transaction",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Meter for OCR itself",
+      "type": "cost",
+      "claim": "OCR pay-as-you-go charges can be monitored in Microsoft Cost Management for Azure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
+      "quote": "You can monitor your pay-as-you-go usage in Microsoft Cost Management for Azure. ... The following pay-as-you-go services are currently available: ... Optical character recognition",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Mac devices send data to the cloud for scanning when OCR is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "When OCR is turned on for Windows and macOS devices, the devices start sending messages to the cloud for scanning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing: Indirect costs; Open questions: bandwidth",
+      "type": "cost",
+      "claim": "The default device bandwidth limit for OCR is 1,024 MB per device per day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "The default bandwidth limit is 1,024 MB of data per device per day. OCR stops scanning images once this daily limit is reached. If you want to continue scanning images, you can increase the bandwidth limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Learn documents estimation gaps that can make actual OCR bills higher than estimates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "your actual OCR bill for SharePoint and OneDrive may be higher than estimated, since OCR will run in SharePoint and OneDrive on all supported file types",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "cost",
+      "claim": "The Endpoint estimate assumes four images per PDF.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "For Endpoint, each pdf file is estimated to have an image count of 4. This is the current average with OCR customers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Data exposure; Open questions: data collection",
+      "type": "absence",
+      "claim": "Microsoft has not described what the estimator collects from Mac devices to count images.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview OCR cost estimator macOS prerequisite client version data collected image counting telemetry'; opened ocr-cost-estimator, ocr-learn-about and device-onboarding-macos-overview. OCR cloud scanning is described, but Mac estimator collection is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Security & identity; Scope: Who runs it; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Learn does not name a role specifically required to run, start or stop the estimator.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview OCR cost estimator licensing license requirements permissions role start estimation' and '\"OCR cost estimator\" permissions role license'; opened estimator and OCR pages; read purview-permissions excerpts. Roles for OCR configuration and policies, not estimation, are stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The estimator introduces no change to identities or permissions.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"OCR cost estimator\" \"identity\" \"permissions\"' and 'Purview OCR cost estimator identities permissions protective action turn OCR on disable OCR run estimator'; opened ocr-cost-estimator and ocr-learn-about. Neither states that identities or permissions are unchanged.",
+      "severity": "major",
+      "fix": "Remove 'No change to identities or permissions.' Retain the narrower statement that Learn does not name a role specifically for running the estimator."
+    },
+    {
+      "n": 60,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The estimator takes no protective action.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Purview OCR cost estimator identities permissions protective action turn OCR on disable OCR run estimator'; opened https://learn.microsoft.com/purview/ocr-cost-estimator and ocr-learn-about. No text explicitly states the absence of every protective action.",
+      "severity": "major",
+      "fix": "Replace 'No change: the estimator takes no protective action and does not switch OCR on' with 'The roadmap says the estimator will not scan images for sensitive content. Learn offers turning on OCR as a separate step.'"
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Autonomy & actions; What's changing",
+      "type": "behaviour",
+      "claim": "Running an estimate is separate from enabling OCR, which is offered through Turn on OCR.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "To enable OCR scans from the Estimation page, select Turn on OCR in the flyout pane and then follow the steps to configure your OCR settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls: portal-only estimator",
+      "type": "absence",
+      "claim": "The documented estimator controls are portal-only, with no PowerShell or API surface documented in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Security Compliance PowerShell OCR cost estimator start estimation edit scope stop estimation API Graph'; read https://learn.microsoft.com/purview/ocr-cost-estimator in full and Graph security search excerpts. Only portal estimator controls were documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls: turning OCR on ends the chance to estimate",
+      "type": "behaviour",
+      "claim": "Turning OCR on ends the chance to estimate.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"OCR cost estimator\" \"turn\" \"re-enabled\"'; opened https://learn.microsoft.com/purview/ocr-cost-estimator. It states no concurrent OCR and estimation and one estimator window, not that enabling OCR permanently prevents a first estimate after OCR is disabled.",
+      "severity": "blocker",
+      "fix": "Replace 'The estimator and OCR cannot run at the same time, so turning OCR on ends the chance to estimate' with 'The estimator and OCR cannot run at the same time.' Source: https://learn.microsoft.com/purview/ocr-cost-estimator."
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The macOS onboarding overview refers readers to Microsoft 365 licensing guidance for information protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/device-onboarding-macos-overview",
+      "quote": "Licensing guidance ... See, Microsoft 365 licensing guidance for information protection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance guidance: After rollout; controls table",
+      "type": "consistency",
+      "claim": "The checklist tells administrators to download reports, but the controls table contains no report-download row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Download all estimation reports before 90 days have passed since the estimator was first turned on. ... Controls cover starting, scope, stopping, OCR settings and billing, but not downloading reports.",
+      "severity": "minor",
+      "fix": "The 'Download all estimation reports' checklist step has no corresponding controls row. Do not add a row as part of this correction; remove that checklist bullet, retaining the existing report-download advice in Risk assessment."
+    },
+    {
+      "n": 66,
+      "where": "What's changing; controls[0].note; Open questions",
+      "type": "behaviour",
+      "claim": "Learn labels the estimator a preview, unlike the roadmap's General Availability release phase.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "You can use the OCR cost estimator tool (preview) to estimate your optical character recognition (OCR) scanning costs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "The estimator projects OCR processing costs before OCR is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "The tool scans your selected locations ... and projects how much OCR processing will cost before you enable it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record's modified timestamp is 2025-12-02T00:16:00.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-12-02T00:16:00\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The change's known cost is low, consisting of administration of a free estimate rather than the separate OCR scanning meter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "Under Estimate the cost of an OCR scan for free, select Try for free. ... In the flyout pane, select the locations where the files you want to scan are found and then choose Run estimation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[0].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Estimator locations are selected in a flyout before Run estimation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+      "quote": "In the flyout pane, select the locations where the files you want to scan are found and then choose Run estimation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "OCR configuration includes selecting scanning locations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "Select the locations where you want to scan images.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "OCR configuration includes selecting groups to include or exclude.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "Select the groups that you want included or excluded from OCR scans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Cost and licensing: Meter for OCR itself",
+      "type": "role",
+      "claim": "The Purview OCR page says the Global admin must set up billing to enable OCR.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ocr-learn-about",
+      "quote": "Because it's an optional feature, your Global admin must set up pay-as-you-go billing to enable OCR.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Cost and licensing: Not yet published; licensing.notes",
+      "type": "absence",
+      "claim": "A license requirement specific to the estimator is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"OCR cost estimator\" permissions role license'; opened estimator, OCR and macOS onboarding pages; read Microsoft Purview service-description and billing-model excerpts. General product licensing is stated, but no estimator-specific requirement.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T06:52:36.667Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 5,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 5,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=489454",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/ocr-learn-about",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/device-onboarding-macos-overview",
+        "ok": false,
+        "status": 429
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Starting the one-time OCR cost estimate and choosing its locations",
+        "docs": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+        "reachable": false,
+        "segments": [
+          "Settings",
+          "Optical character recognition",
+          "Estimate the cost of an OCR scan for free",
+          "Try for free"
+        ],
+        "missing": [
+          "Settings",
+          "Optical character recognition",
+          "Estimate the cost of an OCR scan for free",
+          "Try for free"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which locations a running estimate covers",
+        "docs": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+        "reachable": false,
+        "segments": [
+          "Settings",
+          "Optical character recognition",
+          "Predict OCR cost estimate for free",
+          "View estimation",
+          "Enable OCR",
+          "Edit scope"
+        ],
+        "missing": [
+          "Settings",
+          "Optical character recognition",
+          "Predict OCR cost estimate for free",
+          "View estimation",
+          "Enable OCR",
+          "Edit scope"
+        ]
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether an in-progress estimate keeps running",
+        "docs": "https://learn.microsoft.com/purview/ocr-cost-estimator",
+        "reachable": false,
+        "segments": [
+          "Settings",
+          "Optical character recognition",
+          "Predict OCR cost estimate for free",
+          "View estimation",
+          "Enable OCR",
+          "Stop estimation"
+        ],
+        "missing": [
+          "Settings",
+          "Optical character recognition",
+          "Predict OCR cost estimate for free",
+          "View estimation",
+          "Enable OCR",
+          "Stop estimation"
+        ]
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether billed OCR scanning runs, and on which locations and groups",
+        "docs": "https://learn.microsoft.com/purview/ocr-learn-about",
+        "reachable": false,
+        "segments": [
+          "Settings",
+          "Optical character recognition"
+        ],
+        "missing": [
+          "Settings",
+          "Optical character recognition"
+        ]
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Which Azure subscription pays for OCR and other document processing services",
+        "docs": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
+        "reachable": false,
+        "segments": [
+          "Settings",
+          "Org settings",
+          "Services",
+          "Pay-as-you-go services",
+          "Billing",
+          "Document processing services"
+        ],
+        "missing": [
+          "Settings",
+          "Org settings",
+          "Services",
+          "Pay-as-you-go services",
+          "Billing",
+          "Document processing services"
+        ]
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

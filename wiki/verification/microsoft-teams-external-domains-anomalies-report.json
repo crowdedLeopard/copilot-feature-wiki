@@ -4,10 +4,10 @@
   "title": "Microsoft Teams: external domain anomalies report and alerts in the Teams admin center",
   "status": "held",
   "date": "2026-11-30",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
@@ -16,25 +16,25 @@
     "reason": "failed",
     "since": "2026-11-30",
     "reasons": [
-      "4 blocking findings (claims 36, 46, 53, 60)"
+      "1 blocking finding (claim 54)"
     ]
   },
   "counts": {
-    "claims": 63,
-    "confirmed": 57,
-    "unconfirmed": 2,
-    "contradicted": 4,
-    "blocker": 4,
+    "claims": 73,
+    "confirmed": 70,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 1,
     "major": 1,
-    "minor": 6
+    "minor": 3
   },
-  "summary": "Hold: the Defender blocking prerequisites omit a required Teams setting, and the PowerShell block-list guidance omits a condition under which that list is ignored. The report's arrival default and blanket assurances about external access also need narrowing.",
+  "summary": "Hold publication: the page labels automation for the shared Teams domain and sender block lists as undocumented, despite Microsoft documenting Teams PowerShell operations for those lists. The report description, roadmap facts and administrative paths are supported. The page also needs to acknowledge conflicting Microsoft guidance about the Defender blocking prerequisites.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing",
       "type": "behaviour",
-      "claim": "Microsoft Teams has an External Domain Anomalies report in the Teams admin center for administrators.",
+      "claim": "Microsoft Teams has an External Domain Anomalies report in the Teams admin center that identifies unusual external collaboration patterns.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
       "quote": "The External Domain Anomalies Report in the Microsoft Teams admin center helps administrators identify unusual external collaboration patterns between users in the organization and external domains.",
@@ -43,9 +43,317 @@
     },
     {
       "n": 2,
+      "where": "summary; Scope; Governance controls; rationale: impact",
+      "type": "role",
+      "claim": "Report access is administrative and requires Teams or Skype for Business administrator, or Global reader for tenant-level aggregates without per-user or team data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+      "quote": "To access the reports, you must be assigned one of the following roles:\n- Teams or Skype for Business administrator.\n- Global reader (only tenant-level aggregate and no per-user or team data).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment; Scope",
+      "type": "behaviour",
+      "claim": "The anomaly detection focuses specifically on first-time external-to-internal contact.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "This detection focuses specifically on first-time external-to-internal contact.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Ongoing or previously established relationships are not evaluated in the same way.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "Ongoing or previously established relationships are not evaluated in the same way.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing: report navigation",
+      "type": "admin-path",
+      "claim": "The report is reached in Teams admin center through Analytics & reports > Protection reports > View reports > Report: Communication anomalies > Type: External domains anomalies > Date range > Run report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "select Analytics & reports > Protection reports.\n- On the View reports tab, select Communication anomalies from the Report drop-down menu. Under the Type drop-down menu, External domains anomalies is selected by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing: leave Type unchanged",
+      "type": "default",
+      "claim": "External domains anomalies is the default Type selection when opening Communication anomalies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "Under the Type drop-down menu, External domains anomalies is selected by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The report offers predefined date ranges including the last 24 hours, 3 days, 7 days and 10 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "Under Date range, select a predefined time range (for example, Last 24 hours, Last 3 days, Last 7 days, or Last 10 days).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The report's documented columns describe domains and aggregate activity, not user names or message content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "Domain | The external domain where anomalous communication activity was detected within the selected date range.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Risk assessment; Scope",
+      "type": "behaviour",
+      "claim": "The 1:1 threads count measures newly created chats between internal users and the external domain in the selected range.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "1:1 threads | The number of newly created 1:1 chat threads between users in your organization and the external domain within the selected time range.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Risk assessment; Scope",
+      "type": "behaviour",
+      "claim": "The Group threads count measures newly created group chat or channel threads with the external domain.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "Group threads | The number of newly created group chat or channel threads between users in your organization and the external domain within the selected time range. Each thread is counted once.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: daily baseline",
+      "type": "behaviour",
+      "claim": "The 1:1 baseline is an expected daily thread count calculated from the domain's communication history.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "1:1 threads baseline | The expected daily number of 1:1 threads calculated based on the domain's historical communication patterns.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: daily baseline",
+      "type": "behaviour",
+      "claim": "The group baseline is an expected daily thread count calculated from the domain's communication history.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "Group threads baseline | The expected daily number of group threads calculated based on the domain's historical communication patterns.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: anomaly threshold",
+      "type": "behaviour",
+      "claim": "An observed daily 1:1 thread count above its baseline threshold is flagged as an anomaly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "When the observed daily 1:1 threads value exceeds the corresponding daily baseline threshold, the system flags that day as an anomaly and displays the observed value in the report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: anomaly threshold",
+      "type": "behaviour",
+      "claim": "An observed daily group thread count above its baseline threshold is flagged as an anomaly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "When the observed daily Group threads value exceeds the corresponding daily baseline threshold, the system flags that day as an anomaly and displays the observed value in the report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Anomalies are counted daily by activity type, so simultaneous 1:1 and group anomalies count as two events rather than one incident.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "Anomalies are evaluated daily and by activity type (e.g., 1:1 and Group). If both 1:1 and Group exceed their respective baselines on the same day, they are counted as two separate anomaly events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: chart selection",
+      "type": "behaviour",
+      "claim": "Selecting a domain updates the chart to that domain's activity and anomalies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "Selecting a specific domain in the table changes the chart view to reflect that domain's activity within the selected date range.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: exports",
+      "type": "behaviour",
+      "claim": "The report offers two separate exports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "The report provides two separate export options:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: table export",
+      "type": "behaviour",
+      "claim": "Table export downloads the table as currently displayed for the selected date range.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "Table export downloads the data currently displayed in the table for the selected date range.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: chart export",
+      "type": "behaviour",
+      "claim": "Chart export downloads chart data for all table rows, not just the selected domain.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "Chart export downloads data for all charts corresponding to all rows in the table within the selected date range. It is not limited to the chart currently visible based on the selected table row.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Report exports download data outside the admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "Table export downloads the data currently displayed in the table for the selected date range.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Enabling the anomaly alert rule causes notifications when detected activity exceeds its baseline threshold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "Once enabled, the system generates a notification when the observed activity exceeds the defined baseline threshold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Scope; controls[0].note",
+      "type": "behaviour",
+      "claim": "Anomaly alerts are posted to the Teams channel selected by the administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "Once the alert rule is enabled, notifications are delivered to the selected channel in the Microsoft Teams client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The channel notification includes the affected domain and a summary of detected activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "The notification includes the affected domain, a summary of the detected anomaly activity, and a View full report link.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Data exposure; rationale: impact",
+      "type": "behaviour",
+      "claim": "Channel members can see the alert posted in their channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/standard-channels",
+      "quote": "Standard | All members and invited guests of a team\nPrivate | Only team members and guests specifically added to the channel\nShared | Channel members, B2B direct connect users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "summary; What's changing; Why it matters; controls[0].note; rationale: risk",
+      "type": "default",
+      "claim": "Anomaly alerts are off by default and require explicit rule enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "Alerts are not enabled by default. You will not receive notifications until you explicitly enable the rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Notifications & alerts > Rules > External domains anomalies > Enabled enables the channel alert rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "select Notifications & alerts > Rules.\n- On the Rules page, select External domains anomalies.\n- Choose the notification channel where you would like to receive alerts.\n- Set the rule status to Enabled, and then select Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].note; Scope: Who configures alerts",
+      "type": "role",
+      "claim": "A Teams service admin is required to configure alerting rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/alerts/teams-admin-alerts",
+      "quote": "You must be a Teams service admin to configure alerting rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].api; Governance controls: report automation; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no PowerShell or Graph operation that configures the external domain anomaly alert rule.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: external domain anomalies PowerShell Microsoft Graph report alert rule; Microsoft Graph Teams communication anomalies protection reports API. Opened anomalies report, monitoring page, Teams PowerShell module reference and Graph reportRoot beta; no matching operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "absence",
+      "claim": "The report's arrival default is not stated, so defaultState is unknown rather than the alert rule's off-by-default state.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: external domain anomalies default; Teams external domain anomalies disable report. Read roadmap description, report page and Teams admin release notes; only the alert default and report Type selection default are stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -53,7 +361,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 31,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -64,7 +372,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 32,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -75,10 +383,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 33,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), without listing government clouds.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -86,7 +394,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 34,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is May CY2026.",
@@ -97,10 +405,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 35,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap has no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -108,7 +416,403 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 36,
+      "where": "What's changing: release notes",
+      "type": "date",
+      "claim": "Teams admin release notes list the External Domains Anomalies Report under June 03, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "## June 03, 2026\n...\nExternal Domains Anomalies Report: This feature helps admins proactively identify unusual or risky interactions with external organizations in Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft links sudden increases in new external contact to higher-risk scenarios.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
+      "quote": "The signal is designed based on observations that higher-risk scenarios often correlate with sudden increases in new external contact from a domain.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters: external access otherwise hides",
+      "type": "behaviour",
+      "claim": "External access otherwise hides the pattern of an outside organization suddenly opening many new chats.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams external domain anomalies report new contact detection previous external access visibility. Read anomalies report, external access guidance and external domain activity report; none states that external access otherwise hides this pattern.",
+      "severity": "major",
+      "fix": "Remove 'for a pattern that external access otherwise hides' and write: 'This gives Teams administrators an early signal when an outside organisation suddenly opens many new chats with your people, which Microsoft ties to higher-risk scenarios.'"
+    },
+    {
+      "n": 39,
+      "where": "Why it matters; Risk assessment; controls[2].note",
+      "type": "applicability",
+      "claim": "Microsoft advises checking this report before creating a Teams Tenant Allow/Block List block entry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "Before adding a block entry, check the Microsoft Teams external domain anomalies report to identify suspicious external domains that might need to be blocked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "Administrators can manually block a flagged domain using existing blocking controls separately from anomaly detection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "On the Teams senders tab, select Block.\n4. In the Block sender domains & addresses on Teams flyout that opens, enter up to 20 domains separated by commas or line breaks, and then select Add.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "A user's external access requires permission from both the organization setting and a user policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "For a user to use external access, both the organization setting and a user policy must allow it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Users can accept or block incoming chats from people outside the organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Users in your organization can accept or block incoming chats from people outside the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Users > External access > Teams and Skype for Business users in external organizations > Block only specific external domains > Block external domains reaches domain blocking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "go to Users > External access.\n2. Next to Teams and Skype for Business users in external organizations, choose Block only specific external domains.\n3. Select Block external domains.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell Set-CsTenantFederationConfiguration -BlockedDomains <List> configures the tenant's domain block list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+      "quote": "Set-CsTenantFederationConfiguration -BlockedDomains $list\n...\n### -BlockedDomains\n...\n| Type: | List |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note; Governance controls table",
+      "type": "applicability",
+      "claim": "The PowerShell blocked-domain list is ignored unless AllowedDomains is set to AllowAllKnownDomains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+      "quote": "If the AllowedDomains property has not been set to AllowAllKnownDomains, then the blocked list is ignored, and users can only communicate with domains that have been expressly added to the allowed domains list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance guidance: After rollout",
+      "type": "default",
+      "claim": "Teams external access domain blocking does not block subdomains by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "By default, when you block domains, subdomains aren't blocked. For example, if you block contoso.com, marketing.contoso.com isn't blocked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].note; Governance guidance: After rollout",
+      "type": "command",
+      "claim": "Set-CsTenantFederationConfiguration -BlockAllSubdomains $True extends domain blocks to their subdomains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+      "quote": "Set-CsTenantFederationConfiguration -BlockAllSubdomains $True\n...\nWhen the BlockAllSubdomains is enabled, all users from all subdomains of all domains in BlockedDomains list will also be blocked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft Defender portal > Email & collaboration > Policies & rules > Threat policies > Rules > Tenant Allow/Block Lists > Teams senders > Block reaches Teams domain and address blocking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "go to Email & collaboration > Policies & rules > Threat policies > Rules section > Tenant Allow/Block Lists.\n2. On the Tenant Allow/Block Lists page, select the Teams senders tab.\n3. On the Teams senders tab, select Block.",
+      "severity": "minor",
+      "fix": "Keep this Defender path. Add to the row note: 'The Teams external-access article describes security-team delegation as Public Preview and names a Teams domains tab; the Defender article gives Teams senders.' Cite https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat for the differing guidance."
+    },
+    {
+      "n": 49,
+      "where": "controls[2].note; Governance controls table",
+      "type": "role",
+      "claim": "Teams Administrator, Security Administrator or Security Operator can add, modify and delete Teams block entries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "Add, modify, and delete entries: Membership in the Global Administrator, Teams Administrator, Security Administrator, or Security Operator roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls: Tenant Allow/Block List prerequisites",
+      "type": "applicability",
+      "claim": "Tenant Allow/Block List Teams blocking requires the external organization setting to allow all domains or block only specific domains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "Teams and Skype for Business users in external organizations must be Allow all external domains or Block only specific external domains.",
+      "severity": "minor",
+      "fix": "Retain these prerequisites and add: 'Microsoft's guidance differs on licensing: the Defender article describes this for all organizations with Teams and cloud mailboxes, while the Teams external-access article lists a Defender for Office Plan 1 or Plan 2 prerequisite.' Cite https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat alongside the existing Defender source."
+    },
+    {
+      "n": 51,
+      "where": "controls[2].note; Governance guidance: At rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Allow my security team to manage blocked domains must be On for Tenant Allow/Block List Teams blocking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "Allow my security team to manage blocked domains must be On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].note; Governance guidance: At rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Block specific users from communicating with people in my organization must be On for Tenant Allow/Block List Teams blocking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "Block specific users from communicating with people in my organization On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls: entries also appear in Teams",
+      "type": "behaviour",
+      "claim": "Teams Tenant Allow/Block List domain and sender entries also appear in Teams admin center External access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "These entries also appear on the Organization settings tab of the External access page in the Microsoft Teams admin center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation is documented for the Teams domain and sender blocking control exposed through the Tenant Allow/Block List.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration",
+      "quote": "Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers @(\"user1@malicious.com\", \"user2@malicious.com\")\n\nIn this example, the admin has added two malicious users into the blocked list.",
+      "severity": "blocker",
+      "fix": "Replace controls[2].api null with kind 'powershell', call 'Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers <List>', and docs 'https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration'. Add to its note: 'This call sets the sender-address portion of the shared Teams block lists; domain blocking uses row 2. BlockExternalAccessUserAccess must be true for BlockedUsers to take effect.' Cite this reference. The Defender article says these entries appear in Teams External access, and the Teams external-access article documents this cmdlet for that blocked-user list and says the two portals share their blocked-domain list."
+    },
+    {
+      "n": 55,
+      "where": "Governance controls: block entry expiration",
+      "type": "behaviour",
+      "claim": "Teams domain block entries never expire.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "Block entries for domains and senders in Teams never expire.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls: block entry limit",
+      "type": "behaviour",
+      "claim": "Teams domain block entries are limited to 4,000.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "The maximum number of domain block entries for Microsoft Teams is 4,000.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls: activation timing",
+      "type": "date",
+      "claim": "A Teams block entry should become active within 24 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "A blocked domain or sender entry in Teams should be active within 24 hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls: effect of block",
+      "type": "behaviour",
+      "claim": "The Defender article says a domain block stops all new Teams communication from that organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
+      "quote": "After you add the block entry for the domain or sender address in Teams, all new Teams communication from that organization is blocked. Block communication includes new Teams meetings, chats, channels, and calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included under the product-level Teams licence requirement, which applies to Teams users except anonymous meeting join.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a licence requirement specific to the External Domain Anomalies report.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: external domain anomalies license; external domain anomalies report license pricing meter default. Read report page, Manage Teams licenses, Teams Premium overview and reporting reference; found the general Teams requirement but no report-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The anomalies report's Learn page names no licence and carries no Teams Premium notice.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: external domain anomalies license. Read the complete External Domain Anomalies report page, including its overview, report steps and alert configuration; it contains no licensing requirement or Teams Premium notice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Teams Premium admin overview does not list the External Domain Anomalies report as a Premium feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: external domain anomalies license. Searched the fetched Teams Premium overview text for 'anomal' and 'external domain'; it lists External domain activity report but no External Domain Anomalies report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "The Teams Premium overview lists the separate External domain activity report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/enhanced-teams-experience",
+      "quote": "External domain activity report - Understand how your organization communicates with trusted external organizations over chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing: separate activity report",
+      "type": "licensing",
+      "claim": "The separate external domain activity report's per-user detail is documented as Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-activity-report",
+      "quote": "Premium: Username | The User Principal Name (UPN) of the user in your organization who communicates with the external domain.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented for this report; the sources show no new direct report cost beyond the stated product licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: external domain anomalies billing pricing meter; external domain anomalies report license pricing meter default. Read report page, Manage Teams licenses and Premium overview; found no report meter or separate direct report charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls: report on/off switch",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no report-specific on/off switch.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams external domain anomalies disable report; external domain anomalies default. Read report page, reporting reference, monitoring page and roadmap description; found report navigation and an alert rule, but no report on/off switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls: report automation; Open questions",
+      "type": "absence",
+      "claim": "No PowerShell operation for the anomalies report is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: external domain anomalies PowerShell Microsoft Graph report alert rule. Opened report page and searched the Teams PowerShell module reference for anomaly, alert and notification operations; found none for this report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls: report automation; Open questions",
+      "type": "absence",
+      "claim": "No Microsoft Graph operation for the anomalies report is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: external domain anomalies PowerShell Microsoft Graph report alert rule; Microsoft Graph Teams analytics communication anomalies protection reports API. Read reports API overview excerpt and searched reportRoot beta reference; found no anomalies report operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Open questions: baseline lookback",
+      "type": "absence",
+      "claim": "The report page does not specify how far back its historical baseline looks.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: external domain anomalies baseline historical days new tenant. Read the complete report page; it states historical communication patterns and expected daily counts, but gives no baseline lookback duration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Open questions: baseline warmup",
+      "type": "absence",
+      "claim": "The report page does not state a warmup period for new tenants or domains.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: external domain anomalies baseline historical days new tenant. Read the report overview and interpretation sections; neither specifies how long a new tenant or domain needs before its baseline is meaningful.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance guidance: Before rollout and At rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The governance checklist asks readers to assign reporting roles and check two prerequisite toggles that have no corresponding control rows.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Assign the Teams administrator or Global reader role; Check ... Allow my security team to manage blocked domains ... Block specific users ... On. Table rows cover anomaly alerts, domain blocking and Defender block entries, not these role assignments or prerequisite toggles.",
+      "severity": "minor",
+      "fix": "Remove the Before rollout bullet that directs role assignment and the At rollout bullet that directs checking the two prerequisite toggles. Retain the verified role requirements in Scope and the prerequisites in Governance controls and controls[2].note; no additional control rows are requested."
+    },
+    {
+      "n": 72,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap record was modified at 2026-06-15T23:00:45.",
@@ -119,615 +823,21 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing: report navigation",
-      "type": "admin-path",
-      "claim": "The report is under Analytics & reports > Protection reports in the Teams admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "In the left navigation of the Microsoft Teams admin center, select Analytics & reports > Protection reports. On the View reports tab, select Communication anomalies from the Report drop-down menu.",
-      "severity": "minor",
-      "fix": "Include the omitted tab in the navigation sentence: 'Under Analytics & reports > Protection reports, open the View reports tab, select Communication anomalies from Report, leave Type as External domains anomalies, choose Date range, and select Run report.'"
-    },
-    {
-      "n": 10,
-      "where": "What's changing: report name and type",
-      "type": "behaviour",
-      "claim": "The report menu option is Communication anomalies, with External domains anomalies selected as its type.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "On the View reports tab, select Communication anomalies from the Report drop-down menu. Under the Type drop-down menu, External domains anomalies is selected by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing: date ranges; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Predefined report ranges include the last 24 hours, 3 days, 7 days and 10 days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "Under Date range, select a predefined time range (for example, Last 24 hours, Last 3 days, Last 7 days, or Last 10 days).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "summary; What's changing; Scope; Risk assessment",
-      "type": "behaviour",
-      "claim": "Detection focuses specifically on first-time external-to-internal contact.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "This detection focuses specifically on first-time external-to-internal contact.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Ongoing or previously established relationships are not evaluated in the same way.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "Ongoing or previously established relationships are not evaluated in the same way.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "Why it matters: higher-risk scenarios",
-      "type": "behaviour",
-      "claim": "Microsoft associates higher-risk scenarios with sudden increases in new external contact from a domain.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "The signal is designed based on observations that higher-risk scenarios often correlate with sudden increases in new external contact from a domain.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Risk assessment: Data exposure; Scope",
-      "type": "behaviour",
-      "claim": "The report shows counts of newly created 1:1 chat threads between internal users and the external domain.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "The number of newly created 1:1 chat threads between users in your organization and the external domain within the selected time range.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Risk assessment: Data exposure; Scope",
-      "type": "behaviour",
-      "claim": "The report shows newly created group chat or channel threads between internal users and the external domain.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "The number of newly created group chat or channel threads between users in your organization and the external domain within the selected time range. Each thread is counted once.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing: daily baseline",
-      "type": "behaviour",
-      "claim": "The 1:1 baseline is an expected daily count calculated from that domain's historical communication patterns.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "The expected daily number of 1:1 threads calculated based on the domain’s historical communication patterns.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing: daily baseline",
-      "type": "behaviour",
-      "claim": "The group baseline is an expected daily count calculated from that domain's historical communication patterns.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "The expected daily number of group threads calculated based on the domain’s historical communication patterns.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing: anomaly events",
-      "type": "behaviour",
-      "claim": "Anomalies are evaluated daily by activity type and generated when the observed daily value exceeds its baseline threshold.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "Anomalies are evaluated daily and by activity type (e.g., 1:1 and Group). An anomaly event is generated when the observed daily value exceeds the corresponding baseline threshold.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Both activity types exceeding their baselines on one day count as two anomaly events rather than one incident.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "If both 1:1 and Group exceed their respective baselines on the same day, they are counted as two separate anomaly events.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing: selecting a domain",
-      "type": "behaviour",
-      "claim": "Selecting a domain changes the chart to display that domain's activity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "Selecting a specific domain in the table changes the chart view to reflect that domain’s activity within the selected date range.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing: table export",
-      "type": "behaviour",
-      "claim": "The table export downloads the currently displayed table data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "Table export downloads the data currently displayed in the table for the selected date range.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing: chart export",
-      "type": "behaviour",
-      "claim": "The chart export downloads chart data for every row, not just the currently selected domain.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "Chart export downloads data for all charts corresponding to all rows in the table within the selected date range. It is not limited to the chart currently visible based on the selected table row.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "The columns Microsoft lists are domain-level counts, baselines and anomalies, without user names or message content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "Domain; Total anomalies; 1:1 threads; Group threads; 1:1 threads baseline; Group threads baseline; 1:1 threads anomaly; Group threads anomaly.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Report exports download data outside the admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "The report provides two separate export options: Table export downloads the data currently displayed in the table for the selected date range.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "summary; What's changing; Scope; rationale: impact",
-      "type": "behaviour",
-      "claim": "An enabled anomaly rule posts notifications to the administrator's selected Teams channel when anomalies are detected.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "Once the alert rule is enabled, notifications are delivered to the selected channel in the Microsoft Teams client. When an anomaly event is detected, a notification message is posted to the configured channel.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Channel notifications include the affected domain and a summary of anomaly activity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "The notification includes the affected domain, a summary of the detected anomaly activity, and a View full report link.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Data exposure; rationale: impact",
-      "type": "applicability",
-      "claim": "Members of the receiving Teams channel can see the posted domain notifications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/standard-channels",
-      "quote": "Standard | All members and invited guests of a team; Private | Only team members and guests specifically added to the channel; Shared | Channel members, B2B direct connect users.",
-      "severity": "minor",
-      "fix": "Cite https://learn.microsoft.com/microsoftteams/standard-channels for channel visibility; it documents the audiences for standard, private and shared channels."
-    },
-    {
-      "n": 29,
-      "where": "summary; controls[0].note; What's changing; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "Anomaly alerts are off by default and require explicit enabling before notifications arrive.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "Alerts are not enabled by default. You will not receive notifications until you explicitly enable the rule.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The alert rule is reached through Notifications & alerts > Rules > External domains anomalies in the Teams admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "In the left navigation of the Microsoft Teams admin center, select Notifications & alerts > Rules. On the Rules page, select External domains anomalies. Set the rule status to Enabled, and then select Save.",
-      "severity": "minor",
-      "fix": "The path stops on the correct rule page. Extend controls[0].ui.path and its rendered table path to 'Notifications & alerts > Rules > External domains anomalies > Enabled'; retain the note about choosing the notification channel."
-    },
-    {
-      "n": 31,
-      "where": "controls[0].note; Governance controls table; Governance guidance",
-      "type": "behaviour",
-      "claim": "Configuring the rule involves choosing its notification channel and setting the status to Enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-anomalies-report",
-      "quote": "Choose the notification channel where you would like to receive alerts. Set the rule status to Enabled, and then select Save.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[0].note; Scope: Who configures alerts; summary",
-      "type": "role",
-      "claim": "Configuring Teams admin center alerting rules requires a Teams service admin.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/alerts/teams-admin-alerts",
-      "quote": "You must be a Teams service admin to configure alerting rules.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
+      "n": 73,
       "where": "Scope: Clouds; Open questions",
       "type": "availability",
-      "claim": "Teams admin center alert functionality is documented as available only in commercial and GCC clouds.",
+      "claim": "Microsoft documents Teams admin center alert functionality only for commercial and GCC cloud environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/alerts/teams-admin-alerts",
       "quote": "The alert functionality in the Teams admin center is only available in commercial and GCC cloud environments.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Scope: Who sees it; Governance controls; Governance guidance; licensing notes; rationale: impact",
-      "type": "role",
-      "claim": "Teams admin center report access requires Teams or Skype for Business administrator, or Global reader.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
-      "quote": "To access the reports, you must be assigned one of the following roles: Teams or Skype for Business administrator. Global reader (only tenant-level aggregate and no per-user or team data).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Scope: Who sees it; Governance controls",
-      "type": "role",
-      "claim": "Global reader report access is limited to tenant-level aggregates without per-user or team data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
-      "quote": "Global reader (only tenant-level aggregate and no per-user or team data).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "front matter: defaultState; What's changing; Why it matters",
-      "type": "default",
-      "claim": "The report's arrival default is on, independently of its off-by-default alert rule.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'external domain anomalies baseline days default available' and 'external domain anomalies licensing license pricing enable disable baseline retention'; opened the report, reporting reference, monitoring and release notes. Only the alert default is stated.",
-      "severity": "blocker",
-      "fix": "Set defaultState to 'unknown'. Replace the arrival assurance 'If nobody acts, the report is there for administrators to open and the alert rule stays off. Nothing changes for users.' with 'Microsoft documents how administrators open and run the report, but does not state its arrival default. The alert rule is off by default.'"
-    },
-    {
-      "n": 37,
-      "where": "What's changing; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no separate on/off switch for the report itself.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'External domain anomalies report enable disable report Graph API PowerShell alert rule' and 'external domain anomalies licensing license pricing enable disable baseline retention'; opened report, reporting reference and monitoring. Found rule enabling steps, not a report switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[0].api; Governance controls table; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No PowerShell or Microsoft Graph operation for configuring the external domain anomalies alert rule is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'External domains anomalies Graph PowerShell' and 'External domain anomalies report enable disable report Graph API PowerShell alert rule'; opened report, monitoring, Graph Teams API overview and MicrosoftTeams cmdlet index; no matching operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Governance controls: report automation; Open questions",
-      "type": "absence",
-      "claim": "No PowerShell or Microsoft Graph operation for the anomalies report is documented at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'External domains anomalies Graph PowerShell' and 'External domain anomalies report enable disable report Graph API PowerShell alert rule'; opened report, Graph Teams API overview and MicrosoftTeams cmdlet index; searched index for anomaly, alert and report.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost; Open questions",
-      "type": "licensing",
-      "claim": "Licensing is unknown because no licence specific to the anomalies report has been published.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": "minor",
-      "fix": "Set licensing.model to 'included' under the standard's product-level licensing rule. Replace 'Licence. Not yet published.' with 'Licence. Teams users need a Teams license. Microsoft has not published a licence requirement specific to this report.' Cite https://learn.microsoft.com/microsoftteams/user-access and use the same narrower gap in licensing.notes, Open questions and the cost rationale."
-    },
-    {
-      "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The report's own Learn page names no licence and carries no Teams Premium notice.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams external domain anomalies report license licensing Teams Premium meter pricing'; read the report page in full, including viewing, interpretation, exports and alert setup. It contains no licensing requirement or Premium notice.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "The Teams Premium admin overview does not list the anomalies report.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams external domain anomalies report license licensing Teams Premium meter pricing'; opened Premium overview and Premium licensing; searched their text for anomaly and external domain. They name external domain activity and collaboration analytics, not this report.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing: separate external domain activity report",
-      "type": "licensing",
-      "claim": "The separate external domain activity report is listed in the Premium overview and its per-user detail requires Teams Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/external-domain-activity-report",
-      "quote": "This report includes both a base and Teams Premium version. Premium: Username | The User Principal Name (UPN) of the user in your organization who communicates with the external domain.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "No meter is documented for the anomalies report.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams external domain anomalies report license licensing Teams Premium meter pricing' and 'external domain anomalies licensing license pricing enable disable baseline retention'; opened report, Premium overview, Premium licensing and Manage Teams licenses; no report meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Teams domain-block path is Users > External access > Teams and Skype for Business users in external organizations > Block only specific external domains > Block external domains.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
-      "quote": "In the Teams admin center, go to Users > External access. Next to Teams and Skype for Business users in external organizations, choose Block only specific external domains. Select Block external domains.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[1].api; controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTenantFederationConfiguration -BlockedDomains <List> sets the tenant's blocked domains without any stated condition on the allowed-domain configuration.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
-      "quote": "If the AllowedDomains property has not been set to AllowAllKnownDomains, then the blocked list is ignored, and users can only communicate with domains that have been expressly added to the allowed domains list.",
-      "severity": "blocker",
-      "fix": "Keep the documented call, parameter and List placeholder. Add to controls[1].note and the rendered note: 'The PowerShell blocked list takes effect only when AllowedDomains is set to AllowAllKnownDomains; otherwise it is ignored.'"
-    },
-    {
-      "n": 47,
-      "where": "controls[1].note; Governance controls table; Governance guidance: After rollout",
-      "type": "default",
-      "claim": "Blocking an external domain does not block its subdomains by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
-      "quote": "By default, when you block domains, subdomains aren't blocked. For example, if you block contoso.com, marketing.contoso.com isn't blocked.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTenantFederationConfiguration -BlockAllSubdomains $True extends domain blocking to subdomains.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
-      "quote": "If you want to block all subdomains, you can use the Set-CsTenantFederationConfiguration PowerShell cmdlet with the -BlockAllSubdomains parameter. For example: Set-CsTenantFederationConfiguration -BlockAllSubdomains $True",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[2].ui; Governance controls table; Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "Defender domain and sender blocks are reached through Email & collaboration > Policies & rules > Threat policies > Rules > Tenant Allow/Block Lists > Teams senders > Block.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
-      "quote": "go to Email & collaboration > Policies & rules > Threat policies > Rules section > Tenant Allow/Block Lists. On the Tenant Allow/Block Lists page, select the Teams senders tab. On the Teams senders tab, select Block.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[2].api; Governance controls table",
-      "type": "absence",
-      "claim": "Microsoft documents no API or automation operation specifically for Teams sender entries in the Tenant Allow/Block List.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams Tenant Allow Block List Teams senders PowerShell Graph API New-TenantAllowBlockListItems' and 'Teams senders Graph PowerShell block domain'; opened Defender Teams sender page, New-TenantAllowBlockListItems and Teams cmdlet index. ListType lists FileHash, Sender, Url, IP, not Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[2].note; Governance controls table",
-      "type": "role",
-      "claim": "Teams Administrator, Security Administrator or Security Operator can manage Teams block entries.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
-      "quote": "Add, modify, and delete entries: Membership in the Global Administrator, Teams Administrator, Security Administrator, or Security Operator roles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[2].note; Governance controls table",
-      "type": "applicability",
-      "claim": "Microsoft recommends checking the anomalies report before adding a Teams block entry.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
-      "quote": "Before adding a block entry, check the Microsoft Teams external domain anomalies report to identify suspicious external domains that might need to be blocked.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[2].note; Governance controls; Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "The stated Teams prerequisites for Tenant Allow/Block List blocking are allowing all or blocking specific external domains and enabling security-team delegation.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
-      "quote": "the following settings are required to create and manage block entries for domains and senders in Teams using the Tenant Allow/Block List: ... Block specific users from communicating with people in my organization On.",
-      "severity": "blocker",
-      "fix": "Add the missing prerequisite to the existing prerequisite sentence and controls[2].note: 'Block specific users from communicating with people in my organization must also be On.' The cited Defender page lists this alongside the external-domain mode and security-team delegation; it warns that unmet prerequisites cause errors adding domains or senders."
-    },
-    {
-      "n": 54,
-      "where": "Governance controls: shared entries",
-      "type": "behaviour",
-      "claim": "Teams Tenant Allow/Block List entries also appear on the Teams admin center External access page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
-      "quote": "These entries also appear on the Organization settings tab of the External access page in the Microsoft Teams admin center",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Governance controls: block-entry lifetime",
-      "type": "behaviour",
-      "claim": "Teams Tenant Allow/Block List domain block entries never expire.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
-      "quote": "Block entries for domains and senders in Teams never expire.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Governance controls: block-entry limit",
-      "type": "behaviour",
-      "claim": "The maximum number of Teams domain block entries is 4,000.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
-      "quote": "The maximum number of domain block entries for Microsoft Teams is 4,000.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Governance controls: block activation",
-      "type": "behaviour",
-      "claim": "A Teams domain block entry should become active within 24 hours.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
-      "quote": "A blocked domain or sender entry in Teams should be active within 24 hours.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Governance controls: effect of a block",
-      "type": "behaviour",
-      "claim": "The Defender page says a Teams block entry stops all new Teams communication from that organization.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
-      "quote": "After you add the block entry for the domain or sender address in Teams, all new Teams communication from that organization is blocked. Block communication includes new Teams meetings, chats, channels, and calls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; Governance controls; rationale: risk",
-      "type": "behaviour",
-      "claim": "The report and alerts never block or change external access and take no action on their own.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Teams external domain anomalies report automatically block domains external access settings'; opened report, monitoring, Defender Teams sender blocking and external access. They describe detection, notifications and manual blocking, but do not state this blanket negative.",
-      "severity": "major",
-      "fix": "Replace the blanket no-action assurances with 'Microsoft documents anomaly detection and channel notifications. Its Tenant Allow/Block List guidance tells administrators to review this report before manually adding a block entry.' Use that narrower documented distinction in the risk rationale rather than asserting an undocumented absence of all autonomous changes."
-    },
-    {
-      "n": 60,
-      "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "An anomalous domain keeps full external access until an administrator blocks it through one of the two listed tenant controls.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
-      "quote": "For a user to use external access, both the organization setting and a user policy must allow it. Users in your organization can accept or block incoming chats from people outside the organization.",
-      "severity": "blocker",
-      "fix": "Replace 'An anomalous domain keeps full external access until an administrator blocks it in Teams external access or in the Tenant Allow/Block List' with 'External access still depends on the organization settings and user policies, and users can accept or block incoming external chats. Administrators can investigate flagged domains and use the existing blocking controls.'"
-    },
-    {
-      "n": 61,
-      "where": "Open questions: baseline lookback and warmup",
-      "type": "absence",
-      "claim": "The report page does not state its baseline lookback or how long new tenants or domains need to establish meaningful baselines.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'external domain anomalies baseline days default available' and 'external domain anomalies licensing license pricing enable disable baseline retention'; read report overview and baseline definitions. They say historical communication patterns, without lookback or warmup duration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[2].note; Governance controls: existing Defender control",
-      "type": "applicability",
-      "claim": "The Tenant Allow/Block List is an existing control administrators can use to act on this report's findings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure",
-      "quote": "In all organizations with Microsoft Teams and cloud mailboxes, admins can create and manage block entries for domains and email addresses in Microsoft Teams using the Tenant Allow/Block List.",
-      "severity": "minor",
-      "fix": "Add this qualification to the existing Defender-control discussion: 'The Defender page describes this for organizations with Teams and cloud mailboxes; the cited Teams external-access page still labels security-team delegation Public Preview and lists a Defender for Office 365 Plan 1 or Plan 2 prerequisite and a Teams domains tab, whereas the Defender page gives Teams senders.' Cite both existing sources rather than silently choosing one."
-    },
-    {
-      "n": 63,
-      "where": "Governance guidance: Before rollout and At rollout; Governance controls table",
-      "type": "consistency",
-      "claim": "The controls table covers every control the checklist tells administrators to assign or check.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Assign the Teams administrator or Global reader role ... Check ... Allow my security team to manage blocked domains ... The table contains only anomaly alerts, Teams domain blocking and Defender Teams sender blocking.",
-      "severity": "minor",
-      "fix": "The Before rollout role-assignment step and At rollout security-team delegation check have no corresponding control rows; the table does not give their configuration routes. Do not add new rows as part of this correction."
     }
   ],
   "precheck": {
-    "at": "2026-11-30T05:20:00.408Z",
+    "at": "2026-11-30T06:52:35.580Z",
     "summary": {
-      "links": 11,
+      "links": 13,
       "unreachable": 0,
       "uiPaths": 3,
       "uiPathsWithMissingWords": 0,
@@ -782,12 +892,22 @@
         "status": 200
       },
       {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+        "ok": true,
+        "status": 200
+      },
+      {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-tenantallowblocklistitems",
         "ok": true,
         "status": 200
       },
       {
-        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+        "url": "https://learn.microsoft.com/microsoftteams/user-access",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/standard-channels",
         "ok": true,
         "status": 200
       }
@@ -802,7 +922,8 @@
         "segments": [
           "Notifications & alerts",
           "Rules",
-          "External domains anomalies"
+          "External domains anomalies",
+          "Enabled"
         ],
         "missing": []
       },
@@ -850,5 +971,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-11-30",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

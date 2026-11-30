@@ -1,0 +1,782 @@
+{
+  "slug": "microsoft-intune-assignment-filters-support-for-apple-declarative-device-management-ddm",
+  "roadmapId": 536575,
+  "title": "Microsoft Intune: assignment filters for Apple declarative device management (DDM) policies",
+  "status": "held",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-30",
+    "reasons": [
+      "1 blocking finding (claim 52)"
+    ]
+  },
+  "counts": {
+    "claims": 55,
+    "confirmed": 54,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 5
+  },
+  "summary": "Hold: the briefing incorrectly says a device must belong to an assigned group before a filter can include it. Microsoft also supports filtering the devices of users in an assigned user group, so this restriction could lead administrators to redesign valid assignments unnecessarily. The roadmap facts and the listed automation are supported, with smaller qualifications and navigation corrections needed.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans assignment filter support when targeting Apple DDM policies in Intune.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Admins can use assignment filters when targeting Apple DDM policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists iOS and Mac as platforms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"iOS\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modified timestamp is 2025-12-05T23:45:06.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-12-05T23:45:06\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "DDM is Apple's declarative management protocol.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "Apple's declarative device management (DDM) is also built into the settings catalog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Intune incorporates DDM into the settings catalog.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "Apple's declarative device management (DDM) is also built into the settings catalog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Apple settings catalog uses DDM for software updates, under Declarative Device Management > Software Update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "With the settings catalog, you can use declarative device management (DDM) to install updates (Declarative Device Management > Software Update)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "DDM settings catalog settings cover Safari on iOS/iPadOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "manage features in Safari (Declarative Device Management > Safari), and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Risk assessment: Security & identity; Governance guidance",
+      "type": "behaviour",
+      "claim": "DDM settings catalog settings cover passcodes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "configure the passcode settings (Security > Passcode)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "DDM settings catalog settings can impose restrictions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "block cloud features like backup and document sync (Restrictions)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "An assignment filter is a reusable rule based on device properties such as OS version, model or ownership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/filters/overview",
+      "quote": "Use assignment filters when you're targeting Intune policies or apps based on device properties (OS, model, manufacturer, ownership, category).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Include filtered devices in assignment limits receipt to devices matching the filter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/filters/overview",
+      "quote": "Include filtered devices in assignment: Devices that match the assignment filter conditions receive the app or policy. Devices that don't match the assignment filter conditions don't receive the app or policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "summary; What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Exclude filtered devices in assignment prevents matching devices from receiving the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/filters/overview",
+      "quote": "Exclude filtered devices in assignment: Devices that match the assignment filter conditions don't receive the app or policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "behaviour",
+      "claim": "Administrators' filter rules are evaluated at enrolment, check-in and other policy evaluation times.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/filters/overview",
+      "quote": "The assignment filter is evaluated when the device enrolls, checks in with the Intune service, or at any other time a policy evaluates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The filtering control is admin-opt-in: assignments are unfiltered until an administrator adds a filter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/filters/overview",
+      "quote": "You assign a policy to the group. In the assignment, you add the assignment filter in include or exclude mode. ... Do not apply a filter: All targeted users or devices receive the app or policy without filtering.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "summary; What's changing; Scope; front matter: changes",
+      "type": "availability",
+      "claim": "Learn lists Settings catalog (DDM) as supporting assignment filters on iOS/iPadOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/filters/ref-supported-workloads",
+      "quote": "iOS/iPadOS ... | Settings catalog (DDM) | ![](../../media/icons/16/check.svg) |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "summary; What's changing; Scope; front matter: changes",
+      "type": "availability",
+      "claim": "Learn lists Settings catalog (DDM) as supporting assignment filters on macOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/filters/ref-supported-workloads",
+      "quote": "macOS ... | Settings catalog (DDM) | ![](../../media/icons/16/check.svg) |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The settings catalog documentation mentions Edit filter in its assignment step only for Android policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "For Android Enterprise and Android (AOSP) Settings Catalog policies, select Edit filter to include or exclude specific devices based on device properties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters",
+      "type": "date",
+      "claim": "Microsoft announced general availability of operatingSystemVersion filters in August 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/",
+      "quote": "Week of August 25, 2026 (Service release 2608) ... The operatingSystemVersion property in assignment filters is now generally available for managed devices and managed apps.",
+      "severity": "minor",
+      "fix": "Retain the August 2026 announcement, but add: 'The filter properties reference still labels operatingSystemVersion as public preview: https://learn.microsoft.com/intune/fundamentals/filters/ref-device-properties.' Add that reference to sources."
+    },
+    {
+      "n": 24,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft's release notes give piloting a configuration on a newer build as an operatingSystemVersion filter example.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/whats-new/",
+      "quote": "For example, create an assignment filter that pilots a configuration on a newer build before rolling it out broadly or excludes devices that haven't yet updated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Filters use device properties that Intune already collects on Apple devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/collect-device-properties",
+      "quote": "On Android and Apple devices, device properties are collected automatically.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/intune/device-configuration/collect-device-properties to sources to support the existing-device-properties premise."
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "availability",
+      "claim": "Managed-device filters require devices enrolled in Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/filters/overview",
+      "quote": "For managed devices, the devices must be enrolled in Intune.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Each tenant can have up to 200 assignment filters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/filters/overview",
+      "quote": "You can have up to 200 assignment filters for each tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Each assignment filter is limited to 3,072 characters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/filters/overview",
+      "quote": "Each assignment filter is limited to 3,072 characters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A filter cannot be deleted until it is removed from policy assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/filters/overview",
+      "quote": "To delete an assignment filter, you must remove the assignment filter from any policy assignments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "This new Intune policy targeting option takes the product's existing licence requirement, represented as included.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
+      "quote": "An Intune license is required for any user or device that benefits directly or indirectly from the Microsoft Intune service, including access through a Microsoft API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "An Intune licence is required for any user or device benefiting directly or indirectly from Intune, including through a Microsoft API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
+      "quote": "An Intune license is required for any user or device that benefits directly or indirectly from the Microsoft Intune service, including access through a Microsoft API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The assignment filters page names no additional Plan 2 or Intune Suite requirement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Intune assignment filters DDM licensing Plan 1 Plan 2 Suite pricing meter usage charge. Opened filters/overview and fundamentals/licensing; overview's only listed prerequisite is signing in as an Intune administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft documents no assignment-filter meter or usage charge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Intune assignment filters DDM licensing Plan 1 Plan 2 Suite pricing meter usage charge; Intune assignment filters DDM licensing price. Opened filters/overview and fundamentals/licensing. No filter meter or usage charge was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "Microsoft has not published a licensing statement specific to assignment filters on DDM policies.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Intune assignment filters DDM licensing price; Intune assignment filters DDM licensing Plan 1 Plan 2 Suite pricing meter usage charge. Opened licensing, filters/overview and ref-supported-workloads; no DDM-filter-specific entitlement was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes",
+      "type": "absence",
+      "claim": "Microsoft has not published a price specific to this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Intune assignment filters DDM licensing price; Intune assignment filters DDM licensing Plan 1 Plan 2 Suite pricing meter usage charge. Opened licensing, filters/overview and ref-supported-workloads; no DDM-filter-specific price was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "The filters documentation asks administrators to sign in as an Intune administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/filters/overview",
+      "quote": "Prerequisites ... Sign in as an Intune administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Creating a settings catalog policy requires at least the Policy and Profile Manager built-in role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "Sign in to the Microsoft Intune admin center with an account that has at least the Policy and Profile Manager built-in role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope: Policies",
+      "type": "behaviour",
+      "claim": "Configuring settings catalog settings on iOS/iPadOS 15+ User Enrollment devices automatically uses DDM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "When you configure settings on iOS/iPadOS 15+ devices enrolled using User Enrollment, you're automatically using DDM. If DDM doesn't work, these devices use Apple's standard MDM protocol.",
+      "severity": "minor",
+      "fix": "Append to the User Enrollment sentence: 'If DDM does not work, these devices use Apple's standard MDM protocol.'"
+    },
+    {
+      "n": 39,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The new settings catalog policy route reaches Edit filter through Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+      "quote": "Select Devices > Manage devices > Configuration > Create > New policy. ... Profile type: Select Settings catalog. ... Select Create. ... In Assignments, select the users or groups that receive your profile.",
+      "severity": "minor",
+      "fix": "Expand controls[0].ui.path to 'Devices > Manage devices > Configuration > Create > New policy > platform > Settings catalog > Create > Basics > Configuration settings > Scope tags > Assignments > Edit filter'. The cited filters overview supplies Edit filter; the already-cited settings catalog page supplies the wizard route."
+    },
+    {
+      "n": 40,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "New-MgBetaDeviceManagementConfigurationPolicyAssignment accepts DeviceManagementConfigurationPolicyId and Target to create a policy assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devicemanagement/new-mgbetadevicemanagementconfigurationpolicyassignment?view=graph-powershell-beta",
+      "quote": "New-MgBetaDeviceManagementConfigurationPolicyAssignment ... -DeviceManagementConfigurationPolicyId <string> ... [-Target <IMicrosoftGraphDeviceAndAppManagementAssignmentTarget>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].note; Governance controls table",
+      "type": "admin-path",
+      "claim": "An existing configuration policy's assignment editor is at Properties > Assignments > Edit after opening the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/assign-device-profile",
+      "quote": "Select Devices > Manage devices > Configuration. All the profiles are listed. ... Select the profile you want to assign > Properties > Assignments > Edit",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/intune/device-configuration/assign-device-profile to sources for the existing configuration policy route; retain the note's Properties > Assignments > Edit."
+    },
+    {
+      "n": 42,
+      "where": "controls[1].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Create managed-device filter rules at Microsoft Intune admin center > Tenant administration > Assignment filters > Create > Managed devices > Basics > Rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/filters/overview",
+      "quote": "Select Tenant administration > Assignment filters > Create. ... Select Managed devices or Managed apps ... In Basics, enter the following properties ... In Rules, there are two ways to create a rule",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/assignmentFilters creates a filter using platform and rule properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-policyset-deviceandappmanagementassignmentfilter-create?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/assignmentFilters ... \"platform\": \"androidForWork\", \"rule\": \"Rule value\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "The filter creation API's platform property accepts iOS and macOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-policyset-deviceandappmanagementassignmentfilter-create?view=graph-rest-beta",
+      "quote": "Possible values are: android, androidForWork, iOS, macOS, windowsPhone81, windows81AndLater, windows10AndLater",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[2].ui; Governance controls table; Risk assessment; Governance guidance",
+      "type": "admin-path",
+      "claim": "Review a filter's policies, groups and include/exclude modes at Tenant administration > Assignment filters > filter > Associated Assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/filters/overview",
+      "quote": "Select the assignment filter you want to review > Associated Assignments tab. The page shows all the apps and policies that use the assignment filter, the groups that receive the filter assignments, and the assignment filter mode (Include or Exclude)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "GET /beta/deviceManagement/assignmentFilters/{deviceAndAppManagementAssignmentFilterId} reads the filter and its associated assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-policyset-deviceandappmanagementassignmentfilter-get?view=graph-rest-beta",
+      "quote": "GET https://graph.microsoft.com/beta/deviceManagement/assignmentFilters/{deviceAndAppManagementAssignmentFilterId} ... \"payloads\": [ ... \"payloadId\" ... \"groupId\" ... \"assignmentFilterType\": \"include\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "A filter's payloads property lists associated assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-policyset-deviceandappmanagementassignmentfilter-create?view=graph-rest-beta",
+      "quote": "payloads | payloadByFilter collection | Indicates associated assignments for a specific filter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance guidance; Risk assessment: Security & identity; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Preview devices shows enrolled devices matching the filter criteria.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/filters/overview",
+      "quote": "Select Preview devices. A list of enrolled devices that match your assignment filter criteria is shown.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Filters can carry scope tags for distributed IT groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/filters/overview",
+      "quote": "In Scope tags (optional), assign a tag to filter the profile to specific IT groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls; Governance guidance; Risk assessment",
+      "type": "behaviour",
+      "claim": "One reusable filter can be referenced by multiple policies and apps, which use its rule when evaluating targeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/filters/overview",
+      "quote": "Can be used and reused in multiple scenarios in \"Include\" or \"Exclude\" mode. ... When the device checks in with the Intune service, the properties defined in the assignment filter are evaluated",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "Filters narrow a group assignment rather than replacing it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/filters/overview",
+      "quote": "You assign a policy to the group. In the assignment, you add the assignment filter in include or exclude mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "A device must be in an assigned group before a filter can include it.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/intune/device-configuration/assign-device-profile",
+      "quote": "If a user has multiple devices on the same platform, then you can use assignment filters on the group assignment. ... When you assign a policy for that user, you can use assignment filters to target only the organization-owned device.",
+      "severity": "blocker",
+      "fix": "Remove 'A device must be in an assigned group before a filter can include it.' Retain 'A filter narrows an assignment to a group; it does not replace the group.'"
+    },
+    {
+      "n": 53,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Intune beta Graph APIs are subject to more frequent change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-policyset-deviceandappmanagementassignmentfilter-create?view=graph-rest-beta",
+      "quote": "Microsoft supports Intune /beta APIs, but they are subject to more frequent change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls; controls[0].note",
+      "type": "command",
+      "claim": "The PowerShell assignment Target carries DeviceAndAppManagementAssignmentFilterId and DeviceAndAppManagementAssignmentFilterType.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devicemanagement/new-mgbetadevicemanagementconfigurationpolicyassignment?view=graph-powershell-beta",
+      "quote": "[DeviceAndAppManagementAssignmentFilterId <String>]: The ID of the filter for the target assignment. [DeviceAndAppManagementAssignmentFilterType <DeviceAndAppManagementAssignmentFilterType?>]: Represents type of the assignment filter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls",
+      "type": "licensing",
+      "claim": "The Microsoft Graph API for Intune requires an active Intune licence for the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-policyset-deviceandappmanagementassignmentfilter-create?view=graph-rest-beta",
+      "quote": "The Microsoft Graph API for Intune requires an active Intune license for the tenant.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T06:52:31.186Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/intune/fundamentals/filters/ref-supported-workloads",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/fundamentals/filters/overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/fundamentals/licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/whats-new/",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=536575",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devicemanagement/new-mgbetadevicemanagementconfigurationpolicyassignment?view=graph-powershell-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-policyset-deviceandappmanagementassignmentfilter-create?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-policyset-deviceandappmanagementassignmentfilter-get?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which devices in an assigned group receive an Apple DDM settings catalog policy (include or exclude filter)",
+        "docs": "https://learn.microsoft.com/intune/fundamentals/filters/overview",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Manage devices",
+          "Configuration",
+          "Create",
+          "New policy",
+          "platform",
+          "Settings catalog",
+          "Create",
+          "Assignments",
+          "Edit filter"
+        ],
+        "missing": [
+          "Manage devices",
+          "Settings catalog"
+        ]
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which devices in an assigned group receive an Apple DDM settings catalog policy (include or exclude filter)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devicemanagement/new-mgbetadevicemanagementconfigurationpolicyassignment?view=graph-powershell-beta",
+        "reachable": true,
+        "token": "New-MgBetaDeviceManagementConfigurationPolicyAssignment",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which iOS/iPadOS or macOS devices a filter matches (platform and rule)",
+        "docs": "https://learn.microsoft.com/intune/fundamentals/filters/overview",
+        "reachable": true,
+        "segments": [
+          "Tenant administration",
+          "Assignment filters",
+          "Create",
+          "Managed devices",
+          "Basics",
+          "Rules"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which iOS/iPadOS or macOS devices a filter matches (platform and rule)",
+        "docs": "https://learn.microsoft.com/graph/api/intune-policyset-deviceandappmanagementassignmentfilter-create?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/assignmentFilters",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which policies and groups use a filter, and in which mode",
+        "docs": "https://learn.microsoft.com/intune/fundamentals/filters/overview",
+        "reachable": true,
+        "segments": [
+          "Tenant administration",
+          "Assignment filters",
+          "filter",
+          "Associated Assignments"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which policies and groups use a filter, and in which mode",
+        "docs": "https://learn.microsoft.com/graph/api/intune-policyset-deviceandappmanagementassignmentfilter-get?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/assignmentFilters",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

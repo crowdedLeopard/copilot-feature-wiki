@@ -109,15 +109,17 @@ changes:
     note: "Correction: replaced the unsupported claim that Microsoft has not said how explicit recording consent interacts with auto-recording with what Learn documents; removed an unsupported Record only template statement."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 90
+  claims: 91
+  confirmed: 91
   unconfirmed: 0
   contradicted: 0
   attempts: 0

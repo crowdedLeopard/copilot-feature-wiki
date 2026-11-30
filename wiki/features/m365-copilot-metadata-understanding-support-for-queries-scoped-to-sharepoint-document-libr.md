@@ -43,6 +43,9 @@ sources:
   - title: "Web.NoCrawl Property"
     url: "https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.web.nocrawl?view=sharepoint-csom"
     kind: "learn"
+  - title: "IODataWeb interface"
+    url: "https://learn.microsoft.com/javascript/api/sp-odata-types/iodataweb?view=sp-typescript-latest"
+    kind: "learn"
   - title: "List.NoCrawl Property"
     url: "https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.list.nocrawl?view=sharepoint-csom"
     kind: "learn"
@@ -52,14 +55,6 @@ sources:
 videos: []
 related: ["restricted-content-discovery","oversharing","sharepoint-authoritative-sites"]
 controls:
-  - governs: "Whether a site's content, and so its libraries' column metadata, is available to Copilot and search"
-    scope: "site"
-    ui:
-      surface: "SharePoint site settings"
-      path: "site > Settings > Site settings > Search > Search and offline availability > Indexing Site Content > Allow this site to appear in Search results"
-      docs: "https://learn.microsoft.com/sharepoint/make-site-content-searchable"
-    api: null
-    note: "Needs Manage Permissions. Setting No excludes the site from both Microsoft Search and the semantic index. The Web.NoCrawl reference documents a Boolean property but does not describe its effect."
   - governs: "Whether a library's items appear in search, and so are available when the library is attached"
     scope: "site"
     ui:
@@ -105,19 +100,23 @@ changes:
     note: "Corrected after the independent check: removed the unsupported NoCrawl API calls from the three search-setting rows, the claim that column filters in prompts help, and the permissions clause with no matching control."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-30"
+    note: "Corrected after the independent check: the site search setting's automation is no longer shown as not documented; its path and role now sit in the controls notes, which say Microsoft documents Web.NoCrawl and what it decides."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 56
+  claims: 61
+  confirmed: 60
   unconfirmed: 0
   contradicted: 1
-  attempts: 2
-  hash: "7e37eb3e13c6318a577014340c7b3b2c"
+  attempts: 0
+  hash: "ea37431c528bf826230a59899f9935b8"
 ---
 
 ## What's changing
@@ -184,7 +183,6 @@ No meter is documented for this feature at the time of writing (November 2026). 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a site's content, and so its libraries' column metadata, is available to Copilot and search</strong><br><small>Site</small><br><small class="controls__note">Needs Manage Permissions. Setting No excludes the site from both Microsoft Search and the semantic index. The Web.NoCrawl reference documents a Boolean property but does not describe its effect.</small></td><td data-label="Admin UI"><strong>SharePoint site settings</strong><br>site › Settings › Site settings › Search › Search and offline availability › Indexing Site Content › Allow this site to appear in Search results <a href="https://learn.microsoft.com/sharepoint/make-site-content-searchable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether a library's items appear in search, and so are available when the library is attached</strong><br><small>Site</small><br><small class="controls__note">Needs Manage Lists. The List.NoCrawl reference documents a Boolean property but does not describe its effect.</small></td><td data-label="Admin UI"><strong>SharePoint site settings</strong><br>library › Settings › Site settings › Site Administration › Site Libraries and lists › Customize library › General Settings › Advanced settings › Search › Allow items from this document library to appear in search results <a href="https://learn.microsoft.com/sharepoint/make-site-content-searchable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which columns are excluded from search indexing</strong><br><small>Site</small><br><small class="controls__note">Needs Manage Permissions. Option shows only on sites with the classic publishing feature; otherwise use /_layouts/15/NoCrawlSettings.aspx. Effect on Copilot's scoped queries is not stated.</small></td><td data-label="Admin UI"><strong>SharePoint site settings</strong><br>site › Settings › Site settings › Search › Searchable columns › Excluded Columns from Search Indexing › Excluded <a href="https://learn.microsoft.com/sharepoint/make-site-content-searchable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether a site's content is discoverable by Microsoft Copilot and its agent features show</strong><br><small>Site</small><br><small class="controls__note">Needs a Copilot licence and SharePoint Advanced Management. Aimed at organisation-wide discovery; whether it covers an explicitly attached library is not stated.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Sites › Active sites › site › Settings › Restrict content from Microsoft Copilot <a href="https://learn.microsoft.com/sharepoint/restricted-content-discovery" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSite -Identity &lt;site-url&gt; -RestrictContentOrgWideSearch $true</code> <a href="https://learn.microsoft.com/sharepoint/restricted-content-discovery" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -192,7 +190,7 @@ No meter is documented for this feature at the time of writing (November 2026). 
 </tbody>
 </table>
 
-Microsoft Learn documents no tenant-wide or per-user switch for column metadata use in scoped queries at the time of writing (November 2026); semantic indexing is described as an improvement to Microsoft 365 Search that can't be disabled. The controls that bear on it are SharePoint's search settings. Excluding a site removes it from both Microsoft Search and the semantic index; Microsoft says there is no option to exclude from one only. The NoCrawl reference pages document Boolean properties without describing their effects. Microsoft does not say whether excluding a single column from search indexing removes it from Copilot's scoped queries.
+Microsoft Learn documents no tenant-wide or per-user switch for column metadata use in scoped queries at the time of writing (November 2026); semantic indexing is described as an improvement to Microsoft 365 Search that can't be disabled. The controls that bear on it are SharePoint's search settings. At site level, the setting is in SharePoint site settings at site > Settings > Site settings > Search > Search and offline availability > Indexing Site Content > **Allow this site to appear in Search results** ([Enable content on a site to be searchable](https://learn.microsoft.com/sharepoint/make-site-content-searchable)); changing it needs the Manage Permissions permission level. Setting No excludes the site from both Microsoft Search and the semantic index; Microsoft says there is no option to exclude from one only. Microsoft documents [Web.NoCrawl](https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.web.nocrawl?view=sharepoint-csom) as a writable Boolean property; the [IODataWeb reference](https://learn.microsoft.com/javascript/api/sp-odata-types/iodataweb?view=sp-typescript-latest) describes NoCrawl as determining whether a web is crawled by search. Microsoft does not say whether excluding a single column from search indexing removes it from Copilot's scoped queries.
 
 ## Open questions
 
@@ -208,10 +206,10 @@ cost: Low. Microsoft publishes no separate licence or meter for this feature; it
 impact: Low. Only users who attach a library or folder, or give its URL, in Copilot on the web notice, as better-targeted answers.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls table / absence: Microsoft has not documented automation for the site's search-crawl setting. | Found: Represents an OData SP.Web object. ... NoCrawl: Determines if a particular web will be crawled by search or not. ... NoCrawl?: boolean; | Fix: Remove the claim that the site's automation surface is not documented. Move this row's existing UI path and role information into Governance controls prose instead of retaining a null automation row, and add: 'Microsoft documents Web.NoCrawl as a writable Boolean property; the IODataWeb reference describes NoCrawl as determining whether a web is crawled by search.' Cite https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.web.nocrawl?view=sharepoint-csom and https://learn.microsoft.com/javascript/api/sp-odata-types/iodataweb?view=sp-typescript-latest. Do not invent a PowerShell cmdlet or a complete update call. | Source: https://learn.microsoft.com/javascript/api/sp-odata-types/iodataweb?view=sp-typescript-latest
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: Restricted Content Discovery is configured in SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: In the SharePoint admin center, expand Sites and select Active sites. Select the site you want to configure. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the cited path, but add: 'The Get ready for Microsoft Copilot and agents with SharePoint Advanced Management page labels this control Restrict content discovery.' Cite https://learn.microsoft.com/sharepoint/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing alongside the existing reference. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot is the documented Restricted Content Discovery path. | Found: In the SharePoint admin center, expand Sites and select Active sites. ... Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the cited path. Add to the control note: 'Microsoft's readiness guide instead labels this setting Restrict content discovery.' Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] controls[2].governs and note; Governance guidance: At rollout / applicability: Restricted Content Discovery limits site content discovery in organisation-wide search and Microsoft Copilot responses. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: Add this qualification to the control note: 'Microsoft's Restricted Content Discovery page includes recently interacted files, but its Copilot Search FAQ describes an exception for recent interaction.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-faq#how-can-i-manage-what-information-microsoft-copilot-search-can-find. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist tells readers to check the site search-visibility control, but that control has no row in the controls table. | Found: Check ... the site for Allow this site to appear in Search results. ... Table rows: library search visibility; searchable columns; Restricted Content Discovery; tenant metadata switch. | Fix: Remove 'or the site for Allow this site to appear in Search results' from the Before rollout checklist bullet. Keep the verified site-search setting in the controls notes; do not add a row.
 -->

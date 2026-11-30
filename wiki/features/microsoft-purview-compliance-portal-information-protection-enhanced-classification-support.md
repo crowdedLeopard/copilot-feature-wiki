@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap item 366697"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=366697"
     kind: "roadmap"
+  - title: "Microsoft 365 Roadmap item 365059"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=365059"
+    kind: "roadmap"
   - title: "Learn about sensitive information types"
     url: "https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about"
     kind: "learn"
@@ -42,6 +45,12 @@ sources:
     kind: "learn"
   - title: "Create a keyword dictionary"
     url: "https://learn.microsoft.com/purview/sit-create-a-keyword-dictionary"
+    kind: "learn"
+  - title: "Step 1: Configure pattern-based sensitive data detection"
+    url: "https://learn.microsoft.com/purview/deploymentmodels/depmod-reduce-false-positives-step1"
+    kind: "learn"
+  - title: "Microsoft Purview service description"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description"
     kind: "learn"
   - title: "Which Thai keywords a custom sensitive information type matches (keyword list) (PowerShell)"
     url: "https://learn.microsoft.com/purview/sit-create-a-custom-sensitive-information-type-in-scc-powershell"
@@ -106,19 +115,23 @@ changes:
     note: "Corrected: roadmap status Launched; target and preview dates June CY2025 (not a launch month). Attributed the earlier keyword behaviour to the roadmap, removed unsupported data, storage and action claims, fixed the keyword dictionary path and trimmed checklist items without a control row."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-30"
+    note: "Corrected: replaced the open question on string or word match with Microsoft's guidance that string match suits Thai keyword lists; added roadmap item 365059 and the Purview service description as sources."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-30"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 55
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "d02bdc9293ba20e46b034b058ffd4e81"
+  contradicted: 0
+  attempts: 0
+  hash: "632edc29c3db07cf27dea4d88d96afb3"
 ---
 
 ## What's changing
@@ -196,11 +209,12 @@ Microsoft Learn documents no tenant setting or cmdlet that turns the Thai word b
 
 The UI test runs against one uploaded, unencrypted file at a time and does not refresh classification of existing SharePoint or OneDrive files. Custom SITs created in the portal are stored in the `Microsoft.SCCManaged.CustomRulePack` rule package. A keyword dictionary created with `New-DlpKeywordDictionary` is used in policies only after a custom SIT references it.
 
+Microsoft's [pattern-based detection guidance](https://learn.microsoft.com/purview/deploymentmodels/depmod-reduce-false-positives-step1) recommends string match for non-space-delimited languages, including Thai, to detect keywords embedded inside larger words.
+
 ## Open questions
 
 - Does the Thai word breaker apply to built-in SITs with Thai keywords, such as **Thai population identification code**, and to keyword dictionaries as well as keyword lists? Watch the [Learn about sensitive information types](https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about) page.
 - Is existing SharePoint and OneDrive content reclassified under the new matching, or only content that is updated or recrawled?
-- Does Microsoft recommend string match or word match for Thai keyword lists, as it does for double-byte languages?
 - Which other Purview solutions that use SITs (Communication Compliance, auto-labelling, Insider Risk Management) apply the Thai word breaker?
 - Should keyword variants written for unspaced Thai be removed, or do they still match after the change?
 
@@ -208,14 +222,4 @@ The UI test runs against one uploaded, unencrypted file at a time and does not r
 risk: Low. The change improves keyword matching inside existing sensitive information types and policies, but Thai content may start matching DLP rules it previously missed.
 cost: Low. No separate licence or meter is published for the Thai word breaker; the known cost is admin time to re-test Thai sensitive information types and the DLP rules that use them.
 impact: Medium. Noticed by DLP and information protection admins, and by Thai-language users whose mail, chats and files may now trigger policy tips or blocks that Thai keywords used to miss.
--->
-
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: string match or word match / absence: Whether Microsoft recommends string match or word match for Thai keyword lists remains an open question. | Found: For non-space-delimited languages like Chinese, Japanese, Thai, and Korean, "string match" improves classification accuracy by detecting keywords embedded inside larger words. | Fix: Replace that open-question bullet with: 'Microsoft's pattern-based detection guidance recommends string match for non-space-delimited languages, including Thai, to detect keywords embedded inside larger words.' Cite https://learn.microsoft.com/purview/deploymentmodels/depmod-reduce-false-positives-step1. Do not claim this page describes the new word breaker's implementation. | Source: https://learn.microsoft.com/purview/deploymentmodels/depmod-reduce-false-positives-step1
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: Microsoft lists Thai classification support for endpoints under separate roadmap item 365059. | Found: 365059: "Information Protection - Enhanced Classification Support for Thai Language in Endpoint"; "spaces will be added automatically in keywords which will ensure higher match accuracy in EndPoint." | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=365059 to sources as a roadmap source titled 'Microsoft 365 Roadmap item 365059'.
-- [supported, minor] What's changing / record: Endpoint roadmap item 365059 also lists GCC, GCC High and DoD. | Found: 365059: "clouds": ["Worldwide (Standard Multi-Tenant)", "GCC", "GCC High", "DoD"] | Fix: Cite https://www.microsoft.com/microsoft-365/roadmap?id=365059 for the endpoint item's cloud list.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing / licensing: The classification option takes the licence of the Purview solution using the SIT, so the model is included. | Found: appropriate subscription licenses are required for use of each online service. ... Users benefit from DLP for Exchange Online, SharePoint Online, and OneDrive for Business when their emails and files are being inspected for sensitive information | Fix: Keep model 'included' and the named DLP licences, but cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description for the general requirement that users benefiting from a Purview service need that service's licence. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 -->

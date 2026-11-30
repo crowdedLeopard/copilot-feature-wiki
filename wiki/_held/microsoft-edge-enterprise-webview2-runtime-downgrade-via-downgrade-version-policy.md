@@ -28,6 +28,9 @@ sources:
   - title: "Microsoft Edge WebView2 - Policies"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies"
     kind: "learn"
+  - title: "Configure Microsoft Edge for Windows with policy settings"
+    url: "https://learn.microsoft.com/deployedge/configure-microsoft-edge"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 561329"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=561329"
     kind: "roadmap"
@@ -54,19 +57,23 @@ changes:
     note: "New briefing: per-app WebView2 Runtime downgrade policy, with its Group Policy path, registry key, and where the roadmap and Learn disagree on range and version format."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 77 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected three statements: automatic expiry is now attributed to the downgrade page only, a non-matching version falls back to BrowserExecutableFolder or the Evergreen Runtime, and only executable names are read from Task Manager."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 74
-  unconfirmed: 2
+  claims: 73
+  confirmed: 72
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "82bf17c04036b3cae614532a2905f7fb"
+  attempts: 2
+  hash: "59c14c586150c918756910796681aa38"
 ---
 
 ## What's changing
@@ -75,7 +82,7 @@ Administrators can now tell one Windows app to use an earlier version of the Web
 
 The control is the **Configure per-application WebView2 downgrade version** policy (`DowngradeVersion`) in `MSEdgeWebView2.admx`. Each entry maps an app, by its Application User Model ID (AUMID) or executable name such as `ms-teams.exe`, to an exact four-part Runtime version such as `151.0.2178.0`. The Edge Updater downloads that version and installs it side by side with the current Runtime, and the WebView2 Loader sends only the named app to it. Other WebView2 apps on the device keep the latest Runtime. Microsoft describes it as a last-resort recovery tool and states that it is not a version-pinning mechanism.
 
-The roadmap record and Microsoft Learn differ on the range and expiry. The roadmap item describes N-1 or N-2, with a downgrade expiring at each new release (N-1 pins auto-update at the next release, N-2 pins revert to the current version). The Learn page and the policy reference support N-1 through N-4, and say the downgrade expires once four newer versions have shipped beyond the pinned one. They also differ on the minimum version: the policy reference lists Windows 149 or later, the downgrade page lists Runtime 152.0.4191.53 or later and SDK 1.0.4191.47 or later.
+The roadmap record and Microsoft Learn differ on the range and expiry. The roadmap item describes N-1 or N-2, with a downgrade expiring at each new release (N-1 pins auto-update at the next release, N-2 pins revert to the current version). The Learn page and the policy reference support N-1 through N-4. The Learn downgrade page says the downgrade expires once four newer major versions have shipped beyond the pinned one. They also differ on the minimum version: the policy reference lists Windows 149 or later, the downgrade page lists Runtime 152.0.4191.53 or later and SDK 1.0.4191.47 or later.
 
 The roadmap item is marked Launched, General Availability, with a target of June CY2026, for the Worldwide (Standard Multi-Tenant) cloud.
 
@@ -100,7 +107,7 @@ The cost of using it is a security trade. The pinned app runs a Runtime without 
 **Change & support**
 - Excel, Word and PowerPoint share a User Data Folder. Microsoft states that downgrading one app in a shared folder but not the others makes all of them fail fast on launch.
 - An app that relies on newer WebView2 APIs can fail or behave unpredictably on the older Runtime.
-- A value that does not match an installed version folder exactly has no effect, and the app stays on the Evergreen Runtime.
+- If no installed version folder exactly matches the configured full version, the downgrade policy has no effect; the Runtime defaults to BrowserExecutableFolder or the Evergreen Runtime.
 
 ## Cost and licensing
 
@@ -120,7 +127,7 @@ The documented indirect costs are disk space, because an additional Runtime is i
 
 ### Before rollout
 - Import the current Microsoft Edge policy templates, which include `MSEdgeWebView2.admx`, into the Group Policy central store before a regression forces it.
-- Record the executable name or AUMID of each critical WebView2 app, such as `ms-teams.exe` and `olk.exe`, from Task Manager's Details tab.
+- Record the executable name of each critical WebView2 app, such as `ms-teams.exe` and `olk.exe`, from the Name column in Task Manager's Details view.
 - Agree with the security team who approves a downgrade and how long a pin may stay, given the reintroduced vulnerabilities.
 - Group apps that share a User Data Folder, starting with Excel, Word and PowerPoint, so they are downgraded together.
 
@@ -162,9 +169,5 @@ impact: Low. Administrators and the users of the one app they target notice; oth
 <!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: range and expiry paragraph / behaviour: The policy reference also says the downgrade expires once four newer versions have shipped beyond the pinned version. | Found: Searched: 'WebView2 DowngradeVersion runtime downgrade'. Read the complete DowngradeVersion section of microsoft-edge-webview-policies: it states N-1 through N-4 but does not state automatic expiry. The expiry statement is on webview2-downgrade-runtime. | Fix: Replace the sentence with: 'The Learn page and the policy reference support N-1 through N-4. The Learn downgrade page says the downgrade expires once four newer major versions have shipped beyond the pinned one.' Keep the existing two citations.
-- [contradicted, blocker] Risk assessment: Change & support / behaviour: If the configured version has no exact installed folder match, the app stays on Evergreen. | Found: If no exact matching folder is found, the policy has no effect and the runtime defaults to the BrowserExecutableFolder policy or the Evergreen runtime (the default auto-updating runtime). | Fix: Replace the bullet with: 'If no installed version folder exactly matches the configured full version, the downgrade policy has no effect; the Runtime defaults to BrowserExecutableFolder or the Evergreen Runtime.' The existing policy-reference citation supports this qualification. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-webview-policies
-- [unsupported, blocker] Governance guidance: Before rollout / admin-path: An app's AUMID can be recorded from Task Manager's Details tab. | Found: Searched: 'Application User Model ID AUMID Task Manager Details find'; 'Task Manager Details AppUserModelId AUMID column'. Read downgrade app-identification steps and find-aumid excerpts. They document executable names in Task Manager and AUMIDs through other tools, not this path. | Fix: Narrow the bullet to: 'Record the executable name of each critical WebView2 app, such as ms-teams.exe and olk.exe, from the Name column in Task Manager's Details view.' Remove 'or AUMID'; the existing downgrade-page citation supports this replacement.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout / behaviour: Microsoft Edge policy templates can be imported into the Group Policy central store. | Found: On a domain controller or workstation with RSAT, go to the **PolicyDefinition** folder (also known as the *Central Store*) on any domain controller for your domain. | Fix: Add 'Configure Microsoft Edge policy settings on Windows devices' (https://learn.microsoft.com/deployedge/configure-microsoft-edge) to sources for the central-store guidance. | Source: https://learn.microsoft.com/deployedge/configure-microsoft-edge
+- [contradicted, blocker] What's changing: roadmap expiry parenthetical / record: The roadmap says N-1 pins auto-update at the next release. | Found: apps pinned to N-1 remain on the same version (now N-2) and auto-update in the next release | Fix: Replace 'N-1 pins auto-update at the next release' with 'N-1 pins remain on the same version, now N-2, at the first new release and auto-update at the following release'. Keep this explicitly attributed to the roadmap.
 -->

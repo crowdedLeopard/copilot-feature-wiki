@@ -4,7 +4,7 @@ slug: "microsoft-purview-data-security-investigations-introducing-new-ai-analysi
 roadmapId: 518228
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "Investigators in Data Security Investigations can add AI context to an investigation and ask natural-language questions with Search with AI (preview). Each AI run draws pay-as-you-go compute units, so admins should review who can run them."
+summary: "Investigators in Data Security Investigations can add AI context to an investigation and ask natural-language questions with Search with AI (preview). Categorisation and examination consume pay-as-you-go compute units, so admins should review who can run them."
 status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -84,19 +84,23 @@ changes:
     note: "New briefing: investigation context for AI, Search with AI (preview), compute unit billing and role group controls."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 93 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected: summary now says categorisation and examination consume compute units; removed claims about who can read Search with AI summaries and which identity the AI runs under; narrowed the risk rationale to the three role groups; dropped two checklist steps with no control row."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 93
-  confirmed: 86
-  unconfirmed: 3
-  contradicted: 4
-  attempts: 1
-  hash: "eda49b86cd351f44f0c95bf190dfab71"
+  claims: 94
+  confirmed: 94
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "7d5e5ea4f12e879c6bdaf9d01677e51e"
 ---
 
 ## What's changing
@@ -111,7 +115,7 @@ The roadmap item is **Launched**, with a preview date of November CY2025 and a g
 
 ## Why it matters
 
-These tools make content inside an investigation quicker to find, and they also make AI spend easier to incur. Search with AI writes a high-level summary of the items a question returns, so whoever can open the investigation can read a digest of sensitive mail, files and chats without going through each item. Context changes are not free: each edit requires categorisation and risk examinations to be rerun, and categorisation can use a significant number of compute units even on small scopes.
+These tools make content inside an investigation quicker to find, and they also make AI spend easier to incur. Search with AI writes a high-level summary of the items a question returns, so its summary can surface sensitive content without the investigator reading each returned item. Context changes are not free: each edit requires categorisation and risk examinations to be rerun, and categorisation can use a significant number of compute units even on small scopes.
 
 Nothing reaches ordinary users. Investigators choose whether to add context and whether to use Ask AI mode; Microsoft Learn documents no admin setting for either at the time of writing (November 2026). In a tenant where Data Security Investigations has not been set up, the tools cannot be used, because billing has to be configured first.
 
@@ -122,7 +126,7 @@ Nothing reaches ordinary users. Investigators choose whether to add context and 
 - AI processing runs on GPU resources in Azure datacentres in a location chosen when AI capacity is set up (Australia/New Zealand, Europe, United Kingdom or United States), and admins can opt in to processing anywhere in the world. Microsoft recommends the anywhere option, which matters where an investigation holds data under residency commitments.
 
 **Security & identity**
-- No new identity: the tools run inside the investigation under the investigator's Purview role. Compliance Administrator and Organization Management include the Data Security Investigation Admin role, so their members get access without a dedicated assignment.
+- Access to Data Security Investigations capabilities is controlled through Purview permissions. Compliance Administrator and Organization Management include the Data Security Investigation Admin role, so their members get access without a dedicated assignment.
 
 **Autonomy & actions**
 - No change: the new tools return results and summaries. From Search with AI results, the investigator chooses whether to examine, categorise or add items to the mitigation plan.
@@ -157,7 +161,6 @@ Nothing reaches ordinary users. Investigators choose whether to add context and 
 ### Before rollout
 - Review membership of the Data Security Investigations Admins, Investigators and Reviewers role groups, and of Compliance Administrator and Organization Management, which carry Data Security Investigation Admin.
 - Confirm the AI analysis data processing location chosen in **Set up AI capacity**, and whether processing anywhere was opted in, against residency commitments.
-- Create Azure budgets and alerts on the resource group linked to Data Security Investigations, as the billing page recommends.
 
 ### At rollout
 - Brief investigators that editing an investigation's context requires rerunning categorisation and risk examinations, which consumes compute units.
@@ -166,7 +169,6 @@ Nothing reaches ordinary users. Investigators choose whether to add context and 
 
 ### After rollout
 - Check the **Usage dashboard** for Interactive AI and Categorization compute units per investigation.
-- Delete completed investigations to stop storage charges, after exporting what must be kept.
 
 ## Governance controls
 
@@ -193,20 +195,13 @@ Access to the new tools follows the Data Security Investigations role groups; th
 - Will Microsoft add an admin setting to turn off Search with AI separately from other AI analysis?
 
 <!-- rationale
-risk: Medium. The AI tools summarise and surface content already gathered into an investigation, and every holder of a Data Security Investigations role, Reviewers included, can run categorisation and vector search.
+risk: Medium. The AI tools summarise and surface content already gathered into an investigation, and members of the Data Security Investigations Admins, Investigators and Reviewers role groups can run categorisation and vector search.
 cost: Variable. AI analysis is billed through Data Security Investigations Compute Units and a storage meter, both pay-as-you-go through an Azure subscription; changing context means rerunning categorisation and examinations.
 impact: Low. Only members of the Data Security Investigations role groups, and the Purview role groups that include its roles, see or use these tools.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary / cost: Each AI run draws pay-as-you-go compute units. | Found: Vector search queries don't add any extra compute unit related capacity costs because the system already processes these scoped items. | Fix: Replace 'Each AI run draws pay-as-you-go compute units' with 'Categorisation and examination consume pay-as-you-go compute units'. The AI analysis page explicitly excludes additional vector-query compute costs and publishes no per-query charge for Search with AI. | Source: https://learn.microsoft.com/purview/data-security-investigations-ai-analysis
-- [unsupported, blocker] Why it matters / role: Anyone who can open an investigation can read its Search with AI digest. | Found: Searched: Data Security Investigations Search with AI permissions identity runs investigator context admin switch. Read permissions, investigation and AI analysis pages; none states that every user able to open an investigation can read Search with AI summaries. | Fix: Replace 'so whoever can open the investigation can read a digest of sensitive mail, files and chats without going through each item' with 'so its summary can surface sensitive content without the investigator reading each returned item'. Do not equate investigation access with permission to use or read Search with AI.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The tools introduce no new identity. | Found: Searched: Data Security Investigations Search with AI permissions identity runs investigator context admin switch. Read permissions, AI analysis, investigation and billing; these describe access roles, not the execution identity of the AI backend. | Fix: Replace 'No new identity: the tools run inside the investigation under the investigator's Purview role' with 'Access to Data Security Investigations capabilities is controlled through Purview permissions'. The permissions page establishes access, not an execution-identity mechanism.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: AI tools execute under the investigator's Purview role. | Found: Searched: Data Security Investigations Search with AI permissions identity runs investigator context admin switch. Read permissions, AI analysis, investigation and billing; access permissions and the signed-in user are described, but the backend execution identity is not. | Fix: Replace 'No new identity: the tools run inside the investigation under the investigator's Purview role' with 'Access to Data Security Investigations capabilities is controlled through Purview permissions'. Do not infer backend execution identity from access permissions.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] rationale: risk / role: Every holder of a Data Security Investigations role can run categorisation and vector search. | Found: Members with the Data Security Investigation Contributor role can create and manage investigations they own or are members of. This role doesn't include access to data storage, AI job execution, or the Pay-as-you-go usage dashboard. | Fix: Replace 'every holder of a Data Security Investigations role, Reviewers included, can run categorisation and vector search' with 'members of the Data Security Investigations Admins, Investigators and Reviewers role groups can run categorisation and vector search'. Contributor-only access does not permit AI execution. | Source: https://learn.microsoft.com/purview/data-security-investigations-permissions
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist directs readers to create Azure budgets and alerts, but the controls table omits that control. | Found: Create Azure budgets and alerts on the resource group linked to Data Security Investigations; the table covers role membership, AI capacity, usage reporting and the absence of a Search with AI switch. | Fix: Remove the checklist bullet 'Create Azure budgets and alerts on the resource group linked to Data Security Investigations, as the billing page recommends'. The documented recommendation already remains in Cost and licensing and Governance controls; do not add an unverified row.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist directs readers to delete investigations, but the controls table omits that control. | Found: Delete completed investigations to stop storage charges, after exporting what must be kept; the four control rows contain no investigation-deletion control. | Fix: Remove the checklist bullet 'Delete completed investigations to stop storage charges, after exporting what must be kept'. No deletion control row is present; do not add an unverified row.
+- [supported, minor] Governance controls; Risk assessment: Security & identity; controls[0].note / applicability: Data Security Investigations role groups govern access to the investigation tools. | Found: To manage Data Security Investigations workflow and investigations, assign users to specific role groups to manage different sets of Data Security Investigations features. | Fix: Append to Governance controls: 'Microsoft documentation disagrees on investigation access: the permissions page lists Admins, Investigators and Reviewers, while the access-settings page says users must be added to Data Security Investigations Manager before accessing an investigation (https://learn.microsoft.com/purview/data-security-investigations-settings-access-permissions).' | Source: https://learn.microsoft.com/purview/data-security-investigations-permissions
 -->

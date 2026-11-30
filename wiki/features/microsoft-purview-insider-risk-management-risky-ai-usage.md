@@ -4,7 +4,7 @@ slug: "microsoft-purview-insider-risk-management-risky-ai-usage"
 roadmapId: 480730
 topic: "governance"
 products: ["Microsoft Copilot (Microsoft 365)","Microsoft Purview"]
-summary: "Insider Risk Management can score risky prompts and responses in Copilot and other AI apps. Nothing runs until an admin selects indicators and creates a policy; monitoring non-Microsoft 365 AI apps adds pay-as-you-go charges."
+summary: "Insider Risk Management can score risky prompts and responses in Copilot and other AI apps. Risk scoring and policy alerts require selected indicators and a configured policy; monitoring non-Microsoft 365 AI apps adds pay-as-you-go charges."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["GCC","GCC High","DoD"]
@@ -58,6 +58,12 @@ sources:
   - title: "Who can configure Insider Risk Management policies and settings (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember"
     kind: "learn"
+  - title: "Help dynamically mitigate risks with Adaptive Protection"
+    url: "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection"
+    kind: "learn"
+  - title: "Learn about Adaptive Protection in Data Loss Prevention"
+    url: "https://learn.microsoft.com/purview/dlp-adaptive-protection-learn"
+    kind: "learn"
 videos: []
 related: ["insider-risk-management","microsoft-purview-compliance-portal-insider-risk-management-generative-ai-apps-activities","microsoft-purview-insider-risk-management-ai-app-selection-for-generative-ai-apps-indicato","microsoft-purview-insider-risk-management-pay-as-you-go-model-for-other-generative-ai-apps","microsoft-purview-insider-risk-management-priority-content-support-for-risky-ai-usage"]
 controls:
@@ -81,7 +87,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators > Choose apps to monitor"
+      path: "Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators > Microsoft Copilot experiences or Enterprise AI apps > Choose apps to monitor"
       docs: "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators"
     api: null
     note: "All available apps are selected by default. Deselected apps' signals aren't processed and incur no cost."
@@ -121,19 +127,23 @@ changes:
     note: "New briefing: Risky AI usage template, its pay-as-you-go indicators, app selection and privacy controls."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 87 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected the summary on what needs indicators and a policy, removed an unsupported 'first template' claim, replaced the Premium usage licence check, named the app categories in the app-selection path and added the Adaptive Protection page's US Government availability statement."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 83
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "fc7b4690ccd756c64c5dfdc225398502"
+  claims: 90
+  confirmed: 89
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "18ff172f4fce03e0dd3e6b7dfb512d78"
 ---
 
 ## What's changing
@@ -148,7 +158,7 @@ The roadmap item is Launched, in General Availability, with a target of January 
 
 ## Why it matters
 
-This is the first Insider Risk Management template aimed at what people type into AI tools and what those tools return. It lets a security or compliance team find users who paste sensitive data into Copilot or browser-based AI sites, and raise their risk level. Microsoft describes Adaptive Protection as assigning users a risk level and applying policies the organisation creates to users with moderate or elevated risk, such as increased DLP actions or higher Conditional Access requirements, so a Risky AI usage detection can change what a user may do elsewhere.
+This Insider Risk Management template is aimed at what people type into AI tools and what those tools return. It lets a security or compliance team find users who paste sensitive data into Copilot or browser-based AI sites, and raise their risk level. Microsoft describes Adaptive Protection as assigning users a risk level and applying policies the organisation creates to users with moderate or elevated risk, such as increased DLP actions or higher Conditional Access requirements, so a Risky AI usage detection can change what a user may do elsewhere.
 
 If nobody acts, nothing is scored: the indicators are disabled by default and no Risky AI usage policy exists until an administrator creates one. The decisions are about money and privacy. Monitoring Microsoft 365 Copilot data carries no pay-as-you-go charge, but monitoring other Microsoft AI, enterprise AI apps and browser-discovered AI apps runs on a Purview meter that the Usage center lists as not pausable for Insider Risk Management. And the policy analyses the content of people's AI prompts, which most organisations will want HR, legal and employee representatives to agree to before it starts.
 
@@ -163,7 +173,7 @@ If nobody acts, nothing is scored: the indicators are disabled by default and no
 - The template lists the Edge or Chrome extension as a prerequisite, so browser-based coverage depends on how widely the extension is deployed.
 
 **Autonomy & actions**
-- Within Insider Risk Management the template detects and scores activity and raises alerts. Automated restrictions come from Adaptive Protection policies the organisation has created, not from this template.
+- Within Insider Risk Management the template detects and scores activity and raises alerts. Automated restrictions come from Adaptive Protection policies, not from this template; [Adaptive Protection can automatically create a DLP policy](https://learn.microsoft.com/purview/dlp-adaptive-protection-learn).
 
 **Change & support**
 - The Usage center lists Insider Risk Management pay-as-you-go as not pausable. For Microsoft Copilot experiences and Enterprise AI apps, deselecting an app stops its signals being processed and incurs no cost (app selection row).
@@ -184,14 +194,14 @@ If nobody acts, nothing is scored: the indicators are disabled by default and no
 
 - **Users:** those included in a Risky AI usage policy; the template's limit is 10,000 users in scope.
 - **Roles:** configuring policies and settings needs the *Insider Risk Management* or *Insider Risk Management Admins* role group. Global Administrator, Compliance Administrator and Organization Management have the same solution permissions as *Insider Risk Management Admins*. The Usage center needs Global Reader, Security Reader or Global Admin.
-- **Clouds:** the roadmap record lists GCC, GCC High and DoD. Learn says Insider Risk Management is available in tenants in regions supported by Azure service dependencies.
+- **Clouds:** the roadmap record lists GCC, GCC High and DoD. Learn says Insider Risk Management is available in tenants in regions supported by Azure service dependencies. The [Adaptive Protection Learn page](https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection) gives conflicting product availability guidance: "Insider Risk Management is available for commercial clouds but isn't available for US Government cloud programs at this time."
 - **Platforms:** Web, per the record.
 - **Prerequisites:** the Microsoft Insider risk extension (Edge) or Microsoft Purview extension (Chrome) on users' devices and at least one browsing indicator; optionally a Microsoft 365 HR connector and a Communication Compliance policy.
 
 ## Governance guidance
 
 ### Before rollout
-- Check in the Usage center's **Premium usage** page how many policy-scoped users lack an Insider Risk Management licence before widening scope.
+- Verify appropriate Insider Risk Management licences for the policy's users before widening scope.
 - Decide whether non-Microsoft 365 AI apps are in scope; if they are, have finance agree the Azure subscription that Purview pay-as-you-go will bill.
 - Assign the people who will configure the policy to the *Insider Risk Management Admins* role group, and investigators to *Insider Risk Management Investigators*.
 - Agree with HR, legal and employee representatives that prompts and responses will be scored, and record that decision.
@@ -216,7 +226,7 @@ If nobody acts, nothing is scored: the indicators are disabled by default and no
 <tbody>
 <tr><td data-label="Control"><strong>Whether a Risky AI usage policy exists and which users it scores</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Insider Risk Management or Insider Risk Management Admins role group. Users are chosen later in the same policy workflow.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Policies › Create policy › Policy template › policy category › Risky AI usage <a href="https://learn.microsoft.com/purview/insider-risk-management-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which Insider Risk Management indicators, including generative AI apps indicators, policies may use</strong><br><small>Tenant</small><br><small class="controls__note">All global indicators are disabled by default. Non-Microsoft 365 AI indicators need pay-as-you-go billing.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Settings › Policy indicators <a href="https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which Microsoft Copilot experiences and Enterprise AI apps are monitored and billed</strong><br><small>Tenant</small><br><small class="controls__note">All available apps are selected by default. Deselected apps' signals aren't processed and incur no cost.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Settings › Policy indicators › Generative AI apps indicators › Choose apps to monitor <a href="https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which Microsoft Copilot experiences and Enterprise AI apps are monitored and billed</strong><br><small>Tenant</small><br><small class="controls__note">All available apps are selected by default. Deselected apps' signals aren't processed and incur no cost.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Settings › Policy indicators › Generative AI apps indicators › Microsoft Copilot experiences or Enterprise AI apps › Choose apps to monitor <a href="https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether investigators see anonymised or real usernames in alerts and cases</strong><br><small>Tenant</small><br><small class="controls__note">Applies to all policies. Names in activity metadata and Content explorer files aren't anonymised.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Insider Risk Management › Privacy › Show anonymized versions of usernames <a href="https://learn.microsoft.com/purview/insider-risk-management-settings-privacy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who can configure Insider Risk Management policies and settings</strong><br><small>Tenant</small><br><small class="controls__note">Run in Security &amp; Compliance PowerShell. Changes can take up to 30 minutes to apply.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and groups › Roles groups › Insider Risk Management › Edit › Choose users <a href="https://learn.microsoft.com/purview/insider-risk-management-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;Insider Risk Management&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Visibility of Insider Risk Management pay-as-you-go usage</strong><br><small>Tenant</small><br><small class="controls__note">Usage center is in preview. Insider Risk Management is listed as not pausable. Needs Global Reader, Security Reader or Global Admin.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Usage center › Pay-as-you-go <a href="https://learn.microsoft.com/purview/purview-billing-usage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -238,15 +248,10 @@ cost: Variable. Microsoft 365 Copilot data is not charged, but the indicators fo
 impact: Low. Purview administrators and insider risk investigators work with it; for end users the visible change is the browser extension the template requires on their devices.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary / default: Nothing runs until an administrator selects indicators and creates a policy. | Found: if a user copies data to personal cloud storage services or portable storage devices and you select these indicators only in global settings, you can review the user's potentially risky activity in the Activity explorer. | Fix: Replace 'Nothing runs until an admin selects indicators and creates a policy' with 'Risk scoring and policy alerts require selected indicators and a configured policy'. Enabled global indicators can collect activities without a policy; do not equate absence of scoring with absence of processing. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
-- [unsupported, major] Why it matters / behaviour: This is the first Insider Risk Management template aimed at AI prompts and responses. | Found: Searched: '"Risky AI usage" "first" "template"' and 'Risky AI usage Insider Risk Management first template licensing subscription'; read policy templates and security/security-for-ai/protect. Neither states this historical first. | Fix: Replace the first sentence with 'This Insider Risk Management template is aimed at what people type into AI tools and what those tools return.'
-- [contradicted, blocker] Governance guidance: Before rollout, first bullet / licensing: The Premium usage page shows how many policy-scoped users lack an Insider Risk Management licence. | Found: Policy scoped users without assigned licenses: The number of users in scope of one or more Microsoft Purview premium features, which aren't licensed for any of those features. | Fix: Replace the bullet with 'Verify appropriate Insider Risk Management licences for the policy's users before widening scope.' The Premium usage card is an aggregate Purview metric, not a documented feature-specific entitlement check. This also removes the checklist direction that has no corresponding controls row. | Source: https://learn.microsoft.com/purview/purview-billing-usage
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: clouds; What's changing; Scope / record: The roadmap lists GCC, GCC High and DoD. | Found: "clouds": ["GCC", "GCC High", "DoD"] | Fix: Keep the roadmap cloud list, but add in Scope: 'The Adaptive Protection Learn page gives conflicting product availability guidance: "Insider Risk Management is available for commercial clouds but isn't available for US Government cloud programs at this time."' Cite https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection, read in this check.
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Automated restrictions come from Adaptive Protection policies the organisation has created, not from this template. | Found: Adaptive Protection in Microsoft Purview Insider Risk Management dynamically assigns a risk level to users and then applies policies you create to users with moderate or elevated risk. | Fix: Replace the second sentence with 'Automated restrictions come from Adaptive Protection policies, not from this template; Adaptive Protection can automatically create a DLP policy.' Cite https://learn.microsoft.com/purview/dlp-adaptive-protection-learn, which says 'Adaptive Protection can automatically create a DLP policy', rather than implying all such policies are manually created. | Source: https://learn.microsoft.com/security/security-for-ai/protect
-- [supported, minor] controls[2].ui; Governance guidance; Governance controls table / admin-path: Monitored app selection is at Microsoft Purview portal > Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators > Choose apps to monitor. | Found: In the Microsoft Purview portal, go to Insider Risk Management > Settings > Policy indicators. Expand Generative AI apps indicators. For Microsoft Copilot experiences and Enterprise AI apps, select Choose apps to monitor. | Fix: Include the app-category heading in controls[2].ui.path: 'Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators > Microsoft Copilot experiences or Enterprise AI apps > Choose apps to monitor'. The cited page places the link under those two categories. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist directs readers to check Premium usage, but the controls table includes only the Pay-as-you-go reporting page. | Found: Check in the Usage center's Premium usage page ... controls[5].ui.path: Usage center > Pay-as-you-go | Fix: The Before rollout licensing-check step has no corresponding Premium usage row in the controls table. Do not add a row as part of this correction; remove the Premium usage direction and retain the separately supported advice to verify appropriate Insider Risk Management licences for policy users.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The policy route is Purview portal > Insider Risk Management > Policies > Create policy > Policy template > policy category > Risky AI usage. | Found: Go to the Insider Risk Management solution. Select Policies ... Select Create policy ... On the Policy template page, choose a policy category and then select the template for the new policy. | Fix: The route correctly reaches template selection but stops before user scope. Extend it to 'Insider Risk Management > Policies > Create policy > Policy template > policy category > Risky AI usage > Users and groups > Include all users and groups or Include specific users and groups'. The wizard passes Name and description and, when present, Admin units; document any chosen admin-unit scope in the note. Source: https://learn.microsoft.com/purview/insider-risk-management-configure. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
+- [supported, minor] Why it matters; Risk assessment; Governance guidance / applicability: Adaptive Protection can use insider risk levels to apply stricter DLP and Conditional Access policies. | Found: proactively and dynamically apply protection controls from: Microsoft Purview Data Loss Prevention (DLP) ... Microsoft Entra Conditional Access (preview) | Fix: Qualify references to the Conditional Access integration as 'Conditional Access (preview)' in Why it matters, Risk assessment and Governance guidance. Source: https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection. | Source: https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection
+- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist directs browser-extension deployment, but no controls-table row covers that deployment. | Found: Plan deployment of the Edge or Chrome extension the template lists as a prerequisite. ... The controls table contains policy, indicators, app selection, privacy, role membership and usage rows, but no extension deployment row. | Fix: The 'Plan deployment of the Edge or Chrome extension' checklist step has no controls-table row. Remove that checklist bullet during correction, retaining the already-supported extension prerequisite in Scope and What's changing; do not add an unverified control row.
 -->

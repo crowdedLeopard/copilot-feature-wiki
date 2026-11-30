@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap item 394279"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=394279"
     kind: "roadmap"
+  - title: "Microsoft 365 Roadmap item 396575"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=396575"
+    kind: "roadmap"
   - title: "Send email notifications and show policy tips for DLP policies"
     url: "https://learn.microsoft.com/purview/dlp-use-notifications-and-policy-tips"
     kind: "learn"
@@ -87,19 +90,23 @@ changes:
     note: "Correction: both portal paths now give the full template route (Custom under Categories and under Regulations, then SharePoint sites and OneDrive accounts); noted the DLP policy reference's differing email trigger for external-sharing blocks; dropped the NotifyUserType caveat."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-11-30"
+    note: "Correction: What's changing now says the portal walkthrough shows only the policy-tip option while the PowerShell reference lists all four NotifyUserType values; added roadmap item 396575 as a source."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "7ca51c412f053ddfad2fa4c2cbb64b8a"
+  contradicted: 0
+  attempts: 0
+  hash: "4789fc413426d2d8f36246e72a8cf969"
 ---
 
 ## What's changing
@@ -110,7 +117,7 @@ A policy tip, for a document in a OneDrive account or SharePoint site, is the wa
 
 The roadmap record gives status Launched, a target of July CY2026 and a preview date of February CY2026. Release phases are General Availability and Preview, the platform is Web and the cloud is Worldwide (Standard Multi-Tenant). Microsoft lists the same feature under roadmap id 396575 for GCC, GCC High and DoD (Launched, target August CY2026); that item has its own page at /features/microsoft-purview-compliance-portal-data-loss-prevention-decoupling-of-policy-tips-and-ema/.
 
-The Learn pages read for this briefing describe policy tips and email notifications as options for each rule but do not describe the decoupled combinations or say what the option looks like in the portal. What follows about the four combinations is the roadmap's description.
+At the time of writing (November 2026), the [portal walkthrough](https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external) documents the policy-tip option but does not show the four decoupled choices; the [PowerShell reference](https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule) lists NotSet, Email, PolicyTip and Email,PolicyTip. What follows about the four combinations is the roadmap's description.
 
 ## Why it matters
 
@@ -190,12 +197,9 @@ cost: Low. The only cost the sources show is admin time to review rules; the roa
 impact: Low. DLP rule authors have new notification choices; the effect on existing rules and their users is not stated.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: final paragraph / absence: The Learn pages read for the briefing do not describe the decoupled notification combinations. | Found: The NotifyUserType parameter specifies the type of notification that's used for the rule. Valid values are: NotSet; Email; PolicyTip; Email,PolicyTip | Fix: Replace the final paragraph's first sentence with: 'At the time of writing (November 2026), the portal walkthrough documents the policy-tip option but does not show the four decoupled choices; the PowerShell reference lists NotSet, Email, PolicyTip and Email,PolicyTip.' Keep both existing Learn citations. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-dlpcompliancerule
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: Separate roadmap item 396575 lists this decoupling feature for GCC, GCC High and DoD. | Found: 396575: "clouds": [ "GCC", "GCC High", "DoD" ]; "description": "...2) Only policy tips 3) Only Email Notifications 4) Both Email Notifications and Policy tips" | Fix: Add a roadmap source titled 'Microsoft 365 Roadmap item 396575' at https://www.microsoft.com/microsoft-365/roadmap?id=396575 for the government-cloud comparison.
-- [supported, minor] controls[0].ui / admin-path: The printed Microsoft Purview portal route reaches the rule's User Notifications control. | Found: Select Custom from both the Categories list and the Regulations list. On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. Set the User Notifications toggle to On. | Fix: Expand the path to 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom > Assign admin units > Full directory > SharePoint sites > OneDrive accounts > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > User Notifications'. These omitted pages/default selections are passed without a new choice in the cited walkthrough. Retain the note's policy-tip selection and its caveat about the walkthrough, at https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
-- [supported, minor] controls[1].ui / admin-path: The printed Microsoft Purview portal route reaches the rule's User overrides section. | Found: On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. Under User overrides, make sure that Allow override from M365 services is NOT selected. | Fix: Expand the path to 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom > Assign admin units > Full directory > SharePoint sites > OneDrive accounts > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > User overrides > Allow override from M365 services'. The route passes omitted default pages and currently stops at the section holding the control; the full labels are on https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
+- [supported, minor] controls[0].ui / admin-path: The stated Microsoft Purview portal route reaches the SharePoint and OneDrive rule's User Notifications control. | Found: Select Data loss prevention > Policies > + Create policy. Select Enterprise applications & devices. Select Custom from both the Categories list and the Regulations list. On the Customize advanced DLP rules page, select + Create rule. Set the User Notifications toggle to On. | Fix: Set controls[0].ui.path and its rendered table path to 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom > Assign admin units > Full directory > SharePoint sites > OneDrive accounts > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > User Notifications', retaining the existing note. The omitted intermediate headings/default selections are documented at https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
+- [supported, minor] controls[1].ui / admin-path: The stated Microsoft Purview portal route reaches the rule's User overrides section. | Found: On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. On the Customize advanced DLP rules page, select + Create rule. Under User overrides, make sure that Allow override from M365 services is NOT selected. | Fix: Set controls[1].ui.path and its rendered table path to 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom > Assign admin units > Full directory > SharePoint sites > OneDrive accounts > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > User overrides > Allow override from M365 services', as documented at https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external
 -->

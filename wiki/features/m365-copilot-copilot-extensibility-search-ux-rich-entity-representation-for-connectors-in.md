@@ -31,6 +31,9 @@ sources:
   - title: "Microsoft Copilot Search"
     url: "https://learn.microsoft.com/copilot/manage/copilot-search-overview"
     kind: "learn"
+  - title: "Microsoft 365 Copilot connectors FAQ"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions"
+    kind: "learn"
   - title: "Manage connector connections"
     url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector"
     kind: "learn"
@@ -45,6 +48,12 @@ sources:
     kind: "learn"
   - title: "Microsoft 365 Copilot extensibility overview"
     url: "https://learn.microsoft.com/microsoft-365-copilot/extensibility/"
+    kind: "learn"
+  - title: "Create, update, and delete connections in Microsoft Graph"
+    url: "https://learn.microsoft.com/graph/connecting-external-content-manage-connections"
+    kind: "learn"
+  - title: "Prerequisites for deploying connectors"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites"
     kind: "learn"
 videos: []
 related: ["copilot-connectors","m365-copilot-copilot-extensibility-search-ux-custom-filter-support-for-data-sources-on-cop","m365-copilot-copilot-extensibility-customize-icons-and-display-names-for-custom-copilot-co","m365-copilot-copilot-extensibility-connector-metadata-enrichment-for-custom-copilot-connec","oversharing"]
@@ -77,7 +86,7 @@ controls:
     scope: "tenant"
     ui: null
     api: null
-    note: "No setting for the card layout is documented at the time of writing (November 2026)."
+    note: "No tenant-wide switch to return entity cards to plain links is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-30"
 updated: "2026-11-30"
@@ -87,19 +96,23 @@ changes:
     note: "New briefing: connector results in Microsoft Copilot search shown as entity cards, with the per-connection visibility and staged rollout controls."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-11-30"
+    note: "Corrected: the page now says Copilot Search builds connector result layouts from semantic labels (title, URL, LastModifiedBy activity), narrows the missing control to a tenant-wide switch back to plain links, and drops the Connection state check."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 55
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "c5f8819e291de74a59b6a04a7e9da8d7"
+  contradicted: 0
+  attempts: 0
+  hash: "05bd98f2b629aded5a30353a2e81bc00"
 ---
 
 ## What's changing
@@ -112,14 +125,14 @@ The roadmap item lists the change as Launched, General Availability, targeted fo
 
 ## Why it matters
 
-For most tenants this is a display change: people who search in Microsoft Copilot see more about a connector item before they open it, and the release notes say the cards identify the data source more clearly. What changes for a service owner is that connector metadata is more prominent in the results list. Only properties a connection marks as retrievable can appear in search results, and Microsoft has not said which of those the cards use, so it is worth knowing what each connection exposes.
+For most tenants this is a display change: people who search in Microsoft Copilot see more about a connector item before they open it, and the release notes say the cards identify the data source more clearly. What changes for a service owner is that connector metadata is more prominent in the results list. Only properties a connection marks as retrievable can appear in search results, and Microsoft says semantic labels generate Copilot Search result layouts, including title and URL mappings, so it is worth knowing what each connection exposes.
 
 If nobody acts, the cards appear for connector results that users can already find in Copilot Search; no source says the set of connector content a user can reach changes. Expect questions from users who notice the new layout before IT has mentioned it.
 
 ## Risk assessment
 
 **Data exposure**
-- Cards show connector metadata in the results list, per the release notes. Only retrievable properties can appear in search results. Microsoft Learn documents no setting that limits what a card shows; the per-connection **Copilot Visibility** toggle removes a connection from Copilot Search and Copilot Chat results altogether.
+- Cards show connector metadata in the results list, per the release notes. Only retrievable properties can appear in search results. Copilot Search generates result layouts from semantic labels; Microsoft documents title and URL mappings and LastModifiedBy-based activity information. The per-connection **Copilot Visibility** toggle removes a connection from Copilot Search and Copilot Chat results altogether.
 
 **Security & identity**
 - No change described. The release notes describe no new sign-in or permission for the cards, and Microsoft's extensibility overview says users can only retrieve connector information they are authorised to view.
@@ -155,8 +168,7 @@ If nobody acts, the cards appear for connector results that users can already fi
 - Turn off Copilot Visibility for any connection whose content should not appear in Copilot Search or Copilot Chat, and allow up to 30 minutes for the change to take effect.
 
 ### After rollout
-- Watch the Microsoft 365 Copilot release notes and Message center for a setting that controls the card layout.
-- Check the Connection state column on Your Connections for Failed connections, since content indexed before the failure stays searchable.
+- Watch the Microsoft 365 Copilot release notes and Message center for a tenant-wide switch for the card layout.
 
 ## Governance controls
 
@@ -168,11 +180,11 @@ If nobody acts, the cards appear for connector results that users can already fi
 <tr><td data-label="Control"><strong>Whether a connection's content appears in Copilot Search and Copilot Chat results</strong><br><small class="controls__note">AI administrator. Per connection; on by default. Allow up to 30 minutes to propagate. Does not affect declarative agents.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connection › Copilot Visibility <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users and groups see a connection's results during a staged rollout</strong><br><small>Group</small><br><small class="controls__note">AI administrator. Applies to all Search and Copilot experiences.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connector › Staged Rollout › Edit <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether connector results appear in the All vertical of Microsoft Search</strong><br><small>Tenant</small><br><small class="controls__note">On by default. Covers connections added by a Search admin. Effect on Copilot Search entity cards not stated.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Search &amp; Intelligence › Customizations › Verticals › All vertical › Manage connection results › Include results <a href="https://learn.microsoft.com/microsoftsearch/connectors-in-all-vertical" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Tenant-wide switch for connector entity cards in search results</strong><br><small>Tenant</small><br><small class="controls__note">No setting for the card layout is documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Tenant-wide switch for connector entity cards in search results</strong><br><small>Tenant</small><br><small class="controls__note">No tenant-wide switch to return entity cards to plain links is documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no setting specific to the entity cards at the time of writing (November 2026); the controls above decide whether a connection's results appear at all, not how they look.
+No tenant-wide switch to return entity cards to plain links is documented at the time of writing (November 2026); the controls above decide whether a connection's results appear at all, not how they look.
 
 - **Roles:** the connector management and staged rollout pages require the AI administrator role.
 - **Copilot Visibility** is documented under "Manage visibility of partner data sources in Copilot". With it off, the connection still crawls, but it is excluded from Copilot Search and Copilot Chat results; declarative agents and their data are not affected.
@@ -181,7 +193,7 @@ Microsoft Learn documents no setting specific to the entity cards at the time of
 
 ## Open questions
 
-- Which connector properties does an entity card show, and can administrators or connector owners choose them, for example through result types or semantic labels? Watch the Microsoft 365 Copilot connectors documentation.
+- Which additional metadata attributes does this entity-card update display? Watch the Microsoft 365 Copilot connectors documentation.
 - Do users with Microsoft Search but no Microsoft Copilot licence also see the cards in the Microsoft Copilot app? Watch the Copilot Search page.
 - Do the All vertical's **Include results** and **Show results inline** settings affect connector results in Copilot Search? Watch the Manage connector results in All vertical page.
 - Will Microsoft add a setting to turn the cards off and return to plain links? Watch Message center and the release notes.
@@ -192,13 +204,8 @@ cost: None. Copilot Search comes with an eligible Microsoft Copilot licence at n
 impact: Medium. Users who search in Microsoft Copilot in tenants with Copilot connector connections see connector results as cards rather than links; admins have no step to take.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Open questions: connector properties / absence: Microsoft has not said which retrievable properties the Copilot Search cards use. | Found: Adaptive Card layouts aren't supported in Copilot Search; instead, semantic labels are used to generate the result layout. ... key elements such as title and URL ... apply semantic label mappings to the fields. | Fix: Replace 'Microsoft has not said which of those the cards use' with 'Microsoft says semantic labels generate Copilot Search result layouts, including title and URL mappings'. Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions. Narrow the first Open question to: 'Which additional metadata attributes does this entity-card update display?' | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions
-- [contradicted, blocker] Risk assessment: Data exposure; Governance controls: opening note / absence: Microsoft Learn documents no setting that limits what a card shows. | Found: semantic labels are used to generate the result layout. ... apply semantic label mappings to the fields. ... The activity information is determined by the most recent activity information associated with the LastModifiedBy label | Fix: Replace 'Microsoft Learn documents no setting that limits what a card shows' with 'Copilot Search generates result layouts from semantic labels; Microsoft documents title and URL mappings and LastModifiedBy-based activity information'. Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions. Narrow the governance opening to 'No tenant-wide switch to return entity cards to plain links is documented at the time of writing (November 2026)'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: cost; licensing.notes; Cost and licensing; rationale: cost / cost: Copilot Search comes at no extra cost, supporting cost none for this display change. | Found: Copilot Search is available to users with an eligible Microsoft Copilot license at no extra cost. | Fix: Keep the rating for the display change. Add: 'The Copilot Search FAQ separately warns that connectors may incur additional licensing or capacity costs; the connector prerequisites page says synced indexing incurs no extra cost for tenants with Microsoft 365 licenses.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-faq and https://learn.microsoft.com/microsoftsearch/licensing. | Source: https://learn.microsoft.com/copilot/manage/copilot-search-overview
-- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist tells readers to check Connection state, but this monitoring control has no controls-table row. | Found: Check the Connection state column on Your Connections for Failed connections ... Table rows cover Copilot Visibility, staged rollout, All vertical and a missing entity-card switch. | Fix: Remove the After rollout bullet beginning 'Check the Connection state column': it names a monitoring control not represented in the table. Do not add a control row in this correction.
-- [supported, minor] What's changing: connector examples / behaviour: Tickets from an external system are an example of connector-indexed items. | Found: you can create a single connection to add all items from your data source. For example, you can create a single connection to add all the tickets and incidents across multiple teams from your helpdesk system. | Fix: Add https://learn.microsoft.com/graph/connecting-external-content-manage-connections to sources for the ticket example, and https://learn.microsoft.com/microsoftsearch/licensing for the wiki-page example. | Source: https://learn.microsoft.com/graph/connecting-external-content-manage-connections
+- [supported, minor] Risk assessment: Data exposure / behaviour: Microsoft documents LastModifiedBy-based activity information in connector search results. | Found: The activity information is determined by the most recent activity information associated with the LastModifiedBy label; for example, "Modified by Adam 4 hours ago." Activity information isn't available for the Azure DevOps and ServiceNow connectors. | Fix: Add to the activity-information sentence: 'Activity information is not available for Azure DevOps and ServiceNow connectors.' The qualification is stated at https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions#how-is-activity-information-updated-in-search-results. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/frequently-asked-questions
 -->

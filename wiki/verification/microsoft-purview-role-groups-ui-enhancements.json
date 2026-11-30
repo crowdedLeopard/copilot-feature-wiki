@@ -3,7 +3,7 @@
   "roadmapId": 562033,
   "title": "Microsoft Purview: look up permissions by role and membership on the Role groups page",
   "status": "verified",
-  "date": "2026-11-23",
+  "date": "2026-11-30",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,13 +22,13 @@
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing matches the launched roadmap item, and Microsoft's documentation supports the page-access requirements, membership path and PowerShell command. It reports the conflicting documentation about default Role Management assignments and appropriately leaves the lookup's default and feature-specific details open.",
+  "summary": "The briefing passes: the roadmap facts, membership controls and portal access requirements are supported. It reports the disagreement between Microsoft's role-assignment references and correctly leaves the lookup's default, separate switch and feature-specific licensing unpublished.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "title; summary; What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "Roadmap item 562033 describes looking up permissions by roles and memberships on the Purview Role groups page.",
+      "claim": "The Purview Role groups page now allows administrators to look up permissions by roles and memberships.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The Role groups page in the Microsoft Purview compliance portal now allows admins to look up permissions by roles and memberships.",
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview as release phases.",
+      "claim": "The release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -81,9 +81,9 @@
     },
     {
       "n": 6,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: clouds; What's changing; Scope; Governance controls",
       "type": "record",
-      "claim": "The listed clouds are Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists no platforms.",
+      "claim": "The roadmap lists no platforms.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": []",
@@ -105,7 +105,7 @@
       "n": 8,
       "where": "What's changing",
       "type": "record",
-      "claim": "The record has no more-info link.",
+      "claim": "The roadmap provides no more-info link.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"moreInfoLink\": null",
@@ -114,20 +114,9 @@
     },
     {
       "n": 9,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Purview.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Purview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-08-10T22:43:02.",
+      "claim": "The roadmap record was modified on 2026-08-10T22:43:02.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-08-10T22:43:02\"",
@@ -135,51 +124,40 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "summary; Why it matters",
+      "n": 10,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap does not state whether tenants must take administrative action.",
+      "claim": "The roadmap description gives only one sentence about the lookup, without detailed screens or operation.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The Role groups page in the Microsoft Purview compliance portal now allows admins to look up permissions by roles and memberships.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "No Message Center post was supplied for this item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: supplied task inputs and pre-check file for Message Center posts; none was supplied.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "record",
-      "claim": "The roadmap item names no licence for the change.",
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this lookup's screens, contents or relationship to the role model.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "The Role groups page in the Microsoft Purview compliance portal now allows admins to look up permissions by roles and memberships.",
+      "source": null,
+      "quote": "Searched: Purview Role groups UI enhancements 562033 lookup; Purview Role groups permissions lookup roles memberships. Read purview/purview-permissions in full and defender-office-365/scc-permissions excerpts; no lookup instructions or detailed behaviour.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "record",
-      "claim": "The roadmap item names no billing meter for the change.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The Role groups page in the Microsoft Purview compliance portal now allows admins to look up permissions by roles and memberships.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the new lookup's screens or operation in November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Purview\" \"Role groups\" \"lookup\"' and '\"Purview\" \"Role groups\" \"look up\" permissions memberships'; opened Permissions in the Microsoft Purview portal and Roles and role groups in Microsoft Defender for Office 365 and Microsoft Purview. No lookup procedure found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "A role grants permissions to perform a set of tasks.",
@@ -190,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "A role group is a set of roles.",
@@ -201,21 +179,54 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Why it matters",
+      "n": 15,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Users assigned as role group members receive the permissions represented by that group.",
+      "claim": "Members are assigned to role groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Generally, add individual users as members to the default role groups as needed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Role group membership identifies holders of security and compliance permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "To grant permissions to a user to perform tasks in Defender for Office 365 or Microsoft Purview, add them to the appropriate role group.",
+      "quote": "Managing permissions in Defender for Office 365 or Microsoft Purview gives users access to security and compliance and governance features that are available within their respective portals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The lookup's default state is unknown: Microsoft has not stated what happens on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Role groups UI enhancements 562033 lookup default; Purview Role groups permissions lookup default automatic rollout. Read roadmap record and purview/purview-permissions; no default or automatic-enablement statement for the lookup.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "Risk assessment: Data exposure; Scope; controls[0].note; Governance controls; rationale: risk",
+      "where": "summary; Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether administrators must act or whether doing nothing changes existing behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Role groups permissions lookup default automatic rollout; Role groups UI enhancements 562033 enable disable. Read roadmap record and purview/purview-permissions; neither states required rollout action or no-action behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].note; Risk assessment; Scope; Governance controls; rationale: risk",
       "type": "role",
-      "claim": "Viewing Role groups in Roles and scopes requires global administrator or Role Management.",
+      "claim": "Viewing Role groups in Roles and scopes requires a global administrator or the Role Management role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "To view Role groups in the Roles and scopes area in the Microsoft Purview portal, users need to be a global administrator or need to be assigned the Role Management role",
@@ -223,18 +234,29 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "Risk assessment: Security & identity; Governance guidance; controls[0].governs",
+      "n": 20,
+      "where": "controls[0].governs; Governance guidance",
       "type": "role",
-      "claim": "Role Management permits viewing, creating and modifying role groups, including membership management.",
+      "claim": "Organization Management holds the Role Management role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "The Role Management role also allows you to view, create, and modify role groups. | Role Management | Manage role group membership and create or delete custom role groups. | Organization Management Purview Administrators |",
+      "quote": "Role Management | Manage role group membership and create or delete custom role groups. | Organization Management Purview Administrators",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 21,
+      "where": "Risk assessment: Security & identity; Governance guidance",
+      "type": "role",
+      "claim": "The Role Management role allows viewing, creating and modifying role groups, including membership changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "The Role Management role allows users to view, create, and modify role groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "Scope",
       "type": "role",
       "claim": "The Purview permissions page says Role Management is assigned only to Organization Management.",
@@ -245,35 +267,13 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "Scope",
       "type": "role",
-      "claim": "The roles reference instead names Organization Management and Purview Administrators as default holders of Role Management.",
+      "claim": "The roles reference instead assigns Role Management to Organization Management and Purview Administrators by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "you need to be assigned the Role Management role, and that role is assigned only to the Organization Management and Purview Administrators role groups by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Purview membership path is Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group you want to add users to. Select Edit on the control bar. On Edit members of the role group, select Choose users or Choose groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to the selected management role group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "The Identity parameter specifies the role group to add a member to. The Member parameter specifies who you want to add to the role group. You can use any value that uniquely identifies the user or group. User ID or user principal name (UPN)",
+      "quote": "that role is assigned only to the Organization Management and Purview Administrators role groups by default.",
       "severity": null,
       "fix": null
     },
@@ -281,10 +281,10 @@
       "n": 24,
       "where": "controls[0].note; Governance guidance: At rollout",
       "type": "role",
-      "claim": "The documented portal procedure for managing membership uses an admin account assigned Role Management.",
+      "claim": "The signed-in administrator managing role group members needs the Role Management role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Sign in to the Microsoft Purview portal by using credentials for an admin account assigned the Role management role. Go to Settings > Roles and scopes to view and manage compliance and governance roles in your organization.",
+      "quote": "Sign in to the Microsoft Purview portal by using credentials for an admin account assigned the Role management role.",
       "severity": null,
       "fix": null
     },
@@ -292,7 +292,7 @@
       "n": 25,
       "where": "controls[0].note; Governance controls",
       "type": "availability",
-      "claim": "The documented security-group membership option is supported only in Microsoft 365 commercial cloud organizations.",
+      "claim": "Security groups are supported only in Microsoft 365 commercial cloud organisations when assigning role group members.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "Security groups are supported only in Microsoft 365 commercial cloud organizations.",
@@ -301,9 +301,42 @@
     },
     {
       "n": 26,
-      "where": "controls[0].governs; controls[0].note; Scope; Governance controls",
+      "where": "controls[0].ui; Governance controls: table",
+      "type": "admin-path",
+      "claim": "The member-addition path is Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Go to Settings > Roles and scopes ... Select Role groups. On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit ... On Edit members of the role group, select Choose users or Choose groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].api; Governance controls: table",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to the specified role group using Exchange PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... User ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1]; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No separate UI or API setting to enable or disable the Role groups lookup is documented as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Role groups permission lookup enable disable Set-RoleGroup Security Compliance PowerShell switch. Read purview/purview-permissions, Add-RoleGroupMember and Set-RoleGroup syntax; no lookup UI switch or automation parameter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].note; Scope; Governance controls",
       "type": "applicability",
-      "claim": "Role group membership governs access to the Role groups page, rather than being a separate lookup setting.",
+      "claim": "Role group membership controls access to the Role groups page containing the lookup, rather than configuring the lookup itself.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "To view Role groups in the Roles and scopes area in the Microsoft Purview portal, users need to be a global administrator or need to be assigned the Role Management role",
@@ -311,46 +344,13 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 30,
       "where": "Risk assessment: Data exposure; Scope; Open questions; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft has not documented additional lookup-specific access requirements or whether read-only roles can use it.",
+      "claim": "Microsoft has not documented any additional access requirement or added access specific to the lookup.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Purview\" \"Role groups\" lookup \"read-only\" default requirements'; opened Purview permissions and the roles reference, including Role Management entries. Found the page-level requirement but no lookup-specific access rule.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].ui; controls[1].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No separate UI or automation setting to enable or disable the Role groups lookup is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Purview role groups lookup enable disable default PowerShell Set-RoleGroup'; opened Purview permissions, the roles reference and Set-RoleGroup, including its syntax and parameters. No lookup switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "front matter: defaultState; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The lookup's default state and what happens without tenant action are not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Purview role groups lookup enable disable default PowerShell Set-RoleGroup' and '\"Purview\" \"Role groups\" lookup \"read-only\" default requirements'; read the roadmap description, Purview permissions, roles reference and Set-RoleGroup. No default or rollout action found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The included licensing model refers to Purview's existing product licensing, with no lookup-specific entitlement published.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "appropriate subscription licenses are required for use of each online service. Any user benefiting from the service requires a license. Users with a Purview role assigned for use in the Microsoft Purview portal.",
+      "quote": "Searched: Purview Role groups permissions lookup roles memberships read only additional role requirements. Read purview/purview-permissions and scc-permissions excerpts; only the page's general access requirement is stated, not lookup-specific access.",
       "severity": null,
       "fix": null
     },
@@ -358,7 +358,7 @@
       "n": 31,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The Purview service description says any user benefiting from the service requires a licence.",
+      "claim": "The Purview service description requires a licence for any user benefiting from the service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "Any user benefiting from the service requires a license.",
@@ -369,40 +369,40 @@
       "n": 32,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The service description includes users assigned a Purview role for portal use among users benefiting from the service.",
+      "claim": "The service description includes users assigned a Purview role for use in the portal as licence beneficiaries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Following are some examples of users benefiting from the service in Microsoft Purview; however, this list isn't exhaustive: Users with a Purview role assigned for use in the Microsoft Purview portal.",
+      "quote": "Following are some examples of users benefiting from the service in Microsoft Purview; however, this list isn't exhaustive: ... Users with a Purview role assigned for use in the Microsoft Purview portal.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "A licence requirement specific to the new lookup has not been published.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The lookup is an option within licensed Purview portal use, represented by the included licensing model and the stated general service requirement.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Purview role groups UI enhancements lookup licensing price requirements read-only'; opened the Purview service description, searched its text for lookup and role groups, and read portal-role licensing and Purview permissions. No lookup-specific licence found.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Any user benefiting from the service requires a license. ... Users with a Purview role assigned for use in the Microsoft Purview portal.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Cost and licensing",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "A price specific to the lookup has not been published.",
+      "claim": "A licence requirement specific to the lookup has not been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Purview role groups UI enhancements lookup licensing price requirements read-only'; opened the Purview service description and searched it for lookup and role groups; read Purview permissions and the roadmap. No lookup-specific price or meter found.",
+      "quote": "Searched: Purview role groups UI enhancements permissions lookup licensing price meter. Read Purview service description licensing requirements, purview-permissions and purview-billing-models; no lookup-specific licence requirement found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Risk assessment: Data exposure",
+      "where": "Cost and licensing; rationale: cost",
       "type": "record",
-      "claim": "The lookup concerns role and membership information identifying Purview permissions.",
+      "claim": "The roadmap item names no licence or meter for the change.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The Role groups page in the Microsoft Purview compliance portal now allows admins to look up permissions by roles and memberships.",
@@ -411,47 +411,47 @@
     },
     {
       "n": 36,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes a lookup and describes no autonomous action.",
+      "where": "Cost and licensing; front matter: cost; rationale: cost",
+      "type": "absence",
+      "claim": "No price or meter specific to the lookup has been published; the low cost assessment addresses known indirect administrative work.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "The Role groups page in the Microsoft Purview compliance portal now allows admins to look up permissions by roles and memberships.",
+      "source": null,
+      "quote": "Searched: Purview role groups UI enhancements permissions lookup licensing price meter. Read Purview service description and purview-billing-models, including pay-as-you-go capability tables; neither publishes a lookup-specific price or meter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "rationale: impact",
-      "type": "role",
-      "claim": "Access to the Role groups page is administrative rather than available to ordinary end users.",
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Settings > Roles and scopes > Role groups opens the Role groups page in the Purview portal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "To view Role groups in the Roles and scopes area in the Microsoft Purview portal, users need to be a global administrator or need to be assigned the Role Management role",
+      "quote": "Go to Settings > Roles and scopes to view and manage compliance and governance roles in your organization. ... Select Role groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Settings > Roles and scopes > Role groups opens the Role groups page in the Microsoft Purview portal.",
+      "where": "Governance controls; rationale: impact",
+      "type": "role",
+      "claim": "The documented Role groups page gate restricts its audience to global administrators or Role Management holders, not ordinary end users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Go to Settings > Roles and scopes to view and manage compliance and governance roles in your organization. Select Role groups.",
+      "quote": "To view Role groups in the Roles and scopes area in the Microsoft Purview portal, users need to be a global administrator or need to be assigned the Role Management role",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-23T09:37:30.194Z",
+    "at": "2026-11-30T06:52:39.730Z",
     "summary": {
       "links": 5,
-      "unreachable": 0,
+      "unreachable": 3,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -462,18 +462,18 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/purview-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
@@ -487,7 +487,7 @@
         "side": "ui",
         "governs": "Who can open and edit Role groups (members of Organization Management, which holds Role Management)",
         "docs": "https://learn.microsoft.com/purview/purview-permissions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Roles and scopes",
@@ -498,16 +498,25 @@
           "Edit members of the role group",
           "Choose users"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Roles and scopes",
+          "Role groups",
+          "Role groups for Microsoft Purview solutions",
+          "role group",
+          "Edit",
+          "Edit members of the role group",
+          "Choose users"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Who can open and edit Role groups (members of Organization Management, which holds Role Management)",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-RoleGroupMember",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -517,6 +526,12 @@
       "date": "2026-11-23",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-23",
+      "status": "verified",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

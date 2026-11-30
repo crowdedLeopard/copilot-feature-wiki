@@ -3,7 +3,7 @@
   "roadmapId": 566529,
   "title": "Microsoft Purview: view-only role management for Global Reader and Security Reader",
   "status": "verified-with-gaps",
-  "date": "2026-11-23",
+  "date": "2026-11-30",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 48,
-    "confirmed": 48,
+    "claims": 55,
+    "confirmed": 55,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: the roadmap facts, documented controls and general Purview licensing requirement are supported. One minor clarification remains: the Entra Global Reader reference says Purview is unsupported, while the Purview permissions page maps that role to a Purview role group.",
+  "summary": "The roadmap facts, licensing background and governance controls are supported. One minor qualification remains: the Entra Global Reader reference says Purview does not support that role, conflicting with the Purview permissions page's mapping; the briefing should report both. The cited Learn pages opened successfully despite the pre-check's rate-limit errors.",
   "claims": [
     {
       "n": 1,
@@ -48,9 +48,9 @@
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Scope; controls[0]",
+      "where": "What's changing; Scope; controls[0].governs",
       "type": "record",
-      "claim": "The addition will be added to Global Reader.",
+      "claim": "The addition goes to Global Reader in Purview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This addition will be added to Global Reader and Security Reader in Purview and Entra.",
@@ -59,9 +59,9 @@
     },
     {
       "n": 4,
-      "where": "summary; What's changing; Scope; controls[0]",
+      "where": "What's changing; Scope; Cost and licensing",
       "type": "record",
-      "claim": "The addition will be added to Security Reader.",
+      "claim": "The addition goes to Global Reader in Entra.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This addition will be added to Global Reader and Security Reader in Purview and Entra.",
@@ -70,9 +70,9 @@
     },
     {
       "n": 5,
-      "where": "What's changing; Scope; Cost and licensing",
+      "where": "What's changing; Scope; controls[0].governs",
       "type": "record",
-      "claim": "The role addition concerns Global Reader and Security Reader in both Purview and Entra.",
+      "claim": "The addition goes to Security Reader in Purview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This addition will be added to Global Reader and Security Reader in Purview and Entra.",
@@ -81,6 +81,17 @@
     },
     {
       "n": 6,
+      "where": "What's changing; Scope; Cost and licensing",
+      "type": "record",
+      "claim": "The addition goes to Security Reader in Entra.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This addition will be added to Global Reader and Security Reader in Purview and Entra.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -91,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -102,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target date is July CY2026.",
@@ -113,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record provides no preview date.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -124,21 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "claim": "The listed clouds are Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
@@ -147,6 +147,28 @@
     },
     {
       "n": 12,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Purview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Purview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-10-01T23:00:07.",
@@ -157,62 +179,73 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "No Message Center post was supplied for this item.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: supplied task, roadmap record and pre-check file for Message Center posts or message_center_post sections; none was supplied.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing",
-      "type": "role",
-      "claim": "Learn says viewing Purview Role groups requires Global Administrator or Role Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "To view Role groups in the Roles and scopes area in the Microsoft Purview portal, users need to be a global administrator or need to be assigned the Role Management role",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
       "where": "What's changing",
       "type": "role",
-      "claim": "Role Management allows users to view, create and modify role groups.",
+      "claim": "The Purview permissions page requires Global Administrator or Role Management to view Role groups in Roles and scopes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "The Role Management role allows users to view, create, and modify role groups.",
+      "quote": "To view **Role groups** in the **Roles and scopes** area in the Microsoft Purview portal, users need to be a global administrator or need to be assigned the *Role Management* role",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing; Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "The cited permissions and roles pages do not list the new view-only role management role or document its portal name.",
+      "where": "What's changing",
+      "type": "role",
+      "claim": "Role Management allows users to view role groups.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview \"view-only role management\"; searched fetched purview-permissions and scc-permissions for view-only role management and variants; neither lists that role.",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "The *Role Management* role allows users to view, create, and modify role groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
       "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap does not explicitly identify the existing Role groups viewing requirement as the gap being closed.",
+      "type": "role",
+      "claim": "Role Management allows users to create role groups.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Microsoft Purview is introducing a new view-only role management role to give admins permissions to see all the member assignments in Purview and Defender portal.",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "The *Role Management* role allows users to view, create, and modify role groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
+      "where": "What's changing",
+      "type": "role",
+      "claim": "Role Management allows users to modify role groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "The *Role Management* role allows users to view, create, and modify role groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "The Purview permissions page does not yet identify the new view-only role management role or how it appears in the portal.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Purview\" \"view-only role management\" default automatically enable disable role Global Reader Security Reader; opened the full Purview permissions page, which does not name the new role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Governance guidance: After rollout; Open questions",
+      "type": "absence",
+      "claim": "The roles and role groups page does not yet list the new view-only role management role.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Purview\" \"view-only role management\" default automatically enable disable role Global Reader Security Reader; searched the fetched scc-permissions text for view-only role management and read the reader-group rows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "Why it matters; rationale: risk",
       "type": "role",
       "claim": "Global Reader can read settings and administrative information across Microsoft 365 services.",
@@ -223,19 +256,19 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 22,
       "where": "Why it matters",
       "type": "role",
       "claim": "Global Reader has documented limitations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
-      "quote": "Global Reader role has the following limitations: ... OneDrive admin center does not support the Global Reader role",
+      "quote": "Global Reader role has the following limitations:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "Why it matters; rationale: risk",
+      "n": 23,
+      "where": "Why it matters",
       "type": "role",
       "claim": "Security Reader members have read-only access to many security features.",
       "status": "supported",
@@ -245,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 24,
       "where": "Why it matters; Risk assessment: Security & identity; rationale: risk",
       "type": "record",
-      "claim": "The new permission is view-only, rather than permission to change assignments.",
+      "claim": "The new permission is view-only, rather than a permission to change assignments.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "a new view-only role management role to give admins permissions to see all the member assignments",
@@ -256,90 +289,57 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Why it matters; summary; front matter: defaultState; Open questions",
+      "n": 25,
+      "where": "front matter: defaultState; summary; Why it matters; Open questions",
       "type": "default",
-      "claim": "Microsoft has not stated whether the new role takes effect automatically or requires tenant action, so the default is unknown.",
+      "claim": "Microsoft has not stated the default or whether tenants must act for the new role to take effect.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview \"view-only role management\" \"automatically\" and \"enable\"; read roadmap description, purview-permissions and scc-permissions. No feature-specific default or required action found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes read-only visibility, not autonomous actions.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "a new view-only role management role to give admins permissions to see all the member assignments in Purview and Defender portal",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Scope",
-      "type": "role",
-      "claim": "The Purview permissions page maps the Entra Global Reader role to the Global Reader Purview role group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "| Global Reader | The read-only version of the Global administrator role. View all settings and administrative information across Microsoft 365. ... | Global Reader |",
-      "severity": "minor",
-      "fix": "After the mapping sentence add: 'The Entra Global Reader reference also says \"Microsoft Purview doesn't support the Global Reader role\", which conflicts with the Purview page's mapping.' The conflicting text is at https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#global-reader."
-    },
-    {
-      "n": 25,
-      "where": "Scope",
-      "type": "role",
-      "claim": "The Purview permissions page maps the Entra Security Reader role to the Security Reader Purview role group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "| Security Reader | View and investigate active threats to your Microsoft 365 users, devices, and content ... | Security Reader |",
+      "quote": "Searched: \"Purview\" \"view-only role management\" default automatically enable disable role Global Reader Security Reader; read the roadmap, Purview permissions and reader-role references; no rollout default or required tenant action was stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Risk assessment: Security & identity; controls[1]; Governance guidance",
+      "where": "Risk assessment: Security & identity; controls[1].governs; Governance controls",
       "type": "role",
-      "claim": "Role Management manages role group membership and creates or deletes custom role groups.",
+      "claim": "Role Management manages role group membership.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "| Role Management | Manage role group membership and create or delete custom role groups. | Organization Management Purview Administrators |",
+      "quote": "| **Role Management** | Manage role group membership and create or delete custom role groups. | Organization Management  Purview Administrators |",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Scope; Governance guidance: Before rollout",
+      "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "The roles and role groups page assigns Role Management to Organization Management by default.",
+      "claim": "Role Management can create custom role groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "| Role Management | Manage role group membership and create or delete custom role groups. | Organization Management Purview Administrators |",
+      "quote": "Manage role group membership and create or delete custom role groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Scope; Governance guidance: Before rollout",
+      "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "The roles and role groups page assigns Role Management to Purview Administrators by default.",
+      "claim": "Role Management can delete custom role groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-      "quote": "that role is assigned only to the Organization Management and Purview Administrators role groups by default.",
+      "quote": "Manage role group membership and create or delete custom role groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "What's changing; Scope",
-      "type": "role",
-      "claim": "The Purview permissions page instead says Role Management is assigned only to Organization Management.",
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "An Entra role takes precedence at runtime when the account also has a scoped Purview role group assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Role Management role (assigned only to the Organization Management role group)",
+      "quote": "If you assign both an Entra role and a scoped Microsoft Purview role group assignment to a user or group (for example, a role group scoped to an Administrative Unit), the Entra role takes precedence at runtime.",
       "severity": null,
       "fix": null
     },
@@ -347,18 +347,7 @@
       "n": 30,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "An Entra role takes precedence at runtime when a user also has a scoped Purview role group assignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "If you assign both an Entra role and a scoped Microsoft Purview role group assignment to a user or group ... the Entra role takes precedence at runtime.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Learn describes the resulting effective permissions as unscoped.",
+      "claim": "Microsoft says effective permissions are unscoped when the Entra role takes precedence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
       "quote": "As a result, the user's effective permissions are unscoped, even if a scoped Microsoft Purview role group assignment also exists.",
@@ -366,164 +355,21 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Tenant role assignment is available in Microsoft Entra admin center at Identity > Roles & admins > role > Add assignments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "Browse to Identity > Roles & admins. ... Select a role name to open the role. ... Select Add assignments",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments assigns a directory role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "Use the Create unifiedRoleAssignment API to assign the role. ... POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[0].note; Governance controls",
-      "type": "role",
-      "claim": "Assigning tenant-scoped Entra roles requires at least Privileged Role Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "Sign in to the Microsoft Entra admin center ... as at least a Privileged Role Administrator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[0].note",
-      "type": "command",
-      "claim": "The request body selects the assigned role through roleDefinitionId.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "\"roleDefinitionId\": \"<ID of role definition>\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[0].note",
-      "type": "command",
-      "claim": "The request body selects the assignee through principalId.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "\"principalId\": \"<Object ID of user or group>\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[0].note; controls[0].scope",
-      "type": "command",
-      "claim": "The request body uses directoryScopeId equal to / for tenant scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "Assign roles with tenant scope ... \"directoryScopeId\": \"/\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[1].ui; Governance controls table; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Purview membership editing uses Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Go to Settings > Roles and scopes ... Select Role groups. ... On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit ... On Edit members of the role group, select Choose users or Choose groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to a management role group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... [-Identity] <RoleGroupIdParameter> -Member <SecurityPrincipalIdParameter> ... User ID or user principal name (UPN)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[1].note; Governance controls",
-      "type": "role",
-      "claim": "The Purview portal procedure for adding role group members requires an admin account assigned Role Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Sign in to the Microsoft Purview portal ... by using credentials for an admin account assigned the Role management role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[1].note",
-      "type": "admin-path",
-      "claim": "The Purview membership editing page also offers Choose groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "On Edit members of the role group, select Choose users or Choose groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[1].note",
-      "type": "availability",
-      "claim": "Security groups in the portal membership procedure are supported only in Microsoft 365 commercial cloud organizations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Security groups are supported only in Microsoft 365 commercial cloud organizations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[1].note; What's changing",
-      "type": "role",
-      "claim": "The documented write-capable Role Management role is distinct from the roadmap's new view-only role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "The Role Management role allows users to view, create, and modify role groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[2].ui; controls[2].api; Governance controls",
-      "type": "absence",
-      "claim": "No separate UI or API control is documented to enable, disable or withhold the new role independently of Global Reader and Security Reader.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview \"view-only role management\" \"enable\"; Purview \"view only\" \"role management\" role assignments separate setting PowerShell. Read purview-permissions, scc-permissions and Entra assignment documentation; no specific switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "front matter: licensing.model and licensing.notes; Cost and licensing",
+      "n": 31,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The included licensing model reflects the existing Purview subscription requirement, not a published separate entitlement for the new role.",
+      "claim": "The licensing model is included under existing Purview subscription requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "appropriate subscription licenses are required for use of each online service. ... Any user benefiting from the service requires a license.",
+      "quote": "appropriate subscription licenses are required for use of each online service.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 32,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft lists users assigned a Purview role for portal use among users requiring a licence.",
+      "claim": "Microsoft lists users assigned a Purview role for use in the portal among users who need a licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "Any user benefiting from the service requires a license. ... Users with a Purview role assigned for use in the Microsoft Purview portal.",
@@ -531,37 +377,268 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Cost and licensing; licensing.notes; Open questions; rationale: cost",
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "No licence, price or meter specific to this new view-only role is published in the sources found.",
+      "claim": "A licence specific to the new view-only role management role is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview \"view-only role management\" \"license\"; Purview \"view-only role management\" default enable disable Global Reader Security Reader license pricing. Read Purview service description, permissions and roles pages; no role-specific charge found.",
+      "quote": "Searched: \"Purview\" \"view-only role management\" license licensing price meter; opened the Purview service description and permissions page, and read billing-models search excerpts; no licence specific to this new role was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "A meter specific to the new view-only role management role is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Purview\" \"view-only role management\" license licensing price meter; read the service description and billing-models search excerpts covering pay-as-you-go capabilities and units; no meter for this role was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "A price for this specific role is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Purview\" \"view-only role management\" license licensing price meter; read the service description, permissions page and billing-models search excerpts; no price specific to this role was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Purview permissions page names no licence among its requirements.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Purview\" \"view-only role management\" license licensing price meter; read the full Purview permissions page, including the Role Management prerequisite and role-group procedures; no licence prerequisite is listed there.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap item names no licence.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Purview is introducing a new view-only role management role to give admins permissions to see all the member assignments in Purview and Defender portal. This addition will be added to Global Reader and Security Reader in Purview and Entra.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope",
+      "type": "role",
+      "claim": "The Purview permissions page maps Entra Global Reader to the Global Reader Purview role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "For more information, see [Global Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#global-reader). | Global Reader |",
+      "severity": "minor",
+      "fix": "After the mapping sentence add: 'The Entra Global Reader reference also says \"Microsoft Purview doesn't support the Global Reader role\", which conflicts with the Purview page's mapping.' Cite https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#global-reader."
+    },
+    {
+      "n": 39,
+      "where": "Scope",
+      "type": "role",
+      "claim": "The Purview permissions page maps Entra Security Reader to the Security Reader Purview role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "For more information, see [Security Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#security-reader). | Security Reader |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "The roles and role groups page assigns Role Management to Organization Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
+      "quote": "| **Role Management** | Manage role group membership and create or delete custom role groups. | Organization Management  Purview Administrators |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "The roles and role groups page assigns Role Management to Purview Administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/scc-permissions",
+      "quote": "| **Purview Administrators** | Create, edit, and delete domains and perform role assignments. | Admin Unit Extension Manager  Purview Domain Manager  Role Management |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope",
+      "type": "role",
+      "claim": "The Purview permissions page says Role Management is assigned only to Organization Management, in disagreement with the roles table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "the *Role Management* role (assigned only to the *Organization Management* role group).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Entra tenant role assignments are made at Identity > Roles & admins > role > Add assignments in the Microsoft Entra admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Browse to **Identity** > **Roles & admins**. ... Select a role name to open the role. ... Select **Add assignments** and then select the users, groups, or agent identities you want to assign to this role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments assigns an Entra directory role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Use the [Create unifiedRoleAssignment](/en-us/graph/api/rbacapplication-post-roleassignments) API to assign the role. ... POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Entra role assignment requires at least Privileged Role Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference#privileged-role-administrator).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "roleDefinitionId specifies the role definition being assigned, here Global Reader or Security Reader.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "\"roleDefinitionId\": \"<ID of role definition>\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "principalId specifies the assignee object ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "\"principalId\": \"<Object ID of user or group>\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "Cost and licensing",
+      "where": "controls[0].note; controls[0].scope",
+      "type": "command",
+      "claim": "directoryScopeId is / for tenant-scoped role assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Set tenant as scope of role assignment. ... $directoryScope = '/'",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Purview membership is added at Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "On **Role groups for Microsoft Purview solutions**, select a Microsoft Purview role group you want to add users to. Select **Edit** on the control bar. ... On **Edit members of the role group**, select **Choose users** or **Choose groups**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds the named user to the target role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "The Identity parameter specifies the role group to add a member to. ... The Member parameter specifies who you want to add to the role group. ... User ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "The signed-in administrator needs Role Management to add users through the Purview portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Sign in to the [Microsoft Purview portal](https://purview.microsoft.com) by using credentials for an admin account assigned the *Role management* role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].note",
+      "type": "admin-path",
+      "claim": "The Purview membership page also offers Choose groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "On **Edit members of the role group**, select **Choose users** or **Choose groups**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].note",
+      "type": "availability",
+      "claim": "Security groups are supported in the Purview membership procedure only in Microsoft 365 commercial cloud organizations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Security groups are supported only in Microsoft 365 commercial cloud organizations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].ui; controls[2].api; controls[2].note; Governance controls",
       "type": "absence",
-      "claim": "The Purview permissions page's requirements and the roadmap description name no licence.",
+      "claim": "No separate UI setting or API is documented to grant, withhold or remove the new role independently of Global Reader and Security Reader.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: fetched purview-permissions for licen and read its role-management requirements; licence references are links for other solutions, not a prerequisite here. Read the complete roadmap description; it names no licence.",
+      "quote": "Searched: \"Purview\" \"view-only role management\" default automatically enable disable role Global Reader Security Reader; \"Purview\" \"view-only role management\" PowerShell Set-RoleGroup Remove-ManagementRoleEntry separate disable; read permissions and PowerShell search excerpts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Settings > Roles and scopes > Role groups reaches the Purview portal's role group listing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Go to **Settings** > **Roles and scopes** to view and manage compliance and governance roles in your organization. ... Select **Role groups**.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-23T04:15:53.122Z",
+    "at": "2026-11-30T06:52:39.867Z",
     "summary": {
       "links": 7,
-      "unreachable": 0,
+      "unreachable": 5,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -572,28 +649,28 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/purview-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/defender-office-365/scc-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
@@ -607,30 +684,35 @@
         "side": "ui",
         "governs": "Who holds Global Reader and Security Reader, the roles the new view-only role is added to",
         "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Identity",
           "Roles & admins",
           "role",
           "Add assignments"
         ],
-        "missing": []
+        "missing": [
+          "Identity",
+          "Roles & admins",
+          "role",
+          "Add assignments"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Who holds Global Reader and Security Reader, the roles the new view-only role is added to",
         "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/roleManagement/directory",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Who can manage Purview role group membership (members of role groups holding the Role Management role)",
         "docs": "https://learn.microsoft.com/purview/purview-permissions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Roles and scopes",
@@ -641,16 +723,25 @@
           "Edit members of the role group",
           "Choose users"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Roles and scopes",
+          "Role groups",
+          "Role groups for Microsoft Purview solutions",
+          "role group",
+          "Edit",
+          "Edit members of the role group",
+          "Choose users"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Who can manage Purview role group membership (members of role groups holding the Role Management role)",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-RoleGroupMember",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -672,6 +763,12 @@
       "date": "2026-11-23",
       "status": "held",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-23",
+      "status": "verified-with-gaps",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

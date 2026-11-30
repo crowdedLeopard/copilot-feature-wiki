@@ -2,55 +2,47 @@
   "slug": "microsoft-purview-data-security-investigations-introducing-new-ai-analysis-capabilities",
   "roadmapId": 518228,
   "title": "Microsoft Purview Data Security Investigations: investigation context for AI, Search with AI and refined vector search and categorisation",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-11-30",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
-  "notes": [
-    "claim 82: severity blocker on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
-  ],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-11-30",
-    "reasons": [
-      "2 blocking findings (claims 30, 31)"
-    ]
-  },
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
-    "claims": 93,
-    "confirmed": 86,
-    "unconfirmed": 3,
-    "contradicted": 4,
-    "blocker": 2,
-    "major": 2,
-    "minor": 3
+    "claims": 94,
+    "confirmed": 94,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 1
   },
-  "summary": "Hold: the briefing overstates both per-run AI charges and who can run AI analysis. Microsoft documents no additional compute-unit charge for vector queries and excludes Contributors from AI job execution; the administrative paths and licensing model are supported.",
+  "summary": "The briefing passes: its roadmap facts, billing model, AI behaviours and control paths are supported by Microsoft documentation. A separate Microsoft access-settings page names a Manager role group that disagrees with the cited permissions page; the briefing should acknowledge that documentation discrepancy.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing; Scope",
+      "where": "front matter: products; What's changing",
       "type": "record",
-      "claim": "Roadmap item 518228 is Launched.",
+      "claim": "The feature belongs to Microsoft Purview.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"products\": [\"Microsoft Purview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: releasePhase",
+      "where": "front matter: status; What's changing; Scope",
       "type": "record",
-      "claim": "The release phases are General Availability and Preview.",
+      "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
@@ -100,9 +92,31 @@
     },
     {
       "n": 7,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-02-03T00:15:51.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-03T00:15:51\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "title; What's changing",
       "type": "record",
-      "claim": "The roadmap introduces investigative context to focus AI results.",
+      "claim": "The roadmap introduces investigative context for higher-quality AI results.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "including options to add investigative context for higher-quality results",
@@ -110,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 10,
       "where": "title; What's changing",
       "type": "record",
       "claim": "The roadmap describes improvements to vector search relevance.",
@@ -121,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
       "where": "title; What's changing",
       "type": "record",
       "claim": "The roadmap describes improvements to content categorisation.",
@@ -132,21 +146,54 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 12,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap introduces natural-language AI search through keywords, metadata and embeddings.",
+      "claim": "The roadmap introduces an AI-powered search using natural language to locate files.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "we've launched a new AI-powered search function that lets investigators use natural language to locate specific files by searching through keywords, metadata, and embeddings.",
+      "quote": "we've launched a new AI-powered search function that lets investigators use natural language to locate specific files",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says the new search searches keywords.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "by searching through keywords, metadata, and embeddings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says the new search searches metadata.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "by searching through keywords, metadata, and embeddings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says the new search searches embeddings.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "by searching through keywords, metadata, and embeddings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Data Security Investigations gathers investigation content and analyses it with AI.",
+      "claim": "Data Security Investigations collects incident-related content into investigations for analysis.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-investigation",
       "quote": "create and manage an investigation for collection and analysis activities.",
@@ -154,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing: Investigation context; summary",
-      "type": "behaviour",
-      "claim": "Investigators can enter context in Additional context for AI on the Create an investigation dialog.",
+      "n": 17,
+      "where": "What's changing: Investigation context",
+      "type": "admin-path",
+      "claim": "The Create an investigation dialog has an Additional context for AI field.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-investigation",
       "quote": "consider including Find instances of bribery in the Additional context for AI field on the Create an investigation dialog",
@@ -165,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 18,
       "where": "What's changing: Investigation context",
       "type": "behaviour",
-      "claim": "Any AI-related analysis in an investigation includes its supplied context.",
+      "claim": "Any AI-related investigation analysis includes the provided context.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-investigation",
       "quote": "Any AI-related analysis for an investigation includes the context you provide for a new or existing investigation.",
@@ -176,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 19,
       "where": "What's changing: Investigation context",
       "type": "behaviour",
-      "claim": "Context-related categories are automatically included in AI-suggested categories and risk examinations.",
+      "claim": "Context-related categories are included in AI-suggested categories.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-investigation",
       "quote": "Context-related categories are automatically included in AI-suggest categories and risk examinations for investigations including a custom context statement.",
@@ -187,7 +234,18 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 20,
+      "where": "What's changing: Investigation context",
+      "type": "behaviour",
+      "claim": "Context-related categories are included in risk examinations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-investigation",
+      "quote": "Context-related categories are automatically included in AI-suggest categories and risk examinations for investigations including a custom context statement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "What's changing: Investigation context",
       "type": "behaviour",
       "claim": "Investigation context can be added or edited at any time.",
@@ -198,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Why it matters; Governance guidance",
+      "n": 22,
+      "where": "What's changing; Why it matters; Governance",
       "type": "behaviour",
-      "claim": "Categorisation and risk examinations must be rerun after context changes.",
+      "claim": "Categorisation must be rerun after context changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-investigation",
       "quote": "you must rerun categorization and risk examinations after any context changes.",
@@ -209,10 +267,21 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 23,
+      "where": "What's changing; Why it matters; Governance",
+      "type": "behaviour",
+      "claim": "Risk examinations must be rerun after context changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-investigation",
+      "quote": "you must rerun categorization and risk examinations after any context changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "What's changing: Investigation context",
       "type": "behaviour",
-      "claim": "All context statement changes are recorded as investigation extended properties.",
+      "claim": "Every context statement change is recorded as an extended investigation property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-investigation",
       "quote": "All changes to context statements are automatically recorded as extended properties for an investigation.",
@@ -220,19 +289,19 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing: Search with AI; Why it matters",
-      "type": "behaviour",
-      "claim": "The investigator selects Ask AI (preview) mode on an investigation's Analysis tab.",
+      "n": 25,
+      "where": "What's changing: Search with AI",
+      "type": "admin-path",
+      "claim": "Search with AI is selected using Ask AI (preview) mode on an investigation's Analysis tab.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
-      "quote": "In an investigation, select the Analyze card or the Analysis tab. Select Ask AI (preview) mode.",
+      "quote": "In an investigation, select the Analyze card or the Analysis tab.\n2. Select Ask AI (preview) mode.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing: Search with AI; summary",
+      "n": 26,
+      "where": "summary; What's changing: Search with AI",
       "type": "behaviour",
       "claim": "Search with AI accepts natural-language questions or keywords.",
       "status": "supported",
@@ -242,7 +311,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 27,
       "where": "What's changing: Search with AI",
       "type": "behaviour",
       "claim": "Search with AI returns matching investigation items.",
@@ -253,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "n": 28,
+      "where": "What's changing; Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "Search with AI provides a high-level summary of its results.",
+      "claim": "Search with AI returns a high-level summary of the results.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
       "quote": "In addition to relevant items, search results also include a high-level summary of all results.",
@@ -264,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Risk assessment; Governance guidance",
+      "n": 29,
+      "where": "What's changing; Risk assessment; Governance",
       "type": "behaviour",
-      "claim": "The Search with AI summary cites specific returned items.",
+      "claim": "The Search with AI summary contains citations to specific returned items.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
       "quote": "The summary includes citations to specific items returned by the search and relevance scores for each item.",
@@ -275,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 30,
       "where": "What's changing: Search with AI",
       "type": "behaviour",
-      "claim": "Search with AI includes relevance scores for individual items.",
+      "claim": "Search with AI results include relevance scores for each item.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
       "quote": "The summary includes citations to specific items returned by the search and relevance scores for each item.",
@@ -286,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 31,
       "where": "What's changing: Search with AI",
       "type": "behaviour",
-      "claim": "Search with AI now incorporates item metadata including file type, size and version.",
+      "claim": "Search with AI now includes item metadata such as file type, size and version.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
       "quote": "Search with AI (preview) now includes metadata for data items, which helps you narrow down relevant items based on item file types, sizes, versions, and more.",
@@ -297,32 +366,32 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 32,
       "where": "What's changing: Search with AI",
       "type": "behaviour",
-      "claim": "Standard search mode runs vector search.",
+      "claim": "Standard mode runs vector search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
-      "quote": "To create a vector search, complete the following steps: ... Select Standard mode.",
+      "quote": "Select Standard mode.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 33,
       "where": "What's changing: Search with AI",
       "type": "behaviour",
-      "claim": "Vector search assigns High, Medium or Low relevance scores.",
+      "claim": "Vector search relevance scores are High, Medium or Low.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
-      "quote": "High: Strong connection signals, highly relevant vector search results. Medium: Moderate connection signals, likely relevant vector search results. Low: Weak connection signals, possibly less relevant vector search results.",
+      "quote": "High: Strong connection signals, highly relevant vector search results.\nMedium: Moderate connection signals, likely relevant vector search results.\nLow: Weak connection signals, possibly less relevant vector search results.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 34,
       "where": "What's changing: Search with AI",
       "type": "behaviour",
-      "claim": "Categorisation provides Standard and Advanced processing options.",
+      "claim": "Categorisation offers Standard and Advanced processing options.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
       "quote": "Select the Standard or Advanced categorization option.",
@@ -330,19 +399,19 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 35,
       "where": "What's changing: Search with AI",
       "type": "absence",
-      "claim": "Learn does not identify which described vector-search and categorisation behaviours constitute this roadmap item's improvements.",
+      "claim": "Learn does not identify which listed behaviours implement the roadmap's vector-search and categorisation improvements.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Data Security Investigations AI search natural language investigative context and Search with AI cost compute. Read the complete AI analysis article; it describes current behaviour without tying specific changes to roadmap 518228.",
+      "quote": "Searched: Data Security Investigations AI analysis investigation context billing permissions; read AI analysis and AI concepts pages and roadmap 518228. No explicit mapping of Standard/Advanced processing or relevance labels to this roadmap item.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "summary; What's changing; Risk assessment; Scope; controls[3].note",
+      "n": 36,
+      "where": "summary; What's changing; Risk assessment; Scope; Governance",
       "type": "availability",
       "claim": "Microsoft Learn labels Search with AI as preview.",
       "status": "supported",
@@ -352,76 +421,21 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "summary",
-      "type": "cost",
-      "claim": "Each AI run draws pay-as-you-go compute units.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
-      "quote": "Vector search queries don't add any extra compute unit related capacity costs because the system already processes these scoped items.",
-      "severity": "blocker",
-      "fix": "Replace 'Each AI run draws pay-as-you-go compute units' with 'Categorisation and examination consume pay-as-you-go compute units'. The AI analysis page explicitly excludes additional vector-query compute costs and publishes no per-query charge for Search with AI."
-    },
-    {
-      "n": 31,
-      "where": "Why it matters",
-      "type": "role",
-      "claim": "Anyone who can open an investigation can read its Search with AI digest.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Data Security Investigations Search with AI permissions identity runs investigator context admin switch. Read permissions, investigation and AI analysis pages; none states that every user able to open an investigation can read Search with AI summaries.",
-      "severity": "blocker",
-      "fix": "Replace 'so whoever can open the investigation can read a digest of sensitive mail, files and chats without going through each item' with 'so its summary can surface sensitive content without the investigator reading each returned item'. Do not equate investigation access with permission to use or read Search with AI."
-    },
-    {
-      "n": 32,
-      "where": "Why it matters",
-      "type": "cost",
-      "claim": "Categorisation can consume significant compute units even for a small investigation scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
-      "quote": "Using categorization in Data Security Investigations might require a significant number of compute units, even for smaller amounts of data included in an investigation scope.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Why it matters; rationale: impact",
-      "type": "role",
-      "claim": "These investigator tools are not delivered to ordinary users without Data Security Investigations permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "To enable users to access Data Security Investigations capabilities and features in the Microsoft Purview portal, assign users the appropriate permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
+      "n": 37,
       "where": "front matter: defaultState; Why it matters",
       "type": "default",
-      "claim": "The context and Search with AI capabilities are user-opt-in within configured Data Security Investigations.",
+      "claim": "The new context and Ask AI capabilities are user-opt-in choices once Data Security Investigations is configured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
-      "quote": "Select Ask AI (preview) mode. Searched: Search with AI additional context administrator disable setting; read AI analysis, investigation and billing pages. Context is optional, and no separate administrator enablement switch was documented.",
+      "quote": "Select Ask AI (preview) mode.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[3].ui; controls[3].api; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft documents no separate administrator UI or API switch for Search with AI.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Data Security Investigations Search with AI Ask AI additional context administrator disable setting compute unit cost pricing; Data Security Investigations context disable admin settings. Read AI analysis, permissions, investigation and billing; no separate switch appeared.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Why it matters; Scope",
+      "n": 38,
+      "where": "Why it matters; Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Data Security Investigations requires both storage and AI capacity billing configuration before use.",
+      "claim": "Both storage and AI capacity billing must be configured before Data Security Investigations can be used.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
       "quote": "Before you can use Data Security Investigations in your organization, you must configure both billing models.",
@@ -429,29 +443,128 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[0].note; Scope; Governance controls",
-      "type": "applicability",
-      "claim": "Data Security Investigations access is governed by its dedicated role groups and the Purview groups that include its roles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "Members of these role groups have Data Security Investigations access without needing explicit assignment to a Data Security Investigations-specific role group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Data exposure; Governance controls",
-      "type": "role",
-      "claim": "Admins, Investigators and Reviewers can run categorisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "Run categorization activities | Yes | Yes | Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 39,
+      "where": "Why it matters; rationale: impact",
+      "type": "role",
+      "claim": "These investigation tools are restricted by Data Security Investigations permissions rather than delivered to ordinary users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
+      "quote": "To enable users to access Data Security Investigations capabilities and features in the Microsoft Purview portal, assign users the appropriate permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is consumption through storage and AI compute meters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "This billing combination is based on the storage meter and AI capacity models.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Billing is not based on a dedicated enterprise plan or licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "It isn't based on a dedicated enterprise plan or license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Meters",
+      "type": "cost",
+      "claim": "Storage is pay-as-you-go per gigabyte per month across all investigations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "You pay for storage on a gigabyte (GB) per month basis for stored data associated with all investigations in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Meters; rationale: cost",
+      "type": "cost",
+      "claim": "Data Security Investigations Compute Units measure AI analysis computing capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Data Security Investigations Compute Units (compute unit) measure the computational capacity needed to run the AI analysis within Data Security Investigations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: Meters; front matter: cost",
+      "type": "cost",
+      "claim": "AI capacity is pay-as-you-go, charging only compute units used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Data Security Investigations uses the pay-as-you-go billing model for AI capacity. You need compute units for deep analysis and AI-related processing in your investigations. You pay only for the compute units you use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Meters; Scope: Prerequisites",
+      "type": "licensing",
+      "claim": "Pay-as-you-go billing is linked to an Azure subscription in the same tenant as Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Storage meter billing requires a link to an Azure subscription for pay-as-you-go billing.\nAn Azure subscription in the same tenant as Microsoft Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope: Prerequisites",
+      "type": "licensing",
+      "claim": "Configuration requires an Azure resource group in that subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "An Azure subscription in the same tenant as Microsoft Purview.\nAn Azure resource group in that subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].note",
+      "type": "role",
+      "claim": "Billing setup lists Global Administrator as a prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "The Global Administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].note",
+      "type": "role",
+      "claim": "Billing setup requires resource group Owner or Contributor.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "The resource group Owner or Contributor role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].note",
+      "type": "role",
+      "claim": "Configuring AI capacity requires membership in Data Security Investigations Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "To configure the AI capacity for Data Security Investigations, you must be a member of the Data Security Investigations Admins role group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "AI compute processing uses GPU resources in Azure datacentres.",
@@ -462,21 +575,21 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Data exposure",
+      "n": 51,
+      "where": "Risk assessment: Data exposure; controls[1].note",
       "type": "availability",
-      "claim": "AI processing locations can be Australia/New Zealand, Europe, United Kingdom or United States.",
+      "claim": "AI processing locations selectable at setup are Australia/New Zealand, Europe, United Kingdom and United States.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "You can choose where to use compute units from any of the following locations: Australia/New Zealand (ANZ), Europe (EU), United Kingdom (UK), United States (US)",
+      "quote": "Australia/New Zealand (ANZ)\nEurope (EU)\nUnited Kingdom (UK)\nUnited States (US)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Data exposure; Governance guidance",
+      "n": 52,
+      "where": "Risk assessment: Data exposure; Governance: Before rollout",
       "type": "behaviour",
-      "claim": "Administrators can opt in to AI processing anywhere in the world.",
+      "claim": "Admins can opt in to AI processing anywhere in the world.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
       "quote": "You can opt in to having compute units provisioned and AI analysis processing done anywhere in the world",
@@ -484,7 +597,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 53,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Microsoft recommends processing anywhere with available GPU capacity.",
@@ -495,175 +608,43 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The tools introduce no new identity.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Data Security Investigations Search with AI permissions identity runs investigator context admin switch. Read permissions, AI analysis, investigation and billing; these describe access roles, not the execution identity of the AI backend.",
-      "severity": "major",
-      "fix": "Replace 'No new identity: the tools run inside the investigation under the investigator's Purview role' with 'Access to Data Security Investigations capabilities is controlled through Purview permissions'. The permissions page establishes access, not an execution-identity mechanism."
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment; controls[0].note; Scope; Governance guidance",
-      "type": "role",
-      "claim": "Compliance Administrator includes Data Security Investigation Admin and gives administrative access without a dedicated assignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "Compliance Administrator | Data Security Investigation Admin | Full administrative access",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment; controls[0].note; Scope; Governance guidance",
-      "type": "role",
-      "claim": "Organization Management includes Data Security Investigation Admin and Contributor.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "Organization Management | Data Security Investigation Admin, Data Security Investigation Contributor | Administrative and contributor access",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[0].note; Scope",
-      "type": "role",
-      "claim": "Data Security Management includes the Data Security Investigation Contributor role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "Data Security Management | Data Security Investigation Contributor | Contributor access",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[0].note; Scope",
-      "type": "role",
-      "claim": "Insider Risk Management includes the Data Security Investigation Contributor role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "Insider Risk Management | Data Security Investigation Contributor | Contributor access",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Scope",
-      "type": "role",
-      "claim": "The Contributor role excludes AI job execution.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "This role doesn't include access to data storage, AI job execution, or the Pay-as-you-go usage dashboard.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The investigator chooses whether to examine, categorise or add returned items to the mitigation plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
-      "quote": "Use actions on the command bar to examine, categorize, or add one or more items to your mitigation plan.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Categorisation results depend on relevance thresholds.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
-      "quote": "Items that score below the relevance threshold for a category aren't included in the results for that category, even if the items exist in the investigation scope.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Categorisation results can change when categories are updated.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
-      "quote": "When you add new categories or change existing categories between Standard and Advanced processing, the system reprocesses those categories. Because relevance is evaluated per category, results may differ based on the categories you select.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Microsoft advises examination for comprehensive item-level analysis.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
-      "quote": "If your investigation requires analysis of all items in scope rather than a prioritized subset, use examination tools to perform item-level analysis on selected data items.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "front matter: licensing.model and notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Data Security Investigations uses consumption billing for storage and AI compute rather than a dedicated enterprise plan or licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Billing in Data Security Investigations is based solely on the combination of the amount of stored data and the associated computing capacity needed for AI analysis. It isn't based on a dedicated enterprise plan or license.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 54,
-      "where": "Cost and licensing: Meters; front matter: cost; rationale: cost",
+      "where": "summary; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "The pay-as-you-go storage meter bills stored investigation data per GB per month.",
+      "claim": "Categorisation consumes compute units.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "The storage meter for Data Security Investigations uses the pay-as-you-go billing model. You pay for storage on a gigabyte (GB) per month basis for stored data associated with all investigations in your organization.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
+      "quote": "Categorization takes time to complete. The completion time depends on the data volume and consumes AI capacity (compute units).",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Cost and licensing: Meters; front matter: cost; rationale: cost",
+      "where": "summary; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "AI capacity uses Data Security Investigations Compute Units with pay-as-you-go charges for units used.",
+      "claim": "Examination consumes compute units.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Data Security Investigations uses the pay-as-you-go billing model for AI capacity. You need compute units for deep analysis and AI-related processing in your investigations. You pay only for the compute units you use.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
+      "quote": "Using examination in Data Security Investigations might require a significant number of compute units, even for smaller amounts of data included in an investigation scope.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Cost and licensing: Meters; Scope; rationale: cost",
+      "where": "Why it matters",
       "type": "cost",
-      "claim": "Billing requires an Azure subscription and resource group in the same tenant as Purview.",
+      "claim": "Categorisation can consume significant compute units even on small scopes.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "An Azure subscription in the same tenant as Microsoft Purview. An Azure resource group in that subscription.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
+      "quote": "Using categorization in Data Security Investigations might require a significant number of compute units, even for smaller amounts of data included in an investigation scope.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "Cost and licensing: Meters",
+      "where": "Cost and licensing: Categorisation",
       "type": "cost",
-      "claim": "The billing page directs readers to Azure Microsoft Purview pricing for storage rates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "For more data storage rates and pricing, see Data Security Investigations storage meter pricing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Cost and licensing: What the new tools draw",
-      "type": "cost",
-      "claim": "Categorisation compute requirements are proportional to the selected category count.",
+      "claim": "Categorisation compute requirements are proportional to selected category count.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
       "quote": "The compute unit requirements are directly proportional to the number of categories selected, not the size of the data.",
@@ -671,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Cost and licensing: What the new tools draw; Governance guidance",
+      "n": 58,
+      "where": "Cost and licensing: Categorisation",
       "type": "cost",
-      "claim": "Adding new categories to an existing categorisation charges only for processing those new categories.",
+      "claim": "Adding new categories charges only compute needed for those new categories.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
       "quote": "When you add new categories to an existing categorization, you pay only for the compute units needed to process the new categories.",
@@ -682,21 +663,21 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Why it matters; Cost and licensing; Governance guidance; rationale: cost",
+      "n": 59,
+      "where": "Why it matters; Cost and licensing: Context; Governance; rationale: cost",
       "type": "cost",
-      "claim": "Rerunning categorisation and examinations after context changes consumes compute units again.",
+      "claim": "Rerunning categorisation and risk examinations after editing context incurs compute consumption again.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
-      "quote": "Selecting existing categories in a new run reprocesses the category. ... Using examination in Data Security Investigations might require a significant number of compute units",
+      "quote": "Selecting existing categories in a new run reprocesses the category.\nThe completion time depends on the data volume and consumes AI capacity (compute units).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Cost and licensing: Vector search; Open questions",
+      "n": 60,
+      "where": "Cost and licensing: Vector search",
       "type": "cost",
-      "claim": "The AI analysis page states that vector queries incur no additional compute-unit costs.",
+      "claim": "The AI analysis page states vector search queries add no extra compute unit costs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
       "quote": "Vector search queries don't add any extra compute unit related capacity costs because the system already processes these scoped items.",
@@ -704,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Cost and licensing: Vector search; Governance guidance; Open questions",
+      "n": 61,
+      "where": "Cost and licensing: Vector search; Governance: After rollout",
       "type": "cost",
-      "claim": "The billing dashboard reports Interactive AI storage and compute supporting semantic search and AI-suggested categories.",
+      "claim": "The billing dashboard lists Interactive AI storage and compute supporting semantic search and AI-suggested categories.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
       "quote": "Interactive AI: Storage and compute supporting semantic search and AI suggested categories.",
@@ -715,32 +696,21 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Cost and licensing: Search with AI; Open questions",
-      "type": "absence",
-      "claim": "A compute-unit consumption amount per Search with AI query is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Data Security Investigations Search with AI cost compute; Ask AI compute unit cost pricing. Read AI analysis, billing and azure.microsoft.com/en-us/pricing/details/purview/. The pricing page gives a CU/hour meter, not units consumed per Search with AI query.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Cost and licensing: Spend visibility; controls[2].governs",
+      "n": 62,
+      "where": "Cost and licensing: Spend visibility; controls[2]",
       "type": "behaviour",
-      "claim": "The Usage dashboard shows storage and compute-unit usage per investigation and process.",
+      "claim": "The Usage dashboard reports storage and compute usage per investigation and process.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "The data storage usage for each investigation and the total for each process. ... The compute unit usage for each investigation and the total for each process.",
+      "quote": "The data storage usage for each investigation and the total for each process.\nThe compute unit usage for each investigation and the total for each process.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 63,
       "where": "Cost and licensing: Spend visibility; controls[2].note",
       "type": "behaviour",
-      "claim": "Billing data may take up to 48 hours to appear on the dashboard.",
+      "claim": "Billing data can take up to 48 hours to appear in the dashboard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
       "quote": "It might take up to 48 hours for the latest billing data to show up on the Pay-as-you-go usage dashboard for your organization.",
@@ -748,73 +718,7 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Cost and licensing; Governance guidance; Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft recommends Azure budgets and spending alerts for the linked investigation resource group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Create budgets for the Data Security Investigations resource group and meter level. Configure alerts when spending approaches defined thresholds",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Cost and licensing: Spend visibility",
-      "type": "cost",
-      "claim": "Cancelling a running job does not remove charges for compute units already consumed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "If you cancel an in-progress job (such as Add to scope, Categorization, or Examination), you still pay for any compute units consumed before the cancellation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "Add to scope must complete before categorisation can be configured.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
-      "quote": "Add to scope must complete before you can configure categorization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "Add to scope must complete before vector search can run.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
-      "quote": "Add to scope must complete before you can use vector search.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "Add to scope must complete before Search with AI can run.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
-      "quote": "Add to scope must complete before you can use Search with AI (preview).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Role group permission changes may take up to 30 minutes to apply.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "After you configure your role groups, it might take up to 30 minutes for the role group permissions to apply to assigned users across your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
+      "n": 64,
       "where": "controls[2].note; Governance controls",
       "type": "role",
       "claim": "Only users assigned the Data Security Investigations Admin role can access the Usage dashboard.",
@@ -825,167 +729,255 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "Role group members are selected at Microsoft Purview portal > Settings > Roles and groups > Role groups > role group > Edit > Choose users.",
+      "n": 65,
+      "where": "Cost and licensing: Spend visibility; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft recommends Azure budgets for the Data Security Investigations resource group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Create budgets for the Data Security Investigations resource group and meter level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Cost and licensing: Spend visibility; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft recommends spending threshold alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Configure alerts when spending approaches defined thresholds (for example, 50%, 75%, or 90%).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Cost and licensing: Spend visibility",
+      "type": "cost",
+      "claim": "Cancelling a running job does not waive charges for compute already consumed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "If you cancel an in-progress job (such as Add to scope, Categorization, or Examination), you still pay for any compute units consumed before the cancellation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Categorisation results depend on relevance thresholds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
+      "quote": "Items that score below the relevance threshold for a category aren't included in the results for that category",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Categorisation results can change when categories are updated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
+      "quote": "Because relevance is evaluated per category, results may differ based on the categories you select.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Learn recommends examination when comprehensive item analysis is required.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
+      "quote": "If your investigation requires analysis of all items in scope rather than a prioritized subset, use examination tools to perform item-level analysis on selected data items.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Risk assessment; controls[0].note; Governance controls; rationale: risk",
+      "type": "role",
+      "claim": "Admins, Investigators and Reviewers can run categorisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "Select Settings ... select Roles and groups, then select Role groups in the left navigation. Select the Data Security Investigations Admins role group, then select Edit. Select Choose users",
+      "quote": "| Run categorization activities | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Risk assessment; controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Admins, Investigators and Reviewers can run examination.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
+      "quote": "| Run examination activities | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Risk assessment; controls[0].note; Governance controls; rationale: risk",
+      "type": "role",
+      "claim": "Admins, Investigators and Reviewers can run vector searches.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
+      "quote": "| Run vector searches | Yes | Yes | Yes |",
       "severity": null,
       "fix": null
     },
     {
       "n": 74,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" assigns role group membership.",
+      "where": "Risk assessment: Security & identity; Scope; controls[0].note; Governance",
+      "type": "role",
+      "claim": "Compliance Administrator includes Data Security Investigation Admin without a dedicated assignment.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... User ID or user principal name (UPN)",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
+      "quote": "| Compliance Administrator | Data Security Investigation Admin | Full administrative access |",
       "severity": null,
       "fix": null
     },
     {
       "n": 75,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "AI processing location is selected at Microsoft Purview portal > Data Security Investigations > Setup tasks > Set up AI capacity > AI analysis data processing location.",
+      "where": "Risk assessment: Security & identity; Scope; controls[0].note; Governance",
+      "type": "role",
+      "claim": "Organization Management includes Data Security Investigation Admin without a dedicated assignment.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Go to Data Security Investigations ... Select Set up AI capacity in the Setup tasks section. On the Set up AI capacity pane ... AI analysis data processing location: The primary country/region.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
+      "quote": "| Organization Management | Data Security Investigation Admin, Data Security Investigation Contributor | Administrative and contributor access |",
       "severity": null,
       "fix": null
     },
     {
       "n": 76,
-      "where": "controls[1].api; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no PowerShell or Graph operation configuring Data Security Investigations AI capacity or processing location.",
+      "where": "Scope: Who; controls[0].note",
+      "type": "role",
+      "claim": "Data Security Management includes Data Security Investigation Contributor.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Data Security Investigations AI capacity configure PowerShell Microsoft Graph API usage dashboard compute units; site:learn.microsoft.com/powershell Data Security Investigations AI capacity usage cmdlet; corresponding /graph query. Read billing and returned excerpts; no operation found.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
+      "quote": "| Data Security Management | Data Security Investigation Contributor | Contributor access |",
       "severity": null,
       "fix": null
     },
     {
       "n": 77,
-      "where": "controls[1].note",
+      "where": "Scope: Who; controls[0].note",
       "type": "role",
-      "claim": "Configuring AI capacity requires Data Security Investigations Admins membership.",
+      "claim": "Insider Risk Management includes Data Security Investigation Contributor.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "To configure the AI capacity for Data Security Investigations, you must be a member of the Data Security Investigations Admins role group.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
+      "quote": "| Insider Risk Management | Data Security Investigation Contributor | Contributor access |",
       "severity": null,
       "fix": null
     },
     {
       "n": 78,
-      "where": "controls[1].note",
+      "where": "Scope: Who",
       "type": "role",
-      "claim": "Billing configuration prerequisites include the Global Administrator role.",
+      "claim": "The Contributor role excludes AI job execution.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "To configure the storage meter and capacity for Data Security Investigations, you must have: ... The Global Administrator role.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
+      "quote": "This role doesn't include access to data storage, AI job execution, or the Pay-as-you-go usage dashboard.",
       "severity": null,
       "fix": null
     },
     {
       "n": 79,
-      "where": "controls[1].note",
-      "type": "role",
-      "claim": "Billing configuration prerequisites include resource group Owner or Contributor.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Role group changes can take up to 30 minutes to apply.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "The resource group Owner or Contributor role.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
+      "quote": "After you configure your role groups, it might take up to 30 minutes for the role group permissions to apply to assigned users across your organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 80,
-      "where": "controls[2].ui",
+      "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "Usage reporting is reached at Microsoft Purview portal > Data Security Investigations > Usage dashboard.",
+      "claim": "Role membership is configured in Microsoft Purview portal under Settings > Roles and groups > Role groups > role group > Edit > Choose users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "Go to Data Security Investigations ... in the Microsoft Purview portal ... Select Usage dashboard in the left-navigation.",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
+      "quote": "Select Settings in the upper-right corner of the page, select Roles and groups, then select Role groups in the left navigation.\n3. Select the Data Security Investigations Admins role group, then select Edit.\n4. Select Choose users",
       "severity": null,
       "fix": null
     },
     {
       "n": 81,
-      "where": "controls[2].api; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no PowerShell or Graph operation for the Data Security Investigations Usage dashboard.",
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" grants the group's effective permissions to the specified user.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Data Security Investigations AI capacity configure PowerShell Microsoft Graph API usage dashboard compute units; /powershell Data Security Investigations AI capacity usage cmdlet; /graph Data Security Investigations AI capacity usage API. Read billing and returned excerpts; no operation found.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "The Identity parameter specifies the role group to add a member to.\nThe Member parameter specifies who you want to add to the role group.\nUser ID or user principal name (UPN)",
       "severity": null,
       "fix": null
     },
     {
       "n": 82,
-      "where": "rationale: risk",
-      "type": "role",
-      "claim": "Every holder of a Data Security Investigations role can run categorisation and vector search.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "Members with the Data Security Investigation Contributor role can create and manage investigations they own or are members of. This role doesn't include access to data storage, AI job execution, or the Pay-as-you-go usage dashboard.",
-      "severity": "minor",
-      "fix": "Replace 'every holder of a Data Security Investigations role, Reviewers included, can run categorisation and vector search' with 'members of the Data Security Investigations Admins, Investigators and Reviewers role groups can run categorisation and vector search'. Contributor-only access does not permit AI execution."
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "AI processing location is configured under Data Security Investigations > Setup tasks > Set up AI capacity > AI analysis data processing location in Microsoft Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Select Set up AI capacity in the Setup tasks section.\n3. On the Set up AI capacity pane, complete the following fields:\n1. AI analysis data processing location: The primary country/region. Select from the available locations.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 83,
-      "where": "Governance guidance: Before rollout",
-      "type": "consistency",
-      "claim": "The checklist directs readers to create Azure budgets and alerts, but the controls table omits that control.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Create Azure budgets and alerts on the resource group linked to Data Security Investigations; the table covers role membership, AI capacity, usage reporting and the absence of a Search with AI switch.",
-      "severity": "minor",
-      "fix": "Remove the checklist bullet 'Create Azure budgets and alerts on the resource group linked to Data Security Investigations, as the billing page recommends'. The documented recommendation already remains in Cost and licensing and Governance controls; do not add an unverified row."
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Graph operation for setting up Data Security Investigations AI capacity is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: DSI AI capacity PowerShell Graph API; DSI Set- capacity; Security Compliance PowerShell cmdlet DSI AI capacity usage. Opened billing, Add-RoleGroupMember, Graph security v1.0 and beta overviews; no AI-capacity operation found.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 84,
-      "where": "Governance guidance: After rollout",
-      "type": "consistency",
-      "claim": "The checklist directs readers to delete investigations, but the controls table omits that control.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Delete completed investigations to stop storage charges, after exporting what must be kept; the four control rows contain no investigation-deletion control.",
-      "severity": "minor",
-      "fix": "Remove the checklist bullet 'Delete completed investigations to stop storage charges, after exporting what must be kept'. No deletion control row is present; do not add an unverified row."
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Spend is viewed in Microsoft Purview under Data Security Investigations > Usage dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "Go to Data Security Investigations in the Microsoft Purview portal\nSelect Usage dashboard in the left-navigation.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 85,
-      "where": "Why it matters; controls[3].note; Governance controls; Open questions",
+      "where": "controls[2].api; Governance controls",
       "type": "absence",
-      "claim": "No separate administrator switch for investigation context is documented.",
+      "claim": "No PowerShell or Graph operation for the Data Security Investigations Usage dashboard is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Data Security Investigations context disable admin settings; Search with AI permissions identity runs investigator context admin switch. Read investigation, AI analysis and the entire permissions table; context is optional and neither action has a separate permission row or admin switch.",
+      "quote": "Searched: DSI AI capacity PowerShell Graph API usage dashboard; DSI Microsoft Graph usage; Security Compliance PowerShell cmdlet DSI AI capacity usage. Opened billing and Graph security v1.0/beta overviews; no DSI usage operation found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 86,
-      "where": "Governance guidance: After rollout",
-      "type": "cost",
-      "claim": "Deleting an investigation stops its associated ongoing storage charges.",
+      "where": "controls[3]; Why it matters; Open questions; front matter: defaultState",
+      "type": "absence",
+      "claim": "Learn documents no separate tenant admin switch for Search with AI.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-      "quote": "When you delete an investigation, you stop paying for the associated data storage amount. The charges are prorated to the number of days the data was stored in the billing cycle.",
+      "source": null,
+      "quote": "Searched: DSI Search with AI disable context settings; DSI Search with AI enable disable; DSI AI capacity PowerShell Graph API. Opened AI analysis, AI concepts, permissions and billing; only investigator Ask AI mode, not a separate admin switch, was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 87,
-      "where": "Governance controls; Open questions",
+      "where": "Why it matters; front matter: defaultState",
       "type": "absence",
-      "claim": "The permissions table does not list Search with AI as a separate action.",
+      "claim": "Learn documents no admin switch for adding investigation context.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Data Security Investigations Search with AI permissions identity runs investigator context admin switch. Read the complete data-security-investigations-permissions page and its action table; Search with AI is not a listed action.",
+      "quote": "Searched: DSI Search with AI disable context settings; DSI context administrator settings switch. Opened investigation, AI analysis and permissions; context is an investigator-entered field and no separate admin switch was found.",
       "severity": null,
       "fix": null
     },
@@ -993,78 +985,89 @@
       "n": 88,
       "where": "Governance controls; Open questions",
       "type": "absence",
-      "claim": "The permissions table does not list adding investigation context as a separate action.",
+      "claim": "The permissions table does not list Search with AI as a separate action.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Data Security Investigations Search with AI permissions identity runs investigator context admin switch. Read the complete data-security-investigations-permissions page and its action table; adding context is not a listed action.",
+      "quote": "Searched: DSI Ask AI roles context permissions. Read the complete cited permissions page and its task table; it lists vector search, categorisation and examination, not Search with AI.",
       "severity": null,
       "fix": null
     },
     {
       "n": 89,
-      "where": "Risk assessment: Data exposure; Governance controls",
-      "type": "role",
-      "claim": "Admins, Investigators and Reviewers can run examination.",
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The permissions table does not list adding investigation context as a separate action.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "Run examination activities | Yes | Yes | Yes",
+      "source": null,
+      "quote": "Searched: DSI Ask AI roles context permissions; DSI context administrator settings switch. Read the complete cited permissions page and task table; no separate adding-context permission is listed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 90,
-      "where": "Risk assessment: Data exposure; Governance controls; rationale: risk",
-      "type": "role",
-      "claim": "Admins, Investigators and Reviewers can run vector searches.",
+      "where": "Cost and licensing: Search with AI; Open questions",
+      "type": "absence",
+      "claim": "A compute unit cost specific to Search with AI queries is not yet published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-      "quote": "Run vector searches | Yes | Yes | Yes",
+      "source": null,
+      "quote": "Searched: DSI Search with AI compute cost price. Opened billing, AI analysis and AI concepts; general AI compute metering is documented but no Search with AI per-query compute requirement or rate is given.",
       "severity": null,
       "fix": null
     },
     {
       "n": 91,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-02-03T00:15:51.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "From Search with AI results, the investigator chooses whether to examine, categorise or add items to the mitigation plan.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-02-03T00:15:51\"",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
+      "quote": "Use actions on the command bar to examine, categorize, or add one or more items to your mitigation plan.",
       "severity": null,
       "fix": null
     },
     {
       "n": 92,
-      "where": "front matter: products; title",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Purview.",
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Add to scope must complete before categorisation, vector search or Search with AI can run.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Purview\"]",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
+      "quote": "Add to scope must complete before you can configure categorization.\nAdd to scope must complete before you can use vector search.\nAdd to scope must complete before you can use Search with AI (preview).",
       "severity": null,
       "fix": null
     },
     {
       "n": 93,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "AI tools execute under the investigator's Purview role.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Data Security Investigations Search with AI permissions identity runs investigator context admin switch. Read permissions, AI analysis, investigation and billing; access permissions and the signed-in user are described, but the backend execution identity is not.",
-      "severity": "major",
-      "fix": "Replace 'No new identity: the tools run inside the investigation under the investigator's Purview role' with 'Access to Data Security Investigations capabilities is controlled through Purview permissions'. Do not infer backend execution identity from access permissions."
+      "where": "Governance controls; Risk assessment: Security & identity; controls[0].note",
+      "type": "applicability",
+      "claim": "Data Security Investigations role groups govern access to the investigation tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
+      "quote": "To manage Data Security Investigations workflow and investigations, assign users to specific role groups to manage different sets of Data Security Investigations features.",
+      "severity": "minor",
+      "fix": "Append to Governance controls: 'Microsoft documentation disagrees on investigation access: the permissions page lists Admins, Investigators and Reviewers, while the access-settings page says users must be added to Data Security Investigations Manager before accessing an investigation (https://learn.microsoft.com/purview/data-security-investigations-settings-access-permissions).'"
+    },
+    {
+      "n": 94,
+      "where": "Cost and licensing: Meters",
+      "type": "cost",
+      "claim": "The billing page links Microsoft Purview pricing on azure.microsoft.com for storage rates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/data-security-investigations-billing",
+      "quote": "For more data storage rates and pricing, see Data Security Investigations storage meter pricing.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-30T05:20:08.504Z",
+    "at": "2026-11-30T06:52:37.270Z",
     "summary": {
       "links": 6,
-      "unreachable": 0,
+      "unreachable": 5,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1075,28 +1078,28 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/data-security-investigations-ai-analysis",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/data-security-investigations-investigation",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1105,7 +1108,7 @@
         "side": "ui",
         "governs": "Who can open investigations and run AI analysis, including categorisation and vector search",
         "docs": "https://learn.microsoft.com/purview/data-security-investigations-permissions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Roles and groups",
@@ -1114,45 +1117,67 @@
           "Edit",
           "Choose users"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Roles and groups",
+          "Role groups",
+          "role group",
+          "Edit",
+          "Choose users"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Who can open investigations and run AI analysis, including categorisation and vector search",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-RoleGroupMember",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether AI capacity is set up and where AI analysis is processed",
         "docs": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Data Security Investigations",
           "Setup tasks",
           "Set up AI capacity",
           "AI analysis data processing location"
         ],
-        "missing": []
+        "missing": [
+          "Data Security Investigations",
+          "Setup tasks",
+          "Set up AI capacity",
+          "AI analysis data processing location"
+        ]
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Storage and compute unit spend per investigation",
         "docs": "https://learn.microsoft.com/purview/data-security-investigations-billing",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Data Security Investigations",
           "Usage dashboard"
         ],
-        "missing": []
+        "missing": [
+          "Data Security Investigations",
+          "Usage dashboard"
+        ]
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-11-30",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

@@ -3,7 +3,7 @@
   "roadmapId": 564619,
   "title": "Microsoft Purview Insider Risk Management: expanded user profile in alerts",
   "status": "verified",
-  "date": "2026-11-23",
+  "date": "2026-11-30",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 68,
-    "confirmed": 68,
+    "claims": 72,
+    "confirmed": 72,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: the documented profile fields, privacy gate, permissions and control routes are supported by Microsoft sources. It accurately distinguishes the roadmap's launched status from Learn's preview labels, and limits its licensing and automation gaps to what is not documented.",
+  "summary": "The briefing passes: the roadmap facts, privacy setting, role-group navigation and PowerShell call are supported. Microsoft Learn confirms the expanded profile is hidden by anonymisation and still describes it as preview; the briefing correctly distinguishes that documentation from the launched roadmap status.",
   "claims": [
     {
       "n": 1,
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "This is an enhanced user profile feature in Microsoft Purview Insider Risk Management alerts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Purview: Insider Risk Management - Enhanced user profile in IRM alerts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap marks the item Launched.",
+      "claim": "The roadmap marks the feature Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -36,24 +47,13 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap target date is October CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"October CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 3,
-      "where": "front matter: previewDate; What's changing",
+      "where": "front matter: releasePhase; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap preview date is July CY2026.",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": \"July CY2026\"",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
@@ -81,23 +81,23 @@
     },
     {
       "n": 6,
-      "where": "front matter: releasePhase; What's changing",
+      "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap release phases are General Availability and Preview.",
+      "claim": "The roadmap target date is October CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "\"targetDate\": \"October CY2026\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "title; front matter: products",
+      "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "This is a Microsoft Purview Insider Risk Management feature.",
+      "claim": "The roadmap preview date is July CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"title\": \"Microsoft Purview: Insider Risk Management - Enhanced user profile in IRM alerts\"",
+      "quote": "\"previewDate\": \"July CY2026\"",
       "severity": null,
       "fix": null
     },
@@ -105,7 +105,7 @@
       "n": 8,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-10-06T22:56:31.",
+      "claim": "The roadmap modification timestamp is 2026-10-06T22:56:31.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-10-06T22:56:31\"",
@@ -114,12 +114,12 @@
     },
     {
       "n": 9,
-      "where": "What's changing; summary; Why it matters; rationale: risk",
-      "type": "behaviour",
-      "claim": "Analysts can view expanded user profile and risk context directly from an alert in the unified experience.",
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The User section gains contextual profile and risk attributes directly within the alert workflow.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "In the unified alert experience, you can view expanded user profile details directly from an alert. The expanded user profile aggregates all Insider Risk Management user signals into a unified view, making it easier to understand complete user risk at a glance.",
+      "source": "roadmap record",
+      "quote": "We’re enhancing the User section within Insider Risk Management alerts to provide investigators with more contextual user profile and risk attributes directly within their workflow.",
       "severity": null,
       "fix": null
     },
@@ -127,29 +127,73 @@
       "n": 10,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap names employee type, office location, start date, policy inclusion, priority user group status and last working date.",
+      "claim": "The roadmap names employee type as an added user detail.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "analysts can now view key user details such as employee type, office location, start date, policy inclusion, priority user group status, and last working day",
+      "quote": "key user details such as employee type, office location, start date, policy inclusion, priority user group status, and last working day",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing; Governance guidance: After rollout",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says additional user attributes will continue to be introduced.",
+      "claim": "The roadmap names office location as an added user detail.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Additional user attributes will continue to be introduced over time",
+      "quote": "key user details such as employee type, office location, start date, policy inclusion, priority user group status, and last working day",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing; Scope: Where",
+      "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap places the feature in the new alert workflow through the Alert Details panel.",
+      "claim": "The roadmap names start date as an added user detail.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "key user details such as employee type, office location, start date, policy inclusion, priority user group status, and last working day",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap names policy inclusion as an added user detail.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "key user details such as employee type, office location, start date, policy inclusion, priority user group status, and last working day",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap names priority user group status as an added user detail.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "key user details such as employee type, office location, start date, policy inclusion, priority user group status, and last working day",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap names last working date, worded last working day in the record, as an added user detail.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "key user details such as employee type, office location, start date, policy inclusion, priority user group status, and last working day",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap places this feature in the new alert workflow through the Alert Details panel.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature will be available as part of the new alert workflow through the Alert Details panel.",
@@ -157,43 +201,43 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Open questions",
-      "type": "availability",
-      "claim": "Learn labels User profile details as preview.",
+      "n": 17,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "record",
+      "claim": "The roadmap says additional user attributes will continue to be introduced over time.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Additional user attributes will continue to be introduced over time, with pseudo‑anonymization honored to support privacy‑by‑design investigation practices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope; Open questions",
+      "type": "behaviour",
+      "claim": "Learn labels the unified alert experience and User profile details as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "### User profile details (preview)",
+      "quote": "## Alerts (preview)\n### User profile details (preview)\nIn the unified alert experience, you can view expanded user profile details directly from an alert.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Scope: Where; Open questions",
-      "type": "availability",
-      "claim": "Learn labels the unified alert experience as preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-users",
-      "quote": "The following additional user profile signals are available in the unified alert experience (preview).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
+      "n": 19,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "In the Microsoft Purview portal the profile is reached through Insider Risk Management > Alerts (preview) > alert > User details > View user details.",
+      "claim": "In the Microsoft Purview portal, the profile is reached through Insider Risk Management > Alerts (preview) > alert > User details > View user details.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "select the Alerts (preview) tab in the left navigation of the Insider Risk Management solution. ... Select Alerts (preview) in the left navigation. ... Select an alert. ... Scroll down to User details. ... Select View user details.",
+      "quote": "To access the unified alert experience, select the Alerts (preview) tab in the left navigation of the Insider Risk Management solution. ... Select an alert. ... Scroll down to User details. ... Select View user details.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance",
+      "n": 20,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "The expanded profile includes Office location from the user's Microsoft Entra profile.",
+      "claim": "Office location is an expanded profile signal from the user's Microsoft Entra profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-users",
       "quote": "Office location: The user's office location from their Entra profile.",
@@ -201,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance",
+      "n": 21,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "The expanded profile includes Employee type from the user's Microsoft Entra profile.",
+      "claim": "Employee type is an expanded profile signal from the user's Microsoft Entra profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-users",
       "quote": "Employee type: The user's employee type from their Entra profile.",
@@ -212,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance",
+      "n": 22,
+      "where": "What's changing; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "The expanded profile includes Department from the user's Microsoft Entra profile.",
+      "claim": "Department is an expanded profile signal from the user's Microsoft Entra profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-users",
       "quote": "Department: The user's department from their Entra profile.",
@@ -223,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "n": 23,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Learn lists Last working date among the expanded profile's Microsoft Entra signals.",
+      "claim": "Learn lists Last working date among the expanded signals from the user's Microsoft Entra profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "The expanded user profile includes the following additional signals from the user's Microsoft Entra profile: ... Last working date",
@@ -234,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "n": 24,
+      "where": "What's changing; Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "The expanded profile includes Entra account deletion date from the user's Microsoft Entra profile.",
+      "claim": "Entra account deletion date is an expanded profile signal from the user's Microsoft Entra profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "The expanded user profile includes the following additional signals from the user's Microsoft Entra profile: ... Entra account deletion date",
@@ -245,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 25,
+      "where": "What's changing; Risk assessment; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The expanded profile includes Past alert and case history from Insider Risk Management.",
+      "claim": "The expanded profile includes past alert and case history from Insider Risk Management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-users",
       "quote": "Past alert and case history: A summary of the user's previous alerts and cases across Insider Risk Management.",
@@ -256,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 26,
+      "where": "What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "The expanded profile includes Priority user group status.",
+      "claim": "The expanded profile shows whether the user belongs to priority user groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-users",
       "quote": "Priority user group status: Shows whether the user belongs to any priority user groups.",
@@ -267,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 27,
+      "where": "What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "The expanded profile includes Policy inclusion.",
+      "claim": "The expanded profile shows policy inclusion, identifying policies in which the user is in scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-users",
       "quote": "Policy inclusion: Lists the policies in which the user is currently in scope.",
@@ -278,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Risk assessment: Data exposure; Open questions",
+      "n": 28,
+      "where": "What's changing; Risk assessment; Open questions",
       "type": "behaviour",
-      "claim": "The expanded profile includes HR Connector last working date as an Insider Risk Management signal.",
+      "claim": "The expanded profile also aggregates HR Connector last working date as an Insider Risk Management signal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "The profile also aggregates the following Insider Risk Management signals: ... HR Connector last working date",
@@ -289,21 +333,21 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 29,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Learn's expanded-profile signal list has no start date at the time of writing.",
+      "claim": "Learn's list of expanded profile signals does not include start date at the time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: start date in User profile details (preview) on insider-risk-management-activities and View user details on insider-risk-management-users; read both lists. Neither lists start date.",
+      "quote": "Searched: start date in the fetched activities reference; read User profile details (preview) there and View user details in insider-risk-management-users. Neither expanded-signal list names start date.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 30,
       "where": "What's changing",
       "type": "date",
-      "claim": "Learn says only the unified alert experience will be supported after August 31.",
+      "claim": "Learn says that after August 31 only the unified alert experience will be supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "The classic and new alert experiences will both be available for at least 60 days. After August 31, only the unified experience will be supported.",
@@ -311,10 +355,32 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "summary; Why it matters; Risk assessment; Scope; controls[0].note; Governance controls; rationales",
+      "n": 31,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The unified experience combines classic and agent-triaged alerts in one alerts list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "The new unified alert experience combines the Triage Agent and classic alert dashboards into a single alerts list page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Dashboard toggling is removed in the unified experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "The ability to toggle between the Triage Agent and classic alert dashboards is no longer available. Both alert types appear in a single unified view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "summary; Why it matters; Risk assessment; controls[0].note; Governance guidance; rationale: risk",
       "type": "applicability",
-      "claim": "Username pseudo-anonymisation hides the expanded user profile details.",
+      "claim": "Enabling username pseudo-anonymisation hides the expanded user profile details.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "When pseudo-anonymization is enabled, the expanded user profile details aren't visible.",
@@ -322,120 +388,197 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 34,
       "where": "Why it matters",
       "type": "default",
       "claim": "Insider Risk Management users are pseudonymised by default.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "source": "roadmap record",
       "quote": "Built with privacy by design, users are pseudonymized by default, and role-based access controls and audit logs are in place to help ensure user-level privacy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 35,
       "where": "front matter: defaultState; Why it matters",
       "type": "default",
-      "claim": "The expanded profile is admin-opt-in because default pseudonymisation hides it and changing the Privacy setting requires an administrator.",
+      "claim": "The expanded profile is admin-opt-in because default pseudonymisation hides it until an administrator turns anonymisation off.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-      "quote": "users are pseudonymized by default ... User profile information in the insider risk alert and case details won't be available when this option is chosen. ... Sign in to the Microsoft Purview portal with an admin account in your Microsoft 365 organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Choosing Show anonymized versions of usernames makes user profile information unavailable in alert and case details.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-      "quote": "User profile information in the insider risk alert and case details won't be available when this option is chosen.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Security & identity; Scope; controls[1].note; rationale: impact",
-      "type": "role",
-      "claim": "The Insider Risk Management role group can access and investigate alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts | Insider Risk Management Investigators | Insider Risk Management Auditors | Insider Risk Management Approvers | ... | Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Security & identity; Scope; controls[1].note; rationales",
-      "type": "role",
-      "claim": "The Insider Risk Management Analysts role group can access and investigate alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts | Insider Risk Management Investigators | Insider Risk Management Auditors | Insider Risk Management Approvers | ... | Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Security & identity; Scope; controls[1].note; rationales",
-      "type": "role",
-      "claim": "The Insider Risk Management Investigators role group can access and investigate alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts | Insider Risk Management Investigators | Insider Risk Management Auditors | Insider Risk Management Approvers | ... | Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Security & identity; Scope",
-      "type": "role",
-      "claim": "The Insider Risk Management Admins role group is not given access to investigate alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts | Insider Risk Management Investigators | Insider Risk Management Auditors | Insider Risk Management Approvers | ... | Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "The Insider Risk Management Auditors role group is not given access to investigate alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts | Insider Risk Management Investigators | Insider Risk Management Auditors | Insider Risk Management Approvers | ... | Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "Built with privacy by design, users are pseudonymized by default ... When pseudo-anonymization is enabled, the expanded user profile details aren't visible.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "The Insider Risk Management Approvers role group is not given access to investigate alerts.",
+      "where": "controls[0].scope; controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The username anonymisation setting applies to all policies, making it a tenant-wide control.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts | Insider Risk Management Investigators | Insider Risk Management Auditors | Insider Risk Management Approvers | ... | Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
+      "quote": "Choosing this setting anonymizes all users with current and past policy matches and applies to all policies.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Scope: Who sees it",
-      "type": "role",
-      "claim": "The Insider Risk Management Admins role group can configure policies and settings.",
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The setting applies to all users with current and past policy matches.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "| Configure policies and settings | Yes | Yes | No | No | No | No |",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
+      "quote": "Choosing this setting anonymizes all users with current and past policy matches and applies to all policies.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The Privacy control is in Microsoft Purview portal > Settings > Insider Risk Management > Privacy > Show anonymized versions of usernames.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
+      "quote": "Select Settings in the upper-right corner of the page. ... Select Insider Risk Management ... Select Privacy. ... Select the option you want, to show anonymized names or not. ... Show anonymized versions of usernames",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "An API or automation operation for changing Insider Risk Management username anonymisation is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management username anonymization PowerShell Set privacy expanded user profile API switch; Insider Risk Management privacy PowerShell Set-; Insider Risk Management anonymization Graph API settings. Read Privacy and settings search excerpts; no setter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity; Scope; controls[1].note; rationale: impact",
+      "type": "role",
+      "claim": "The Insider Risk Management role group can access and investigate alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "| Actions | Insider Risk Management | ... |\n| Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity; Scope; controls[1].note; rationale: impact",
+      "type": "role",
+      "claim": "The Insider Risk Management Analysts role group can access and investigate alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Insider Risk Management Analysts | Insider Risk Management Investigators | ...\n| Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity; Scope; controls[1].note; rationale: impact",
+      "type": "role",
+      "claim": "The Insider Risk Management Investigators role group can access and investigate alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Insider Risk Management Analysts | Insider Risk Management Investigators | ...\n| Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity; Scope; rationale: impact",
+      "type": "role",
+      "claim": "The Insider Risk Management Admins role group manages settings but is not given alert access in the permissions table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Insider Risk Management | Insider Risk Management Admins | ...\n| Access & investigate alerts | Yes | No | Yes | Yes | No | No |\n| Configure policies and settings | Yes | Yes | No | No | No | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity; rationale: impact",
+      "type": "role",
+      "claim": "The Insider Risk Management Auditors role group is not given alert access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Insider Risk Management Auditors | Insider Risk Management Approvers |\n| Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Security & identity; rationale: impact",
+      "type": "role",
+      "claim": "The Insider Risk Management Approvers role group is not given alert access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Insider Risk Management Auditors | Insider Risk Management Approvers |\n| Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Role-group members are chosen in Microsoft Purview portal > Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Select Settings ... select Roles and groups, then select Roles groups ... Select the Insider Risk Management role group, then select Edit. ... Select Choose users, then select the checkboxes for all the users you want to add to the role group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to the specified role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... User ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "Assigning role-group members requires an authorised role or role group, with Global Administrator and Compliance Administrator among the documented examples.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Members of the following roles can assign users to Insider Risk Management role groups ... Microsoft Entra ID Global Administrator ... Microsoft Entra ID Compliance Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Role-group permissions can take up to 30 minutes to apply.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "After configuring your role groups, it might take up to 30 minutes for the role group permissions to apply to assigned users across your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The Privacy page instructs administrators to sign in with an admin account in their Microsoft 365 organisation to change the setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
+      "quote": "Sign in to the Microsoft Purview portal with an admin account in your Microsoft 365 organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
-      "claim": "Administrative-unit scoping limits restricted administrators to alerts for users in their scope.",
+      "claim": "When policies are scoped by administrative units, restricted administrators can only see alerts for users in their scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "If you scope your policies by one or more administrative units, you can only see alerts for the users you're scoped for.",
@@ -443,9 +586,9 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
+      "n": 52,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
       "claim": "Unrestricted administrators can see all alerts for all users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
@@ -454,21 +597,54 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 53,
+      "where": "Governance controls",
       "type": "absence",
-      "claim": "Learn documents no automated action tied to the expanded profile.",
+      "claim": "Learn describes administrative units as scoping alert and user access, but documents no feature-specific path for restricting expanded profile fields.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Insider Risk Management expanded user profile automated action HR Connector last working date; read activities and users profile sections and Learn results. The profile is documented as displayed context, not an automated action.",
+      "quote": "Searched: Insider Risk Management expanded user profile switch anonymization; expanded user profile prerequisites hide individual attributes. Read activities, users and permissions, including both administrative-unit tables; no profile-field admin-unit control was documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 54,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Alert exports using the exporting API display usernames even when anonymisation is on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
+      "quote": "anonymization of usernames isn't preserved for exported alerts when using the exporting API ... Exported alerts display usernames for each alert in this case.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Alert exports to Microsoft Purview eDiscovery display usernames even when anonymisation is on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
+      "quote": "anonymization of usernames isn't preserved for exported alerts ... when exporting to Microsoft Purview eDiscovery solutions. Exported alerts display usernames for each alert in this case.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "CSV exports from alerts or cases preserve anonymisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
+      "quote": "If you export to CSV files from alerts or cases, anonymization is preserved.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Last working date is shown if available.",
+      "claim": "Learn qualifies Last working date as shown if available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-users",
       "quote": "Last working date: The user's last scheduled date of work, if available.",
@@ -476,54 +652,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The Privacy page says prioritised-alert usernames are not anonymised in the Triage Agent dashboard even when anonymisation is enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-      "quote": "If you're using the Triage Agent for Insider Risk Management, user names in prioritized alerts aren't anonymized in the Triage Agent dashboard if Show anonymized versions of usernames is enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The unified experience combines classic and agent-triaged alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "This unified view lets you manage both classic and agent-triaged alerts from one location, making it easier to investigate and act on alerts without toggling between dashboards.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The unified experience removes toggling between the Triage Agent and classic alert dashboards.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "The ability to toggle between the Triage Agent and classic alert dashboards is no longer available. Both alert types appear in a single unified view.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing model is included in existing Insider Risk Management entitlements, including Microsoft 365 E5/A5/G5, Microsoft Purview Suite and Microsoft 365 E5/A5/F5/G5 Insider Risk Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management | ... | Insider Risk Management | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
+      "n": 58,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Learn's planning page says Insider Risk Management is offered as part of a wide selection of Microsoft 365 subscriptions.",
+      "claim": "The planning page says Insider Risk Management is offered as part of a wide selection of Microsoft 365 licensing subscriptions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-plan",
       "quote": "Licensing: Microsoft offers Insider Risk Management as part of a wide selection of Microsoft 365 licensing subscriptions.",
@@ -531,40 +663,51 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "summary; front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No licence specific to the expanded user profile is published.",
+      "n": 59,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature's licensing model is included in existing Insider Risk Management entitlement, listed for Microsoft 365 E5/A5/G5, Microsoft Purview Suite and Microsoft 365 E5/A5/F5/G5 Insider Risk Management.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management user profile price license; opened activities, users, configure, plan and Purview service description. Results and feature sections give product licensing, not a separate expanded-profile licence.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management |\n| Insider Risk Management | Included |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 60,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not published a price specific to the expanded user profile.",
+      "claim": "Microsoft publishes no price specific to the expanded user profile.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Insider Risk Management user profile price license; read Learn results, activities, users, Purview service description and purview-billing-models. No expanded-profile price was documented.",
+      "quote": "Searched: expanded user profile Insider Risk Management price licensing meter. Read activities, users, plan, configure, Purview service description, indicators and Purview billing models; none publishes a profile-specific price.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 61,
+      "where": "summary; front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence requirement specific to the expanded user profile.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: expanded user profile Insider Risk Management price licensing meter. Read activities, users, plan, configure and Purview service description; general Insider Risk Management entitlement is documented, but no separate expanded-profile licence is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft has not documented a meter specific to the expanded user profile.",
+      "claim": "Microsoft publishes no meter specific to the expanded user profile.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Insider Risk Management expanded user profile license price and profile/expanded/pay-as-you-go in policy indicators; read activities, users, service description and purview-billing-models. No expanded-profile meter was documented.",
+      "quote": "Searched: expanded user profile Insider Risk Management price licensing meter; insider risk management expanded user profile license price meter indicators pay as you go. Read activities, users, policy indicators and Purview billing models; no profile-specific meter was named.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 63,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "Some Insider Risk Management indicators require pay-as-you-go billing.",
@@ -575,189 +718,46 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 64,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The expanded user profile is not listed among the pay-as-you-go indicators.",
+      "claim": "The expanded profile is not listed among the indicators requiring pay-as-you-go billing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: profile, expanded and pay-as-you-go across the fetched insider-risk-management-settings-policy-indicators reference; no profile or expanded matches. Read billing-models' Insider Risk Management row, which covers Cloud and generative AI indicators.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Scope: Prerequisites",
-      "type": "absence",
-      "claim": "Learn documents no further feature-specific prerequisites beyond the unified alert experience and anonymisation being off.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management expanded user profile enable disable setting prerequisites license price; opened activities, users, permissions and configure. Profile sections state the unified experience and privacy gate; configure gives product prerequisites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[0].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "Username anonymisation is controlled in Microsoft Purview portal > Settings > Insider Risk Management > Privacy > Show anonymized versions of usernames.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-      "quote": "Select Settings in the upper-right corner of the page. ... Select Insider Risk Management to go to the Insider Risk Management settings. ... Select Privacy. ... Select the option you want, to show anonymized names or not. ... Show anonymized versions of usernames",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[0].api; Governance controls table",
-      "type": "absence",
-      "claim": "No API or PowerShell call for setting username anonymisation is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management username anonymization privacy Set-InsiderRiskManagementConfig PowerShell Microsoft Graph; Insider Risk Management anonymization PowerShell Set. Read Learn results and the full Privacy page; only portal configuration was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Role group membership is configured in Microsoft Purview portal > Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Select Settings in the upper-right corner of the page, select Roles and groups, then select Roles groups in the left navigation pane. ... Select the Insider Risk Management role group, then select Edit. ... Select Choose users",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to a role group and grants its effective permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "When you add a member to a role group, the member is given the effective permissions provided by the management roles assigned to the role group. ... The Identity parameter specifies the role group to add a member to. ... User ID or user principal name (UPN)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[2]; summary; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft documents no separate expanded-profile switch or individual-attribute visibility control.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management expanded profile switch disable; expanded user profile enable disable setting; username anonymization PowerShell Microsoft Graph. Read Learn results, activities, users and Privacy. Only the username Privacy gate was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[0].scope; controls[0].note; Governance controls table and prose",
-      "type": "applicability",
-      "claim": "The tenant Privacy option applies to all policies and all users with current and past policy matches rather than selected fields or users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-      "quote": "Choosing this setting anonymizes all users with current and past policy matches and applies to all policies. ... User profile information in the insider risk alert and case details won't be available when this option is chosen.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "The Privacy page requires an admin account in the Microsoft 365 organisation to change the setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-      "quote": "Sign in to the Microsoft Purview portal with an admin account in your Microsoft 365 organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[1].note; Governance controls",
-      "type": "role",
-      "claim": "Role group changes require assignment permissions, including those held by Microsoft Entra Global Administrator and Compliance Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Members of the following roles can assign users to Insider Risk Management role groups and have the same solution permissions included with the Insider Risk Management Admins role group: ... Microsoft Entra ID Global Administrator ... Microsoft Entra ID Compliance Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Role group permissions may take up to 30 minutes to apply.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "After configuring your role groups, it might take up to 30 minutes for the role group permissions to apply to assigned users across your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Exported alerts expose usernames through the exporting API even when anonymisation is enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-      "quote": "anonymization of usernames isn't preserved for exported alerts when using the exporting API or when exporting to Microsoft Purview eDiscovery solutions. Exported alerts display usernames for each alert in this case.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Exported alerts expose usernames through eDiscovery export even when anonymisation is enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-      "quote": "anonymization of usernames isn't preserved for exported alerts when using the exporting API or when exporting to Microsoft Purview eDiscovery solutions. Exported alerts display usernames for each alert in this case.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "CSV exports from alerts or cases preserve username anonymisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-      "quote": "If you export to CSV files from alerts or cases, anonymization is preserved.",
+      "quote": "Searched: profile, meter, billing and pay-as-you-go in the fetched policy-indicators reference; searched expanded profile license price meter indicators pay as you go. Read all billing matches and Purview billing models; the profile was not listed as a paid indicator.",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "Governance controls",
+      "where": "Scope: Prerequisites",
       "type": "absence",
-      "claim": "Learn documents administrative-unit scoping for alerts and users, not selection of expanded-profile fields.",
+      "claim": "The feature's Learn description documents no additional feature-specific prerequisites beyond the unified experience and anonymisation being off.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Insider Risk Management expanded user profile administrative units anonymization; read Learn results, permissions' admin-unit section and activities' scoping and profile sections. Scoping limits alerts and user data; no profile-field selection was documented.",
+      "quote": "Searched: expanded user profile Insider Risk prerequisites automated actions HR Connector last working date hide individual attributes. Read User profile details in activities and View user details in users, plus configure; no additional feature-specific prerequisite was stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
-      "where": "Governance controls",
+      "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "The permissions page gives no administrative-unit configuration path specific to expanded-profile fields.",
+      "claim": "Learn describes no automated action tied to the expanded profile itself.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Insider Risk Management expanded user profile administrative units; read the full insider-risk-management-permissions page. Its admin-unit section describes role-member scoping and links to general admin units, not a configuration path for profile fields.",
+      "quote": "Searched: expanded user profile Insider Risk prerequisites automated actions HR Connector last working date hide individual attributes. Read activities and users; the profile sections describe displayed signals, not an automated action triggered by the expanded profile.",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "Open questions",
+      "where": "controls[2]; summary; Governance controls",
       "type": "absence",
-      "claim": "Learn does not explain how HR Connector last working date relates to a differing Entra last working date in the expanded profile.",
+      "claim": "Microsoft documents no separate UI or automation switch for the expanded user profile as of November 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Insider Risk Management expanded user profile HR Connector last working date Entra difference; read activities and users profile sections and HR connector search excerpts. Both signals are listed, but no precedence or discrepancy handling is described.",
+      "quote": "Searched: Insider Risk Management expanded user profile switch anonymization; username anonymization PowerShell Set privacy expanded user profile API switch. Read activities, users, Privacy and settings excerpts; no separate profile switch was found.",
       "severity": null,
       "fix": null
     },
@@ -765,23 +765,67 @@
       "n": 68,
       "where": "Open questions",
       "type": "absence",
-      "claim": "Learn documents no way to show expanded-profile details while retaining username anonymisation.",
+      "claim": "Microsoft documents no way to expose the expanded profile while keeping username anonymisation enabled.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Insider Risk Management expanded user profile administrative units anonymization; expanded profile switch disable; username anonymization PowerShell Microsoft Graph. Read results, activities, users and Privacy. The documented gate hides the expanded profile.",
+      "quote": "Searched: Insider Risk Management expanded user profile switch anonymization; expanded user profile hide individual attributes. Read activities, users and Privacy; the expanded profile is explicitly hidden when pseudo-anonymization is enabled and no exception is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no control for hiding individual expanded-profile attributes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: expanded user profile Insider Risk prerequisites automated actions HR Connector last working date hide individual attributes; Insider Risk Management expanded user profile switch anonymization. Read activities, users, Privacy and settings excerpts; no per-attribute control was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "The feature's Learn text lists HR Connector last working date and Entra last working date without explaining their relationship when values differ.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: expanded user profile Insider Risk prerequisites automated actions HR Connector last working date hide individual attributes. Read the expanded-profile sections in activities and users; activities lists both date signals but gives no precedence or discrepancy rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The Privacy page still says prioritised Triage Agent dashboard alerts show usernames even when Show anonymized versions of usernames is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
+      "quote": "If you're using the Triage Agent for Insider Risk Management, user names in prioritized alerts aren't anonymized in the Triage Agent dashboard if Show anonymized versions of usernames is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The Privacy setting hides the profile as a whole rather than selecting only some of its new fields.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
+      "quote": "User profile information in the insider risk alert and case details won't be available when this option is chosen.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-23T02:05:38.464Z",
+    "at": "2026-11-30T06:52:39.544Z",
     "summary": {
       "links": 10,
-      "unreachable": 0,
+      "unreachable": 8,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -792,43 +836,43 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-users",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-plan",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
@@ -842,21 +886,26 @@
         "side": "ui",
         "governs": "Whether usernames are anonymised, which hides the expanded user profile",
         "docs": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Insider Risk Management",
           "Privacy",
           "Show anonymized versions of usernames"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Insider Risk Management",
+          "Privacy",
+          "Show anonymized versions of usernames"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Who can open and investigate Insider Risk Management alerts",
         "docs": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Roles and groups",
@@ -865,16 +914,23 @@
           "Edit",
           "Choose users"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Roles and groups",
+          "Roles groups",
+          "Insider Risk Management",
+          "Edit",
+          "Choose users"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Who can open and investigate Insider Risk Management alerts",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-RoleGroupMember",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -884,6 +940,12 @@
       "date": "2026-11-22",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-23",
+      "status": "verified",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

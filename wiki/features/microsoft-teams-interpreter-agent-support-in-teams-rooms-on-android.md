@@ -59,15 +59,17 @@ changes:
     note: "New briefing: Interpreter agent in Teams Rooms on Android, including the conflict between the release notes and the Interpreter admin page."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -176,9 +178,10 @@ cost: Low. Learn says Teams Rooms Pro includes 20 hours of interpretation per ro
 impact: Medium. People in Pro-licensed Android rooms and the remote participants who share their meetings notice it; it does not touch users who never join through such a room.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].api; Governance guidance: At rollout; Governance controls / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -VoiceSimulationInInterpreter VoiceSimulationDisabled hides the voice-simulation option. | Found: To hide the **Simulate my voice** option, use the following script: Set-CsTeamsMeetingPolicy -Identity <policy name> -VoiceSimulationInInterpreter VoiceSimulationDisabled | Fix: Keep the documented command. Add to the second control's note: 'The Interpreter admin page documents VoiceSimulationDisabled, but the Set-CsTeamsMeetingPolicy reference lists only Disabled and Enabled as possible values.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [supported, minor] Risk assessment: Autonomy & actions / default: Voice simulation defaults to enabled, so translated speech uses a simulated personal voice unless changed. | Found: **By default, this parameter is set to enabled.** | Fix: Add: 'The Interpreter admin page says voice simulation defaults to Enabled, but the Set-CsTeamsMeetingPolicy reference lists Disabled as the default for VoiceSimulationInInterpreter; check the assigned policy.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps, whose parameter table says 'Default value: Disabled'. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
 - [supported, minor] What's changing: supported languages / behaviour: The Interpreter admin page lists Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese and Spanish for speaking and listening. | Found: Interpreter supports the following languages for speaking and listening: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, Spanish. | Fix: After the language list, add: 'Microsoft's Teams admin release notes for May 20, 2026 also say Traditional Chinese is officially supported.' Cite https://learn.microsoft.com/officeupdates/teams-admin#may-20,-2026, which states 'Traditional Chinese is now officially supported.' | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [supported, minor] Risk assessment: Autonomy & actions / default: Voice simulation is enabled by default, so translated speech uses the simulated personal voice unless changed. | Found: **Enabled**: Sets the default value for **Choose your voice when interpreted** to **Simulate my voice**. | Fix: Add: 'The Interpreter admin page says voice simulation defaults to Enabled, but the Set-CsTeamsMeetingPolicy reference lists Disabled as the default for VoiceSimulationInInterpreter; check the assigned policy.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps, whose parameter table says 'Default value: Disabled'. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
 -->

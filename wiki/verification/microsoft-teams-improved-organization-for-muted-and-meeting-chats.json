@@ -3,7 +3,7 @@
   "roadmapId": 559605,
   "title": "Microsoft Teams: new chat sections for muted and meeting chats",
   "status": "verified-with-gaps",
-  "date": "2026-11-23",
+  "date": "2026-11-30",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,13 +22,13 @@
     "major": 2,
     "minor": 1
   },
-  "summary": "The defaults, rollout targets and absence of tenant controls agree with Microsoft's notice and roadmap. The statements about dragging individual chats and nothing acting on a user's behalf go beyond the documented section behaviour. Licensing should name the general Teams licence requirement while retaining the narrower gap about feature-specific licensing.",
+  "summary": "The defaults, January rollout targets and absence of tenant switches match Microsoft's notice and the roadmap. Two descriptive claims remain unsupported: dragging chats within these sections and the categorical statement that nothing acts on a user's behalf. Licensing should name the general Teams licence requirement while keeping feature-specific licensing open.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Microsoft Teams is introducing new sections for muted and meeting chats.",
+      "claim": "Teams is introducing two system chat sections called Muted chats and Meeting chats.",
       "status": "supported",
       "source": "Message Center post MC1269864",
       "quote": "Microsoft Teams is introducing two new system chat sections called Muted chats and Meeting chats.",
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk and impact",
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Risk assessment; rationale",
       "type": "default",
-      "claim": "The change is on by default because the Muted chats section is enabled by default.",
+      "claim": "The change arrives without admin action, with Muted chats enabled by default, supporting defaultState on.",
       "status": "supported",
       "source": "Message Center post MC1269864",
       "quote": "Muted chats section- Enabled by default.",
@@ -48,61 +48,28 @@
     },
     {
       "n": 3,
-      "where": "front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "licensing",
-      "claim": "Licensing is unknown and not yet published for the new sections.",
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "The Meeting chats section is disabled until the user enables it.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": "minor",
-      "fix": "Set licensing.model to 'included'. Replace the licensing notes and the Cost and licensing opening paragraph with: 'Users need a Microsoft Teams licence to use Teams, except when joining meetings anonymously, as stated in Manage Teams licenses. No licence or meter specific to these sections is published at the time of writing (November 2026).' Cite https://learn.microsoft.com/microsoftteams/user-access. Replace 'licensing is not yet published' in the cost rationale with 'feature-specific licensing is not yet published'. Replace the licensing open question with 'Will Microsoft publish a licence or meter specific to these sections? Watch the roadmap item and Learn.'"
+      "source": "Message Center post MC1269864",
+      "quote": "Meeting chats section- Disabled by default.- When enabled by the user, meeting chats that are not in Favorites or user-created sections automatically move to this section.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 4,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "summary; What's changing; Why it matters; Governance guidance",
       "type": "record",
-      "claim": "Neither the roadmap record nor MC1269864 names a licence or meter for these sections.",
+      "claim": "Users can turn each section on or off.",
       "status": "supported",
-      "source": "Message Center post MC1269864",
-      "quote": "All Microsoft Teams users in Microsoft 365 tenants, including Worldwide, GCC, GCC High, and DoD",
+      "source": "roadmap record",
+      "quote": "You’re always in control, as each section can be turned on or off based on your preferences.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No Microsoft Learn feature page publishes a licence or meter specific to these sections.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Teams license each user Teams license chat sections muted meeting licensing; \"Muted chats\" \"sections\" \"Teams\". Read Manage Teams licenses and teamworkSection; deployment licensing excerpts. No section-specific licence or meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Muted chats and Meeting chats are system sections in the chat and channels list.",
-      "status": "supported",
-      "source": "Message Center post MC1269864",
-      "quote": "Users may see up to two new system sections in their Teams chat and channels list:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "summary; What's changing; Why it matters; Governance guidance",
-      "type": "record",
-      "claim": "Users can turn each section on or off.",
-      "status": "supported",
-      "source": "Message Center post MC1269864",
-      "quote": "dedicated sections that users can turn on or off.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "What's changing",
       "type": "record",
       "claim": "Users can drag and drop the sections to reorder them.",
@@ -113,8 +80,8 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; Why it matters; Risk assessment: Change & support; Governance guidance",
+      "n": 6,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "record",
       "claim": "The Meeting chats section replaces the Meeting chats filter.",
       "status": "supported",
@@ -124,30 +91,30 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 7,
       "where": "What's changing",
       "type": "record",
-      "claim": "The Meeting chats filter was previously at the top of the chat and channel list.",
+      "claim": "The previous Meeting chats filter was at the top of the chat and channel list.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "the Meeting chats filter, that was previously available at the top of the chat and channel list.",
+      "quote": "The new Meeting chats section will replace the Meeting chats filter, that was previously available at the top of the chat and channel list.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Why it matters; Risk assessment: Change & support; Governance guidance",
+      "n": 8,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: impact",
       "type": "record",
       "claim": "The Muted chats section appears at the bottom of the chat list.",
       "status": "supported",
       "source": "Message Center post MC1269864",
-      "quote": "The section appears at the bottom of the chat list.",
+      "quote": "Muted chats section- Enabled by default.- Muted chats that are not in Favorites or user-created sections automatically move to this section.- The section appears at the bottom of the chat list.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions; rationale: impact",
+      "n": 9,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: impact",
       "type": "record",
       "claim": "Muted chats outside Favorites and user-created sections move automatically into the Muted chats section.",
       "status": "supported",
@@ -157,29 +124,18 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 10,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "Unread chats in the Muted chats section continue to appear bold.",
+      "claim": "Unread muted chats continue to appear bold.",
       "status": "supported",
       "source": "Message Center post MC1269864",
-      "quote": "Muted chats section- Enabled by default.- Muted chats that are not in Favorites or user-created sections automatically move to this section.- The section appears at the bottom of the chat list.- Unread chats continue to appear bold.",
+      "quote": "The section appears at the bottom of the chat list.- Unread chats continue to appear bold.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
-      "type": "record",
-      "claim": "The Meeting chats section is disabled by default.",
-      "status": "supported",
-      "source": "Message Center post MC1269864",
-      "quote": "Meeting chats section- Disabled by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
+      "n": 11,
       "where": "What's changing",
       "type": "record",
       "claim": "The Meeting chats section appears below the main chats list.",
@@ -190,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 12,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "After the user enables Meeting chats, meeting chats outside Favorites and user-created sections move there automatically.",
+      "claim": "Enabling Meeting chats automatically moves meeting chats outside Favorites and user-created sections into that section.",
       "status": "supported",
       "source": "Message Center post MC1269864",
       "quote": "When enabled by the user, meeting chats that are not in Favorites or user-created sections automatically move to this section.",
@@ -201,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 13,
       "where": "What's changing",
       "type": "record",
-      "claim": "Unread chats in the Meeting chats section stay bold.",
+      "claim": "Unread meeting chats remain bold in the Meeting chats section.",
       "status": "supported",
       "source": "Message Center post MC1269864",
       "quote": "Unread chats continue to appear bold and contribute to badge counts.",
@@ -212,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Open questions",
+      "n": 14,
+      "where": "What's changing; Governance guidance: After rollout; Open questions",
       "type": "record",
-      "claim": "Unread meeting chats contribute to badge counts.",
+      "claim": "Unread chats in the Meeting chats section contribute to badge counts.",
       "status": "supported",
       "source": "Message Center post MC1269864",
       "quote": "Unread chats continue to appear bold and contribute to badge counts.",
@@ -223,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 15,
       "where": "What's changing; Why it matters; Scope",
       "type": "record",
-      "claim": "Chats in Favorites or user-created sections are not moved.",
+      "claim": "Chats in Favorites or user-created sections are not moved into the new sections.",
       "status": "supported",
       "source": "Message Center post MC1269864",
       "quote": "Chats in Favorites or user-created sections are not moved.",
@@ -234,21 +190,21 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 16,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "Roadmap item 559605 is In development.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 559605; \"status\": \"In development\"; \"statusKey\": \"in-development\"",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 17,
       "where": "front matter: targetDate; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap target is January CY2027.",
+      "claim": "The roadmap target is January CY2027, not a committed availability date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2027\"",
@@ -256,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 18,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -267,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 19,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -278,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 20,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
@@ -289,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 21,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
@@ -300,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
+      "n": 22,
+      "where": "What's changing; Risk assessment; Governance guidance; Open questions",
       "type": "record",
-      "claim": "The roadmap description records a temporary rollback on July 20, 2026.",
+      "claim": "The roadmap description records a temporary rollback in its July 20, 2026 update.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Updated July 20, 2026: We have temporarily rolled back this feature. We apologize for any inconvenience.",
@@ -311,43 +267,32 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 23,
       "where": "What's changing; Scope",
       "type": "record",
       "claim": "MC1269864 was updated on 5 November 2026.",
       "status": "supported",
       "source": "Message Center post MC1269864",
-      "quote": "Updated November 5, 2026: We have updated the timeline. Thank you for your patience.",
+      "quote": "Updated November 5, 2026: We have updated the timeline.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Scope",
+      "n": 24,
+      "where": "What's changing; Scope; front matter: changes",
       "type": "record",
       "claim": "The notice targets rollout beginning in early January 2027.",
       "status": "supported",
       "source": "Message Center post MC1269864",
-      "quote": "General Availability (Worldwide, GCC, GCC High, DoD): Rollout begins in early January 2027",
+      "quote": "Rollout begins in early January 2027 (previously early November 2026) (previously mid-October)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing; Scope",
+      "n": 25,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "The notice expects rollout to complete by late January 2027.",
-      "status": "supported",
-      "source": "Message Center post MC1269864",
-      "quote": "is expected to complete by late January 2027 (previously mid-November 2026).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
-      "type": "record",
-      "claim": "A previous rollout start target was early November 2026.",
+      "claim": "The notice previously targeted rollout beginning in early November 2026.",
       "status": "supported",
       "source": "Message Center post MC1269864",
       "quote": "Rollout begins in early January 2027 (previously early November 2026)",
@@ -355,87 +300,76 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 26,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "An earlier rollout start target was mid-October.",
+      "claim": "An earlier rollout-start target was mid-October.",
       "status": "supported",
       "source": "Message Center post MC1269864",
-      "quote": "(previously early November 2026) (previously mid-October)",
+      "quote": "Rollout begins in early January 2027 (previously early November 2026) (previously mid-October)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The notice expects rollout completion by late January 2027.",
+      "status": "supported",
+      "source": "Message Center post MC1269864",
+      "quote": "is expected to complete by late January 2027 (previously mid-November 2026).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "record",
+      "claim": "The previous rollout-completion target was mid-November 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1269864",
+      "quote": "is expected to complete by late January 2027 (previously mid-November 2026).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Cost and licensing",
+      "type": "absence",
+      "claim": "There is no dedicated Learn feature page describing the new sections' rollout behaviour in November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Teams Muted chats Meeting chats sections Settings Chats channels admin controls default badge counts; \"MutedChats\" \"MeetingChats\" section admin enable license. Read teamworkSection and meeting-chat search excerpts; no dedicated feature page found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "The Graph beta teamworkSection reference lists MutedChats and MeetingChats as system-defined sections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/teamworksection?view=graph-rest-beta",
+      "quote": "System-defined sections: | MutedChats | The muted chats section. | | MeetingChats | The meeting chats section. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "The cited Graph reference describes a preview API rather than a final rollout commitment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/teamworksection?view=graph-rest-beta",
+      "quote": "APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The previous expected rollout completion was mid-November 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1269864",
-      "quote": "expected to complete by late January 2027 (previously mid-November 2026).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Learn does not yet describe the feature's user-facing rollout behaviour beyond the acknowledged Graph beta reference.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Muted chats Meeting chats sections settings admin control PowerShell Graph enabled default; \"Muted chats\" \"sections\" \"Teams\". Read teamworkSection and update reference; search returned Graph descriptions and unrelated chat policies, not user-facing rollout documentation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What's changing; Governance controls",
-      "type": "behaviour",
-      "claim": "Graph beta lists MutedChats and MeetingChats as system-defined section names.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/teamworksection?view=graph-rest-beta",
-      "quote": "MutedChats | The muted chats section. | MeetingChats | The meeting chats section.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "What's changing; Governance controls",
-      "type": "behaviour",
-      "claim": "The cited Graph reference is a preview API reference, not a rollout announcement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/teamworksection?view=graph-rest-beta",
-      "quote": "APIs under the `/beta` version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[0].ui and api; summary; Why it matters; Governance controls; Governance guidance",
-      "type": "absence",
-      "claim": "No tenant-wide UI switch or automation to enable or disable these sections is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Muted chats Meeting chats sections settings admin control PowerShell Graph enabled default; \"MutedChats\" \"Set-CsTeamsClientConfiguration\". Read MC1269864, teamworkSection and update; client configuration syntax and chat policy excerpts. No tenant section switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[0].note; Risk assessment; Governance guidance; Governance controls",
-      "type": "admin-path",
-      "claim": "The notice directs users to Teams Settings > Chats and channels to manage these sections.",
-      "status": "supported",
-      "source": "Message Center post MC1269864",
-      "quote": "Direct users to Settings > Chats and channels to manage these sections.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
       "where": "Why it matters; Scope; rationale: impact",
       "type": "record",
-      "claim": "The notice identifies all Teams users in Microsoft 365 tenants, including Worldwide, GCC, GCC High and DoD, as affected.",
+      "claim": "The notice says all Teams users in Microsoft 365 tenants are affected, including Worldwide, GCC, GCC High and DoD.",
       "status": "supported",
       "source": "Message Center post MC1269864",
       "quote": "All Microsoft Teams users in Microsoft 365 tenants, including Worldwide, GCC, GCC High, and DoD",
@@ -443,10 +377,21 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 33,
+      "where": "summary; controls[0].note; Why it matters; Governance controls",
+      "type": "record",
+      "claim": "Microsoft's notice states there are no admin controls for these sections.",
+      "status": "supported",
+      "source": "Message Center post MC1269864",
+      "quote": "There are no admin controls for these sections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "Scope; Why it matters",
       "type": "record",
-      "claim": "No administrator action is required for the change to arrive.",
+      "claim": "The notice says no admin action is required.",
       "status": "supported",
       "source": "Message Center post MC1269864",
       "quote": "No admin action is required.",
@@ -454,10 +399,21 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 35,
+      "where": "controls[0].note; Risk assessment; Governance guidance; Governance controls",
+      "type": "admin-path",
+      "claim": "The notice directs Teams users to Settings > Chats and channels to manage these sections.",
+      "status": "supported",
+      "source": "Message Center post MC1269864",
+      "quote": "Direct users to Settings > Chats and channels to manage these sections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "Scope",
       "type": "record",
-      "claim": "The notice supplies no act-by date.",
+      "claim": "The supplied notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1269864",
       "quote": "Act by: none",
@@ -465,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 37,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The notice describes regrouping existing chats and describes no new data access or sharing.",
+      "claim": "The notice describes regrouping existing chats, not new data access or sharing.",
       "status": "supported",
       "source": "Message Center post MC1269864",
       "quote": "These sections allow users to organize their chat and channels list by grouping muted conversations and meeting chats into dedicated sections that users can turn on or off.",
@@ -476,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 38,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The notice does not describe identity, permissions or access changes.",
+      "claim": "The notice does not mention identity, permissions or access changes.",
       "status": "supported",
       "source": "Message Center post MC1269864",
       "quote": "These sections allow users to organize their chat and channels list by grouping muted conversations and meeting chats into dedicated sections that users can turn on or off.",
@@ -487,7 +443,7 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 39,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The notice states that no compliance considerations were identified.",
@@ -498,57 +454,101 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 40,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Chats are moved by the user's own drag and drop in these sections.",
+      "claim": "Chats are moved in these sections by the user's own drag and drop.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Teams muted meeting chats sections drag drop chats move sections badge counts; \"Muted chats\" \"sections\" \"Teams\". Read MC1269864 and teamworkSection; move action excerpt. The notice documents dragging sections, not dragging chats in these system sections.",
+      "quote": "Searched: \"Muted chats\" \"Meeting chats\" sections drag drop notifications autonomous actions. Read MC1269864, roadmap and teamworkSection. The notice documents dragging sections to reorder them, not dragging chats in these system sections.",
       "severity": "major",
-      "fix": "Replace the Autonomy & actions bullet with: 'No change: chats are grouped automatically according to the muted-chat and meeting-chat rules described above; users can drag and drop the sections to reorder them.'"
+      "fix": "Replace the Autonomy & actions bullet with: 'No change: chats are grouped automatically according to the muted-chat and meeting-chat rules described above; users can drag and drop the sections to reorder them.' MC1269864 states both behaviours."
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Nothing acts on a user's behalf.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Muted chats\" \"Meeting chats\" sections drag drop notifications autonomous actions. Read MC1269864, roadmap and teamworkSection; no passage supports this categorical statement.",
+      "severity": "major",
+      "fix": "Remove 'Nothing acts on a user's behalf.' Keep the bullet confined to the documented automatic grouping and user-controlled section reordering."
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "record",
+      "claim": "The notice states badge-count behaviour for meeting chats but not for muted chats.",
+      "status": "supported",
+      "source": "Message Center post MC1269864",
+      "quote": "The section appears at the bottom of the chat list.- Unread chats continue to appear bold.- Meeting chats section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.model; Cost and licensing; Open questions; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is unknown and licensing for the new sections is not yet published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included'. Use: 'Users need a Microsoft Teams licence to use Teams, except when joining meetings anonymously, as stated in Manage Teams licenses. No licence or meter specific to these sections is published at the time of writing (November 2026).' Apply this to licensing.notes and the Cost and licensing opening paragraph; cite https://learn.microsoft.com/microsoftteams/user-access. In the cost rationale replace 'licensing is not yet published' with 'feature-specific licensing is not yet published'. Replace the licensing open question with: 'Will Microsoft publish a licence or meter specific to these sections? Watch the roadmap item and Learn.' This is the standard's minor understatement for unknown licensing beside a documented product-level licence."
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "record",
+      "claim": "Neither the roadmap record nor MC1269864 names a licence for these sections.",
+      "status": "supported",
+      "source": "Message Center post MC1269864",
+      "quote": "All Microsoft Teams users in Microsoft 365 tenants, including Worldwide, GCC, GCC High, and DoD",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 45,
-      "where": "Risk assessment: Change & support; Open questions",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "record",
-      "claim": "The notice specifies badge-count behaviour for meeting chats but not for muted chats.",
+      "claim": "Neither the roadmap record nor MC1269864 names a meter for these sections.",
       "status": "supported",
       "source": "Message Center post MC1269864",
-      "quote": "Unread chats continue to appear bold.- Meeting chats section- Disabled by default.",
+      "quote": "You may want to: - Inform users that new chat sections are available and that they can turn them on or off.- Notify helpdesk staff that muted chats may appear in a separate section by default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Cost and licensing; Governance guidance",
-      "type": "record",
-      "claim": "The notice suggests informing users about the sections and their on/off controls.",
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "No licence or meter specific to these sections is published on Learn at the time of writing.",
       "status": "supported",
-      "source": "Message Center post MC1269864",
-      "quote": "Inform users that new chat sections are available and that they can turn them on or off.",
+      "source": null,
+      "quote": "Searched: Microsoft Teams licenses use Teams each user license chat sections pricing meter; \"MutedChats\" \"MeetingChats\" section admin enable license. Read Manage Teams licenses, teamworkSection and pricing search excerpts; no section-specific licence or meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Cost and licensing; Governance guidance; rationale: cost",
+      "where": "Cost and licensing; Why it matters; Governance guidance; rationale: cost",
       "type": "record",
-      "claim": "The notice suggests notifying helpdesk staff that muted chats may appear in a separate section by default.",
+      "claim": "Microsoft suggests informing users and briefing helpdesk staff about these sections.",
       "status": "supported",
       "source": "Message Center post MC1269864",
-      "quote": "Notify helpdesk staff that muted chats may appear in a separate section by default.",
+      "quote": "Inform users that new chat sections are available and that they can turn them on or off.- Notify helpdesk staff that muted chats may appear in a separate section by default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The teamworkSection reference documents operations on sections in an individual user's list.",
+      "where": "controls[0].ui and api; Governance controls; Governance guidance: After rollout",
+      "type": "absence",
+      "claim": "No tenant-wide UI switch or automation to enable or disable these sections is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/teamworksection?view=graph-rest-beta",
-      "quote": "Represents a section in a user's Microsoft Teams chat list that organizes chats, channels, and meetings into custom or system-defined groups.",
+      "source": null,
+      "quote": "Searched: Teams MutedChats MeetingChats tenant admin switch PowerShell Set-CsTeamsMessagingPolicy Graph sections enable disable. Read messaging-policy syntax excerpts, teamworkSection and Update teamworkSection; none documents a tenant-wide section toggle.",
       "severity": null,
       "fix": null
     },
@@ -556,10 +556,10 @@
       "n": 49,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "System-defined sections cannot be deleted through the documented Graph operations.",
+      "claim": "The teamworkSection reference documents section operations on a user's own section list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/teamworksection?view=graph-rest-beta",
-      "quote": "System-defined sections can't be deleted, and only the **sortType** property can be updated.",
+      "quote": "Represents a section in a user's Microsoft Teams chat list that organizes chats, channels, and meetings into custom or system-defined groups.",
       "severity": null,
       "fix": null
     },
@@ -567,41 +567,41 @@
       "n": 50,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Only sortType can be updated on system-defined sections through this API.",
+      "claim": "System-defined sections, including MutedChats and MeetingChats, cannot be deleted through the documented Graph API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/teamworksection?view=graph-rest-beta",
-      "quote": "Attempts to update other properties or to delete a system-defined section return `403 Forbidden`.",
+      "quote": "System-defined sections can't be deleted, and only the sortType property can be updated. Attempts to update other properties or to delete a system-defined section return 403 Forbidden.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
       "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The documented per-user Graph section API is not a tenant switch to enable or disable these system sections.",
+      "type": "behaviour",
+      "claim": "Only sortType can be updated on system-defined sections in the documented Graph API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/teamworksection?view=graph-rest-beta",
-      "quote": "A section managed by the service that can't be deleted. Only the **sortType** property can be updated.",
+      "quote": "System-defined sections can't be deleted, and only the sortType property can be updated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Nothing acts on a user's behalf.",
-      "status": "unsupported",
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The preview teamworkSection API is not a tenant switch for enabling or disabling these sections.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Muted chats Meeting chats system sections autonomous actions on user's behalf. Read MC1269864, roadmap and teamworkSection; search returned unrelated supervised-chat and Graph chat excerpts. No source states this categorical claim.",
-      "severity": "major",
-      "fix": "Remove 'Nothing acts on a user's behalf.' The replacement bullet specified for the drag-and-drop finding already confines the description to the documented automatic grouping and user-controlled section reordering."
+      "quote": "Searched: Teams MutedChats MeetingChats tenant admin switch PowerShell Set-CsTeamsMessagingPolicy Graph sections enable disable. Read teamworkSection and Update teamworkSection: operations target a user's sections; system-defined updates permit only sortType.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-23T02:05:41.196Z",
+    "at": "2026-11-30T06:52:41.839Z",
     "summary": {
       "links": 3,
-      "unreachable": 0,
+      "unreachable": 1,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
@@ -621,8 +621,8 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/teamworksection?view=graph-rest-beta",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [],
@@ -649,6 +649,12 @@
     },
     {
       "date": "2026-11-16",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-23",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

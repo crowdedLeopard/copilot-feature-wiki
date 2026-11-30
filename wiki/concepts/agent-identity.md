@@ -4,8 +4,8 @@ title: "Agent identity: whose permissions does an agent use?"
 slug: "agent-identity"
 summary: "The identity patterns an agent can run under (end user, maker, service identity, Entra agent identity), what each exposes, and the Power Platform and Microsoft Entra controls that steer makers toward the right one."
 created: "2026-11-13"
-updated: "2026-11-24"
-version: 5
+updated: "2026-11-30"
+version: 6
 tags: ["agent-identity","entra-agent-id","end-user-authentication","maker-credentials","service-principal","least-privilege","auditing"]
 covers: ["entra-agent-id","end-user-authentication","maker-credentials"]
 sources:
@@ -48,6 +48,9 @@ sources:
   - title: "Conditional Access for agents"
     url: "https://learn.microsoft.com/entra/identity/conditional-access/agent-id"
     kind: "learn"
+  - title: "Target agent identities in Microsoft Entra Conditional Access policies"
+    url: "https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities"
+    kind: "learn"
   - title: "Update agentIdentity"
     url: "https://learn.microsoft.com/graph/api/agentidentity-update?view=graph-rest-1.0"
     kind: "learn"
@@ -65,6 +68,12 @@ sources:
     kind: "learn"
   - title: "Migrate Copilot Studio agents to Microsoft Entra Agent ID (preview)"
     url: "https://learn.microsoft.com/microsoft-copilot-studio/govern-migrate-api-entra-agent-identity"
+    kind: "learn"
+  - title: "Associate and disassociate table rows by using the Web API"
+    url: "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/associate-disassociate-entities-using-web-api"
+    kind: "learn"
+  - title: "Add-AdminPowerAppsSyncUser"
+    url: "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-adminpowerappssyncuser?view=pa-ps-latest"
     kind: "learn"
 related: ["data-policies","managed-environments","mcp"]
 controls:
@@ -96,10 +105,13 @@ controls:
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Manage > Environments > environment > Settings > Users + permissions > Agents > + Add agent"
+      path: "Manage > Environments > environment > Settings > Users + permissions > Agents > + Add agent > agent user > Add > Manage security roles > security role"
       docs: "https://learn.microsoft.com/power-platform/admin/create-users"
-    api: null
-    note: "Preview. Choose the agent user, then select a security role for it."
+    api:
+      kind: "rest"
+      call: "POST [Organization Uri]/api/data/v9.2/systemusers({systemuserid})/systemuserroles_association/$ref"
+      docs: "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/associate-disassociate-entities-using-web-api"
+    note: "For an existing Dataverse user record, the request body sets @odata.id to the absolute Dataverse roles({roleid}) URL to assign its security role; this operation does not create the Entra user account."
   - governs: "Viewing, disabling and updating individual agent identities"
     scope: "agent"
     ui:
@@ -115,13 +127,13 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Entra admin center"
-      path: "Entra ID > Conditional Access > Policies > New policy > Assignments > Users, agents, or workload identities > Agents"
-      docs: "https://learn.microsoft.com/entra/identity/conditional-access/agent-id"
+      path: "Entra ID > Conditional Access > Policies > New policy > Assignments > Users, agents (Preview) or workload identities > What does this policy apply to > Agents"
+      docs: "https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities"
     api:
       kind: "graph"
       call: "POST https://graph.microsoft.com/beta/identity/conditionalAccess/policies"
       docs: "https://learn.microsoft.com/entra/agent-id/disable-agent-identities"
-    note: "Licences: see Cost. Copilot Studio enforcement applies only in Teams. Example body: includeAgentIdServicePrincipals [\"All\"], builtInControls [\"block\"], state \"enabledForReportingButNotEnforced\" (report-only)."
+    note: "Copilot Studio enforcement applies only in Teams. Agent-user targeting is in preview. Example body: includeAgentIdServicePrincipals [\"All\"], builtInControls [\"block\"], state \"enabledForReportingButNotEnforced\" (report-only)."
   - governs: "Sign-in records for agent identities"
     scope: "tenant"
     ui:
@@ -134,7 +146,7 @@ controls:
       docs: "https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents"
     note: "At least Reports Reader. Filter by Agent type or Is Agent. This Graph query returns only service-principal sign-in events for agent identities, not every agent-related sign-in type."
 confidence: "medium"
-dependents: 27
+dependents: 30
 changes:
   - date: "2026-11-16"
     note: "Taken offline until a corrected version passes its check: a failed check no longer keeps a page online with a notice."
@@ -160,18 +172,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 113 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 101 statements contradicted, 2 unconfirmed; taken offline until corrected"
+  - date: "2026-11-30"
+    note: "Corrected the Dataverse agent-user row: removed unsupported preview labels, completed the admin path to the security role and added the Web API role-association call; completed the Conditional Access admin path."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 108 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 101
-  confirmed: 98
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "e89a26061b8952e9043bb6ac09117b2e"
+  claims: 108
+  confirmed: 108
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "4d845cf52ff77b0f61c9873d5e5e55bf"
 ---
 
 ## What it is
@@ -189,9 +205,9 @@ The credentials setting sits on each connector tool, so check every tool rather 
 
 ### Entra agent identity
 
-An agent identity is a special service principal in Microsoft Entra ID. Credentials are configured on its blueprint, not on the agent identity. In multi-instance mode, the blueprint impersonates its child agent identities; in single-instance mode, the Agent ID requests tokens directly. Copilot Studio automatically provisions Entra Agent IDs for new agents (preview). The agent-identities overview says agents created before May 2026 continue using app registrations; Microsoft's migration page instead says existing app-registration agents are being automatically migrated. No one in your tenant, including tenant administrators, can generate tokens by using a Copilot Studio agent identity.
+An agent identity is a special service principal in Microsoft Entra ID. Credentials are configured on its blueprint, not on the agent identity. In multi-instance mode, the blueprint impersonates its child agent identities; in single-instance mode, the Agent ID requests tokens directly. Copilot Studio automatically provisions Entra Agent IDs for new agents. The agent-identities overview says agents created before May 2026 continue using app registrations; Microsoft's migration page instead says existing app-registration agents are being automatically migrated. No one in your tenant, including tenant administrators, can generate tokens by using a Copilot Studio agent identity.
 
-An agent identity and an agent's user account are different objects. The user account is optional, has its own id and is linked one-to-one to the identity, for systems that require a Microsoft Entra user account. Dataverse can hold these as agent users (preview): an administrator adds the agent to an environment and assigns it a security role.
+An agent identity and an agent's user account are different objects. The user account is optional, has its own id and is linked one-to-one to the identity, for systems that require a Microsoft Entra user account. Dataverse can hold these as agent users: an administrator adds the agent to an environment and assigns it a security role.
 
 ### Related pattern
 
@@ -234,9 +250,9 @@ Usage billing for agents is covered in [Copilot Credits](/concepts/copilot-credi
 <tr><td data-label="Control"><strong>Whether makers may use maker-provided credentials, end-user credentials or both for tools</strong><br><small>Environment</small><br><small class="controls__note">Environment Admin for one environment; Power Platform Administrator or Global Admin for groups. Takes effect immediately for all agents.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments (or Environment groups) › environment › Settings › Product › Features › Copilot Studio agents › Control maker credential options <a href="https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether agents sharing or publishing with embedded maker credentials is detected only or blocked</strong><br><small>Environment</small><br><small class="controls__note">Preview. Modes: All sharing allowed or Safe sharing enforced. Does not unshare existing agents.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Features › Sharing agents with embedded maker credentials <a href="https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which credentials each connector tool uses</strong><br><small>Agent</small><br><small class="controls__note">Maker-side. Maker-provided credentials need an authenticated channel; the default is user credentials.</small></td><td data-label="Admin UI"><strong>Copilot Studio (maker)</strong><br>Agents › agent › Tools › tool › Overview › Details › Additional details › Credentials to use <a href="https://learn.microsoft.com/microsoft-copilot-studio/advanced-connectors" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Dataverse access for an agent user linked to an Entra agent identity</strong><br><small>Environment</small><br><small class="controls__note">Preview. Choose the agent user, then select a security role for it.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Users + permissions › Agents › + Add agent <a href="https://learn.microsoft.com/power-platform/admin/create-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Dataverse access for an agent user linked to an Entra agent identity</strong><br><small>Environment</small><br><small class="controls__note">For an existing Dataverse user record, the request body sets @odata.id to the absolute Dataverse roles({roleid}) URL to assign its security role; this operation does not create the Entra user account.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Users + permissions › Agents › + Add agent › agent user › Add › Manage security roles › security role <a href="https://learn.microsoft.com/power-platform/admin/create-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST [Organization Uri]/api/data/v9.2/systemusers({systemuserid})/systemuserroles_association/$ref</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/associate-disassociate-entities-using-web-api" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Viewing, disabling and updating individual agent identities</strong><br><small>Agent</small><br><small class="controls__note">Body sets accountEnabled to false to disable, true to enable. Least privileged: AgentIdentity.EnableDisable.All (delegated work or school); AgentIdentity.EnableDisable.All, AgentIdentity.CreateAsManager (application).</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Agents › Agent identities › agent identity › Disable <a href="https://learn.microsoft.com/entra/agent-id/disable-agent-identities" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/v1.0/servicePrincipals/{id}/microsoft.graph.agentIdentity</code> <a href="https://learn.microsoft.com/graph/api/agentidentity-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Conditional Access for agent identities and agent users</strong><br><small>Tenant</small><br><small class="controls__note">Licences: see Cost. Copilot Studio enforcement applies only in Teams. Example body: includeAgentIdServicePrincipals [&quot;All&quot;], builtInControls [&quot;block&quot;], state &quot;enabledForReportingButNotEnforced&quot; (report-only).</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Conditional Access › Policies › New policy › Assignments › Users, agents, or workload identities › Agents <a href="https://learn.microsoft.com/entra/identity/conditional-access/agent-id" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/identity/conditionalAccess/policies</code> <a href="https://learn.microsoft.com/entra/agent-id/disable-agent-identities" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Conditional Access for agent identities and agent users</strong><br><small>Tenant</small><br><small class="controls__note">Copilot Studio enforcement applies only in Teams. Agent-user targeting is in preview. Example body: includeAgentIdServicePrincipals [&quot;All&quot;], builtInControls [&quot;block&quot;], state &quot;enabledForReportingButNotEnforced&quot; (report-only).</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Conditional Access › Policies › New policy › Assignments › Users, agents (Preview) or workload identities › What does this policy apply to › Agents <a href="https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/identity/conditionalAccess/policies</code> <a href="https://learn.microsoft.com/entra/agent-id/disable-agent-identities" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Sign-in records for agent identities</strong><br><small>Tenant</small><br><small class="controls__note">At least Reports Reader. Filter by Agent type or Is Agent. This Graph query returns only service-principal sign-in events for agent identities, not every agent-related sign-in type.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Monitoring &amp; health › Sign-in logs <a href="https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>GET https://graph.microsoft.com/beta/auditLogs/signIns?$filter=signInEventTypes/any(t: t eq 'servicePrincipal') and agent/agentType eq 'AgentIdentity'</code> <a href="https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -259,15 +275,11 @@ The embedded-credentials setting is documented on two Learn pages with different
 - How do Copilot audit records and connected-service logs show the interacting user when a tool runs with maker-provided credentials? Microsoft's pages for the maker-credential controls do not say.
 - When will Conditional Access on Copilot Studio agent identities be evaluated outside Microsoft Teams?
 - Will the embedded-maker-credentials control leave preview, and will dependency-based enforcement change which agents are blocked?
-- Does Microsoft document an API for the Copilot Studio maker-credential option or for adding Dataverse agent users? None was found at the time of writing (November 2026).
+- Does Microsoft document an API for the Copilot Studio maker-credential option? None was found at the time of writing (November 2026). Microsoft documents general on-demand Dataverse user provisioning through Add-AdminPowerAppsSyncUser; a dedicated agent-user provisioning example is not stated on the agent-user page.
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[3].api; Open questions / absence: No API or automation for adding Dataverse agent users is documented. | Found: The SystemUser table in Dataverse must have a record for each user identity. ... Users with the necessary permissions can use the API to add or update users in Dataverse on demand. | Fix: Replace the broad Dataverse API absence in Open questions with 'Microsoft documents general on-demand Dataverse user provisioning through Add-AdminPowerAppsSyncUser; a dedicated agent-user provisioning example is not stated on the agent-user page.' Replace controls[3].api and the rendered API cell with kind rest, call 'POST [Organization Uri]/api/data/v9.2/systemusers({systemuserid})/systemuserroles_association/$ref', and docs https://learn.microsoft.com/power-apps/developer/data-platform/webapi/associate-disassociate-entities-using-web-api. Add to the note: 'For an existing Dataverse user record, the request body sets @odata.id to the absolute Dataverse roles({roleid}) URL to assign its security role; this operation does not create the Entra user account.' Add the association reference and https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-adminpowerappssyncuser?view=pa-ps-latest to sources. The role-association operation, unlike the provisioning command alone, actually grants the access the row describes. | Source: https://learn.microsoft.com/power-platform/admin/create-users
-- [unsupported, blocker] controls[3].note; What it is: Entra agent identity / availability: Dataverse agent-user provisioning is currently in preview. | Found: Searched: 'Create an agent user' 'preview' Dataverse; 'Dataverse' 'agent users' 'preview'; 'Dataverse' 'agent users' 'generally available'. Read create-users and agent-users. The current create-users section has no preview statement; an old fragment link is not proof. | Fix: Remove 'Preview.' from controls[3].note and its rendered table note, and remove '(preview)' after 'agent users' in What it is. Retain the documented provisioning and role-assignment explanation; do not replace the label with a claim of general availability.
-- [unsupported, blocker] What it is: Entra agent identity / availability: Automatic Copilot Studio provisioning of Entra Agent IDs for new agents is currently a preview. | Found: Searched: 'Copilot Studio' 'Agent ID' 'preview' automatic creates. Read whats-new, govern-agents-identities-overview, admin-use-entra-agent-identities and integrate-copilot-studio-agent. Historical preview entries do not establish the present status of built-in creation. | Fix: Remove '(preview)' from 'Copilot Studio automatically provisions Entra Agent IDs for new agents (preview).' Retain the automatic-provisioning statement supported by the current identity overview; do not replace the qualifier with an unverified general-availability claim.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui / admin-path: Dataverse agent access is configured through Manage > Environments > environment > Settings > Users + permissions > Agents > + Add agent. | Found: Expand Users + permissions, and then select Agents. ... Select + Add agent ... Choose the agent user from the search list, and then select Add ... On the Manage security roles page, select a security role for your agent. | Fix: Extend controls[3].ui.path and its rendered table cell to 'Manage > Environments > environment > Settings > Users + permissions > Agents > + Add agent > agent user > Add > Manage security roles > security role'. The current route reaches the correct pane but stops before the access-granting role. | Source: https://learn.microsoft.com/power-platform/admin/create-users
-- [supported, minor] controls[5].ui / admin-path: Conditional Access agent targeting is reached through Entra ID > Conditional Access > Policies > New policy > Assignments > Users, agents, or workload identities > Agents. | Found: Browse to Entra ID > Conditional Access > Policies. ... Select New policy. ... Under Assignments, select Users, agents (Preview) or workload identities. ... Under What does this policy apply to, select Agents. | Fix: Add https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities to sources. Insert 'What does this policy apply to' before 'Agents' in controls[5].ui.path and the rendered table. Add 'Agent-user targeting is in preview' to the row note. The existing docs link supports the final agent selector, while this additional source supplies the complete route. | Source: https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities
+- [supported, minor] controls[5].ui / admin-path: Agent-targeted Conditional Access starts at Entra ID > Conditional Access > Policies > New policy > Assignments > Users, agents (Preview) or workload identities > What does this policy apply to > Agents. | Found: Under Assignments, select Users, agents (Preview) or workload identities. Under What does this policy apply to, select Agents. Select the agent identity option for your scenario: | Fix: The route reaches the correct policy page but stops before choosing its agent target. Replace it with 'Entra ID > Conditional Access > Policies > New policy > Assignments > Users, agents (Preview) or workload identities > What does this policy apply to > Agents > All agent identities (or All agent users (Preview))', following https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities. | Source: https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities
+- [supported, minor] What it is: Entra agent identity subsection / behaviour: Copilot Studio automatically provisions Entra Agent IDs for new agents. | Found: Copilot Studio automatically provisions Entra Agent IDs for new agents. | Fix: Replace the sentence with 'Copilot Studio automatically provisions Entra Agent IDs for new agents; Microsoft’s What’s new page still labels automatic Agent ID creation as preview.' The second cited source, https://learn.microsoft.com/microsoft-copilot-studio/whats-new, states '(Preview) Automatically create Microsoft Entra Agent IDs for agents.' | Source: https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview
 -->

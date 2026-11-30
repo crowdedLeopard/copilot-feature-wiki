@@ -3,7 +3,7 @@
   "roadmapId": 564613,
   "title": "Microsoft Teams: new content-sharing layouts for Teams events",
   "status": "verified",
-  "date": "2026-11-23",
+  "date": "2026-11-30",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 44,
-    "confirmed": 44,
+    "claims": 47,
+    "confirmed": 47,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its layout description, availability and licensing agree with the roadmap and the cited Microsoft documentation. Both event-policy paths and PowerShell commands are documented, and independent searches found no administrator control specifically for these layouts.",
+  "summary": "The briefing passes: its roadmap facts, licensing explanation and event-policy controls are supported. The cited Microsoft Learn pages opened successfully, and targeted searches found no documented administrator control for these specific sharing layouts.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products",
+      "where": "title; summary",
       "type": "record",
-      "claim": "The change is a new content-sharing layout experience for Microsoft Teams events.",
+      "claim": "Microsoft Teams has new content-sharing layouts for Teams events.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Teams: New layout when sharing content for Teams events",
@@ -37,40 +37,40 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Scope; Risk assessment; rationale: risk and impact",
+      "where": "summary; What's changing; Scope; rationale: risk",
       "type": "record",
-      "claim": "Event organisers with access to production tools are an audience for the updated layout options.",
+      "claim": "The updated options reach event organisers with access to production tools.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Organizers and presenters who have access to production tools will see updated layout options when sharing content in the \"Manage what attendees see\" experience for Teams events.",
+      "quote": "Organizers and presenters who have access to production tools will see updated layout options when sharing content",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Scope; Risk assessment; rationale: risk and impact",
+      "where": "summary; What's changing; Scope; Security & identity",
       "type": "record",
-      "claim": "Presenters with access to production tools are an audience for the updated layout options.",
+      "claim": "The updated options also reach presenters with access to production tools.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Organizers and presenters who have access to production tools will see updated layout options when sharing content in the \"Manage what attendees see\" experience for Teams events.",
+      "quote": "Organizers and presenters who have access to production tools will see updated layout options when sharing content",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "What's changing; Governance guidance; rationale: risk and impact",
+      "where": "What's changing; Governance guidance; rationale: impact",
       "type": "record",
       "claim": "The updated options appear when sharing content in Manage what attendees see for Teams events.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Organizers and presenters who have access to production tools will see updated layout options when sharing content in the \"Manage what attendees see\" experience for Teams events.",
+      "quote": "will see updated layout options when sharing content in the \"Manage what attendees see\" experience for Teams events.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "summary; What's changing; Governance guidance; changes",
+      "where": "summary; What's changing; Governance guidance",
       "type": "record",
       "claim": "The three available layouts are Speaker focused, Content focused and Content only.",
       "status": "supported",
@@ -81,9 +81,9 @@
     },
     {
       "n": 6,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "where": "What's changing; Data exposure",
       "type": "record",
-      "claim": "The new Speaker focused layout prioritises presenter video alongside shared content for greater visibility.",
+      "claim": "Speaker focused prioritises presenter video alongside shared content for greater visibility.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The new Speaker focused layout prioritizes presenter video alongside shared content for greater visibility.",
@@ -92,9 +92,9 @@
     },
     {
       "n": 7,
-      "where": "summary; licensing.notes; What's changing; Why it matters; Cost and licensing; Scope",
+      "where": "summary; licensing.notes; What's changing; Cost and licensing; Scope",
       "type": "record",
-      "claim": "The roadmap identifies Teams events organisers with a Teams Enterprise licence as eligible for this feature.",
+      "claim": "The roadmap makes this feature available to Teams events organisers with a Teams Enterprise licence.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature is available for Teams events organizers with a Teams Enterprise license.",
@@ -103,9 +103,9 @@
     },
     {
       "n": 8,
-      "where": "What's changing; Scope; Risk assessment: Change & support; Governance guidance",
+      "where": "What's changing; Scope: Platforms; Governance guidance",
       "type": "record",
-      "claim": "The roadmap description names Teams for Windows desktop as a supported surface.",
+      "claim": "The roadmap description names Teams for Windows desktop as an available platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature is available on Teams for Windows desktop and Mac desktop.",
@@ -114,9 +114,9 @@
     },
     {
       "n": 9,
-      "where": "What's changing; Scope; Risk assessment: Change & support; Governance guidance",
+      "where": "What's changing; Scope: Platforms; Governance guidance",
       "type": "record",
-      "claim": "The roadmap description names Teams for Mac desktop as a supported surface.",
+      "claim": "The roadmap description names Teams for Mac desktop as an available platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature is available on Teams for Windows desktop and Mac desktop.",
@@ -125,7 +125,29 @@
     },
     {
       "n": 10,
-      "where": "front matter: status; What's changing; Scope",
+      "where": "front matter: platforms; What's changing; Scope; Change & support",
+      "type": "record",
+      "claim": "The record's platform list is Android, Desktop, iOS and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Why it matters; Change & support; Open questions",
+      "type": "record",
+      "claim": "The platform list names mobile platforms that the description does not name.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\"]; This feature is available on Teams for Windows desktop and Mac desktop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: status; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
@@ -135,8 +157,8 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: targetDate; What's changing; Scope",
+      "n": 13,
+      "where": "front matter: targetDate; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap target is August CY2026.",
       "status": "supported",
@@ -146,7 +168,29 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 14,
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap record supplies no preview date.",
@@ -157,87 +201,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The release phases are General Availability and Targeted Release.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC High.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 17,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: platforms; What's changing; Scope; Risk assessment: Change & support",
-      "type": "record",
-      "claim": "The structured platform list names Android, Desktop, iOS and Mac.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Why it matters; Scope; Governance guidance; Open questions",
-      "type": "record",
-      "claim": "The structured record includes Android and iOS, while the description names only Windows and Mac desktop.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\"]; This feature is available on Teams for Windows desktop and Mac desktop.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-10-06T22:56:31.",
+      "claim": "The record's modification timestamp is 2026-10-06T22:56:31.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-10-06T22:56:31\"",
@@ -245,10 +212,54 @@
       "fix": null
     },
     {
+      "n": 18,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "No Message Center post was supplied for this item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"moreInfoLink\": null; supplied record and pre-check contain no Message Center post.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The updated layout choices reach their intended users without an administrator enabling the change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Organizers and presenters who have access to production tools will see updated layout options when sharing content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "The sources do not ask administrators to act to enable these specific layouts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams events \"content-sharing layouts\" administrator enable disable default. Opened roadmap record, events-licensing, set-up-events, plan-meetings and Set-CsTeamsEventsPolicy; no layout enablement instruction found.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 21,
       "where": "What's changing",
+      "type": "absence",
+      "claim": "No Microsoft Learn page describing the three specific layouts was found as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Speaker focused\" layout; \"Manage what attendees see\" \"layouts\" Teams events; Teams events \"Speaker focused\" \"Content focused\" \"Content only\" layout admin policy PowerShell. Read Learn results and cited pages; no description of those three layouts found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Teams events licensing overview describes Manage what attendees see as allowing organisers to decide who to spotlight.",
+      "claim": "The Teams events licensing overview describes Manage what attendees see as letting organisers decide who to spotlight.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "Organizers can decide who to spotlight during an event while others are hidden from view.",
@@ -256,117 +267,18 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "No Microsoft Learn page describes these three content-sharing layouts at the time of writing in November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Speaker focused Content focused Content only layout documentation; Teams events layout Manage what attendees see organizer choose. Read events-licensing, plan-events, plan-meetings and returned excerpts; none describes the three layouts.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 23,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The updated layout options reach eligible organisers and presenters without an administrator enabling the change.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The layouts are included within the Enterprise licence entitlement rather than documented as a separate add-on.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Organizers and presenters who have access to production tools will see updated layout options when sharing content in the \"Manage what attendees see\" experience for Teams events.",
+      "quote": "This feature is available for Teams events organizers with a Teams Enterprise license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No supplied or located source asks administrators to enable these updated layouts.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Speaker focused Teams events default automatically admin; Teams events sharing layouts admin policy. Read the roadmap, plan-events, plan-meetings, set-up-events and policy references; no enablement instruction for these layouts was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[0].ui and api; summary; Why it matters; Governance controls",
-      "type": "absence",
-      "claim": "No administrator UI setting or PowerShell parameter specifically governs which of these content-sharing layouts organisers can choose.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams events Manage what attendees see sharing layouts admin policy Set-CsTeamsMeetingPolicy Set-CsTeamsEventsPolicy parameter. Read plan-events, plan-meetings and set-up-events; searched both cmdlet references for layout, attendeessee and production. No layout control found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].note; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "These are layout options for organisers and presenters to use when sharing content during an event.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Organizers and presenters who have access to production tools will see updated layout options when sharing content in the \"Manage what attendees see\" experience for Teams events. The available layouts are \"Speaker focused\", \"Content focused\", and \"Content only\".",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap description describes no new data access.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Searched: read the entire roadmap description for new data access. It describes layout options, presenter video alongside shared content, licensing and desktop availability; it contains no new data-access mechanism.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The roadmap description describes no change to who can attend.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Searched: read the entire roadmap description for attendee eligibility changes. It describes layout options for organisers and presenters with production tools, but gives no change to who can attend.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "No security or identity change is described in the roadmap.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Searched: read the entire roadmap description for security and identity changes. It identifies production-tool access and a Teams Enterprise licence as scope, without describing any security or identity change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap mentions no new activity that runs autonomously.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Searched: read the entire roadmap description for autonomous activity. It describes updated layout options when sharing content and contains no autonomous action or background process.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Manage what attendees see is included among the Advanced event features provided by eligible Enterprise licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "Organizers with a license in the Advanced event features category have all foundational event capabilities plus the following advanced event features. | Manage what attendees see | Organizers can decide who to spotlight during an event while others are hidden from view.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Users need a licence from the Advanced event features category to access the full Teams events feature set.",
@@ -377,10 +289,21 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "licensing.notes; Cost and licensing; Governance guidance: Before rollout",
+      "n": 25,
+      "where": "licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
       "type": "licensing",
-      "claim": "The licensing overview's Enterprise Advanced event features category lists Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7.",
+      "claim": "Manage what attendees see is listed among Advanced event features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Advanced event features: Organizers with a license in the Advanced event features category have all foundational event capabilities plus the following advanced event features. | Manage what attendees see |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "licensing.notes; Cost and licensing; Governance guidance",
+      "type": "licensing",
+      "claim": "The Enterprise Advanced event features category lists Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "| Enterprise | Not applicable | Office 365 E1, E3, E5Microsoft 365 E3, E5, E7 |",
@@ -388,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 27,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Teams Premium licences purchased after April 2026 do not directly provide access to these advanced event capabilities.",
+      "claim": "Teams Premium licences purchased after April 2026 do not directly provide access to the moved event capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "Teams Premium licenses purchased after April 2026 don't directly provide access to these capabilities.",
@@ -399,43 +322,76 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 28,
       "where": "licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The Teams events licensing overview lists no separate price for Manage what attendees see.",
+      "claim": "The Teams events licensing overview publishes no separate price for Manage what attendees see.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams events Manage what attendees see layouts licensing price meter Speaker focused. Read the entire events-licensing page; it lists Manage what attendees see under Advanced event features but states no separate price for it.",
+      "quote": "Searched: \"Manage what attendees see\" \"price\" \"meter\" licensing. Opened events-licensing in full and read its Advanced event features table; no separate price for Manage what attendees see is listed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 29,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The Teams events licensing overview lists no separate meter for Manage what attendees see.",
+      "claim": "The Teams events licensing overview publishes no meter for Manage what attendees see.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams events Manage what attendees see layouts licensing price meter Speaker focused. Read the entire events-licensing page and relevant returned licensing excerpts; the page names no separate meter for Manage what attendees see.",
+      "quote": "Searched: \"Manage what attendees see\" \"price\" \"meter\" licensing. Opened events-licensing in full; it lists the capability under licensed Advanced event features, with no meter for that capability.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 30,
       "where": "front matter: cost; rationale: cost",
       "type": "cost",
-      "claim": "The cost rating is none because the relevant event capability is included in the eligible Enterprise licences.",
+      "claim": "The cost rating is none because the change comes within the existing Enterprise licence entitlement.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "Organizers with a license in the Advanced event features category have all foundational event capabilities plus the following advanced event features. | Manage what attendees see | Organizers can decide who to spotlight during an event while others are hidden from view.",
+      "source": "roadmap record",
+      "quote": "This feature is available for Teams events organizers with a Teams Enterprise license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[1].ui; Governance controls table",
+      "n": 31,
+      "where": "controls[0]; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No tenant admin UI setting or PowerShell parameter is documented for choosing which of these sharing layouts organisers can use.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams events \"Speaker focused\" \"Content focused\" \"Content only\" layout admin policy PowerShell. Opened plan-meetings, set-up-events and Set-CsTeamsEventsPolicy; searched Set-CsTeamsMeetingPolicy for layout and production names; no matching layout control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note; Autonomy & actions",
+      "type": "record",
+      "claim": "The layout options are choices made in the event by organisers or presenters with production-tool access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Organizers and presenters who have access to production tools will see updated layout options when sharing content in the \"Manage what attendees see\" experience for Teams events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].governs; controls[1].scope; Governance controls",
+      "type": "applicability",
+      "claim": "The Events up to 1k attendees policy setting controls whether users with the policy can create events with up to 1,000 attendees, such as webinars.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "Controls whether users with this policy can create events with up to 1,000 attendees, such as webinars.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "Teams admin center > Meetings > Events policies > policy > Events up to 1k attendees controls creation of events with up to 1,000 attendees, such as webinars.",
+      "claim": "The setting is at Teams admin center > Meetings > Events policies > policy > Events up to 1k attendees.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "In the left navigation of the Teams admin center, go to Meetings > Events policies. Select an existing policy or create a new one. For events with up to 1,000 attendees, such as webinars, turn the Events up to 1k attendees toggle On or Off.",
@@ -443,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[1].api; Governance controls table",
+      "n": 35,
+      "where": "controls[1].api",
       "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled prevents organisers assigned that policy from creating events with up to 1,000 attendees.",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled prevents organisers with that policy from creating events with up to 1,000 attendees.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "To prevent organizers with this policy from creating events with up to 1,000 attendees, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled",
@@ -454,10 +410,21 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[2].ui; Governance controls table",
+      "n": 36,
+      "where": "controls[2].governs; controls[2].scope; Governance controls",
+      "type": "applicability",
+      "claim": "The Events optimized for a large audience setting controls whether users with the policy can create large-audience events, such as town halls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "Controls whether users with this policy can create events optimized for large audiences, such as town halls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].ui",
       "type": "admin-path",
-      "claim": "Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience controls creation of events optimised for large audiences, such as town halls.",
+      "claim": "The setting is at Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "In the left navigation of the Teams admin center, go to Meetings > Events policies. Select an existing policy or create a new one. For events optimized for large audiences, such as town halls, turn the Events optimized for a large audience toggle On or Off.",
@@ -465,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[2].api; Governance controls table",
+      "n": 38,
+      "where": "controls[2].api",
       "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organisers assigned that policy from creating events optimised for large audiences.",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organisers with that policy from creating large-audience events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled",
@@ -476,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 39,
       "where": "controls[1].note; controls[2].note; Governance controls",
       "type": "behaviour",
-      "claim": "Changing these event-creation policy settings to Off after an event is scheduled prevents the user from running or starting the event.",
+      "claim": "Changing an event-creation setting to Off after a user schedules an event prevents the user from running or starting it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "If you change the value to Off after a user schedules an event, they can't run or start the event.",
@@ -487,7 +454,18 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 40,
+      "where": "controls[1].note; controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "The two event-creation policy settings govern event creation, not the choice of sharing layout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "Events up to 1k attendees: Controls whether users with this policy can create events with up to 1,000 attendees, such as webinars. Events optimized for a large audience: Controls whether users with this policy can create events optimized for large audiences, such as town halls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "The Set-CsTeamsEventsPolicy reference describes the policy as still in preview.",
@@ -498,26 +476,81 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 42,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Plan for Teams meetings lists Manage what attendees see as having no administrator control in meetings.",
+      "claim": "Plan for Teams meetings lists no administrator control for Manage what attendees see in meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/plan-meetings",
       "quote": "| Manage what attendees see | No control | Can decide who to spotlight during a meeting. |",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "The roadmap description describes no new data access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "will see updated layout options when sharing content in the \"Manage what attendees see\" experience for Teams events. The available layouts are \"Speaker focused\", \"Content focused\", and \"Content only\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "rationale: impact",
+      "type": "record",
+      "claim": "Organisers and presenters see the layout choices, while the resulting layout determines what attendees see.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Organizers and presenters who have access to production tools will see updated layout options when sharing content in the \"Manage what attendees see\" experience for Teams events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Data exposure",
+      "type": "absence",
+      "claim": "The roadmap description describes no change to who can attend.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "will see updated layout options when sharing content in the \"Manage what attendees see\" experience for Teams events. The available layouts are \"Speaker focused\", \"Content focused\", and \"Content only\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Security & identity",
+      "type": "absence",
+      "claim": "The roadmap description describes no security or identity change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Organizers and presenters who have access to production tools will see updated layout options when sharing content in the \"Manage what attendees see\" experience for Teams events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Autonomy & actions",
+      "type": "absence",
+      "claim": "The roadmap description mentions no action that runs autonomously.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Organizers and presenters who have access to production tools will see updated layout options when sharing content in the \"Manage what attendees see\" experience for Teams events.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-23T03:15:52.324Z",
+    "at": "2026-11-30T06:52:42.318Z",
     "summary": {
       "links": 5,
-      "unreachable": 0,
+      "unreachable": 4,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -528,23 +561,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/events-licensing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/plan-meetings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -553,44 +586,52 @@
         "side": "ui",
         "governs": "Whether users can create events with up to 1,000 attendees, such as webinars",
         "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Meetings",
           "Events policies",
           "Events up to 1k attendees"
         ],
-        "missing": []
+        "missing": [
+          "Meetings",
+          "Events policies",
+          "Events up to 1k attendees"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether users can create events with up to 1,000 attendees, such as webinars",
         "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsEventsPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether users can create events optimised for a large audience, such as town halls",
         "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Meetings",
           "Events policies",
           "Events optimized for a large audience"
         ],
-        "missing": []
+        "missing": [
+          "Meetings",
+          "Events policies",
+          "Events optimized for a large audience"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether users can create events optimised for a large audience, such as town halls",
         "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsEventsPolicy",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -606,6 +647,12 @@
       "date": "2026-11-23",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-23",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

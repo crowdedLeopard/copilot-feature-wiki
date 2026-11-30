@@ -84,15 +84,17 @@ changes:
     note: "Corrected two statements the check held: attributed the 'decide who to spotlight' description to the Teams events licensing overview, and removed the unsupported description of the Content only layout."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 47
+  confirmed: 47
   unconfirmed: 0
   contradicted: 0
   attempts: 0

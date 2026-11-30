@@ -106,15 +106,17 @@ changes:
     note: "Corrected the Purview portal path to edit an existing rule, set licensing to included from the Purview service description, marked Recall as preview and removed two checklist steps without matching control rows."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-23"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 69
+  claims: 72
+  confirmed: 71
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -220,9 +222,9 @@ cost: Low. Learn names no extra licence or meter for this setting and points to 
 impact: Low. Administrators configure it, and only users on Copilot+ PCs who have opted in to saving Recall snapshots would see sensitive windows left out of them.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; rationale: risk / behaviour: Endpoint DLP can audit or block sensitive content in Recall snapshots on Copilot+ PCs. | Found: Restrictions in Windows Recall in Copilot+ PCs > Restrict content in Windows Recall. You can select Audit only or Block. | Fix: Add after the first sentence of What's changing: 'The roadmap records this change as Launched with release phase General Availability, while Microsoft's DLP policy reference still marks the Recall restriction as in preview.' Cite https://learn.microsoft.com/purview/dlp-policy-reference#rules. Keep the roadmap fields unchanged. | Source: https://learn.microsoft.com/purview/dlp-recall-get-started
-- [contradicted, minor] Governance guidance: At rollout; After rollout; controls / consistency: The checklist's device-scoping instructions have a matching governance control row. | Found: At rollout: 'scoped to the pilot devices'. After rollout: 'then widen the device scope'. The four controls cover Recall restriction, DLP provider, snapshot opt-in and Recall availability, not device scoping. | Fix: Remove ', scoped to the pilot devices' from the At rollout DLP-policy instruction and ', then widen the device scope' from the After rollout instruction. Do not add a control row.
+- [supported, minor] summary; What's changing; Why it matters; rationale: risk / behaviour: Endpoint DLP can now audit or block sensitive content in Recall snapshots on Copilot+ PCs. | Found: Restrictions in Windows Recall in Copilot+ PCs > Restrict content in Windows Recall. You can select Audit only or Block. | Fix: Add after the first sentence of What's changing: 'The roadmap records this change as Launched with release phase General Availability, while Microsoft's DLP policy reference still marks the Recall restriction as in preview.' Cite https://learn.microsoft.com/purview/dlp-policy-reference#rules. Keep the roadmap fields unchanged. | Source: https://learn.microsoft.com/purview/dlp-recall-get-started
+- [contradicted, minor] Governance guidance: At rollout; After rollout; controls / consistency: The checklist's device-scoping instructions are represented in the controls table. | Found: At rollout: 'scoped to the pilot devices'. After rollout: 'then widen the device scope'. The four rows cover Recall restriction, provider, snapshot choice and Recall availability; none covers device scoping. | Fix: Remove ', scoped to the pilot devices' from the At rollout DLP-policy instruction and ', then widen the device scope' from the After rollout instruction. Do not add a control row.
 -->

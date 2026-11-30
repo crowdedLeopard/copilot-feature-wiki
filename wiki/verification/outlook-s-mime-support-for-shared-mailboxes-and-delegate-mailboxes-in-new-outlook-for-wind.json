@@ -4,10 +4,10 @@
   "title": "Outlook: S/MIME signing and encryption in shared and delegate mailboxes in new Outlook for Windows",
   "status": "held",
   "date": "2026-11-30",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 2,
+  "attempts": 3,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
@@ -16,19 +16,19 @@
     "reason": "failed",
     "since": "2026-11-30",
     "reasons": [
-      "2 blocking findings (claims 27, 29)"
+      "2 blocking findings (claims 45, 47)"
     ]
   },
   "counts": {
-    "claims": 78,
-    "confirmed": 76,
+    "claims": 81,
+    "confirmed": 79,
     "unconfirmed": 0,
     "contradicted": 2,
     "blocker": 2,
     "major": 0,
-    "minor": 6
+    "minor": 2
   },
-  "summary": "Hold: the mailbox-permission descriptions omit Microsoft's warning that delegates cannot open or send from mailboxes hidden from address lists. The roadmap facts and the listed control paths and commands are supported, but the permission descriptions need those qualifications.",
+  "summary": "Hold: the licensing paragraph overstates when shared-mailbox archiving and advanced features require additional licences. The roadmap facts, mailbox permission paths and PowerShell controls are supported; the briefing also needs to acknowledge conflicting Microsoft guidance.",
   "claims": [
     {
       "n": 1,
@@ -43,9 +43,9 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Risk assessment",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "Microsoft plans encryption of S/MIME messages from shared and delegated mailboxes in new Outlook for Windows.",
+      "claim": "Microsoft plans encrypting S/MIME messages from shared and delegated mailboxes in new Outlook for Windows.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users will be able to sign, encrypt, decrypt, and reply to S/MIME-protected messages while working from shared and delegated mailboxes.",
@@ -56,7 +56,7 @@
       "n": 3,
       "where": "summary; What's changing; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "Microsoft plans decryption of S/MIME messages while working from shared and delegated mailboxes.",
+      "claim": "Microsoft plans decrypting S/MIME messages while working from shared and delegated mailboxes.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users will be able to sign, encrypt, decrypt, and reply to S/MIME-protected messages while working from shared and delegated mailboxes.",
@@ -65,7 +65,7 @@
     },
     {
       "n": 4,
-      "where": "summary; What's changing; Risk assessment",
+      "where": "summary; What's changing",
       "type": "record",
       "claim": "Microsoft plans replying to S/MIME-protected messages from shared and delegated mailboxes.",
       "status": "supported",
@@ -76,9 +76,9 @@
     },
     {
       "n": 5,
-      "where": "What's changing; Scope: Who",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The planned extension covers shared and delegate mailboxes associated with the user's primary account.",
+      "claim": "The extension covers shared and delegate mailboxes associated with a user's primary account.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "New Outlook for Windows will extend S/MIME support to shared mailboxes and delegate mailboxes associated with a user's primary account.",
@@ -87,9 +87,75 @@
     },
     {
       "n": 6,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "S/MIME means Secure/Multipurpose Internet Mail Extensions and is a certificate-based protocol for digitally signing and encrypting email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+      "quote": "S/MIME (Secure/Multipurpose Internet Mail Extensions) is a widely accepted protocol for sending digitally signed and encrypted messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this shared/delegate-mailbox S/MIME extension.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook S/MIME shared delegate mailboxes 565861 default certificates rollout licensing; opened release-notes-outlook-new, configure-smime-exo, smime-exo, Set-SmimeConfig and configure-shared-mailboxes-new-outlook. No extension-specific instructions found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The Outlook release notes record S/MIME signing and encryption support on 28 February 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "February 28, 2025\nS/MIME: S/MIME (Secure/Multipurpose Internet Mail extensions) signing and encryption is now supported.",
+      "severity": "minor",
+      "fix": "After the release-note sentence add: 'Microsoft's Security and compliance in new Outlook for Windows page still describes S/MIME encryption as \"Coming soon to new Outlook\", in contrast to these release notes.' Cite https://learn.microsoft.com/microsoft-365-apps/outlook/security/security-compliance#encrypt-messages."
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "That release-note entry says new and existing S/MIME configurations work without explicit administrator action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "All new and existing S/MIME configurations work without any explicit action from your administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The most recent entry in the cited release notes is dated 20 November 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "November 20, 2026\nDelegates can now filter calendar views using the calendar owner's categories.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Those release notes have no entry for S/MIME in shared or delegate mailboxes as of November 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: shared, delegate and S/MIME in the full fetched release-notes-outlook-new page; read all entries through November 20, 2026. S/MIME entries describe general support and certificate lookup, not this extension.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "front matter: status; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The roadmap status remains In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -97,10 +163,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 13,
       "where": "front matter: targetDate; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap target is July CY2026, not a committed availability date.",
+      "claim": "The roadmap target is July CY2026, a month already past on the run date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"July CY2026\"",
@@ -108,10 +174,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 14,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The listed release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -119,32 +185,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
+      "n": 15,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Desktop.",
+      "claim": "The roadmap lists Desktop as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\"]",
@@ -152,10 +196,32 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 16,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is listed on the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "GCC is listed on the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -163,7 +229,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 19,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap record was created in June 2026.",
@@ -174,10 +240,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; front matter: roadmapModified",
+      "n": 20,
+      "where": "front matter: roadmapModified; What's changing",
       "type": "record",
-      "claim": "The supplied record's modification timestamp equals its creation timestamp.",
+      "claim": "The roadmap record has not been modified since creation.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"created\": \"2026-06-15T23:00:45\", \"modified\": \"2026-06-15T23:00:45\"",
@@ -185,461 +251,43 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Open questions",
-      "type": "date",
-      "claim": "The July CY2026 target month has passed as of the November 2026 run.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"July CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "S/MIME means Secure/Multipurpose Internet Mail Extensions and uses certificates for digitally signed and encrypted email.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/smime-exo",
-      "quote": "S/MIME (Secure/Multipurpose internet Mail Extensions) is a widely accepted protocol for sending digitally signed and encrypted messages. ... S/MIME requires a certificate and certificate publishing infrastructure.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the shared/delegate S/MIME extension specifically.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook S/MIME shared delegate mailboxes 565861 default configuration licensing; S/MIME shared delegate new Outlook certificate private key default rollout. Read release notes, Configure S/MIME, S/MIME overview, policy mapping and search excerpts; no extension-specific documentation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The new Outlook release notes record S/MIME signing and encryption support on 28 February 2025.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "## February 28, 2025 ... S/MIME: S/MIME (Secure/Multipurpose Internet Mail extensions) signing and encryption is now supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "default",
-      "claim": "That February 2025 release note says existing and new S/MIME configurations work without explicit administrator action.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "All new and existing S/MIME configurations work without any explicit action from your administrator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The newest entry on the fetched release-notes page is dated 20 November 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "## November 20, 2026",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 21,
-      "where": "What's changing",
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
       "type": "absence",
-      "claim": "Those release notes contain no entry announcing S/MIME in shared or delegate mailboxes.",
+      "claim": "Microsoft has not stated the default state of this extension on arrival.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: S/MIME, shared and delegate throughout the fetched Release notes for Outlook for Windows (new); read all matching passages. S/MIME entries describe general support and certificate lookup, not the shared/delegate extension.",
+      "quote": "Searched: Outlook S/MIME shared delegate mailboxes 565861 default certificates rollout licensing; S/MIME shared delegated mailboxes new Outlook Windows licensing price rollout default OWAAlwaysSign OWAAlwaysEncrypt. Read roadmap, release notes and S/MIME setup/reference pages; no extension default stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "where": "Why it matters",
       "type": "absence",
-      "claim": "The default state of this extension is not stated.",
+      "claim": "No source says existing S/MIME settings change with this extension.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: new Outlook S/MIME shared delegate mailboxes 565861 default configuration licensing; S/MIME shared delegate new Outlook certificate private key default rollout. Read roadmap, release notes, Configure S/MIME and Set-SmimeConfig; none states this extension's arrival default.",
+      "quote": "Searched: new Outlook Windows shared delegate mailbox S/MIME tenant enable disable switch Set-SmimeConfig certificates private key. Read roadmap, release notes, configure-smime-exo and Set-SmimeConfig; no extension-specific change to existing settings stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source reviewed says this extension changes existing S/MIME settings on arrival.",
+      "where": "controls[1].ui; Risk assessment; Governance controls table",
+      "type": "admin-path",
+      "claim": "Full Access is granted in Exchange admin center via Recipients > Mailboxes > mailbox > Mailbox Delegation > Read and manage (Full Access) > Edit > Add members.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook S/MIME shared delegate mailboxes 565861 default configuration licensing; S/MIME shared delegate new Outlook certificate private key default rollout. Read roadmap, release notes, policy mapping and Set-SmimeConfig; no extension-specific settings migration is described.",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "Click Mailbox Delegation ... Read and manage (Full Access) ... To assign permissions to delegates, click Edit under the appropriate permission, and then click ... Add members.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not described which certificate this extension uses to decrypt mail addressed to a shared mailbox.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: S/MIME shared delegate new Outlook certificate private key default rollout. Read Configure S/MIME, S/MIME overview, Set-SmimeConfig, release notes and returned client-specific excerpts; no shared-mailbox certificate-selection mechanism for this Windows extension.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "Microsoft has not described where the private key for this extension's shared-mailbox decryption must reside.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: S/MIME shared delegate new Outlook certificate private key default rollout. Read Configure S/MIME, S/MIME overview, Set-SmimeConfig and client-specific search excerpts; general local-certificate requirements do not specify this extension's shared-mailbox private-key handling.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment: Security & identity; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Whether this extension requires a separately published certificate for the shared mailbox is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: S/MIME shared delegate new Outlook certificate private key default rollout; S/MIME shared mailboxes license price meter add-on. Read Configure S/MIME, service description, release notes and search excerpts; no shared-mailbox certificate prerequisite for this extension.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[1].governs; Risk assessment: Data exposure; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "Full Access decides who can open the mailbox, without qualifying the statement for mailboxes hidden from address lists.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "If you assign the Full Access permission to a mailbox that is hidden from address lists, the delegate won't be able to open the mailbox.",
-      "severity": "blocker",
-      "fix": "Add to the Full Access row note and the first Data exposure bullet: 'If the mailbox is hidden from address lists, the delegate cannot open it even with Full Access.' Qualify the Governance controls and risk-rationale statements with 'subject to the hidden-from-address-lists restriction'. The qualification is documented at https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients."
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Full Access grants permission to view, add and remove mailbox contents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "Allows the delegate to open the mailbox, and view, add and remove the contents of the mailbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[2].governs; Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "Send as allows a delegate to send as the mailbox or group, without qualifying the statement for mailboxes hidden from address lists.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "If you assign the Send As permission to a mailbox that is hidden from address lists, the delegate won't be able to send messages from the mailbox.",
-      "severity": "blocker",
-      "fix": "Add to the Send as row note and the Security & identity bullet: 'If the mailbox is hidden from address lists, the delegate cannot send messages from it even with Send as.' Replace the Governance controls clause 'Send as decides who can send from it' with 'Send as grants permission to send as the mailbox, subject to the hidden-from-address-lists restriction'. See https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients."
-    },
-    {
-      "n": 30,
-      "where": "controls[2].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "Send as does not grant permission to read the mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "Doesn't allow the delegate to read the contents of the mailbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes user actions, not autonomous actions.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users will be able to sign, encrypt, decrypt, and reply to S/MIME-protected messages while working from shared and delegated mailboxes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "OWAAlwaysSign is an organisation-level S/MIME setting documented in a cmdlet covering Outlook on the web and new Outlook.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
-      "quote": "Use the Set-SmimeConfig cmdlet to modify the S/MIME configuration for Outlook on the web (formerly known as Outlook Web App or OWA) and new Outlook for Windows.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "OWAAlwaysEncrypt is documented as a policy for automatic encryption in new Outlook.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook",
-      "quote": "Use the Set-SmimeConfig cmdlet together with the OWAAlwaysEncrypt parameter to specify whether Outlook automatically encrypts outgoing email messages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not separately described how OWAAlwaysSign and OWAAlwaysEncrypt interact with this planned shared/delegate extension.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: S/MIME shared delegate mailbox tenant enable disable admin UI OWAAlwaysSign OWAAlwaysEncrypt Set-SmimeConfig; new Outlook Windows Set-SmimeConfig OWAAlwaysSign all outgoing messages shared mailbox. Read Set-SmimeConfig and policy mapping; no extension-specific interaction is described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing model is included, based on the Exchange Online plans' S/MIME entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
-      "quote": "Encryption of data at rest (BitLocker), Messaging Records Management (MRM), S/MIME, Journaling, eDiscovery content search ... | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The Exchange Online feature table lists S/MIME as Yes in every plan column, including Business Basic and Exchange Online Kiosk.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
-      "quote": "Encryption of data at rest (BitLocker), Messaging Records Management (MRM), S/MIME, Journaling, eDiscovery content search ... | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The cited service description says shared mailboxes do not require user subscriptions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
-      "quote": "User subscriptions are not required for conference rooms and shared mailboxes.",
-      "severity": "minor",
-      "fix": "Qualify the shared-mailbox subscription statement in licensing notes, the Licence paragraph and the cost rationale with 'for basic shared-mailbox access; additional licences can be required for larger mailboxes, archiving, litigation hold or advanced features'. Cite https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes?view=o365-worldwide, whose licensing section gives those exceptions to the service description's general statement."
-    },
-    {
-      "n": 38,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Licensed users with appropriate permissions manage and access shared mailboxes through delegation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
-      "quote": "These special mailbox types do not have login credentials, instead, licensed users with the appropriate permissions manage and access them via delegation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Using any version of Outlook with a work or school mailbox requires the correct Microsoft 365 or Office 365 licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-      "quote": "To use any version of Outlook with a work or school mailbox, you need the correct Microsoft 365 or Office 365 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "The Exchange Online service description publishes no S/MIME meter or add-on.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: S/MIME shared mailboxes license price meter add-on. Read the complete Exchange Online service description and licensing search excerpts; S/MIME is listed in the plan table and no S/MIME meter or add-on is named.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
-      "type": "absence",
-      "claim": "No licence specific to this shared/delegate S/MIME extension is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook S/MIME shared delegate mailboxes 565861 default configuration licensing; S/MIME shared mailboxes license price meter add-on. Read service description, Outlook access page and licensing excerpts; none names an extension-specific licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
-      "type": "absence",
-      "claim": "No price specific to this shared/delegate S/MIME extension is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: S/MIME shared mailboxes license price meter add-on. Read Exchange Online service description, Outlook access page and returned licensing excerpts; none gives a price specific to the extension.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing: Indirect costs; Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "Microsoft's general S/MIME setup requires a signing and encryption certificate for each user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
-      "quote": "Each user in your organization requires their own certificate that's issued for the purposes of signing and encryption.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing: Indirect costs; Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "General Exchange Online S/MIME setup requires publishing users' public certificates to Microsoft 365.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
-      "quote": "Before anyone can send S/MIME-protected messages in Exchange Online, you need to set up and configure the appropriate certificates for each user and publish their public X.509 certificates to Microsoft 365.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "behaviour",
-      "claim": "Microsoft documents issuing S/MIME certificates through a Windows certification authority.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
-      "quote": "Install a Windows-based Certification Authority (CA) and set up a public key infrastructure to issue S/MIME certificates.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "behaviour",
-      "claim": "Certificates from third-party providers are supported for general Exchange Online S/MIME setup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
-      "quote": "Certificates issued by third-party certificate providers are also supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Scope: Who",
-      "type": "behaviour",
-      "claim": "Microsoft Learn uses the name Outlook for Windows, formerly known as the new Outlook for Windows.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-      "quote": "Outlook for Windows (formerly known as the new Outlook for Windows)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Scope: Clouds",
-      "type": "availability",
-      "claim": "The release notes state that Outlook for Windows (new) is currently unavailable in Azure Government.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "Outlook for Windows (new) is currently not available in Azure Government.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Scope: Prerequisites",
+      "where": "controls[1].api; Risk assessment; Governance controls table",
       "type": "command",
-      "claim": "General Exchange Online S/MIME setup imports certification authorities with Set-SmimeConfig -SMIMECertificateIssuingCA.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
-      "quote": "Set-SmimeConfig -SMIMECertificateIssuingCA ([System.IO.File]::ReadAllBytes('C:\\My Documents\\Exported Certificate Store.sst'))",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "An S/MIME-capable email client needs the user's certificate installed on the user's computer or device.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
-      "quote": "The S/MIME certificate needs to be installed on the user's computer or device.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Scope: Access to shared mailboxes",
-      "type": "applicability",
-      "claim": "Outlook on the web mailbox policy settings, rather than CAS mailbox settings, control shared-mailbox and public-folder access in Outlook for Windows.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-      "quote": "Access to shared mailboxes and public folders in Outlook for Windows is controlled by Outlook on the web mailbox policy settings, not CAS mailbox settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Scope: Rollout",
-      "type": "absence",
-      "claim": "No rollout window beyond the roadmap target has been published in the reviewed sources.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook S/MIME shared delegate mailboxes 565861 default configuration licensing; S/MIME shared delegate new Outlook certificate private key default rollout. Read roadmap, release notes and search excerpts; no extension rollout window. No Message Center post was supplied.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[0].ui; controls[0].api; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft documents no tenant-wide UI or API switch specifically for S/MIME in shared and delegate mailboxes in new Outlook.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: S/MIME shared delegate mailbox tenant enable disable admin UI OWAAlwaysSign OWAAlwaysEncrypt Set-SmimeConfig. Read Set-SmimeConfig, Set-OwaMailboxPolicy, Configure S/MIME and policy mapping; no switch specific to shared/delegate S/MIME.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Set-SmimeConfig changes the organisation's S/MIME configuration and lists no parameter naming shared or delegate mailboxes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
-      "quote": "Set-SmimeConfig [[-Identity] <OrganizationIdParameter>] ... [-OWAAlwaysEncrypt <Boolean>] [-OWAAlwaysSign <Boolean>] ... [-SMIMECertificateIssuingCA <Byte[]>]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[1].ui; Governance controls table; Risk assessment: Data exposure",
-      "type": "admin-path",
-      "claim": "The Full Access assignment path is Exchange admin center > Recipients > Mailboxes > mailbox > Mailbox Delegation > Read and manage (Full Access) > Edit > Add members.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "In the EAC, click Recipients ... Mailboxes ... select the mailbox ... Click Mailbox Delegation ... Read and manage (Full Access) ... click Edit under the appropriate permission, and then click ... Add members.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[1].api; Governance controls table; Risk assessment",
-      "type": "command",
-      "claim": "Add-MailboxPermission -Identity <MailboxIdentity> -User <DelegateIdentity> -AccessRights FullAccess -InheritanceType All assigns Full Access.",
+      "claim": "Add-MailboxPermission -Identity <MailboxIdentity> -User <DelegateIdentity> -AccessRights FullAccess -InheritanceType All grants Full Access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
       "quote": "Add-MailboxPermission -Identity <MailboxIdentity> -User <DelegateIdentity> -AccessRights FullAccess -InheritanceType All [-AutoMapping $false]",
@@ -647,10 +295,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 25,
       "where": "controls[1].note; Governance controls table",
       "type": "command",
-      "claim": "Remove-MailboxPermission with the same Identity, User, AccessRights and InheritanceType syntax removes Full Access.",
+      "claim": "Remove-MailboxPermission with the same basic syntax removes the Full Access grant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
       "quote": "Remove-MailboxPermission -Identity <MailboxIdentity> -User <DelegateIdentity> -AccessRights FullAccess -InheritanceType All",
@@ -658,10 +306,21 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "controls[1].note",
+      "n": 26,
+      "where": "Risk assessment; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Full Access management covers user and shared mailboxes.",
+      "claim": "Full Access allows delegates to open a mailbox and view, add and remove its contents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "Allows the delegate to open the mailbox, and view, add and remove the contents of the mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; Governance controls table",
+      "type": "applicability",
+      "claim": "The Full Access control covers user and shared mailboxes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
       "quote": "Full Access ... Recipient types in the EAC ... User mailboxes Resource mailboxes Shared mailboxes",
@@ -669,21 +328,32 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Send as assignment path is Exchange admin center > Recipients > Mailboxes > mailbox > Mailbox Delegation > Send as > Edit > Add members.",
+      "n": 28,
+      "where": "controls[1].note; Risk assessment; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "A delegate cannot open a mailbox hidden from address lists even when Full Access is granted.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "In the EAC, click Recipients ... Mailboxes ... select the mailbox ... Click Mailbox Delegation ... Send as ... click Edit under the appropriate permission, and then click ... Add members.",
+      "quote": "If you assign the Full Access permission to a mailbox that is hidden from address lists, the delegate won't be able to open the mailbox.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 29,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Send as is granted in Exchange admin center via Recipients > Mailboxes > mailbox > Mailbox Delegation > Send as > Edit > Add members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "Click Mailbox Delegation ... Send as ... To assign permissions to delegates, click Edit under the appropriate permission, and then click ... Add members.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "controls[2].api; Governance controls table",
       "type": "command",
-      "claim": "Add-RecipientPermission -Identity <MailboxOrGroupIdentity> -Trustee <DelegateIdentity> -AccessRights SendAs assigns Send as.",
+      "claim": "Add-RecipientPermission -Identity <MailboxOrGroupIdentity> -Trustee <DelegateIdentity> -AccessRights SendAs grants Send as.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
       "quote": "<Add-RecipientPermission | Remove-RecipientPermission> -Identity <MailboxOrGroupIdentity> -Trustee <DelegateIdentity> -AccessRights SendAs",
@@ -691,76 +361,307 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[3].ui; Governance controls table",
+      "n": 31,
+      "where": "Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Send as allows a delegate to send messages as if they came directly from the mailbox or group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "Allows the delegate to send messages as if they came directly from the mailbox or group. There's no indication that the message was sent by the delegate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].note; Governance controls table",
+      "type": "applicability",
+      "claim": "Send as does not allow a delegate to read the mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "Doesn't allow the delegate to read the contents of the mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].note; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "A delegate cannot send messages from a mailbox hidden from address lists even with Send as.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "If you assign the Send As permission to a mailbox that is hidden from address lists, the delegate won't be able to send messages from the mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment; Open questions",
       "type": "absence",
-      "claim": "No admin UI setting is documented for changing OneWinNativeOutlookEnabled to control shared-mailbox access.",
+      "claim": "Microsoft has not described which certificate new Outlook uses for shared-mailbox decryption in this extension.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OneWinNativeOutlookEnabled Exchange admin center UI shared mailbox policy. Read Outlook access documentation and Configure shared mailboxes search excerpts; the availability setting is documented in PowerShell, not as an admin UI toggle.",
+      "quote": "Searched: new Outlook Windows shared delegate mailbox S/MIME tenant enable disable switch Set-SmimeConfig certificates private key. Opened configure-smime-exo, smime-exo, Set-SmimeConfig and About shared mailboxes; none describes certificate selection for this planned extension.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[3].api; Governance controls table; Governance guidance",
-      "type": "command",
-      "claim": "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled $false disables new Outlook mailbox access under that policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-      "quote": "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled <$true | $false | $null> ... The value False for the OneWinNativeOutlookEnabled property means access is disabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "controls[3].note; Governance guidance",
-      "type": "applicability",
-      "claim": "The policy setting affects mailboxes assigned that Outlook on the web mailbox policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-      "quote": "The value you specify in the Outlook on the web mailbox policy affects all current and future mailboxes that have the policy applied to them.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[3].note; Governance controls",
-      "type": "applicability",
-      "claim": "OneWinNativeOutlookEnabled controls access to the mailbox in new Outlook, not just S/MIME.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-      "quote": "The cmdlets determine whether users can open their work or school mailboxes in Outlook for Windows.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[4].ui; Governance controls table",
+      "n": 35,
+      "where": "Risk assessment",
       "type": "absence",
-      "claim": "No admin UI is documented for setting Exchange Online's S/MIME certification-authority collection.",
+      "claim": "Microsoft has not described where the private key for shared-mailbox decryption in this extension must reside.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: S/MIME Exchange Online trusted certification authorities OWAAlwaysSign OWAAlwaysEncrypt admin center settings UI. Read Configure S/MIME and Set-SmimeConfig; the virtual certificate collection is configured through PowerShell, with no admin UI documented.",
+      "quote": "Searched: new Outlook Windows shared delegate mailbox S/MIME tenant enable disable switch Set-SmimeConfig certificates private key. Read configure-smime-exo and Set-SmimeConfig; user-certificate installation is documented, but not the shared/delegate extension's key placement.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "controls[4].api; Governance controls table; Governance guidance",
-      "type": "command",
-      "claim": "Set-SmimeConfig -SMIMECertificateIssuingCA ([System.IO.File]::ReadAllBytes('<Path>\\<FileName>')) imports the S/MIME certification-authority store.",
+      "n": 36,
+      "where": "Risk assessment; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Whether a shared mailbox needs its own published certificate for this planned extension is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook S/MIME shared delegate mailboxes 565861 default certificates rollout licensing; read configure-smime-exo and About shared mailboxes. The latter discusses existing shared-mailbox encryption limitations, not certificates for this planned extension.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes user message operations, not autonomous actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will be able to sign, encrypt, decrypt, and reply to S/MIME-protected messages while working from shared and delegated mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "OWAAlwaysSign is an organisation-wide S/MIME configuration parameter in a cmdlet documented for Outlook on the web and new Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
-      "quote": "The SMIMECertificateIssuingCA parameter specifies the serialized certificate store (SST) ... A valid value for this parameter requires you to read the file to a byte-encoded object using the following syntax: ([System.IO.File]::ReadAllBytes('<Path>\\<FileName>')).",
+      "quote": "Use the Set-SmimeConfig cmdlet to modify the S/MIME configuration for Outlook on the web ... and new Outlook for Windows.\n[-OWAAlwaysSign <Boolean>]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[4].note; Governance controls table; Governance guidance",
+      "n": 39,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "OWAAlwaysEncrypt is an organisation-wide S/MIME parameter documented for Outlook on the web and new Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook",
+      "quote": "Use the Set-SmimeConfig cmdlet together with the ... OWAAlwaysEncrypt ... parameter to specify whether Outlook automatically encrypts outgoing email messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Exchange Online feature table marks S/MIME Yes in every plan column, including Business Basic and Exchange Online Kiosk.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Encryption of data at rest (BitLocker), Messaging Records Management (MRM), S/MIME, Journaling, eDiscovery content search ... | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "S/MIME is included in the Exchange Online plans rather than having a separately documented entitlement for this extension.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "The following table lists the major Exchange Online features available across plans ... S/MIME ... | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Basic shared-mailbox access does not require a separate subscription on the shared mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "User subscriptions are not required for conference rooms and shared mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Licensed users with appropriate permissions access shared mailboxes through delegation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Licensed users with the appropriate permissions manage and access them via delegation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Shared mailboxes larger than 50 GB require additional licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "To increase the size limit to 100 GB, the shared mailbox must be assigned an Exchange Online Plan 2 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Additional licences are required for a shared mailbox with in-place archiving.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "Shared mailbox with in-place archiving: To increase the size of the archive mailbox, an Exchange Online Plan 2 license or an Exchange Online Plan 1 license with an Exchange Online Archiving add-on license is required.",
+      "severity": "blocker",
+      "fix": "Replace 'with in-place archiving' in the additional-licence sentence with 'when increasing its archive mailbox size', preserving the source's qualification. The front-matter wording 'can need licences' can remain."
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "A shared mailbox placed on litigation hold requires additional licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "To place a shared mailbox on litigation hold, the shared mailbox must have an Exchange Online Plan 2 license or an Exchange Online Plan 1 license with an Exchange Online Archiving add-on license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Additional licences are required for advanced features on a shared mailbox.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+      "quote": "To apply advanced features such as Microsoft Defender for Office 365, Microsoft Purview eDiscovery (Premium), or retention policies, licenses might be required.",
+      "severity": "blocker",
+      "fix": "Remove 'or for advanced features' from the sentence asserting required licences. Add: 'For advanced features, additional licences might be required.' Keep the existing About shared mailboxes citation; its wording is conditional, not universal."
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Using Outlook with a work or school mailbox requires the correct Microsoft 365 or Office 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "To use any version of Outlook with a work or school mailbox, you need the correct Microsoft 365 or Office 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The service description publishes no separate meter or add-on for S/MIME.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Exchange Online S/MIME licensing add-on meter charge price shared mailboxes delegate new Outlook Windows. Read the full Exchange Online service description and S/MIME setup page; S/MIME is a Yes feature in each plan column, with no separate meter or add-on stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licence specific to the shared/delegate S/MIME extension is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Exchange Online S/MIME licensing add-on meter charge price shared mailboxes delegate new Outlook Windows; read Exchange Online service description, About shared mailboxes and Outlook licensing search excerpts. No separate entitlement for this extension found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No price specific to this S/MIME extension is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Exchange Online S/MIME licensing add-on meter charge price shared mailboxes delegate new Outlook Windows. Read service description, S/MIME setup and shared-mailbox licensing; none prices this extension.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Indirect costs; Scope",
       "type": "behaviour",
-      "claim": "Importing the S/MIME SST file fails if any certificate in it is expired.",
+      "claim": "Microsoft's general S/MIME setup requires a certificate for each user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+      "quote": "Each user in your organization requires their own certificate that's issued for the purposes of signing and encryption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing: Indirect costs; Scope",
+      "type": "behaviour",
+      "claim": "S/MIME user certificates must be published to Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+      "quote": "Before anyone can send S/MIME-protected messages in Exchange Online, you need to set up and configure the appropriate certificates for each user and publish their public X.509 certificates to Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "A Windows certification authority can issue S/MIME certificates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+      "quote": "Install a Windows-based Certification Authority (CA) and set up a public key infrastructure to issue S/MIME certificates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Third-party certificate providers are supported for S/MIME.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+      "quote": "Certificates issued by third-party certificate providers are also supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "The user's S/MIME certificate needs to be installed on their computer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+      "quote": "The S/MIME certificate needs to be installed on the user's computer or device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[4].api; Scope; Governance guidance; Governance controls table",
+      "type": "command",
+      "claim": "Set-SmimeConfig -SMIMECertificateIssuingCA ([System.IO.File]::ReadAllBytes('<Path>\\<FileName>')) loads the CA certificate store.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
+      "quote": "The SMIMECertificateIssuingCA parameter specifies the serialized certificate store (SST) ... A valid value ... requires ... ([System.IO.File]::ReadAllBytes('<Path>\\<FileName>')).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[4].note; Governance guidance; Governance controls table",
+      "type": "behaviour",
+      "claim": "Loading the SST fails if any certificate in it is expired.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
       "quote": "Each certificate is checked, and if any certificates are expired, the operation will fail.",
@@ -768,21 +669,109 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "controls[5].ui; Governance controls table",
-      "type": "absence",
-      "claim": "No admin UI equivalent is documented for the tenant OWAAlwaysSign setting.",
+      "n": 59,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Set-SmimeConfig changes the organisation's S/MIME configuration for Outlook on the web and new Outlook for Windows.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: S/MIME Exchange Online trusted certification authorities OWAAlwaysSign OWAAlwaysEncrypt admin center settings UI; S/MIME shared delegate mailbox tenant enable disable admin UI OWAAlwaysSign OWAAlwaysEncrypt Set-SmimeConfig. Read Set-SmimeConfig and policy mapping; no tenant UI equivalent.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
+      "quote": "Use the Set-SmimeConfig cmdlet to modify the S/MIME configuration for Outlook on the web ... and new Outlook for Windows.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
-      "where": "controls[5].api; Governance controls table; Governance guidance",
+      "n": 60,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "Set-SmimeConfig has no parameter naming shared or delegate mailboxes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: shared and delegate in the full Set-SmimeConfig reference; read its entire syntax and parameter descriptions. No shared/delegate-mailbox parameter is listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[0].ui; controls[0].api; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No tenant-wide UI or API switch specifically for shared/delegate-mailbox S/MIME in new Outlook is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook Windows shared delegate mailbox S/MIME tenant enable disable switch Set-SmimeConfig certificates private key. Read Set-SmimeConfig, Set-OwaMailboxPolicy SMimeEnabled, policy mapping and S/MIME setup; found no extension-specific switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No admin UI for the OneWinNativeOutlookEnabled mailbox-access setting is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneWinNativeOutlookEnabled Exchange admin center UI new Outlook mailbox policy. Read enable-disable-employee-access-new-outlook and configure-shared-mailboxes-new-outlook; both document PowerShell, not a UI for this parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[3].api; Governance guidance; Governance controls table",
       "type": "command",
-      "claim": "Set-SmimeConfig -OWAAlwaysSign $true configures automatic signing of outgoing messages.",
+      "claim": "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled $false disables new Outlook mailbox access for the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled <$true | $false | $null>\nThe value False ... means access is disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[3].note; Governance controls table",
+      "type": "applicability",
+      "claim": "The policy setting applies to mailboxes assigned that Outlook on the web mailbox policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "The value you specify in the Outlook on the web mailbox policy affects all current and future mailboxes that have the policy applied to them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[3].note; Governance controls",
+      "type": "applicability",
+      "claim": "OneWinNativeOutlookEnabled blocks mailbox access in new Outlook entirely rather than S/MIME alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "The cmdlets determine whether users can open their work or school mailboxes in Outlook for Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No admin UI is documented for loading Exchange Online's S/MIME trusted CA collection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Exchange Online admin center S/MIME trusted certification authorities automatic signing encryption OWAAlwaysSign OWAAlwaysEncrypt UI settings. Read configure-smime-exo Step 2 and Set-SmimeConfig; only PowerShell loading is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[5].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No tenant admin UI is documented for automatic signing through OWAAlwaysSign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Exchange Online admin center S/MIME trusted certification authorities automatic signing encryption OWAAlwaysSign OWAAlwaysEncrypt UI settings; new Outlook Windows OWAAlwaysSign automatically sign S/MIME policy. Read Set-SmimeConfig and setup pages; no tenant UI found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[5].api; controls[5].note; Governance controls table",
+      "type": "command",
+      "claim": "Set-SmimeConfig -OWAAlwaysSign $true enables automatic signing of all outgoing messages in Outlook on the web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
       "quote": "The OWAAlwaysSign parameter specifies whether all outgoing messages are automatically signed in Outlook on the web. Valid input for this parameter is $true or $false.",
@@ -790,43 +779,32 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 69,
       "where": "controls[5].note; Governance controls table",
       "type": "default",
-      "claim": "The documented default for OWAAlwaysSign is $false.",
+      "claim": "OWAAlwaysSign defaults to $false.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
-      "quote": "The OWAAlwaysSign parameter ... Valid input for this parameter is $true or $false. The default value is $false.",
+      "quote": "The OWAAlwaysSign parameter ... The default value is $false.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[6].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No tenant admin UI is documented for automatic encryption through OWAAlwaysEncrypt.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Exchange Online admin center S/MIME trusted certification authorities automatic signing encryption OWAAlwaysSign OWAAlwaysEncrypt UI settings. Read Set-SmimeConfig, configure-smime-exo and policy mapping; no tenant UI for OWAAlwaysEncrypt found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 71,
-      "where": "controls[5].note; Governance controls table",
-      "type": "applicability",
-      "claim": "The correctly documented general automatic-signing control is accompanied by a caveat that its shared/delegate applicability is not documented.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
-      "quote": "The OWAAlwaysSign parameter specifies whether all outgoing messages are automatically signed in Outlook on the web.",
-      "severity": "minor",
-      "fix": "Replace controls[5].note and its rendered table note with 'Default $false. The reference describes automatic signing of all outgoing messages in Outlook on the web.' This gives the control's documented reach without claiming an exception for shared or delegated mailboxes."
-    },
-    {
-      "n": 72,
-      "where": "controls[6].ui; Governance controls table",
-      "type": "absence",
-      "claim": "No admin UI equivalent is documented for the tenant OWAAlwaysEncrypt setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: S/MIME Exchange Online trusted certification authorities OWAAlwaysSign OWAAlwaysEncrypt admin center settings UI; S/MIME shared delegate mailbox tenant enable disable admin UI OWAAlwaysSign OWAAlwaysEncrypt Set-SmimeConfig. Read Set-SmimeConfig and policy mapping; no tenant UI equivalent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "controls[6].api; Governance controls table; Governance guidance",
+      "where": "controls[6].api; controls[6].note; Governance controls table",
       "type": "command",
-      "claim": "Set-SmimeConfig -OWAAlwaysEncrypt $true configures automatic encryption of outgoing messages.",
+      "claim": "Set-SmimeConfig -OWAAlwaysEncrypt $true enables automatic encryption of all outgoing messages in Outlook on the web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
       "quote": "The OWAAlwaysEncrypt parameter specifies whether all outgoing messages are automatically encrypted in Outlook on the web. Valid input for this parameter is $true or $false.",
@@ -834,136 +812,201 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 72,
       "where": "controls[6].note; Governance controls table",
       "type": "default",
-      "claim": "The documented default for OWAAlwaysEncrypt is $false.",
+      "claim": "OWAAlwaysEncrypt defaults to $false.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
-      "quote": "The OWAAlwaysEncrypt parameter ... Valid input for this parameter is $true or $false. The default value is $false.",
+      "quote": "The OWAAlwaysEncrypt parameter ... The default value is $false.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The cited release notes state Outlook for Windows (new) is currently not available in Azure Government.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "Outlook for Windows (new) is currently not available in Azure Government.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "No rollout window for this extension has been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook S/MIME shared delegate mailboxes 565861 default certificates rollout licensing; S/MIME shared delegated mailboxes new Outlook Windows licensing price rollout default OWAAlwaysSign OWAAlwaysEncrypt. Read roadmap and complete release notes; only the roadmap target is present.",
       "severity": null,
       "fix": null
     },
     {
       "n": 75,
-      "where": "controls[6].note; Governance controls table",
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "The correctly documented general automatic-encryption control is accompanied by a caveat that its shared/delegate applicability is not documented.",
+      "claim": "Set-OwaMailboxPolicy SMimeEnabled is functional only in Exchange Server 2010 and is not an Exchange Online control.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
-      "quote": "The OWAAlwaysEncrypt parameter specifies whether all outgoing messages are automatically encrypted in Outlook on the web.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "This parameter is functional only in Exchange Server 2010.",
       "severity": "minor",
-      "fix": "Replace controls[6].note and its rendered table note with 'Default $false. The reference describes automatic encryption of all outgoing messages in Outlook on the web.' This gives the control's documented reach without claiming an exception for shared or delegated mailboxes."
+      "fix": "After the SMimeEnabled sentence add: 'The Map classic Outlook policies to new Outlook page nevertheless recommends Set-OwaMailboxPolicy -SMimeEnabled for S/MIME, conflicting with the cmdlet reference.' Keep the existing citations to both pages; do not prescribe that parameter for Exchange Online."
     },
     {
       "n": 76,
       "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The Set-OwaMailboxPolicy reference says SMimeEnabled is functional only in Exchange Server 2010, not Exchange Online.",
+      "type": "role",
+      "claim": "Running Exchange Online cmdlets requires assigned permissions, with the relevant feature permissions listed in Microsoft's Feature permissions page.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
-      "quote": "### -SMimeEnabled ... This parameter is functional only in Exchange Server 2010.",
-      "severity": "minor",
-      "fix": "After the existing SMimeEnabled sentence, add: 'Microsoft's Map classic Outlook policies to new Outlook page nevertheless recommends Set-OwaMailboxPolicy -SMimeEnabled for new Outlook, conflicting with the cmdlet reference.' Both pages are already cited; keep the reference-based warning rather than presenting the conflicting mapping as an operative Exchange Online command."
+      "source": "https://learn.microsoft.com/exchange/permissions-exo/feature-permissions",
+      "quote": "In the table below, find the feature that is most related to the procedure you want to perform or the cmdlet you want to run ... You must be assigned one of those role groups, an equivalent custom role group, or an equivalent management role.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 77,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Exchange Online tasks and cmdlets require the applicable permissions described through Feature permissions in Exchange Online.",
+      "where": "Governance guidance: Before rollout, first bullet",
+      "type": "admin-path",
+      "claim": "The checklist points to the Full Access and Send as sections under Recipients > Mailboxes > mailbox > Mailbox Delegation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/permissions-exo/feature-permissions",
-      "quote": "The permissions required to perform tasks to manage Microsoft Exchange Online vary depending on the procedure being performed or the cmdlet you want to run.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/exchange/permissions-exo/feature-permissions to sources and link the existing 'Feature permissions in Exchange Online' text to it."
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "Click Mailbox Delegation and configure one or more of the following permissions: Send as ... Read and manage (Full Access) ... To assign permissions to delegates, click Edit under the appropriate permission, and then click ... Add members.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 78,
-      "where": "Governance guidance: Before rollout, first bullet",
-      "type": "admin-path",
-      "claim": "Exchange admin center > Recipients > Mailboxes > mailbox > Mailbox Delegation reaches the mailbox permissions page.",
+      "where": "Scope: Who",
+      "type": "behaviour",
+      "claim": "Microsoft Learn calls the client Outlook for Windows, formerly known as the new Outlook for Windows.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-      "quote": "In the EAC, click Recipients ... Mailboxes ... select the mailbox that you want to assign permissions for. Click Mailbox Delegation and configure one or more of the following permissions.",
-      "severity": "minor",
-      "fix": "For the first Before rollout bullet, give the two permission sections at the end of the existing path: 'Exchange admin center > Recipients > Mailboxes > mailbox > Mailbox Delegation > Read and manage (Full Access), and the Send as section on the same page'. Do not describe the navigation path itself as an export operation."
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "Outlook for Windows (formerly known as the new Outlook for Windows)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Scope: Access to shared mailboxes; controls[3]",
+      "type": "applicability",
+      "claim": "Access to shared mailboxes and public folders in Outlook for Windows is controlled by Outlook on the web mailbox policy settings, not CAS mailbox settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "Access to shared mailboxes and public folders in Outlook for Windows is controlled by Outlook on the web mailbox policy settings, not CAS mailbox settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether OWAAlwaysSign applies to messages from shared or delegate mailboxes in this extension.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: S/MIME shared delegated mailboxes new Outlook Windows licensing price rollout default OWAAlwaysSign OWAAlwaysEncrypt; new Outlook Windows OWAAlwaysSign automatically sign S/MIME policy. Read Set-SmimeConfig, policy mapping and release notes; none states this planned extension's behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether OWAAlwaysEncrypt applies to messages from shared or delegate mailboxes in this extension.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: S/MIME shared delegated mailboxes new Outlook Windows licensing price rollout default OWAAlwaysSign OWAAlwaysEncrypt. Read Set-SmimeConfig, policy mapping, S/MIME setup and release notes; general outgoing-message encryption is documented but this planned extension's handling is not.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-30T05:20:07.937Z",
+    "at": "2026-11-30T06:52:37.096Z",
     "summary": {
-      "links": 11,
-      "unreachable": 0,
+      "links": 13,
+      "unreachable": 12,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 6,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 6,
       "roadmapDrift": 0
     },
     "linkChecks": [
-      {
-        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-        "ok": true,
-        "status": 200
-      },
-      {
-        "url": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
-        "ok": true,
-        "status": 200
-      },
-      {
-        "url": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/smime-exo",
-        "ok": true,
-        "status": 200
-      },
-      {
-        "url": "https://learn.microsoft.com/exchange/policy-and-compliance/smime/smime",
-        "ok": true,
-        "status": 200
-      },
-      {
-        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook",
-        "ok": true,
-        "status": 200
-      },
-      {
-        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
-        "ok": true,
-        "status": 200
-      },
-      {
-        "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
-        "ok": true,
-        "status": 200
-      },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=565861",
         "ok": true,
         "status": 200
       },
       {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/smime-exo",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/policy-and-compliance/smime/smime",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/email/about-shared-mailboxes",
+        "ok": false,
+        "status": 429
+      },
+      {
         "url": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/permissions-exo/feature-permissions",
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
       {
         "index": 1,
         "side": "ui",
-        "governs": "Which delegates hold Full Access on a mailbox and so can open it",
+        "governs": "Which delegates hold Full Access on a mailbox",
         "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Recipients",
           "Mailboxes",
@@ -973,23 +1016,31 @@
           "Edit",
           "Add members"
         ],
-        "missing": []
+        "missing": [
+          "Recipients",
+          "Mailboxes",
+          "mailbox",
+          "Mailbox Delegation",
+          "Read and manage",
+          "Edit",
+          "Add members"
+        ]
       },
       {
         "index": 1,
         "side": "api",
-        "governs": "Which delegates hold Full Access on a mailbox and so can open it",
+        "governs": "Which delegates hold Full Access on a mailbox",
         "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-MailboxPermission",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
-        "governs": "Which delegates hold Send as on a mailbox and so can send messages from it",
+        "governs": "Which delegates hold Send as on a mailbox",
         "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Recipients",
           "Mailboxes",
@@ -999,52 +1050,60 @@
           "Edit",
           "Add members"
         ],
-        "missing": []
+        "missing": [
+          "Recipients",
+          "Mailboxes",
+          "mailbox",
+          "Mailbox Delegation",
+          "Send as",
+          "Edit",
+          "Add members"
+        ]
       },
       {
         "index": 2,
         "side": "api",
-        "governs": "Which delegates hold Send as on a mailbox and so can send messages from it",
+        "governs": "Which delegates hold Send as on a mailbox",
         "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-RecipientPermission",
-        "found": true
+        "found": false
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Whether shared mailboxes can be opened in new Outlook for Windows (existing control)",
         "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-OwaMailboxPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 4,
         "side": "api",
         "governs": "Which certification authorities Exchange Online trusts for S/MIME",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-SmimeConfig",
-        "found": true
+        "found": false
       },
       {
         "index": 5,
         "side": "api",
         "governs": "Whether outgoing messages are signed automatically",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-SmimeConfig",
-        "found": true
+        "found": false
       },
       {
         "index": 6,
         "side": "api",
         "governs": "Whether outgoing messages are encrypted automatically",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-SmimeConfig",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1054,6 +1113,12 @@
       "date": "2026-11-30",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-30",
+      "status": "held",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -1,0 +1,567 @@
+{
+  "slug": "microsoft-teams-search-in-quick-sharing-experience",
+  "roadmapId": 560814,
+  "title": "Microsoft Teams: search for cloud files in the quick sharing experience",
+  "status": "held",
+  "date": "2026-11-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-11-30",
+    "reasons": [
+      "2 blocking findings (claims 37, 42)"
+    ]
+  },
+  "counts": {
+    "claims": 42,
+    "confirmed": 40,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 2,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: the rollout checklist assumes that disabling native file entry points hides the new search, but Microsoft has not documented that relationship. The file-storage explanation also omits the separate SharePoint sites used by private and shared channels.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "Microsoft Teams is adding search within the quick sharing experience for finding cloud files while attaching content.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams makes it easier to find and attach files by enabling search directly within the quick sharing experience. You can now locate cloud based files while attaching content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope: Users; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The planned search concerns file sharing across chats and channels.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now locate cloud based files while attaching content, reducing friction when sharing files across chats and channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Search lets users locate a cloud file directly while attaching it rather than needing to browse to it.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "enabling search directly within the quick sharing experience. You can now locate cloud based files while attaching content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; summary; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope: Rollout; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope: Platforms; Risk assessment; rationale: impact",
+      "type": "record",
+      "claim": "The listed platforms are Desktop, Mac and Web, with mobile not listed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; Scope: Clouds",
+      "type": "record",
+      "claim": "The listed clouds are Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "The roadmap item belongs to Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-06-03T23:00:57.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-03T23:00:57\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The June CY2026 target month has passed while the supplied record still says Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Scope: Prerequisites",
+      "type": "record",
+      "claim": "The roadmap record states no prerequisites.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams makes it easier to find and attach files by enabling search directly within the quick sharing experience. You can now locate cloud based files while attaching content, reducing friction when sharing files across chats and channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Governance controls",
+      "type": "record",
+      "claim": "The roadmap does not identify the cloud stores covered by search, including whether they are OneDrive or SharePoint.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now locate cloud based files while attaching content, reducing friction when sharing files across chats and channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not explain how search results are ranked.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams makes it easier to find and attach files by enabling search directly within the quick sharing experience. You can now locate cloud based files while attaching content, reducing friction when sharing files across chats and channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not specify whether search returns only files the user can already open.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now locate cloud based files while attaching content, reducing friction when sharing files across chats and channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new sign-in, consent or identity mechanism.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams makes it easier to find and attach files by enabling search directly within the quick sharing experience. You can now locate cloud based files while attaching content, reducing friction when sharing files across chats and channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new sharing permission, storage location or automated action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams makes it easier to find and attach files by enabling search directly within the quick sharing experience. You can now locate cloud based files while attaching content, reducing friction when sharing files across chats and channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not stated the quick sharing search's default state or whether a setting enables it on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams quick sharing experience search cloud files 560814 default admin switch licensing search permissions; Teams \"quick sharing\" search default results permissions OneDrive SharePoint. Read roadmap, Set-CsTeamsFilesPolicy and external-chat guidance; no search default stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this specific quick sharing search, leaving the feature description grounded in the roadmap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams quick sharing experience search cloud files 560814 default admin switch licensing search permissions; Teams \"quick sharing\" search default results permissions OneDrive SharePoint. Results describe surrounding file collaboration, not this search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0]; summary; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant- or user-level admin UI or automation switch for the quick sharing search itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams quick sharing search enable disable admin center TeamsFilesPolicy NativeFileEntryPoints PowerShell Graph. Read Set-CsTeamsFilesPolicy, native-upload guidance and external-chat guidance; no operation or UI specifically controls this search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].ui; Governance controls",
+      "type": "absence",
+      "claim": "No Teams admin center UI is documented for changing NativeFileEntryPoints.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams admin center NativeFileEntryPoints FileSharingInChatsWithExternalUsers configure UI. Read Turn off Teams Native File Upload policy: \"Currently, this policy can't be changed in the Teams admin center.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsFilesPolicy -Identity Global -NativeFileEntryPoints Disabled disables OneDrive and SharePoint attachment entry points.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy",
+      "quote": "When this parameter is disabled, users won't see access points for OneDrive and SharePoint in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note; Governance controls table",
+      "type": "default",
+      "claim": "NativeFileEntryPoints is enabled by default, exposing OneDrive and SharePoint attachment options in chats and channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy",
+      "quote": "This parameter is enabled by default, which shows option to attach OneDrive / SharePoint content from Teams chats or channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The Teams Files policy does not affect the OneDrive app in the Teams left navigation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy",
+      "quote": "Please note that OneDrive app in the left navigation pane in Teams isn't affected by this policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the new search sits behind NativeFileEntryPoints.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams quick sharing search enable disable admin center TeamsFilesPolicy NativeFileEntryPoints PowerShell Graph. Read Set-CsTeamsFilesPolicy and native-upload guidance; they describe OneDrive/SharePoint entry points without mentioning quick sharing search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No admin UI is documented for FileSharingInChatswithExternalUsers.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams admin center NativeFileEntryPoints FileSharingInChatsWithExternalUsers configure UI. Read external-chat guidance: \"File sharing in external chats must be enabled using PowerShell.\" No UI route found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsFilesPolicy -Identity Global -FileSharingInChatswithExternalUsers Disabled disables file attachments in federated chats.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy",
+      "quote": "-FileSharingInChatswithExternalUsers: Indicates if file sharing in chats with external users is enabled. It is by default disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].note; Risk assessment: Data exposure; Governance controls table",
+      "type": "default",
+      "claim": "FileSharingInChatswithExternalUsers is disabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy",
+      "quote": "-FileSharingInChatswithExternalUsers: Indicates if file sharing in chats with external users is enabled. It is by default disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure; controls[2].governs",
+      "type": "applicability",
+      "claim": "Attaching files in external federated chats depends on the Teams Files policy's external file-sharing setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "If file sharing is disabled, users do not see the paperclip (Attach) icon in external chats but can still paste links and share it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].note; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "Existing OneDrive and SharePoint sharing settings govern file access, and enabling Teams external file sharing does not override them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "File access is governed by existing OneDrive and SharePoint sharing settings. Enabling file sharing in Teams doesn't override these controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Teams can be licensed through qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Teams service description lists Chat as available in every plan its feature table covers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education | ... | Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included: a new option within Teams takes the product-level Teams entitlement, with no search-specific licensing statement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licence, add-on or meter specific to quick sharing search has been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams quick sharing search licensing price meter add-on. Read Teams service description and Teams add-on licensing search excerpts; neither identifies this search as a separately licensed or metered feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft's file collaboration guidance says that attaching a file to a chat uploads it to the user's OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/intro-to-file-collaboration",
+      "quote": "When a user attaches a file to a chat, it's automatically uploaded to the user's OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Attaching a file in a channel uploads it to the team's SharePoint library, without distinguishing channel types.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/intro-to-file-collaboration",
+      "quote": "Each private and shared channel has its own SharePoint site for file storage and collaboration.",
+      "severity": "blocker",
+      "fix": "Add the qualification immediately after the channel-storage statement: 'Private and shared channels each have their own SharePoint site for file storage and collaboration.' Cite https://learn.microsoft.com/sharepoint/intro-to-file-collaboration."
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; rationale: impact",
+      "type": "absence",
+      "claim": "The sources do not describe this search as changing what is shared or the sharing audience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams quick sharing experience search cloud files 560814 default admin switch licensing search permissions. Read roadmap and surrounding file-sharing guidance; none attributes a new sharing audience or permission change to this search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The planned search helps users locate files while they attach content rather than describing autonomous sharing.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now locate cloud based files while attaching content, reducing friction when sharing files across chats and channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-CsTeamsFilesPolicy without a selector retrieves all configured Teams Files policies for inspection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsfilespolicy",
+      "quote": "the Get-CsTeamsFilesPolicy cmdlet is called without any additional parameters; this returns a collection of all the teams files policies configured for use in your organization.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsfilespolicy to sources; it documents the unqualified command used to inspect every configured policy."
+    },
+    {
+      "n": 41,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The tenant administrator changes Teams Files policy using the MicrosoftTeams PowerShell module rather than Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
+      "quote": "Currently, this policy can't be changed in the Teams admin center. Your organization's tenant administrator has to make the changes using the PowerShell cmdlets detailed later in this article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Users with NativeFileEntryPoints disabled do not see the new quick sharing search.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams quick sharing search enable disable admin center TeamsFilesPolicy NativeFileEntryPoints PowerShell Graph. Read Set-CsTeamsFilesPolicy and native-upload guidance; neither establishes that this setting hides the new search. The page itself calls this relationship unstated.",
+      "severity": "blocker",
+      "fix": "Replace 'Confirm that users with NativeFileEntryPoints disabled in their Teams Files policy do not see the new search.' with 'Check whether users with NativeFileEntryPoints disabled in their Teams Files policy see the new search.'"
+    }
+  ],
+  "precheck": {
+    "at": "2026-11-30T06:52:36.497Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 6,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 2,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=560814",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/intro-to-file-collaboration",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/admin-settings-for-file-drag-drop-to-third-party-storage",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy",
+        "ok": false,
+        "status": 429
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users see OneDrive and SharePoint entry points for attaching content in Teams chats and channels",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy",
+        "reachable": false,
+        "token": "Set-CsTeamsFilesPolicy",
+        "found": false
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users can share files in chats with external (federated) users",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy",
+        "reachable": false,
+        "token": "Set-CsTeamsFilesPolicy",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

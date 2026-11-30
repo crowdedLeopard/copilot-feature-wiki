@@ -58,7 +58,7 @@ controls:
     note: "Described on the roadmap only. Learn documents a toggle for recommended macOS exclusions but none for Windows."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-11-30"
 roadmapModified: "2026-07-14T22:41:38"
 changes:
   - date: "2026-11-23"
@@ -71,19 +71,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 48 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-30"
+    note: "Correction after the independent check: narrowed the Set-PolicyConfig note to the example values the reference lists, and reworded the data exposure point on the Microsoft-managed list as something to confirm."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-11-30"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 46
-  unconfirmed: 2
+  claims: 49
+  confirmed: 49
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "1169e3ecf73396b93c18f2eab9a8dc3f"
+  attempts: 0
+  hash: "01102beb32ad0051809b22485c687317"
 ---
 
 ## What's changing
@@ -103,7 +107,7 @@ Because Microsoft has not stated the default, assume no source says existing beh
 ## Risk assessment
 
 **Data exposure**
-- Files in excluded paths are not audited and are not subject to DLP policy enforcement, per Learn. Including a Microsoft-managed list widens that unmonitored area to whatever the list contains, which Microsoft has not yet published for this control.
+- Files in excluded paths are not audited and are not subject to DLP policy enforcement, per Learn. Confirm whether including the Microsoft-managed list excludes any paths that are monitored today; Microsoft has not yet published the list for this control.
 - Confirm whether excluding the Microsoft-managed list restores monitoring for the system paths you need to cover. The roadmap gives no information about the performance effect of doing so.
 
 **Security & identity**
@@ -157,7 +161,7 @@ Endpoint DLP settings apply to all DLP policies for devices, according to Learn,
 
 The first row is the setting administrators use today to exclude their own Windows paths; it is not the new control. The new include or exclude control is shown as a row with both sides not yet documented, because Learn does not document it at the time of writing (November 2026).
 
-The PowerShell example values for Set-PolicyConfig show `PathExclusion` entries added one by one. The reference describes no setting for the Microsoft-managed list. Learn describes Endpoint DLP settings as applying to all DLP policies for devices.
+The Set-PolicyConfig reference lists `PathExclusion` example values. The reference describes no setting for the Microsoft-managed list. Learn describes Endpoint DLP settings as applying to all DLP policies for devices.
 
 ## Open questions
 
@@ -171,11 +175,4 @@ The PowerShell example values for Set-PolicyConfig show `PathExclusion` entries 
 risk: Low. The roadmap describes a new control over exclusions, and the default state is not stated, so this rates today's behaviour continuing; Learn says files in excluded paths are not audited or enforced.
 cost: Low. The only cost the sources show is admin time to review exclusions; Endpoint DLP is listed as included in several plans, and no licence or charge specific to this control is published.
 impact: Low. This is an Endpoint DLP setting that DLP and security administrators configure; end users would only notice a change in which files DLP audits or restricts.
--->
-
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance controls / command: The Set-PolicyConfig reference shows PathExclusion entries added one by one. | Found: Searched: Set-PolicyConfig PathExclusion add entries one by one EndpointDlpGlobalSettings. Opened Set-PolicyConfig and inspected its parameter syntax and examples; these list hashtable values but do not establish that individual calls append entries or show sequential additions. | Fix: Replace 'The PowerShell example values for Set-PolicyConfig show PathExclusion entries added one by one.' with 'The Set-PolicyConfig reference lists PathExclusion example values.' Keep the documented command unchanged.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Including the Microsoft-managed list necessarily widens the existing unmonitored area. | Found: Searched: Endpoint DLP Windows Microsoft managed default file path exclusions list contents view updates performance include exclude. Read roadmap record and Configure endpoint data loss prevention settings; neither establishes the new list's contents or overlap with existing exclusions. | Fix: Replace 'Including a Microsoft-managed list widens that unmonitored area to whatever the list contains, which Microsoft has not yet published for this control.' with 'Confirm whether including the Microsoft-managed list excludes any paths that are monitored today; Microsoft has not yet published the list for this control.'
 -->

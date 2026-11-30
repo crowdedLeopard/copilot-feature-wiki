@@ -52,6 +52,9 @@ sources:
   - title: "Assign roles"
     url: "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles"
     kind: "learn"
+  - title: "Add-VivaModuleFeaturePolicy (ExchangePowerShell)"
+    url: "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 561325"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=561325"
     kind: "roadmap"
@@ -107,19 +110,23 @@ changes:
     note: "Corrected: query results are imported into Power BI Desktop; auto-refresh does not refresh Power BI; feature-access path includes app and feature; removed unsupported checklist items and the leader-licence question."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-11-30"
+    note: "Corrected: removed the open question on the analyst's own licence, which Microsoft answers; the report's time period setting is now named as the template page gives it; added the Add-VivaModuleFeaturePolicy reference."
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 74 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-11-30"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 68
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "53162810f4cd252920a85cda00f72847"
+  claims: 74
+  confirmed: 72
+  unconfirmed: 2
+  contradicted: 0
+  attempts: 0
+  hash: "628d0c6d6db46e1b2eab5fb5529dcf96"
 ---
 
 ## What's changing
@@ -146,7 +153,7 @@ The practical risk is drift in who holds that role and how results travel once e
 - Access rests on the Insights Analyst role, an Entra built-in role. The analyst signs in to Power BI with the same account used for Viva Insights; review that role's holders as you would any data-access role.
 
 **Autonomy & actions**
-- No change: the report reads metrics and takes no action. **Auto-refresh** reruns the query on new data, but Power BI does not refresh those results automatically: select **Refresh** on the **Home** ribbon in Power BI Desktop or configure a scheduled refresh in the Power BI service, and adjust **Selected time frame** on the report's **Settings** page to see recent data. The template page warns that changes to organisational data used in the query might stop it auto-refreshing.
+- No change: the report reads metrics and takes no action. **Auto-refresh** reruns the query on new data, but Power BI does not refresh those results automatically: select **Refresh** on the **Home** ribbon in Power BI Desktop or configure a scheduled refresh in the Power BI service, and adjust the time period on the report's **Settings** page to see recent data. The template page warns that changes to organisational data used in the query might stop it auto-refreshing.
 
 **Change & support**
 - Microsoft documents a preview banner on the Learn page while the roadmap lists the item as launched; expect the page and metrics to change. Some metrics, including any collaboration metrics and power-user metrics, cannot be used in this template.
@@ -202,7 +209,6 @@ Excluding an employee from advanced analysis is done by removing their Viva Insi
 ## Open questions
 
 - Will the Learn page drop its preview banner to match the roadmap's Launched status, and will any limits (three months of history, excluded metrics) change at general availability? Watch the template's Learn page.
-- Does the person running the report need a Viva Insights or Copilot licence of their own, beyond the Insights Analyst role? Watch the Copilot Analytics introduction.
 - Will Microsoft add a Graph or PowerShell way to set the advanced analysis minimum group size? Watch the Viva Insights privacy settings page.
 
 <!-- rationale
@@ -211,11 +217,11 @@ cost: Low. The report measures employees who already hold Microsoft Copilot or V
 impact: Low. Insights Analysts create the report; its audience depends on how they share it. Anyone receiving the Power BI Desktop file can access its underlying dataset.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: analyst's own licence / absence: Whether the person running the report needs a Viva Insights or Copilot licence of their own beyond the Insights Analyst role remains unpublished. | Found: To use analyst features, an employee needs only to have the Insights Analyst role assigned. ... You don't need a license for Power BI Desktop; you can download it for free | Fix: Remove the open question asking whether the analyst needs their own Viva Insights or Copilot licence. Microsoft answers it in https://learn.microsoft.com/viva/insights/advanced/analyst/templates/introduction-to-templates: 'To use analyst features, an employee needs only to have the Insights Analyst role assigned.' The existing narrowly worded template-prerequisites paragraph can remain. | Source: https://learn.microsoft.com/viva/insights/advanced/analyst/templates/introduction-to-templates
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The report reads metrics and takes no action. | Found: Searched: "Copilot latest usage snapshot" report "actions" "automatically". Opened template and Power BI FAQ; they describe queries, charts and refresh, but do not explicitly state that the report takes no action. | Fix: Replace 'No change: the report reads metrics and takes no action' with 'The report analyses Copilot adoption through queries and Power BI charts', supported by https://learn.microsoft.com/viva/insights/advanced/analyst/templates/copilot-latest-usage.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls table / command: Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId AdvancedInsights -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone disables tenant-wide advanced analysis. | Found: Add-VivaModuleFeaturePolicy -FeatureId <String> -IsFeatureEnabled <Boolean> -ModuleId <String> -Name <String> ... [-Everyone] ... $false: The feature is not enabled by the policy. | Fix: Keep the call and its existing docs link, which supplies the VivaInsights and AdvancedInsights values. Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy to sources as the parameter reference. | Source: https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy
-- [supported, minor] Risk assessment: Autonomy & actions / admin-path: Adjust Selected time frame on the report's Settings page to display recently processed data. | Found: You need to manually adjust the Selected time frame setting in the report's Settings page to view the most recently processed data. | Fix: Replace 'adjust Selected time frame on the report's Settings page to see recent data' with 'adjust the time period on the report's Settings page to see recent data'. The template-specific page https://learn.microsoft.com/viva/insights/advanced/analyst/templates/copilot-latest-usage names this parameter 'Time period for the report', unlike the general FAQ's 'Selected time frame'. | Source: https://learn.microsoft.com/viva/insights/advanced/analyst/templates/power-bi-faq-troubleshoot
+- [supported, minor] controls[0].note; Scope: Who configures it / role: The AI admin can turn advanced analysis off for the tenant. | Found: Applies to: AI admin ... allows AI admins to enable or disable advanced analysis ... VFAM table: Viva Insights web app - Advanced insights | No | Global admin | Viva Insights | Fix: Replace 'AI admin' in controls[0].note with 'The advanced-analysis guide names AI admin; the feature-access table names Global admin.' Add https://learn.microsoft.com/viva/feature-access-management#viva-features-management to sources, and give the same qualification in Scope. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-analysis-powershell
+- [unsupported, minor] rationale: risk / behaviour: The report adds no new data source. | Found: Searched: "Copilot latest usage snapshot" "data source". Read template, privacy guide and Copilot Analytics introduction. They describe Copilot metrics and organisational attributes, but do not state that this report introduces no new data source. | Fix: Replace 'The report adds no new data source' with 'The report analyses Copilot usage metrics and organisational attributes', supported by https://learn.microsoft.com/viva/insights/advanced/analyst/templates/copilot-latest-usage.
 -->

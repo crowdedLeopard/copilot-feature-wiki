@@ -109,18 +109,20 @@ changes:
     note: "Corrected after verification: licensing now Teams-included, recording storage and Purview retention statements narrowed to what Learn says, and the policy-setting claim limited to the recap delete button."
   - date: "2026-11-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-11-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 67 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-23"
+  status: "held"
+  date: "2026-11-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
-  unconfirmed: 0
+  claims: 67
+  confirmed: 66
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "cdc012e697330e1a27d24ea4a6f2cd1d"
 ---
 
@@ -214,10 +216,12 @@ cost: Low. No licence or meter is documented for the delete button; the cost sho
 impact: Medium. Meeting organisers who use Teams recap see the button, and attendees lose access to anything an organiser deletes.
 -->
 
-<!-- verifier-findings (2026-11-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] front matter: defaultState / default: The feature's default state is on. | Found: Searched: Teams recap delete content button organizer co-organizer permissions default automatically available. Opened intelligent-recap-calls-meetings, intelligent-recap-without-saving-transcripts, ai-archive-teams-meetings and Set-CsTeamsMeetingPolicy; no button default stated. | Fix: Set defaultState to 'user-opt-in': the roadmap describes an available deletion capability that each organiser chooses to use, and the independent search found no button-specific admin switch. The standard explicitly places available capabilities that users choose to use in this category; do not imply automatic deletion.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / absence: Learn does not explicitly document this roadmap item's full delete action, although it documents related recap deletion. | Found: Searched: Teams delete recap content 557170 policy license; Teams delete recap content recording notes. Opened intelligent-recap-calls-meetings, intelligent-recap-without-saving-transcripts and ai-archive-teams-meetings; no explicit identification of this roadmap item. | Fix: Replace 'Microsoft Learn has no page for the button at the time of writing (November 2026)' with 'Microsoft Learn documents related recap deletion actions but does not explicitly identify them with this roadmap item as of November 2026'. Keep the subsequent description of those related actions.
-- [supported, minor] controls[2].ui; Governance controls: recording expiry row / admin-path: Recording expiry is at Teams admin center > Meetings > Meeting policies > Recording & transcription > Recordings and transcriptions automatically expire. | Found: under Meetings > Meeting policies > Recording & transcription. ... After turning on Recordings and transcriptions automatically expire, you'll get the option to set the Default expiration time, measured in days. | Fix: Set controls[2].ui.path and its rendered path to 'Meetings > Meeting policies > policy > Recording & transcription > Recordings and transcriptions automatically expire > Default expiration time'. The policy selection is documented at https://learn.microsoft.com/microsoftteams/meeting-transcription-captions; the two expiry settings are documented at https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy. | Source: https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy
-- [supported, minor] controls[3].api; Governance controls: AI summary expiry row / command: Set-CsTeamsMeetingPolicy -Identity <policyname> -IntelligentRecapDocxFileExpirationDays 180 sets AI-summary document expiry to 180 days. | Found: The following example sets the default expiration time to 180 days. Set-CsTeamsMeetingPolicy -Identity <policyname> -IntelligentRecapDocxFileExpirationDays 180 | Fix: Append to controls[3].note and its rendered note: 'The feature guide documents this setting as usable, but the Set-CsTeamsMeetingPolicy reference says IntelligentRecapDocxFileExpirationDays has not been fully released and will have no effect.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy alongside the existing feature guide. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts
+- [supported, minor] controls[2].ui; Governance controls: recording expiry row / admin-path: Recording and transcript expiry is controlled at Teams admin center > Meetings > Meeting policies > Recording & transcription > Recordings and transcriptions automatically expire. | Found: under Meetings > Meeting policies > Recording & transcription. ... After turning on Recordings and transcriptions automatically expire, you'll get the option to set the Default expiration time, measured in days. | Fix: Replace controls[2].ui.path and the rendered route with 'Meetings > Meeting policies > policy > Recording & transcription > Recordings and transcriptions automatically expire > Default expiration time'. Policy selection is documented at the already cited https://learn.microsoft.com/microsoftteams/meeting-transcription-captions; the expiry guide documents both settings. | Source: https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy
+- [supported, minor] controls[3].api; Governance controls: AI summary expiry row / command: Set-CsTeamsMeetingPolicy -Identity <policyname> -IntelligentRecapDocxFileExpirationDays 180 sets AI-summary document expiry to 180 days. | Found: The following example sets the default expiration time to 180 days. ... Set-CsTeamsMeetingPolicy -Identity <policyname> -IntelligentRecapDocxFileExpirationDays 180 | Fix: Append to controls[3].note and its rendered note: 'The feature guide documents this setting as usable, but the Set-CsTeamsMeetingPolicy reference says this feature has not been fully released yet, so the setting will have no effect.' Add https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps to sources. Its IntelligentRecapDocxFileExpirationDays section contains that warning. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts
+- [supported, minor] What's changing / absence: Microsoft Learn has no page explicitly describing this roadmap item's full delete-button behaviour as of November 2026. | Found: Searched: Teams 557170 delete recap; Teams delete button recap licensing meter; Teams delete recap content policy. Opened both intelligent-recap guides, ai-archive-teams-meetings and manage-meeting-recaps-app; related deletion is documented without identifying this roadmap item. | Fix: Replace 'Microsoft Learn has no page for the button at the time of writing (November 2026)' with 'Microsoft Learn documents related recap deletion actions but does not explicitly identify them with this roadmap item as of November 2026'. Keep the following paragraph about those actions.
 -->
