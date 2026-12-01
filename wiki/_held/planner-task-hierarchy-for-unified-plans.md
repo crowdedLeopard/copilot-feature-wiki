@@ -128,18 +128,20 @@ changes:
     note: "Corrected: removed 'only' from the statement that the Planner service description lists task hierarchy for Planner Plan 1 and Planner and Project Plan 3, since the same page also covers Plan 3 capabilities in Planner and Project Plan 5."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
+  claims: 60
   confirmed: 59
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "590dccc9af9877f2ea8262e66fc4c47b"
 ---
 
@@ -237,4 +239,10 @@ The practical lever is licensing: who holds Planner Plan 1 or Planner and Projec
 risk: Low. Nested tasks organise work inside plans users already share; Microsoft documents no new data access, and Planner itself can still be turned off with PowerShell.
 cost: Low. Reviewing licences, handling requests and preparing guidance takes administrator time; licensing specific to task hierarchy in unified plans is not yet published.
 impact: Medium. Project leads and plan members who structure work in Planner notice; Microsoft has not said whether the feature appears for every unified plan user.
+-->
+
+<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence; Open questions / licensing: The service description lists task hierarchy as not included with Microsoft 365 suites. | Found: | Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot | ... | Task hierarchy^4^ | View only | Yes | Yes | View only | | Fix: In licensing.notes, replace 'not included with Microsoft 365 suites' with 'view only with Microsoft 365 suites'. In Cost and licensing, replace 'not included in Microsoft 365 suites' with 'view only with Microsoft 365 suites'. In the first Open questions bullet, replace 'Microsoft 365 suites not included' with 'Microsoft 365 suites view only'. Keep the existing premium-plans qualification and the uncertainty about unified-plan licensing. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description
 -->

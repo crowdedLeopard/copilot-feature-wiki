@@ -1,0 +1,824 @@
+{
+  "slug": "microsoft-teams-report-a-suspicious-call-in-microsoft-teams",
+  "roadmapId": 536573,
+  "title": "Microsoft Teams: users can report suspicious calls to security teams and Microsoft",
+  "status": "verified-with-gaps",
+  "date": "2026-12-01",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 61,
+    "confirmed": 60,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 0,
+    "minor": 4
+  },
+  "summary": "The briefing's roadmap facts, reporting controls, defaults and licensing caveats are supported by Microsoft sources. Minor corrections should preserve the manual-submission exception, clarify the legacy reporting-mailbox default, complete the report-navigation path and align the checklist with its controls table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; What's changing; Why it matters",
+      "type": "record",
+      "claim": "Teams includes a capability for users to flag suspicious calls, contributing signals to Microsoft's security measures.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams now includes a capability that lets users flag calls they believe are unusual or suspicious. When a call is reported, the signal helps Microsoft strengthen security measures and reduce future unwanted or malicious call activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: roadmapId; sources",
+      "type": "record",
+      "claim": "The feature corresponds to roadmap item 536573.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 536573, \"title\": \"Microsoft Teams: Report a Suspicious Call in Microsoft Teams\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Desktop, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap products are Microsoft Teams and Microsoft Defender for Office 365.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Defender for Office 365\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The record was modified at 2026-05-05T23:00:02.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-05T23:00:02\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Teams admin center > Voice > Calling policies > policy > Report call controls whether users in that policy can report calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
+      "quote": "In the left navigation of the Teams Admin Center, go to Voice > Calling policies. 3. Select a policy. 4. Turn on the setting: Report call.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "MicrosoftTeams Set-CsTeamsCallingPolicy accepts -Identity <policy name> -ReportCall Disabled to hide Report call, subject to the explicitly disclosed no-effect warning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "Set-CsTeamsCallingPolicy [-Identity] <string> ... [-ReportCall <String>]; Disabled: Report call is hidden in calling settings. ... This feature has not been fully released yet, so the setting will have no effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; summary; What's changing; rationale: risk",
+      "type": "default",
+      "claim": "The Teams-side reporting control is on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
+      "quote": "In the Teams admin center: 'On' by default and controls whether users are able to report calls from Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].note; Governance controls",
+      "type": "default",
+      "claim": "The -ReportCall parameter's documented default is Enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "### -ReportCall ... | Default value: | Enabled |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].note; What's changing; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "The cmdlet reference says -ReportCall has no effect because the feature has not been fully released.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "This feature has not been fully released yet, so the setting will have no effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; Scope: Roles",
+      "type": "role",
+      "claim": "Global Administrator or Teams Administrator can view or configure user reporting in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "To view or configure user reporting in the Teams admin center, you need to be a member of the Global Administrator* or Teams Administrator roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Defender portal > Settings > Email & collaboration > Teams user reported settings > Microsoft Teams > Monitor reported items in Microsoft Teams is the monitoring control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "go to Settings > Email & collaboration > Teams user reported settings tab. ... go to the Microsoft Teams section for the Monitor reported items in Microsoft Teams setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].api; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented automation for the Monitor reported items in Microsoft Teams switch.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams \"Monitor reported items\" PowerShell Set-ReportSubmissionPolicy calls monitoring; \"Monitor reported items in Microsoft Teams\" \"PowerShell\" parameter. Read submissions-teams and searched Set-ReportSubmissionPolicy: Teams parameters configure destinations, not this switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].note; What's changing",
+      "type": "default",
+      "claim": "Defender monitoring is on by default for new tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "The Monitor reported items in Microsoft Teams setting is turned on by default for new tenants; existing tenants need to enable it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "summary; controls[1].note; What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Existing tenants need to enable Defender monitoring for reported calls to show up correctly on the Submissions page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "Existing tenants need to enable it. If user reporting of messages, calls, or meetings is turned on in the Teams admin center, it also needs to be turned on in the Defender portal for user reported items to show up correctly on the User reported tab on the Submissions page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Defender portal > Settings > Email & collaboration > Teams user reported settings > Reported item destinations > Send the reported items to controls report destinations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "Settings > Email & collaboration > Teams user reported settings tab. ... settings in the Reported item destinations section ... Send the reported items to > Microsoft and my reporting mailbox",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].api; controls[2].note; Risk assessment",
+      "type": "command",
+      "claim": "Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -ReportChatMessageEnabled $false disables sending user-reported Teams items to Microsoft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "The ReportChatMessageEnabled parameter specifies whether user reported messages and calls from Teams are sent to Microsoft for analysis. ... $false: User reported Teams items aren't sent to Microsoft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Teams calling page places reporting within Defender for Office 365 Plan 2 or Defender XDR, supporting included entitlement under those licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
+      "quote": "In organizations with Microsoft Defender for Office 365 Plan 2 or Microsoft Defender XDR, admins can decide whether users can report malicious or suspicious calls in Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "The Defender page also lists Plan 1, unlike the Teams calling page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "In organizations with Microsoft Defender for Office 365 Plan 1 or Plan 2, or Microsoft Defender XDR, admins can decide whether users can report messages, calls, meetings, or meeting participants in Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing: Not yet published; Open questions",
+      "type": "absence",
+      "claim": "A definitive reconciliation of the conflicting Defender plan requirements is not published in the checked sources.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams call reporting Defender Office 365 license pricing meter Plan 1 Plan 2. Opened end-user-reporting-teams-calling and submissions-teams; read service-description search excerpts. The feature pages still give different minimum plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No separate call-reporting price or meter is published on the checked feature pages at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams call reporting Defender Office 365 license pricing meter Plan 1 Plan 2; \"Teams\" \"call reporting\" \"price\" \"meter\". Read end-user-reporting-teams-calling, submissions-teams and service-description excerpts; no separate call-reporting price or meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "Users can report a call from call history or the post-call experience by selecting More options > Report call and submitting Report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
+      "quote": "Go to call history or post call experience in Teams and select … > Report call. ... Review the selections and select Report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Security concern is preselected as the reporting reason.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
+      "quote": "Security concern. is already selected as the reason. Enter additional explanation as required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can select Report as not a security concern for a call incorrectly flagged as Scam Suspected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
+      "quote": "In the Teams call history, locate the call that incorrectly flagged as \"Scam Suspected\". ... Select ... > Report as not a security concern.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Scope: Calls",
+      "type": "availability",
+      "claim": "Completed or missed one-to-one and group calls are supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "All completed or missed one-to-one and group calls are supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Risk assessment: Security & identity; Governance guidance",
+      "type": "behaviour",
+      "claim": "The caller is not notified that their call was reported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "The caller isn't notified that their calls were reported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Governance controls",
+      "type": "applicability",
+      "claim": "Turning off Teams-side call reporting prevents users from reporting calls and makes the corresponding Defender setting irrelevant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
+      "quote": "When this setting is turned off, users can't report calls within Teams, so the corresponding setting in the Microsoft Defender portal is irrelevant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; controls[2].governs; Governance guidance",
+      "type": "behaviour",
+      "claim": "Reported items can be sent to Microsoft, a reporting mailbox, or both.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "Send the reported items to > Microsoft and my reporting mailbox ... Send the reported items to > Microsoft only ... Send the reported items to > My reporting mailbox only",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "Microsoft and my reporting mailbox is the default report destination.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "That's why we use Send the reported items to > Microsoft and my reporting mailbox as the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "default",
+      "claim": "The default reporting mailbox is the global admin's Exchange Online mailbox unless changed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "The default user reporting mailbox is the Exchange Online mailbox of the global admin. The value for older Microsoft 365 organizations is unchanged.",
+      "severity": "minor",
+      "fix": "After the default-mailbox sentence, add: 'For older Microsoft 365 organisations, Microsoft says the existing mailbox value is unchanged.' Apply the same qualification to the instruction to replace the default global admin mailbox."
+    },
+    {
+      "n": 36,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Reporting a call to Microsoft copies call metadata and related information into ongoing algorithm reviews.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "When a user reports a Teams item to Microsoft, the following data associated with the item is copied and included in ongoing algorithm reviews, as applicable: ... Call metadata and any other related information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft stores submitted content in data centres in the USA.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "Submitted content is stored in secured, compliance-audited data centers located in the USA and is deleted as soon as it's no longer required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft personnel might review submitted call metadata, which Microsoft says is typically not permitted for Teams items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "Microsoft personnel might read submitted messages and files and review submitted call, meeting, and participant metadata, which is typically not permitted for Teams items in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters; Risk assessment: Change & support; rationale: impact",
+      "type": "behaviour",
+      "claim": "User-reported Teams calls generate alerts by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "Regardless of the Send the reported items to setting, the following actions occur when a user reports a Teams item: ... The alert policies named ... Teams call reported by user as a security risk, and Teams call reported by user as a not security risk generate alerts by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The malicious-call alert policy is named Teams call reported by user as a security risk.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "Teams call reported by user as a security risk",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The non-malicious-call alert policy is named Teams call reported by user as a not security risk.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "Teams call reported by user as a not security risk",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Reported Teams item metadata is available on the Defender Submissions page's User reported tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "Metadata from the reported Teams items (for example, senders/callers, recipients, reported by, meeting and participant details, and item details) is available on the User reported tab on the Submissions page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Why it matters; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The Teams admin center has a report for calls users reported for security concerns.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "The User reported security submissions report in the Microsoft Teams admin center helps you review security-related reports submitted by users in your organization. ... Calling: Calls that users reported for a security concern.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "behaviour",
+      "claim": "The exported report contains the caller's MRI, which admins can use to block the caller on the Teams admin center External Access page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "Caller ID ... Microsoft Resource Identifier (MRI) of the caller. Admins can use this identifier when blocking the caller on the External Access page of the Teams admin center. ... Available only in the exported CSV file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Security & identity; Governance guidance",
+      "type": "behaviour",
+      "claim": "Admins can identify the reporter by name in the report and export.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "Reporter name | Name of the user who submitted the report, with a link to their user detail page. ... Reporter display name ... Display name of the user who submitted the report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The exported Calling report includes the reporter's phone number.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "Reporter phone number ... Phone number of the user who submitted the report. ... Available only in the exported CSV file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The exported Calling report includes the reporter's user ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "Reporter user ID ... User ID of the user who submitted the report. ... Available only in the exported CSV file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The exported Calling report includes optional comments submitted by the reporter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "Reporter comments ... Optional comments that the reporter user sent along with the report, if any. ... Available only in the exported CSV file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Users",
+      "type": "availability",
+      "claim": "Reporting is supported only for users with an online Teams mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "User reporting in Teams is supported only for users with an online Teams mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Users; Governance guidance",
+      "type": "availability",
+      "claim": "The reporting mailbox must be an Exchange Online mailbox, and on-premises mailboxes are unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "The reporting mailbox configured in Teams user reported settings must also be an Exchange Online mailbox. On-premises mailboxes aren't supported in either scenario.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "summary; Scope: Clients",
+      "type": "availability",
+      "claim": "The Defender page supports reporting in the Teams desktop client and Web App.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "The following clients support reporting: ... The Microsoft Teams desktop client. ... The Microsoft Teams Web App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope: Clients; Open questions",
+      "type": "availability",
+      "claim": "The Defender page lists iOS/iPadOS and Android reporting support for messages only, not calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "The Microsoft Teams app for iOS/iPadOS: Version 7.15 or later (messages only). ... The Microsoft Teams app for Android: Version 1416/1.0.0.2025153104 or later (messages only).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "Teams user reporting of calls, meetings and messages is unsupported in Microsoft 365 GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "User reporting of calls, meetings, and messages in Teams is not supported in U.S. Government organizations (Microsoft 365 GCC, GCC High, and DoD).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[1].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Modifying Defender monitoring requires the Organization Management or Security Administrator role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "To modify the Monitor reported items in Microsoft Teams setting in the Defender portal, you need to be a member of the Organization Management or Security Administrator role groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "The Defender page also documents Report a call in the General section at the linked Calling settings page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "go to the Calling settings page at https://admin.teams.microsoft.com/one-policy/settings/calling. ... go to the General section, find the Report a call toggle",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "The report-destination settings and ReportChatMessage parameters cover Teams messages and calls together.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "The ReportChatMessageEnabled parameter specifies whether user reported messages and calls from Teams are sent to Microsoft for analysis.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Choosing My reporting mailbox only stops user reports going to Microsoft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "If you select Send the reported items to > My reporting mailbox only, reported items don't go to Microsoft for analysis unless an admin manually submits the item from the User reported tab on the Submissions page",
+      "severity": "minor",
+      "fix": "Replace the destination-setting sentence with: 'Setting Send the reported items to to My reporting mailbox only (or -ReportChatMessageEnabled $false) stops automatic sending of user reports to Microsoft; an admin can still manually submit an item from the User reported tab on the Submissions page.'"
+    },
+    {
+      "n": 58,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "In Exchange Online PowerShell, -ReportChatMessageAddresses sets the reporting mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "Applicable: Exchange Online. ... The ReportChatMessageAddresses parameter specifies the reporting mailbox in Exchange Online that receives user reported messages and calls from Teams. Specify one Exchange Online mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Teams admin center > Analytics & reports > Protection reports > User reported security submissions > Calling reaches reported-call information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+      "quote": "go to Analytics & reports > Protection reports. ... On the View reports tab, under Report, select User reported security submissions. ... Under Report category, choose ... Calling",
+      "severity": "minor",
+      "fix": "Replace the path with 'Teams admin center > Analytics & reports > Protection reports > View reports > Report > User reported security submissions > Report category > Calling'; then say to select a Date range and Run report."
+    },
+    {
+      "n": 60,
+      "where": "Governance guidance: At rollout and After rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist's alert-routing and caller-blocking controls are represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Route the Teams call reported by user as a security risk alert' and 'Block repeat malicious callers'. The table covers only Report call, Monitor reported items in Microsoft Teams, and report destinations.",
+      "severity": "minor",
+      "fix": "The 'Route the Teams call reported by user as a security risk alert' and 'Block repeat malicious callers' checklist steps have no corresponding controls-table rows. Remove those two checklist bullets; retain the independently supported descriptions of alerts and caller identifiers elsewhere."
+    },
+    {
+      "n": 61,
+      "where": "What's changing; sources; Cost and licensing; Open questions",
+      "type": "availability",
+      "claim": "The Teams calling reporting page is still labelled Preview, unlike the roadmap's Launched status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
+      "quote": "# End user reporting for Teams Calling (Preview)",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-01T05:53:39.704Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 4,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 3,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=536573",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users in a calling policy can report calls from Teams",
+        "docs": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
+        "reachable": false,
+        "segments": [
+          "Voice",
+          "Calling policies",
+          "Report call"
+        ],
+        "missing": [
+          "Voice",
+          "Calling policies",
+          "Report call"
+        ]
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users in a calling policy can report calls from Teams",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+        "reachable": false,
+        "token": "Set-CsTeamsCallingPolicy",
+        "found": false
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether user reported Teams calls are monitored and shown on the Defender Submissions page",
+        "docs": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+        "reachable": false,
+        "segments": [
+          "Settings",
+          "Email & collaboration",
+          "Teams user reported settings",
+          "Microsoft Teams",
+          "Monitor reported items in Microsoft Teams"
+        ],
+        "missing": [
+          "Settings",
+          "Email & collaboration",
+          "Teams user reported settings",
+          "Microsoft Teams",
+          "Monitor reported items in Microsoft Teams"
+        ]
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether user reported Teams calls are sent to Microsoft, the reporting mailbox, or both",
+        "docs": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+        "reachable": false,
+        "segments": [
+          "Settings",
+          "Email & collaboration",
+          "Teams user reported settings",
+          "Reported item destinations",
+          "Send the reported items to"
+        ],
+        "missing": [
+          "Settings",
+          "Email & collaboration",
+          "Teams user reported settings",
+          "Reported item destinations",
+          "Send the reported items to"
+        ]
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether user reported Teams calls are sent to Microsoft, the reporting mailbox, or both",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+        "reachable": true,
+        "token": "Set-ReportSubmissionPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

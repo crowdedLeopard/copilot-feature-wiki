@@ -4,8 +4,8 @@ title: "Agent identity: whose permissions does an agent use?"
 slug: "agent-identity"
 summary: "The identity patterns an agent can run under (end user, maker, service identity, Entra agent identity), what each exposes, and the Power Platform and Microsoft Entra controls that steer makers toward the right one."
 created: "2026-11-13"
-updated: "2026-11-30"
-version: 6
+updated: "2026-12-01"
+version: 7
 tags: ["agent-identity","entra-agent-id","end-user-authentication","maker-credentials","service-principal","least-privilege","auditing"]
 covers: ["entra-agent-id","end-user-authentication","maker-credentials"]
 sources:
@@ -75,6 +75,12 @@ sources:
   - title: "Add-AdminPowerAppsSyncUser"
     url: "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-adminpowerappssyncuser?view=pa-ps-latest"
     kind: "learn"
+  - title: "organization EntityType"
+    url: "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization"
+    kind: "learn"
+  - title: "Organization table/entity reference (Microsoft Dataverse)"
+    url: "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization"
+    kind: "learn"
 related: ["data-policies","managed-environments","mcp"]
 controls:
   - governs: "Whether makers may use maker-provided credentials, end-user credentials or both for tools"
@@ -83,8 +89,11 @@ controls:
       surface: "Power Platform admin center"
       path: "Manage > Environments (or Environment groups) > environment > Settings > Product > Features > Copilot Studio agents > Control maker credential options"
       docs: "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication"
-    api: null
-    note: "Environment Admin for one environment; Power Platform Administrator or Global Admin for groups. Takes effect immediately for all agents."
+    api:
+      kind: "rest"
+      call: "PATCH [Organization Uri]/api/data/v9.2/organizations({organizationid})"
+      docs: "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization"
+    note: "Environment Admin for one environment; Power Platform Administrator or Global Admin for groups. API body sets blockcopilotauthorauthentication to true to prevent maker-provided authentication; group option set not documented."
   - governs: "Whether agents sharing or publishing with embedded maker credentials is detected only or blocked"
     scope: "environment"
     ui:
@@ -127,7 +136,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Entra admin center"
-      path: "Entra ID > Conditional Access > Policies > New policy > Assignments > Users, agents (Preview) or workload identities > What does this policy apply to > Agents"
+      path: "Entra ID > Conditional Access > Policies > New policy > Assignments > Users, agents (Preview) or workload identities > What does this policy apply to > Agents > All agent identities (or All agent users (Preview))"
       docs: "https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities"
     api:
       kind: "graph"
@@ -178,18 +187,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 108 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 109 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-01"
+    note: "Added the documented Dataverse Web API call (blockcopilotauthorauthentication on the organization table) for the maker-credential control, replaced the open question on its API, and completed the Conditional Access admin path."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 108 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-01"
-  version: 6
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 109
+  claims: 108
   confirmed: 108
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "4d845cf52ff77b0f61c9873d5e5e55bf"
+  contradicted: 0
+  attempts: 0
+  hash: "bc4705a932cb41260bce974194fa6844"
 ---
 
 ## What it is
@@ -249,12 +262,12 @@ Usage billing for agents is covered in [Copilot Credits](/concepts/copilot-credi
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether makers may use maker-provided credentials, end-user credentials or both for tools</strong><br><small>Environment</small><br><small class="controls__note">Environment Admin for one environment; Power Platform Administrator or Global Admin for groups. Takes effect immediately for all agents.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments (or Environment groups) › environment › Settings › Product › Features › Copilot Studio agents › Control maker credential options <a href="https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether makers may use maker-provided credentials, end-user credentials or both for tools</strong><br><small>Environment</small><br><small class="controls__note">Environment Admin for one environment; Power Platform Administrator or Global Admin for groups. API body sets blockcopilotauthorauthentication to true to prevent maker-provided authentication; group option set not documented.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments (or Environment groups) › environment › Settings › Product › Features › Copilot Studio agents › Control maker credential options <a href="https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH [Organization Uri]/api/data/v9.2/organizations({organizationid})</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether agents sharing or publishing with embedded maker credentials is detected only or blocked</strong><br><small>Environment</small><br><small class="controls__note">Preview. Modes: All sharing allowed or Safe sharing enforced. Does not unshare existing agents.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Features › Sharing agents with embedded maker credentials <a href="https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which credentials each connector tool uses</strong><br><small>Agent</small><br><small class="controls__note">Maker-side. Maker-provided credentials need an authenticated channel; the default is user credentials.</small></td><td data-label="Admin UI"><strong>Copilot Studio (maker)</strong><br>Agents › agent › Tools › tool › Overview › Details › Additional details › Credentials to use <a href="https://learn.microsoft.com/microsoft-copilot-studio/advanced-connectors" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Dataverse access for an agent user linked to an Entra agent identity</strong><br><small>Environment</small><br><small class="controls__note">For an existing Dataverse user record, the request body sets @odata.id to the absolute Dataverse roles({roleid}) URL to assign its security role; this operation does not create the Entra user account.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Users + permissions › Agents › + Add agent › agent user › Add › Manage security roles › security role <a href="https://learn.microsoft.com/power-platform/admin/create-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST [Organization Uri]/api/data/v9.2/systemusers({systemuserid})/systemuserroles_association/$ref</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/associate-disassociate-entities-using-web-api" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Viewing, disabling and updating individual agent identities</strong><br><small>Agent</small><br><small class="controls__note">Body sets accountEnabled to false to disable, true to enable. Least privileged: AgentIdentity.EnableDisable.All (delegated work or school); AgentIdentity.EnableDisable.All, AgentIdentity.CreateAsManager (application).</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Agents › Agent identities › agent identity › Disable <a href="https://learn.microsoft.com/entra/agent-id/disable-agent-identities" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/v1.0/servicePrincipals/{id}/microsoft.graph.agentIdentity</code> <a href="https://learn.microsoft.com/graph/api/agentidentity-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Conditional Access for agent identities and agent users</strong><br><small>Tenant</small><br><small class="controls__note">Copilot Studio enforcement applies only in Teams. Agent-user targeting is in preview. Example body: includeAgentIdServicePrincipals [&quot;All&quot;], builtInControls [&quot;block&quot;], state &quot;enabledForReportingButNotEnforced&quot; (report-only).</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Conditional Access › Policies › New policy › Assignments › Users, agents (Preview) or workload identities › What does this policy apply to › Agents <a href="https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/identity/conditionalAccess/policies</code> <a href="https://learn.microsoft.com/entra/agent-id/disable-agent-identities" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Conditional Access for agent identities and agent users</strong><br><small>Tenant</small><br><small class="controls__note">Copilot Studio enforcement applies only in Teams. Agent-user targeting is in preview. Example body: includeAgentIdServicePrincipals [&quot;All&quot;], builtInControls [&quot;block&quot;], state &quot;enabledForReportingButNotEnforced&quot; (report-only).</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Conditional Access › Policies › New policy › Assignments › Users, agents (Preview) or workload identities › What does this policy apply to › Agents › All agent identities (or All agent users (Preview)) <a href="https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/identity/conditionalAccess/policies</code> <a href="https://learn.microsoft.com/entra/agent-id/disable-agent-identities" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Sign-in records for agent identities</strong><br><small>Tenant</small><br><small class="controls__note">At least Reports Reader. Filter by Agent type or Is Agent. This Graph query returns only service-principal sign-in events for agent identities, not every agent-related sign-in type.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Monitoring &amp; health › Sign-in logs <a href="https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>GET https://graph.microsoft.com/beta/auditLogs/signIns?$filter=signInEventTypes/any(t: t eq 'servicePrincipal') and agent/agentType eq 'AgentIdentity'</code> <a href="https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -277,12 +290,4 @@ The embedded-credentials setting is documented on two Learn pages with different
 - How do Copilot audit records and connected-service logs show the interacting user when a tool runs with maker-provided credentials? Microsoft's pages for the maker-credential controls do not say.
 - When will Conditional Access on Copilot Studio agent identities be evaluated outside Microsoft Teams?
 - Will the embedded-maker-credentials control leave preview, and will dependency-based enforcement change which agents are blocked?
-- Does Microsoft document an API for the Copilot Studio maker-credential option? None was found at the time of writing (November 2026). Microsoft documents general on-demand Dataverse user provisioning through Add-AdminPowerAppsSyncUser; a dedicated agent-user provisioning example is not stated on the agent-user page.
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls table; Open questions: maker-credential API / absence: Microsoft has not documented an API for the maker-credential control. | Found: blockcopilotauthorauthentication | Edm.Boolean | Prevent makers from allowing end-users to use their credentials during authentication to use connectors, actions, flows, and triggers that are connected to an agent | Fix: Replace controls[0].api null with kind 'rest', call 'PATCH [Organization Uri]/api/data/v9.2/organizations({organizationid})', docs 'https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization'. Add to its note: 'For an environment with Dataverse, the request body sets blockcopilotauthorauthentication to true to prevent maker-provided authentication for connected tools; this does not document the full environment-group option set.' The Organization table reference at https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization lists this column as writable and PATCH /organizations(organizationid) as its Update operation. Replace the Open questions API-absence sentence with 'Microsoft documents the Dataverse organization property blockcopilotauthorauthentication for preventing maker-provided authentication.' Update the rendered table consistently. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[5].ui; Governance controls table; What to check / admin-path: Agent-targeted Conditional Access is reached at Entra ID > Conditional Access > Policies > New policy > Assignments > Users, agents (Preview) or workload identities > What does this policy apply to > Agents. | Found: Under Assignments, select Users, agents (Preview) or workload identities. 2. Under What does this policy apply to, select Agents. 3. Select the agent identity option for your scenario: | Fix: Complete the path as 'Entra ID > Conditional Access > Policies > New policy > Assignments > Users, agents (Preview) or workload identities > What does this policy apply to > Agents > All agent identities (or All agent users (Preview))', following https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities. Update both front matter and rendered table. | Source: https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities
--->
+- Microsoft documents the Dataverse organization property blockcopilotauthorauthentication for preventing maker-provided authentication. Microsoft documents general on-demand Dataverse user provisioning through Add-AdminPowerAppsSyncUser; a dedicated agent-user provisioning example is not stated on the agent-user page.

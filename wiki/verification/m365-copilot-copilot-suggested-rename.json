@@ -1,0 +1,472 @@
+{
+  "slug": "m365-copilot-copilot-suggested-rename",
+  "roadmapId": 564909,
+  "title": "OneDrive on the web: Copilot suggests file names in the rename dialog and after upload",
+  "status": "verified-with-gaps",
+  "date": "2026-12-01",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 33,
+    "confirmed": 33,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The briefing accurately reports the roadmap and the documented licence-assignment controls, while identifying the unresolved default and feature-specific governance. Its general licensing discussion needs a qualification: another Microsoft page announces standalone Copilot purchase offers from December 1, 2026.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What's changing; title; summary; Why it matters; Risk assessment; governance; rationales",
+      "type": "record",
+      "claim": "Copilot Suggested Rename is a planned OneDrive feature that generates descriptive filename suggestions from file content.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot Suggested Rename is an AI-powered OneDrive feature that automatically recommends clear, descriptive file names based on a file’s content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The rename dialog presents three recommended names.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Presents 3 recommended names directly within the rename dialog",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The described action is a user selecting a suggested name with a single click, rather than Copilot autonomously renaming files.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Allows users to pick a suggestion with a single click",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "title; What's changing; Why it matters; Scope; rationale: impact",
+      "type": "record",
+      "claim": "Suggestions are planned within the rename dialog for supported files.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Within the rename dialog for supported files",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "title; summary; What's changing; Why it matters; Scope; rationale: impact",
+      "type": "record",
+      "claim": "Suggestions are planned in the post-upload notification when a single supported file is uploaded.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Within the post-upload toast notification when a single supported file is uploaded",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Scope: File types",
+      "type": "record",
+      "claim": "Word DOCX files are supported in the roadmap description.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Word (DOCX)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Scope: File types",
+      "type": "record",
+      "claim": "PowerPoint PPTX files are supported in the roadmap description.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "PowerPoint (PPTX)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Scope: File types",
+      "type": "record",
+      "claim": "Excel XLSX files are supported in the roadmap description.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Excel (XLSX)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Scope: File types",
+      "type": "record",
+      "claim": "PDF files are supported in the roadmap description.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Other document formats\nPDF",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Scope: File types",
+      "type": "record",
+      "claim": "Markdown MD files are supported in the roadmap description.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Markdown (MD)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Scope: File types",
+      "type": "record",
+      "claim": "Images are supported in the roadmap description.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "- Images",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap status remains In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is June CY2026, a month already past on the December 1, 2026 run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: platforms; title; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: products, licensing.notes; Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap lists OneDrive and Microsoft Copilot (Microsoft 365) as products.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"OneDrive\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-05-29T22:30:02.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-29T22:30:02\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the suggested-rename feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive \"suggested rename\"; \"Copilot\" \"suggested rename\" OneDrive default license disable meter. Opened Microsoft 365 Copilot release notes and searched its text for rename, file name and filename; no matches.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated whether suggested rename is enabled on arrival or requires administrator or user activation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot\" \"suggested rename\" OneDrive default license disable meter; \"OneDrive\" \"Copilot\" \"rename\" \"license\" \"default\". Read roadmap, Copilot settings and release notes; none states a suggested-rename default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0]; summary; Risk assessment; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No feature-specific tenant UI switch or automation is documented, including on the Copilot settings page or in Set-SPOTenant.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive Copilot suggested file name rename disable Set-SPOTenant; \"Copilot suggested rename\" \"OneDrive\" settings license pricing role. Read Copilot settings; searched Set-SPOTenant for Copilot, Rename, Suggest and AI; no relevant control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The cited licensing page says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education subscription plans.",
+      "severity": "minor",
+      "fix": "Add this qualification and cite https://learn.microsoft.com/partner-center/announcements/2026-october#copilot-offers-and-name-updates: 'Microsoft's October partner announcement also says new Copilot offers can be purchased without a qualifying Microsoft 365 base subscription beginning December 1, 2026; existing add-on subscriptions can continue to renew.'"
+    },
+    {
+      "n": 24,
+      "where": "summary; licensing.notes; controls[1].note; Cost and licensing; Scope; rationales",
+      "type": "absence",
+      "claim": "Microsoft has not published a licence requirement specific to suggested rename or whether unlicensed users receive it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot suggested rename\" \"OneDrive\" settings license pricing role; \"OneDrive\" \"Copilot\" \"rename\" \"license\" \"default\". Read licence options, release notes and roadmap; none names suggested-rename entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter or usage charge is documented specifically for suggested rename.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"Copilot\" \"rename\" \"pricing\" \"administrator\"; \"Copilot\" \"suggested rename\" OneDrive default license disable meter. Read licence options and usage-based billing search excerpt; advanced work in OneDrive is listed, but rename is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Scope: Roles",
+      "type": "absence",
+      "claim": "No administrator role is documented specifically for suggested rename.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot suggested rename\" \"OneDrive\" settings license pricing role; \"OneDrive\" \"Copilot\" \"rename\" \"pricing\" \"administrator\". Read Copilot settings and roadmap; neither identifies a suggested-rename administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "An appropriate role such as AI Administrator can manage Copilot settings in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "To manage Copilot settings in the Microsoft 365 admin center, use an appropriate admin role, such as AI Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure; Governance controls; Open questions",
+      "type": "applicability",
+      "claim": "The documented sensitivity-label exclusion for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location lists Microsoft 365 Copilot, Copilot Chat, Cowork, Word, Excel and PowerPoint, not OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "This feature is available in Microsoft 365 Copilot, Copilot Chat, Cowork, and Copilot in Word, Excel, and PowerPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Whether DLP label exclusion prevents suggested-rename processing remains undocumented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive Copilot rename suggestions sensitivity labels DLP admin control license. Read DLP for Copilot, including coverage and limitations: stored files are covered in named experiences, but OneDrive suggested rename is not identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Direct user licence assignment is available at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "go to the Users > Active users page. ... Select the row of the user ... In the right pane, select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence directly to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The add-on licensing model reflects the documented general Copilot entitlement, with feature-specific requirements explicitly left unresolved.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education subscription plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes suggestions while renaming or after upload and does not describe new sharing or permissions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Where it shows up:\n- Within the rename dialog for supported files\n-  Within the post-upload toast notification when a single supported file is uploaded",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-01T05:53:39.022Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 2,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=564909",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users hold a Microsoft Copilot licence (direct assignment)",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "Active users",
+          "Licenses and Apps",
+          "Licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users hold a Microsoft Copilot licence (direct assignment)",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

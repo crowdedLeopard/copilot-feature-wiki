@@ -1,0 +1,982 @@
+{
+  "slug": "microsoft-edge-cross-tenant-support-using-intune-mam",
+  "roadmapId": 557187,
+  "title": "Microsoft Edge: Intune app protection (MAM) for Edge work profiles on devices managed by another tenant",
+  "status": "held",
+  "date": "2026-12-01",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-01",
+    "reasons": [
+      "1 blocking finding (claim 56)"
+    ]
+  },
+  "counts": {
+    "claims": 70,
+    "confirmed": 68,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 6
+  },
+  "summary": "Hold: the download-redirection row presents a Graph operation as automation for selecting OneDrive for Business, but its reference documents no value that selects that destination. Most other claims are supported, including the watermarking navigation; the briefing should also acknowledge conflicting Microsoft documentation about managed devices and the browser version required for protected downloads.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap general-availability target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists the platform as Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-04-27T23:15:13.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-27T23:15:13\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing; Why it matters; Scope",
+      "type": "behaviour",
+      "claim": "Edge for Business supports Intune MAM in work profiles on Windows devices managed by another tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "Edge for Business supports Intune App Protection (MAM) policies on Windows, including for users working on devices managed by a different tenant.",
+      "severity": "minor",
+      "fix": "Keep the feature-specific statement, but add: 'Microsoft's general Windows APP settings reference still says devices must not be Entra joined or MDM enrolled to any tenant, which conflicts with the Edge cross-tenant article.' Cite https://learn.microsoft.com/intune/app-management/protection/ref-settings-windows alongside the existing Edge article."
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft names contractors, partners and mergers as cross-tenant scenarios.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "ensuring corporate data accessed through Edge remains governed by your tenant even in cross-tenant scenarios like contractors, partners, or mergers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "MAM enrollment protects the Edge work profile without enrolling the device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "This requirement triggers Intune App Protection (MAM) enrollment for the Edge work profile, without enrolling the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Conditional Access requiring app protection for corporate resources triggers MAM enrollment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "Microsoft Edge uses Microsoft Entra Conditional Access to require app protection when users access corporate resources. This requirement triggers Intune App Protection (MAM) enrollment for the Edge work profile",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "The enrollment flow begins with a Conditional Access block when accessing a corporate resource.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "Navigate to a corporate resource (for example, SharePoint or internal site). Attempt to sign in to the resource using corporate credentials. Encounter a Conditional Access block.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Users follow a prompt to switch Edge profile and complete sign-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "Follow the prompt to switch Edge profile. Complete the sign-in flow and accept any prompts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Users must select Yes in the enrollment dialog.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "Important: Select Yes in the dialog prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Edge automatically starts receiving MAM policies after enrollment sign-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "After sign-in, Edge will start receiving MAM policies automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance controls",
+      "type": "behaviour",
+      "claim": "Intune app protection policies define data restrictions that Edge enforces directly in the browser.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "Intune App Protection Policies define which data protections apply, and Edge enforces those protections directly in the browser, scoped only to organizational data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; rationale: impact",
+      "type": "applicability",
+      "claim": "The documented MAM DLP controls apply profile-wide to every tab signed into the targeted work profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "All policies described here (Protected Clipboard, Screen Capture Protection, Watermarking, Protected Downloads, etc) apply profile-wide to every tab signed into the Edge work profile on the targeted device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Personal browsing is unaffected by these work-profile protections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "This enables secure access on unmanaged or cross-tenant Windows devices while leaving personal browsing unaffected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The feature is admin-opt-in through Conditional Access and app protection policy configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "When configured, Edge automatically receives MAM policies after user enrollment and enforces protections consistently across supported features",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Edge feature page lists Microsoft Intune as a licensing prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "Prerequisites\nLicensing\nMicrosoft Intune",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Edge feature page lists Microsoft Entra ID P1 or P2 for Conditional Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "Microsoft Entra ID P1 or P2 (for Conditional Access)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.model; cost; rationale: cost",
+      "type": "licensing",
+      "claim": "The capability is included under the documented product prerequisites rather than presented as a separate feature add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "This guidance applies to Microsoft 365 E3 customers configuring Edge for Business DLP features through Intune Mobile Application Management (MAM), where the Edge work profile is the trusted boundary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate feature-specific price or meter is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Edge cross tenant Intune MAM external users licensing price meter'; 'Edge cross tenant Intune MAM pricing additional license charge meter'. Read the Edge cross-tenant and DLP configuration articles and Intune licensing search results; no feature-specific price or meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "The Edge feature page does not specify whether external users must have these licenses assigned in the resource tenant.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Edge cross tenant Intune MAM external users licensing price meter'. Read the entire Edge cross-tenant article: its Licensing section names Intune and Entra P1/P2 but gives no external-user assignment or tenant-location rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The DLP configuration guidance applies to Microsoft 365 E3 customers using Intune MAM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "This guidance applies to Microsoft 365 E3 customers configuring Edge for Business DLP features through Intune Mobile Application Management (MAM)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The DLP article directs Microsoft 365 E5 customers wanting per-site or per-app boundaries to Microsoft Purview DLP.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "If you are on Microsoft 365 E5 and want to use Microsoft Purview DLP to define the trust boundary at the per-site / per-app level instead of profile-wide, see Microsoft Purview DLP.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Scope: Devices",
+      "type": "availability",
+      "claim": "The Edge feature page lists Windows 10/11 as supported platforms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "Supported platforms\nWindows 10/11",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Scope: Browser",
+      "type": "availability",
+      "claim": "The Edge feature page lists Microsoft Edge for Business version 147 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "Microsoft Edge for Business version 147 or later",
+      "severity": "minor",
+      "fix": "Retain the general minimum, but add: 'The Edge article lists version 147 or later generally; the Intune Windows APP settings reference specifies Edge 158 or later for the OneDrive for Business allowed-data-destination setting.' Cite https://learn.microsoft.com/intune/app-management/protection/ref-settings-windows#data-protection."
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The March 20, 2026 Edge 147 Beta notes describe cross-tenant Intune MAM as public preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+      "quote": "Version 147.0.3912.16: March 20, 2026\nCross Tenant Support using Intune MAM ... Note: This feature is in public preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The Stable release notes list the feature under version 147.0.3912.86 dated April 24, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Version 147.0.3912.86: April 24, 2026 (Stable)\nFeature Updates\nCross Tenant Support using Intune MAM",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; controls[0].note; Scope; rationale: risk",
+      "type": "availability",
+      "claim": "Devices managed by the same tenant are unsupported with the article's Conditional Access configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "Devices managed by the same tenant aren't supported with the Conditional Access configuration described in this article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Users on same-tenant managed devices cannot access Conditional Access-protected data in this configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "Users can't access Conditional Access–protected data in this configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Configured protected downloads go to My files > Documents > Microsoft Edge > Downloads in OneDrive for Business.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "When users download files in Edge with this policy configured, the files are redirected to a OneDrive for Business folder in the path ‘My files > Documents > Microsoft Edge > Downloads’.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure; Cost and licensing",
+      "type": "behaviour",
+      "claim": "The redirected-download folder is managed by the organization's tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "This folder is managed by your tenant and enforces organizational compliance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Setting Receive data from to Selected apps currently blocks uploads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "Setting Receive data from to Selected apps (including when OneDrive for Business is selected), or to No destination or source, currently blocks uploads.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Edge DLP article says setting Receive data from to No destination or source blocks uploads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "Setting Receive data from to Selected apps (including when OneDrive for Business is selected), or to No destination or source, currently blocks uploads.",
+      "severity": "minor",
+      "fix": "Replace the option wording with: 'The Edge DLP article calls the blocking receive option No destination or source; the Intune Windows settings reference names it No sources.' Cite https://learn.microsoft.com/intune/app-management/protection/ref-settings-windows#data-protection alongside the existing source."
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Only All sources currently permits uploads under the described receive-data policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "Only All sources allows uploads.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "date",
+      "claim": "Microsoft plans an Edge experience for restricted OneDrive for Business uploads for early 2027.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "An Edge browser experience to support uploads from OneDrive for Business under this policy is planned for early 2027.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].note; Risk assessment: Security & identity; Governance guidance",
+      "type": "applicability",
+      "claim": "Require compliant device is unsupported for this configuration and blocks MAM enrollment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "Not supported\n“Require compliant device” (users will be blocked from MAM enrollment)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Device-level Endpoint DLP prevents Edge work-profile MAM unless MAMWithDeviceDLPEnabled bypasses the block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "If device level Endpoint DLP is enabled, Intune App Protection (MAM) policies cannot be applied to Edge work profiles on that device unless a policy is set to bypass this limitation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[4].note; Risk assessment; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "The tenant managing the device must configure MAMWithDeviceDLPEnabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "The device-level Endpoint DLP block can be bypassed using the policy MAMWithDeviceDLPEnabled. This policy must be configured by the tenant managing the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[4].note; Scope: Browser",
+      "type": "availability",
+      "claim": "MAMWithDeviceDLPEnabled is configurable through Intune from Edge version 148.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "If using Edge version 148 or later, this policy is configurable via Intune.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Browser",
+      "type": "availability",
+      "claim": "On Edge version 147, the bypass can be set using Group Policy or the registry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "If using Edge version 147, you can use group policy or the registry to set the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "From Edge 149, an applicable Defender for Cloud Apps DLP policy takes precedence over Intune MAM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "Beginning with Microsoft Edge version 149, when a Microsoft Defender for Cloud Apps (MDCA) Data Loss Prevention policy and an Intune App Protection (MAM) policy both apply, the MDCA DLP policy takes precedence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Any blocking cut/copy/paste policy activates screenshot prevention.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "Screenshot Prevention: Blocks screen captures in protected sessions.\nThese controls are enforced when the cut/copy/paste Intune policy is set to any blocking setting (i.e. not “All destinations and sources”).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Any blocking cut/copy/paste policy activates Developer Tools protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "Developer Tools Protection: Restricts access to DevTools when MAM policies are active.\nThese controls are enforced when the cut/copy/paste Intune policy is set to any blocking setting (i.e. not “All destinations and sources”).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The cited DLP configuration page gives no independent screenshot-prevention or Developer Tools-protection setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Edge Intune MAM screenshot Developer Tools protection separate setting cut copy paste'. Read Configuring DLP Features in Microsoft Edge, including Additional Leak Controls: it describes both as consequences of the blocking clipboard policy, not separate settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Users; Governance guidance: At rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft directs admins to target the app protection policy to the same group as Conditional Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "Assign the policy to the same user group targeted by the Conditional Access policy created in step 1.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The Edge management service is currently unavailable to customers with GCC plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "The Microsoft Edge management service is currently not available to customers with GCC plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[3].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Accessing the Edge management service experience requires the Microsoft Edge Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "You must be a Microsoft Edge Administrator to access the experience in Microsoft 365 Admin Center (Note: GDAP roles are currently not fully supported).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "In Entra, Conditional Access > Create new policy > Grant > Require App Protection policy configures the requirement, with Browser and Windows conditions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "Go to Conditional Access → Create new policy\nConditions -> Client apps | Browser\nConditions -> Device platforms | Windows\nGrant | Require App Protection policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].api; controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/identity/conditionalAccess/policies creates a Conditional Access policy with request-body grantControls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies\n\"grantControls\": {\n    \"operator\": \"OR\",\n    \"builtInControls\": [",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The clipboard control is reached through Intune Apps > App Protection Policies > Windows > policy > Data Protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "Go to Apps → App Protection Policies → Windows. Modify the App Protection Policy you’ve configured for users receiving MAM policies. Under Data Protection, configure:",
+      "severity": "minor",
+      "fix": "The path reaches the correct section but stops before its setting. Set it to 'Apps > App Protection Policies > Windows > policy > Data Protection > Allow cut, copy, and paste for'; cite https://learn.microsoft.com/intune/app-management/protection/ref-settings-windows#data-protection for the final setting label."
+    },
+    {
+      "n": 54,
+      "where": "controls[1].api; controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /beta/deviceAppManagement/windowsManagedAppProtections/{windowsManagedAppProtectionId} sets clipboard sharing through allowedOutboundClipboardSharingLevel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-windowsmanagedappprotection-update?view=graph-rest-beta",
+      "quote": "PATCH https://graph.microsoft.com/beta/deviceAppManagement/windowsManagedAppProtections/{windowsManagedAppProtectionId}\nallowedOutboundClipboardSharingLevel ... Indicates the level to which the clipboard may be shared across org & non-org resources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[2].ui; controls[2].note; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Intune creation path through Windows, Apps, Microsoft Edge and Data protection reaches Send org data to, with Selected apps and OneDrive for Business as the documented values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "Go to Apps > App protection policies, select Create policy, and choose Windows.\nOn Apps, select Select apps, choose Microsoft Edge\nOn Data protection, set Send org data to to Selected apps, and set Allowed data destinations to OneDrive for Business.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "The documented windowsManagedAppProtections PATCH operation automates redirecting downloads specifically to OneDrive for Business.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'windowsManagedAppProtection Graph protected downloads OneDrive allowedOutboundDataTransferDestinations selected apps'. Read the beta update reference and resource/create search excerpts: outbound destinations document only allApps and none, with no OneDrive selector.",
+      "severity": "blocker",
+      "fix": "Set controls[2].api to null and update the rendered table accordingly. Replace the API portion of its note with: 'The Graph beta reference documents only allApps and none for allowedOutboundDataTransferDestinations; no documented value selects OneDrive for Business.' Keep the verified portal instructions."
+    },
+    {
+      "n": 57,
+      "where": "controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "The Graph beta reference lists only allApps and none for allowedOutboundDataTransferDestinations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-windowsmanagedappprotection-update?view=graph-rest-beta",
+      "quote": "allowedOutboundDataTransferDestinations ... Indicates the destinations to which data is allowed to be transferred. Some possible values are allApps or none. Possible values are: allApps, none.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[3].ui; Governance controls table; What's changing; Governance guidance",
+      "type": "admin-path",
+      "claim": "Watermarking is configured in Microsoft 365 Settings > Microsoft Edge > Configuration policies > policy > Customization Settings > Security Settings > Watermarking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "In the Edge Management Service (admin.microsoft.com → Settings → Microsoft Edge)\nIn your Configuration policy, navigate to Customization Settings → Security Settings.\nEnable Watermarking for users who are receiving MAM policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[3].api; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "No API or Edge policy automating the Edge management service MAM watermarking toggle is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Edge management service watermarking configuration policy API Graph watermark Edge policy'; 'Microsoft Edge watermarking policy reference WatermarkingEnabled Graph API cloud policy'. Read management service and watermarking pages; searched the Edge policy index for watermark with no matches.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[3].note; Governance controls table",
+      "type": "applicability",
+      "claim": "The watermarking configuration uses the Cloud policy type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "Ensure Windows 10+ is selected for platforms and policy type is Cloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[3].note; Governance controls table",
+      "type": "applicability",
+      "claim": "The watermarking configuration selects Windows 10+ as the platform.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "Ensure Windows 10+ is selected for platforms and policy type is Cloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[3].note; Governance controls",
+      "type": "applicability",
+      "claim": "A MAM watermark requires at least one Intune app protection policy and the Edge watermarking policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+      "quote": "MAM-managed profiles have a watermark throughout the entire profile (Note: users need at least one Intune app protection policy and this watermarking policy for the watermark to be enabled).",
+      "severity": "minor",
+      "fix": "Keep this prerequisite statement, but add: 'The separate Watermarking Protection article still marks watermarking as preview, requires Targeted Release, and says a restriction action must apply; the MAM configuration article does not state those qualifications.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-management-watermark-protection."
+    },
+    {
+      "n": 63,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Group Policy exposes the bypass at Administrative Templates > Microsoft Edge > Manageability > Allow MAM enrollment when managed device has Purview DLP policy configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/mamwithdevicedlpenabled",
+      "quote": "GP name: Allow MAM enrollment when managed device has Purview DLP policy configured\nGP path (Mandatory): Administrative Templates/Microsoft Edge/Manageability",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[4].api; Governance controls table",
+      "type": "command",
+      "claim": "The bypass registry value is MAMWithDeviceDLPEnabled, a REG_DWORD under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/mamwithdevicedlpenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: MAMWithDeviceDLPEnabled\nValue type: REG_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[4].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Changing MAMWithDeviceDLPEnabled requires a browser restart.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/mamwithdevicedlpenabled",
+      "quote": "Dynamic Policy Refresh: No - Requires browser restart",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Security Administrator and Conditional Access Administrator are supported least-privileged built-in roles for delegated Conditional Access policy creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-1.0",
+      "quote": "This operation supports the following built-in roles, which provide only the least privilege necessary:\nSecurity Administrator\nConditional Access Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "The cited Intune Windows app protection operation uses Graph beta, whose APIs are subject to more frequent change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-windowsmanagedappprotection-update?view=graph-rest-beta",
+      "quote": "Microsoft supports Intune /beta APIs, but they are subject to more frequent change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "edge://edge-dlp-internals exposes the Endpoint DLP provider diagnostic used when profile switching is missing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "Navigate to edge://edge-dlp-internals\nOn the Feature Status page, check the Provider Name field\nIf the Provider State is set to Available and the provider is Endpoint DLP, device-level Endpoint DLP is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance guidance: Before rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The governance checklist asks readers to check an applicable Defender for Cloud Apps DLP policy, but that control has no table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Before rollout: 'Check whether a Microsoft Defender for Cloud Apps DLP policy already covers these users'. The table's five rows cover Conditional Access, clipboard, downloads, watermarking and MAMWithDeviceDLPEnabled, not Defender for Cloud Apps DLP.",
+      "severity": "minor",
+      "fix": "Remove the Before rollout checklist step beginning 'Check whether a Microsoft Defender for Cloud Apps DLP policy already covers these users'; retain the verified precedence statement in Risk assessment. No new control row is requested."
+    },
+    {
+      "n": 70,
+      "where": "Scope: Devices",
+      "type": "availability",
+      "claim": "The documented MAM protections also support unmanaged Windows devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+      "quote": "This enables secure access on unmanaged or cross-tenant Windows devices while leaving personal browsing unaffected.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-01T05:53:32.079Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=557187",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-mam-windowsmanagedappprotection-update?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/mamwithdevicedlpenabled",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether browser access on Windows requires app protection, which triggers MAM enrolment of the Edge work profile",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam",
+        "reachable": true,
+        "segments": [
+          "Conditional Access",
+          "Create new policy",
+          "Grant",
+          "Require App Protection policy"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether browser access on Windows requires app protection, which triggers MAM enrolment of the Edge work profile",
+        "docs": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/identity/conditionalAccess",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "How far cut, copy and paste can reach from the Edge work profile",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+        "reachable": true,
+        "segments": [
+          "Apps",
+          "App Protection Policies",
+          "Windows",
+          "Data Protection"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "How far cut, copy and paste can reach from the Edge work profile",
+        "docs": "https://learn.microsoft.com/graph/api/intune-mam-windowsmanagedappprotection-update?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceAppManagement/windowsManagedAppProtections",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether Edge downloads are redirected to OneDrive for Business",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+        "reachable": true,
+        "segments": [
+          "Apps",
+          "App protection policies",
+          "Create policy",
+          "Windows",
+          "Apps",
+          "Select apps",
+          "Microsoft Edge",
+          "Data protection",
+          "Send org data to"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether Edge downloads are redirected to OneDrive for Business",
+        "docs": "https://learn.microsoft.com/graph/api/intune-mam-windowsmanagedappprotection-update?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceAppManagement/windowsManagedAppProtections",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether MAM-managed Edge work profiles show a watermark",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Microsoft Edge",
+          "Configuration policies",
+          "Customization Settings",
+          "Security Settings",
+          "Watermarking"
+        ],
+        "missing": [
+          "Configuration policies"
+        ]
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether MAM enrolment is allowed on a managed device that has Purview DLP configured",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/mamwithdevicedlpenabled",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Manageability",
+          "Allow MAM enrollment when managed device has Purview DLP policy configured"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Whether MAM enrolment is allowed on a managed device that has Purview DLP configured",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/mamwithdevicedlpenabled",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

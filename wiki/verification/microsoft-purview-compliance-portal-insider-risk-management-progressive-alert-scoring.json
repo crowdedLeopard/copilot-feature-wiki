@@ -2,50 +2,66 @@
   "slug": "microsoft-purview-compliance-portal-insider-risk-management-progressive-alert-scoring",
   "roadmapId": 179883,
   "title": "Microsoft Purview Insider Risk Management: alerts scored several times a day",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-01",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-01",
-    "reasons": [
-      "1 blocking finding (claim 27)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 39,
-    "confirmed": 36,
+    "claims": 44,
+    "confirmed": 42,
     "unconfirmed": 2,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 2,
     "minor": 0
   },
-  "summary": "The briefing overstates which role group memberships are required to configure policies and settings: Microsoft documents other roles with the same administrative permissions. Its control paths and command are supported, but claims about the precise severity-update cadence and unchanged effects on users need narrowing.",
+  "summary": "The roadmap facts, governance paths, role-group command and surrounding product documentation support the briefing. Two descriptive timing claims need narrowing: the sources describe more frequent assessment and insight updates, not next-morning alert delivery before the change or an activity-to-alert turnaround within hours.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: risk",
+      "where": "title; front matter: products; What's changing",
       "type": "record",
-      "claim": "The planned change assesses potentially risky user activities several times within a 24-hour period instead of once every 24 hours.",
+      "claim": "Progressive alert scoring is a Microsoft Purview Insider Risk Management change.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "user activities that could potentially result in data security incidents will be assessed more frequently within a 24-hour period compared with the current practice of once every 24 hours.",
+      "quote": "Microsoft Purview compliance portal: Insider Risk Management - Progressive alert scoring",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Why it matters; rationale: impact",
+      "where": "summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "The roadmap plans alert insights updated every few hours, providing analysts with timelier alerts and evolving insights.",
+      "claim": "Microsoft plans more frequent assessment of potentially risky user activity within each 24-hour period.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "user activities that could potentially result in data security incidents will be assessed more frequently within a 24-hour period",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap describes the existing activity-assessment practice as once every 24 hours.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "compared with the current practice of once every 24 hours",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap plans alert-insight updates every few hours, providing analysts with timely alerts and evolving insights.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Alert insights will now be updated every few hours with this increased frequency, providing designated analysts with timely alerts and continuously evolving insights.",
@@ -53,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 5,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -64,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 6,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is January CY2025.",
@@ -75,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is August CY2024.",
@@ -86,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "front matter: releasePhase; Scope",
       "type": "record",
-      "claim": "The record lists General Availability and Preview release phases.",
+      "claim": "The listed release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -97,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
@@ -108,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 10,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -119,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified at 2025-04-14T16:30:01.",
+      "claim": "The roadmap record was modified on 2025-04-14T16:30:01.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2025-04-14T16:30:01\"",
@@ -130,7 +146,18 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 12,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe progressive alert scoring itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"progressive alert scoring\" Insider Risk Management enable default licensing; \"progressive\" \"scoring\" \"insider\". Opened activities, users, cases, configure, plan, settings and intelligent-detections pages; no feature-specific description found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Insider Risk Management generates a single aggregated alert per user.",
@@ -141,8 +168,8 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Why it matters",
+      "n": 14,
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "New insights for a user are added to that user's existing aggregated alert.",
       "status": "supported",
@@ -152,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "An untriaged alert's severity might increase or decrease over time.",
+      "claim": "An untriaged alert's severity can increase or decrease over time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "The severity level might increase or decrease over time if you don't triage the alert.",
@@ -163,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 16,
       "where": "What's changing; Risk assessment; Open questions",
       "type": "behaviour",
-      "claim": "Learn describes the Users dashboard's user-level score as calculated every 24 hours.",
+      "claim": "The Users dashboard documentation describes the user's calculated risk level as recalculated every 24 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-users",
       "quote": "Alert severity level: Current calculated risk level of the user. The system calculates this score every 24 hours and uses the alert risk scores from all active alerts associated with the user.",
@@ -174,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 17,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "Learn describes the user's risk score in a case as calculated every 24 hours.",
+      "claim": "The cases documentation describes the user's risk score as calculated every 24 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-cases",
       "quote": "User's risk score: The current calculated risk level of the user for the case. The system calculates this score every 24 hours and uses alert risk scores from all active alerts associated to the user.",
@@ -185,153 +212,98 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet specifically describe progressive alert scoring or resolve whether it changes the user-level score cycle.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/purview \"progressive alert scoring\"; \"Insider Risk\" \"progressive\" \"scoring\" default enable schedule. Opened activities, users, cases and intelligent detections pages; no progressive-scoring description or user-score clarification.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "Microsoft has not stated whether progressive alert scoring arrives automatically or requires enablement, so its default state is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Insider Risk\" \"progressive\" \"scoring\" default enable schedule; \"Insider Risk Management\" \"progressive\" \"automatically\". Read roadmap, activities, users and intelligent detections; none specifies this change's default or enablement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[0]; summary; Governance controls",
-      "type": "absence",
-      "claim": "No UI or API switch or assessment-schedule setting specifically for progressive alert scoring is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Insider Risk\" \"progressive\" \"scoring\" default enable schedule; site:learn.microsoft.com/powershell \"InsiderRisk\" \"scoring\". Opened intelligent detections, activities and users; results document policy scope and scoring windows, not this switch or cadence.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 18,
-      "where": "controls[1].ui; Governance guidance; rendered controls table",
-      "type": "admin-path",
-      "claim": "The alert volume control is at Microsoft Purview portal > Settings > Insider Risk Management > Insider risk settings > Intelligent detections > Alert volume.",
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not specify whether the user-level risk score described by Learn is included in the frequency change.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-intelligent-detections",
-      "quote": "Select Settings in the upper-right corner of the page, and then select Insider Risk Management to go to the Insider Risk Management settings. Under Insider risk settings, select Intelligent detections.",
+      "source": "roadmap record",
+      "quote": "user activities that could potentially result in data security incidents will be assessed more frequently within a 24-hour period",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "controls[1].api; rendered controls table",
-      "type": "absence",
-      "claim": "No automation operation for the Insider Risk Management alert volume setting is documented.",
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default state is unknown: Microsoft has not stated whether progressive alert scoring arrives automatically or requires enablement.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Insider Risk Management\" \"alert volume\" PowerShell Graph API Set; \"Security & Compliance PowerShell\" \"alert volume\". Read intelligent detections and alert-tuning pages plus Set-ProtectionAlert search excerpts; no operation sets this IRM slider.",
+      "quote": "Searched: \"progressive alert scoring\" Insider Risk Management enable default licensing; \"progressive alert scoring\" schedule settings PowerShell. Read roadmap, activities, configure and settings pages; none specifies this feature's arrival default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "controls[1].governs; Governance controls",
-      "type": "applicability",
-      "claim": "The alert volume setting applies to all Insider Risk Management policies.",
+      "where": "controls[0].ui; controls[0].api; summary; Governance controls",
+      "type": "absence",
+      "claim": "No UI or automation switch or schedule setting for progressive alert scoring is documented as of December 2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-intelligent-detections",
-      "quote": "To adjust the volume of alerts for all Insider Risk Management policies, choose one of the following settings:",
+      "source": null,
+      "quote": "Searched: \"progressive alert scoring\" schedule settings PowerShell; \"insider risk\" \"alert volume\" PowerShell Set-InsiderRiskManagement Graph API. Opened settings, intelligent-detections and activities; no feature switch or frequency control found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "controls[1].note; Governance guidance; rendered controls table",
-      "type": "behaviour",
-      "claim": "The alert volume options are Fewer alerts, Default volume and More alerts.",
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that progressive alert scoring changes alert-volume settings, policies or role assignments.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-intelligent-detections",
-      "quote": "Fewer alerts: You see all high-severity alerts, fewer medium-severity alerts, and no low-severity alerts. Default volume: You see all high-severity alerts and a balanced amount of medium-severity and low-severity alerts.",
+      "source": null,
+      "quote": "Searched: \"progressive alert scoring\" Insider Risk Management enable default licensing; \"progressive alert scoring\" schedule settings PowerShell. Read roadmap, settings, intelligent-detections and permissions; no such migration or configuration changes stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Alert volume controls the numbers and severity distribution of displayed alerts rather than the scoring schedule.",
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new signal or data source introduced by this change.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-intelligent-detections",
-      "quote": "You can increase or decrease the volume of a specific level of alerts to suit your needs.",
+      "source": "roadmap record",
+      "quote": "With this new feature, user activities that could potentially result in data security incidents will be assessed more frequently within a 24-hour period",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "controls[2].ui; rendered controls table",
-      "type": "admin-path",
-      "claim": "The membership control is at Microsoft Purview portal > Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users.",
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new automatic action introduced by this change.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Select Roles and groups, then select Roles groups in the left navigation pane. Select the Insider Risk Management role group, then select Edit. Select Choose users, then select the checkboxes for all the users you want to add to the role group.",
+      "source": "roadmap record",
+      "quote": "Alert insights will now be updated every few hours with this increased frequency, providing designated analysts with timely alerts and continuously evolving insights.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "controls[2].api; rendered controls table",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"Insider Risk Management\" -Member \"<user-UPN>\" adds a user to that role group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. The Identity parameter specifies the role group to add a member to. The Member parameter specifies who you want to add to the role group.",
-      "severity": null,
-      "fix": null
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Before progressive alert scoring, an alert used to appear the morning after an activity.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Insider risk management alert generation latency once daily few hours progressive scoring. Read roadmap and activities; daily assessment is stated, but next-morning alert delivery is not.",
+      "severity": "major",
+      "fix": "Replace 'An alert that used to appear the morning after an activity can be planned to appear within hours, and the roadmap plans updates to alert insights every few hours.' with 'The roadmap describes activity assessment changing from once every 24 hours to more frequent assessment, with alert insights updated every few hours.'"
     },
     {
       "n": 25,
-      "where": "controls[2].note; Risk assessment; Scope; Governance guidance",
-      "type": "role",
-      "claim": "The Insider Risk Management, Insider Risk Management Analysts and Insider Risk Management Investigators role groups grant access to investigate alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Actions | Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts | Insider Risk Management Investigators | Insider Risk Management Auditors | Insider Risk Management Approvers; Access & investigate alerts | Yes | No | Yes | Yes | No | No",
-      "severity": null,
-      "fix": null
+      "where": "Why it matters: first paragraph; rationale: impact",
+      "type": "behaviour",
+      "claim": "The change means an alert can be planned to arrive within hours of an activity.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Insider risk management alert generation latency once daily few hours progressive scoring. Read roadmap and activities; 'every few hours' describes insight updates, not activity-to-alert delivery latency.",
+      "severity": "major",
+      "fix": "Remove 'can be planned to appear within hours'. Replace the impact rationale with 'Medium. Insider risk analysts and investigators notice: the roadmap plans more frequent activity assessment and alert-insight updates every few hours.' Keep faster alerting qualitative rather than assigning a delivery turnaround."
     },
     {
       "n": 26,
-      "where": "controls[2].note; Governance controls; rendered controls table",
-      "type": "role",
-      "claim": "Role group permissions might take up to 30 minutes to apply.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "After configuring your role groups, it might take up to 30 minutes for the role group permissions to apply to assigned users across your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Configuring policies and settings requires membership of the Insider Risk Management or Insider Risk Management Admins role group.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Members of the following roles can assign users to Insider Risk Management role groups and have the same solution permissions included with the Insider Risk Management Admins role group:",
-      "severity": "blocker",
-      "fix": "Replace the requirement sentence with: 'The Insider Risk Management and Insider Risk Management Admins role groups can configure policies and settings; role group changes might take up to 30 minutes to apply.' The cited permissions page also grants the Admins group's solution permissions to Microsoft Entra Global Administrator and Compliance Administrator, and Microsoft Purview Organization Management and Compliance Administrator, so the two groups are not exclusive requirements."
-    },
-    {
-      "n": 28,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
       "type": "licensing",
-      "claim": "Progressive alert scoring is an option within Insider Risk Management's existing subscription entitlement, represented by licensing model included.",
+      "claim": "Microsoft offers Insider Risk Management as part of a range of Microsoft 365 licensing subscriptions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-plan",
       "quote": "Licensing: Microsoft offers Insider Risk Management as part of a wide selection of Microsoft 365 licensing subscriptions.",
@@ -339,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Cost and licensing",
+      "n": 27,
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Administrators must verify a supported subscription and assign appropriate licences to users to access and use Insider Risk Management.",
+      "claim": "Administrators must verify a supported subscription and assign appropriate licences to users before using Insider Risk Management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "To access and use Insider Risk Management, administrators need to verify their organization has a supported subscription and assign the appropriate licenses to users.",
@@ -350,10 +322,32 @@
       "fix": null
     },
     {
+      "n": 28,
+      "where": "front matter: licensing.model; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The scoring change is included under the existing Insider Risk Management entitlement rather than a separately documented feature licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "To access and use Insider Risk Management, administrators need to verify their organization has a supported subscription and assign the appropriate licenses to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a licence specific to progressive alert scoring.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"progressive alert scoring\" price meter license billing; \"progressive alert scoring\" Insider Risk Management enable default licensing. Opened plan, configure and Purview billing models; no scoring-specific licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 30,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "cost",
-      "claim": "Some Insider Risk Management indicators require pay-as-you-go billing to be enabled.",
+      "where": "front matter: licensing.notes; Cost and licensing: Meter",
+      "type": "licensing",
+      "claim": "Some Insider Risk Management indicators require pay-as-you-go billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "Some indicators included in Insider Risk Management are only available if you enable the pay-as-you-go billing model for your organization.",
@@ -362,111 +356,166 @@
     },
     {
       "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "No separate licence specific to progressive alert scoring is published.",
+      "claim": "No meter or price specific to progressive alert scoring is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Insider Risk Management\" \"progressive\" \"licensing\"; \"progressive alert scoring\" license pricing billing. Read plan, configure licensing and Purview billing models; they describe product subscriptions and PAYG indicators, not a separate scoring licence.",
+      "quote": "Searched: \"progressive alert scoring\" price meter license billing. Opened configure, plan and Purview billing models; the latter meters non-Microsoft 365 indicator processing, but states no separate progressive-scoring price or meter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No price specific to progressive alert scoring is published.",
+      "where": "Scope: Who is in scope",
+      "type": "behaviour",
+      "claim": "User activity scoring concerns users covered by Insider Risk Management policies.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"progressive alert scoring\" license pricing billing; \"Insider Risk Management\" \"progressive\" \"licensing\". Read configure, plan and Purview billing models; none publishes a progressive-scoring price.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-users",
+      "quote": "After users are added to Insider Risk Management policies, background processes automatically evaluate user activities for triggering indicators. After the process identifies triggering indicators, it assigns risk scores to user activities.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter specific to progressive alert scoring is published.",
+      "where": "controls[2].note; Scope; Risk assessment; Governance guidance",
+      "type": "role",
+      "claim": "The Insider Risk Management, Insider Risk Management Analysts and Insider Risk Management Investigators role groups can access and investigate alerts.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"progressive alert scoring\" license pricing billing. Read configure and Purview billing models; the latter meters non-Microsoft 365 indicator processing with Data Security processing units, but names no meter specific to progressive scoring.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts | Insider Risk Management Investigators | Insider Risk Management Auditors | Insider Risk Management Approvers |\n| Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap's description of this change introduces no new signal, data source or permission.",
+      "where": "Governance controls: closing paragraph",
+      "type": "role",
+      "claim": "The Insider Risk Management and Insider Risk Management Admins role groups can configure policies and settings.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "With this new feature, user activities that could potentially result in data security incidents will be assessed more frequently within a 24-hour period",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts | Insider Risk Management Investigators | Insider Risk Management Auditors | Insider Risk Management Approvers |\n| Configure policies and settings | Yes | Yes | No | No | No | No |",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Scope: Who is in scope",
-      "type": "record",
-      "claim": "The roadmap describes a scoring-frequency change within Insider Risk Management rather than a change to which users are scored.",
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Role-group permissions might take up to 30 minutes to apply.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "user activities that could potentially result in data security incidents will be assessed more frequently within a 24-hour period compared with the current practice of once every 24 hours.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "After configuring your role groups, it might take up to 30 minutes for the role group permissions to apply to assigned users across your organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap item does not describe a new automatic action associated with progressive alert scoring.",
+      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Alert volume is reached in the Microsoft Purview portal through Settings > Insider Risk Management > Insider risk settings > Intelligent detections > Alert volume.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Alert insights will now be updated every few hours with this increased frequency, providing designated analysts with timely alerts and continuously evolving insights.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-intelligent-detections",
+      "quote": "Select Settings ... then select Insider Risk Management ... Under Insider risk settings, select Intelligent detections. ... Configure alert volume levels",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Why it matters",
+      "where": "controls[1].api; Governance controls table",
       "type": "absence",
-      "claim": "No source states that progressive alert scoring changes alert volume settings, policy configuration or role assignments.",
+      "claim": "No automation operation for the Insider Risk Management alert-volume control is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Insider Risk Management progressive alert scoring frequency enable disable alert volume PowerShell licensing. Read roadmap, activities, intelligent detections, permissions and configure; no change to these settings or assignments is specified for progressive scoring.",
+      "quote": "Searched: \"insider risk\" \"alert volume\" PowerShell Set-InsiderRiskManagement Graph API; site:learn.microsoft.com/powershell/module/exchangepowershell \"insider\" \"alert\" \"volume\". Read intelligent-detections and Set-ProtectionAlert search excerpts; no matching operation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Progressive alert scoring specifically makes alert severity update every few hours and move within the same day.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"Insider Risk Management\" \"severity\" \"every few hours\"; site:learn.microsoft.com/purview \"progressive alert scoring\". Read activities and roadmap: severity can change over time, but the stated few-hour cadence is for alert insights, not explicitly severity.",
-      "severity": "major",
-      "fix": "In Why it matters, replace 'an alert already in the queue can gain insights and move severity during the same shift' with 'the roadmap plans updates to alert insights every few hours'. In Change & support, replace the first bullet with 'Alert insights are planned to update every few hours; tell analysts to expect changing insights during the day.' In Before rollout, replace 'alerts and severity are planned to update every few hours, not once a day' with 'alert insights are planned to update every few hours'. Retain the separately supported statement that an untriaged alert's severity might increase or decrease over time."
+      "where": "controls[1].governs; controls[1].scope; Governance controls",
+      "type": "applicability",
+      "claim": "Alert volume controls the severity distribution of displayed alerts across all Insider Risk Management policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-intelligent-detections",
+      "quote": "You can increase or decrease the volume of a specific level of alerts to suit your needs. To adjust the volume of alerts for all Insider Risk Management policies, choose one of the following settings:",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 39,
-      "where": "Risk assessment: Autonomy & actions",
+      "where": "controls[1].note; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The change in scoring frequency does not change what happens to the user.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"Insider Risk Management\" \"progressive\" \"automatically\"; \"Insider Risk\" \"progressive\" \"scoring\" default enable schedule. Read roadmap and activities; neither states that faster scoring leaves effects on users unchanged.",
-      "severity": "major",
-      "fix": "Remove 'Scoring changes how often alerts and severity are calculated, not what happens to the user.' Retain the narrower, supported sentence 'The roadmap item describes no new automatic action.'"
+      "claim": "The alert-volume options are Fewer alerts, Default volume and More alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-intelligent-detections",
+      "quote": "Fewer alerts: You see all high-severity alerts ... Default volume: You see all high-severity alerts ... More alerts: You see all medium-severity and high-severity alerts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Alert volume governs the alerts shown rather than the activity-assessment schedule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-intelligent-detections",
+      "quote": "By default, Insider Risk Management generates a certain number of low, medium, and high severity alerts. You can increase or decrease the volume of a specific level of alerts to suit your needs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Role-group membership is edited in the Microsoft Purview portal at Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Select Settings ... select Roles and groups, then select Roles groups ... Select the Insider Risk Management role group, then select Edit. ... Select Choose users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"Insider Risk Management\" -Member \"<user-UPN>\" adds a user to that role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... The Member parameter specifies who you want to add ... User ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Who is in scope",
+      "type": "record",
+      "claim": "The roadmap describes no change to who is scored.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "user activities that could potentially result in data security incidents will be assessed more frequently within a 24-hour period compared with the current practice of once every 24 hours",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new permission introduced by progressive alert scoring.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Built with privacy by design, users are pseudonymized by default, and role-based access controls and audit logs are in place to help ensure user-level privacy.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-01T04:02:06.578Z",
+    "at": "2026-12-01T05:53:39.241Z",
     "summary": {
       "links": 10,
-      "unreachable": 0,
+      "unreachable": 8,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 1,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -479,43 +528,43 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-users",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-cases",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-best-practices-alert-tuning",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-plan",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-settings-intelligent-detections",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
@@ -529,7 +578,7 @@
         "side": "ui",
         "governs": "How many low, medium and high severity alerts all Insider Risk Management policies show",
         "docs": "https://learn.microsoft.com/purview/insider-risk-management-settings-intelligent-detections",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Insider Risk Management",
@@ -537,14 +586,20 @@
           "Intelligent detections",
           "Alert volume"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Insider Risk Management",
+          "Insider risk settings",
+          "Intelligent detections",
+          "Alert volume"
+        ]
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Who can access and investigate Insider Risk Management alerts (Insider Risk Management role group membership)",
         "docs": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Roles and groups",
@@ -553,7 +608,14 @@
           "Edit",
           "Choose users"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Roles and groups",
+          "Roles groups",
+          "Insider Risk Management",
+          "Edit",
+          "Choose users"
+        ]
       },
       {
         "index": 2,
@@ -567,5 +629,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-01",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

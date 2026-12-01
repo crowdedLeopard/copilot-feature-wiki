@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Not yet published for this feature. The Copilot in Power Automate for desktop page requires a work or school account and names no licence; the Power Automate licensing FAQ says Windows users have usage rights for Power Automate for desktop and Power Automate Premium gives full cloud flow and RPA features."
+  model: "included"
+  notes: "Power Automate desktop-flow usage rights are published; licensing specific to AI-assisted authoring is not yet published. The Power Automate licensing FAQ says Windows users have usage rights for Power Automate for desktop and Power Automate Premium gives full cloud flow and RPA features."
 audiences: ["power-platform-admin","maker","security"]
 tags: ["power-automate","desktop-flows","copilot-in-power-automate","ai","data-residency","power-platform-admin-center"]
 sources:
@@ -105,19 +105,23 @@ changes:
     note: "New briefing: AI-assisted authoring for desktop flows, with the existing Copilot, data movement and Bing settings that govern Copilot in Power Automate today."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected what clearing Move data across regions does, set the licensing model to the published Power Automate desktop-flow usage rights, and completed the Copilot setting path in the checklist."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "37a1c45e3c8b83d7fd64b9b210104d15"
+  contradicted: 0
+  attempts: 0
+  hash: "96274b652d68f2a57b23335492325e96"
 ---
 
 ## What's changing
@@ -152,7 +156,7 @@ Microsoft has not stated what happens on arrival. No source says existing deskto
 
 ## Cost and licensing
 
-**Licence.** Not yet published for AI-assisted authoring. The [Copilot in Power Automate for desktop](https://learn.microsoft.com/power-automate/desktop-flows/copilot-in-power-automate-for-desktop) page lists region and a work or school account as prerequisites and names no licence. The [Power Automate licensing FAQ](https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs) says Windows 10 and Windows Server 2016 users "have usage rights" for Power Automate for desktop, and that Windows 11 users can try desktop flows in attended RPA in the default environment, with Power Automate Premium needed for full cloud flows and RPA features.
+**Licence.** Power Automate desktop-flow usage rights are published; licensing specific to AI-assisted authoring is not yet published. The [Copilot in Power Automate for desktop](https://learn.microsoft.com/power-automate/desktop-flows/copilot-in-power-automate-for-desktop) page lists region and a work or school account as prerequisites and names no licence. The [Power Automate licensing FAQ](https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs) says Windows 10 and Windows Server 2016 users "have usage rights" for Power Automate for desktop, and that Windows 11 users can try desktop flows in attended RPA in the default environment, with Power Automate Premium needed for full cloud flows and RPA features.
 
 **Meter.** Microsoft documents no meter or credit rate for this feature at the time of writing (December 2026).
 
@@ -170,7 +174,7 @@ Microsoft has not stated what happens on arrival. No source says existing deskto
 ## Governance guidance
 
 ### Before rollout
-- Check the **Copilot in Power Automate** setting for each environment where desktop flows are built (Power Platform admin center > Copilot > Settings).
+- Check the **Copilot in Power Automate** setting for each environment where desktop flows are built (Power Platform admin center > Copilot > Settings > Power Automate > Copilot in Power Automate > On).
 - Check whether **Move data across regions** is selected for environments outside the United States, and decide whether that matches your data residency position.
 - Decide whether the **Copilot help assistance in Power Automate via Bing** tenant setting should stay on.
 - Brief centre of excellence reviewers that desktop flows may contain AI-proposed steps that makers accepted.
@@ -200,7 +204,7 @@ Microsoft has not stated what happens on arrival. No source says existing deskto
 
 - The [AI-assisted UI automation repair](https://learn.microsoft.com/power-automate/desktop-flows/ai-assisted-ui-automation-repair) page describes **Copilot in Power Automate** as "the same Copilot prerequisite as other AI-powered capabilities in Power Automate". Microsoft has not yet documented whether AI-assisted authoring will require it.
 - Microsoft Learn says that to stop users using any Copilot capability in Power Automate for desktop, administrators contact Microsoft Customer Support. The tenant setting `powerPlatform.powerAutomate.disableCopilot` is documented as disabling cloud flows copilot, not desktop flows.
-- Clearing **Move data across regions** does not turn features off. Microsoft says it "isn't designed to turn off Copilots and generative AI features", and that data movement already done can't be reversed by clearing it.
+- Clearing **Move data across regions** might turn off some features that require data movement, but it does not turn off all Copilots and generative AI features; use feature-dedicated controls to turn off unwanted features. Microsoft says it "isn't designed to turn off Copilots and generative AI features", and that data movement already done can't be reversed by clearing it.
 - Tenant settings require the Power Platform Administrator or Dynamics 365 Administrator role; consenting to data movement requires a Power Platform administrator or Dynamics 365 administrator.
 
 ## Open questions
@@ -217,11 +221,8 @@ cost: Low. The only cost the sources show is admin and maker time; licensing for
 impact: Medium. Makers who build desktop flows in Power Automate for desktop notice it; flow users and other staff do not see the designer.
 -->
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: Clearing Move data across regions / behaviour: Clearing Move data across regions does not turn features off. | Found: When you clear the Move data across regions checkbox, it might turn off some features that require data movement. As we add new capacities to new regions, these features might work with in-region capacity. Use feature-dedicated controls to turn off unwanted features. | Fix: Replace 'Clearing Move data across regions does not turn features off.' with 'Clearing Move data across regions might turn off some features that require data movement, but it does not turn off all Copilots and generative AI features; use feature-dedicated controls to turn off unwanted features.' Retain the following explanation and irreversible-movement qualification. Source: https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot. | Source: https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: Licensing is classified as unknown because no feature-specific authoring entitlement has been published. | Found: Windows 11 users can try desktop flows in attended RPA for personal productivity in the default environment. ... To get full cloud flows and RPA features, purchase the Power Automate Premium plan. | Fix: Set licensing.model to 'included' for the published product-level entitlement, without asserting a feature-specific Premium requirement. Retain the existing Windows usage-rights and Power Automate Premium explanation, and replace the opening licensing sentence with 'Power Automate desktop-flow usage rights are published; licensing specific to AI-assisted authoring is not yet published.' The product-level source is https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs. | Source: https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Power Platform admin center > Copilot > Settings is the route given for checking Copilot in Power Automate. | Found: In Power Platform admin center, go to Copilot > Settings. Under the Power Automate section, select Copilot in Power Automate, and then enable the On check box in the displayed pane. | Fix: Complete the first Before rollout bullet's parenthetical path to 'Power Platform admin center > Copilot > Settings > Power Automate > Copilot in Power Automate > On', matching controls[0].ui and https://learn.microsoft.com/power-automate/desktop-flows/ai-assisted-ui-automation-repair#how-to-turn-on-and-use-the-feature. | Source: https://learn.microsoft.com/power-automate/desktop-flows/ai-assisted-ui-automation-repair
+- [supported, minor] controls[0].ui; Governance guidance: Before rollout; Governance controls table / admin-path: The repair prerequisite documents Power Platform admin center > Copilot > Settings > Power Automate > Copilot in Power Automate > On. | Found: In Power Platform admin center, go to Copilot > Settings. Under the Power Automate section, select Copilot in Power Automate, and then enable the On check box in the displayed pane. | Fix: The cited repair page supports the printed route, but https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings additionally describes selecting an environment or group and Edit setting. Reconcile the route in controls[0].ui, its table cell and the checklist as 'Copilot > Settings > Power Automate > Copilot in Power Automate > environment > Edit setting > On'. The Copilot hub page is already in sources. | Source: https://learn.microsoft.com/power-automate/desktop-flows/ai-assisted-ui-automation-repair#how-to-turn-on-and-use-the-feature
 -->

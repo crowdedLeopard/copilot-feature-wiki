@@ -3,7 +3,7 @@
   "roadmapId": 570440,
   "title": "Outlook on the web: inline Copilot chat for drafting emails without opening the sidebar",
   "status": "verified-with-gaps",
-  "date": "2026-11-27",
+  "date": "2026-12-01",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 67,
-    "confirmed": 67,
+    "claims": 63,
+    "confirmed": 63,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: the roadmap facts, admin paths and audit command are supported, and it distinguishes existing Copilot controls from the undocumented inline chat settings. One minor correction should flag conflicting Microsoft guidance about whether Integrated Apps blocking also affects Teams.",
+  "summary": "The roadmap facts, app-management paths and audit command are supported. The briefing correctly separates existing Copilot controls from the planned inline chat, but should flag Microsoft's conflicting guidance about whether Integrated Apps blocking affects Teams.",
   "claims": [
     {
       "n": 1,
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "title; summary; What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The planned component lets users interact with Copilot to draft a message without opening the sidebar.",
+      "claim": "The planned component replaces the need to open Copilot Chat each time users want drafting help, allowing interaction without opening the sidebar.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Instead of opening Copilot Chat every time you want to use Copilot to draft a message, this change introduces an inline chat component that streamlines the process and lets you interact with Copilot without opening the sidebar.",
@@ -48,31 +48,9 @@
     },
     {
       "n": 3,
-      "where": "front matter: platforms; title; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "Web is the only platform listed for this Outlook change; other Outlook clients are not listed.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Outlook\"], \"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only listed cloud; US Government clouds are not listed.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
-      "claim": "The item is In development.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -80,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 4,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The listed release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -91,13 +69,35 @@
       "fix": null
     },
     {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed on the roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; title; What's changing; Scope",
+      "type": "record",
+      "claim": "Web is the only platform listed on the roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 7,
       "where": "front matter: targetDate; summary; What's changing; Why it matters; Scope",
       "type": "record",
-      "claim": "December CY2026 is a roadmap target, not a shipped date.",
+      "claim": "December CY2026 is the roadmap target, not a confirmed shipped date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"targetDate\": \"December CY2026\"",
+      "quote": "\"targetDate\": \"December CY2026\", \"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
@@ -116,7 +116,7 @@
       "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-11-05T23:59:28.",
+      "claim": "The roadmap record was modified on 2026-11-05T23:59:28.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-11-05T23:59:28\"",
@@ -127,40 +127,29 @@
       "n": 10,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this specific planned inline chat feature.",
+      "claim": "No Message Center post for this item was supplied.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"570440\" \"inline\" Outlook chat drafting; \"Outlook\" \"inline chat\"; Copilot Outlook inline email drafting 570440. Read Copilot overview, admin settings, audit page and searched release notes; no feature-specific description found.",
+      "quote": "Searched: task inputs and supplied pre-check for Message Center posts; neither contains a supplied post.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
       "where": "What's changing",
-      "type": "record",
-      "claim": "The item does not specify where in the compose window the inline chat appears.",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the specific planned inline chat feature.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "this change introduces an inline chat component that streamlines the process and lets you interact with Copilot without opening the sidebar.",
+      "source": null,
+      "quote": "Searched: 'Outlook inline chat email drafting 570440 default license pricing admin disable compose' and '\"Outlook\" \"inline chat\"'; opened Copilot overview, admin settings, audit documentation and release notes; no item-specific description found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The item does not specify what Copilot can change in the draft or whether it writes into it directly.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Instead of opening Copilot Chat every time you want to use Copilot to draft a message, this change introduces an inline chat component",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
       "where": "What's changing",
       "type": "record",
-      "claim": "The item does not say whether the user approves each change.",
+      "claim": "The roadmap does not specify the chat's exact location within compose.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "this change introduces an inline chat component that streamlines the process and lets you interact with Copilot without opening the sidebar.",
@@ -168,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Open questions",
+      "n": 13,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The item does not say whether the sidebar remains available alongside the inline chat.",
+      "claim": "The roadmap does not specify what changes Copilot can make or whether it writes directly into the draft.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "lets you interact with Copilot without opening the sidebar.",
@@ -179,98 +168,43 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not specify whether users approve each draft change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Instead of opening Copilot Chat every time you want to use Copilot to draft a message, this change introduces an inline chat component",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Why it matters; Open questions",
       "type": "absence",
-      "claim": "No Message Center post for this item was supplied.",
+      "claim": "It is not stated whether the sidebar remains alongside inline chat or is removed.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: supplied roadmap record, writer output and pre-check file for Message Center evidence. No message_center_post, notice text or Message Center source was supplied.",
+      "quote": "Searched: '\"Outlook\" \"inline chat\"'; read the roadmap description and searched release notes for 570440 and inline chat. The record says without opening the sidebar, not that the sidebar is removed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "Why it matters",
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The roadmap does not specify the inline chat's data-access scope.",
+      "claim": "The roadmap describes a new entry point but does not specify data-access scope or describe new data sources.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Instead of opening Copilot Chat every time you want to use Copilot to draft a message, this change introduces an inline chat component",
+      "quote": "this change introduces an inline chat component that streamlines the process and lets you interact with Copilot without opening the sidebar.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "absence",
-      "claim": "The default state is unknown: Microsoft has not stated what happens on arrival for this change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"570440\" \"inline\" Outlook chat drafting default; Copilot Outlook inline email drafting 570440 license meter default prerequisites admin switch. Read roadmap, Copilot overview, settings and searched release notes; no feature default stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source says the sidebar is removed by this change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Outlook\" \"inline chat\"; \"Outlook\" \"inline chat\" \"data\" \"sidebar\" \"fair use\". Read roadmap and searched Copilot release notes for inline, sidebar and 570440; no sidebar removal statement for this feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "Risk assessment: Data exposure; rationale: risk",
+      "where": "Risk assessment: Security & identity; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes a new entry point rather than describing new data sources.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "this change introduces an inline chat component that streamlines the process and lets you interact with Copilot without opening the sidebar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "No new connector is described for this change.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "this change introduces an inline chat component that streamlines the process and lets you interact with Copilot without opening the sidebar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "No new agent is described for this change.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "this change introduces an inline chat component that streamlines the process and lets you interact with Copilot without opening the sidebar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "No new permission is described for this change.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "this change introduces an inline chat component that streamlines the process and lets you interact with Copilot without opening the sidebar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap does not say the inline chat can send email or describe new actions beyond drafting interaction.",
+      "claim": "The roadmap describes no new connector, agent, permission or autonomous action.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Instead of opening Copilot Chat every time you want to use Copilot to draft a message, this change introduces an inline chat component",
@@ -278,21 +212,43 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 18,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap does not state whether the inline chat can send messages.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "use Copilot to draft a message",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The planned inline chat's default state and what happens on arrival are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook inline chat email drafting 570440 default license pricing admin disable compose' and '\"Outlook\" \"inline chat\" default audit AppHost'; read roadmap, Copilot admin settings and release notes; no feature-specific default found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) can use open content in Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Yes, but you must: ... Use Copilot Chat with open content (Outlook and Teams)",
+      "quote": "You must upload the content with your prompt, work with open content (Teams and Outlook), or use a pay-as-you-go agent that has access to organizational data.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 21,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) cannot use organisational data through Microsoft Graph when interacting with Copilot Chat.",
+      "claim": "Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) cannot use organisational data through Microsoft Graph in Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) can't use organizational data via Microsoft Graph when interacting with Copilot Chat.",
@@ -300,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 22,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Premium can automatically ground responses in Microsoft Graph and Work IQ.",
+      "claim": "Premium can automatically ground responses in organisational data through Microsoft Graph and Work IQ.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Microsoft 365 Copilot (Premium) uses both web and organizational data via Microsoft Graph and Work IQ, and pulls information automatically.",
@@ -311,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 23,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "When Work IQ is off, Premium Copilot responses are not grounded in Microsoft Graph and Work IQ.",
+      "claim": "When Work IQ is off, Premium responses are not grounded in Microsoft Graph and Work IQ.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "When Work IQ is off, Copilot responses aren't grounded in Microsoft Graph and Work IQ.",
@@ -322,21 +278,21 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 24,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Which documented grounding model applies to the new inline chat is not stated.",
+      "claim": "The grounding behaviour of the specific new inline chat is not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Outlook\" \"inline chat\" \"data\" \"sidebar\" \"fair use\"; Copilot Outlook inline email drafting 570440. Read Copilot overview and privacy-and-protections search excerpt; both describe general experiences, not this new inline component.",
+      "quote": "Searched: '\"Outlook\" \"inline chat\"' and 'Outlook inline chat email drafting 570440 default license pricing admin disable compose'; opened Copilot overview and audit documentation; neither identifies this roadmap item's grounding behaviour.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 25,
       "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "The Copilot overview lists Outlook email drafting, thread summarisation and coaching among Microsoft 365 Copilot (Basic) in-app features.",
+      "claim": "The Copilot overview lists Outlook email drafting, thread summaries and coaching among Microsoft 365 Copilot (Basic) in-app features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Outlook: Draft emails, summarize threads, and use the coaching tips to improve clarity, sentiment and tone",
@@ -344,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 26,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
       "claim": "Microsoft 365 Copilot (Basic) describes users without the Copilot add-on licence who have access to Copilot capabilities inside apps.",
@@ -355,21 +311,21 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 27,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
       "claim": "Microsoft 365 Copilot (Premium) includes everything in Microsoft 365 Copilot (Basic).",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience ... which includes everything in Microsoft 365 Copilot (Basic)",
+      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience (some features are subject to fair use limits), which includes everything in Microsoft 365 Copilot (Basic)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 28,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The overview lists Copilot Chat in Outlook as an entry point for Copilot Chat (Basic).",
+      "claim": "The overview lists Copilot Chat in Outlook as a way to access Copilot Chat (Basic).",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "You can access Copilot Chat (Basic) through: ... Copilot Chat in Outlook and Teams",
@@ -377,54 +333,43 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published which of these experiences specifically covers the new inline chat.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"570440\" \"inline\" Outlook chat drafting licensing prerequisites; \"Outlook\" \"inline chat\" \"price\" \"license\" \"default\". Read overview and requirements/licence-options excerpts; no inline-chat-specific entitlement found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
+      "n": 29,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The included licensing model describes a new option within the product's documented existing Copilot entitlements, not a separately published inline-chat licence.",
+      "claim": "The licensing model is included, based on the published Basic in-app Outlook drafting entitlement rather than a separate inline-chat entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. ... In-app features you can use: ... Outlook: Draft emails",
+      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps ... Outlook: Draft emails, summarize threads, and use the coaching tips to improve clarity, sentiment and tone",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Cost and licensing: Meter; rationale: cost",
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions",
       "type": "absence",
-      "claim": "A price specific to inline chat is not yet published.",
+      "claim": "Microsoft has not published which particular Copilot entitlement covers this planned inline chat.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Outlook\" \"inline chat\" \"price\" \"license\" \"default\"; Copilot Outlook inline email drafting 570440 license meter default prerequisites admin switch. Read overview and licence-options excerpts; no specific inline chat price.",
+      "quote": "Searched: '\"Outlook\" \"inline chat\" license price meter' and 'Outlook inline chat email drafting 570440 default license pricing admin disable compose'; read Copilot overview's licence comparison and Basic/Premium sections; no inline-chat entitlement specified.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 31,
       "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "A meter specific to inline chat is not yet published.",
+      "claim": "A price or meter specific to inline chat has not been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Outlook inline email drafting 570440 license meter default prerequisites admin switch. Read overview, including usage-based billing capabilities; no meter specified for this inline drafting chat.",
+      "quote": "Searched: '\"Outlook\" \"inline chat\" license price meter'; read Copilot overview's licence and usage-based billing sections and roadmap record; no price or meter specific to inline drafting chat found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 32,
       "where": "Cost and licensing: Meter",
-      "type": "behaviour",
-      "claim": "The overview says some Copilot features are subject to fair use limits.",
+      "type": "cost",
+      "claim": "The Copilot overview says some Copilot features are subject to fair use limits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Some features are subject to fair use limits.",
@@ -432,18 +377,18 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 33,
       "where": "Cost and licensing: Meter",
       "type": "absence",
-      "claim": "The overview does not specify whether the new inline chat is subject to those limits.",
+      "claim": "The overview does not specify whether the planned inline chat is subject to those limits.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Outlook\" \"inline chat\" \"data\" \"sidebar\" \"fair use\". Read the overview's Basic, Premium and fair-use passages; no inline-chat-specific fair-use statement.",
+      "quote": "Searched: '\"Outlook\" \"inline chat\" license price meter'; read Copilot overview and searched it for inline and drafting; its fair-use statements do not identify this planned feature.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 34,
       "where": "controls[3].note; Cost and licensing: Audit; Governance controls",
       "type": "applicability",
       "claim": "Copilot activities are logged as part of Audit (Standard).",
@@ -454,21 +399,21 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 35,
       "where": "Cost and licensing: Audit",
       "type": "cost",
       "claim": "Pay-as-you-go audit billing does not apply to Microsoft applications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "Pay-as-you-go billing doesn't apply to Microsoft applications. All Microsoft applications, including Microsoft Copilots ... are included in Audit Standard.",
+      "quote": "Pay-as-you-go billing doesn't apply to Microsoft applications.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 36,
       "where": "controls[0].note; controls[1].note; Risk assessment; Scope; Governance controls",
       "type": "role",
-      "claim": "The cited Integrated Apps controls are available only to Global Administrators.",
+      "claim": "The documented Integrated Apps controls require Global Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
       "quote": "The following controls on the integrated apps portal in the Microsoft 365 Admin Center are only available to Global Admins.",
@@ -476,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 37,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "The Copilot settings page says to use an appropriate admin role, such as AI Administrator.",
+      "claim": "The Copilot settings page directs administrators to use an appropriate role, such as AI Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
       "quote": "To manage Copilot settings in the Microsoft 365 admin center, use an appropriate admin role, such as AI Administrator.",
@@ -487,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 38,
       "where": "Scope: Rollout mechanics and prerequisites",
       "type": "record",
-      "claim": "The roadmap gives no item-specific rollout window beyond its month-only target.",
+      "claim": "The roadmap provides no item-specific rollout window beyond its target month.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"December CY2026\", \"previewDate\": null",
@@ -498,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 39,
       "where": "Scope: Rollout mechanics and prerequisites",
       "type": "behaviour",
-      "claim": "Copilot release notes describe gradual deployment to a subset of users within a tenant before expansion across the organisation.",
+      "claim": "The Copilot release notes describe gradual deployment to a subset of tenant users before organisation-wide expansion.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
@@ -509,21 +454,21 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 40,
       "where": "Scope: Rollout mechanics and prerequisites",
       "type": "absence",
-      "claim": "Item-specific prerequisites for the new inline chat are not stated.",
+      "claim": "Item-specific prerequisites are not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"570440\" \"inline\" Outlook chat drafting default licensing prerequisites; Copilot Outlook inline email drafting 570440 license meter default prerequisites admin switch. Read roadmap and requirements excerpts; searched release notes; no item-specific prerequisites.",
+      "quote": "Searched: 'Outlook inline chat email drafting 570440 default license pricing admin disable compose' and '\"Outlook\" \"inline chat\"'; read roadmap, Copilot overview and release notes; no item-specific prerequisites found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[0].ui; Governance controls table",
+      "n": 41,
+      "where": "controls[0].ui; Governance controls: row 1",
       "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Block app reaches the organisation-wide app block.",
+      "claim": "The organisation-wide app block is at Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Block app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
       "quote": "Select Settings, and then select Integrated Apps. ... Select the Available Apps list. ... Select an app from the Available Apps list to open the overview pane. ... Select Block app.",
@@ -531,43 +476,21 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[0].api; Governance controls table",
+      "n": 42,
+      "where": "controls[0].api; Governance controls: row 1",
       "type": "absence",
-      "claim": "No automation operation is documented for blocking the Copilot app itself through Integrated Apps.",
+      "claim": "Automation for blocking the Copilot app itself through Integrated Apps is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Integrated Apps\" \"Copilot\" \"Graph\" \"block\" \"availability\" API; \"Integrated Apps\" \"Copilot\" \"PowerShell\" \"block\". Read Integrated Apps, Manage Copilot Chat, package block and package resource; package API does not identify the Copilot app itself.",
+      "quote": "Searched: '\"Copilot\" \"Integrated Apps\" \"API\" block' and 'Copilot app Integrated Apps block availability specific users groups Microsoft Graph API PowerShell'; opened copilotPackage: block and Manage Copilot Chat; package blocking does not identify the Copilot app.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[0].governs; Why it matters; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "The Copilot app provides Copilot Chat in Outlook, and Integrated Apps can block that app in Outlook.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-      "quote": "The Copilot app is an integrated app that provides Copilot Chat ... in Outlook (web, desktop, mobile). ... If you block the Copilot app using the Integrated app control, you block the Copilot app tenant-wide ... Outlook",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[0].scope; controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "Blocking the Copilot app is tenant-wide and includes users assigned a Microsoft 365 Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-      "quote": "If you block the Copilot app using the Integrated app control, you block the Copilot app tenant-wide across the Microsoft Copilot app, Outlook, and the web, including for users assigned a Microsoft 365 Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[1].ui; Governance controls table",
+      "n": 43,
+      "where": "controls[1].ui; Governance controls: row 2",
       "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install sets self-installation availability.",
+      "claim": "Self-installation can be scoped at Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
       "quote": "Select Settings, then select Integrated Apps. ... Select the Available Apps list. ... select the app ... select the Users tab ... Specific users/group in the organization can install",
@@ -575,76 +498,54 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[1].api; Governance controls table",
+      "n": 44,
+      "where": "controls[1].api; Governance controls: row 2",
       "type": "absence",
-      "claim": "No automation operation is documented for setting self-installation availability of the Copilot app itself.",
+      "claim": "Automation for the Copilot app's Integrated Apps self-installation availability setting is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot\" \"Integrated Apps\" \"availability\" \"API\" \"users\"; \"Integrated Apps\" \"Copilot\" \"Graph\" \"Specific users\". Read Integrated Apps and Copilot package resource; availableTo concerns packages, not an identified Copilot app control.",
+      "quote": "Searched: '\"Integrated apps\" \"availability\" \"PowerShell\" Copilot' and '\"Integrated apps\" \"Microsoft Graph\" \"availability\" Copilot app'; read Integrated Apps availability instructions and Copilot admin settings; no corresponding operation found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "Microsoft suggests assigning a group containing only licensed users to the specific-users installation option to keep the app unavailable to unlicensed users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-      "quote": "To prevent the Copilot app from being available in the App store for unlicensed users, select Specific users/group in the organization can install and assign a group that includes only licensed users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls",
-      "type": "applicability",
-      "claim": "App availability settings do not affect admin-deployed apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-      "quote": "The availability setting of an app doesn't impact any admin deployed apps. The availability setting only allows you to control which end users can install and use these apps on their own.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "Existing admin deployments remain honoured when availability settings change.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-      "quote": "Any previous admin deployments made are still be honored.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[2].ui; controls[2].api; Why it matters; Governance guidance; Governance controls table",
+      "n": 45,
+      "where": "controls[2].ui; controls[2].api; Why it matters; Governance guidance; Open questions",
       "type": "absence",
-      "claim": "A separate tenant switch for this new inline chat is not documented on either the admin UI or automation surface.",
+      "claim": "A separate switch for the planned Outlook on the web inline chat is not documented on either admin UI or automation surfaces.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Outlook\" \"inline\" \"Copilot\" \"policy\" \"disable\"; Outlook inline chat compose disable admin policy. Read Copilot admin settings and searched Set-OwaMailboxPolicy for Copilot, draft and inline; no dedicated switch found.",
+      "quote": "Searched: '\"Outlook\" \"inline\" \"Copilot\" disable policy' and '\"Outlook\" \"inline chat\" \"Set-OwaMailboxPolicy\"'; read Copilot admin settings and searched Set-OwaMailboxPolicy for Copilot, inline and draft; no separate inline-chat switch found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[2].note; Governance controls table",
+      "n": 46,
+      "where": "controls[2].note; Governance controls: row 3",
       "type": "absence",
-      "claim": "The Copilot settings page and Set-OwaMailboxPolicy reference list no Outlook Copilot drafting or inline chat setting.",
+      "claim": "The cited Copilot admin settings page lists no Outlook drafting or inline chat setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Outlook\" \"inline\" \"Copilot\" \"policy\" \"disable\". Read configure-copilot-admin-center; searched the fetched Set-OwaMailboxPolicy reference for Copilot, draft and inline. Only unrelated inline feedback survey settings matched.",
+      "quote": "Searched: '\"Outlook\" \"inline\" \"Copilot\" disable policy'; opened Configure Microsoft Copilot settings in the Microsoft 365 admin center and read its settings tables; no Outlook drafting or inline chat setting is listed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[3].ui; Governance controls table",
+      "n": 47,
+      "where": "controls[2].note; Governance controls: row 3",
+      "type": "absence",
+      "claim": "The Set-OwaMailboxPolicy reference lists no Outlook drafting or inline chat setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Outlook\" \"inline chat\" \"Set-OwaMailboxPolicy\"'; fetched Set-OwaMailboxPolicy and searched its full reference for Copilot, inline and draft. Inline matches describe feedback surveys, not Copilot drafting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[3].ui; Governance controls: row 4",
       "type": "admin-path",
-      "claim": "Microsoft Purview portal > Audit > Activities - operation names reaches the Copilot audit search filter.",
+      "claim": "Copilot audit records can be searched in the Microsoft Purview portal under Audit > Activities – operation names.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
       "quote": "Access Copilot audit logs by using the Microsoft Purview portal and selecting Audit. ... use the Activities – operation names field in the Microsoft Purview portal to filter audit logs",
@@ -652,76 +553,131 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "controls[3].api; Governance controls table",
+      "n": 49,
+      "where": "controls[3].api; Governance controls: row 4",
       "type": "command",
-      "claim": "Search-UnifiedAuditLog -StartDate <start date> -EndDate <end date> -RecordType CopilotInteraction searches Copilot interaction audit records in Exchange Online PowerShell.",
+      "claim": "Exchange PowerShell supports Search-UnifiedAuditLog -StartDate <start date> -EndDate <end date> -RecordType CopilotInteraction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
-      "quote": "Search-UnifiedAuditLog -EndDate <ExDateTime> -StartDate <ExDateTime> ... [-RecordType <AuditRecordType>]. The RecordType parameter filters the log entries by record type. For details about the available values, see AuditLogRecordType.",
+      "quote": "Search-UnifiedAuditLog -EndDate <ExDateTime> -StartDate <ExDateTime> ... [-RecordType <AuditRecordType>] ... For details about the available values, see AuditLogRecordType.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[3].note; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "AppHost Outlook identifies Copilot interactions in Outlook, including drafting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "Outlook | Copilot in Microsoft Outlook. The user in engaging Copilot while using Outlook (desktop, web, or mobile). ... For example, drafting an email reply",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[3].note; Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "AppHost OutlookOnCanvas denotes Copilot inline in Outlook compose, the on-canvas helper rather than a separate pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "OutlookOnCanvas | Copilot inline in Outlook compose. ... It's the on-canvas helper in Outlook's compose window (as opposed to using a separate Copilot pane).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls: final paragraph; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not explicitly identify whether the new roadmap chat uses AppHost OutlookOnCanvas or Outlook.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Outlook\" \"inline chat\" default audit AppHost'; opened audit-copilot and searched release notes for 570440 and inline chat. Audit documentation describes on-canvas assistance but does not identify this planned chat's mapping.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].governs; summary; Governance controls",
+      "type": "applicability",
+      "claim": "The Copilot integrated app provides Copilot Chat in Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "The Copilot app is an integrated app that provides Copilot Chat via web, in the Microsoft Copilot app (web, desktop, mobile) and in Outlook (web, desktop, mobile).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[0].note; Governance controls: first paragraph; rationale: risk",
+      "type": "applicability",
+      "claim": "Blocking the Copilot app through Integrated Apps blocks it in Outlook, including for licensed Copilot users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "If you block the Copilot app using the Integrated app control, you block the Copilot app tenant-wide across the Microsoft Copilot app, Outlook, and the web, including for users assigned a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].scope; Governance controls: first paragraph",
+      "type": "applicability",
+      "claim": "The app block applies tenant-wide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "When you choose to block an app, it is blocked for all users in your organization. Blocking an app overrides any previous admin deployment or user installation in Microsoft 365 and Outlook",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls: first paragraph",
+      "type": "applicability",
+      "claim": "Manage Copilot Chat says the Integrated Apps block affects the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.",
+      "severity": "minor",
+      "fix": "Append: 'Microsoft guidance differs on Teams: the Integrated Apps article says the app is blocked only in the Microsoft Copilot application and Outlook, while Teams continues to honor its Teams admin center settings (https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app).'"
+    },
+    {
+      "n": 57,
+      "where": "controls[1].note; Governance controls: second paragraph",
+      "type": "applicability",
+      "claim": "Microsoft suggests selecting Specific users/group in the organization can install and assigning a group of licensed users to keep the Copilot app from unlicensed users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "select Specific users/group in the organization can install and assign a group that includes only licensed users. The app is only available to licensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "App availability settings do not affect admin-deployed apps, and existing admin deployments remain honoured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The availability setting of an app doesn't impact any admin deployed apps. ... Any previous admin deployments made are still be honored.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "controls[3].api; Governance guidance: After rollout",
-      "type": "command",
-      "claim": "CopilotInteraction is a documented audit record type accepted through the command's referenced record-type schema.",
+      "where": "Why it matters; Governance guidance: At rollout; Open questions",
+      "type": "absence",
+      "claim": "It is not stated whether Copilot app access controls also remove the new inline chat component from compose.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office/office-365-management-api/office-365-management-activity-api-schema",
-      "quote": "261 | CopilotInteraction | Copilot interaction events.",
+      "source": null,
+      "quote": "Searched: '\"Outlook\" \"inline\" \"Copilot\" disable policy' and '\"Outlook\" \"inline chat\"'; read Manage Copilot Chat, Integrated Apps and Copilot admin settings; their stated reach is the app, not this new compose component.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "controls[3].note; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "AppHost Outlook identifies Copilot interactions in Outlook, including email drafting, and can be inspected in exported results.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "Outlook | Copilot in Microsoft Outlook. The user in engaging Copilot while using Outlook (desktop, web, or mobile). ... For example, drafting an email reply, summarizing a long email thread, or organizing an inbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[3].note; Governance guidance: After rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "AppHost OutlookOnCanvas describes the inline helper in the Outlook compose canvas rather than a separate Copilot pane.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "OutlookOnCanvas | Copilot inline in Outlook compose. This refers to Copilot's assistance directly in the email canvas. ... It's the on-canvas helper in Outlook's compose window (as opposed to using a separate Copilot pane).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Why it matters; Governance guidance: At rollout; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Whether Copilot app access controls remove this new inline chat from compose is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook inline chat compose disable admin policy Copilot app block; \"Outlook\" \"inline\" \"Copilot\" \"policy\" \"disable\". Read Integrated Apps and Manage Copilot Chat; searched release notes. No statement identifies the app controls' effect on this new inline component.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Governance controls: last paragraph; Open questions",
-      "type": "absence",
-      "claim": "Whether the new inline chat is recorded under AppHost OutlookOnCanvas or Outlook is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Outlook\" \"inline chat\" \"AppHost\" \"OutlookOnCanvas\"; \"Outlook\" \"inline chat\". Read audit-copilot and Copilot schema search excerpts; searched release notes. Canvas helpers are described generally, without mapping this new chat component.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Governance controls: Microsoft Graph paragraph",
+      "where": "Governance controls: third paragraph",
       "type": "command",
-      "claim": "Microsoft Graph documents a beta operation to block a Copilot package.",
+      "claim": "Microsoft Graph documents a beta operation for blocking Copilot packages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
@@ -729,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Governance controls: Microsoft Graph paragraph",
+      "n": 61,
+      "where": "Governance controls: third paragraph",
       "type": "licensing",
-      "claim": "Access to the Copilot Package Management API requires a Microsoft Agent 365 licence.",
+      "claim": "The Package Management API requires a Microsoft Agent 365 licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
@@ -740,54 +696,54 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Governance controls: Microsoft Graph paragraph",
+      "n": 62,
+      "where": "Governance controls: third paragraph",
       "type": "absence",
-      "claim": "The package block page does not say the Copilot app itself is blocked through that API.",
+      "claim": "The copilotPackage block page does not say that it blocks the Copilot app itself.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Integrated Apps\" \"Copilot\" \"Graph\" \"block\" \"availability\" API. Read copilotpackage-block and copilotPackage resource; both concern packages, without identifying the built-in Copilot app itself as the target.",
+      "quote": "Searched: '\"Copilot\" \"Integrated Apps\" \"API\" block'; opened copilotPackage: block and read its operation, permissions and examples; it documents blocking a package, with no identification of the Copilot app itself.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Governance controls: first paragraph",
-      "type": "applicability",
-      "claim": "Manage Copilot Chat says Integrated Apps blocking affects the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web.",
+      "n": 63,
+      "where": "controls[3].api; sources: Office 365 Management Activity API schema",
+      "type": "command",
+      "claim": "CopilotInteraction is a documented audit record type, as required by the printed audit-search command.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-      "quote": "This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.",
-      "severity": "minor",
-      "fix": "Append: 'Microsoft guidance differs on Teams: the Integrated Apps article says the app is blocked only in the Microsoft Copilot application and Outlook, and Teams continues to honour its Teams admin center settings (https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app).'"
+      "source": "https://learn.microsoft.com/office/office-365-management-api/office-365-management-activity-api-schema",
+      "quote": "| 261 | CopilotInteraction | Copilot interaction events. |",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-27T22:41:22.948Z",
+    "at": "2026-12-01T05:53:42.028Z",
     "summary": {
       "links": 11,
-      "unreachable": 0,
+      "unreachable": 8,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
@@ -796,18 +752,18 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-copilot",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=570440",
@@ -816,8 +772,8 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
@@ -826,8 +782,8 @@
       },
       {
         "url": "https://learn.microsoft.com/office/office-365-management-api/office-365-management-activity-api-schema",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -836,21 +792,26 @@
         "side": "ui",
         "governs": "Whether the Copilot app, which provides Copilot Chat in Outlook, is blocked for the organisation",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Integrated Apps",
           "Available Apps",
           "Block app"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Block app"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which users can self-install and use the Copilot app in Outlook",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Integrated Apps",
@@ -858,28 +819,37 @@
           "Users",
           "Specific users/group in the organization can install"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Users",
+          "Specific users/group in the organization can install"
+        ]
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Audit records of Copilot interactions in Outlook",
         "docs": "https://learn.microsoft.com/purview/audit-copilot",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Audit",
           "Activities – operation names"
         ],
-        "missing": []
+        "missing": [
+          "Audit",
+          "Activities – operation names"
+        ]
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Audit records of Copilot interactions in Outlook",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
-        "reachable": true,
+        "reachable": false,
         "token": "Search-UnifiedAuditLog",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -895,6 +865,12 @@
       "date": "2026-11-27",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-27",
+      "status": "verified-with-gaps",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

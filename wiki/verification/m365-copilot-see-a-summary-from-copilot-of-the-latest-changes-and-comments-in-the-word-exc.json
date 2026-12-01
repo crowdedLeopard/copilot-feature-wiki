@@ -1,0 +1,630 @@
+{
+  "slug": "m365-copilot-see-a-summary-from-copilot-of-the-latest-changes-and-comments-in-the-word-exc",
+  "roadmapId": 489826,
+  "title": "Word, Excel and PowerPoint: Copilot summarises recent changes and comments in the backstage view before a file is opened",
+  "status": "verified-with-gaps",
+  "date": "2026-12-01",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 46,
+    "confirmed": 46,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Pass: the roadmap facts and the documented privacy and sensitivity-label controls are supported. Searches found no published default, licence tier, meter or separate switch for this backstage summary; three background statements need source citations.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; rationale: impact",
+      "type": "record",
+      "claim": "Microsoft plans a backstage Copilot summary of the latest changes and comments before a file is opened.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Use Copilot in the backstage view, accessible from the tile tab or start menu, to see a summary of the latest changes and comments made to your Word, Excel, and PowerPoint files before opening them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: products; title; summary; Scope",
+      "type": "record",
+      "claim": "The roadmap names Word, Excel, PowerPoint and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Excel\", \"Word\", \"PowerPoint\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes the backstage view as accessible from the tile tab or start menu.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Use Copilot in the backstage view, accessible from the tile tab or start menu",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is June CY2026, which has passed as of the December 1, 2026 run.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phases are Current Channel and General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"Current Channel\", \"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The listed platforms are Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record publishes no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-04-13T23:15:13.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-13T23:15:13\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: backstage parenthesis",
+      "type": "behaviour",
+      "claim": "The backstage view is the screen opened from File.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/visualstudio/vsto/office-ui-customization?view=visualstudio#backstage-view",
+      "quote": "In Office applications, clicking the File tab opens the Backstage view.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/visualstudio/vsto/office-ui-customization?view=visualstudio#backstage-view to sources for the File-screen explanation."
+    },
+    {
+      "n": 12,
+      "where": "What's changing: backstage parenthesis",
+      "type": "behaviour",
+      "claim": "The File screen lists files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office/vba/api/word.recentfiles",
+      "quote": "The items in the RecentFiles collection are displayed at the bottom of the File menu.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/office/vba/api/word.recentfiles to sources for the statement that the File screen lists files."
+    },
+    {
+      "n": 13,
+      "where": "What's changing: related Word item",
+      "type": "record",
+      "claim": "The related Word item describes summarising recent comments and changes through the Copilot chat pane.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Item 489825: Use Copilot to see a summary of the latest comments and changes made to your Word files using the Copilot chat pane.",
+      "severity": "minor",
+      "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=489825 to sources for the factual description of the related Word item."
+    },
+    {
+      "n": 14,
+      "where": "What's changing: documentation gap",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this backstage changes-and-comments summary.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot backstage', '489826', and 'Copilot backstage summary latest changes comments Word Excel PowerPoint 489826 licensing admin settings automatic'; opened Copilot overview and Copilot release notes; searched release notes for backstage and 489826.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; What's changing; Why it matters; Risk assessment; Open questions",
+      "type": "default",
+      "claim": "The feature's arrival behaviour, including whether the summary appears automatically or on request, is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot backstage summary latest changes comments Word Excel PowerPoint 489826 licensing admin settings automatic' and 'Copilot backstage'; read the roadmap description, Copilot overview and release notes; none states this feature's default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Open questions: file storage",
+      "type": "absence",
+      "claim": "Microsoft has not stated which files or storage locations this summary covers.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Copilot backstage summary latest changes comments files OneDrive SharePoint automatically time period'; read the roadmap, Copilot overview and searched release notes; no backstage file-location requirements found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: latest",
+      "type": "absence",
+      "claim": "Microsoft has not stated the time window meant by latest for this summary.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Copilot backstage summary latest changes comments files OneDrive SharePoint automatically time period'; read the roadmap and Copilot overview and searched release notes; no look-back period for this summary found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "applicability",
+      "claim": "Copilot only surfaces organisational data the user has at least view permission to, so existing permissions remain the data boundary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "Microsoft Copilot only surfaces organizational data to which individual users have at least view permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap description names no new sign-in, connection, service account or data path.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Use Copilot in the backstage view, accessible from the tile tab or start menu, to see a summary of the latest changes and comments made to your Word, Excel, and PowerPoint files before opening them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes reading a summary, not editing or resolving comments.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "to see a summary of the latest changes and comments made to your Word, Excel, and PowerPoint files before opening them",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "No source found describes editing or resolving comments from this backstage summary.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot backstage', 'Copilot Word summary recent comments changes chat pane', and 'Copilot Word catch up document changes comments summary chat'; read roadmap and searched release notes; no backstage editing or comment-resolution capability found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Copilot summaries are generated output that needs human review rather than being a guaranteed complete record.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "The responses that generative AI produces aren't guaranteed to be 100% factual. While we continue to improve responses, users should still use their judgment when reviewing the output before sending them to others.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0]; summary; Why it matters; Governance controls; rationale: impact",
+      "type": "absence",
+      "claim": "No tenant UI setting or automation specific to disabling only this backstage summary is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot backstage admin disable policy Graph PowerShell summary' and 'Microsoft Graph Copilot backstage summary settings disable'; read Copilot overview controls, Windows privacy controls and Mac privacy preferences; no summary-specific switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].governs; summary; Scope: Prerequisite; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Turning off connected experiences that analyse content makes Copilot features unavailable in Word, Excel and PowerPoint on Windows and Mac.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps: Excel; OneNote; Outlook; PowerPoint; Word.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Group Policy Management exposes the analyse-content policy under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "If you're using the Group Policy Management tool, all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].ui; Governance guidance",
+      "type": "admin-path",
+      "claim": "The setting is named Allow the use of connected experiences in Office that analyze content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "You can use the Allow the use of connected experiences in Office that analyze content policy setting to control whether these types of connected experiences are available to your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "The per-user privacy registry key uses UserContentDisabled = 2 to disable connected experiences that analyse content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "[HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy]; Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled  2=Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "The privacy policy is configurable through Group Policy or Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "These policy settings can be implemented by using either Group Policy or Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Governance controls",
+      "type": "default",
+      "claim": "Connected experiences that analyse content are available when the privacy policies are not configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "If you don't configure these policy settings, all connected experiences are available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The analyse-content policy controls the category of connected experiences rather than this summary alone, also affecting Copilot in OneNote and Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps: Excel; OneNote; Outlook; PowerPoint; Word.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].ui; Governance controls",
+      "type": "absence",
+      "claim": "The BlockContentAnalysisServices label configuration is unavailable in the Microsoft Purview portal.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'BlockContentAnalysisServices portal'; opened Manage sensitivity labels in Office apps, Prevent connected experiences that analyze content: 'This configuration isn't available in the Microsoft Purview portal.'",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-Label -Identity <label GUID> -AdvancedSettings @{BlockContentAnalysisServices=\"True\"} configures the label restriction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "Set-Label -Identity \"8faca7b8-8d20-48a3-8ea2-0f96310a848e\" -AdvancedSettings @{BlockContentAnalysisServices=\"True\"}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].note; Governance controls",
+      "type": "command",
+      "claim": "The label configuration requires Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "You must use the PowerShell advanced setting BlockContentAnalysisServices with the Set-Label or New-Label cmdlet after you've connected to Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].governs; Risk assessment: Data exposure; Governance guidance",
+      "type": "applicability",
+      "claim": "The label setting excludes labelled content from Microsoft 365 Copilot in the named Office apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "Although content with the configured sensitivity label will be excluded from Microsoft 365 Copilot in the named Office apps, the content remains available to Microsoft 365 Copilot for other scenarios.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].note",
+      "type": "availability",
+      "claim": "Client and app support for the sensitivity-label setting varies by version.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "Support for this setting differs for clients and apps. Identify the minimum versions of Office that support this setting by using the capabilities tables",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].note; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Content carrying this label remains available to Copilot in other scenarios, including Teams and Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "the content remains available to Microsoft 365 Copilot for other scenarios. For example, in Teams, and in Microsoft 365 Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls: Mac preference",
+      "type": "command",
+      "claim": "OfficeExperiencesAnalyzingContentPreference in the com.microsoft.office domain is the Mac preference for connected experiences that analyse content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+      "quote": "Preference Domain | com.microsoft.office; Key | OfficeExperiencesAnalyzingContentPreference; Data Type | Boolean; Possible values | TRUE (enabled) FALSE (disabled)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls: Mac preference",
+      "type": "applicability",
+      "claim": "Setting the Mac preference to FALSE makes Copilot features unavailable in certain apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+      "quote": "If you set this preference to FALSE, Microsoft Copilot features won't be available to your users in certain apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls: Mac preference default",
+      "type": "default",
+      "claim": "If the Mac preference is unset, connected experiences that analyse content are available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+      "quote": "If you don't set this preference, connected experiences that analyze content are available to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Copilot Chat (Basic)",
+      "type": "licensing",
+      "claim": "Copilot Chat (Basic) users do not have access to Copilot in Word, Excel, PowerPoint and OneNote.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You don't have the Microsoft 365 Copilot add-on license and don't have access to Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing; Cost and licensing: Basic; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Basic) users have in-app Copilot capabilities without the Copilot add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing: Premium; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Premium) users hold the add-on licence and have the full in-app Copilot experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You have the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "The licence tier required for this particular backstage summary is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot backstage pricing meter Basic Premium summary' and 'Copilot changes comments summary backstage metering licensing'; read Copilot overview tier lists and License options for Microsoft Copilot; neither assigns this summary to a tier.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented for this particular backstage summary as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot backstage pricing meter Basic Premium summary' and 'Copilot changes comments summary backstage metering licensing'; read Copilot overview, including usage-based billing capabilities, and licence options; no meter for this summary found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: three tiers",
+      "type": "licensing",
+      "claim": "The overview describes Copilot Chat (Basic), Microsoft 365 Copilot (Basic) and Microsoft 365 Copilot (Premium) tiers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) license | Microsoft 365 Copilot (Basic) license | Microsoft 365 Copilot (Premium) license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Mixed describes the published product-level combination of in-app access without the add-on and the full add-on experience, with this feature's tier left open.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel). Microsoft 365 Copilot (Premium) is the full add-on licensed experience",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-01T05:53:39.804Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 4,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 2,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=489826",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+        "ok": false,
+        "status": 429
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether Copilot features, this summary included, are available in Word, Excel and PowerPoint on Windows",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "reachable": false,
+        "segments": [
+          "User Configuration",
+          "Policies",
+          "Administrative Templates",
+          "Microsoft Office 2016",
+          "Privacy",
+          "Trust Center",
+          "Allow the use of connected experiences in Office that analyze content"
+        ],
+        "missing": [
+          "User Configuration",
+          "Policies",
+          "Administrative Templates",
+          "Microsoft Office 2016",
+          "Privacy",
+          "Trust Center",
+          "Allow the use of connected experiences in Office that analyze content"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether Copilot features, this summary included, are available in Word, Excel and PowerPoint on Windows",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "reachable": false,
+        "token": "Registry: HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy",
+        "found": false
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether files with a given sensitivity label are excluded from Copilot in Word, Excel and PowerPoint",
+        "docs": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+        "reachable": false,
+        "token": "Set-Label",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

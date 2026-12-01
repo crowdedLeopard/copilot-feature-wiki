@@ -5,7 +5,7 @@ slug: "table-permissions"
 summary: "Table permissions are the Power Pages rules that grant web roles access to records in Dataverse tables. Administrators use them to decide which tables, which records and which operations a site's signed-in and anonymous visitors get."
 created: "2026-12-01"
 updated: "2026-12-01"
-version: 1
+version: 2
 tags: ["table-permissions","power-pages","dataverse","web-roles","web-api","least-privilege"]
 covers: ["web-roles"]
 sources:
@@ -69,7 +69,7 @@ controls:
       kind: "rest"
       call: "PATCH /api/data/v9.2/mspp_entitypermissions(<mspp_entitypermissionid>)"
       docs: "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_entitypermission"
-    note: "Body sets mspp_scope, mspp_read, mspp_write, mspp_create, mspp_delete, mspp_append and mspp_appendto. Enhanced data model sites; create with POST /mspp_entitypermissions."
+    note: "Body sets mspp_entitylogicalname, mspp_scope, mspp_read, mspp_write, mspp_create, mspp_delete, mspp_append and mspp_appendto. Enhanced data model sites; create with POST /mspp_entitypermissions."
   - governs: "Whether a table permission is in effect (deactivate or activate)"
     scope: "site"
     ui:
@@ -84,7 +84,7 @@ controls:
   - governs: "Which web role unauthenticated visitors receive by default"
     scope: "site"
     ui:
-      surface: "Portal Management app"
+      surface: "Portal Management (standard) / Power Pages Management (enhanced data model)"
       path: "Security > Web Roles > New > Anonymous Users Role"
       docs: "https://learn.microsoft.com/power-pages/security/create-web-roles"
     api:
@@ -95,7 +95,7 @@ controls:
   - governs: "Whether the portals Web API exposes a table, and which columns"
     scope: "site"
     ui:
-      surface: "Portal Management app"
+      surface: "Portal Management (standard) / Power Pages Management (enhanced data model)"
       path: "Website > Site settings > New"
       docs: "https://learn.microsoft.com/power-pages/configure/configure-site-settings"
     api:
@@ -106,8 +106,8 @@ controls:
   - governs: "Whether Dataverse, rather than Power Pages, evaluates a site's permissions (enhanced authorization)"
     scope: "site"
     ui:
-      surface: "Power Pages (site Admin center)"
-      path: "site > ... > Admin center > Edit > Enable Enhanced Authorization"
+      surface: "Power Pages"
+      path: "environment > site > ... > Admin center > Edit > Enable Enhanced Authorization"
       docs: "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse"
     api: null
     note: "Preview. Needs Power Pages Core 1.1.2605.258 or later and Dataverse Base Portal 9.3.2605.265 or later."
@@ -118,18 +118,22 @@ changes:
     note: "New concept page explaining Power Pages table permissions and web roles, their access types, enforcement models, licensing and controls."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 89 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-01"
+    note: "Corrected: under enhanced authorization plug-ins run as the calling user unless configured otherwise, and Dataverse column security profiles replace Web API column permissions; app names by data model; checklist limited to controls in the table."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 95 statements contradicted, 1 unconfirmed; taken offline until corrected"
 verification:
   status: "held"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 86
-  unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "a7aa0202915a3b918494beb560d50588"
+  claims: 95
+  confirmed: 94
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 2
+  hash: "596ef02174339887e0799aa27b1826c2"
 ---
 
 ## What it is
@@ -176,7 +180,7 @@ Enhanced authorization creates a Dataverse system user for each contact. Microso
 - **Anonymous Users role on a permission.** Microsoft states that when the Anonymous users web role is granted access to a table, any user who visits the site can access the data in the table.
 - **Client-side filtering is not security.** Users can bypass or modify JavaScript filters; only server-side controls such as table permissions keep records from being returned.
 - **Column permissions do not cover every path.** Web API column permissions do not protect data exposed through search, Liquid, FetchXML, forms or lists.
-- **Enhanced authorization changes column security.** With it enabled, column permissions configured in Power Pages for the Web API are bypassed and Dataverse column security profiles apply instead, and plug-ins run as the calling user. A site switched over without profiles loses its Web API column restrictions.
+- **Enhanced authorization changes column security.** With it enabled, column permissions configured in Power Pages for the Web API are bypassed and Dataverse column security profiles apply instead, and plug-ins run as the calling user unless explicitly configured otherwise. A site switched over without profiles loses its Web API column restrictions.
 - **Parent and child permissions.** A deactivated parent makes its active children ineffective, and deleting a parent deletes all its child permissions. Polymorphic lookups are not supported in parent-child permissions.
 - **Custom access type.** It is in preview, available only on sites enabled for enhanced authorization, and evaluates only the filter element of the FetchXML.
 
@@ -187,11 +191,11 @@ Enhanced authorization creates a Dataverse system user for each contact. Microso
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which table, access type, privileges and web roles a table permission grants</strong><br><small>Site</small><br><small class="controls__note">Body sets mspp_scope, mspp_read, mspp_write, mspp_create, mspp_delete, mspp_append and mspp_appendto. Enhanced data model sites; create with POST /mspp_entitypermissions.</small></td><td data-label="Admin UI"><strong>Power Pages design studio</strong><br>Security › Protect › Table permissions › table permission <a href="https://learn.microsoft.com/power-pages/security/table-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH /api/data/v9.2/mspp_entitypermissions(&lt;mspp_entitypermissionid&gt;)</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_entitypermission" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which table, access type, privileges and web roles a table permission grants</strong><br><small>Site</small><br><small class="controls__note">Body sets mspp_entitylogicalname, mspp_scope, mspp_read, mspp_write, mspp_create, mspp_delete, mspp_append and mspp_appendto. Enhanced data model sites; create with POST /mspp_entitypermissions.</small></td><td data-label="Admin UI"><strong>Power Pages design studio</strong><br>Security › Protect › Table permissions › table permission <a href="https://learn.microsoft.com/power-pages/security/table-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH /api/data/v9.2/mspp_entitypermissions(&lt;mspp_entitypermissionid&gt;)</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_entitypermission" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a table permission is in effect (deactivate or activate)</strong><br><small>Site</small><br><small class="controls__note">Body sets statecode (0 Active, 1 Inactive) with statuscode. Deactivating a parent makes its child permissions ineffective.</small></td><td data-label="Admin UI"><strong>Power Pages design studio</strong><br>Security › Protect › Table permissions › table permission › More commands › Deactivate <a href="https://learn.microsoft.com/power-pages/security/table-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH /api/data/v9.2/mspp_entitypermissions(&lt;mspp_entitypermissionid&gt;)</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_entitypermission" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which web role unauthenticated visitors receive by default</strong><br><small>Site</small><br><small class="controls__note">Body sets mspp_anonymoususersrole; mspp_authenticatedusersrole sets the signed-in default. Open the app from design studio: More items (…) &gt; Portal Management.</small></td><td data-label="Admin UI"><strong>Portal Management app</strong><br>Security › Web Roles › New › Anonymous Users Role <a href="https://learn.microsoft.com/power-pages/security/create-web-roles" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH /api/data/v9.2/mspp_webroles(&lt;mspp_webroleid&gt;)</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_webrole" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether the portals Web API exposes a table, and which columns</strong><br><small>Site</small><br><small class="controls__note">Name Webapi/&lt;table-name&gt;/enabled and Webapi/&lt;table-name&gt;/fields; body sets mspp_name and mspp_value. Table permissions still apply to every request.</small></td><td data-label="Admin UI"><strong>Portal Management app</strong><br>Website › Site settings › New <a href="https://learn.microsoft.com/power-pages/configure/configure-site-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST /api/data/v9.2/mspp_sitesettings</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_sitesetting" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Dataverse, rather than Power Pages, evaluates a site's permissions (enhanced authorization)</strong><br><small>Site</small><br><small class="controls__note">Preview. Needs Power Pages Core 1.1.2605.258 or later and Dataverse Base Portal 9.3.2605.265 or later.</small></td><td data-label="Admin UI"><strong>Power Pages (site Admin center)</strong><br>site › ... › Admin center › Edit › Enable Enhanced Authorization <a href="https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which web role unauthenticated visitors receive by default</strong><br><small>Site</small><br><small class="controls__note">Body sets mspp_anonymoususersrole; mspp_authenticatedusersrole sets the signed-in default. Open the app from design studio: More items (…) &gt; Portal Management.</small></td><td data-label="Admin UI"><strong>Portal Management (standard) / Power Pages Management (enhanced data model)</strong><br>Security › Web Roles › New › Anonymous Users Role <a href="https://learn.microsoft.com/power-pages/security/create-web-roles" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH /api/data/v9.2/mspp_webroles(&lt;mspp_webroleid&gt;)</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_webrole" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the portals Web API exposes a table, and which columns</strong><br><small>Site</small><br><small class="controls__note">Name Webapi/&lt;table-name&gt;/enabled and Webapi/&lt;table-name&gt;/fields; body sets mspp_name and mspp_value. Table permissions still apply to every request.</small></td><td data-label="Admin UI"><strong>Portal Management (standard) / Power Pages Management (enhanced data model)</strong><br>Website › Site settings › New <a href="https://learn.microsoft.com/power-pages/configure/configure-site-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST /api/data/v9.2/mspp_sitesettings</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_sitesetting" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Dataverse, rather than Power Pages, evaluates a site's permissions (enhanced authorization)</strong><br><small>Site</small><br><small class="controls__note">Preview. Needs Power Pages Core 1.1.2605.258 or later and Dataverse Base Portal 9.3.2605.265 or later.</small></td><td data-label="Admin UI"><strong>Power Pages</strong><br>environment › site › ... › Admin center › Edit › Enable Enhanced Authorization <a href="https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -199,18 +203,15 @@ Enhanced authorization creates a Dataverse system user for each contact. Microso
 
 **Which tables the calls write to.** The calls above use the mspp_ virtual tables of the enhanced data model. Standard data model sites store configuration in adx_ tables. A site's **Data Model** field is shown under Power Platform admin center > Resources > Power Pages sites > site > Manage.
 
-**Web API exposure is a second gate.** A table reaches the Web API only when its Webapi/<table-name>/enabled site setting is on; the Web API still applies table permissions and column permissions to every request.
+**Web API exposure is a second gate.** A table reaches the Web API only when its Webapi/<table-name>/enabled site setting is on; the Web API still applies table permissions; with enhanced authorization, Dataverse column security profiles replace Power Pages Web API column permissions.
 
-**Watching it.** In the standard model Microsoft states customers do not have native visibility or auditability into requests executed on behalf of end users. With enhanced authorization, when auditing is enabled on a Dataverse table, operations from the site are tracked under the site user. Portals Web API request headers carry a contact ID for auditing.
+**Watching it.** In the standard model Microsoft states customers do not have native visibility or auditability into requests executed on behalf of end users. With enhanced authorization, when auditing is enabled on a Dataverse table, operations from the site are tracked under the site user. Portals Web API request headers carry a contact ID for auditing. For an anonymous user, the value is null.
 
 ## What to check
 
 - List each site's table permissions grouped by table and find every Global permission on a table that holds personal or business data.
 - Open the web role marked **Anonymous Users Role** and review every table permission it holds.
 - Review the Webapi/<table-name>/enabled and Webapi/<table-name>/fields site settings and confirm each exposed table lists explicit columns.
-- Confirm which data model each site uses before scripting changes against mspp_ tables.
-- Review who holds System Administrator or System Customizer in environments that host Power Pages sites.
-- Before enabling enhanced authorization, recreate Web API column restrictions as Dataverse column security profiles.
 
 ## Open questions
 
@@ -222,14 +223,5 @@ Enhanced authorization creates a Dataverse system user for each contact. Microso
 <!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risks and limits > Enhanced authorization / behaviour: With enhanced authorization enabled, plug-ins run as the calling user. | Found: If any plugin is registered, it runs as the calling user unless explicitly configured otherwise. | Fix: Replace 'plug-ins run as the calling user' with 'plug-ins run as the calling user unless explicitly configured otherwise'. | Source: https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse
-- [contradicted, blocker] Governance controls > Web API exposure is a second gate / consistency: The Web API applies Power Pages column permissions to every request, including sites using enhanced authorization. | Found: Column level permissions that you configure in the Power Pages for Web API are bypassed, and Dataverse column security profiles are used instead. | Fix: Replace 'the Web API still applies table permissions and column permissions to every request' with 'the Web API still applies table permissions; with enhanced authorization, Dataverse column security profiles replace Power Pages Web API column permissions'. This also resolves the conflict with Risks and limits. | Source: https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api / command: PATCH /api/data/v9.2/mspp_entitypermissions(<mspp_entitypermissionid>) updates table-permission configuration using the named privilege and scope properties. | Found: PATCH /mspp_entitypermissions(mspp_entitypermissionid) | Fix: Add mspp_entitylogicalname to the body-property list in controls[0].note: the reference identifies it as Table Name. The existing PATCH method, entity set, identifier and other named properties are documented. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_entitypermission
-- [supported, minor] controls[2].ui / admin-path: Portal Management app > Security > Web Roles > New > Anonymous Users Role configures the anonymous default role. | Found: If unauthenticated users should have this role by default, select Yes for Anonymous Users Role. | Fix: Qualify the UI surface and opening-app note: 'For standard data model sites, use Portal Management; for enhanced data model sites, use Power Pages Management. In the matching app, go to Security > Web Roles > New > Anonymous Users Role.' The cited create-web-roles page uses Portal Management generically, but https://learn.microsoft.com/troubleshoot/power-platform/power-pages/troubleshoot-portal-management-app explicitly distinguishes the two apps. | Source: https://learn.microsoft.com/power-pages/security/create-web-roles
-- [supported, minor] controls[3].ui / admin-path: Portal Management app > Website > Site settings > New creates a site setting. | Found: Using the Portal Management app, select Site settings under the Website section. 2. To create a new setting, select New. | Fix: Qualify the surface as 'Portal Management (standard data model) / Power Pages Management (enhanced data model)' while retaining Website > Site settings > New. The cited page uses Portal Management generically; https://learn.microsoft.com/troubleshoot/power-platform/power-pages/troubleshoot-portal-management-app says enhanced sites must use Power Pages Management. | Source: https://learn.microsoft.com/power-pages/configure/configure-site-settings
-- [supported, minor] controls[4].ui / admin-path: In Power Pages, site > ... > Admin center > Edit > Enable Enhanced Authorization reaches the enhanced authorization switch. | Found: Select Edit next to the site details. 4. Select the Enable Enhanced Authorization check box and save. | Fix: Include the initial environment selection: surface 'Power Pages', path 'environment > site > ... > Admin center > Edit > Enable Enhanced Authorization'. The existing path reaches the correct control but omits the environment selection documented before choosing the site. | Source: https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse
-- [supported, minor] Why it matters / applicability: The Power Pages client API works with site data within server-enforced table permissions. | Found: Power Pages applies form metadata and table permissions on the server, and the client API can't override those settings. | Fix: Add these Microsoft pages to sources: https://learn.microsoft.com/power-pages/configure/client-api/examples and https://learn.microsoft.com/power-pages/configure/mcp-overview. They support the client API and MCP examples but are absent from the page's source list. | Source: https://learn.microsoft.com/power-pages/configure/client-api/examples
-- [supported, minor] Governance controls > Watching it / behaviour: Portals Web API request headers carry a contact ID for auditing. | Found: All request headers use a contact ID for auditing purposes. For an anonymous user, the value is null. | Fix: Append 'For an anonymous user, the value is null.' to the contact-ID auditing sentence. | Source: https://learn.microsoft.com/power-pages/configure/web-api-overview
-- [contradicted, minor] What to check / consistency: Every control the checklist tells the reader to review has a corresponding controls-table row. | Found: Confirm which data model each site uses before scripting changes against mspp_ tables. Review who holds System Administrator or System Customizer in environments that host Power Pages sites. | Fix: The data-model and administrator-role review bullets have no corresponding control rows; neither does the instruction to recreate restrictions as Dataverse column security profiles. Remove those three checklist bullets; retain the existing explanatory prose. Do not add rows as part of this correction.
+- [unsupported, blocker] controls[0].api / command: PATCH /api/data/v9.2/mspp_entitypermissions(<mspp_entitypermissionid>) with the listed body attributes configures the row's table, access type, privileges and web-role assignments. | Found: Searched: mspp_entitypermission_webrole PATCH; Dataverse PATCH collection-valued navigation property @odata.bind update. Read the table reference and Associate and disassociate table rows: PATCH and listed attributes exist, but role links are many-to-many associations documented with POST to $ref. | Fix: Narrow controls[0].governs, in front matter and the rendered table, to 'Which table, access type and privileges a table permission grants'. Retain the existing PATCH call and note: the reference supports those attributes, but web roles are a separate mspp_entitypermission_webrole association, not one of that note's writable attributes. Keep the existing prose about Add roles and the relationship unchanged.
 -->

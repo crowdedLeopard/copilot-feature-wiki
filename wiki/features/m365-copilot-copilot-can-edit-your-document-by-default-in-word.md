@@ -88,15 +88,17 @@ changes:
     note: "Action raised to act-now: the release notes already describe the Web default as available and the roadmap record now lists the item as Launched; removed the In development caveats and kept the Desktop and Mac caveat."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -190,8 +192,8 @@ cost: Low. The cost known is admin and communication time plus the Copilot licen
 impact: High. It changes the default chat behaviour in Word for the people who use Copilot there, so users notice on first use without an admin acting.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope / record: Microsoft publishes a separate roadmap item for Edit with Copilot in Word in GCC. | Found: "id": 570277, "title": "Word: Copilot edit mode is available to users in Office 365 GCC" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=570277 to sources for the sentence about the separate GCC item.
+- [supported, minor] Scope / record: Microsoft publishes a separate roadmap item for Copilot edit mode in Word in Office 365 GCC. | Found: "id": 570277, "title": "Word: Copilot edit mode is available to users in Office 365 GCC" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=570277 to sources for the sentence about the separate GCC item.
 -->

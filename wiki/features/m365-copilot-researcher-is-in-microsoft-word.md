@@ -118,15 +118,17 @@ changes:
     note: "Corrected: default state now Not stated (action review); removed unsupported data, powers and identity claims; added the Graph beta TCM applyOnce call for the web search policy; completed the Cloud Policy path."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -223,8 +225,8 @@ cost: Low. Microsoft describes Researcher as part of the default experience for 
 impact: Medium. Users who already have Researcher and write in Word desktop will notice the new starting points; staff without the Copilot licence are not the target.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].api; Governance controls table and prose / command: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply a web search baseline in applyOnce mode. | Found: applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Append to controls[2].note: 'The baseline resource sets properties.value as a string: "0" enables web search in both experiences, "1" disables it in both, and "2" disables Work mode only.' See https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[2].api; Governance controls table and prose / command: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply the web-search baseline in applyOnce mode. | Found: applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Append to controls[2].note and its rendered counterpart: 'The baseline resource sets properties.value as a string: "0" enables web search in both experiences, "1" disables it in both, and "2" disables Work mode only.' The schema and values are at https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

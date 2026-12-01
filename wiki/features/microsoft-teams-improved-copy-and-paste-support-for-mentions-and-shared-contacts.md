@@ -51,15 +51,17 @@ changes:
     note: "New briefing: Teams keeps @mentions and shared contacts on copy and paste; launched, with no admin setting documented."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 37 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 36 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-01"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 34
+  claims: 36
+  confirmed: 33
   unconfirmed: 2
   contradicted: 1
   attempts: 0
@@ -147,12 +149,12 @@ cost: Low. The feature is part of Teams chat, which the Teams service descriptio
 impact: Low. Users notice it when they copy and paste messages containing @mentions or shared contacts, and what changes is how the pasted content appears.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; Risk assessment: Change & support; Governance guidance: After rollout / behaviour: Preserved shared contacts can appear as contact cards in pasted messages. | Found: Searched: 'Teams pasted shared contact chat channel members see contact card @mention notification copying pasting'. Read roadmap and excerpts; contact-card results describe Business Central, not preservation of Teams shared contacts. | Fix: Replace 'a live @mention or a contact card' with 'an @mention or a shared contact' in Why it matters. Replace 'contact cards' with 'shared contacts' in Risk assessment: Change & support and Governance guidance: After rollout.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Pasting a shared contact into another chat or channel shows that contact to the members of that conversation. | Found: Searched: 'Teams pasted shared contact chat channel members see contact card @mention notification copying pasting'. Read roadmap and search excerpts; no passage establishes recipient visibility for pasted Teams shared contacts, and the roadmap makes rendering destination-dependent. | Fix: Replace the first sentence with 'Test what members of the destination conversation can see after a shared contact is pasted and sent.'
+- [unsupported, major] Why it matters; Risk assessment: Change & support; Governance guidance: After rollout / behaviour: Preserved shared contacts can appear as contact cards in pasted messages. | Found: Searched: Teams pasted shared contact chat channel members see contact card @mention notification copying pasting. Read roadmap and search excerpts; card passages concern Business Central or Dynamics links, not preservation of Teams shared contacts. | Fix: In Why it matters replace 'a live @mention or a contact card' with 'an @mention or a shared contact'. Replace 'contact cards' with 'shared contacts' in Risk assessment: Change & support and Governance guidance: After rollout.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: Pasting a shared contact into another chat or channel shows that contact to the members of that conversation. | Found: Searched: Teams pasted shared contact chat channel members see contact card @mention notification copying pasting. Read roadmap and excerpts; recipient visibility is stated for Business Central cards, not this feature, whose rendering is destination-dependent. | Fix: Replace the first sentence with 'Test what members of the destination conversation can see after a shared contact is pasted and sent.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Open questions: notifications / behaviour: Ordinary typed @mentions can generate recipient notifications. | Found: Just type @ before their name and then select them from the menu that appears. When an @mention recipient receives a notification, selecting it takes them directly to the point in the conversation where they were mentioned. | Fix: Add 'Use @mentions to get someone's attention in Microsoft Teams' to sources at https://support.microsoft.com/en-us/office/use-mentions-to-get-someone-s-attention-in-microsoft-teams-eb4f059d-320e-454e-b111-03361d4d6855. | Source: https://support.microsoft.com/en-us/office/use-mentions-to-get-someone-s-attention-in-microsoft-teams-eb4f059d-320e-454e-b111-03361d4d6855
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: The low impact rating fits a change to a common copy-and-paste task across the listed Teams clients. | Found: impact: "low" This is a convenience change to a common task: quoting or moving a message by copy and paste. Standard: low means 'admins only, or a small opt-in group'; high means 'most users, or a change to default behaviour'. | Fix: Set impact to 'high' and replace its rationale with 'High. The roadmap describes a change to ordinary chat and channel copy and paste on Desktop, Mac and Web, rather than an admin-only capability or a small opt-in pilot.'
+- [supported, minor] Open questions: notifications / behaviour: Ordinary @mentions can generate recipient notifications. | Found: When a user is "at-mentioned" (@ mentioned) in a deleted message, the notification in the feed will navigate to the channel but not to a specific message. | Fix: Remove ', as a typed @mention does' from the first Open questions bullet; the comparison relies on an uncited source and is unnecessary to the question. | Source: https://learn.microsoft.com/troubleshoot/microsoftteams/teams-im-presence/deleted-messages-send-notifications-with-link
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: The low impact rating fits a change to ordinary copy and paste across the listed Teams clients. | Found: impact: "low"; 'This is a convenience change to a common task'. Standard: low means 'admins only, or a small opt-in group'; high means 'most users, or a change to default behaviour'. | Fix: Set impact to 'high' and replace its rationale with 'High. The roadmap describes a change to ordinary chat and channel copy and paste on Desktop, Mac and Web, rather than an admin-only capability or a small opt-in pilot.'
 -->

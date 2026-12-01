@@ -57,15 +57,17 @@ changes:
     note: "New briefing: centralised channel notification settings rolling out on by default, with the MC1466307 timeline and no documented admin control."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 51 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-01"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 48
+  claims: 53
+  confirmed: 50
   unconfirmed: 1
   contradicted: 2
   attempts: 0
@@ -163,10 +165,10 @@ cost: Low. The feature comes with Teams, which each user needs a licence for; th
 impact: Medium. Microsoft says all Teams users are affected and the feature is on by default, but people notice it only when they open Settings, and their current channel settings carry over.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: People notice the feature only when they open Settings. | Found: Searched: '"centralized" "channel" "notification" Teams settings'; read search results and MC1466307. The notice documents access through Settings but does not state that this is the only place users can notice the change. | Fix: Remove 'but people notice it only when they open Settings, and' from the impact rationale. The documented facts are that all Teams users are affected, it is enabled by default and existing settings are preserved.
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits a feature described as affecting all Teams users and enabled by default. | Found: Page: 'impact: "medium"' and 'Microsoft says all Teams users are affected and the feature is on by default'. Standard: 'medium: specific roles such as makers, analysts or one business unit'; 'high: most users, or a change to default behaviour'. | Fix: Set impact to 'high' and replace the impact rationale with 'High. Microsoft says all Teams users are affected and the feature is enabled by default; existing channel notification settings are preserved.'
-- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The helpdesk checklist's instruction to check a user's notification setting has a corresponding control row. | Found: Checklist: 'a complaint about missed posts is a user setting to check, not a fault'. The sole controls row is 'Tenant-wide setting to enable, disable or preset users' centralised channel notification settings', with both sides null. | Fix: The At rollout helpdesk step names a user setting to check without a user-setting row. Narrow that bullet to 'Brief the helpdesk that existing channel settings carry over.' Do not add a control row as part of this correction.
+- [unsupported, minor] rationale: impact / behaviour: People notice the feature only when they open Settings. | Found: Searched: '"centralized notification settings"' and '"Manage channel notifications"'; read MC1466307 and roadmap 557970. Neither states that Settings is the only place users can notice the feature. | Fix: Remove 'but people notice it only when they open Settings, and' from the impact rationale. The supported facts are that all Teams users are affected, the feature is enabled by default and existing channel settings are preserved.
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits a feature affecting all Teams users and enabled by default. | Found: Page: 'impact: "medium"'; 'Microsoft says all Teams users are affected and the feature is on by default'. Standard: 'medium: specific roles such as makers, analysts or one business unit'; 'high: most users, or a change to default behaviour'. | Fix: Set impact to 'high'. Replace the impact rationale with 'High. Microsoft says all Teams users are affected and the feature is enabled by default; existing channel notification settings are preserved.'
+- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The user notification setting the helpdesk checklist tells readers to check has a corresponding controls-table row. | Found: Checklist: 'a complaint about missed posts is a user setting to check, not a fault'. The table's sole control is 'Tenant-wide setting to enable, disable or preset users' centralised channel notification settings', with both surfaces undocumented. | Fix: Replace the At rollout helpdesk bullet with 'Brief the helpdesk that existing channel settings carry over.' This removes the instruction to check a user setting that has no controls-table row.
 -->

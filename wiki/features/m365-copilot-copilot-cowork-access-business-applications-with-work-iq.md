@@ -186,15 +186,17 @@ changes:
     note: "Correction: the plugin install row now gives the beta Graph package update call (deployedTo, acquireUsersAndGroups; Agent 365 licence) in place of 'not yet documented', and Why it matters names Copilot Cowork without claiming how many users have it."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-01"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 103
-  confirmed: 103
+  claims: 95
+  confirmed: 95
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -300,8 +302,8 @@ cost: Variable. Learn says Work IQ consumption that supports a Cowork task is at
 impact: Medium. Users who already hold access to model-driven apps or Dataverse tables, and the makers who write business skills, notice it; ordinary Cowork users see nothing until the plugin is installed for them.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: Security > Identity & access > App Access Control > environment > Enable reaches App Access Control in the Power Platform admin center. | Found: Select Enable, and then select Save. ... Return to the environment and select the applications you want to block from accessing the environment. | Fix: Keep the cited route and append to controls[3].note: 'After enabling and saving, return to the environment and select the applications to block.' The cited feature page gives this remaining step. The general control-app-access-environment page instead documents Set up app access control > Access control > Enabled, then application > Block; acknowledge that alternate documented UI. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: Power Platform admin center > Security > Identity & access > App Access Control > environment > Enable reaches the App Access configuration for controlling Cowork access. | Found: Select Enable, and then select Save. ... Return to the environment and select the applications you want to block from accessing the environment. | Fix: Keep the cited route and append to controls[3].note: 'After enabling and saving, return to the environment and select the applications to block.' Also acknowledge the alternate route in the cited general App Access documentation: 'Security > Identity and access > App access control > environment > Set up app access control > Access control > Enabled > application > Block' at https://learn.microsoft.com/power-platform/admin/control-app-access-environment. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access
 -->

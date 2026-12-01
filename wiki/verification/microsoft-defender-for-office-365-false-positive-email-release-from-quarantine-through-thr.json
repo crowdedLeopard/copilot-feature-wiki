@@ -1,0 +1,738 @@
+{
+  "slug": "microsoft-defender-for-office-365-false-positive-email-release-from-quarantine-through-thr",
+  "roadmapId": 184915,
+  "title": "Microsoft Defender for Office 365: release quarantined email from Threat Explorer, advanced hunting and the Email entity page",
+  "status": "held",
+  "date": "2026-12-01",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-01",
+    "reasons": [
+      "3 blocking findings (claims 27, 32, 38)"
+    ]
+  },
+  "counts": {
+    "claims": 52,
+    "confirmed": 48,
+    "unconfirmed": 1,
+    "contradicted": 3,
+    "blocker": 3,
+    "major": 0,
+    "minor": 4
+  },
+  "summary": "Hold: the permissions guidance omits the additional Response permission documented for advanced hunting, and the legacy membership route needs a different step for empty role groups. The claimed way to undo a mistaken release is also not established by the cited documentation.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Scope: Surfaces",
+      "type": "record",
+      "claim": "SecOps can release quarantined messages from Threat Explorer, advanced hunting, custom detections and the Email entity experience without switching to the Quarantine portal.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "SecOps can now mange False positives and take move to inbox (i.e. release) quarantined messages from Threat explorer, advanced hunting, custom detection and Email entity page without the need to tab out to the Quarantine portal to take the action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is July CY2024.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2024\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is November CY2023.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2023\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope: Platform",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-11-19T01:58:21.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-19T01:58:21\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Take action wizard includes quarantine release in Defender for Office 365 Plan 2, not Plan 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/threat-explorer-threat-hunting",
+      "quote": "| Action | Defender forOffice 365 Plan 2 | Defender forOffice 365 Plan 1 |\n| **Move or delete** | ✔¹ |  |\n| Release quarantined messages to some or all original recipients² | ✔ |  |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Threat Explorer is included in Defender for Office 365 Plan 2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/threat-explorer-threat-hunting",
+      "quote": "Threat Explorer is included in Defender for Office 365 Plan 2.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Real-time detections is included in Defender for Office 365 Plan 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/threat-explorer-threat-hunting",
+      "quote": "Real-time detections is included in Defender for Office Plan 1",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price for this release capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Defender Office 365 quarantine release hunting price meter per action charge'; 'Microsoft Defender Office 365 Plan 2 pricing quarantine release remediation license meter'. Read Threat hunting, service-description search excerpts, and the Microsoft Defender for Office 365 plans/pricing page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft documents no meter or per-action charge for quarantine release.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Defender Office 365 quarantine release hunting price meter per action charge'; 'Microsoft Defender Office 365 Plan 2 pricing quarantine release remediation license meter'. Read Threat hunting, remediation, service-description excerpts and the product plans/pricing page; no release meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The capability is on for entitled users with the required permissions, without a separate administrator enablement step.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-defender-service-description#microsoft-defender-for-office-365",
+      "quote": "By default, Microsoft Defender for Office 365 features are enabled at the tenant level for all users within the tenant.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-defender-service-description#microsoft-defender-for-office-365 to sources for the product-level default; retain the licensing and permission qualifications."
+    },
+    {
+      "n": 15,
+      "where": "What's changing: Take action wizard",
+      "type": "behaviour",
+      "claim": "Selecting Move or delete > Inbox in Take action releases messages whose Latest delivery location is Quarantine, including from Threat Explorer or the Email entity page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/quarantine-admin-manage-messages-files",
+      "quote": "Selecting **Move or delete** > **Inbox** on quarantined messages in ... **Take action** from other Defender for Office 365 features (for example, Explorer (Threat Explorer) or the Email entity page) also allows you to release messages from quarantine.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Threat Explorer quarantine release can target selected original recipients or all recipients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/threat-explorer-threat-hunting",
+      "quote": "**Release to one or more of the original recipients of the e-mail**: If you select this value, a box appears where you can select or deselect the original recipients of the quarantined message.\n- **Release to all recipients**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: advanced hunting",
+      "type": "behaviour",
+      "claim": "Advanced hunting's Move to mailbox folder action offers Inbox to release quarantined email results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
+      "quote": "**Move to mailbox folder** - select this action to move the email messages to the Junk, Inbox, or Deleted items folder.\n\nYou can move quarantined email results (such as false positives) back to the inbox by selecting the **Inbox** option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Custom detection rules offer Move to mailbox folder > Inbox for quarantined email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/custom-detection-rules",
+      "quote": "Specifically, you can move email results from quarantined items (for instance, in the case of false positives) by selecting the **Inbox** option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: announcement",
+      "type": "behaviour",
+      "claim": "Microsoft's announcement describes the Email Entity page as a route to act on a single message.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/t5/microsoft-defender-for-office/announcing-quarantine-release-integration-in-microsoft-defender/ba-p/4198601",
+      "quote": "To act on a single message, use the Email Entity page",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: announcement",
+      "type": "behaviour",
+      "claim": "Microsoft's announcement describes multiple-message release actions from Threat Explorer, advanced hunting and custom detections.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/t5/microsoft-defender-for-office/announcing-quarantine-release-integration-in-microsoft-defender/ba-p/4198601",
+      "quote": "to act on multiple messages use Threat Explorer, Advanced hunting, custom detection rules in Defender XDR.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Custom detection rules can take quarantine release actions automatically rather than requiring review of each run.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/t5/microsoft-defender-for-office/announcing-quarantine-release-integration-in-microsoft-defender/ba-p/4198601",
+      "quote": "SecOps can easily write sophisticated kql queries to find any messages which got quarantined incorrectly and respond to these events and take release / move to inbox action even automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing: bulk release",
+      "type": "behaviour",
+      "claim": "The announcement says bulk quarantine releases of more than 100 messages can run asynchronously.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/t5/microsoft-defender-for-office/announcing-quarantine-release-integration-in-microsoft-defender/ba-p/4198601",
+      "quote": "Additionally, SecOps can carry out a bulk quarantine release operation on more than 100 messages asynchronously.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends release-remediation batches of 50,000 or fewer messages.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/t5/microsoft-defender-for-office/announcing-quarantine-release-integration-in-microsoft-defender/ba-p/4198601",
+      "quote": "For best result, release remediation should be done in batches of 50,000 or fewer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Governance controls: prose",
+      "type": "role",
+      "claim": "The Quarantine page permits release for all users through the Quarantine Administrator, Security Administrator or Organization Management role groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/quarantine-admin-manage-messages-files",
+      "quote": "*Take action on quarantined messages for all users*: Membership in the **Quarantine Administrator**, **Security Administrator**, or **Organization Management**role groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Governance controls: prose",
+      "type": "role",
+      "claim": "The Unified RBAC permission for viewing and releasing messages on the Quarantine page is Email & collaboration quarantine (manage).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/quarantine-admin-manage-messages-files",
+      "quote": "*View and release emails and messages from quarantine*: **Security operations / Security data / Email & collaboration quarantine (manage)**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "summary; Why it matters; Risk assessment: Security & identity; Scope; rationale: risk",
+      "type": "role",
+      "claim": "Threat Explorer's Move or delete action requires Search and Purge under legacy roles or Email & collaboration advanced actions (manage) under Unified RBAC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/threat-explorer-threat-hunting",
+      "quote": "This action requires the **Search and Purge** role in ... Email & collaboration permissions ... or the **Security operations/Security data/Email & collaboration advanced actions (manage)** permission",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters: whoever already holds them; Scope: Who uses it; rationale: risk",
+      "type": "role",
+      "claim": "Holding the advanced actions permission alone is sufficient to use the release option across the named hunting surfaces.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/defender-office-365/defender-office-365-unified-rbac-permissions",
+      "quote": "| Take actions from advanced hunting | Response (manage) and Email & collaboration advanced actions (manage) |",
+      "severity": "blocker",
+      "fix": "Qualify the cross-surface permission claims with: 'For advanced hunting, Unified RBAC also requires Response (manage), in addition to Email & collaboration advanced actions (manage).' Cite https://learn.microsoft.com/defender-office-365/defender-office-365-unified-rbac-permissions and remove the unqualified statement that anyone holding just the named remediation permission can use every surface."
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; Scope: Who uses it; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Search and Purge is assigned by default only to the Data Investigator and Organization Management role groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/threat-explorer-threat-hunting",
+      "quote": "By default, the **Search and Purge** role is assigned only to the **Data Investigator** and **Organization Management** role groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope: Bulk limits",
+      "type": "behaviour",
+      "claim": "Selecting 100 or fewer entries permits multiple actions in the Take action wizard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/threat-explorer-threat-hunting",
+      "quote": "If you select 100 or less entries, you can take multiple actions on the messages in the **Take action** wizard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Scope: Bulk limits",
+      "type": "behaviour",
+      "claim": "For 101 to 200,000 selected entries, Threat Explorer offers mutually exclusive Move or delete and Propose remediation actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/threat-explorer-threat-hunting",
+      "quote": "If you select 101 to 200,000 entries ... **Threat Explorer**: **Move or delete** and **Propose remediation** are available, but they're mutually exclusive (you can select one or the other).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Quarantine admin page says a message cannot be released to the same recipient more than once.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/quarantine-admin-manage-messages-files",
+      "quote": "You can't release a message to the same recipient more than once.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A wrong release is undone with a separate Move or delete action, not by re-quarantining.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Defender quarantine released email undo release re-quarantine Move or delete'; '\"quarantine\" \"release\" \"undo\" \"Defender\"'. Read Quarantine admin, Threat hunting and remediation pages and Action center undo excerpts; none establishes this claimed reversal of release.",
+      "severity": "blocker",
+      "fix": "Delete ', so a wrong release is undone with a separate **Move or delete** action, not by re-quarantining'. Retain only: 'The Quarantine page says a message cannot be released to the same recipient more than once.' The documented move/delete operations do not establish that release and its consequences can be undone."
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Change & support; Scope: Clouds; Open questions",
+      "type": "availability",
+      "claim": "Move to inbox from quarantine is unavailable in GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/threat-explorer-threat-hunting",
+      "quote": "In U.S. Government organizations (Microsoft 365 GCC, GCC High, and DoD) ... The actions **Delete sender's copy** and **Move to inbox** from quarantine folder aren't available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Non-Microsoft filtering and outbound connectors can re-quarantine released mail or remove its content before delivery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/quarantine-admin-manage-messages-files",
+      "quote": "Non-Microsoft anti-virus solutions, security services, and ... outbound connectors ... can cause ... The message is quarantined after being released. ... Content is removed from the released message before it reaches the recipient's Inbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note; Scope: Permission model",
+      "type": "availability",
+      "claim": "Email & collaboration roles are the legacy model and are unavailable to new Plan 2 organizations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-portal-permissions",
+      "quote": "The Email & collaboration roles described on this page are the legacy model and aren't available for new Plan 2 organizations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Permission model",
+      "type": "date",
+      "claim": "Unified RBAC is the default for new Plan 2 organizations starting July 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-portal-permissions",
+      "quote": "Microsoft Defender unified role-based access control (Unified RBAC) is the recommended permission model ... and it's the default for new Plan 2 organizations starting July 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note; Governance controls: prose",
+      "type": "behaviour",
+      "claim": "Activating Unified RBAC for Email & collaboration removes the legacy permissions page from the Defender portal, so Microsoft says to configure or import roles first.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-portal-permissions",
+      "quote": "If you activate Defender unified RBAC for Email & collaboration, the permissions page at https://security.microsoft.com/emailandcollabpermissions is no longer available in the Defender portal, so you need to ensure that you configure or import your roles before you activate Defender unified RBAC.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].ui; Governance controls: table",
+      "type": "admin-path",
+      "claim": "The route for adding role-group members always uses Choose members > Edit > Add after Edit role group.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-portal-permissions",
+      "quote": "On the **Choose members** tab ... If there are no role group members, select **Choose members**. ... If there are existing role group members, select **Edit**",
+      "severity": "blocker",
+      "fix": "Keep the printed route for populated groups, but qualify controls[0].note and the rendered row: 'This route uses Edit when the role group already has members. If it has no members, select Choose members instead of Edit, then Add.' The navigation and all other printed steps match the cited page."
+    },
+    {
+      "n": 39,
+      "where": "controls[0].api; Governance controls: table",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity <role group> -Member <security principal> adds a member to a role group with its assigned permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Add-RoleGroupMember\n    [-Identity] <RoleGroupIdParameter>\n    -Member <SecurityPrincipalIdParameter>\n\nWhen you add a member to a role group, the member is given the effective permissions provided by the management roles assigned to the role group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls: table",
+      "type": "admin-path",
+      "claim": "The Defender portal route Permissions > Microsoft Defender XDR > Roles > Create custom role > Choose permissions > Security operations > Assign users and data sources > Add assignment reaches role assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles",
+      "quote": "under **Microsoft Defender XDR**, select **Roles** > **Create custom role**. ... On the **Choose permissions** page ... **Security operations** ... On the **Assign users and data sources** page, select **Add assignment**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].api and note; Governance controls: table",
+      "type": "command",
+      "claim": "POST /beta/roleManagement/defender/roleAssignments creates a Defender role assignment for an existing role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/roleManagement/defender/roleAssignments ... \"roleDefinitionId\": \"b5c08161-a7af-481c-ace2-a20a69a48fb1\", ... \"principalIds\": [ ... ], ... \"appScopeIds\": [",
+      "severity": "minor",
+      "fix": "Keep the call unchanged. Add to the row note: 'The request body names the existing role in roleDefinitionId, the assigned users or groups in principalIds, and the workload scope in appScopeIds. This is a beta API; Microsoft does not support beta APIs in production applications.'"
+    },
+    {
+      "n": 42,
+      "where": "controls[1].note; Governance controls: table",
+      "type": "role",
+      "claim": "Creating a Defender role assignment through Graph requires RoleManagement.ReadWrite.Defender.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta",
+      "quote": "For Defender provider ... | Delegated (work or school account) | RoleManagement.ReadWrite.Defender | Not available. | ... | Application | RoleManagement.ReadWrite.Defender | Not available. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2].ui and api; Governance controls: table",
+      "type": "absence",
+      "claim": "Microsoft documents no separate tenant-wide UI or API switch to turn off quarantine release from hunting tools as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Defender Office 365 disable turn off quarantine release hunting Explorer Inbox setting PowerShell Graph'. Read Threat hunting, Quarantine admin, permissions, Unified RBAC mapping and quarantine-policy search excerpts; found permission gates, not a separate release-feature switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls: final paragraph",
+      "type": "role",
+      "claim": "Creating Unified RBAC custom roles requires at least Security Administrator in Entra ID or all Authorization permissions in Unified RBAC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles",
+      "quote": "To create custom roles ... you must be assigned one of the following roles or permissions:\n- At leastSecurity Administrator in Microsoft Entra ID.\n- All **Authorization** permissions assigned in Microsoft Defender Unified RBAC.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Threat Explorer has an Additional action filter value named Quarantine release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/threat-explorer-real-time-detections-about",
+      "quote": "| Additional action | Select one or more values: ... **Automated remediation** ... **Manual remediation** ... **None** ... **Quarantine release** ...",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The unified Action center shows remediation actions for the past 30 days, including actions taken through Explorer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/remediate-malicious-email-delivered-office-365",
+      "quote": "The ... unified Action center ... shows remediation actions for the past 30 days. Actions taken through Explorer are listed by the name that the security operations team provided when the remediation was created",
+      "severity": "minor",
+      "fix": "Qualify the sentence: 'The email-remediation page describes 30 days of remediation actions in the unified Action center; Microsoft's data-retention table separately lists Action Center at 180 days and Office Action Center at 30 days.' Cite https://learn.microsoft.com/defender-office-365/mdo-data-retention alongside the existing source."
+    },
+    {
+      "n": 47,
+      "where": "Governance controls: prose; Open questions: additional quarantine permission",
+      "type": "absence",
+      "claim": "The documentation does not explicitly explain whether Take action quarantine release additionally checks the quarantine-page permission.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Defender Explorer quarantine release Search and Purge quarantine permission required'. Read Threat hunting, Quarantine admin, Unified RBAC mapping and the announcement including Microsoft's Search and Purge comment; no explicit combined-permission check is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Open questions: two-step approval",
+      "type": "behaviour",
+      "claim": "Propose remediation > Create new initiates a soft-delete action needing approval in Action center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/threat-explorer-threat-hunting",
+      "quote": "**Create new**: This value triggers a soft delete email pending action that needs to be approved by an admin in the Action center. This result is otherwise known as *two-step approval*.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Open questions: two-step approval",
+      "type": "absence",
+      "claim": "Whether quarantine release itself can be routed through two-step approval remains explicitly unconfirmed.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Threat Explorer quarantine release approval two step Propose remediation inbox'. Read Threat hunting and remediation pages and search excerpts: generic two-step email remediation is described, but the explicit wizard approval option specifies soft delete, not quarantine release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Open questions: custom-detection runtime permissions",
+      "type": "absence",
+      "claim": "Whose permissions are checked at runtime when a custom detection releases quarantined mail remains undocumented in the researched material.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Defender custom detection email actions runtime permissions rule owner'; '\"custom detection\" \"permissions\" \"run\" \"owner\" email'. Read custom-detection rules and advanced-hunting action documentation; found authoring permissions, not the identity checked for each automatic email release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: custom-detection review and After rollout monitoring",
+      "type": "consistency",
+      "claim": "Every control that the governance checklist asks readers to review or monitor is represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Review every custom detection rule', 'Filter Threat Explorer on Additional action > Quarantine release', 'Check the unified Action center'. The controls table contains only legacy role membership, Unified RBAC assignment and an absent tenant-wide switch.",
+      "severity": "minor",
+      "fix": "Identify the custom-detection review, Threat Explorer release filtering and Action center monitoring checklist steps as not covered by the controls table. Do not add control rows as part of this correction."
+    },
+    {
+      "n": 52,
+      "where": "Scope: Surfaces",
+      "type": "behaviour",
+      "claim": "The Email summary panel is also a quarantine-release surface.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/t5/microsoft-defender-for-office/announcing-quarantine-release-integration-in-microsoft-defender/ba-p/4198601",
+      "quote": "SecOps can now move quarantined messages to Inbox across hunting experiences - Threat Explorer, Advanced Hunting, Email summary panel, Email Entity Page, and custom detection.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-01T05:53:31.431Z",
+    "summary": {
+      "links": 12,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=184915",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://techcommunity.microsoft.com/t5/microsoft-defender-for-office/announcing-quarantine-release-integration-in-microsoft-defender/ba-p/4198601",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/threat-explorer-threat-hunting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/quarantine-admin-manage-messages-files",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-xdr/advanced-hunting-take-action",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-xdr/custom-detection-rules",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/remediate-malicious-email-delivered-office-365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/threat-explorer-real-time-detections-about",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/mdo-portal-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Who can release quarantined mail from Take action through legacy Email & collaboration role groups (Search and Purge)",
+        "docs": "https://learn.microsoft.com/defender-office-365/mdo-portal-permissions",
+        "reachable": true,
+        "segments": [
+          "Permissions",
+          "Email & collaboration roles",
+          "Roles",
+          "role group",
+          "Edit role group",
+          "Choose members",
+          "Edit",
+          "Add"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Who can release quarantined mail from Take action through legacy Email & collaboration role groups (Search and Purge)",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+        "reachable": true,
+        "token": "Add-RoleGroupMember",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Who holds a Unified RBAC role with Email & collaboration advanced actions (manage)",
+        "docs": "https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles",
+        "reachable": true,
+        "segments": [
+          "Permissions",
+          "Microsoft Defender XDR",
+          "Roles",
+          "Create custom role",
+          "Choose permissions",
+          "Security operations",
+          "Assign users and data sources",
+          "Add assignment"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Who holds a Unified RBAC role with Email & collaboration advanced actions (manage)",
+        "docs": "https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/roleManagement/defender",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

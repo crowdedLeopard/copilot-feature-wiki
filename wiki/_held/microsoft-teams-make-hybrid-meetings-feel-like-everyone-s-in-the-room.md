@@ -88,19 +88,23 @@ changes:
     note: "New briefing: planned face recognition for Teams Rooms on Android with Cloud IntelliFrame, with the room and enrolment controls."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 58 statements contradicted, 5 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected: roster visibility and the invite condition are now attributed to the Windows documentation, and portal steps for Android rooms are replaced by console settings and a documentation recheck."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 59 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 53
-  unconfirmed: 5
+  claims: 59
+  confirmed: 58
+  unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "ed63dcc4bceffcd1deaf061987d3b45a"
+  attempts: 2
+  hash: "73308ce67ed0c7bee309880333bee5a3"
 ---
 
 ## What's changing
@@ -113,14 +117,14 @@ The sources disagree on the platform today. The People Recognition page lists fa
 
 ## Why it matters
 
-This puts biometric identification into Android meeting rooms. Once recognition is on for a room, the names of enrolled, invited people appear in the roster for everyone in the meeting, including remote and external attendees. Microsoft's Cloud IntelliFrame page makes the organisation responsible for local law on notice, consent and data retention, suggests signage outside rooms where it is enabled, and says Cloud IntelliFrame isn't intended for use in Illinois. Legal and works-council review is the real lead time here, not configuration.
+This puts biometric identification into Android meeting rooms. For the documented Windows experience, recognised individuals appear by name in the roster for all meeting participants; for Android, the roadmap says recognised people are added to the meeting roster. Microsoft's Cloud IntelliFrame page makes the organisation responsible for local law on notice, consent and data retention, suggests signage outside rooms where it is enabled, and says Cloud IntelliFrame isn't intended for use in Illinois. Legal and works-council review is the real lead time here, not configuration.
 
 If nobody acts, rooms do not start recognising faces: the roadmap says the organisation must turn facial recognition on, and the room's Face Recognition device setting is documented as Off by default. Face enrolment is a different matter. The Teams AI policy that allows users to create face profiles is enabled for all users by default, so staff may already hold face profiles and the roadmap invites them to enrol. Decide whether that default is acceptable before this feature gives profiles a new use.
 
 ## Risk assessment
 
 **Data exposure**
-- Recognised people's names appear in the meeting roster for all participants. Restrict this with the room's Face Recognition setting (controls row 1).
+- For the documented Windows experience, recognised individuals appear by name in the roster for all meeting participants; the roadmap says the Android feature adds recognised people to the meeting roster. Restrict this with the room's Face Recognition setting (controls row 1).
 - Active face enrolment keeps the submitted images for one year, and a profile unused for a year is removed automatically. Microsoft says it does not use profiles to train models.
 
 **Security & identity**
@@ -128,7 +132,7 @@ If nobody acts, rooms do not start recognising faces: the roadmap says the organ
 - Enrolment of face profiles is on by default for all users through the Teams AI policy (`EnrollFace`); set it per user or group with `Set-CsTeamsAIPolicy` and `Grant-CsTeamsAIPolicy` (row 2).
 
 **Autonomy & actions**
-- No change: the feature identifies and frames people, and takes no action on content or data beyond the roster and video view.
+- The roadmap describes identifying in-room people, adding them to the roster and adjusting camera views.
 
 **Change & support**
 - Microsoft states legal obligations on notice and consent, and says Cloud IntelliFrame isn't intended for use in Illinois. Rooms in affected jurisdictions need signage or a decision to leave recognition off.
@@ -147,7 +151,7 @@ If nobody acts, rooms do not start recognising faces: the roadmap says the organ
 - **Devices:** Teams Rooms on Android with Cloud IntelliFrame and a Teams Rooms Pro licence (roadmap). Learn documents face recognition only for Teams Rooms on Windows at the time of writing (December 2026).
 - **People:** users who have enrolled a face profile in Teams Settings > Recognition. Enrolment is a user opt-in even where policy allows it.
 - **Clouds:** the roadmap lists Worldwide (Standard Multi-Tenant). The enrolment page says voice and face enrolments are available only up to GCC, not in GCC High or DoD.
-- **Configuration:** Teams Rooms Pro Management portal or the room console for device settings; Teams PowerShell for the Teams AI policy.
+- **Configuration:** Teams PowerShell for the Teams AI policy. The Teams Rooms Pro Management portal Recognition settings are existing documentation whose applicability to Android face recognition is not yet documented. Android release notes document console management for Cloud IntelliFrame; applicability of the Pro Management portal path to Android is not yet documented.
 - **Rollout:** In development, General Availability targeted for February CY2027.
 
 ## Governance guidance
@@ -156,15 +160,14 @@ If nobody acts, rooms do not start recognising faces: the roadmap says the organ
 - Ask legal and privacy teams to review face recognition for each country and state with Android rooms, using Microsoft's notice, consent and Illinois statements on the Cloud IntelliFrame page.
 - Decide who may enrol a face profile, and set `EnrollFace` with `Set-CsTeamsAIPolicy` and `Grant-CsTeamsAIPolicy` for those who may not.
 - Budget a Teams Rooms Pro licence for each Android room on Teams Rooms Basic where recognition is wanted.
-- Check that Cloud IntelliFrame is enabled only in rooms where recognition is wanted, in the Pro Management portal Peripherals settings.
+- Check that Cloud IntelliFrame is enabled only in approved Android rooms, using the console settings described in the Android release notes.
 
 ### At rollout
-- Turn on Face Recognition with Configure with device settings only for approved rooms in the Teams Rooms Pro Management portal.
+- Recheck the People Recognition documentation for Android support and its documented configuration before enabling recognition in approved rooms.
 - Put up signage outside each room where recognition is enabled.
-- Tell users how to enrol and unenrol in Teams Settings > Recognition, and that recognition depends on being in the meeting invite.
+- Tell users how to enrol and unenrol in Teams Settings > Recognition.
 
 ### After rollout
-- Confirm that rooms ruled out by the legal review still show Face Recognition off in the Teams Rooms Pro Management portal.
 - Recheck the People Recognition page for the Android entry and the room-level settings, and update this configuration when Microsoft documents them.
 
 ## Governance controls
@@ -198,9 +201,7 @@ impact: Low. Only meetings in Android rooms where an admin turns recognition on 
 <!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; Risk assessment: Data exposure / behaviour: In the Android feature, names of enrolled, invited people will be visible to everyone in the meeting, including external attendees. | Found: Searched: 'Teams Rooms Android Cloud IntelliFrame face recognition invited scheduled meeting Pro management Recognition settings'; read Cloud IntelliFrame and release notes. All-participants visibility is scoped to Windows; the Android roadmap only says people are added to the roster. | Fix: Qualify both roster-visibility statements as Windows documentation: 'For the documented Windows experience, recognized individuals appear by name in the roster for all meeting participants.' Keep the Android description limited to the roadmap's statement that recognized people are added to the roster.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The Android feature takes no action on content or data beyond changing the roster and video view. | Found: Searched: 'Cloud IntelliFrame Android face recognition data actions roster video only transcription recap'; read People Recognition, Cloud IntelliFrame and release-note excerpts. No source confines the planned Android feature's data effects to roster and video changes. | Fix: Replace the bullet with 'The roadmap describes identifying in-room people, adding them to the roster and adjusting camera views.' Remove the assertion that these are its only effects on content or data.
-- [unsupported, blocker] Scope: Configuration; Governance guidance: At rollout and After rollout / applicability: Administrators can enable and verify the planned Android Face Recognition setting through Configure with device settings in the Pro Management portal. | Found: Searched: 'Teams Rooms Android Cloud IntelliFrame face recognition invited scheduled meeting Pro management Recognition settings'; read People Recognition, Cloud IntelliFrame and release notes. They do not establish this portal procedure for the planned Android face-recognition release. | Fix: Replace the At rollout instruction to turn on Face Recognition and the After rollout instruction to verify it in the portal with 'Recheck the People Recognition documentation for Android support and its documented configuration before enabling recognition in approved rooms.' In Scope, qualify the portal recognition route as existing documentation whose applicability to Android is not yet documented.
-- [unsupported, blocker] Governance guidance: Before rollout, Cloud IntelliFrame check; Scope: Configuration / applicability: Administrators should use the Pro Management portal Peripherals settings to check Cloud IntelliFrame on the Android rooms covered by this briefing. | Found: Searched: 'Teams Rooms Android Cloud IntelliFrame enable disable PowerShell Graph XML configuration'; read Cloud IntelliFrame and Android release notes. The latter documents console management, not applicability of the Pro Management portal path to Android. | Fix: Replace that Before rollout bullet with 'Check that Cloud IntelliFrame is enabled only in approved Android rooms, using the console settings described in the Android release notes.' In Scope, say 'Android release notes document console management for Cloud IntelliFrame; applicability of the Pro Management portal path to Android is not yet documented.'
-- [unsupported, blocker] Governance guidance: At rollout, user communication / applicability: Recognition in the planned Android release depends on the person being in the meeting invitation. | Found: Searched: 'Teams Rooms Android Cloud IntelliFrame face recognition invited scheduled meeting Pro management Recognition settings'; read Cloud IntelliFrame and Windows/Android release notes. The invitation prerequisite is stated only for Windows recognition. | Fix: Remove 'and that recognition depends on being in the meeting invite' from the At rollout instruction. Keep the existing Open question about whether Android inherits the Windows invitation requirement.
+- [unsupported, blocker] Risk assessment: Data exposure; Governance controls: opening paragraph / applicability: The existing room Face Recognition setting can be used to restrict the planned Android recognition feature. | Found: Searched: Teams Rooms Android facial recognition Cloud IntelliFrame policies default Face Recognition setting. Opened People Recognition, Cloud IntelliFrame and Rooms release notes. The setting is documented, but Android face recognition is still listed as not supported. | Fix: Replace 'Restrict this with the room's Face Recognition setting (controls row 1).' with 'For the documented Windows experience, restrict recognition with the room's Face Recognition setting (controls row 1); Android configuration is not yet documented.' Prefix the Governance controls paragraph's first sentence with 'For the documented Windows experience, ' and lowercase 'The'.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].note; Risk assessment: Security & identity; Governance guidance / command: Grant-CsTeamsAIPolicy assigns a Teams AI policy to users or groups. | Found: This cmdlet applies an instance of the Teams AI policy to users or groups in a tenant. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy to sources as the reference for user and group policy assignment. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy
 -->

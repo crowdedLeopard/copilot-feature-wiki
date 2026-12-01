@@ -88,19 +88,23 @@ changes:
     note: "First briefing for roadmap item 179883: alerts assessed several times a day, with the alert volume and role group controls."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 39 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected the role statement for configuring policies and settings, narrowed the few-hour cadence to alert insights, and removed an unsupported statement about effects on users."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 44 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 36
+  claims: 44
+  confirmed: 42
   unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "96b6e1e5b2932b1193ebf02c52f15d37"
+  contradicted: 0
+  attempts: 0
+  hash: "535e05308f754383d4f4e4b13d526c07"
 ---
 
 ## What's changing
@@ -113,7 +117,7 @@ The roadmap item is **Rolling out**, with a preview date of August CY2024 and a 
 
 ## Why it matters
 
-For the security or compliance team that runs insider risk triage, the working rhythm changes. An alert that used to appear the morning after an activity can be planned to appear within hours, and an alert already in the queue can gain insights and move severity during the same shift. Triage routines, service levels and hand-offs built around a once-a-day refresh need to expect that.
+For the security or compliance team that runs insider risk triage, the working rhythm changes. An alert that used to appear the morning after an activity can be planned to appear within hours, and the roadmap plans updates to alert insights every few hours. Triage routines, service levels and hand-offs built around a once-a-day refresh need to expect that.
 
 Microsoft has not stated what happens on arrival. No source says the alert volume setting, policies or role assignments change, so the decision is about people and process: who watches the queue during the day, and whether alert volume is set to a level the team can handle when alerts arrive faster.
 
@@ -126,10 +130,10 @@ Microsoft has not stated what happens on arrival. No source says the alert volum
 - Faster alerts help only if someone is reading them. An analyst rota sized for one daily refresh leaves new high-severity alerts sitting for hours; review membership of the role groups that can access and investigate alerts.
 
 **Autonomy & actions**
-- Scoring changes how often alerts and severity are calculated, not what happens to the user. The roadmap item describes no new automatic action.
+- The roadmap item describes no new automatic action.
 
 **Change & support**
-- Severity can now move within a day. Analysts who sort the queue by severity may find an alert's position changes between views; tell them before they raise it as a fault.
+- Alert insights are planned to update every few hours; tell analysts to expect changing insights during the day.
 - Learn still gives a 24-hour cycle for the user risk score, so internal runbooks quoting Learn may disagree with what analysts see.
 
 ## Cost and licensing
@@ -151,7 +155,7 @@ Microsoft has not stated what happens on arrival. No source says the alert volum
 ## Governance guidance
 
 ### Before rollout
-- Tell insider risk analysts and investigators that alerts and severity are planned to update every few hours, not once a day.
+- Tell insider risk analysts and investigators that alert insights are planned to update every few hours.
 - Check who holds the Insider Risk Management, Analysts and Investigators role groups, so that the people expected to triage during the day can open alerts.
 - Note the current alert volume setting (Settings > Insider Risk Management > Insider risk settings > Intelligent detections > Alert volume) before alerts start arriving faster.
 
@@ -176,7 +180,7 @@ Microsoft has not stated what happens on arrival. No source says the alert volum
 </tbody>
 </table>
 
-Microsoft Learn documents no setting that turns progressive alert scoring on or off, or sets how often activity is assessed, at the time of writing (December 2026). The alert volume setting applies to all Insider Risk Management policies and decides how many low, medium and high severity alerts are shown, not how often they are scored. Configuring policies and settings needs the Insider Risk Management or Insider Risk Management Admins role group; role group changes might take up to 30 minutes to apply.
+Microsoft Learn documents no setting that turns progressive alert scoring on or off, or sets how often activity is assessed, at the time of writing (December 2026). The alert volume setting applies to all Insider Risk Management policies and decides how many low, medium and high severity alerts are shown, not how often they are scored. The Insider Risk Management and Insider Risk Management Admins role groups can configure policies and settings; role group changes might take up to 30 minutes to apply.
 
 ## Open questions
 
@@ -191,10 +195,9 @@ cost: Low. The cost the sources show is analyst and admin time; Insider Risk Man
 impact: Medium. Insider risk analysts and investigators notice: alerts and their insights are planned to arrive and change within hours rather than once a day.
 -->
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls / role: Configuring policies and settings requires membership of the Insider Risk Management or Insider Risk Management Admins role group. | Found: Members of the following roles can assign users to Insider Risk Management role groups and have the same solution permissions included with the Insider Risk Management Admins role group: | Fix: Replace the requirement sentence with: 'The Insider Risk Management and Insider Risk Management Admins role groups can configure policies and settings; role group changes might take up to 30 minutes to apply.' The cited permissions page also grants the Admins group's solution permissions to Microsoft Entra Global Administrator and Compliance Administrator, and Microsoft Purview Organization Management and Compliance Administrator, so the two groups are not exclusive requirements. | Source: https://learn.microsoft.com/purview/insider-risk-management-permissions
-- [unsupported, major] Why it matters; Risk assessment: Change & support; Governance guidance: Before rollout / behaviour: Progressive alert scoring specifically makes alert severity update every few hours and move within the same day. | Found: Searched: "Insider Risk Management" "severity" "every few hours"; site:learn.microsoft.com/purview "progressive alert scoring". Read activities and roadmap: severity can change over time, but the stated few-hour cadence is for alert insights, not explicitly severity. | Fix: In Why it matters, replace 'an alert already in the queue can gain insights and move severity during the same shift' with 'the roadmap plans updates to alert insights every few hours'. In Change & support, replace the first bullet with 'Alert insights are planned to update every few hours; tell analysts to expect changing insights during the day.' In Before rollout, replace 'alerts and severity are planned to update every few hours, not once a day' with 'alert insights are planned to update every few hours'. Retain the separately supported statement that an untriaged alert's severity might increase or decrease over time.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The change in scoring frequency does not change what happens to the user. | Found: Searched: "Insider Risk Management" "progressive" "automatically"; "Insider Risk" "progressive" "scoring" default enable schedule. Read roadmap and activities; neither states that faster scoring leaves effects on users unchanged. | Fix: Remove 'Scoring changes how often alerts and severity are calculated, not what happens to the user.' Retain the narrower, supported sentence 'The roadmap item describes no new automatic action.'
+- [unsupported, major] Why it matters: first paragraph / behaviour: Before progressive alert scoring, an alert used to appear the morning after an activity. | Found: Searched: Insider risk management alert generation latency once daily few hours progressive scoring. Read roadmap and activities; daily assessment is stated, but next-morning alert delivery is not. | Fix: Replace 'An alert that used to appear the morning after an activity can be planned to appear within hours, and the roadmap plans updates to alert insights every few hours.' with 'The roadmap describes activity assessment changing from once every 24 hours to more frequent assessment, with alert insights updated every few hours.'
+- [unsupported, major] Why it matters: first paragraph; rationale: impact / behaviour: The change means an alert can be planned to arrive within hours of an activity. | Found: Searched: Insider risk management alert generation latency once daily few hours progressive scoring. Read roadmap and activities; 'every few hours' describes insight updates, not activity-to-alert delivery latency. | Fix: Remove 'can be planned to appear within hours'. Replace the impact rationale with 'Medium. Insider risk analysts and investigators notice: the roadmap plans more frequent activity assessment and alert-insight updates every few hours.' Keep faster alerting qualitative rather than assigning a delivery turnaround.
 -->

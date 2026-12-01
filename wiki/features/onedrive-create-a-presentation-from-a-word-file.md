@@ -79,10 +79,12 @@ changes:
     note: "Corrected: removing the Copilot add-on licence removes that entitlement, not necessarily all Copilot access (Basic capabilities exist for some users without it); checklist licence path now given in full."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-27"
+  date: "2026-12-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

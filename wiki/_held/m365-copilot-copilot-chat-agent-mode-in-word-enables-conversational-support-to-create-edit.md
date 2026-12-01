@@ -86,18 +86,20 @@ changes:
     note: "Corrected after the independent check: default state is now on (Microsoft Support says Copilot opens in Word's chat pane with Edit mode turned on), prerequisites are stated, the in-app Word licence experience is Microsoft 365 Copilot (Basic), and action moves to act-now."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
+  status: "held"
+  date: "2026-12-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 64
+  confirmed: 63
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "87f79416c6cacdf68709ced6259dd74f"
 ---
 
@@ -192,8 +194,10 @@ cost: Low. The roadmap says it is for users without a Microsoft 365 Copilot lice
 impact: Medium. It is aimed at users who have no Microsoft 365 Copilot licence, which can be a large share of a tenant, and it changes how they work in Word on the web.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Autonomy & actions / absence: Whether review is optional for the user is not stated. | Found: Working in a shared document? When Copilot plans to make changes to those documents, it shows you a preview of suggested changes in chat first. Nothing is added to the document until you review and approve it | Fix: Replace "Whether the review is optional for the user is not stated." with "For shared documents, Microsoft Support says Copilot previews suggested changes in chat and adds nothing to the document until the user reviews and approves them." Cite https://support.microsoft.com/office/welcome-to-copilot-in-word-2135e85f-a467-463b-b2f0-c51a46d625d1. | Source: https://support.microsoft.com/office/welcome-to-copilot-in-word-2135e85f-a467-463b-b2f0-c51a46d625d1
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model, licensing.notes; rationale: cost / licensing: The licensing model is included, with entitlement under an eligible existing Microsoft 365 subscription rather than a required Copilot add-on. | Found: To use this feature, an eligible Microsoft 365 subscription and/or Microsoft Copilot license is required. | Fix: Keep model included. Replace the Copilot Chat (Basic) sentence in licensing.notes with: "Learn describes Microsoft 365 Copilot (Basic) as the in-app experience for users without the Copilot add-on, including drafting and rewriting in Word; some features have fair use limits." In rationale: cost, replace the standalone Basic clause with "Learn places in-app Word capabilities under Microsoft 365 Copilot (Basic) for users without the Copilot add-on". The body already makes this distinction, supported by https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://support.microsoft.com/office/welcome-to-copilot-in-word-2135e85f-a467-463b-b2f0-c51a46d625d1
+- [supported, minor] front matter: licensing.model, licensing.notes; rationale: cost / licensing: Entitlement is included in an eligible existing subscription rather than requiring the Copilot add-on. | Found: To use this feature, an eligible Microsoft 365 subscription and/or Microsoft Copilot license is required. | Fix: Keep licensing.model included. In licensing.notes replace the Copilot Chat (Basic) sentence with: "Learn describes Microsoft 365 Copilot (Basic) as the in-app experience for users without the Copilot add-on, including drafting and rewriting in Word; some features have fair use limits." In rationale: cost replace the standalone Basic clause with "Learn places in-app Word capabilities under Microsoft 365 Copilot (Basic) for users without the Copilot add-on". Source: https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://support.microsoft.com/office/welcome-to-copilot-in-word-2135e85f-a467-463b-b2f0-c51a46d625d1
 -->

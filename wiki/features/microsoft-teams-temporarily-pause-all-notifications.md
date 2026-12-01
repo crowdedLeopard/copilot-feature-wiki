@@ -60,15 +60,17 @@ changes:
     note: "New briefing: users can pause all Teams notifications for a chosen period, rolling out to all clouds per MC1465768, with no documented admin control."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 45 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 46 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-01"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 43
+  claims: 46
+  confirmed: 44
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -166,9 +168,9 @@ cost: Low. The feature is part of Teams, which each user needs a licence for; Mi
 impact: High. Microsoft's notice says all Microsoft Teams users are affected, on desktop, web and mobile; behaviour changes only for those who choose to pause.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: Pausing touches no new data and does not change what data Teams holds. | Found: Searched: Teams "temporarily pause" notifications data permissions existing settings. Opened Teams admin release notes and read MC1465768; they state that notification preferences are unchanged, not that no new data is touched or stored. | Fix: Replace 'pausing alters when a user is alerted, not what data Teams holds or who can see it' with 'the notice describes pausing notifications without changing existing notification settings'. In the risk rationale, remove 'touches no new data and'.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Pausing does not change who can see Teams data. | Found: Searched: Teams "temporarily pause" notifications data permissions existing settings. Opened Teams admin release notes and read MC1465768; neither states how this feature affects access to Teams data. | Fix: Replace 'pausing alters when a user is alerted, not what data Teams holds or who can see it' with 'the notice describes pausing notifications without changing existing notification settings'. Keep the separate statement that MC1465768 identifies no compliance considerations.
+- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: Pausing touches no new data and does not change what data Teams holds. | Found: Searched: Teams pause notifications data permissions; read MC1465768 and Teams admin release notes. They state that existing notification settings remain unchanged, not that no data is touched or stored. | Fix: Replace 'pausing alters when a user is alerted, not what data Teams holds or who can see it' with 'the notice describes pausing notifications without changing existing notification settings'. Remove 'touches no new data and' from the risk rationale.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: Pausing does not change who can see Teams data. | Found: Searched: Teams pause notifications data permissions; read MC1465768 and Teams admin release notes. Neither states how pausing affects access to Teams data. | Fix: Replace 'pausing alters when a user is alerted, not what data Teams holds or who can see it' with 'the notice describes pausing notifications without changing existing notification settings'. Keep the separate statement that MC1465768 identifies no compliance considerations.
 -->

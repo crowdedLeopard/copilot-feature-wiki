@@ -1,0 +1,647 @@
+{
+  "slug": "power-automate-find-ui-elements-visually-with-computer-vision-in-desktop-flows",
+  "roadmapId": 581789,
+  "title": "Power Automate for desktop: find UI elements by how they look with computer vision",
+  "status": "held",
+  "date": "2026-12-01",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-01",
+    "reasons": [
+      "2 blocking findings (claims 16, 31)"
+    ]
+  },
+  "counts": {
+    "claims": 47,
+    "confirmed": 45,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: the briefing overstates existing desktop-flow prerequisites. Microsoft documents surface automation without the virtual-desktop agent and local attended runs under the Free licence, so the agent and attended licensing statements need narrower wording.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans computer vision for UI automation in Power Automate for desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Power Automate for desktop brings computer vision to UI automation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Desktop flows will find buttons, fields and other elements by their screen appearance rather than only application structure.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "They find buttons, fields and other elements by how they look, not only by an app's internal structure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Why it matters; Scope; rationale: risk and impact",
+      "type": "record",
+      "claim": "The planned capability lets makers automate previously difficult or unreachable remote desktop, virtual desktop, Citrix and custom-drawn screens.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Makers can automate screens that were hard or impossible to reach before, such as remote desktop, virtual desktop and Citrix sessions and custom-drawn interfaces.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Computer vision works within the existing desktop flow building experience.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Computer vision works within the familiar desktop flow experience, so makers don't need to learn a new way of building.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "General availability is targeted for March CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Preview is targeted for January CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant) and no US Government cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists the Desktop platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap was modified at 2026-11-30T23:56:15.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-30T23:56:15\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not yet describe this planned computer vision capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Automate desktop flows computer vision UI elements tenant setting licensing screen processing prerequisites; opened desktop-flows/ui-elements, virtual-desktops and ui-elements-fallback-mechanism. Results describe existing selectors and image fallback, not this capability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated what computer vision does on arrival, including whether every maker gets it enabled.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Power Automate\" \"computer vision\" desktop flows default enable tenant settings PowerShell API; opened ui-elements and tenant-settings. Neither these pages nor the roadmap specifies an arrival default for this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "absence",
+      "claim": "Microsoft has not documented how makers select computer vision for an element or action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Power Automate\" \"computer vision\" desktop flows default enable tenant settings PowerShell API; opened desktop-flows/ui-elements and ui-elements-fallback-mechanism. Neither documents selection of the planned computer vision feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Existing desktop UI elements use UIA, UIA3 Raw and MSAA selectors based on accessibility frameworks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/ui-elements",
+      "quote": "The UI element picker supports capturing UI Automation (UIA), Raw view of UI Automation v3 (UIA3 Raw), and Microsoft Active Accessibility (MSAA) selectors when working with desktop UI elements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Automating Citrix or RDP sessions currently requires the Power Automate agent for virtual desktops during design and execution.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/troubleshoot/power-platform/power-automate/desktop-flows/cannot-record-in-vdi-environments",
+      "quote": "To solve this issue, build your desktop flow manually, with surface automation instead. Common surface automation technics include Image Recognition, Mouse and Keyboard automation, and Wait for text on screen (OCR).",
+      "severity": "blocker",
+      "fix": "Replace the agent-requirement sentence with 'For selector-based UI automation in Citrix or RDP sessions, Microsoft documents the Power Automate agent for virtual desktops running on the virtual machine during both design and execution.' In Change & support, replace 'Flows built against virtual desktops today depend on' with 'Selector-based flows built with the virtual-desktop agent depend on'. Keep the existing virtual-desktops citation; it documents that specific method rather than all automation."
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Makers can designate an image fallback that is used when selectors cannot locate a UI element.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/ui-elements-fallback-mechanism",
+      "quote": "When you activate this fallback mechanism and the selectors are unable to locate the UI element on the screen, the system utilizes the designated image to find it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters; Risk assessment: Data exposure; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not specified where this computer vision feature processes screen images or whether it sends them to a cloud service.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Power Automate\" \"computer vision\" desktop flows screen images processing retention region attended unattended prerequisites; opened ui-elements and virtual-desktops. Search results and these pages do not specify this feature's processing location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft has not specified retention of screen images examined by this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Power Automate\" \"computer vision\" desktop flows screen images processing retention region attended unattended prerequisites; opened ui-elements and virtual-desktops. No feature-specific image retention was returned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that this planned feature changes existing desktop flows automatically.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Power Automate\" \"computer vision\" desktop flows default enable tenant settings PowerShell API; read roadmap record and opened ui-elements. No automatic migration or change to existing flows is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure; Why it matters; controls[1].governs",
+      "type": "applicability",
+      "claim": "Data policies classify desktop flow modules, including UI automation, as Business, Non-business or Blocked.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+      "quote": "Power Automate allows you to create and enforce DLP policies that classify desktop flow modules and individual module actions as Business, Non-business, or Blocked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated which desktop flow module will contain computer vision actions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Power Automate\" \"computer vision\" desktop flows DLP module virtual desktops agent resolution match confirmation; opened prevent-data-loss and ui-elements. The module list does not identify this planned feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes a new element-location method without naming a new identity, permission or run mode.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "They find buttons, fields and other elements by how they look, not only by an app's internal structure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft has not described feature-specific attended and unattended run support.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Power Automate\" \"computer vision\" desktop flows screen images processing retention region attended unattended prerequisites; opened ui-elements and licensing/types. General run modes are documented, not this feature's support for them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft has not described how computer vision matches are confirmed.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Power Automate\" \"computer vision\" desktop flows DLP module virtual desktops agent resolution match confirmation; opened ui-elements and ui-elements-fallback-mechanism. Neither specifies confirmation for this planned feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The documented virtual-desktop agent method needs matching Power Automate and agent versions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/virtual-desktops",
+      "quote": "To automate on virtual desktops, the versions of Power Automate and Power Automate agent for virtual desktops must be the same.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not said whether computer vision changes the requirement for the virtual-desktop agent.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Power Automate\" \"computer vision\" desktop flows DLP module virtual desktops agent resolution match confirmation; opened virtual-desktops and ui-elements. No computer vision change to the documented agent method is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft warns that coordinate-based workarounds need resolution, DPI settings and scaling to remain static at runtime.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/power-platform/power-automate/desktop-flows/ui-automation/element-picker-cant-see-elements",
+      "quote": "For coordinate-based solutions (Solutions 3 and 4) to work reliably: The screen configuration (resolution, DPI settings, scaling) must remain static at runtime and match the configuration used during development.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Change & support",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether the planned computer vision feature has the same resolution and scaling sensitivity.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Power Automate\" \"computer vision\" desktop flows DLP module virtual desktops agent resolution match confirmation; opened ui-elements and element-picker-cant-see-elements. Results describe existing image recognition, not this planned capability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Licensing is unknown because no feature-specific computer vision entitlement has been published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "With a Power Automate Premium user license, users gain the full set of capabilities for cloud and desktop automation including premium connectors, process and task mining, AI Builder, use of managed environments, and Microsoft Dataverse storage.",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included'. Replace the licensing notes and the first Cost and licensing sentence with 'Power Automate Premium provides cloud and desktop automation capabilities. Microsoft has not published a computer-vision-specific entitlement or meter.' In the cost rationale, replace 'licensing for computer vision in desktop flows is not yet published' with 'computer-vision-specific licensing and metering details are not yet published'. The cited licensing page supplies the product-level entitlement, while searches found no feature-specific requirement."
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The attended RPA entitlement is required to run desktop flows in attended mode.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "The Power Automate Free license includes creating and running cloud flows (without sharing), as well as authoring and running desktop flows locally (attended).",
+      "severity": "blocker",
+      "fix": "Replace the sentence beginning 'The Types of Power Automate licenses page says' with 'The Types of Power Automate licenses page says the attended RPA entitlement is needed to add premium and custom actions to desktop flows and to trigger attended runs through an attended bot. The Free licence includes authoring and running desktop flows locally in attended mode.' Keep the following unattended-entitlement statement as a separate sentence."
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Power Automate Premium carries attended RPA entitlement and permits adding premium and custom desktop flow actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "the Trial user license and the Premium user license bear one attended bot each.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Unattended runs require unattended RPA entitlement, which the Process licence supplies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "The unattended RPA entitlement is needed to trigger desktop flows in unattended mode through an unattended bot. Unattended run mode refers to a desktop flow execution without human supervision",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Premium RPA features page does not list computer vision.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Power Automate\" \"computer vision\" desktop flows licensing AI Builder Copilot Credits premium; opened desktop-flows/premium-features and read its complete premium feature list. Computer vision is not listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published whether this computer vision feature consumes AI Builder credits, Copilot Credits or another meter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Power Automate\" \"computer vision\" desktop flows licensing AI Builder Copilot Credits premium; opened premium-features and licensing/types; read AI Builder licensing and Copilot Credits search excerpts. None identifies this feature as metered.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "Computer-vision-specific prerequisites, including its minimum desktop version, are not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Power Automate\" \"computer vision\" desktop flows screen images processing retention region attended unattended prerequisites; opened ui-elements and virtual-desktops; read requirements search excerpts. No feature-specific prerequisites were returned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The data policy control is reached through Security > Data and privacy > Data policy > policy > Edit policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/connector-action-control",
+      "quote": "On the Data protection and privacy page, select Data policy. Select an existing policy on the command bar and then select Edit policy",
+      "severity": "minor",
+      "fix": "Keep the path, which correctly ends at the policy editor, and add this clause to controls[1].note: 'In the policy editor, explicitly move each desktop flow module into Business, Non-business or Blocked to enforce its classification.' This completes the early-stopping path using https://learn.microsoft.com/power-automate/prevent-data-loss, which is already cited."
+    },
+    {
+      "n": 38,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-ConnectorsToPolicy -PolicyName <policy GUID> -Connectors <desktop flow module objects> -Classification Blocked puts those modules in the policy's Blocked group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy",
+      "quote": "Add-ConnectorsToPolicy\n    [-PolicyName] <String>\n    [-Classification] <String>\n    [-Connectors] <Object[]>\n    [[-ApiVersion] <String>]\n    [<CommonParameters>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The UI automation module identifier is providers/Microsoft.ProcessSimple/operationGroups/DesktopFlow.UIAutomation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+      "quote": "providers/Microsoft.ProcessSimple/operationGroups/DesktopFlow.UIAutomation UI automation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Desktop flow action groups are hidden in the policy editor by default until Show desktop flow actions in DLP policies is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+      "quote": "By default, desktop flow action groups don't appear when you're creating a DLP policy. You need to turn on the Show desktop flow actions in DLP policies setting in your tenant settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls: tenant setting path",
+      "type": "admin-path",
+      "claim": "The desktop flow visibility setting is under Power Platform admin center > Settings > Tenant settings > Desktop flow actions in DLP.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+      "quote": "On the left side panel, select Settings. On the Tenant settings page, select Desktop flow actions in DLP.",
+      "severity": "minor",
+      "fix": "The cited DLP page supports this route, but the already-cited https://learn.microsoft.com/power-platform/admin/tenant-settings instead documents Manage > Tenant settings. Replace the prose path with 'Power Platform admin center > Manage > Tenant settings > Desktop flow actions in DLP > Show desktop flow actions in DLP policies', and add 'The DLP creation page still describes the older Settings route.'"
+    },
+    {
+      "n": 42,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Show desktop flow actions in DLP policies setting cannot be changed after it is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+      "quote": "After this setting is enabled, it can't be changed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "PowerShell can add desktop flow modules to policies without enabling that visibility setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+      "quote": "If you don't want to turn on the Show desktop flow actions in DLP policies setting, you can use the following PowerShell script to add all desktop flow modules to the Blocked group of a DLP policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Only explicitly classified desktop flow modules are enforced, even if the default group is Blocked.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+      "quote": "Desktop flow modules that aren't explicitly added to any group aren't subject to the default group classification and aren't blocked, even if the default group is set to Blocked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Adding desktop flow modules to a policy can unexpectedly suspend noncompliant flows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+      "quote": "If your administrator creates or updates the DLP policy without noticing the new modules, desktop flows can be unexpectedly suspended.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0]; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not documented a computer-vision-specific tenant switch in either the admin UI or automation surface.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Power Automate\" \"computer vision\" desktop flows default enable tenant settings PowerShell API; opened tenant-settings and ui-elements; read Set-TenantSettings and list-tenantsettings search excerpts. None specifies a computer vision switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Group Policy objects can govern Power Automate for desktop usage, including restrictions to environments or regions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+      "quote": "You can govern Power Automate for desktop flows through Group Policy objects (GPO). This governance allows you to turn on or off desktop flows for actions such as to restrict to a set of environments or regions, limit use of account types, and restrict manual updates.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-01T05:53:28.728Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=581789",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/desktop-flows/ui-elements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/desktop-flows/virtual-desktops",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/desktop-flows/ui-elements-fallback-mechanism",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/troubleshoot/power-platform/power-automate/desktop-flows/ui-automation/element-picker-cant-see-elements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/desktop-flows/premium-features",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/tenant-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/connector-action-control",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which desktop flow modules, including UI automation, flows in an environment may use (data policy)",
+        "docs": "https://learn.microsoft.com/power-platform/admin/connector-action-control",
+        "reachable": true,
+        "segments": [
+          "Security",
+          "Data and privacy",
+          "Data policy",
+          "Edit policy"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which desktop flow modules, including UI automation, flows in an environment may use (data policy)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy",
+        "reachable": true,
+        "token": "Add-ConnectorsToPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -12,7 +12,7 @@ platforms: ["Android","iOS"]
 targetDate: "April CY2026"
 previewDate: "November CY2025"
 risk: "medium"
-cost: "low"
+cost: "medium"
 impact: "medium"
 defaultState: "user-opt-in"
 action: "prepare"
@@ -68,19 +68,23 @@ changes:
     note: "New briefing: Copilot voice inbox triage in Outlook for iOS and Android, launched; no admin toggle for voice, licence-gated per Microsoft's FAQ."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 47 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected the cost rating to medium to match the paid add-on Copilot licence voice requires, and removed an unsupported comparison with earlier Copilot behaviour in Outlook mobile."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 45
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "9a1e30773428de128bdd9bf5e3a0e04e"
+  claims: 49
+  confirmed: 49
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "32c849ea25f35cb62518b101832545c3"
 ---
 
 ## What's changing
@@ -93,7 +97,7 @@ The roadmap record shows the item as **Launched**, with a preview date of Novemb
 
 ## Why it matters
 
-This moves Copilot in Outlook mobile from answering questions to changing mail on a spoken instruction. A misheard or over-broad request can archive or mark as read messages the user has not seen, and the summaries are spoken aloud, so email content can be overheard in a car, on a train or in an open office. Microsoft states there is no feature-specific toggle for admins to turn off voice in Copilot, so voice is available to licensed users who choose to start it.
+Copilot in Outlook mobile can change mail on a spoken instruction. A misheard or over-broad request can archive or mark as read messages the user has not seen, and the summaries are spoken aloud, so email content can be overheard in a car, on a train or in an open office. Microsoft states there is no feature-specific toggle for admins to turn off voice in Copilot, so voice is available to licensed users who choose to start it.
 
 The practical levers are the Copilot licence and user guidance. Expect service desk calls from users who cannot find mail that a voice session archived or marked as read, and plan the briefing for licensed mobile users before they find the button themselves.
 
@@ -165,13 +169,12 @@ Microsoft's voice FAQ states that there is no feature-specific toggle for admins
 
 <!-- rationale
 risk: Medium. Voice can change message state in the user's mailbox (flag, pin, archive, mark as read) and reads email aloud, and Microsoft states there is no feature-specific admin toggle to turn voice off.
-cost: Low. Microsoft's voice FAQ ties voice to a Microsoft Copilot licence; no separate price for voice is published, so the known cost is user communication and service desk time.
+cost: Medium. Voice currently requires a Microsoft Copilot licence, and Microsoft describes Microsoft 365 Copilot as a paid add-on. No Outlook mobile voice-specific price is published; communication and service desk time are additional indirect costs.
 impact: Medium. Users of Outlook for iOS and Android who hold a Copilot licence notice it; others do not see voice, according to Microsoft's FAQ.
 -->
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: opening sentence / behaviour: Before this feature, Copilot in Outlook mobile answered questions rather than changing mail. | Found: Searched: 'Outlook mobile Copilot previously triage'; read the roadmap description, voice FAQ and September 2026 Copilot release-note excerpts. None establishes that Outlook mobile previously only answered questions. | Fix: Replace the opening sentence with: 'Copilot in Outlook mobile can change mail on a spoken instruction.' The roadmap description supports that statement without making an unsupported historical comparison.
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The cost is low, meaning indirect costs only, despite the page's established paid add-on licence requirement. | Found: cost: "low"; licensing.model: "add-on"; "Microsoft's Windows Copilot management page describes Microsoft 365 Copilot as a paid add-on licence." | Fix: Set cost to 'medium'. Replace the cost rationale with: 'Medium. Voice currently requires a Microsoft Copilot licence, and Microsoft describes Microsoft 365 Copilot as a paid add-on. No Outlook mobile voice-specific price is published; communication and service desk time are additional indirect costs.' This matches the schema's add-on-licences-for-a-subset scale.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Microsoft describes Microsoft 365 Copilot as a paid add-on, supporting the add-on licensing model and medium cost. | Found: For users with the paid add-on Microsoft 365 Copilot license, they can toggle between web and work within the Microsoft Copilot app. | Fix: Add to licensing notes and the Licence paragraph: "Microsoft's licensing page also says Microsoft 365 E7 includes Copilot, so a separate Copilot add-on is not required for that plan." Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, which states "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on". Qualify the cost rationale as "Medium for users needing the paid Copilot add-on; Microsoft 365 E7 includes Copilot." | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
 -->

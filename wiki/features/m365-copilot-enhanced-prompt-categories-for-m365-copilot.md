@@ -31,6 +31,9 @@ sources:
   - title: "Advanced analysis metrics"
     url: "https://learn.microsoft.com/viva/insights/advanced/reference/metrics"
     kind: "learn"
+  - title: "Add-VivaModuleFeaturePolicy"
+    url: "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 581736"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=581736"
     kind: "roadmap"
@@ -70,19 +73,23 @@ changes:
     note: "New briefing: Copilot Dashboard plans 13 prompt categories and 41 subcategories in place of the four legacy Copilot Chat categories."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected: Scope now notes that in PIM-enabled tenants Global Administrators may need to be added to the dashboard explicitly; removed an unsupported claim that dashboard access is unchanged; added the cmdlet reference."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 61 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 54
+  claims: 61
+  confirmed: 60
   unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "43eb66da5478c2bb419f915ff171cb3f"
+  contradicted: 0
+  attempts: 0
+  hash: "71781a67487f6bb160cabc62e6563a9b"
 ---
 
 ## What's changing
@@ -106,7 +113,7 @@ The finer breakdown also says more about what employees ask Copilot. The data is
 - People excluded through the dashboard's exclusion list are not shown in its aggregates, and the new categories sit inside the same dashboard.
 
 **Security & identity**
-- No change to who can open the dashboard. Access is still granted through the Viva Insights web app controls, and some leaders are enabled automatically from the Microsoft Entra ID manager hierarchy.
+- Access is granted through the Viva Insights web app controls, and some leaders are enabled automatically from the Microsoft Entra ID manager hierarchy.
 
 **Autonomy & actions**
 - No change: this is a reporting view and takes no action.
@@ -123,7 +130,7 @@ No meter is documented for the dashboard on that page, and no licence, price or 
 ## Scope
 
 - **Who is counted:** Copilot Chat prompts by users with a Microsoft 365 Copilot licence (roadmap item).
-- **Who sees it:** people with Copilot Dashboard access in the Viva Insights web app, including Global Administrators and leaders enabled automatically from Entra ID data.
+- **Who sees it:** people with Copilot Dashboard access in the Viva Insights web app, including Global Administrators and leaders enabled automatically from Entra ID data. In PIM-enabled tenants, Global Administrators might not have dashboard access and may need to be added explicitly ([Copilot Dashboard page](https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard#how-automatic-access-to-the-copilot-dashboard-is-determined)).
 - **Who configures it:** the AI Administrator manages dashboard access and the exclusion list; the AI Administrator or Viva Insights Administrator sets the minimum group size; Microsoft 365 Global Administrators can manage all these settings.
 - **Cloud and platform:** Worldwide (Standard Multi-Tenant), web, as the roadmap record lists them.
 - **Not stated:** whether the change rolls out to all tenants together, and whether tenants with 1 to 49 Copilot licences get the full breakdown.
@@ -175,11 +182,8 @@ cost: Low. The Copilot Dashboard comes with Microsoft 365 or Office 365 business
 impact: Low. Only people with access to the Copilot Dashboard (leaders, analysts, AI and Viva Insights administrators) see the new categories; Copilot Chat users see no change.
 -->
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The enhanced categories make no change to who can open the dashboard. | Found: Searched: enhanced prompt categories rollout admin action; "enhanced prompt categories" "Copilot". Read roadmap, dashboard and settings pages. Existing access controls are documented, but no text states that this future change leaves access unchanged. | Fix: Remove 'No change to who can open the dashboard.' Retain the following description of existing Viva Insights web app access controls.
-- [contradicted, blocker] Scope: Who sees it / role: Global Administrators have dashboard access without the PIM qualification. | Found: If you're a Privileged Identity Management (PIM) enabled tenant, global admins might not have access to the Copilot Dashboard. If you want to give global admins access to the Copilot Dashboard, add them explicitly using these steps. | Fix: Add to 'Who sees it': 'In PIM-enabled tenants, Global Administrators might not have dashboard access and may need to be added explicitly.' Cite https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard#how-automatic-access-to-the-copilot-dashboard-is-determined. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard#how-automatic-access-to-the-copilot-dashboard-is-determined
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls / command: Add-VivaModuleFeaturePolicy with ModuleId VivaInsights, FeatureId 'Viva Insights web app', IsFeatureEnabled $false and Everyone disables web-app access tenant-wide. | Found: Add-VivaModuleFeaturePolicy -FeatureId <String> -IsFeatureEnabled <Boolean> -ModuleId <String> -Name <String> [-Confirm] [-Everyone] | Fix: Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy to sources. The cited dashboard-settings page supplies the feature values; the cmdlet reference independently verifies the printed command syntax and parameters. | Source: https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy
+- [unsupported, minor] rationale: impact / behaviour: Copilot Chat users see no change. | Found: Searched: "Copilot Dashboard" "enhanced prompt categories" "Copilot Chat" user experience change. Read roadmap record and opened Copilot Dashboard and Advanced analysis metrics; none explicitly states that the Copilot Chat user experience remains unchanged. | Fix: Remove the clause '; Copilot Chat users see no change' from the impact rationale.
 -->
