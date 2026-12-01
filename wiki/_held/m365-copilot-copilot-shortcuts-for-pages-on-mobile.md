@@ -40,6 +40,9 @@ sources:
   - title: "Get started with the Microsoft Copilot app"
     url: "https://learn.microsoft.com/copilot/plan/copilot-app-overview"
     kind: "learn"
+  - title: "Use eDiscovery with Copilot Pages"
+    url: "https://learn.microsoft.com/microsoft-365/loop/copilot-pages-ediscovery"
+    kind: "learn"
 videos: []
 related: ["m365-copilot-use-copilot-to-make-on-canvas-edits-on-pages","m365-copilot-increased-efficiency-with-auto-generated-copilot-pages","cloud-policy","copilot-notebooks","m365-app-new-copilot-notebooks-design-in-the-m365-copilot-app-android"]
 controls:
@@ -65,19 +68,23 @@ changes:
     note: "New briefing: Copilot Shortcuts for Pages on Android, with the Pages Cloud Policy control and its licensing requirement."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected: the page no longer says disabling the Pages policy removes the shortcuts or decides who has Pages on mobile; existing Pages stay viewable and editable. Added the eDiscovery page as a source."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 46
+  claims: 50
+  confirmed: 48
   unconfirmed: 1
   contradicted: 1
-  attempts: 1
-  hash: "8a319db3c68c95bb75363374a91ace45"
+  attempts: 2
+  hash: "986b56dedebb87776102a6fdf0738f70"
 ---
 
 ## What's changing
@@ -106,7 +113,7 @@ Microsoft has not stated what happens on arrival: whether the shortcuts appear f
 - According to the roadmap, a suggested prompt edits a Page. Microsoft has not said whether the user sees or approves each edit before it is saved to a shared Page. Confirm this before telling users the feature is safe for shared Pages.
 
 **Change & support**
-- Microsoft documents no switch for the shortcuts alone. To remove them you would have to disable **Create and view Copilot Pages and Copilot Notebooks**. Microsoft's policy page says users then cannot create new Pages, but existing Pages are not deleted and users can still view and edit them where they have permission.
+- Microsoft documents no switch for the shortcuts alone. If **Create and view Copilot Pages and Copilot Notebooks** is disabled, Microsoft's policy page says users cannot create new Pages, but existing Pages are not deleted and users can still view and edit them where they have permission.
 
 ## Cost and licensing
 
@@ -127,7 +134,7 @@ Microsoft has not stated what happens on arrival: whether the shortcuts appear f
 ## Governance guidance
 
 ### Before rollout
-- Check whether a Cloud Policy configuration in the Microsoft 365 Apps admin center already sets **Create and view Copilot Pages and Copilot Notebooks** for any group. That setting decides who has Pages on mobile at all.
+- Check whether a Cloud Policy configuration in the Microsoft 365 Apps admin center already sets **Create and view Copilot Pages and Copilot Notebooks** for any group. That setting controls creation and integration; users with permission can still view and edit existing Pages when creation is disabled.
 - Confirm which licence your Android users hold for Copilot. Microsoft has not said whether the shortcuts need Microsoft 365 Copilot.
 - Prepare a short note for Android users. Explain that a suggested prompt can change a Page that colleagues can see.
 
@@ -169,8 +176,9 @@ impact: Low. Only Android users who open Copilot Pages on mobile will see the su
 <!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Change & support / applicability: Disabling Create and view Copilot Pages and Copilot Notebooks removes the shortcuts. | Found: Searched: "Copilot Pages" "Shortcuts" admin policy disable editing identity. Opened cpcn-admin-configuration; it documents blocking creation while existing items remain editable, not removal of shortcuts from existing Pages. | Fix: Remove 'To remove them you would have to disable Create and view Copilot Pages and Copilot Notebooks.' Retain the following documented explanation that disabling the policy blocks new Pages but preserves viewing and editing of existing Pages.
-- [contradicted, blocker] Governance guidance: Before rollout / applicability: The Pages policy decides who has Pages on mobile at all. | Found: The Pages module is visible in the Microsoft Copilot app ... Existing Copilot Pages and Notebooks aren't deleted. Users can still view and edit existing items if they have permission. | Fix: Replace 'That setting decides who has Pages on mobile at all.' with 'That setting controls creation and integration; users with permission can still view and edit existing Pages when creation is disabled.' | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+- [unsupported, blocker] summary / applicability: There is no separate switch for this feature. | Found: Searched: Copilot Shortcuts Pages mobile disable setting editing prompts confirmation 529858. Read Pages admin policies, Cloud Policy overview and TCM Copilot resources; none states that no separate switch exists. Searches establish only a documentation gap. | Fix: Replace 'there is no separate switch for this feature' with 'no separate switch is documented for this feature'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Governance guidance / behaviour: Copilot edits to a shared Page are visible to collaborators. | Found: This technology enables real-time coauthoring by users and Copilot while keeping content synchronized for collaborators. | Fix: Add https://learn.microsoft.com/microsoft-365/loop/copilot-pages-ediscovery to sources to support the shared-content synchronization premise. | Source: https://learn.microsoft.com/microsoft-365/loop/copilot-pages-ediscovery?view=o365-worldwide
+- [supported, minor] What's changing; Data exposure; rationale: risk / behaviour: Pages live in the user-owned SharePoint Embedded container shared with Loop My workspace. | Found: Copilot Pages (`.page` files) and Copilot Notebooks are stored in the same user-owned SharePoint Embedded container used by Loop My workspace. | Fix: Acknowledge the disagreement wherever storage is stated unconditionally: 'The admin policies page describes Pages in the user-owned SharePoint Embedded container shared with Loop My workspace. The storage overview instead says Pages are stored in OneDrive for Business, with only Pages created before November 2025 remaining in SharePoint Embedded.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+- [supported, minor] Data exposure; Cost and licensing; rationale: cost / cost: Pages storage counts towards the organisation's SharePoint quota. | Found: Storage counts toward your organization's overall SharePoint quota. | Fix: Replace unconditional quota statements with: 'The admin policies page says Pages storage counts towards the organisation's SharePoint quota. The storage overview instead says current Pages count against the user's OneDrive storage limit and applies the SharePoint quota to legacy Pages created before November 2025.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The storage-review checklist step has a corresponding controls-table row. | Found: Checklist: 'Review Pages storage in the SharePoint admin center.' The controls table has only the Pages creation policy and the undocumented separate Shortcuts switch. | Fix: Remove the checklist bullet 'Review Pages storage in the SharePoint admin center. The container appears there with the application name Loop.' It names a storage-review control that has no table row.
 -->

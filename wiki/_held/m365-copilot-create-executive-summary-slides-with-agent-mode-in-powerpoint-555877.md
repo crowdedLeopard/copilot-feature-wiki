@@ -73,18 +73,20 @@ changes:
     note: "Corrected after the independent check: Graph licence permission scopes, rollout wording (safe deployment model) and the third-party cookie prerequisite for PowerPoint on the web."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-25"
+  status: "held"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 46
+  confirmed: 44
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "f3116bcea7ac4909ebbb9ddcdd2f7143"
 ---
 
@@ -181,8 +183,11 @@ cost: Low. Microsoft's Copilot overview lists Copilot in PowerPoint under the Ba
 impact: Low. People who build decks with Copilot in PowerPoint on the web notice it; the roadmap item names no change for other users and no administrator step.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] summary; licensing.notes; Cost and licensing; Scope; controls[0].note; Open questions / licensing: Which licence experience covers executive summary slides with Agent Mode is not yet published. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote [footnote 2]. Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Replace the repeated unknown-entitlement statements with: 'Agent Mode is now called Edit with Copilot. The Microsoft Copilot service description lists Edit with Copilot in PowerPoint as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot license; Microsoft does not separately name executive summary slides in that table.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot and https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office, which states that editing was previously marketed as Agent Mode. Retain the narrower open question about any limit specific to executive summary slides. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [contradicted, blocker] front matter: licensing.model / licensing: Mixed is the documented entitlement model for executive summary slides with Agent Mode. | Found: Copilot Chat in Word, Excel, PowerPoint, and OneNote [footnote 6]; Edit with Copilot in Word, Excel, PowerPoint, and OneNote [footnote 2]. | Fix: Set licensing.model to 'included' for this option inside the Premium editing experience, and set its notes to: 'The Microsoft Copilot service description lists Edit with Copilot in PowerPoint, formerly Agent Mode, as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot license. It does not separately list executive summary slides.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot and https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office. Do not infer this editing feature's entitlement from the Basic chat entitlement. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout / admin-path: The checklist gives Users > Active users > Licenses and Apps as the route to checking a user's licences. | Found: In the admin center, go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section | Fix: Replace the checklist path with 'Users > Active users > user > Licenses and Apps > Licenses', matching the table and https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
+- [supported, minor] Governance guidance: Before rollout / admin-path: Users > Active users > Licenses and Apps is the checklist route for checking a user's licences. | Found: In the admin center, go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section | Fix: Replace the checklist path with 'Users > Active users > user > Licenses and Apps > Licenses', matching controls[0].ui and https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
 -->

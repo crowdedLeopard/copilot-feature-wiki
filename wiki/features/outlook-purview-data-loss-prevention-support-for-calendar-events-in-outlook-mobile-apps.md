@@ -83,17 +83,19 @@ changes:
     note: "Corrected the Purview portal row to cite the Exchange email DLP policy page; added the policy configuration steps to the Cloud Policy path; licensing now cites the Purview service description (DLP for Exchange Online), with calendar-specific licensing still unpublished."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 54
+  confirmed: 53
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "8d18746f634a4fbac54589a690c4b7bd"
 ---
@@ -191,8 +193,9 @@ cost: Low. The only cost the sources show is admin and communication time; Micro
 impact: Medium. Outlook for iOS and Android users who write meeting invites within a DLP policy's scope would notice policy tips and any enforcement; the roadmap item names no other audience.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Solutions > Data Loss Prevention > Policies > + Create policy in the Purview portal starts configuration of DLP scope and mode. | Found: Open the Data loss prevention solution and go to Policies > + Create policy. ... Select only the Exchange email location. ... Select Next, then select Run the policy in simulation mode. | Fix: The entry point is correct but stops before scope and mode. For the cited simulation procedure, use 'Solutions > Data Loss Prevention > Policies > + Create policy > Enterprise applications & devices > Categories > Custom > Regulations > Custom > Assign admin units > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > Run the policy in simulation mode'; explain in the note that rule fields are completed between Create rule and policy mode. Add https://learn.microsoft.com/purview/purview-portal to sources for the Solutions navigation; keep the existing DLP procedure as ui.docs. | Source: https://learn.microsoft.com/purview/dlp-create-policy-cc-email
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Solutions > Data Loss Prevention > Policies > + Create policy in the Microsoft Purview portal is the entry point for configuring the policy's scope and mode. | Found: Open the Data loss prevention solution and go to Policies > + Create policy. ... Select only the Exchange email location. ... Select Next, then select Run the policy in simulation mode. | Fix: The entry point is correct but stops early. For the cited simulation procedure give 'Solutions > Data Loss Prevention > Policies > + Create policy > Enterprise applications & devices > Custom (Categories) > Custom (Regulations) > Assign admin units > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > Run the policy in simulation mode'. Note that rule fields are completed after Create rule and before selecting the policy mode. Add https://learn.microsoft.com/purview/purview-portal to sources for the Solutions navigation; retain https://learn.microsoft.com/purview/dlp-create-policy-cc-email as ui.docs. | Source: https://learn.microsoft.com/purview/dlp-create-policy-cc-email
+- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: The checklist's instruction to review block and override rule actions is represented in the controls table. | Found: note which use block or override actions that would matter for meeting invites ... Whether Outlook ... shows Purview DLP policy tips ... Which mailboxes a DLP policy covers, and whether it simulates or enforces | Fix: The first Before rollout bullet names block and override rule-action controls that have no table row. Remove 'and note which use block or override actions that would matter for meeting invites' from that bullet; do not add a control row as part of this correction.
 -->

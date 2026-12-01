@@ -98,15 +98,17 @@ changes:
     note: "Corrected after the independent check: removed the open question about Microsoft 365 Copilot (Basic) entitlement to Work IQ, which the Microsoft Copilot overview answers."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-11-25"
+  date: "2026-12-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0

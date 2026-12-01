@@ -74,19 +74,23 @@ changes:
     note: "New briefing: planned increase to the 25-meeting limit on meeting results in Copilot responses; no admin setting documented."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 36 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected: a longer meeting list is described as organisational data the user has permission to view, not only their own calendar; the licence-holder route now covers group-based assignments."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 35 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 34
+  claims: 35
+  confirmed: 35
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "16c08ad36b9bd3f329592df5bc42c9fd"
+  contradicted: 0
+  attempts: 0
+  hash: "15becfe33bdc64fc0393e8d0b3e757d5"
 ---
 
 ## What's changing
@@ -99,7 +103,7 @@ The roadmap item is **In development**, targeted for **June CY2026**, in General
 
 ## Why it matters
 
-This is a change in how much Copilot returns, not in what it can reach. A user who asks Copilot about their week, or for meetings on a subject, may get a longer list than before. Microsoft states that Copilot only surfaces organisational data to which individual users have at least view permissions, so the meetings in a longer list are ones the user could already find in their own calendar.
+This is a change in how much Copilot returns, not in what it can reach. A user who asks Copilot about their week, or for meetings on a subject, may get a longer list than before. Microsoft states that Copilot only surfaces organisational data to which individual users have at least view permissions, so a longer list still contains organisational data the user has permission to view.
 
 Microsoft has not stated what happens on arrival. No source says any setting or existing behaviour beyond the result count changes. Expect the effect to show in support questions ("why does Copilot now list 40 meetings?") and in adoption guidance that mentions the 25-meeting ceiling, rather than in admin work.
 
@@ -136,7 +140,7 @@ The indirect cost is small: updating user guidance and answering questions about
 ## Governance guidance
 
 ### Before rollout
-- Identify which users hold a Microsoft Copilot licence (Microsoft 365 admin center > Billing > Licenses) so communication reaches the people who will see longer meeting lists.
+- Identify which users hold a Microsoft Copilot licence (Microsoft 365 admin center > Billing > Licenses > product) so communication reaches the people who will see longer meeting lists. Group-based assignments appear as groups; view their members under Teams & groups > Active teams & groups.
 - Find any adoption material or help-desk scripts that mention the 25-meeting limit and mark them for update.
 
 ### At rollout
@@ -145,7 +149,7 @@ The indirect cost is small: updating user guidance and answering questions about
 
 ### After rollout
 - Review help-desk tickets about Copilot meeting answers for confusion over longer lists or meetings users did not expect to see.
-- Treat a report of an unexpected meeting in a Copilot answer as a permissions question: Copilot surfaces only data the user can already view, so check who has access to that meeting.
+- Treat a report of an unexpected meeting in a Copilot answer as a permissions question: Copilot surfaces only data the user can already view.
 
 ## Governance controls
 
@@ -174,13 +178,4 @@ The licence row governs access to Microsoft Copilot as a whole, not this change 
 risk: Low. Copilot lists more of the meetings it can already find; Microsoft states Copilot only surfaces organisational data the user has at least view permissions to, so nothing newly reachable is described.
 cost: Low. The change sits inside Microsoft Copilot, which needs the Microsoft Copilot licence (in Microsoft 365 E7 or an add-on); no separate licence or meter for it is published, so the cost is user communication.
 impact: Medium. Copilot users with busy calendars notice longer meeting lists in responses; administrators have nothing to configure.
--->
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: first paragraph / behaviour: The meetings in a longer list are ones the user could already find in their own calendar. | Found: Delegates with calendar access can now search for another user's meetings directly in Copilot Chat. | Fix: Replace 'so the meetings in a longer list are ones the user could already find in their own calendar' with 'so a longer list still contains organisational data the user has permission to view'. Existing permissions do not restrict Copilot meeting searches to the user's own calendar. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes#march-24,-2026
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Billing > Licenses is the route given to identify users holding a Microsoft Copilot licence. | Found: Direct user assignments If a license is assigned directly to a user, the user appears individually in the list of assignments for that product. | Fix: Replace the parenthetical route with 'Microsoft 365 admin center > Billing > Licenses > product'. Add: 'Group-based assignments appear as groups; view their members under Teams & groups > Active teams & groups.' The cited page documents both qualifications. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
-- [contradicted, minor] Governance guidance: After rollout, second bullet / consistency: The checklist tells administrators to check meeting access permissions, but that control has no row in the controls table. | Found: check who has access to that meeting; controls table: Switch or setting for the number of meeting results Copilot returns; Which users hold a Microsoft Copilot licence | Fix: Remove 'so check who has access to that meeting' from the checklist bullet; the permission-review step has no corresponding control row. Retain the supported explanation that Copilot surfaces data the user can already view.
 -->

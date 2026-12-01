@@ -70,10 +70,12 @@ changes:
     note: "Corrected after the independent check: the release-notes entry is marked Windows, licensing model is now included, and unsupported web steps, the one-prompt wording and the permissions-review step were removed."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-25"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"

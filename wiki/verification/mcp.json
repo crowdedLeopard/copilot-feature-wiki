@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "MCP (Model Context Protocol): how agents reach tools, and where you can stop them",
   "status": "verified",
-  "date": "2026-11-26",
+  "date": "2026-12-01",
   "version": 8,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -12,274 +12,269 @@
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "pass",
-  "notes": [
-    "claim 47: type \"limit\" is not in the contract, recorded as behaviour",
-    "claim 95: type \"limit\" is not in the contract, recorded as behaviour",
-    "claim 99: type \"limit\" is not in the contract, recorded as behaviour",
-    "claim 115: type \"limit\" is not in the contract, recorded as behaviour"
-  ],
+  "notes": [],
   "hold": null,
   "counts": {
-    "claims": 130,
-    "confirmed": 130,
+    "claims": 115,
+    "confirmed": 115,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The documented controls, commands and licensing statements are supported by Microsoft documentation. Registry blocking and tool toggles are correctly limited to governed pathways and supported gateway experiences; the failed pre-check fetches did not indicate missing documentation.",
+  "summary": "The documented controls, commands and licensing statements are supported by Microsoft's current documentation. The changed federated connectors overview still supports the page, including its connector availability controls and qualified description of write actions.",
   "claims": [
     {
       "n": 1,
       "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "Tenant MCP server blocking is at Microsoft 365 admin center > Agents > Tools > Registry > MCP server > Block.",
+      "claim": "Microsoft 365 admin center > Agents > Tools > Registry > MCP server > Block controls server availability through governed pathways.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "Select Agents > Tools, and then select the Registry tab. ... Select an MCP server from the list to open its overview pane. ... Select Block to restrict the server across your organization, or Unblock to restore access to a previously blocked server.",
+      "quote": "Select **Agents** > **Tools**, and then select the **Registry** tab. ... Select an MCP server from the list to open its overview pane. ... Select **Block** to restrict the server across your organization",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "controls[0].api; Open questions",
-      "type": "absence",
-      "claim": "No PowerShell, Graph or REST operation is documented for Microsoft 365 admin center MCP server blocking.",
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Agents > Tools > Registry > MCP server > Tools > Enabled / Disabled toggle > Save manages individual supported tools.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph beta agent tools MCP servers block enabled policy configuration resources; Graph MCP server block individual tool enabled registry approval API PowerShell Agent 365. Read manage-plugins-skills-mcp-servers, develop-mcp and Agent 365 gateway search excerpts; no matching call.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Select the **Tools** tab. The list shows every tool the server exposes, along with its description and an **Enabled** or **Disabled** toggle. ... Turn individual tools on or off as needed. ... Select **Save** to apply your changes",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "controls[1].ui",
+      "where": "controls[2].ui",
       "type": "admin-path",
-      "claim": "Individual supported MCP tools are managed at Microsoft 365 admin center > Agents > Tools > Registry > MCP server > Tools > Enabled / Disabled toggle > Save.",
+      "claim": "Microsoft 365 admin center > Agents > Tools > Requests (preview) > MCP server request > Approve is the approval route.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "Select Agents > Tools, and then select the Registry tab. ... Select the Tools tab. The list shows every tool the server exposes, along with its description and an Enabled or Disabled toggle. ... Select Save to apply your changes, or Discard changes to cancel.",
+      "quote": "Select **Agents** > **Tools**, and then select the **Requests (preview)** tab. ... Review the server name, publisher, requester, and request date. ... Select **Approve** to make the server available in the organizational registry",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "controls[1].api; Open questions",
-      "type": "absence",
-      "claim": "No PowerShell, Graph or REST operation is documented for individual MCP tool toggles in the Microsoft 365 admin center.",
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Agents > Settings > Agent and plugin access controls allowed publisher types, including connectors and MCP servers.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Graph MCP server block individual tool enabled registry approval API PowerShell Agent 365; Microsoft Graph beta agent tools MCP servers block enabled policy configuration resources. Read manage-plugins-skills-mcp-servers and Azure Agent 365 gateway excerpts; no matching toggle API.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "Agent and plugin access controls which types of agents and plugins, including connectors and MCP servers, are available in your organization. ... go to **Agents** > **Settings** > **Agent and plugin access**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "MCP registration requests are approved at Microsoft 365 admin center > Agents > Tools > Requests (preview) > MCP server request > Approve.",
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply allowed-agent-type settings through an applyOnce baseline.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "Select Agents > Tools, and then select the Requests (preview) tab. ... Review the server information and declared tools for accuracy and compliance. ... Select Approve to make the server available in the organizational registry, or Reject to deny the request.",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "Create a new ... object that ... applies a desired-state baseline once in `applyOnce` mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "controls[2].api",
-      "type": "absence",
-      "claim": "No automation operation is documented for approving Microsoft 365 admin center MCP registration requests.",
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Agents > Settings > User access controls who can use agents and plugins, including MCP servers.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph Agent 365 MCP server registration approve request API. Read develop-mcp and manage-plugins-skills-mcp-servers; reviewed BYO, agentRegistration and developer-experience search excerpts. Registration and permission grants are not request approval; no approval call found.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+      "quote": "Plugins include tools, MCP servers, connectors, skills, and other AI artifacts. ... Select **Agents** > **Settings** > **User access** to manage your organization's agents and plugins.",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "controls[3].ui",
-      "type": "admin-path",
-      "claim": "Publisher-type availability is configured at Microsoft 365 admin center > Agents > Settings > Agent and plugin access.",
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply User access settings through an applyOnce baseline.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "Agent and plugin access controls which types of agents and plugins, including connectors and MCP servers, are available in your organization. ... In the Microsoft 365 admin center, go to Agents > Settings > Agent and plugin access.",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "An active `applyOnce` monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "controls[3].api",
-      "type": "command",
-      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply the allowedagenttypes baseline once.",
+      "where": "controls[5].ui",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Copilot > Connectors > Your connections exposes connector Enable / Disable and Staged rollout > Add staging.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "**Enable / Disable** | **Copilot** > **Connectors** > **Your connections** ... Limit a connector to specific users or Microsoft Entra ID groups by choosing **Add staging** in the **Staged rollout** column.",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "controls[4].ui",
+      "where": "controls[6].ui",
       "type": "admin-path",
-      "claim": "Tenant agent and plugin user access is configured at Microsoft 365 admin center > Agents > Settings > User access.",
+      "claim": "Microsoft 365 admin center > Agents > Tools > Registry > Work IQ MCP > Policy reaches tenant policy when the tab is available.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "Use User access to control how members of your organization access and install agents and plugins. Plugins include tools, MCP servers, connectors, skills, and other AI artifacts. ... Select Agents > Settings > User access to manage your organization's agents and plugins.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
+      "quote": "select **Agents** > **Tools**. ... In the tools registry, select **Work IQ MCP**. ... On the Work IQ MCP details pane, select the **Policy** tab when it's available.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "controls[4].api",
-      "type": "command",
-      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply the useraccess baseline once.",
+      "where": "controls[7].ui",
+      "type": "admin-path",
+      "claim": "Power Platform admin center > Manage > Environment groups > group > Rules > Advanced connector policies > connector > Remove connector blocks a connector or MCP server.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. Its result reports the outcome of the run. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
+      "source": "https://learn.microsoft.com/power-platform/admin/advanced-connector-policies",
+      "quote": "select **Manage**. ... select **Environment groups**. ... Select the **Rules** tab. ... Select **Advanced connector policies**. ... To remove connectors, select them and then select **Remove connector**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "controls[5].ui",
-      "type": "admin-path",
-      "claim": "Federated connector enablement and staging are at Microsoft 365 admin center > Copilot > Connectors > Your connections > connector > Enable / Disable; Staged rollout > Add staging.",
+      "where": "controls[7].api",
+      "type": "command",
+      "claim": "The Power Platform API creates a ruleBasedPolicies policy and assigns it through ruleBasedPolicies/<policyId>/environmentGroups/<environmentGroupId>/assignments using POST and api-version=2024-10-01.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Enable / Disable | Copilot > Connectors > Your connections ... Limit a connector to specific users or Microsoft Entra ID groups by choosing Add staging in the Staged rollout column.",
+      "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies",
+      "quote": "All examples in the article use API version `2024-10-01`. ... Adding ACP to an environment group is a two-part operation: create the policy, then assign it to the group.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "controls[5].api",
-      "type": "absence",
-      "claim": "No automation operation is documented for federated connector enablement or connector-level staging.",
+      "where": "controls[8].ui",
+      "type": "admin-path",
+      "claim": "Power Platform admin center > Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > Assign connectors > connector > Block reaches connector blocking.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: federated connector enable disable staged rollout Microsoft Graph API PowerShell; Microsoft Graph REST PowerShell federated Copilot connectors configuration enable disable staging API. Read federated overview and management pages; inspected custom connector and connectors API excerpts.",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "Select **Security** ... under Settings, select **Data and privacy**. ... select the **Data policy** section. Select **+ New Policy**. ... In the Pre-built connectors page ... **Assign connectors** screen. ... the **Block** action",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "controls[6].ui",
-      "type": "admin-path",
-      "claim": "Work IQ MCP tenant policy is at Microsoft 365 admin center > Agents > Tools > Registry > Work IQ MCP > Policy, when available.",
+      "where": "controls[8].api",
+      "type": "command",
+      "claim": "Add-ConnectorsToPolicy -PolicyName <policy-guid> -Classification Blocked -Connectors <connector-objects> classifies connectors as blocked.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "In the left navigation, select Agents > Tools. ... In the tools registry, select Work IQ MCP. ... On the Work IQ MCP details pane, select the Policy tab when it's available. ... turn policy on or off for the tenant as needed.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy?view=pa-ps-latest",
+      "quote": "Add-ConnectorsToPolicy ... [-PolicyName] <String> ... [-Classification] <String> ... [-Connectors] <Object[]> ... Allowed values are 'General', 'Confidential', and 'Blocked' (for Non-business, Business, and Blocked, respectively).",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "controls[6].api",
-      "type": "absence",
-      "claim": "No automation call is documented for the Work IQ MCP tenant policy control.",
+      "where": "controls[9].ui",
+      "type": "admin-path",
+      "claim": "Power Platform admin center > Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Advanced Settings > client > Is Enabled controls an MCP client.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Work IQ MCP tenant policy settings API PowerShell mutation; Microsoft Graph REST PowerShell Work IQ MCP policy update Allowed Disallowed tenant setting. Read policy-governance-mcp; reviewed Work IQ MCP reference and migration results. No method and endpoint for policy configuration found.",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
+      "quote": "Select **Manage** > **Environments**. ... select **Settings**. ... **Product** > **Features**. ... **Dataverse Model Context Protocol** ... Select **Advanced Settings**. ... Open the client record ... set **Is Enabled** to **Yes**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "controls[7].ui",
-      "type": "admin-path",
-      "claim": "Environment-group connector allowlists are at Power Platform admin center > Manage > Environment groups > group > Rules > Advanced connector policies > connector > Remove connector.",
+      "where": "controls[9].api",
+      "type": "command",
+      "claim": "PATCH <organization URI>/api/data/v9.2/allowedmcpclients(<allowedmcpclientid>) updates an allowed MCP client.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/advanced-connector-policies",
-      "quote": "In the navigation pane, select Manage. ... select Environment groups. ... Select the Rules tab. ... Select Advanced connector policies. ... To remove connectors, select them and then select Remove connector. You can remove any connector to block it.",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/allowedmcpclient?view=dataverse-latest",
+      "quote": "Entity set path: ... [organization URI]/api/data/v9.2/allowedmcpclients ... Primary key: ... allowedmcpclientid ... Operations supported: ... POSTGETPATCHDELETE",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "controls[7].api",
-      "type": "command",
-      "claim": "ACP can be created and assigned using POST /governance/ruleBasedPolicies and POST /governance/ruleBasedPolicies/<policyId>/environmentGroups/<environmentGroupId>/assignments, both with api-version=2024-10-01.",
+      "where": "controls[0].api; Open questions",
+      "type": "absence",
+      "claim": "An automation call for blocking an MCP server in the Microsoft 365 admin center is not yet documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies",
-      "quote": "-Method Post ... \"$apiBaseUrl/governance/ruleBasedPolicies?api-version=$apiVersion\" ... -Method Post ... \"$apiBaseUrl/governance/ruleBasedPolicies/$($policy.id)/environmentGroups/$environmentGroupId/assignments?api-version=$apiVersion\" ... $apiVersion = \"2024-10-01\"",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/graph MCP server block tool registry approve API. Read manage-plugins-skills-mcp-servers, manage-byo-mcp-server and develop-mcp; no such call found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "controls[8].ui",
-      "type": "admin-path",
-      "claim": "Connector blocking is at Power Platform admin center > Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > Assign connectors > connector > Block.",
+      "where": "controls[1].api; Open questions",
+      "type": "absence",
+      "claim": "An automation call for the Microsoft 365 admin center's individual MCP tool toggles is not yet documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
-      "quote": "Select Security in the navigation pane. ... under Settings, select Data and privacy. ... select the Data policy section. Select + New Policy. ... In the Pre-built connectors page ... Assign connectors screen. ... the Block action isn't available",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/graph MCP server block tool registry approve API. Read manage-plugins-skills-mcp-servers and returned Agent 365/AI Gateway guidance; no call found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "controls[8].api",
-      "type": "command",
-      "claim": "Add-ConnectorsToPolicy -PolicyName <policy-guid> -Classification Blocked -Connectors <connector-objects> classifies connectors as blocked in an existing policy.",
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "An automation call for approving requested MCP server registrations is not yet documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy?view=pa-ps-latest",
-      "quote": "Add-ConnectorsToPolicy [-PolicyName] <String> [-Classification] <String> [-Connectors] <Object[]> ... Allowed values are 'General', 'Confidential', and 'Blocked' (for Non-business, Business, and Blocked, respectively). ... The policy name (GUID).",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/graph MCP server block tool registry approve API. Read develop-mcp and approval guidance; develop-mcp approve was removed, with approval in admin center.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "controls[9].ui",
-      "type": "admin-path",
-      "claim": "Dataverse MCP client enablement is at Power Platform admin center > Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Advanced Settings > client > Is Enabled.",
+      "where": "controls[5].api",
+      "type": "absence",
+      "claim": "An automation call for federated connector enablement and staged audiences is not yet documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
-      "quote": "Select Manage > Environments. ... Under Settings, select Product > Features. Scroll down to locate Dataverse Model Context Protocol ... Select Advanced Settings. ... Open the client record you want. ... On the MCP client record, set Is Enabled to Yes.",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/graph federated connector staged rollout enable disable API. Read federated-connectors-overview, manage-federated-connectors and custom-connector search excerpts; no call found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "controls[9].api",
-      "type": "command",
-      "claim": "PATCH <organization URI>/api/data/v9.2/allowedmcpclients(<allowedmcpclientid>) updates an individual allowed MCP client.",
+      "where": "controls[6].api",
+      "type": "absence",
+      "claim": "An automation call for Work IQ MCP tenant policy is not yet documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/allowedmcpclient?view=dataverse-latest",
-      "quote": "An MCP client that is allowed to talk to MCP endpoint ... Entity set path: [organization URI]/api/data/v9.2/allowedmcpclients ... Primary key: allowedmcpclientid ... Operations supported: POST GET PATCH DELETE",
+      "source": null,
+      "quote": "Searched: Work IQ MCP tenant policy enable disable mutations Microsoft Graph REST API PowerShell configuration; site:learn.microsoft.com/graph Work IQ MCP policy settings API mutation. Read policy-governance-mcp and Work IQ search excerpts; no policy-setting operation is documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "controls[0].governs; summary",
-      "type": "applicability",
-      "claim": "MCP blocking governs server usage through Agent 365 and Microsoft 365 admin center pathways.",
+      "where": "controls[4].note",
+      "type": "absence",
+      "claim": "The documented microsoft.agent.useraccess resource does not expose a specific-user list.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "Blocking an MCP server (including WorkIQ MCP) blocks usage through governed Agent 365 and Microsoft 365 admin center (MAC) pathways.",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/graph utcm microsoft.agent.useraccess specific users groups userAssignmentCategory. Read graph/utcm-agent-resources useraccess parameters and baseline; the only documented setting is userAssignmentCategory with everyone or noOne, not a user list.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
       "where": "controls[0].note",
-      "type": "behaviour",
-      "claim": "Unblock restores access to a previously blocked MCP server.",
+      "type": "applicability",
+      "claim": "MCP server blocking governs Agent 365 and Microsoft 365 admin center pathways rather than automatically disabling direct service or API access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "Select Block to restrict the server across your organization, or Unblock to restore access to a previously blocked server.",
+      "quote": "Blocking an MCP server (including WorkIQ MCP) blocks usage through governed Agent 365 and Microsoft 365 admin center (MAC) pathways. It doesn't automatically disable the underlying API or service endpoint outside that governed path unless separately controlled by service and API policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
       "where": "controls[0].note",
-      "type": "applicability",
-      "claim": "Registry blocking does not automatically disable direct underlying API or service access outside the governed path.",
+      "type": "behaviour",
+      "claim": "Unblock restores access to a previously blocked MCP server.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "It doesn't automatically disable the underlying API or service endpoint outside that governed path unless separately controlled by service and API policy.",
+      "quote": "Select **Block** to restrict the server across your organization, or **Unblock** to restore access to a previously blocked server.",
       "severity": null,
       "fix": null
     },
@@ -287,7 +282,7 @@
       "n": 24,
       "where": "controls[1].note; Risks and limits",
       "type": "availability",
-      "claim": "Tool-level granular control is rolling out to tenants.",
+      "claim": "Registry tool-level control is rolling out and supports only specific MCP server types.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "Tool-level granular control is rolling out to tenants and supports only specific types of MCP servers registered on Agent 365.",
@@ -296,20 +291,20 @@
     },
     {
       "n": 25,
-      "where": "controls[1].note; Risks and limits",
-      "type": "availability",
-      "claim": "Tool-level granular control supports only specific registered MCP server types.",
+      "where": "Risks and limits: Tool-level control in the registry",
+      "type": "behaviour",
+      "claim": "A registry MCP server without tool discovery cannot have its individual tools managed there; admins instead control the entire server.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "Tool-level granular control is rolling out to tenants and supports only specific types of MCP servers registered on Agent 365.",
+      "quote": "If an MCP server doesn't support tool discovery ... individual tools aren't available to manage. In this case, use Block or allow an MCP server to control the entire server instead.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[1].governs; Risks and limits",
+      "where": "controls[1].note; Risks and limits",
       "type": "applicability",
-      "claim": "The Agent 365 Tooling Gateway enforces individual tool policy at runtime for supported tools and experiences using that gateway, not automatically across all products.",
+      "claim": "The Agent 365 Tooling Gateway enforces individual-tool policies at runtime for supported tools and experiences using it, not automatically across all products or components.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "The Agent 365 Tooling Gateway enforces the policy at runtime for supported tools and experiences that use the gateway. Don't assume the policy applies across all products or connected components.",
@@ -318,64 +313,42 @@
     },
     {
       "n": 27,
-      "where": "controls[2].governs",
-      "type": "behaviour",
-      "claim": "Registration request approval is required before agents can use a requested MCP server.",
+      "where": "controls[2].note",
+      "type": "availability",
+      "claim": "Bring-your-own MCP server registration is in preview.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/developer/reference/cli/develop-mcp",
-      "quote": "Before any agent can use the server, a tenant administrator must approve it on the Requested Tools page in the Microsoft 365 admin center. Until the administrator approves the request, the server remains unavailable to agents.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-byo-mcp-server",
+      "quote": "By using the Bring Your Own (BYO) MCP server feature, your organization can register its own remote Model Context Protocol (MCP) servers ... This feature is in preview.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
       "where": "controls[2].note",
-      "type": "availability",
-      "claim": "Bring-your-own MCP registration is in preview.",
+      "type": "behaviour",
+      "claim": "The Agent 365 CLI reference mentions both Requested Agents and Requested Tools for pending approvals.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-byo-mcp-server",
-      "quote": "By using the Bring Your Own (BYO) MCP server feature, your organization can register its own remote Model Context Protocol (MCP) servers with Microsoft Agent 365 ... This feature is in preview.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/developer/reference/cli/develop-mcp",
+      "quote": "pending requests are reviewed on the [Requested Agents] ... page. ... a tenant administrator must approve it on the [Requested Tools] ... page",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "controls[2].note",
-      "type": "behaviour",
-      "claim": "The develop-mcp reference mentions both Requested Agents and Requested Tools for pending requests.",
+      "where": "controls[3].note; controls[4].note",
+      "type": "availability",
+      "claim": "The Graph remediation and applyOnce capabilities are in preview.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/developer/reference/cli/develop-mcp",
-      "quote": "pending requests are reviewed on the Requested Agents page. ... Before any agent can use the server, a tenant administrator must approve it on the Requested Tools page",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "These capabilities are available in preview through Microsoft Graph beta.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "controls[3].governs",
-      "type": "applicability",
-      "claim": "Agent and plugin access governs publisher types of agents and plugins, including connectors and MCP servers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "Agent and plugin access controls which types of agents and plugins, including connectors and MCP servers, are available in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
       "where": "controls[3].note; controls[4].note",
       "type": "availability",
-      "claim": "TCM remediation and applyOnce are preview capabilities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
-      "quote": "Tenant Configuration Management (TCM) drift remediation and applyOnce monitors change workload configuration on behalf of the signed-in administrator. These capabilities are available in preview through Microsoft Graph beta.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[3].note; controls[4].note",
-      "type": "availability",
-      "claim": "TCM applyOnce is available only in the global service.",
+      "claim": "TCM remediation and applyOnce are available only in the global service, not national clouds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
       "quote": "TCM is available only in the global service, not in national clouds.",
@@ -383,150 +356,84 @@
       "fix": null
     },
     {
+      "n": 31,
+      "where": "controls[3].note",
+      "type": "command",
+      "claim": "The microsoft.agent.allowedagenttypes resource supports the areMicrosoftAppsAllowed, areTenantScopedAppsAllowed and areISVAppsAllowed properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "\"resourceType\": \"microsoft.agent.allowedagenttypes\" ... \"valueObject\": { ... \"areMicrosoftAppsAllowed\": true, ... \"areTenantScopedAppsAllowed\": true, ... \"areISVAppsAllowed\": false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[4].note",
+      "type": "command",
+      "claim": "The microsoft.agent.useraccess resource uses userAssignmentCategory with everyone or noOne.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "userAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | `everyone`, `noOne`",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 33,
       "where": "controls[3].note; controls[4].note",
       "type": "command",
-      "claim": "Mode applyOnce makes the configurationMonitor apply the desired baseline.",
+      "claim": "The mode property must be applyOnce to apply the Graph baseline rather than merely monitor it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "mode | monitorMode | The monitor mode. The possible values are: monitorOnly, applyOnce, unknownFutureValue. Optional; defaults to monitorOnly.",
+      "quote": "mode | monitorMode | The monitor mode. The possible values are: `monitorOnly`, `applyOnce`, `unknownFutureValue`. Optional; defaults to `monitorOnly`.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "controls[3].note",
-      "type": "command",
-      "claim": "microsoft.agent.allowedagenttypes is supported for applyOnce.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
-      "quote": "Microsoft Agent resources ... microsoft.agent.allowedagenttypes | CopilotPolicySettings.ReadWrite | AI Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[3].note",
-      "type": "command",
-      "claim": "areMicrosoftAppsAllowed sets Microsoft publisher availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "areMicrosoftAppsAllowed | Write | Boolean | Indicates whether apps, agents, and plugins built by Microsoft are allowed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[3].note",
-      "type": "command",
-      "claim": "areTenantScopedAppsAllowed sets organizational publisher availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "areTenantScopedAppsAllowed | Write | Boolean | Indicates whether apps, agents, and plugins built by the organization are allowed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[3].note",
-      "type": "command",
-      "claim": "areISVAppsAllowed sets external publisher availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "areISVAppsAllowed | Write | Boolean | Indicates whether apps, agents, and plugins built by external publishers are allowed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[3].note; Governance controls: Roles",
-      "type": "role",
-      "claim": "Managing federated connector availability requires Global Administrator or Search Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "To manage federated connectors, you need one of the following administrator roles: Global Administrator; Search Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[4].governs",
-      "type": "applicability",
-      "claim": "User access governs agents and plugins, including connectors and MCP servers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "Use User access to control how members of your organization access and install agents and plugins. Plugins include tools, MCP servers, connectors, skills, and other AI artifacts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
       "where": "controls[4].note",
       "type": "default",
       "claim": "All users is the default User access option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "All users - This option is the default. It means that all users in the organization can access agents and plugins, subject to the existing app policies and user assignments.",
+      "quote": "**All users** - This option is the default. It means that all users in the organization can access agents and plugins, subject to the existing app policies and user assignments.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 35,
       "where": "controls[4].note",
       "type": "behaviour",
-      "claim": "The User access UI offers All users, No users and Specific users or groups.",
+      "claim": "User access offers No users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "The setting has three options: All users ... No users ... Specific users or groups",
+      "quote": "**No users** - This option means that no users in the organization can access agents and plugins.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 36,
       "where": "controls[4].note",
-      "type": "command",
-      "claim": "microsoft.agent.useraccess is supported for applyOnce.",
+      "type": "behaviour",
+      "claim": "User access offers Specific users or groups.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
-      "quote": "Microsoft Agent resources ... microsoft.agent.useraccess | CopilotPolicySettings.ReadWrite | AI Administrator",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+      "quote": "**Specific users or groups** - This option lets you select specific users or groups in your organization to have access to agents and plugins.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[4].note",
-      "type": "command",
-      "claim": "The useraccess valueObject property userAssignmentCategory accepts everyone or noOne.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "AgentUserAccessValueObject ... userAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | everyone, noOne",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[4].note",
-      "type": "absence",
-      "claim": "No specific user list is documented in the TCM useraccess resource.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: microsoft.agent.useraccess userAssignmentCategory specific users list; \"microsoft.agent.useraccess\" \"userAssignmentCategory\". Read utcm-agent-resources useraccess parameters and sample: only userAssignmentCategory with everyone/noOne; no user-list property.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
+      "n": 37,
       "where": "controls[5].note",
       "type": "applicability",
-      "claim": "Connector staging cannot widen the population allowed by User access.",
+      "claim": "Connector staging cannot extend beyond the User access population.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "Specific users or groups | Only these users can use any connector. Connector staging can narrow but not widen this population.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Staging can't extend beyond the users allowed by **User access**.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 38,
       "where": "controls[6].note",
       "type": "behaviour",
       "claim": "Initial Work IQ MCP policy control is tenant-level on or off.",
@@ -537,10 +444,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 39,
       "where": "controls[6].note; Risks and limits; What to check",
       "type": "behaviour",
-      "claim": "A saved Work IQ MCP policy change can take up to 24 hours to apply.",
+      "claim": "Saved Work IQ MCP policy changes can take up to 24 hours to apply.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
       "quote": "After you save the setting, it can take up to 24 hours for the policy change to apply across your tenant.",
@@ -548,32 +455,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[6].governs",
-      "type": "applicability",
-      "claim": "Work IQ MCP tenant policy governs supported mutation operations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "Administrators can enable supported mutation scenarios through tenant policy in the Microsoft 365 admin center when those capabilities are needed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[7].governs; What it is",
-      "type": "applicability",
-      "claim": "Advanced connector policies govern connectors and MCP servers in environments and environment groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/advanced-connector-policies",
-      "quote": "Per-environment and environment group support: Configure policies directly on individual environments or deploy at scale through environment groups. ... Within advanced connector policies, administrators can see MCP servers listed alongside other connector types",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
+      "n": 40,
       "where": "controls[7].note",
       "type": "command",
-      "claim": "The Power Platform API host is api.powerplatform.com.",
+      "claim": "The advanced connector policy API host is api.powerplatform.com.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies",
       "quote": "$apiBaseUrl = \"https://api.powerplatform.com\"",
@@ -581,43 +466,32 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 41,
       "where": "controls[7].note",
       "type": "command",
-      "claim": "Assigning ACP to the whole environment group uses an empty request body.",
+      "claim": "The policy creation body uses name and ruleSets with id ConnectorManagement, version and inputs.AllowedConnectorList.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies",
-      "quote": "To assign the policy to the whole group, send an assignment request with an empty body ({}). Every environment in the group inherits the policy and stays in sync with it.",
+      "quote": "\"name\": \"Contoso ACP baseline\", ... \"ruleSets\": [ ... \"id\": \"ConnectorManagement\", ... \"version\": \"1.0\", ... \"inputs\": { ... \"AllowedConnectorList\": [",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 42,
       "where": "controls[7].note",
       "type": "command",
-      "claim": "The ACP creation body has name and ruleSets containing id ConnectorManagement, version and inputs.AllowedConnectorList.",
+      "claim": "After creating an advanced connector policy, assigning it to the whole environment group uses an empty request body.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies",
-      "quote": "An advanced connector policy is a rule-based policy that contains a rule set with the ID ConnectorManagement. That rule set carries a version and its inputs hold an AllowedConnectorList",
+      "quote": "To assign the policy to the whole group, send an assignment request with an empty body (`{}`). Every environment in the group inherits the policy and stays in sync with it.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[8].governs; What it is",
-      "type": "applicability",
-      "claim": "Power Platform data policies govern Copilot Studio MCP tools that rely on Power Platform connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent",
-      "quote": "Access to MCP servers in Copilot Studio relies on Power Platform connectors for connectivity. This condition means that if a data policy regulates Power Platform connectors, it also regulates access to the MCP server and its tools for your agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
+      "n": 43,
       "where": "controls[8].note",
       "type": "applicability",
-      "claim": "Blocking a Power Platform connector also blocks dependent tools in connected MCP servers.",
+      "claim": "Blocking a Power Platform connector also blocks connected MCP server tools that rely on it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
       "quote": "Blocking Power Platform connectors also blocks access to tools in connected MCP servers, which rely on Power Platform connectors for connectivity.",
@@ -625,76 +499,76 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 44,
       "where": "controls[8].note",
       "type": "command",
-      "claim": "Each connector object passed to Add-ConnectorsToPolicy requires id, type and name.",
+      "claim": "Add-ConnectorsToPolicy moves existing classifications and requires id, type and name on each connector object.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy?view=pa-ps-latest",
-      "quote": "Each entry in the list is required to have 3 properties: id: The unique identifier of the connector. ... type: The type of the connector ... name: The friendly name of the connector",
+      "quote": "If any of the connectors are already classified in a different group, they are moved to the specified group. ... Each entry in the list is required to have 3 properties: ... id ... type ... name",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 45,
       "where": "controls[9].note",
       "type": "command",
-      "claim": "The allowedmcpclient isenabled Boolean enables or disables the selected client.",
+      "claim": "The allowedmcpclient isenabled Boolean controls the individual client's enabled state.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/allowedmcpclient?view=dataverse-latest",
-      "quote": "isenabled | Edm.Boolean | Display name: Is Enabled ... Values | Label ... 1 | Yes ... 0 | No",
+      "quote": "isenabled | Edm.Boolean | Display name: Is Enabled ... 1 | Yes ... 0 | No",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
+      "n": 46,
       "where": "controls[9].note",
-      "type": "command",
-      "claim": "A PATCH request body sets the properties of the individual Dataverse record.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/update-delete-entities-using-web-api",
-      "quote": "Update operations use the HTTP PATCH verb. Pass a JSON object containing the properties you want to update to the URI that represents the record.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[9].note; What it is; What to check",
       "type": "admin-path",
-      "claim": "The environment-wide Features setting is Allow MCP clients to interact with Dataverse MCP server.",
+      "claim": "The environment-wide Features switch is Allow MCP clients to interact with Dataverse MCP server.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
-      "quote": "Under Settings, select Product > Features. Scroll down to locate Dataverse Model Context Protocol and make sure Allow MCP clients to interact with Dataverse MCP server is turned on.",
+      "quote": "Under **Settings**, select **Product** > **Features**. Scroll down to locate **Dataverse Model Context Protocol** and make sure **Allow MCP clients to interact with Dataverse MCP server** is turned on.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 47,
       "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "MCP connects Copilot Studio agents to knowledge servers and data sources.",
+      "claim": "MCP connects Copilot Studio agents to existing knowledge servers and data sources.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp",
-      "quote": "Model Context Protocol (MCP) helps you connect to existing knowledge servers and data sources directly within Copilot Studio.",
+      "quote": "Model Context Protocol (MCP) ... helps you connect to existing knowledge servers and data sources directly within Copilot Studio.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 48,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "An MCP server publishes tools and resources that a connected Copilot Studio agent can use.",
+      "claim": "An MCP server publishes tools and resources.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp",
-      "quote": "Each tool or resource that a connected MCP server publishes is automatically available for use in Copilot Studio. ... A single MCP server can integrate and manage multiple tools and resources. Copilot Studio agents can access each tool.",
+      "quote": "Each tool or resource that a connected MCP server publishes is automatically available for use in Copilot Studio.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
+      "n": 49,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "Copilot Studio describes resources as file-like data an agent can read.",
+      "claim": "A Copilot Studio agent acts as an MCP client accessing server tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp",
+      "quote": "A single MCP server can integrate and manage multiple tools and resources. Copilot Studio agents can access each tool.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "MCP resources are file-like data an agent can read.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp",
       "quote": "Resources: File-like data that an agent can read for more context, such as API responses or file contents",
@@ -702,7 +576,7 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 51,
       "where": "What it is",
       "type": "behaviour",
       "claim": "MCP tools are functions a language model can call to perform an action.",
@@ -713,10 +587,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 52,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "MCP prompts are predefined prompt templates.",
+      "claim": "MCP prompts are predefined templates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp",
       "quote": "Prompts: Predefined prompt templates to accomplish specific tasks",
@@ -724,9 +598,9 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 53,
       "where": "What it is",
-      "type": "behaviour",
+      "type": "availability",
       "claim": "Copilot Studio currently supports MCP tools and resources.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp",
@@ -735,10 +609,10 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 54,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "The MCP server supplies tool names.",
+      "claim": "The MCP server supplies tool names, descriptions, inputs and outputs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp",
       "quote": "The server provides the name, description, inputs, and outputs.",
@@ -746,65 +620,32 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 55,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "The MCP server supplies tool descriptions.",
+      "claim": "Copilot Studio dynamically reflects server-side tool additions, updates and removals.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp",
-      "quote": "The server provides the name, description, inputs, and outputs.",
+      "quote": "Each tool or resource that a connected MCP server publishes is automatically available for use in Copilot Studio. ... When you update or remove tools and resources on the MCP server, Copilot Studio dynamically reflects these changes.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
+      "n": 56,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "The MCP server supplies tool inputs.",
+      "claim": "Copilot Studio's standard-harness documentation requires generative orchestration for MCP.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp",
-      "quote": "The server provides the name, description, inputs, and outputs.",
+      "quote": "This article describes features used in agents or agent flows powered by the ... standard harness. ... You must turn on ... generative orchestration ... to use MCP.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 57,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "The MCP server supplies tool outputs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp",
-      "quote": "The server provides the name, description, inputs, and outputs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "Copilot Studio dynamically reflects server tool changes and removals.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp",
-      "quote": "When you update or remove tools and resources on the MCP server, Copilot Studio dynamically reflects these changes. This process ensures users always have the latest versions and removes obsolete tools and resources.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "The standard-harness MCP article requires generative orchestration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp",
-      "quote": "This article describes features used in agents or agent flows powered by the standard harness. ... You must turn on generative orchestration to use MCP.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "Copilot Studio supports Streamable transport for the documented MCP connection.",
+      "claim": "The documented Copilot Studio MCP transport is Streamable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent",
       "quote": "Copilot Studio supports the Streamable transport type.",
@@ -812,52 +653,52 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 58,
       "where": "What it is",
       "type": "date",
-      "claim": "Copilot Studio no longer supports SSE for MCP after August 2025.",
+      "claim": "Copilot Studio no longer supports SSE transport for MCP after August 2025.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent",
-      "quote": "Given that SSE transport is deprecated, Copilot Studio no longer supports SSE for MCP after August 2025.",
+      "quote": "Copilot Studio no longer supports SSE for MCP after August 2025.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
+      "n": 59,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "The MCP onboarding wizard offers no authentication.",
+      "claim": "When adding an MCP server, makers choose None, API key or OAuth 2.0 authentication.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent",
-      "quote": "Select the authentication type for your MCP server, if applicable. You have three options: None; API key: Configure API key authentication; OAuth 2.0: Configure OAuth 2.0 authentication",
+      "quote": "Select the authentication type for your MCP server, if applicable. You have three options: ... **None** ... **API key** ... **OAuth 2.0**",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "The MCP onboarding wizard offers API key authentication.",
+      "n": 60,
+      "where": "What it is: governance surfaces table",
+      "type": "applicability",
+      "claim": "Copilot Studio MCP connectivity relies on Power Platform connectors and is governed by their data policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent",
-      "quote": "API key: Configure API key authentication",
+      "quote": "Access to MCP servers in Copilot Studio relies on Power Platform connectors for connectivity. ... if a data policy regulates Power Platform connectors, it also regulates access to the MCP server and its tools for your agent.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "The MCP onboarding wizard offers OAuth 2.0 authentication.",
+      "n": 61,
+      "where": "What it is: governance surfaces table; controls[7].governs",
+      "type": "applicability",
+      "claim": "Advanced connector policies govern MCP servers in Power Platform environments and environment groups.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent",
-      "quote": "OAuth 2.0: Configure OAuth 2.0 authentication",
+      "source": "https://learn.microsoft.com/power-platform/admin/advanced-connector-policies",
+      "quote": "You can configure advanced connector policies at the environment group level ... or directly on individual environments ... Advanced connector policies support visibility and management of Model Context Protocol (MCP) servers.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 76,
-      "where": "What it is",
+      "n": 62,
+      "where": "What it is: Work IQ",
       "type": "behaviour",
       "claim": "Work IQ offers a remote MCP server.",
       "status": "supported",
@@ -867,10 +708,10 @@
       "fix": null
     },
     {
-      "n": 77,
+      "n": 63,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Federated connectors can create, update or delete data on the user's behalf where the connector exposes the tools.",
+      "claim": "Where a federated connector provides the tools, Copilot can create, update or delete data in the connected system on the user's behalf.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "Where a connector provides the tools, Copilot can also create, update, or delete data in the connected system on the user's behalf.",
@@ -878,10 +719,10 @@
       "fix": null
     },
     {
-      "n": 78,
+      "n": 64,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Dataverse MCP has tools for querying records.",
+      "claim": "The Dataverse MCP server provides tools for querying records.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq",
       "quote": "The Dataverse MCP server provides tools for common data operations such as querying records, creating and updating rows, and describing table schemas.",
@@ -889,10 +730,10 @@
       "fix": null
     },
     {
-      "n": 79,
+      "n": 65,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Dataverse MCP has tools for creating rows.",
+      "claim": "The Dataverse MCP server provides tools for creating and updating rows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq",
       "quote": "The Dataverse MCP server provides tools for common data operations such as querying records, creating and updating rows, and describing table schemas.",
@@ -900,43 +741,21 @@
       "fix": null
     },
     {
-      "n": 80,
+      "n": 66,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Dataverse MCP has tools for updating rows.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq",
-      "quote": "The Dataverse MCP server provides tools for common data operations such as querying records, creating and updating rows, and describing table schemas.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "The Copilot connectors overview still calls federated connectors read-only.",
+      "claim": "The general Copilot connectors overview still calls federated connectors read-only while announcing write actions from early October 2026, unlike the specific federated overview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
-      "quote": "Federated connectors are read-only; they can search and fetch content but can't write data back.",
+      "quote": "Write actions will be available starting early October 2026. ... Federated connectors are read-only; they can search and fetch content but can't write data back.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 82,
-      "where": "Why it matters",
-      "type": "date",
-      "claim": "The Copilot connectors overview announces write actions starting early October 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
-      "quote": "Write actions will be available starting early October 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
+      "n": 67,
       "where": "Why it matters",
       "type": "applicability",
-      "claim": "Plugin package-level actions are not separate controls for each included component.",
+      "claim": "Plugin package-level actions are not separate controls for every included component.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "These package-level actions aren't separate controls for each included component. ... Copilot Studio and Power Platform can have separate controls for their components and connections.",
@@ -944,43 +763,43 @@
       "fix": null
     },
     {
-      "n": 84,
-      "where": "What it is; Why it matters; Open questions",
-      "type": "applicability",
-      "claim": "The federated connector documentation places its availability controls in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "As an administrator, you manage federated connector availability in the Microsoft 365 admin center. Use Agent and plugin access ... User access ... and connector-level settings to enable, disable, or stage individual connectors.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
+      "n": 68,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "No licence or meter is documented for the MCP protocol itself as of November 2026.",
+      "claim": "No licence or meter for the MCP protocol itself is documented at the stated time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Model Context Protocol protocol licensing price meter. Read Copilot Studio MCP, Agent 365 service description, Work IQ overview and Dataverse FAQ; reviewed .NET MCP, Learn MCP and Dynamics MCP licensing excerpts. Charges describe clients or servers, not a protocol licence or meter.",
+      "quote": "Searched: Model Context Protocol protocol licensing price license meter Microsoft. Read Copilot Studio MCP articles, Agent 365 service description, Work IQ overview, usage-based billing and Dataverse MCP FAQ; search results meter individual servers and clients, not the protocol itself.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 86,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Tenant-wide control of plugins, skills, connectors and Microsoft MCP servers for Copilot and Microsoft platform agents is a core capability included with a Microsoft cloud subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "Control which tools (Plugins, Skills, Connectors, Microsoft MCP servers) Copilot and Microsoft platform agents can access tenant-wide | Microsoft 365 admin center | Yes | Yes | Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
+      "n": 69,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Microsoft Copilot harness experiences consume Copilot Credits for tools including MCPs.",
+      "claim": "MCP-related cost depends on the client and server rather than a single protocol charge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq",
+      "quote": "Dataverse MCP tools are charged when accessed by AI agents created outside of Microsoft Copilot Studio. If you have qualifying Dynamics 365 Premium licenses or a Microsoft 365 Copilot User Subscription License (USL), you aren't charged for accessing Dynamics 365 data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Cost and licensing: Governing tools",
+      "type": "licensing",
+      "claim": "Tenant-wide control of plugins, skills, connectors and Microsoft MCP servers used by Copilot and Microsoft platform agents is a core capability included with a Microsoft cloud subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
+      "quote": "Core capability included with Microsoft cloud subscription ... Control which tools (Plugins, Skills, Connectors, Microsoft MCP servers) Copilot and Microsoft platform agents can access tenant-wide | Microsoft 365 admin center | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Cost and licensing: Agents on the Microsoft Copilot harness",
+      "type": "cost",
+      "claim": "Microsoft Copilot harness experiences charge Copilot Credits for tools, including MCPs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
       "quote": "For experiences powered by the Microsoft Copilot harness, Copilot Credits are charged for large language model (LLM) tokens, tools (including knowledge and MCPs), and the harness itself.",
@@ -988,8 +807,8 @@
       "fix": null
     },
     {
-      "n": 88,
-      "where": "Cost and licensing",
+      "n": 72,
+      "where": "Cost and licensing: Work IQ MCP",
       "type": "licensing",
       "claim": "Work IQ API usage is independent of Microsoft 365 Copilot licensing.",
       "status": "supported",
@@ -999,8 +818,8 @@
       "fix": null
     },
     {
-      "n": 89,
-      "where": "Cost and licensing",
+      "n": 73,
+      "where": "Cost and licensing: Work IQ MCP",
       "type": "cost",
       "claim": "Work IQ API usage is available through usage-based billing.",
       "status": "supported",
@@ -1010,10 +829,10 @@
       "fix": null
     },
     {
-      "n": 90,
-      "where": "Cost and licensing",
-      "type": "date",
-      "claim": "Dataverse MCP tool charging for agents created outside Copilot Studio starts on 15 December 2025.",
+      "n": 74,
+      "where": "Cost and licensing: Dataverse MCP server",
+      "type": "cost",
+      "claim": "From 15 December 2025, Dataverse MCP tools are charged when accessed by AI agents created outside Copilot Studio.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq",
       "quote": "Starting December 15, 2025, Dataverse MCP tools are charged when accessed by AI agents created outside of Microsoft Copilot Studio.",
@@ -1021,21 +840,10 @@
       "fix": null
     },
     {
-      "n": 91,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Dataverse MCP tools are charged when accessed by agents created outside Copilot Studio.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq",
-      "quote": "Dataverse MCP tools are charged when accessed by AI agents created outside of Microsoft Copilot Studio.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 92,
-      "where": "Cost and licensing",
+      "n": 75,
+      "where": "Cost and licensing: Dataverse MCP server",
       "type": "licensing",
-      "claim": "Qualifying Dynamics 365 Premium licences exempt access to Dynamics 365 data from the stated Dataverse MCP charge.",
+      "claim": "Qualifying Dynamics 365 Premium licences exempt access to Dynamics 365 data from that Dataverse MCP charge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq",
       "quote": "If you have qualifying Dynamics 365 Premium licenses or a Microsoft 365 Copilot User Subscription License (USL), you aren't charged for accessing Dynamics 365 data.",
@@ -1043,10 +851,10 @@
       "fix": null
     },
     {
-      "n": 93,
-      "where": "Cost and licensing",
+      "n": 76,
+      "where": "Cost and licensing: Dataverse MCP server",
       "type": "licensing",
-      "claim": "A Microsoft 365 Copilot user subscription licence exempts access to Dynamics 365 data from the stated Dataverse MCP charge.",
+      "claim": "A Microsoft 365 Copilot User Subscription License exempts access to Dynamics 365 data from that Dataverse MCP charge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq",
       "quote": "If you have qualifying Dynamics 365 Premium licenses or a Microsoft 365 Copilot User Subscription License (USL), you aren't charged for accessing Dynamics 365 data.",
@@ -1054,8 +862,8 @@
       "fix": null
     },
     {
-      "n": 94,
-      "where": "Cost and licensing",
+      "n": 77,
+      "where": "Cost and licensing: Federated connectors",
       "type": "licensing",
       "claim": "A user needs a Microsoft 365 Copilot licence to see a federated connector in Copilot.",
       "status": "supported",
@@ -1065,21 +873,21 @@
       "fix": null
     },
     {
-      "n": 95,
-      "where": "Risks and limits",
+      "n": 78,
+      "where": "Risks and limits: Server-level blocking only in advanced connector policies",
       "type": "behaviour",
-      "claim": "Advanced connector policies support whole-server MCP blocking but not granular individual MCP tool control.",
+      "claim": "Advanced connector policies block MCP servers as a whole and do not support allowing their read tools while blocking individual write tools.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/advanced-connector-policies",
-      "quote": "As of now, granular control over individual MCP tools (endpoints and actions) within an MCP server isn't available. Blocking the entire MCP server is supported.",
+      "quote": "granular control over individual MCP tools (endpoints and actions) within an MCP server isn't available. Blocking the entire MCP server is supported.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 96,
-      "where": "Risks and limits",
+      "n": 79,
+      "where": "Risks and limits: An advanced connector policy is a strict allowlist",
       "type": "behaviour",
-      "claim": "ACP is a strict allowlist that blocks every connector not explicitly allowed when saved or published.",
+      "claim": "Once saved or published, an advanced connector policy blocks every connector not explicitly allowed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/advanced-connector-policies",
       "quote": "ACP enforces a strict allowlist as soon as you save it (single environment) or publish it (environment group): every connector that isn't explicitly allowed is blocked.",
@@ -1087,43 +895,32 @@
       "fix": null
     },
     {
-      "n": 97,
-      "where": "Risks and limits",
+      "n": 80,
+      "where": "Risks and limits: An advanced connector policy is a strict allowlist",
       "type": "availability",
-      "claim": "ACP does not yet support custom connectors.",
+      "claim": "Advanced connector policies do not yet support custom connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/advanced-connector-policies",
-      "quote": "Custom connectors and HTTP connectors aren't yet supported. They're planned as a separate rule type in the future.",
+      "quote": "Custom connectors and HTTP connectors aren't yet supported.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 98,
-      "where": "Risks and limits",
+      "n": 81,
+      "where": "Risks and limits: An advanced connector policy is a strict allowlist",
       "type": "availability",
-      "claim": "ACP does not yet support HTTP connectors.",
+      "claim": "Advanced connector policies do not yet support HTTP connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/advanced-connector-policies",
-      "quote": "Custom connectors and HTTP connectors aren't yet supported. They're planned as a separate rule type in the future.",
+      "quote": "Custom connectors and HTTP connectors aren't yet supported.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 99,
-      "where": "Risks and limits",
+      "n": 82,
+      "where": "Risks and limits: Blocking at the wrong level",
       "type": "behaviour",
-      "claim": "In the registry, a server without tool discovery cannot have individual tools managed and must instead be controlled at server level.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "If an MCP server doesn't support tool discovery, the Tools tab shows a message ... and individual tools aren't available to manage. In this case, use Block or allow an MCP server to control the entire server instead.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 100,
-      "where": "Risks and limits",
-      "type": "applicability",
-      "claim": "MCP server blocking is component-level and its dependent-plugin and linked-connector effects depend on the management route.",
+      "claim": "MCP server blocking is a separate component-level action whose effects on dependent plugins and linked connectors depend on the management route.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "Blocking an MCP server is a separate component-level action. The effects on dependent plugins and linked connectors depend on the applicable management route.",
@@ -1131,10 +928,10 @@
       "fix": null
     },
     {
-      "n": 101,
-      "where": "Risks and limits",
+      "n": 83,
+      "where": "Risks and limits: Third-party servers",
       "type": "behaviour",
-      "claim": "Copilot Studio users are responsible for tools and resources accessed from a non-Microsoft MCP server.",
+      "claim": "Users of non-Microsoft MCP servers are responsible for the tools and resources accessed from Copilot Studio.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp",
       "quote": "When you connect to a non-Microsoft product, including an external MCP server, you're responsible for the tools and resources you access from within Copilot Studio.",
@@ -1142,21 +939,21 @@
       "fix": null
     },
     {
-      "n": 102,
-      "where": "Risks and limits",
+      "n": 84,
+      "where": "Risks and limits: Third-party servers",
       "type": "behaviour",
       "claim": "Data processed by non-Microsoft services is not subject to Microsoft agreements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "Data processed by non-Microsoft services isn't subject to Microsoft agreements. Review the terms provided by non-Microsoft agent and plugin publishers",
+      "quote": "Data processed by non-Microsoft services isn't subject to Microsoft agreements.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 103,
-      "where": "Risks and limits",
+      "n": 85,
+      "where": "Risks and limits: Disabling the Dataverse MCP server",
       "type": "behaviour",
-      "claim": "Disabling Dataverse MCP stops all tools and agents that rely on it.",
+      "claim": "Disabling Dataverse MCP stops every tool and agent relying on it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
       "quote": "Disabling the Dataverse MCP Server stops all tools and agents that rely on it.",
@@ -1164,21 +961,32 @@
       "fix": null
     },
     {
-      "n": 104,
-      "where": "Risks and limits",
+      "n": 86,
+      "where": "Risks and limits: Disabling the Dataverse MCP server",
       "type": "applicability",
-      "claim": "Dataverse MCP client allowlisting applies only to /api/mcp, not MCP-named custom APIs.",
+      "claim": "Dataverse MCP client allow listing applies only to the /api/mcp entrypoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
-      "quote": "MCP allow listing applies only to the /api/mcp agent entrypoint. MCP-named custom APIs are regular Dataverse APIs and aren't restricted by this setting.",
+      "quote": "MCP allow listing applies only to the `/api/mcp` agent entrypoint.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 105,
-      "where": "Risks and limits",
+      "n": 87,
+      "where": "Risks and limits: Disabling the Dataverse MCP server",
       "type": "applicability",
-      "claim": "Work IQ MCP policy cannot grant access beyond the signed-in user's existing permissions.",
+      "claim": "MCP-named custom APIs are regular Dataverse APIs and are not restricted by the MCP client allow list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
+      "quote": "MCP-named custom APIs are regular Dataverse APIs and aren't restricted by this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "Risks and limits: Work IQ MCP policy",
+      "type": "applicability",
+      "claim": "Work IQ MCP policy cannot grant access beyond the signed-in user's existing access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
       "quote": "Policy can't grant access beyond what the signed-in user is already allowed to access.",
@@ -1186,10 +994,10 @@
       "fix": null
     },
     {
-      "n": 106,
+      "n": 89,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "The Dataverse MCP configuration procedure requires Power Platform administrator to access server environment settings.",
+      "claim": "The Dataverse MCP configuration page requires Power Platform administrator to access its environment settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
       "quote": "Power Platform administrator role in order to access Dataverse MCP server environment settings, enable allowed MCP clients, create or edit an environment group, and change connector policies.",
@@ -1197,10 +1005,10 @@
       "fix": null
     },
     {
-      "n": 107,
+      "n": 90,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "The Dataverse MCP configuration procedure requires Power Platform administrator to enable allowed MCP clients.",
+      "claim": "The Dataverse MCP configuration page requires Power Platform administrator to enable allowed MCP clients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
       "quote": "Power Platform administrator role in order to access Dataverse MCP server environment settings, enable allowed MCP clients, create or edit an environment group, and change connector policies.",
@@ -1208,10 +1016,10 @@
       "fix": null
     },
     {
-      "n": 108,
+      "n": 91,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "The Dataverse MCP configuration procedure requires Power Platform administrator to create or edit an environment group.",
+      "claim": "The Dataverse MCP configuration page requires Power Platform administrator to create or edit an environment group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
       "quote": "Power Platform administrator role in order to access Dataverse MCP server environment settings, enable allowed MCP clients, create or edit an environment group, and change connector policies.",
@@ -1219,10 +1027,10 @@
       "fix": null
     },
     {
-      "n": 109,
+      "n": 92,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "The Dataverse MCP configuration procedure requires Power Platform administrator to change connector policies.",
+      "claim": "The Dataverse MCP configuration page requires Power Platform administrator to change connector policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
       "quote": "Power Platform administrator role in order to access Dataverse MCP server environment settings, enable allowed MCP clients, create or edit an environment group, and change connector policies.",
@@ -1230,10 +1038,10 @@
       "fix": null
     },
     {
-      "n": 110,
+      "n": 93,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Classic tenant-level data policy procedures require Power Platform Administrator.",
+      "claim": "Tenant-level classic data policies require the Power Platform Administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
       "quote": "To follow the steps described in this article for tenant-level policies, sign in as a user with the Power Platform Administrator role.",
@@ -1241,21 +1049,21 @@
       "fix": null
     },
     {
-      "n": 111,
+      "n": 94,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Classic environment-level data policy procedures require Environment Admin permissions outside Dataverse environments.",
+      "claim": "Environment-level classic data policies require Environment Admin permissions outside the Dataverse database case.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
-      "quote": "To follow the steps for environment-level policies, you need to have Power Apps Environment Admin permissions.",
+      "quote": "To follow the steps for environment-level policies, you need to have Power Apps Environment Admin permissions. For environments with a Dataverse database, you need to be assigned the System Administrator role instead.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 112,
+      "n": 95,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Classic environment-level data policy procedures require System Administrator instead when the environment has a Dataverse database.",
+      "claim": "Environment-level classic data policies in environments with a Dataverse database require System Administrator instead.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
       "quote": "For environments with a Dataverse database, you need to be assigned the System Administrator role instead.",
@@ -1263,21 +1071,32 @@
       "fix": null
     },
     {
-      "n": 113,
-      "where": "Governance controls: Roles",
-      "type": "availability",
-      "claim": "The Dataverse MCP configuration page requires a Managed Environment for management through ACP.",
+      "n": 96,
+      "where": "controls[3].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Managing federated connectors requires Global Administrator or Search Administrator.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
-      "quote": "The environment must be a Managed Environment if you want to manage the Dataverse MCP server through Advanced connector policies.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "To manage federated connectors, you need one of the following administrator roles: ... **Global Administrator** ... **Search Administrator**",
       "severity": null,
       "fix": null
     },
     {
-      "n": 114,
+      "n": 97,
       "where": "Governance controls: Roles",
-      "type": "availability",
-      "claim": "The ACP page documents single-environment policies on managed and non-managed environments.",
+      "type": "applicability",
+      "claim": "The Dataverse MCP configuration page states that managing its server through advanced connector policies requires a Managed Environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
+      "quote": "The environment must be a Managed Environment if you want to manage the Dataverse MCP server through ... Advanced connector policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 98,
+      "where": "Governance controls: Roles",
+      "type": "applicability",
+      "claim": "The advanced connector policies page also documents single-environment ACP on non-managed environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/advanced-connector-policies",
       "quote": "In single environment mode, ACP works on both managed environments and non-managed environments so that all customers using classic data policies can migrate to ACP without extra cost.",
@@ -1285,7 +1104,7 @@
       "fix": null
     },
     {
-      "n": 115,
+      "n": 99,
       "where": "Governance controls: Roles",
       "type": "behaviour",
       "claim": "Nonblockable connectors remain nonblockable under ACP on non-managed environments.",
@@ -1296,53 +1115,53 @@
       "fix": null
     },
     {
-      "n": 116,
+      "n": 100,
       "where": "Governance controls: Graph calls",
       "type": "command",
-      "claim": "The app calling agent-setting applyOnce needs delegated ConfigurationMonitoring.ReadWrite.All.",
+      "claim": "The calling app requires delegated ConfigurationMonitoring.ReadWrite.All for applyOnce.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "Creating an applyOnce monitor supports delegated permissions only. In addition to the calling app's delegated ConfigurationMonitoring.ReadWrite.All permission, the TCM service principal needs delegated permissions for the target workloads",
+      "quote": "Creating an `applyOnce` monitor supports delegated permissions only. In addition to the calling app's delegated `ConfigurationMonitoring.ReadWrite.All` permission, the TCM service principal needs delegated permissions for the target workloads",
       "severity": null,
       "fix": null
     },
     {
-      "n": 117,
+      "n": 101,
       "where": "Governance controls: Graph calls",
       "type": "command",
-      "claim": "The TCM service principal needs delegated CopilotPolicySettings.ReadWrite for agent-setting applyOnce.",
+      "claim": "The TCM service principal requires delegated CopilotPolicySettings.ReadWrite for Agent settings applyOnce.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "For remediation and applyOnce, grant it the CopilotPolicySettings.ReadWrite delegated permission.",
+      "quote": "For remediation and `applyOnce`, grant it the `CopilotPolicySettings.ReadWrite` **delegated** permission.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 118,
+      "n": 102,
       "where": "Governance controls: Graph calls",
       "type": "role",
-      "claim": "AI Administrator is the least-privileged signed-in user role for agent-setting applyOnce.",
+      "claim": "AI Administrator is the documented signed-in user role for Agent settings applyOnce.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
-      "quote": "microsoft.agent.allowedagenttypes | CopilotPolicySettings.ReadWrite | AI Administrator ... microsoft.agent.useraccess | CopilotPolicySettings.ReadWrite | AI Administrator",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "**AI Administrator** is the least-privileged role for the signed-in user for remediation and `applyOnce`; don't assign that user-role requirement to the service principal.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 119,
+      "n": 103,
       "where": "Governance controls: How they interact",
-      "type": "applicability",
-      "claim": "Federated connector visibility requires publisher-type availability or an individual connector override.",
+      "type": "behaviour",
+      "claim": "Federated connector visibility requires its publisher type to be allowed or an administrator to turn on that connector individually.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "A user sees a federated connector in Copilot only when all of the following are true: The connector's publisher type is allowed in Agent and plugin access, or an admin turned on the connector individually.",
+      "quote": "A user sees a federated connector in Copilot only when all of the following are true: ... The connector's publisher type is allowed in **Agent and plugin access**, or an admin turned on the connector individually.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 120,
+      "n": 104,
       "where": "Governance controls: How they interact",
-      "type": "applicability",
+      "type": "behaviour",
       "claim": "Federated connector visibility requires the connector to be enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
@@ -1351,21 +1170,21 @@
       "fix": null
     },
     {
-      "n": 121,
+      "n": 105,
       "where": "Governance controls: How they interact",
       "type": "applicability",
       "claim": "Federated connector visibility requires the user to be included in User access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "A user sees a federated connector in Copilot only when all of the following are true: ... The user is included in User access.",
+      "quote": "A user sees a federated connector in Copilot only when all of the following are true: ... The user is included in **User access**.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 122,
+      "n": 106,
       "where": "Governance controls: How they interact",
       "type": "applicability",
-      "claim": "Federated connector visibility requires the user to be included in its staged rollout.",
+      "claim": "Federated connector visibility requires the user to be included in that connector's staged rollout.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "A user sees a federated connector in Copilot only when all of the following are true: ... The user is included in the connector's staged rollout.",
@@ -1373,20 +1192,20 @@
       "fix": null
     },
     {
-      "n": 123,
+      "n": 107,
       "where": "Governance controls: How they interact",
       "type": "behaviour",
-      "claim": "Clearing a publisher type sets its existing connectors' staged rollout to No users.",
+      "claim": "Clearing a publisher type in Agent and plugin access sets its connectors' staged rollout to No users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "When you clear an option, existing connectors of that type remain visible to admins in Copilot connectors > Your connections, but their staged rollout is set to No users.",
+      "quote": "When you clear an option, existing connectors of that type remain visible to admins ... but their staged rollout is set to **No users**.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 124,
+      "n": 108,
       "where": "Governance controls: Where it is watched",
-      "type": "applicability",
+      "type": "behaviour",
       "claim": "Administrators can audit federated connector activity in Microsoft Purview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
@@ -1395,10 +1214,10 @@
       "fix": null
     },
     {
-      "n": 125,
+      "n": 109,
       "where": "Governance controls: Where it is watched",
-      "type": "applicability",
-      "claim": "Security teams can monitor approved BYO MCP server invocations routed through the Agent 365 Tooling Gateway in Defender advanced hunting.",
+      "type": "behaviour",
+      "claim": "Security teams can monitor BYO MCP server invocations routed through the Agent 365 Tooling Gateway in Microsoft Defender advanced hunting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-byo-mcp-server",
       "quote": "Use Microsoft Defender advanced hunting to track and analyze MCP server invocations routed through the Agent 365 Tooling Gateway.",
@@ -1406,21 +1225,43 @@
       "fix": null
     },
     {
-      "n": 126,
+      "n": 110,
       "where": "Governance controls: Where it is watched",
       "type": "behaviour",
-      "claim": "Copilot Studio data policy violations show an error banner and make Publish unavailable.",
+      "claim": "Copilot Studio displays an error banner for a data policy violation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
-      "quote": "After you attempt to perform an operation that's subject to the data policy, an error banner appears with a Details button. ... When a data policy violation occurs, the Publish button becomes unavailable.",
+      "quote": "After you attempt to perform an operation that's subject to the data policy, an error banner appears with a **Details** button.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 127,
-      "where": "Open questions",
+      "n": 111,
+      "where": "Governance controls: Where it is watched",
+      "type": "behaviour",
+      "claim": "A data policy violation makes Copilot Studio's Publish button unavailable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
+      "quote": "When a data policy violation occurs, the **Publish** button becomes unavailable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 112,
+      "where": "Open questions: Power Platform policies and federated connectors",
+      "type": "absence",
+      "claim": "The federated connector documentation does not establish Power Platform data-policy or advanced-connector-policy governance for Microsoft 365 federated connectors and registry MCP servers.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Platform data policies advanced connector policies federated connectors Microsoft 365 Copilot registry MCP govern. Read federated-connectors-overview, manage-federated-connectors, MCP integration and ACP guidance; no cross-product policy applicability established.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 113,
+      "where": "Open questions: Work IQ write defaults",
       "type": "default",
-      "claim": "The Work IQ MCP policy page says mutation operations are blocked by default.",
+      "claim": "The Work IQ MCP policy page states mutation operations are not allowed by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
       "quote": "By default, mutation operations aren't allowed for safety. This restriction includes create, update, delete, and action requests that modify data, such as sending email.",
@@ -1428,10 +1269,10 @@
       "fix": null
     },
     {
-      "n": 128,
-      "where": "Open questions",
+      "n": 114,
+      "where": "Open questions: Work IQ write defaults",
       "type": "default",
-      "claim": "Copilot Studio's what's-new page says Work IQ writes are enabled by default in new Microsoft Copilot harness agents, subject to organizational permissions and policies.",
+      "claim": "Copilot Studio's what's-new page states Work IQ writes are enabled by default for new Microsoft Copilot harness agents, subject to organisational permissions and policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/whats-new",
       "quote": "Use Work IQ, now added by default to every new agent powered by the Microsoft Copilot harness ... Write operations are enabled by default, subject to your organization's permissions and policies.",
@@ -1439,54 +1280,43 @@
       "fix": null
     },
     {
-      "n": 129,
-      "where": "Open questions",
+      "n": 115,
+      "where": "Open questions: Bring-your-own tool-level control",
       "type": "availability",
-      "claim": "Individual tool blocking for bring-your-own MCP servers is planned for a future release.",
+      "claim": "Individual tool blocking for BYO MCP servers is planned for a future release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-byo-mcp-server",
       "quote": "Individual tool blocking for BYO MCP servers is planned for a future release. Tool-level controls are rolling out for other supported MCP server types registered on Agent 365.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 130,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "Copilot Studio is an MCP client that can invoke an approved MCP server.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-byo-mcp-server",
-      "quote": "The following client surfaces support approved BYO MCP servers during preview: ... Copilot Studio | Supported ... In Copilot Studio ... Test the agent by entering a prompt that invokes the MCP server.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T06:53:57.956Z",
+    "at": "2026-12-01T07:38:58.474Z",
     "summary": {
       "links": 27,
-      "unreachable": 23,
+      "unreachable": 0,
       "uiPaths": 10,
-      "uiPathsWithMissingWords": 8,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 5,
-      "apiCallsNotOnPage": 5,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/agent-extend-action-mcp",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
@@ -1500,28 +1330,28 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/developer/reference/cli/develop-mcp",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
@@ -1530,43 +1360,43 @@
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/advanced-connector-policies",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy?view=pa-ps-latest",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/allowedmcpclient?view=dataverse-latest",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/update-delete-entities-using-web-api",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
@@ -1575,38 +1405,38 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/whats-new",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/utcm-agent-resources",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview#types-of-copilot-connectors",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -1666,59 +1496,51 @@
         "side": "ui",
         "governs": "Which publisher types of agents, plugins and connectors, including MCP servers, are allowed",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "Settings",
           "Agent and plugin access"
         ],
-        "missing": [
-          "Agents",
-          "Settings",
-          "Agent and plugin access"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Which publisher types of agents, plugins and connectors, including MCP servers, are allowed",
         "docs": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/admin/configurationManagement",
-        "found": false
+        "found": true
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Which users can use any agent or plugin, including connectors and MCP servers",
         "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "Settings",
           "User access"
         ],
-        "missing": [
-          "Agents",
-          "Settings",
-          "User access"
-        ]
+        "missing": []
       },
       {
         "index": 4,
         "side": "api",
         "governs": "Which users can use any agent or plugin, including connectors and MCP servers",
         "docs": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/admin/configurationManagement",
-        "found": false
+        "found": true
       },
       {
         "index": 5,
         "side": "ui",
         "governs": "Whether a federated Copilot connector is on, and for which users or groups",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Copilot",
           "Connectors",
@@ -1727,11 +1549,7 @@
           "Add staging"
         ],
         "missing": [
-          "Copilot",
-          "Connectors",
-          "Your connections",
-          "Enable / Disable; Staged rollout",
-          "Add staging"
+          "Enable / Disable; Staged rollout"
         ]
       },
       {
@@ -1753,7 +1571,7 @@
         "side": "ui",
         "governs": "Which connectors and MCP servers makers' agents may use in an environment or environment group",
         "docs": "https://learn.microsoft.com/power-platform/admin/advanced-connector-policies",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Environment groups",
@@ -1761,20 +1579,14 @@
           "Advanced connector policies",
           "Remove connector"
         ],
-        "missing": [
-          "Manage",
-          "Environment groups",
-          "Rules",
-          "Advanced connector policies",
-          "Remove connector"
-        ]
+        "missing": []
       },
       {
         "index": 7,
         "side": "api",
         "governs": "Which connectors and MCP servers makers' agents may use in an environment or environment group",
         "docs": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies",
-        "reachable": false,
+        "reachable": true,
         "token": "POST /governance/ruleBasedPolicies?api-version=2024-10-01",
         "found": false
       },
@@ -1783,7 +1595,7 @@
         "side": "ui",
         "governs": "Which Power Platform connectors, and so the MCP tools that rely on them, agents may use",
         "docs": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Security",
           "Settings",
@@ -1794,32 +1606,23 @@
           "Assign connectors",
           "Block"
         ],
-        "missing": [
-          "Security",
-          "Settings",
-          "Data and privacy",
-          "Data policy",
-          "+ New Policy",
-          "Pre-built connectors",
-          "Assign connectors",
-          "Block"
-        ]
+        "missing": []
       },
       {
         "index": 8,
         "side": "api",
         "governs": "Which Power Platform connectors, and so the MCP tools that rely on them, agents may use",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy?view=pa-ps-latest",
-        "reachable": false,
+        "reachable": true,
         "token": "Add-ConnectorsToPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 9,
         "side": "ui",
         "governs": "Whether MCP clients can use the Dataverse MCP server in an environment, and which clients",
         "docs": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Environments",
@@ -1831,24 +1634,14 @@
           "client",
           "Is Enabled"
         ],
-        "missing": [
-          "Manage",
-          "Environments",
-          "Settings",
-          "Product",
-          "Features",
-          "Dataverse Model Context Protocol",
-          "Advanced Settings",
-          "client",
-          "Is Enabled"
-        ]
+        "missing": []
       },
       {
         "index": 9,
         "side": "api",
         "governs": "Whether MCP clients can use the Dataverse MCP server in an environment, and which clients",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/allowedmcpclient?view=dataverse-latest",
-        "reachable": false,
+        "reachable": true,
         "token": "PATCH <organization",
         "found": false
       }
@@ -1920,6 +1713,12 @@
       "date": "2026-11-26",
       "status": "held",
       "version": 7,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
+      "status": "verified",
+      "version": 8,
       "model": "gpt-6.1-sol"
     }
   ]

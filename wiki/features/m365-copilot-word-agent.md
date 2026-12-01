@@ -108,15 +108,17 @@ changes:
     note: "New briefing: Word Agent licensing conflict between roadmap and Learn, its dependence on Anthropic models, and the 9 December 2026 change to the EU, EFTA and UK Anthropic setting."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-01"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -220,11 +222,11 @@ cost: Low. Microsoft Learn ties the Word Agent to the paid Microsoft 365 Copilot
 impact: Medium. Users with a paid Microsoft 365 Copilot licence see the agent in the Microsoft Copilot app where Anthropic models are enabled; staff without that licence, and tenants with Anthropic switched off, do not.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope: Prerequisite / default: Claude models are disabled by default in the EU, EFTA and UK. | Found: Customers within the EU Data Boundary and customers in the UK have Claude models disabled by default. | Fix: Qualify both regional-default statements: 'The general provider page says Claude models are disabled by default in the EU, EFTA and UK; the Microsoft 365 apps page says apps-only access is enabled by default for tenants in those regions created after 25 March 2026.' The second statement is documented at https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps and concerns Copilot inside the apps, not the Word Agent. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Copilot > Settings > AI providers operating as Microsoft subprocessors reaches the page holding the Anthropic selection. | Found: Go to the Microsoft 365 admin center and select Copilot > Settings. On the User access page, select AI providers operating as Microsoft subprocessors. | Fix: Replace the abbreviated checklist path with the already documented user-access route: 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences'. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#disable-connection-to-claude-models
-- [supported, minor] Governance guidance: At rollout, first bullet; Governance controls prose / admin-path: Agents > All agents is where administrators block Word Agent. | Found: Select Agents > All agents. In the All agents page, select an agent from the list of agents. In the agent details pane that opens, immediately under the agent's name, select Block or Unblock. | Fix: Expand the prose block path to 'Agents > All agents > agent > Block', matching controls[2].ui. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
-- [supported, minor] Governance guidance: After rollout, first bullet / admin-path: Users > Active users is where administrators review individual Microsoft 365 Copilot licence assignments. | Found: In the admin center, go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. | Fix: Expand the checklist path to 'Users > Active users > user > Licenses and Apps > Licenses', matching controls[3].ui. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
+- [supported, minor] What's changing; Scope: Prerequisite / default: Claude models are disabled by default in the EU, EFTA and UK. | Found: Customers within the EU Data Boundary and customers in the UK have Claude models disabled by default. | Fix: Qualify both regional-default statements: 'The general provider page says Claude models are disabled by default in the EU, EFTA and UK; the Microsoft 365 apps page says apps-only access is enabled by default for tenants in those regions created after 25 March 2026.' The latter statement is at https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps and concerns Copilot inside the apps, not the Word Agent. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Copilot > Settings > AI providers operating as Microsoft subprocessors identifies the Anthropic settings page. | Found: select Copilot > Settings. ... On the User access page, select AI providers operating as Microsoft subprocessors. | Fix: Expand the checklist path to 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences', matching controls[0].ui. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [supported, minor] Governance guidance: At rollout, first bullet; Governance controls prose / admin-path: Agents > All agents is the page from which administrators block the Word Agent. | Found: Select Agents > All agents. ... select an agent from the list of agents. ... immediately under the agent's name, select Block or Unblock. | Fix: Expand the abbreviated prose block path to 'Agents > All agents > agent > Block', matching controls[2].ui. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
+- [supported, minor] Governance guidance: After rollout, first bullet / admin-path: Users > Active users is the page from which individual Copilot licence assignments can be reviewed. | Found: go to the Users > Active users page. ... Select the row of the user ... In the right pane, select Licenses and Apps. | Fix: Expand the checklist path to 'Users > Active users > user > Licenses and Apps > Licenses', matching controls[3].ui. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
 -->

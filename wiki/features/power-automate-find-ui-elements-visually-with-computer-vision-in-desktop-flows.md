@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Not yet published. Learn ties attended desktop flow runs to the Power Automate Premium licence and unattended runs to the Process plan, but no page says which licence or meter covers computer vision."
+  model: "included"
+  notes: "Power Automate Premium provides cloud and desktop automation capabilities. Microsoft has not published a computer-vision-specific entitlement or meter."
 audiences: ["power-platform-admin","maker","security"]
 tags: ["power-automate","desktop-flows","ui-automation","selectors","vdi","data-policies"]
 sources:
@@ -83,19 +83,23 @@ changes:
     note: "New briefing on the planned computer vision capability for finding UI elements in desktop flows, with today's data policy controls for desktop flow modules."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 47 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected the virtual desktop agent requirement to selector-based automation, the attended licensing statement (the Free licence runs desktop flows locally), the licensing model, and the tenant setting path."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 45
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "bde822299b51bd07a535dfcffa7cecf0"
+  contradicted: 0
+  attempts: 0
+  hash: "aa052681767b239ede134489afc4229c"
 ---
 
 ## What's changing
@@ -104,7 +108,7 @@ Microsoft plans to add computer vision to UI automation in Power Automate for de
 
 Microsoft Learn does not describe this feature yet (December 2026), so what follows about its behaviour is the roadmap's description. Microsoft has not stated whether computer vision is on for every maker when it arrives, or how a maker chooses it for an element or action.
 
-Today, desktop flows locate elements through selectors built on accessibility frameworks (UIA, UIA3 Raw and MSAA). Automating Citrix or Remote Desktop Protocol (RDP) sessions currently needs the Power Automate agent for virtual desktops running on the virtual machine, both while designing and while the flow runs. Makers can already set an image as a fallback for a UI element, which the flow uses when the selectors fail to find it.
+Today, desktop flows locate elements through selectors built on accessibility frameworks (UIA, UIA3 Raw and MSAA). For selector-based UI automation in Citrix or Remote Desktop Protocol (RDP) sessions, Microsoft documents the Power Automate agent for virtual desktops running on the virtual machine during both design and execution. Makers can already set an image as a fallback for a UI element, which the flow uses when the selectors fail to find it.
 
 The roadmap lists the item as In development, with preview targeted for January CY2027 and general availability targeted for March CY2027, in the Worldwide (Standard Multi-Tenant) cloud on the Desktop platform.
 
@@ -127,12 +131,12 @@ Microsoft has not stated what happens on arrival or whether the screen images a 
 - A flow that finds elements by appearance can click and type into applications that previously could not be automated. A visually similar but wrong element is a plausible failure mode; Microsoft has not described how matches are confirmed, so test flows against production-like screens before scheduling unattended runs.
 
 **Change & support**
-- Flows built against virtual desktops today depend on the Power Automate agent for virtual desktops and on matching versions. Microsoft has not said whether computer vision changes that requirement, so support teams should not yet plan to retire the agent.
+- Selector-based flows built with the virtual-desktop agent depend on the Power Automate agent for virtual desktops and on matching versions. Microsoft has not said whether computer vision changes that requirement, so support teams should not yet plan to retire the agent.
 - Learn already warns that coordinate-based workarounds need the screen resolution, DPI settings and scaling to stay static at runtime. Microsoft has not said whether computer vision has the same sensitivity, so confirm it in testing.
 
 ## Cost and licensing
 
-Licensing for computer vision in desktop flows is not yet published. The Types of Power Automate licenses page says the attended RPA entitlement is needed to add premium and custom actions to desktop flows and to run them in attended mode, and that the unattended RPA entitlement (Process licence) is needed to run them unattended. The Premium RPA features page does not list computer vision at the time of writing (December 2026).
+Power Automate Premium provides cloud and desktop automation capabilities. Microsoft has not published a computer-vision-specific entitlement or meter. The Types of Power Automate licenses page says the attended RPA entitlement is needed to add premium and custom actions to desktop flows and to trigger attended runs through an attended bot. The Free licence includes authoring and running desktop flows locally in attended mode. The same page says the unattended RPA entitlement, which the Process licence carries, is needed to run desktop flows unattended. The Premium RPA features page does not list computer vision at the time of writing (December 2026).
 
 Microsoft has not published whether computer vision consumes AI Builder credits, Copilot Credits or any other meter. Indirect costs are maker time to rebuild or retest flows against Citrix and remote desktop screens, and admin time to review data policy classification of desktop flow modules.
 
@@ -172,7 +176,7 @@ Microsoft has not published whether computer vision consumes AI Builder credits,
 </tbody>
 </table>
 
-The data policy row governs desktop flow modules, not computer vision itself. Learn says desktop flow action groups appear in the data policy editor only after the **Show desktop flow actions in DLP policies** tenant setting is turned on (Power Platform admin center > Settings > Tenant settings > Desktop flow actions in DLP), that the setting cannot be changed once enabled, and that modules can instead be added with PowerShell. Only modules explicitly placed in a group are enforced, even if the default group is Blocked.
+The data policy row governs desktop flow modules, not computer vision itself. Learn says desktop flow action groups appear in the data policy editor only after the **Show desktop flow actions in DLP policies** tenant setting is turned on (Power Platform admin center > Manage > Tenant settings > Desktop flow actions in DLP > Show desktop flow actions in DLP policies), that the setting cannot be changed once enabled, and that modules can instead be added with PowerShell. The DLP creation page still describes the older Settings route. Only modules explicitly placed in a group are enforced, even if the default group is Blocked.
 
 Learn also documents Group Policy objects for Power Automate for desktop, which can restrict it to a set of environments or regions ([Data loss prevention (DLP) policy creation](https://learn.microsoft.com/power-automate/prevent-data-loss)). Microsoft Learn documents no setting specific to computer vision at the time of writing (December 2026).
 
@@ -186,17 +190,12 @@ Learn also documents Group Policy objects for Power Automate for desktop, which 
 
 <!-- rationale
 risk: Medium. The roadmap item says desktop flows will reach remote desktop, virtual desktop and Citrix screens that were hard to automate, and Microsoft has not yet said where screen images are analysed or documented a switch for the capability.
-cost: Low. The only cost the sources show is admin and maker time; licensing for computer vision in desktop flows is not yet published.
+cost: Low. The only cost the sources show is admin and maker time; computer-vision-specific licensing and metering details are not yet published.
 impact: Medium. Makers who build desktop flows notice it; end users are affected only through the automations those makers build.
 -->
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Risk assessment: Change & support / behaviour: Automating Citrix or RDP sessions currently requires the Power Automate agent for virtual desktops during design and execution. | Found: To solve this issue, build your desktop flow manually, with surface automation instead. Common surface automation technics include Image Recognition, Mouse and Keyboard automation, and Wait for text on screen (OCR). | Fix: Replace the agent-requirement sentence with 'For selector-based UI automation in Citrix or RDP sessions, Microsoft documents the Power Automate agent for virtual desktops running on the virtual machine during both design and execution.' In Change & support, replace 'Flows built against virtual desktops today depend on' with 'Selector-based flows built with the virtual-desktop agent depend on'. Keep the existing virtual-desktops citation; it documents that specific method rather than all automation. | Source: https://learn.microsoft.com/troubleshoot/power-platform/power-automate/desktop-flows/cannot-record-in-vdi-environments
-- [contradicted, blocker] Cost and licensing / licensing: The attended RPA entitlement is required to run desktop flows in attended mode. | Found: The Power Automate Free license includes creating and running cloud flows (without sharing), as well as authoring and running desktop flows locally (attended). | Fix: Replace the sentence beginning 'The Types of Power Automate licenses page says' with 'The Types of Power Automate licenses page says the attended RPA entitlement is needed to add premium and custom actions to desktop flows and to trigger attended runs through an attended bot. The Free licence includes authoring and running desktop flows locally in attended mode.' Keep the following unattended-entitlement statement as a separate sentence. | Source: https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: Licensing is unknown because no feature-specific computer vision entitlement has been published. | Found: With a Power Automate Premium user license, users gain the full set of capabilities for cloud and desktop automation including premium connectors, process and task mining, AI Builder, use of managed environments, and Microsoft Dataverse storage. | Fix: Set licensing.model to 'included'. Replace the licensing notes and the first Cost and licensing sentence with 'Power Automate Premium provides cloud and desktop automation capabilities. Microsoft has not published a computer-vision-specific entitlement or meter.' In the cost rationale, replace 'licensing for computer vision in desktop flows is not yet published' with 'computer-vision-specific licensing and metering details are not yet published'. The cited licensing page supplies the product-level entitlement, while searches found no feature-specific requirement. | Source: https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The data policy control is reached through Security > Data and privacy > Data policy > policy > Edit policy. | Found: On the Data protection and privacy page, select Data policy. Select an existing policy on the command bar and then select Edit policy | Fix: Keep the path, which correctly ends at the policy editor, and add this clause to controls[1].note: 'In the policy editor, explicitly move each desktop flow module into Business, Non-business or Blocked to enforce its classification.' This completes the early-stopping path using https://learn.microsoft.com/power-automate/prevent-data-loss, which is already cited. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
-- [supported, minor] Governance controls: tenant setting path / admin-path: The desktop flow visibility setting is under Power Platform admin center > Settings > Tenant settings > Desktop flow actions in DLP. | Found: On the left side panel, select Settings. On the Tenant settings page, select Desktop flow actions in DLP. | Fix: The cited DLP page supports this route, but the already-cited https://learn.microsoft.com/power-platform/admin/tenant-settings instead documents Manage > Tenant settings. Replace the prose path with 'Power Platform admin center > Manage > Tenant settings > Desktop flow actions in DLP > Show desktop flow actions in DLP policies', and add 'The DLP creation page still describes the older Settings route.' | Source: https://learn.microsoft.com/power-automate/prevent-data-loss
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Security > Data and privacy > Data policy > policy > Edit policy reaches the desktop-module data-policy editor. | Found: On the navigation pane, select Security, and then on the Security pane, select Data and privacy. On the Data protection and privacy page, select Data policy. Select an existing policy on the command bar and then select Edit policy | Fix: The route correctly stops on the policy editor. For a concrete Business-classification route, extend it to 'Security > Data and privacy > Data policy > policy > Edit policy > Prebuilt connectors > UI automation > Move to Business'. Cite https://learn.microsoft.com/power-platform/admin/prevent-data-loss for the classification steps alongside the already cited desktop-module DLP page. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
 -->

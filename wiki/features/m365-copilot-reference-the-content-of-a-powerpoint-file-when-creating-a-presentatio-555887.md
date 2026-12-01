@@ -95,10 +95,12 @@ changes:
     note: "Correction: Why it matters now says Microsoft has stated no default or switch specific to Reference file, and that connected-experience privacy controls can disable Copilot in PowerPoint; the open question no longer asks about an admin setting."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -201,8 +203,8 @@ cost: Low. Learn names no separate meter or price for this capability; the cost 
 impact: Medium. It reaches PowerPoint users on desktop who have Copilot access, but each user chooses whether to reference a file.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Restricted Content Discovery is configured in SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: In the SharePoint admin center, expand Sites and select Active sites. Select the site you want to configure. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the cited path. Add to the control note: 'Microsoft's readiness guide alternatively labels the setting Restrict content discovery > On.' Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing, which says 'Under Restrict content discovery, select On.' | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Restricted Content Discovery is configured through SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: In the SharePoint admin center, expand Sites and select Active sites. Select the site you want to configure. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the path. Add to controls[1].note: "Microsoft's readiness guide alternatively labels the setting Restrict content discovery > On." Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing, which says "Under Restrict content discovery, select On." | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

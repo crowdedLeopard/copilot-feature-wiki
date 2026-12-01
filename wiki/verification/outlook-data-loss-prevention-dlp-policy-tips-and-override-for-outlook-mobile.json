@@ -2,50 +2,44 @@
   "slug": "outlook-data-loss-prevention-dlp-policy-tips-and-override-for-outlook-mobile",
   "roadmapId": 496146,
   "title": "Outlook mobile: Purview DLP policy tips and override for iOS and Android",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-01",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-01",
-    "reasons": [
-      "1 blocking finding (claim 44)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 45,
-    "confirmed": 43,
+    "claims": 50,
+    "confirmed": 50,
     "unconfirmed": 0,
-    "contradicted": 2,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 4
+    "minor": 3
   },
-  "summary": "The briefing gives conflicting guidance about whether mobile override dialogs require the Cloud Policy setting: it asserts that dependency and then lists it as an open question. The roadmap facts, documented default and principal controls are supported; the navigation paths need minor completion.",
+  "summary": "The briefing's default state, licensing statements and controls are supported by Microsoft's documentation and the roadmap record. Minor corrections should complete the Purview wizard paths and acknowledge an older troubleshooting article that conflicts with the current mobile reference.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; Why it matters",
+      "where": "title; summary; What's changing; Scope",
       "type": "behaviour",
-      "claim": "Outlook for Android and iOS supports DLP policy tips and override capabilities.",
+      "claim": "Outlook for Android, iOS and macOS supports Purview DLP policy tips.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref",
       "quote": "Outlook for Android, iOS, and macOS now supports data loss prevention (DLP) policy tips with commonly used predicates and exceptions, advanced classifiers, and override capabilities.",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "After the opening description, add: \"An older Microsoft troubleshooting article still says policy tips are not supported for 'Outlook for Mac iOS clients'; the current mobile policy-tip reference explicitly documents Android and iOS support.\" Cite https://learn.microsoft.com/troubleshoot/microsoft-365/purview/data-loss-prevention/data-loss-prevention-policy-tips#client-doesn't-support-mailtips alongside the existing mobile reference."
     },
     {
       "n": 2,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The mobile policy tip reference documents commonly used predicates and exceptions and advanced classifiers.",
+      "claim": "The mobile policy-tip reference documents commonly used predicates and exceptions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref",
       "quote": "Outlook for Android, iOS, and macOS now supports data loss prevention (DLP) policy tips with commonly used predicates and exceptions, advanced classifiers, and override capabilities.",
@@ -54,9 +48,31 @@
     },
     {
       "n": 3,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope; rationales",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The mobile policy-tip reference documents advanced classifiers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref",
+      "quote": "Outlook for Android, iOS, and macOS now supports data loss prevention (DLP) policy tips with commonly used predicates and exceptions, advanced classifiers, and override capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Outlook mobile supports override capabilities controlled by the DLP rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref",
+      "quote": "When you enable this feature in a DLP rule, it displays popups for warning, override, or block actions to end users who are sharing labeled or sensitive emails in Outlook for Android and iOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing; controls[0].note; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "The tip UI is disabled by default and requires an administrator to enable it, supporting admin-opt-in.",
+      "claim": "The policy-tip UI is disabled by default on Android, iOS and macOS.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref",
       "quote": "Policy Tip UI is turned off by default in Outlook for Android, iOS, and macOS to allow for administrators to test and perform user training prior to deployment.",
@@ -64,7 +80,18 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 6,
+      "where": "front matter: defaultState; summary; Scope; Governance guidance; rationale: impact",
+      "type": "default",
+      "claim": "Policy-tip UI is administrator opt-in through the Microsoft 365 Apps admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref",
+      "quote": "To enable Policy Tip UI to appear in Outlook for Android, iOS, and macOS, you must enable the policy listed in the following section in the Microsoft 365 Apps Admin Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Microsoft says the UI is disabled to allow administrator testing and user training before deployment.",
@@ -75,123 +102,90 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "summary; What's changing; controls[0].governs; Governance guidance; rationale: impact",
+      "n": 8,
+      "where": "controls[0].governs; What's changing; Governance controls",
       "type": "applicability",
-      "claim": "Administrators enable the policy tip UI through the Microsoft 365 Apps admin center and can target individuals or groups.",
+      "claim": "Enable Purview Data Loss Prevention (DLP) policy tips in Outlook controls whether these clients show policy tips.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref",
-      "quote": "You can access this policy under Customization and Policy Management. You can target policies to individuals or groups, so you can test and deploy policy tip UI as needed through your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Cloud Policy setting is reached through Customization > Policy Management > Create > Choose the scope > Configure Settings > Enable Purview Data Loss Prevention (DLP) policy tips in Outlook.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Under Customization, select Policy Management.\nOn the Policy configurations page, select Create.\nOn the Start with the basics page, enter a name (required) and a description (optional), then select Next.",
-      "severity": "minor",
-      "fix": "Complete the path in front matter and the table to 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > specific groups > Add Groups > Configure Settings > Enable Purview Data Loss Prevention (DLP) policy tips in Outlook'. The scope selection targets the pilot group; naming fields and Next buttons can remain omitted. Both https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy and the mobile reference are already cited."
-    },
-    {
-      "n": 7,
-      "where": "controls[0].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no PowerShell or Microsoft Graph equivalent for configuring this Cloud Policy setting as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Cloud Policy\" \"Graph\" \"configurations\"; \"Cloud Policy\" \"PowerShell\" \"API\" \"office\"; \"Cloud Policy\" \"Microsoft.Graph\" policy configuration office. Read overview-cloud-policy and the returned Cloud Policy audit schema excerpts; no configuration-setting operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope: Roles; Governance guidance",
-      "type": "role",
-      "claim": "Office Apps Administrator, Security Administrator and Global Administrator can manage Cloud Policy, with Office Apps Administrator recommended.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "You can use the following built-in Microsoft Entra roles for accessing and managing the feature:\nOffice Apps Administrator (Recommended)\nSecurity Administrator\nGlobal Administrator",
+      "quote": "Enable Purview Data Loss Prevention (DLP) policy tips in Outlook | (default) **Disabled** policy tips aren't shown **Enabled** policy tips are shown",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "Cloud Policy applies only to user objects present in Microsoft Entra ID with a supported licence.",
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Cloud Policy path runs through Customization, Policy Management, Policy configurations, Create, Start with the basics, Choose the scope, specific groups, Add Groups and Configure Settings to the named DLP policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Policies only apply to user objects.\nUser objects must be present in Microsoft Entra ID and have a supported license assigned.",
+      "quote": "Under **Customization**, select **Policy Management**.\n2. On the **Policy configurations** page, select **Create**.\n3. On the **Start with the basics** page, enter a name (required) and a description (optional), then select **Next**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "Risk assessment: Security & identity; rationale: impact",
-      "type": "applicability",
-      "claim": "The configuration applies to its targeted users rather than users outside its scope.",
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No PowerShell or Graph equivalent for configuring this Cloud Policy setting is documented at the time of writing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
+      "source": null,
+      "quote": "Searched: Cloud Policy service Microsoft 365 configurations Microsoft Graph API PowerShell create update; site:learn.microsoft.com/graph \"office\" \"cloud policy\" configurations API; \"Cloud Policy\" \"PowerShell\" configuration. Read Cloud Policy overview and search excerpts; no configuration API found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "Scope: Users",
-      "type": "behaviour",
-      "claim": "Cloud Policy supports nested groups up to three levels deep.",
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Office Apps Administrator, Security Administrator and Global Administrator can manage Cloud Policy, with Office Apps Administrator recommended.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Nested groups support up to three levels deep.",
+      "quote": "You can use the following built-in Microsoft Entra roles for accessing and managing the feature:",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "Scope: Users",
+      "where": "What's changing; controls[1].governs; Governance controls",
       "type": "applicability",
-      "claim": "A Cloud Policy configuration can target all users or specific Microsoft Entra groups.",
+      "claim": "The oversharing dialog on Android and iOS is enabled in a DLP rule.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
+      "source": "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref",
+      "quote": "When you enable this feature in a DLP rule, it displays popups for warning, override, or block actions to end users who are sharing labeled or sensitive emails in Outlook for Android and iOS.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "Governance controls",
+      "where": "What's changing; Why it matters; Governance guidance",
       "type": "behaviour",
-      "claim": "The highest-priority Cloud Policy setting applies when a user belongs to multiple groups with conflicting settings.",
+      "claim": "The mobile oversharing dialog can display warning pop-ups.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "If the user is a member of multiple Microsoft Entra groups with conflicting policy settings, priority is used to determine which policy setting is applied. The highest priority is applied, with \"0\" being the highest priority that you can assign.",
+      "source": "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref",
+      "quote": "it displays popups for warning, override, or block actions to end users who are sharing labeled or sensitive emails in Outlook for Android and iOS.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "Reorder priority changes the priority of Cloud Policy configurations.",
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "The mobile oversharing dialog can display override pop-ups.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "To change the priority order for the policy configurations, select Reorder priority on the Policy configurations page.",
+      "source": "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref",
+      "quote": "it displays popups for warning, override, or block actions to end users who are sharing labeled or sensitive emails in Outlook for Android and iOS.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Why it matters; Governance controls",
+      "where": "What's changing; Why it matters; Governance guidance",
       "type": "behaviour",
-      "claim": "Enabling the oversharing dialog in a DLP rule displays warning, override or block pop-ups for labeled or sensitive emails in Outlook for Android and iOS.",
+      "claim": "The mobile oversharing dialog can display block pop-ups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref",
-      "quote": "When you enable this feature in a DLP rule, it displays popups for warning, override, or block actions to end users who are sharing labeled or sensitive emails in Outlook for Android and iOS.",
+      "quote": "it displays popups for warning, override, or block actions to end users who are sharing labeled or sensitive emails in Outlook for Android and iOS.",
       "severity": null,
       "fix": null
     },
@@ -202,7 +196,7 @@
       "claim": "The default oversharing dialog uses the policy tip's default or custom text.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref",
-      "quote": "This dialog uses the exact same text as the policy tip (default or custom)",
+      "quote": "This dialog uses the exact same text as the policy tip (default or custom) and, when applicable, a noncustomizable set of justification options to override the policy.",
       "severity": null,
       "fix": null
     },
@@ -210,10 +204,10 @@
       "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The default dialog uses noncustomizable override justification options when applicable.",
+      "claim": "The default dialog's applicable override justification options are noncustomizable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref",
-      "quote": "and, when applicable, a noncustomizable set of justification options to override the policy.",
+      "quote": "This dialog uses the exact same text as the policy tip (default or custom) and, when applicable, a noncustomizable set of justification options to override the policy.",
       "severity": null,
       "fix": null
     },
@@ -221,7 +215,7 @@
       "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "A customized mobile oversharing dialog can have a customized title, body and justification options.",
+      "claim": "A customized mobile oversharing dialog can have a customized title.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref",
       "quote": "You can choose to tailor your oversharing dialog with a customized title, body, and dynamic variables like %%MatchedRecipientsList%%, and justification options.",
@@ -230,17 +224,39 @@
     },
     {
       "n": 19,
-      "where": "What's changing; Why it matters; Risk assessment; Scope; Open questions",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Outlook for Android and iOS does not yet support DLP Wait-to-Send.",
+      "claim": "A customized mobile oversharing dialog can have a customized body.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref",
-      "quote": "Outlook for Android and iOS doesn't yet support DLP Wait‑to‑Send",
+      "quote": "You can choose to tailor your oversharing dialog with a customized title, body, and dynamic variables like %%MatchedRecipientsList%%, and justification options.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A customized mobile oversharing dialog can have customized justification options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref",
+      "quote": "You can choose to tailor your oversharing dialog with a customized title, body, and dynamic variables like %%MatchedRecipientsList%%, and justification options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Why it matters; Risk assessment; Scope; Open questions",
+      "type": "behaviour",
+      "claim": "Outlook for Android and iOS does not yet support DLP Wait-to-Send.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref",
+      "quote": "Outlook for Android and iOS doesn't yet support *DLP Wait‑to‑Send",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -251,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -262,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is May CY2026.",
+      "claim": "The roadmap target date is May CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"May CY2026\"",
@@ -273,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -284,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Android and iOS.",
+      "claim": "The roadmap platforms are Android and iOS.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"iOS\"]",
@@ -295,7 +311,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap says the update aligns DLP behavior across Outlook clients.",
@@ -306,109 +322,120 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Risk assessment: Data exposure; Autonomy & actions; rationale: risk",
-      "type": "behaviour",
-      "claim": "Policy tip configuration does not stop DLP block rules from enforcing their actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
-      "quote": "If the block rules defined in the DLP policy are met, the message will be blocked regardless of how Policy tips is configured.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Data exposure; Why it matters; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "A permitted override lets senders bypass a rule's block, while clearing Allow override from M365 services disallows that override.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
-      "quote": "\"...No users can be allowed to override the block... | Allow overrides from M365 Services: not selected",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 28,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The displayed Purview creation path reaches the setting that shows a policy tip as a dialog before send.",
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
-      "quote": "Select Full directory under Admin units.\nSelect only the Exchange email location.\nOn the Define policy settings page, select Create or customize advanced DLP rules.",
-      "severity": "minor",
-      "fix": "Complete the front matter and table path to 'Data loss prevention > Policies > Create policy > Custom > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only)'. The omitted administrative scope selection and wizard heading are documented at https://learn.microsoft.com/purview/dlp-osp-get-started; they do not invalidate the printed steps."
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 29,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-DlpComplianceRule -Identity <rule name> -NotifyPolicyTipDisplayOption Dialog configures an existing rule to display a dialog.",
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "DLP block rules still block messages regardless of how Policy tips is configured.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
-      "quote": "Set-DlpComplianceRule -Identity \"<Rule_name>\" `-NotifyPolicyTipCustomDialog $content `-NotifyPolicyTipDisplayOption Dialog",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "If the block rules defined in the DLP policy are met, the message will be blocked regardless of how **Policy tips** is configured.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The displayed Purview creation path reaches Allow override from M365 services.",
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Disabling Allow override from M365 services prevents users from overriding the rule's block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
-      "quote": "Set the User notifications toggle to On.\nSelect Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only).\nIf already selected, uncheck the Allow override from M365 services option.",
-      "severity": "minor",
-      "fix": "Complete the front matter and table path to 'Data loss prevention > Policies > Create policy > Custom > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Allow override from M365 services', using https://learn.microsoft.com/purview/dlp-osp-get-started. The added scope selection and heading complete an otherwise supported route."
+      "quote": "\"...No users can be allowed to override the block... | **Allow overrides from M365 Services**: not selected",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 31,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "New-DlpComplianceRule -Name <DLP Rule Name> -Policy <DLP Policy Name> -NotifyAllowOverride WithJustification sets justification-based override on a new DLP rule.",
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "Cloud Policy settings apply only to user objects.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
-      "quote": "New-DlpComplianceRule -Name <DLP Rule Name> -Policy <DLP Policy Name>\n-NotifyAllowOverride \"WithJustification\"\n\"WithJustification\" enables justification radio buttons, \"WithoutJustification\" disables them.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Policies only apply to **user objects**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "controls[2].note; Why it matters",
-      "type": "behaviour",
-      "claim": "WithJustification enables justification options for overrides.",
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "The user objects targeted by Cloud Policy must be present in Microsoft Entra ID.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
-      "quote": "\"WithJustification\" enables justification radio buttons",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "**User objects** must be present in Microsoft Entra ID and have a supported license assigned.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "controls[2].note; Why it matters",
-      "type": "behaviour",
-      "claim": "WithoutJustification disables justification options for overrides.",
+      "where": "Risk assessment: Security & identity",
+      "type": "licensing",
+      "claim": "Cloud Policy requires targeted user objects to have a supported license assigned.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
-      "quote": "\"WithoutJustification\" disables them.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "**User objects** must be present in Microsoft Entra ID and have a supported license assigned.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "controls[1].note",
+      "where": "Scope: Users; summary; controls[0].governs; rationale: impact",
       "type": "applicability",
-      "claim": "User notifications must be On for the documented policy tip dialog configuration.",
+      "claim": "Cloud Policy configurations can target all users or specific Microsoft Entra groups, with the mobile reference also describing individual or group targeting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
-      "quote": "Set the User notifications toggle to On.\nSelect Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only).",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "On the **Choose the scope** page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "front matter: licensing.model and notes; Cost and licensing; Governance guidance; rationale: cost",
+      "where": "Scope: Users",
+      "type": "applicability",
+      "claim": "Cloud Policy supports nested groups up to three levels deep.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Nested groups support up to three levels deep.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The highest-priority Cloud Policy configuration determines the applied setting when group memberships produce conflicting settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "If the user is a member of multiple Microsoft Entra groups with conflicting policy settings, priority is used to determine which policy setting is applied. The highest priority is applied, with \"0\" being the highest priority that you can assign.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The oversharing walkthrough lists Compliance administrator, Compliance data administrator, Information Protection, Information Protection Admin and Security administrator as policy creation and deployment role groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "The account you use to create and deploy policies must be a member of one of the following role groups\n\n- Compliance administrator\n- Compliance data administrator\n- Information Protection\n- Information Protection Admin\n- Security administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The documented advanced Outlook DLP policy tip entitlement is per scoped user.",
+      "claim": "Advanced DLP policy-tip licensing is required per scoped user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "For advanced DLP policy tip support, which makes additional DLP conditions, advanced classifiers, oversharing dialog, and more available, these licenses are required for each scoped user:",
@@ -416,65 +443,43 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Microsoft 365 E5/A5/G5 is one listed licence family for advanced Outlook policy tips.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The service description also lists Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Microsoft 365 E5/A5/F5/G5 Information Protection & Governance is another listed licence family.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/F5/G5 Information Protection & Governance",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing: Mobile specifically; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "The mobile reference says necessary licences and configuration are required without naming those licences.",
+      "where": "Cost and licensing: Licence; front matter: licensing.notes; Governance guidance",
+      "type": "licensing",
+      "claim": "The service description lists Microsoft 365 E5/A5/G5, the stated Purview Suite variants and Microsoft Defender + Purview Suite FLW, or Microsoft 365 E5/A5/F5/G5 Information Protection & Governance for advanced Outlook policy tips.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook mobile DLP policy tips pricing meter license advanced policy tip support per user Purview service description. Read dlp-outlook-mobile-policy-tip-ref: Licensing requirements is empty; oversharing says 'the necessary licenses and configuration', with no named SKU.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "- Microsoft 365 E5/A5/G5\n- Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW\n- Microsoft 365 E5/A5/F5/G5 Information Protection & Governance",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Cost and licensing: Licence",
+      "where": "Cost and licensing: Mobile specifically; licensing.notes; Open questions; rationale: cost",
       "type": "licensing",
-      "claim": "The oversharing pop-ups walkthrough says the pop-ups require a Microsoft 365 E5 subscription.",
+      "claim": "The mobile reference requires necessary licenses and configuration for its oversharing dialog without naming the licenses.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
-      "quote": "Oversharing pop-ups require a Microsoft 365 E5 subscription, along with a version of Outlook that supports oversharing pop-ups.",
+      "source": "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref",
+      "quote": "The oversharing dialog is available in DLP for Outlook for Android and iOS users when used with the necessary licenses and configuration.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The oversharing pop-ups walkthrough says the feature requires a Microsoft 365 E5 subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "Oversharing pop-ups require a Microsoft 365 **E5 subscription**, along with a version of Outlook that supports oversharing pop-ups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "Cost and licensing: Cloud Policy",
       "type": "licensing",
-      "claim": "Cloud Policy supports most Microsoft 365 subscription plans that include Microsoft 365 Apps and directs readers to their licensing documentation for specifics.",
+      "claim": "Cloud Policy supports most Microsoft 365 subscription plans that include Microsoft 365 Apps, subject to checking specific licensing requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "Cloud Policy supports most Microsoft 365 subscription plans that include Microsoft 365 Apps. Check your licensing documentation for specific requirements.",
@@ -482,59 +487,103 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 43,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No separate mobile policy tip price or consumption meter is published as of December 2026.",
+      "claim": "No separate price or meter for Outlook mobile policy tips is published at the time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Outlook mobile\" \"policy tips\" \"price\" \"meter\". Read dlp-outlook-mobile-policy-tip-ref, dlp-osp-get-started and the Purview service description DLP section; no separate mobile policy tip price or consumption meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "The oversharing walkthrough lists Compliance administrator, Compliance data administrator, Information Protection, Information Protection Admin and Security administrator role groups for creating and deploying policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
-      "quote": "The account you use to create and deploy policies must be a member of one of the following role groups\nCompliance administrator\nCompliance data administrator\nInformation Protection\nInformation Protection Admin\nSecurity administrator",
+      "quote": "Searched: Outlook mobile DLP policy tips price meter licensing oversharing. Opened dlp-outlook-mobile-policy-tip-ref, dlp-osp-get-started and Microsoft Purview service description; searched service-description text for Outlook and advanced DLP policy tips. No separate mobile-tip price or meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Governance controls; Open questions",
-      "type": "consistency",
-      "claim": "Both the Cloud Policy setting and the DLP rule must be set for a mobile override prompt, although the page later treats the Cloud Policy dependency as unknown.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Both have to be set for a mobile user to see an override prompt.\nDoes the oversharing dialog on Android and iOS also depend on the Cloud Policy tip setting, or does a rule set to show a dialog reach mobile users without it?",
-      "severity": "blocker",
-      "fix": "Remove 'Both have to be set for a mobile user to see an override prompt.' Keep the narrower documented statements about enabling policy tip UI through Cloud Policy and enabling oversharing in a DLP rule, and retain the existing open question about their interaction. The mobile reference states those controls separately, not that explicit dependency: https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref."
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Purview dialog path goes through Data loss prevention, Policies, Create policy, Custom, Custom, Exchange email, advanced DLP rules, Create rule, User notifications and Policy tips to Show the policy tip as a dialog for the end user before send.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "Select **Full directory** under **Admin units**.\n9. Select only the **Exchange email** location.\n10. Select **Next**.\n11. On the **Define policy settings** page, select **Create or customize advanced DLP rules**.",
+      "severity": "minor",
+      "fix": "Expand the path, including its rendered copy, to 'Data loss prevention > Policies > Create policy > Custom > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only)'. The omitted administrative scope selection and wizard-page heading are documented at https://learn.microsoft.com/purview/dlp-osp-get-started."
     },
     {
       "n": 45,
-      "where": "Governance guidance: After rollout; Governance controls table",
-      "type": "consistency",
-      "claim": "The checklist instructs readers to use Reorder priority, but the controls table has no priority-management row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "using Reorder priority if groups overlap with other configurations.\nThe controls table covers policy tip enablement, dialog display and overrides, not configuration priority.",
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-DlpComplianceRule -Identity <rule name> -NotifyPolicyTipDisplayOption Dialog sets the DLP rule's policy-tip display to a dialog.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "Set-DlpComplianceRule -Identity \"<Rule_name>\" `-NotifyPolicyTipCustomDialog $content `-NotifyPolicyTipDisplayOption Dialog",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The Purview override path goes through Data loss prevention, Policies, Create policy, Custom, Custom, Exchange email, advanced DLP rules, Create rule and User notifications to Allow override from M365 services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "Set the **User notifications** toggle to **On**.\n22. Select **Policy tips** > **Show the policy tip as a dialog for the end user before send (available for Exchange workload only)**.\n23. *If already selected*, uncheck the **Allow override from M365 services** option.",
       "severity": "minor",
-      "fix": "The After rollout instruction to use Reorder priority has no corresponding controls row. Remove 'using Reorder priority if groups overlap with other configurations' from that checklist bullet; retain the independently documented explanation of priority in Governance controls."
+      "fix": "Expand the path, including its rendered copy, to 'Data loss prevention > Policies > Create policy > Custom > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Allow override from M365 services'. The omitted administrative scope selection and wizard-page heading are documented at https://learn.microsoft.com/purview/dlp-osp-get-started."
+    },
+    {
+      "n": 47,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "New-DlpComplianceRule -Name <DLP Rule Name> -Policy <DLP Policy Name> -NotifyAllowOverride WithJustification configures justification-enabled override on a new DLP rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "\"WithJustification\" enables justification radio buttons, \"WithoutJustification\" disables them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].note; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "WithJustification enables justification options for overrides.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "\"WithJustification\" enables justification radio buttons, \"WithoutJustification\" disables them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].note; Why it matters",
+      "type": "behaviour",
+      "claim": "WithoutJustification disables the justification options for overrides.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "\"WithJustification\" enables justification radio buttons, \"WithoutJustification\" disables them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].note; Governance controls table",
+      "type": "applicability",
+      "claim": "The walkthrough enables User notifications before selecting the per-rule dialog option, which is labeled as available for the Exchange workload only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "Set the **User notifications** toggle to **On**.\n22. Select **Policy tips** > **Show the policy tip as a dialog for the end user before send (available for Exchange workload only)**.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-01T05:53:39.894Z",
+    "at": "2026-12-01T07:38:54.468Z",
     "summary": {
       "links": 6,
-      "unreachable": 4,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -545,8 +594,8 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
@@ -555,18 +604,18 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-osp-get-started",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -575,20 +624,26 @@
         "side": "ui",
         "governs": "Whether DLP policy tips appear in Outlook for Android, iOS and macOS, and for which users or groups",
         "docs": "https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Customization",
           "Policy Management",
+          "Policy configurations",
           "Create",
+          "Start with the basics",
           "Choose the scope",
+          "specific groups",
+          "Add Groups",
           "Configure Settings",
           "Enable Purview Data Loss Prevention  policy tips in Outlook"
         ],
         "missing": [
-          "Customization",
-          "Policy Management",
+          "Policy configurations",
           "Create",
+          "Start with the basics",
           "Choose the scope",
+          "specific groups",
+          "Add Groups",
           "Configure Settings",
           "Enable Purview Data Loss Prevention  policy tips in Outlook"
         ]
@@ -598,7 +653,7 @@
         "side": "ui",
         "governs": "Whether a DLP rule's policy tip shows as a dialog (oversharing pop-up) before send",
         "docs": "https://learn.microsoft.com/purview/dlp-osp-get-started",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Data loss prevention",
           "Policies",
@@ -612,35 +667,23 @@
           "Policy tips",
           "Show the policy tip as a dialog for the end user before send"
         ],
-        "missing": [
-          "Data loss prevention",
-          "Policies",
-          "Create policy",
-          "Custom",
-          "Custom",
-          "Exchange email",
-          "Create or customize advanced DLP rules",
-          "Create rule",
-          "User notifications",
-          "Policy tips",
-          "Show the policy tip as a dialog for the end user before send"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether a DLP rule's policy tip shows as a dialog (oversharing pop-up) before send",
         "docs": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-DlpComplianceRule",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether senders may override a DLP rule on email, and whether a justification is required",
         "docs": "https://learn.microsoft.com/purview/dlp-osp-get-started",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Data loss prevention",
           "Policies",
@@ -653,30 +696,26 @@
           "User notifications",
           "Allow override from M365 services"
         ],
-        "missing": [
-          "Data loss prevention",
-          "Policies",
-          "Create policy",
-          "Custom",
-          "Custom",
-          "Exchange email",
-          "Create or customize advanced DLP rules",
-          "Create rule",
-          "User notifications",
-          "Allow override from M365 services"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether senders may override a DLP rule on email, and whether a justification is required",
         "docs": "https://learn.microsoft.com/purview/dlp-osp-get-started",
-        "reachable": false,
+        "reachable": true,
         "token": "New-DlpComplianceRule",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-01",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

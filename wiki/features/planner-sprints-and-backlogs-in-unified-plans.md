@@ -107,15 +107,17 @@ changes:
     note: "Corrected the cost rationale to keep the service description's premium-plan and view-only qualifications; removed an unsupported claim about unified plan adoption and an unbacked checklist step; added the Planner pricing page as a source."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-26"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0

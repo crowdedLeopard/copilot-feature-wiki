@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "per-user"
-  notes: "The Planner service description lists task hierarchy as included with Planner Plan 1 and Planner and Project Plan 3, view only with Microsoft 365 Copilot, and not included with Microsoft 365 suites. That row currently refers to premium plans; licensing for task hierarchy in unified plans is not yet published."
+  notes: "The Planner service description lists task hierarchy as included with Planner Plan 1 and Planner and Project Plan 3, view only with Microsoft 365 Copilot, and view only with Microsoft 365 suites. That row currently refers to premium plans; licensing for task hierarchy in unified plans is not yet published."
 audiences: ["m365-admin","service-owner","finops","change-adoption"]
 tags: ["planner","licensing","microsoft-graph","powershell"]
 sources:
@@ -113,7 +113,7 @@ controls:
     note: "Global admin. Turns off Planner as a whole, not this feature alone; premium plans are covered by a separate page."
 confidence: "medium"
 created: "2026-11-26"
-updated: "2026-11-27"
+updated: "2026-12-01"
 roadmapModified: "2026-11-17T18:36:41"
 changes:
   - date: "2026-11-26"
@@ -130,19 +130,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-01"
+    note: "Corrected: the Planner service description lists task hierarchy as view only, not 'not included', with Microsoft 365 suites; updated the licensing notes, Cost and licensing and the first open question."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-01"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "590dccc9af9877f2ea8262e66fc4c47b"
+  contradicted: 0
+  attempts: 0
+  hash: "a95228a2032a8f339342e8ba1fedcb79"
 ---
 
 ## What's changing
@@ -179,7 +183,7 @@ Microsoft has not stated what happens on arrival, nor whether users without a qu
 
 ## Cost and licensing
 
-**Licence.** The [Microsoft Planner service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description) lists task hierarchy as: not included in Microsoft 365 suites, included with Planner Plan 1 and Planner and Project Plan 3, and view only with Microsoft 365 Copilot. That row carries the note "Currently available only in premium plans". Microsoft has not yet published which licences will allow creating nested tasks in unified plans. The [Planner for admins](https://learn.microsoft.com/planner/planner-for-admins) page says additional capabilities in unified plans "are available based on whether the user has Microsoft Copilot, Planner Plan 1 or Planner and Project Plan 3".
+**Licence.** The [Microsoft Planner service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description) lists task hierarchy as: view only with Microsoft 365 suites, included with Planner Plan 1 and Planner and Project Plan 3, and view only with Microsoft 365 Copilot. That row carries the note "Currently available only in premium plans". Microsoft has not yet published which licences will allow creating nested tasks in unified plans. The [Planner for admins](https://learn.microsoft.com/planner/planner-for-admins) page says additional capabilities in unified plans "are available based on whether the user has Microsoft Copilot, Planner Plan 1 or Planner and Project Plan 3".
 
 **Meter.** Microsoft documents no meter for this feature.
 
@@ -230,7 +234,7 @@ The practical lever is licensing: who holds Planner Plan 1 or Planner and Projec
 
 ## Open questions
 
-- Will task hierarchy in unified plans follow the service description's split (Planner Plan 1 and Planner and Project Plan 3 create, Microsoft 365 Copilot view only, Microsoft 365 suites not included)? Watch the Planner service description.
+- Will task hierarchy in unified plans follow the service description's split (Planner Plan 1 and Planner and Project Plan 3 create, Microsoft 365 Copilot view only, Microsoft 365 suites view only)? Watch the Planner service description.
 - Will nested tasks appear automatically in existing unified plans, or does a plan owner turn the feature on? Watch Message center.
 - Will eDiscovery and retention for Planner keep the parent and child relationship of nested tasks? Watch the Planner in Microsoft Purview page.
 - Will parentTaskId in the unified plans Graph API move from beta to v1.0 with this release? Watch the Microsoft Graph changelog.
@@ -239,10 +243,4 @@ The practical lever is licensing: who holds Planner Plan 1 or Planner and Projec
 risk: Low. Nested tasks organise work inside plans users already share; Microsoft documents no new data access, and Planner itself can still be turned off with PowerShell.
 cost: Low. Reviewing licences, handling requests and preparing guidance takes administrator time; licensing specific to task hierarchy in unified plans is not yet published.
 impact: Medium. Project leads and plan members who structure work in Planner notice; Microsoft has not said whether the feature appears for every unified plan user.
--->
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence; Open questions / licensing: The service description lists task hierarchy as not included with Microsoft 365 suites. | Found: | Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot | ... | Task hierarchy^4^ | View only | Yes | Yes | View only | | Fix: In licensing.notes, replace 'not included with Microsoft 365 suites' with 'view only with Microsoft 365 suites'. In Cost and licensing, replace 'not included in Microsoft 365 suites' with 'view only with Microsoft 365 suites'. In the first Open questions bullet, replace 'Microsoft 365 suites not included' with 'Microsoft 365 suites view only'. Keep the existing premium-plans qualification and the uncertainty about unified-plan licensing. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description
 -->

@@ -46,6 +46,9 @@ sources:
   - title: "New enhancements in Private Channels in Microsoft Teams unlock their full potential"
     url: "https://techcommunity.microsoft.com/blog/microsoftteamsblog/new-enhancements-in-private-channels-in-microsoft-teams-unlock-their-full-potent/4438767"
     kind: "blog"
+  - title: "Add-TeamChannelUser"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/add-teamchanneluser"
+    kind: "learn"
   - title: "Which teams a Teams channel messages retention policy covers, and so their private channel messages after migration (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancepolicy"
     kind: "learn"
@@ -76,7 +79,7 @@ controls:
     scope: "user"
     ui:
       surface: "Teams admin center"
-      path: "Teams > Teams policies > policy > Create private channels"
+      path: "Teams > Teams policies > policy > Edit > Create private channels"
       docs: "https://learn.microsoft.com/microsoftteams/teams-policies"
     api:
       kind: "powershell"
@@ -105,19 +108,23 @@ changes:
     note: "New briefing for the GCC, GCC High and DoD roadmap item on private channels moving to group compliance, with retention, channel policy and migration status controls."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 65 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected the Teams admin center path for the private channel creation setting to include Edit, and noted that Add-TeamChannelUser is a Public Preview cmdlet."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 70 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 63
+  claims: 70
+  confirmed: 68
   unconfirmed: 0
   contradicted: 2
-  attempts: 1
-  hash: "c021ed2a9e8dbe157d187950912ba0cc"
+  attempts: 2
+  hash: "7a756634cf970b36dd1a18f5650e80e5"
 ---
 
 ## What's changing
@@ -178,7 +185,7 @@ For government tenants the timing matters as much as the mechanism. The Learn pa
 - Decide whether the **Create private channels** setting in Teams policies should stay on for everyone, now that teams can hold many more of them (Teams admin).
 
 ### At rollout
-- Re-run `Get-TenantPrivateChannelMigrationStatus` and, if it reports RequiresAdminAttention, add an owner to each ownerless channel still in use with `Add-TeamUser` and `Add-TeamChannelUser`.
+- Re-run `Get-TenantPrivateChannelMigrationStatus` and, if it reports RequiresAdminAttention, add an owner to each ownerless channel still in use with `Add-TeamUser` and `Add-TeamChannelUser`. The [Add-TeamChannelUser reference](https://learn.microsoft.com/powershell/module/microsoftteams/add-teamchanneluser) marks this cmdlet as part of the Public Preview version of the Teams PowerShell module.
 - Tell eDiscovery managers to search both members' mailboxes and the team's group mailbox for private channel content that spans the migration.
 - Tell channel owners about the new limits and channel meetings, and that new members see the full channel history.
 
@@ -195,7 +202,7 @@ For government tenants the timing matters as much as the mechanism. The Learn pa
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which teams a Teams channel messages retention policy covers, and so their private channel messages after migration</strong><br><small>Group</small><br><small class="controls__note">Security &amp; Compliance PowerShell. Covers private channel messages post-migration only; pre-migration messages stay under Teams private channel messages policies.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Policies › Retention policies › New retention policy › Static › Teams channel message <a href="https://learn.microsoft.com/purview/create-retention-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-RetentionCompliancePolicy -Identity &lt;policy name&gt; -AddTeamsChannelLocation &lt;team&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users can create private channels</strong><br><small>User</small><br><small class="controls__note">Changes can take up to 24 hours. Team owners can further control member creation in each team's Settings tab.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams › Teams policies › policy › Create private channels <a href="https://learn.microsoft.com/microsoftteams/teams-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsChannelsPolicy -Identity &lt;policy name&gt; -AllowPrivateChannelCreation $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users can create private channels</strong><br><small>User</small><br><small class="controls__note">Changes can take up to 24 hours. Team owners can further control member creation in each team's Settings tab.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams › Teams policies › policy › Edit › Create private channels <a href="https://learn.microsoft.com/microsoftteams/teams-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsChannelsPolicy -Identity &lt;policy name&gt; -AllowPrivateChannelCreation $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant progress of the private channel migration, including ownerless channels skipped</strong><br><small>Tenant</small><br><small class="controls__note">Read-only status check. Requires tenant administrator permissions.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Get-TenantPrivateChannelMigrationStatus</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/get-tenantprivatechannelmigrationstatus" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide switch to defer or opt out of the private channel migration</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft documents the migration as a service-side rollout with a status cmdlet only.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -222,9 +229,9 @@ impact: Medium. Compliance, eDiscovery and Teams admins carry the work; channel 
 <!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: Teams > Teams policies > policy > Create private channels is the documented route to edit private-channel creation. | Found: Select the policy by clicking to the left of the policy name, and then click Edit. | Fix: Replace the path in controls[1].ui and the rendered table with 'Teams > Teams policies > policy > Edit > Create private channels'. The cited page requires selecting Edit after selecting the policy; this action is missing from the middle of the printed route. | Source: https://learn.microsoft.com/microsoftteams/teams-policies
+- [contradicted, blocker] Open questions: adaptive retention scopes / absence: The treatment of private channel messages under adaptive retention scopes after migration remains an unanswered governance question. | Found: Microsoft 365 Groups - applies to: ... Teams channel messages (standard, shared, and private post-migration) | Fix: Remove the final Open questions bullet: Microsoft's Adaptive scopes page explicitly lists post-migration private channel messages under the Microsoft 365 Groups adaptive scope type. | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview route reaches the Teams channel message location of a static retention policy. | Found: If you chose Static: On the Choose locations to apply the policy page, select one or more locations: ... Teams channel message ... By default, all teams and all users are selected, but you can refine this by selecting the Choose and Exclude options. | Fix: In both versions of controls[0].ui, use 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams channel message > Choose > team'. The printed steps are correct but omit wizard headings and stop before choosing the teams; see https://learn.microsoft.com/purview/create-retention-policies. | Source: https://learn.microsoft.com/purview/create-retention-policies
-- [supported, minor] Governance guidance: At rollout / command: Add-TeamChannelUser can add an owner to a private channel. | Found: Adds an owner or member to the private channel. ... This cmdlet is part of the Public Preview version of Teams PowerShell Module | Fix: Append 'The Add-TeamChannelUser reference marks this cmdlet as part of the Public Preview version of the Teams PowerShell module.' to the owner-remediation guidance, and cite https://learn.microsoft.com/powershell/module/microsoftteams/add-teamchanneluser. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/add-teamchanneluser
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist's instruction to add owners to unblock migration is represented in the governance controls table. | Found: Checklist: 'add an owner ... with Add-TeamUser and Add-TeamChannelUser'. The table covers retention scope, private-channel creation, migration status and a migration opt-out gap, but not owner assignment. | Fix: The At rollout checklist step that tells administrators to add an owner using Add-TeamUser and Add-TeamChannelUser has no matching control row; the existing migration-status row is read-only.
+- [supported, minor] What's changing; Scope / record: Microsoft lists the same feature for Worldwide under roadmap item 500380. | Found: Record 500380: "title": "Microsoft Teams: Private channels increased limits and transition to group compliance"; "clouds": ["Worldwide (Standard Multi-Tenant)"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=500380 to sources for the Worldwide item, target and platform comparison.
+- [supported, minor] controls[0].ui / admin-path: The printed Purview route reaches the static Teams channel message retention location. | Found: If you chose Static: On the Choose locations to apply the policy page, select one or more locations: ... Teams channel message ... By default, all teams and all users are selected, but you can refine this by selecting the Choose and Exclude options. | Fix: Expand the route to Microsoft Purview portal > Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams channel message > Choose > team. The current route reaches the correct location but omits wizard page labels and stops before selecting the teams the row says it governs. | Source: https://learn.microsoft.com/purview/create-retention-policies
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist tells administrators to inventory existing Teams private channel messages retention policies, but the table has no control row covering that location. | Found: List the retention policies on the Teams private channel messages location ... [Table:] Which teams a Teams channel messages retention policy covers ... Covers private channel messages post-migration only | Fix: The Before rollout step beginning 'List the retention policies on the Teams private channel messages location' has no corresponding control row; the existing retention row explicitly covers the post-migration location only.
 -->

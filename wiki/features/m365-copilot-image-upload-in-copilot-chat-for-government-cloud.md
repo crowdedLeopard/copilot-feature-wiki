@@ -68,15 +68,17 @@ changes:
     note: "New briefing: image upload in Copilot Chat for GCC, GCC High and DoD, launched per the roadmap; Learn has no page for it yet."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-01"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 38
+  claims: 40
+  confirmed: 40
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -170,10 +172,10 @@ cost: Low. The only cost the sources show is admin and communication time; Micro
 impact: Medium. People who use Copilot Chat in GCC, GCC High or DoD tenants can notice the new option; the Learn pages read do not say it starts for everyone or that anyone must turn it on.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: Microsoft says Copilot in US government clouds operates entirely within the customer's government cloud tenant. | Found: Microsoft Copilot is available in GCC, GCC High, and DoD, and operates entirely within the customer's U.S. government cloud tenant. | Fix: After the government-boundary paragraph add: 'Microsoft separately warns that optional Anthropic models for non-federal GCC customers process Customer Data outside its FedRAMP-authorized U.S. Government cloud.' Cite https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc, which says: 'When enabled, these Anthropic AI models process Customer Data outside Microsoft’s FedRAMP-authorized U.S. Government cloud.' | Source: https://learn.microsoft.com/copilot/plan/gov-overview
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Microsoft's government overview says prompts, responses and generated content stay in the government cloud. | Found: Prompts, responses, and generated content stay in the government cloud. | Fix: Qualify the repeated boundary statement in Risk assessment with: 'Microsoft separately warns that optional Anthropic models for non-federal GCC customers process Customer Data outside its FedRAMP-authorized U.S. Government cloud.' Cite https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc alongside the general overview; do not infer that the image-upload feature itself uses those models. | Source: https://learn.microsoft.com/copilot/plan/gov-overview
-- [supported, minor] controls[0].governs/note; Risk assessment: Security & identity; Governance controls; rationale: risk / applicability: Blocking the Copilot app through Integrated Apps applies to Microsoft Copilot and Copilot Chat and can block Chat access broadly. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: Add https://learn.microsoft.com/copilot/manage/manage-copilot-chat to sources for the broad blocking claim. Add to the existing control note: 'Microsoft guidance differs on Teams: Manage Copilot Chat says this block includes Teams, while the linked cross-application app page says Teams continues to honor Teams admin center settings.' The linked page states: 'The app is only be blocked in the Microsoft Copilot application and Outlook.' | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
+- [supported, minor] Why it matters / behaviour: Microsoft's government overview says Copilot operates entirely within the customer's government cloud tenant. | Found: Microsoft Copilot is available in GCC, GCC High, and DoD, and operates entirely within the customer's U.S. government cloud tenant. | Fix: After the government-boundary paragraph add: 'Microsoft separately warns that optional Anthropic models for non-federal GCC customers process Customer Data outside its FedRAMP-authorized U.S. Government cloud.' Cite https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc. Do not imply this image-upload feature uses those models. | Source: https://learn.microsoft.com/copilot/plan/gov-overview
+- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Microsoft's government overview says prompts, responses and generated content stay in the government cloud. | Found: Prompts, responses, and generated content stay in the government cloud. | Fix: Qualify the repeated boundary statement in Risk assessment with: 'Microsoft separately warns that optional Anthropic models for non-federal GCC customers process Customer Data outside its FedRAMP-authorized U.S. Government cloud.' Cite https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc; do not infer that image upload itself uses those models. | Source: https://learn.microsoft.com/copilot/plan/gov-overview
+- [supported, minor] controls[0].governs and note; Governance controls; rationale: risk / applicability: Blocking the Copilot app is a broad tenant-wide block for all users rather than an image-upload-only switch. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: Add https://learn.microsoft.com/copilot/manage/manage-copilot-chat to sources. Append to the existing control note: 'Microsoft guidance differs on Teams: Manage Copilot Chat says this block includes Teams, while the linked cross-application app page says Teams continues to honor Teams admin center settings.' | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
 -->

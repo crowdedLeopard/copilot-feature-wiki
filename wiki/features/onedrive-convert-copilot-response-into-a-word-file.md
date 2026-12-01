@@ -84,15 +84,17 @@ changes:
     note: "Corrected: licensing model is now included (Copilot in OneDrive is bundled with Microsoft Copilot); added the documented Microsoft Copilot for SharePoint service-plan switch alongside licence assignment; removed an unsupported claim about Copilot output staying in the chat pane."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 37 statements confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-26"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 37
+  claims: 42
+  confirmed: 42
   unconfirmed: 0
   contradicted: 0
   attempts: 0

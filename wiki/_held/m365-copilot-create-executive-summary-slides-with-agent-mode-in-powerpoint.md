@@ -67,18 +67,20 @@ changes:
     note: "Corrected after the independent check: rollout statement now cites Microsoft's gradual-rollout model, and the licence-assignment role and Graph permission wording now match Microsoft Learn."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-25"
+  status: "held"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 50
+  confirmed: 48
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "00cc8a3fee7ae7b51754c583e78983e5"
 ---
 
@@ -173,4 +175,13 @@ Microsoft Learn's Copilot settings page lists settings for user access, data acc
 risk: Low. The roadmap describes a draft slide generated for the user's presentation, and Microsoft Learn describes no new data access, connection or autonomous action for it.
 cost: Low. Microsoft's Copilot overview lists Copilot in PowerPoint under the Basic and Premium licences; a licence tier or meter specific to this feature is not yet published, so the known cost is admin time.
 impact: Low. People who build decks with Copilot in PowerPoint on desktop notice it; the roadmap item names no change for other users and no administrator step.
+-->
+
+<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] licensing.notes; summary; controls[0].note; Cost and licensing; Scope; Governance controls; Open questions / absence: Microsoft has not published which Copilot licence experience covers executive summary slides in Agent Mode. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote ... Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Replace the repeated unqualified statements that the licence tier is unpublished with: 'Microsoft's service description identifies Edit with Copilot in PowerPoint as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot license; Microsoft formerly marketed the editing experience as Agent Mode. No separate executive-summary-slide entitlement is identified.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot and https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office. Retain the overview's Basic in-app access as general guidance rather than treating it as proof that the editing feature's licence is unknown. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [contradicted, blocker] Scope: Prerequisites / absence: No prerequisites are stated for this feature. | Found: Requirements vary based on the Copilot experience and Microsoft 365 app that your users access. ... Users must have a work or school account in Microsoft Entra ID. ... Deploy Microsoft 365 Apps to users who need Copilot in desktop apps. | Fix: Replace 'Prerequisites: none are stated for this feature' with 'Prerequisites: Microsoft's general desktop Copilot requirements apply, including a work or school Microsoft Entra ID account and Microsoft 365 Apps. No additional prerequisites specific to executive summary slides are identified.' Cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model and notes / licensing: The mixed model reflects the overview's Basic in-app access and Premium add-on experience for Copilot in PowerPoint. | Found: You don't have the Microsoft 365 Copilot add-on license but can use Copilot in Word, Excel, PowerPoint, and OneNote. | Fix: Keep the overview's general Basic/Premium distinction, but add: 'The Microsoft Copilot service description separately labels Edit with Copilot in Word, Excel, PowerPoint, and OneNote as a Premium feature requiring a Microsoft 365 Copilot license.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot alongside the overview so the differing scopes of the two Microsoft pages are visible. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

@@ -37,6 +37,9 @@ sources:
   - title: "Set-CsTeamsAIPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy"
     kind: "learn"
+  - title: "Grant-CsTeamsAIPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy"
+    kind: "learn"
   - title: "Release notes for Microsoft Teams Rooms"
     url: "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note"
     kind: "learn"
@@ -92,19 +95,23 @@ changes:
     note: "Corrected: roster visibility and the invite condition are now attributed to the Windows documentation, and portal steps for Android rooms are replaced by console settings and a documentation recheck."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 59 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-01"
+    note: "Corrected: the room Face Recognition setting is now attributed to the documented Windows experience, with Android configuration not yet documented; added the Grant-CsTeamsAIPolicy reference."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-01"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 58
-  unconfirmed: 1
+  claims: 62
+  confirmed: 62
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "73308ce67ed0c7bee309880333bee5a3"
+  attempts: 0
+  hash: "e492e957b4271305bda668d25c123aaf"
 ---
 
 ## What's changing
@@ -124,7 +131,7 @@ If nobody acts, rooms do not start recognising faces: the roadmap says the organ
 ## Risk assessment
 
 **Data exposure**
-- For the documented Windows experience, recognised individuals appear by name in the roster for all meeting participants; the roadmap says the Android feature adds recognised people to the meeting roster. Restrict this with the room's Face Recognition setting (controls row 1).
+- For the documented Windows experience, recognised individuals appear by name in the roster for all meeting participants; the roadmap says the Android feature adds recognised people to the meeting roster. For the documented Windows experience, restrict recognition with the room's Face Recognition setting (controls row 1); Android configuration is not yet documented.
 - Active face enrolment keeps the submitted images for one year, and a profile unused for a year is removed automatically. Microsoft says it does not use profiles to train models.
 
 **Security & identity**
@@ -183,7 +190,7 @@ If nobody acts, rooms do not start recognising faces: the roadmap says the organ
 </tbody>
 </table>
 
-The room-level setting and the user enrolment policy are separate gates, and both are needed: a room with Face Recognition on identifies only users whose Teams AI policy allowed face enrolment and who chose to enrol. The People Recognition page recommends device settings over the meeting policy, because meeting policy-based configuration will be retired. Enterprise administrators can also view enrolment status and delete users' voice and face profiles in the Teams admin center; the enrolment page does not give the navigation path. In the room, people can turn Cloud IntelliFrame off from the in-meeting console settings, and Teams desktop users can turn it off for their own view.
+For the documented Windows experience, the room-level setting and the user enrolment policy are separate gates, and both are needed: a room with Face Recognition on identifies only users whose Teams AI policy allowed face enrolment and who chose to enrol. The People Recognition page recommends device settings over the meeting policy, because meeting policy-based configuration will be retired. Enterprise administrators can also view enrolment status and delete users' voice and face profiles in the Teams admin center; the enrolment page does not give the navigation path. In the room, people can turn Cloud IntelliFrame off from the in-meeting console settings, and Teams desktop users can turn it off for their own view.
 
 ## Open questions
 
@@ -196,12 +203,4 @@ The room-level setting and the user enrolment policy are separate gates, and bot
 risk: Low. Recognition processes face profiles, but the roadmap says the organisation must turn facial recognition on, and Learn documents the room's Face Recognition setting as Off by default.
 cost: Medium. The roadmap and Learn tie recognition to a Teams Rooms Pro licence on each room device, so rooms on Teams Rooms Basic would need Pro first.
 impact: Low. Only meetings in Android rooms where an admin turns recognition on are affected, and only people who have enrolled a face profile are named.
--->
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Data exposure; Governance controls: opening paragraph / applicability: The existing room Face Recognition setting can be used to restrict the planned Android recognition feature. | Found: Searched: Teams Rooms Android facial recognition Cloud IntelliFrame policies default Face Recognition setting. Opened People Recognition, Cloud IntelliFrame and Rooms release notes. The setting is documented, but Android face recognition is still listed as not supported. | Fix: Replace 'Restrict this with the room's Face Recognition setting (controls row 1).' with 'For the documented Windows experience, restrict recognition with the room's Face Recognition setting (controls row 1); Android configuration is not yet documented.' Prefix the Governance controls paragraph's first sentence with 'For the documented Windows experience, ' and lowercase 'The'.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Risk assessment: Security & identity; Governance guidance / command: Grant-CsTeamsAIPolicy assigns a Teams AI policy to users or groups. | Found: This cmdlet applies an instance of the Teams AI policy to users or groups in a tenant. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy to sources as the reference for user and group policy assignment. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy
 -->

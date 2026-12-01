@@ -1,0 +1,568 @@
+{
+  "slug": "microsoft-teams-annotations-on-teams-single-window-sharing-on-windows-os",
+  "roadmapId": 555239,
+  "title": "Microsoft Teams on Windows: annotate over a single shared window",
+  "status": "verified-with-gaps",
+  "date": "2026-12-01",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 38,
+    "confirmed": 37,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 1
+  },
+  "summary": "Pass: the roadmap facts, licensing model and listed control paths and commands are supported. Remove the unsupported assurance that sign-in and identity are unchanged, and narrow the scope wording so it does not imply that every policy dependency follows each participant's own assignment.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "Presenters can share one application window and enable participants to annotate over its content without exposing the entire desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Presenters can now share a single application window and enable participants to annotate directly on top of that content, without exposing their entire desktop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "This roadmap item concerns single-window annotation on Windows OS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams: Annotations on Teams Single Window Sharing on Windows OS",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no page describing this single-window annotation case on Windows.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams \"single window\" \"annotations\" policy Windows; Teams single window annotation Windows policy separate control annotations license pricing storage. Opened meeting-policies-content-sharing, settings-policies-reference and Set-CsTeamsMeetingPolicy; none describes the Windows window case.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft Learn describes annotations as allowing participants to collaborate while sharing their screen in a Teams meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "these users can use annotations, a feature that allows participants to collaborate while sharing their screen in a Teams meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; controls[0].note",
+      "type": "default",
+      "claim": "Collaborative annotations is On by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+      "quote": "| Collaborative annotations | On | When **On**, participants can collaborate while sharing their screen during a Teams meeting. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Governance guidance",
+      "type": "applicability",
+      "claim": "Administrators can turn annotations off for people and groups using meeting policies in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "While the meeting organizer can't turn off these features, you can turn them off for people and groups by using meeting policies in the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "Annotation is user-opt-in: the presenter chooses to enable participants to annotate.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Presenters can now share a single application window and enable participants to annotate directly on top of that content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "No additional admin action is needed where meeting policy already allows annotation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "When you **Collaborative annotations** enable for users with an assigned policy, these users can use annotations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; controls[0].note; Risk assessment; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Collaborative annotations is a per-user meeting policy governing use of annotations while screen sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "To enable **Collaborative annotations**, a per-user policy, you must first enable **Whiteboard**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; Risk assessment; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Whiteboard must be enabled before Collaborative annotations can be enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "To enable **Collaborative annotations**, a per-user policy, you must first enable **Whiteboard**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].note; Scope; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Users do not have access to annotations if Whiteboard or Collaborative annotations is disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "If **Whiteboard** or **Collaborative annotations** are disabled, users don't have access to annotations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The annotation control is at Teams admin center > Meetings > Meeting policies > policy > Content sharing > Collaborative annotations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "In the left navigation of the Teams admin center, go to **Meetings** > **Meeting policies**. Select the policy that you want to edit. Go to the **Content sharing** section. To enable **Collaborative annotations**, a per-user policy, you must first enable **Whiteboard**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowAnnotations $false disables annotation for the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "### -AllowAnnotations\nThis setting will allow admins to choose which users will be able to use the Annotation feature.\n| Type: | Boolean |\n### -Identity\nSpecify the name of the policy being created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Whiteboard control is at Teams admin center > Meetings > Meeting policies > policy > Content sharing > Whiteboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "In the left navigation of the Teams admin center, go to **Meetings** > **Meeting policies**. Select the policy that you want to edit. Go to the **Content sharing** section. The **Whiteboard** setting for Teams meetings is a per-user setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowWhiteboard $false disables Whiteboard for the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "### -AllowWhiteboard\nDetermines whether whiteboard is allowed in a user's meetings. Set this to TRUE to allow. Set this to FALSE to prohibit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Screen sharing mode is at Teams admin center > Meetings > Meeting policies > policy > Content sharing > Screen sharing mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "In the left navigation of the Teams admin center, go to **Meetings** > **Meeting policies**. Select the policy that you want to edit. Go to the **Content sharing** section.\n## Screen sharing mode",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -ScreenSharingMode SingleApplication restricts sharing to an application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "### -ScreenSharingMode\nDetermines the mode in which a user can share a screen in calls or meetings. Set this to SingleApplication to allow the user to share an application at a given point in time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Whiteboard meeting policy is per-user and controls whether a user can share a Whiteboard in a meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "The **Whiteboard** setting for Teams meetings is a per-user setting. This setting controls whether a user can share the Whiteboard in a meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "Screen sharing mode is a per-user policy controlling desktop and window sharing rather than annotation permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "This setting is a per-user policy. The setting controls whether a user can share a desktop and window in a Teams meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; controls[2].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "Single application allows application sharing for the Windows desktop presenters discussed here.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "| **Single application** | Application sharing is allowed in the meeting. If your users are using Teams in a web browser and are assigned this value, this setting functions as **Not enabled**. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Entire screen allows full desktop sharing as well as application sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "| **Entire screen** | Full desktop sharing and application sharing are allowed in the meeting. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[3]; Governance controls",
+      "type": "absence",
+      "claim": "No separate admin UI or automation setting specific to single-window annotation or Windows annotation is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams \"single window\" \"annotations\" policy Windows; Set-CsTeamsMeetingPolicy AllowAnnotations annotation Windows single window control. Opened content-sharing policy, cmdlet reference and Graph TCM resources; these document general annotation controls, not a separate Windows/window switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].note; Governance controls; Open questions",
+      "type": "command",
+      "claim": "The content-sharing article names -AllowCollaborativeAnnotations whereas the cmdlet reference lists -AllowAnnotations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "To enable **Collaborative Annotations** using PowerShell, set the **`-AllowCollaborativeAnnotations`** parameter to $true from [Set-CsTeamsMeetingPolicy]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams is licensed through qualifying Microsoft 365 offerings or a standalone SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Teams service description lists screen sharing in Teams Business and Enterprise plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Screen sharing PowerPoint Audio/Video Desktop | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The entitlement model for this new Teams meeting option is included in the underlying Teams licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No annotation-specific licence is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams annotations license pricing meter Whiteboard screen sharing. Opened Teams service description and content-sharing policies; read Teams Premium licensing excerpts. No licence specific to screen-sharing annotations was stated; spatial annotation is a different feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no annotation-specific meter or charge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams annotations license pricing meter Whiteboard screen sharing; Teams single window annotation Windows policy separate control annotations license pricing storage. Opened Teams service description and content-sharing policies; no annotation-specific meter or charge was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The content-sharing article does not describe where annotation output is kept.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams single window annotation Windows policy separate control annotations license pricing storage. Read the full meeting-policies-content-sharing article: it describes Whiteboard files in OneDrive but gives no storage or retention statement for screen annotations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "There is no change to sign-in or identity.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams screen annotation sign in identity authentication presenter start annotations single window. Read content-sharing policies, the roadmap and sign-in-teams excerpts; none states that this change leaves sign-in and identity unchanged.",
+      "severity": "major",
+      "fix": "Remove 'No change to sign-in or identity.' Retain the following documented sentence about Collaborative annotations and Whiteboard."
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Annotation is initiated by a presenter in a meeting rather than acting autonomously.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Presenters can now share a single application window and enable participants to annotate directly on top of that content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope: Users",
+      "type": "applicability",
+      "claim": "Annotation availability is subject to per-user meeting policy assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "When you **Collaborative annotations** enable for users with an assigned policy, these users can use annotations",
+      "severity": "minor",
+      "fix": "Replace the Users bullet with: 'Presenters using Teams on Windows desktop who share a single application window, and the participants in their meetings, subject to the Collaborative annotations and Whiteboard meeting policy settings.' The same cited article says external participants inherit the organiser's Whiteboard policy; narrowing the wording avoids implying that all dependencies follow each participant's own assignment without inferring annotation-specific inheritance."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-01T07:38:46.867Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=555239",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-teams-resources",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users can use annotations while screen sharing in Teams meetings",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Content sharing",
+          "Collaborative annotations"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can use annotations while screen sharing in Teams meetings",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether users can share Whiteboard in meetings, which annotations depend on",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Content sharing",
+          "Whiteboard"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users can share Whiteboard in meetings, which annotations depend on",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether a user can share a desktop or window in meetings (existing control)",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Content sharing",
+          "Screen sharing mode"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether a user can share a desktop or window in meetings (existing control)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

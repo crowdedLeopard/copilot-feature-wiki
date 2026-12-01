@@ -17,12 +17,12 @@ impact: "low"
 defaultState: "unknown"
 action: "none"
 licensing:
-  model: "unknown"
-  notes: "Microsoft published no licensing for this withdrawn item. Defender for Office 365 in GCC requires Microsoft 365 GCC G5, Microsoft Defender Suite licences or standalone Defender for Office 365 licences."
+  model: "included"
+  notes: "Microsoft has published no licensing specific to this withdrawn item. Defender for Office 365 in GCC requires Microsoft 365 GCC G5, Microsoft Defender Suite licences or standalone Defender for Office 365 licences."
 audiences: ["security","m365-admin"]
 tags: ["defender-for-office-365","admin-submissions","user-reported-messages","gcc"]
 sources:
-  - title: "Microsoft 365 Roadmap item 488097"
+  - title: "Microsoft 365 Roadmap 488097"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=488097"
     kind: "roadmap"
   - title: "Use the Submissions page to submit suspected spam, phish, URLs, legitimate email getting blocked, and email attachments to Microsoft"
@@ -54,9 +54,9 @@ controls:
       docs: "https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox"
     api:
       kind: "powershell"
-      call: "Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -EnableReportToMicrosoft $false"
+      call: "Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -EnableReportToMicrosoft $false -ReportJunkToCustomizedAddress $true -ReportNotJunkToCustomizedAddress $true -ReportPhishToCustomizedAddress $true"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy"
-    note: "In GCC, GCC High and DoD the only available value is My reporting mailbox only. The reporting mailbox address is set with further parameters on the same cmdlet."
+    note: "In GCC, GCC High and DoD the only available value is My reporting mailbox only. Also set -EnableThirdPartyAddress $false. Assumes a reporting mailbox already set as SentTo on its report submission rule."
   - governs: "Who can use the Submissions page through Email & collaboration role group membership"
     scope: "group"
     ui:
@@ -77,19 +77,23 @@ changes:
     note: "New briefing: Microsoft is removing this GCC Submissions item from the roadmap; the page records the documented GCC submission limits and existing controls."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected the PowerShell command for mailbox-only reporting in the controls table, and set the licensing model to included from the published GCC licence requirement for Defender for Office 365."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 45
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "521f16d8eb8070190d6c368182b64d0c"
+  claims: 52
+  confirmed: 51
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "93aa5c4a0aab73e8d84e7fe32b5a115b"
 ---
 
 ## What's changing
@@ -156,7 +160,7 @@ The only cost of this change is the time to brief the security operations team.
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Where user reported messages are sent (in GCC, the reporting mailbox only)</strong><br><small>Tenant</small><br><small class="controls__note">In GCC, GCC High and DoD the only available value is My reporting mailbox only. The reporting mailbox address is set with further parameters on the same cmdlet.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Settings › Email &amp; collaboration › User reported settings › Reported item destinations › Send reported items to <a href="https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -EnableReportToMicrosoft $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Where user reported messages are sent (in GCC, the reporting mailbox only)</strong><br><small>Tenant</small><br><small class="controls__note">In GCC, GCC High and DoD the only available value is My reporting mailbox only. Also set -EnableThirdPartyAddress $false. Assumes a reporting mailbox already set as SentTo on its report submission rule.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Settings › Email &amp; collaboration › User reported settings › Reported item destinations › Send reported items to <a href="https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -EnableReportToMicrosoft $false -ReportJunkToCustomizedAddress $true -ReportNotJunkToCustomizedAddress $true -ReportPhishToCustomizedAddress $true</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who can use the Submissions page through Email &amp; collaboration role group membership</strong><br><small>Group</small><br><small class="controls__note">Security Administrator or Security Reader role groups grant Submissions page access. Legacy model; not available for new Plan 2 organisations, which use Unified RBAC.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Permissions › Email &amp; collaboration roles › Roles › role group › Edit role group › Choose members › Edit › Add <a href="https://learn.microsoft.com/defender-office-365/mdo-portal-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &lt;role group&gt; -Member &lt;security principal&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -175,10 +179,8 @@ cost: Low. Microsoft published no licence or meter for this item; the only cost 
 impact: Low. Only security administrators in GCC tenants who were waiting for this item notice.
 -->
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; rendered controls table / command: Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -EnableReportToMicrosoft $false configures the destination as My reporting mailbox only. | Found: **Microsoft reporting tools are available in Outlook, but reported messages are sent only to the reporting mailbox**: The ReportJunkToCustomizedAddress, ReportNotJunkToCustomizedAddress, and ReportPhishToCustomizedAddress parameter values are $true. | Fix: Replace the call with 'Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -EnableReportToMicrosoft $false -EnableThirdPartyAddress $false -ReportJunkToCustomizedAddress $true -ReportNotJunkToCustomizedAddress $true -ReportPhishToCustomizedAddress $true'. Add to its note: 'For a reporting mailbox already configured with its report submission rule; setting EnableReportToMicrosoft alone does not ensure mailbox-only reporting remains enabled.' These destination-switch requirements and the existing-rule prerequisite are documented at https://learn.microsoft.com/defender-office-365/submissions-user-reported-messages-custom-mailbox#use-powershell-to-modify-the-report-submission-policy-and-the-report-submission-rule and https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Licensing is marked unknown because Microsoft has published no entitlement specific to the withdrawn item. | Found: Defender for Office 365 for US Government customers requires one of the following Microsoft volume licensing offers: | Fix: Set licensing.model to included to reflect the published parent-product entitlement. Retain the listed GCC product licence options and the narrower sentence 'Microsoft has published no licensing specific to this withdrawn item.' The product requirements are at https://learn.microsoft.com/defender-office-365/mdo-gov. | Source: https://learn.microsoft.com/defender-office-365/mdo-gov
+- [unsupported, major] What's changing / behaviour: Microsoft never published a description of what the full experience would include. | Found: Searched: Defender Office 365 "full submissions experience" "GCC"; "488097" "Full Submissions" GCC licensing default rollout. Read the current record, submissions-admin and mdo-gov; none establishes what Microsoft published historically. | Fix: Replace 'Microsoft never published a description of what the full experience would include' with 'the current roadmap description does not say what the full experience would include'.
 -->

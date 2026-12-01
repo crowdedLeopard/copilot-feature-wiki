@@ -4,58 +4,45 @@
   "title": "Microsoft Defender for Office 365: alerts when a user clicks a malicious link in Microsoft Teams",
   "status": "held",
   "date": "2026-12-01",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
-  "notes": [
-    "claim 52: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
-  ],
+  "notes": [],
   "hold": {
     "reason": "failed",
     "since": "2026-12-01",
     "reasons": [
-      "1 blocking finding (claim 24)"
+      "1 blocking finding (claim 40)"
     ]
   },
   "counts": {
-    "claims": 52,
-    "confirmed": 49,
-    "unconfirmed": 2,
+    "claims": 48,
+    "confirmed": 47,
+    "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 1,
-    "major": 1,
-    "minor": 5
+    "major": 0,
+    "minor": 2
   },
-  "summary": "Email delivery is overstated: notifications can be disabled or capped, so a qualifying click does not guarantee an email. The documentation supports the alerts, licensing and Safe Links controls, but does not establish the assurances about unchanged data flows or user screens.",
+  "summary": "The alert behaviour, licensing, defaults and roadmap details are supported. Hold because the Safe Links permissions requirement is presented as universal, although Microsoft documents a different permission for tenants using unified RBAC. Two control paths also stop before naming the final setting.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap product is Microsoft Defender for Office 365.",
+      "claim": "The roadmap introduces a Defender for Office 365 URL click alert notifying security teams when a user clicks a malicious link in Teams.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Defender for Office 365\"]",
+      "quote": "We are introducing a new URL click alert that proactively notifies security teams when a user clicks on a malicious link in Teams",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing; title; summary",
-      "type": "record",
-      "claim": "The roadmap describes a new alert notifying security teams when a user clicks a malicious link in Teams.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "We are introducing a new URL click alert that proactively notifies security teams when a user clicks on a malicious link in Teams, helping organizations quickly identify risk and respond before further impact occurs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -66,21 +53,10 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target date is March CY2026.",
+      "claim": "General availability was targeted for March CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"March CY2026\"",
@@ -88,7 +64,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 4,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is February CY2026.",
@@ -99,7 +75,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), without listing US Government clouds.",
@@ -110,7 +86,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 6,
       "where": "front matter: platforms; What's changing",
       "type": "record",
       "claim": "The roadmap platforms are Android, Desktop, iOS, Mac and Web.",
@@ -121,65 +97,65 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: roadmapModified",
+      "n": 7,
+      "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-06-12T22:00:47.",
+      "claim": "The roadmap release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-06-12T22:00:47\"",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft documents an alert policy named A potentially malicious URL click was detected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
+      "quote": "**A potentially malicious URL click was detected** | Generates an alert when a user protected by [Safe Links]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft documents an alert policy named A user clicked through to a potentially malicious URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
+      "quote": "**A user clicked through to a potentially malicious URL** | Generates an alert when a user protected by [Safe Links]",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing",
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: impact",
       "type": "behaviour",
-      "claim": "A potentially malicious URL click was detected is a built-in System alert policy.",
+      "claim": "Both URL click alert policies have High severity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "On the **Alert policies** page, the names of these built-in policies are in bold and the policy type is defined as **System**. [...] **A potentially malicious URL click was detected**",
+      "quote": "Currently, AIR isn't available for this alert. | High | Yes | E5/G5 or Defender for Office 365 Plan 2 add-on subscription.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing",
+      "where": "What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "A user clicked through to a potentially malicious URL is a built-in System alert policy.",
+      "claim": "These policies are built-in System alert policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "On the **Alert policies** page, the names of these built-in policies are in bold and the policy type is defined as **System**. [...] **A user clicked through to a potentially malicious URL**",
+      "quote": "On the **Alert policies** page, the names of these built-in policies are in bold and the policy type is defined as **System**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing; summary; Why it matters; rationales",
-      "type": "behaviour",
-      "claim": "A potentially malicious URL click was detected has High severity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "Currently, AIR isn't available for this alert. | High | Yes | E5/G5 or Defender for Office 365 Plan 2 add-on subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; summary; Why it matters; rationales",
-      "type": "behaviour",
-      "claim": "A user clicked through to a potentially malicious URL has High severity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "Currently, AIR isn't available for this alert. | High | Yes | E5/G5 or Defender for Office 365 Plan 2 add-on subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; summary; Scope; Governance controls",
+      "where": "What's changing; Scope; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Both URL click policies cover clicks on Safe Links-protected links in Teams chats.",
+      "claim": "Both policies document Teams chat alerts for clicks on links protected by Safe Links.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
       "quote": "This alert is also available in Microsoft Teams scenarios. An alert is generated if a user clicks on a link protected by Safe Links in a Teams chat.",
@@ -187,21 +163,21 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 13,
       "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "Clicks on links in Teams channels also trigger these alerts.",
+      "type": "behaviour",
+      "claim": "Clicks on links in Teams channels also trigger alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "Clicks on links in Teams channels trigger alerts, but some message metadata might not be included.",
+      "quote": "Clicks on links in Teams channels trigger alerts",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
+      "n": 14,
       "where": "What's changing; Scope; Open questions",
       "type": "behaviour",
-      "claim": "Some message metadata might be missing from alerts for clicks in Teams channels.",
+      "claim": "Some message metadata might be missing from alerts for Teams channel clicks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
       "quote": "Clicks on links in Teams channels trigger alerts, but some message metadata might not be included.",
@@ -209,10 +185,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The potentially malicious URL click policy checks for clicks in the 48 hours before the malicious verdict is identified.",
+      "claim": "The potentially malicious URL click policy also checks clicks during the 48 hours before the malicious verdict is identified.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
       "quote": "It also checks for any clicks in the past 48 hours from the time the malicious URL verdict is identified, and generates alerts for the clicks that happened in the 48-hour timeframe for that malicious link.",
@@ -220,10 +196,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Risk assessment; controls[2].note",
+      "n": 16,
+      "where": "What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "The clicked-through alert fires when a user overrides the Safe Links warning page and continues to the URL.",
+      "claim": "The clicked-through alert reports users overriding the Safe Links warning to continue to the URL.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
       "quote": "This event is triggered when user clicks on a URL (which is identified as malicious or pending validation) and overrides the Safe Links warning page (based on your organization's Microsoft 365 for business Safe Links policy) to continue to the URL hosted page / content.",
@@ -231,7 +207,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 17,
       "where": "front matter: defaultState; What's changing; Why it matters",
       "type": "default",
       "claim": "The built-in alert policies are on by default.",
@@ -242,10 +218,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 18,
       "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: impact",
       "type": "behaviour",
-      "claim": "Generated alerts appear on the Alerts page in the Microsoft Defender portal.",
+      "claim": "Generated alerts appear on the Microsoft Defender portal Alerts page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
       "quote": "Microsoft 365 generates an alert that's displayed on the **Alerts** page in the Microsoft Defender portal.",
@@ -253,10 +229,54 @@
       "fix": null
     },
     {
+      "n": 19,
+      "where": "Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Email notifications go to configured recipients when enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
+      "quote": "Also, if email notifications are enabled for the alert policy, Microsoft sends a notification to a list of recipients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Email notifications are subject to the daily notification limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
+      "quote": "once the maximum number of notifications is reached, no more notifications are sent for the alert during that day.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 21,
-      "where": "What's changing; Why it matters; Scope; controls[0].governs; Governance controls",
+      "where": "Why it matters; Risk assessment; Cost and licensing; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "AIR is currently unavailable for these Teams alerts, requiring manual triage rather than AIR.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
+      "quote": "This alert is also available in Microsoft Teams scenarios. An alert is generated if a user clicks on a link protected by Safe Links in a Teams chat. Clicks on links in Teams channels trigger alerts, but some message metadata might not be included. Currently, AIR isn't available for this alert.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The same URL click policies trigger AIR in Defender for Office 365 Plan 2 for the email case.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
+      "quote": "This alert automatically triggers [automated investigation and response in Defender for Office 365 Plan 2]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Why it matters; Scope; Governance controls",
       "type": "applicability",
-      "claim": "Teams Safe Links checking requires an active Safe Links policy applying to the clicking user with Teams protection turned on.",
+      "claim": "Safe Links Teams time-of-click protection requires the user to be in an active policy with Teams protection turned on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/safe-links-about",
       "quote": "Microsoft 365 verifies that the user's organization includes Microsoft Defender for Office 365, and that the user is included in an active Safe Links policy where protection for Microsoft Teams is turned on.",
@@ -264,65 +284,43 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Why it matters; Risk assessment; Cost and licensing; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "AIR is currently unavailable for the Teams cases of these alerts, underpinning the advice to plan manual triage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "This alert is also available in Microsoft Teams scenarios. [...] Currently, AIR isn't available for this alert.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Outside the Teams exception, these policies automatically trigger AIR in Defender for Office 365 Plan 2.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "This alert automatically triggers automated investigation and response in Defender for Office 365 Plan 2.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 24,
-      "where": "Why it matters: first sentence",
-      "type": "behaviour",
-      "claim": "For each qualifying click in Teams, an email reaches everyone on the policy notification list.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "You can set up the policy so that email notifications are sent (or not sent) to a list of users when an alert is triggered. [...] once the maximum number of notifications is reached, no more notifications are sent for the alert during that day.",
-      "severity": "blocker",
-      "fix": "Replace the first sentence of Why it matters with: 'With these policies on by default, generated High-severity alerts appear on the Alerts page. Email notifications go to the configured recipients if enabled, subject to the daily notification limit.' See https://learn.microsoft.com/defender-xdr/alert-policies."
-    },
-    {
-      "n": 25,
-      "where": "Scope; controls[0].note",
+      "where": "controls[0].note; Scope",
       "type": "default",
       "claim": "Teams integration is on in the Built-in protection preset security policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure",
-      "quote": "Teams integration is on in the Built-in protection preset security policy",
+      "quote": "Teams integration is on in the [Built-in protection preset security policy]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].note; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Custom Safe Links policies take precedence over Built-in protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure",
+      "quote": "any other Safe Links policies [take precedence] over the Built-in protection preset security policy",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Risk assessment; controls[0].note; Governance guidance",
+      "where": "Why it matters; Risk assessment",
       "type": "applicability",
-      "claim": "Other Safe Links policies take precedence over Built-in protection, so a custom policy with Teams protection off leaves its users without that time-of-click checking.",
+      "claim": "Turning off Teams protection in the applicable custom Safe Links policy removes Teams time-of-click checking and falls outside these alerts' Safe Links-protected condition.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure",
-      "quote": "any other Safe Links policies take precedence over the Built-in protection preset security policy (as shown in the order they're listed on the **Safe Links** page). So, ensure that Teams protection is enabled in these policies.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-safelinkspolicy",
+      "quote": "$false: Safe Links isn't enabled for Teams.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Risk assessment; controls[2].governs; controls[2].note; Governance guidance",
+      "where": "controls[2].note; Risk assessment; Governance guidance",
       "type": "applicability",
-      "claim": "Let users click through to the original URL controls whether Teams users can continue past a malicious-link warning.",
+      "claim": "Let users click through to the original URL determines whether a Teams user can proceed past the Safe Links warning.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/safe-links-about",
       "quote": "Depending on how the **Let users click through to the original URL** setting in the policy is configured, the user is or isn't allowed to click through to the original URL",
@@ -331,18 +329,150 @@
     },
     {
       "n": 28,
-      "where": "Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "Assigned roles determine which alert categories a user can view.",
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The Defender portal path through Threat policies, Safe Links, policy, Protection settings, Edit protection settings and URL & click protection settings reaches the Teams control section.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "the management roles assigned to users (based on their membership in role groups in the Microsoft Defender portal) determine which alert categories a user can see on the **Alerts** page.",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure",
+      "quote": "If the value is **Off**, select **Edit protection settings** at the bottom of the **Protection settings** section. In the **URL & click protection settings** flyout that opens, select the check box in the **Teams** section",
+      "severity": "minor",
+      "fix": "Append ' > On: Safe Links checks a list of known, malicious links when users click links in Microsoft Teams. URLs are not rewritten' to controls[0].ui.path and its rendered counterpart. The existing navigation prefix is supported by the already-cited safe-links-policies-configure page; the cited quick-configure page supports the remaining steps."
+    },
+    {
+      "n": 29,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "Set-SafeLinksPolicy -Identity <PolicyName> -EnableSafeLinksForTeams $true enables Teams Safe Links protection in the identified policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-safelinkspolicy",
+      "quote": "The EnableSafeLinksForTeams parameter specifies whether Safe Links is enabled for Microsoft Teams. Valid values are:\n\n- $true: Safe Links is enabled for Teams.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
+      "n": 30,
+      "where": "controls[1].ui; Governance controls; Governance guidance",
+      "type": "admin-path",
+      "claim": "The built-in alert policies are reached in the Defender portal under Email & collaboration > Policies & rules > Alert policy, then the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
+      "quote": "under **Email & collaboration** select **Policies & rules** > **Alert policy**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No supported automation operation is documented for modifying these default policies' enabled state, email recipients and daily notification limit.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Defender default built-in alert policies Teams URL click turn off on email recipients daily notification limit PowerShell API Set-ProtectionAlert default policies. Read alert-policies and set-protectionalert; no supported default-policy write operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The Safe Links click-through path reaches Track user clicks through Protection settings, Edit protection settings, URL & click protection settings and Click protection settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/safe-links-policies-configure",
+      "quote": "**Track user clicks**: Leave this option selected to enable the tracking user clicks on URLs. If you select this option, the following options are available:\n            - **Let users click through to the original URL**",
+      "severity": "minor",
+      "fix": "Append ' > Let users click through to the original URL' to controls[2].ui.path and its rendered counterpart. The already-cited mdo-support-teams-quick-configure page supplies the Edit protection settings step that the pre-check did not find on safe-links-policies-configure."
+    },
+    {
+      "n": 33,
+      "where": "controls[2].api; Governance controls",
+      "type": "command",
+      "claim": "Set-SafeLinksPolicy -Identity <PolicyName> -AllowClickThrough $false blocks click-through to original URLs on warning pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-safelinkspolicy",
+      "quote": "Set-SafeLinksPolicy -Identity \"Engineering Block URL\" -AllowClickThrough $false\n```\n\nThis example modifies the existing Safe Links policy named Engineering Block URL to not allow click through to the original URLs on warning pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Administrators can turn built-in alert policies off and back on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
+      "quote": "You can turn off these policies (or back on again)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].note; Risk assessment; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Administrators can configure email notification recipients for built-in alert policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
+      "quote": "set up a list of recipients to send email notifications to",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].note; Risk assessment; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Administrators can configure a daily notification limit for built-in alert policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
+      "quote": "and set a daily notification limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Other settings of built-in alert policies cannot be edited.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
+      "quote": "The other settings for these policies can't be edited.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "Creating and editing alert policies requires the Manage Alerts role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
+      "quote": "You have to be assigned the Manage Alerts role to create and edit alert policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope",
+      "type": "role",
+      "claim": "Viewing alert policies requires View-Only Manage Alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
+      "quote": "You have to be assigned the View-Only Manage Alerts role to view alert policies in the Microsoft Defender portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope; Governance controls",
+      "type": "role",
+      "claim": "Creating or modifying Safe Links policies requires Organization Management or Security Administrator in Email & collaboration RBAC plus Organization Management in Exchange Online RBAC, without qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/defender-office-365/safe-links-policies-configure",
+      "quote": "You have the following options: ... [Microsoft Defender XDR Unified role based access control (RBAC)] ... **Authorization and settings/Security settings/Core Security settings (manage)** or **Authorization and settings/Security settings/Core Security settings (read)**.",
+      "severity": "blocker",
+      "fix": "Replace the Safe Links permissions sentence in Scope and Governance controls with: 'Under Email & collaboration and Exchange Online RBAC, creating or modifying Safe Links policies requires Organization Management or Security Administrator in Email & collaboration RBAC and Organization Management in Exchange Online RBAC.' This limits the existing requirement to the permission model Microsoft documents it for, rather than incorrectly requiring those memberships under every model."
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment; Governance guidance",
       "type": "role",
       "claim": "Security Administrator can view Threat management alerts.",
       "status": "supported",
@@ -352,8 +482,8 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
+      "n": 42,
+      "where": "Risk assessment; Governance guidance",
       "type": "role",
       "claim": "Security Reader can view Threat management alerts.",
       "status": "supported",
@@ -363,142 +493,21 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Defender portal path through Safe Links, policy, Protection settings and Edit protection settings reaches the Teams protection setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure",
-      "quote": "select **Edit protection settings** at the bottom of the **Protection settings** section. In the **URL & click protection settings** flyout that opens, select the check box in the **Teams** section",
-      "severity": "minor",
-      "fix": "The automatic pre-check's missing navigation labels are supplied by the already-cited https://learn.microsoft.com/defender-office-365/safe-links-policies-configure. Complete controls[0].ui.path and its table copy as 'Email & collaboration > Policies & rules > Threat policies > Policies > Safe Links > policy > Protection settings > Edit protection settings > URL & click protection settings > Teams > On: Safe Links checks a list of known, malicious links when users click links in Microsoft Teams. URLs are not rewritten'. The omitted flyout heading and final setting do not invalidate the printed route."
-    },
-    {
-      "n": 32,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-SafeLinksPolicy -Identity <PolicyName> -EnableSafeLinksForTeams $true enables Teams Safe Links protection on the named policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-safelinkspolicy",
-      "quote": "The EnableSafeLinksForTeams parameter specifies whether Safe Links is enabled for Microsoft Teams. Valid values are:\n\n- $true: Safe Links is enabled for Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[0].note; Scope: Timing",
-      "type": "behaviour",
-      "claim": "A Teams Safe Links setting change might take up to 24 hours to take effect.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/safe-links-policies-configure",
-      "quote": "Select this option to enable Safe Links protection for links in Teams. This setting might take up to 24 hours to take effect. This setting affects time of click protection.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[1].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "Email & collaboration > Policies & rules > Alert policy in the Defender portal reaches the alert policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "To view and create alert policies, in the Microsoft Defender portal, under **Email & collaboration** select **Policies & rules** > **Alert policy**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[1].api; Governance controls table",
-      "type": "absence",
-      "claim": "No automation operation is documented for changing these built-in alert policies' state, recipients or daily notification limit.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'default alert policies PowerShell Set-ProtectionAlert notification recipients'; 'Teams URL click built-in alert policies Microsoft Graph API update notification recipients daily limit'. Opened Set-ProtectionAlert and both Defender alert-policies pages; no applicable operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[1].note; Risk assessment; Governance controls",
-      "type": "behaviour",
-      "claim": "Administrators can turn the built-in alert policies off and back on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "You can turn off these policies (or back on again)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[1].note; Risk assessment; Governance guidance; Governance controls",
-      "type": "behaviour",
-      "claim": "Administrators can set email notification recipients for the built-in policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "set up a list of recipients to send email notifications to",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[1].note; Risk assessment; Governance guidance; Governance controls",
-      "type": "behaviour",
-      "claim": "Administrators can set a daily notification limit for the built-in policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "You can turn off these policies (or back on again), set up a list of recipients to send email notifications to, and set a daily notification limit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[1].note; Risk assessment; Governance controls",
-      "type": "behaviour",
-      "claim": "Other settings of these built-in alert policies cannot be edited.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "The other settings for these policies can't be edited.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[1].note; Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "Creating and editing alert policies requires the Manage Alerts role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "You have to be assigned the Manage Alerts role to create and edit alert policies.",
-      "severity": "minor",
-      "fix": "Keep the cited page's requirement attributed to that page and cite https://learn.microsoft.com/defender-office-365/alert-policies-defender-portal for its different permissions guidance: 'The XDR alert policies article lists Manage Alerts for creating and editing policies; the Defender for Office 365 article also documents Organization Management or Security Administrator role-group membership for Threat management policies, and Detection tuning (manage) under activated Unified RBAC.'"
-    },
-    {
-      "n": 41,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "Viewing alert policies requires View-Only Manage Alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "You have to be assigned the View-Only Manage Alerts role to view alert policies in the Microsoft Defender portal.",
-      "severity": "minor",
-      "fix": "Attribute this requirement and cite the differing guidance: 'The XDR alert policies article lists View-Only Manage Alerts to view policies; https://learn.microsoft.com/defender-office-365/alert-policies-defender-portal lists Security data basics (read) for read-only access to the Alert policies page under activated Unified RBAC.'"
-    },
-    {
-      "n": 42,
-      "where": "Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "The Email & collaboration and Exchange Online RBAC route for creating or modifying Safe Links policies uses Organization Management or Security Administrator in the former and Organization Management in the latter.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/safe-links-policies-configure",
-      "quote": "Create, modify, and delete policies: Membership in the **Organization Management** or **Security Administrator** role groups in Email & collaboration RBAC and membership in the **Organization Management** role group in Exchange Online RBAC.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 43,
-      "where": "Scope: Timing",
+      "where": "controls[0].note; Scope",
       "type": "behaviour",
-      "claim": "Alert policy changes can take up to 24 hours to sync before the policy triggers alerts.",
+      "claim": "Changes to the Safe Links Teams setting might take up to 24 hours to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/safe-links-about",
+      "quote": "When you turn on or turn off Safe Links protection for Teams, it might take up to 24 hours for the change to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "An alert policy update can take up to 24 hours to sync to detection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
       "quote": "It takes up to 24 hours after creating or updating an alert policy before alerts can be triggered by the policy. This is because the policy has to be synced to the alert detection engine.",
@@ -506,76 +515,32 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "licensing.notes; summary; Cost and licensing; Scope; Governance guidance; rationale: cost",
-      "type": "licensing",
-      "claim": "Both URL click alert policies require E5/G5 or a Defender for Office 365 Plan 2 add-on subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "E5/G5 or Defender for Office 365 Plan 2 add-on subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 45,
-      "where": "front matter: licensing.model",
+      "where": "summary; front matter: licensing; Cost and licensing; Scope; Governance guidance; rationale: cost",
       "type": "licensing",
-      "claim": "The alerts are included with the qualifying E5/G5 or Defender for Office 365 Plan 2 entitlement named in the notes.",
+      "claim": "Both URL click alert policies require E5/G5 or a Defender for Office 365 Plan 2 add-on subscription; they are included capabilities of that entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-xdr/alert-policies",
-      "quote": "The tables also indicate the Office 365 Enterprise and Office 365 US Government plan required for each one. [...] E5/G5 or Defender for Office 365 Plan 2 add-on subscription.",
+      "quote": "| Name | Description | Severity | Automated investigation | Required subscription|\nE5/G5 or Defender for Office 365 Plan 2 add-on subscription.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "licensing.notes; Cost and licensing",
+      "where": "front matter: licensing; Cost and licensing",
       "type": "licensing",
-      "claim": "Safe Links for Teams is among the Defender for Office 365 Plan 1 protection features.",
+      "claim": "Safe Links for Teams is among the protections provided by Defender for Office 365 Plan 1.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
-      "quote": "Microsoft Defender for Office 365 Plan 1 provides the following extra Teams protection features:\n\n- Time of click protection for URLs and files in Teams messages through Safe Links for Microsoft Teams",
+      "quote": "Microsoft Defender for Office 365 Plan 1 provides the following extra Teams protection features:\n\n- Time of click protection for URLs and files in Teams messages through [Safe Links for Microsoft Teams]",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Safe Links policy editing path reaches Let users click through to the original URL under Click protection settings and Track user clicks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/safe-links-policies-configure",
-      "quote": "**Track user clicks**: Leave this option selected to enable the tracking user clicks on URLs. If you select this option, the following options are available:\n            - **Let users click through to the original URL**",
-      "severity": "minor",
-      "fix": "The already-cited https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure supplies Edit protection settings, confirming the automatic pre-check is not a wrong-path finding. Add the omitted flyout heading in controls[2].ui.path and its table copy: 'Email & collaboration > Policies & rules > Threat policies > Policies > Safe Links > policy > Protection settings > Edit protection settings > URL & click protection settings > Click protection settings > Track user clicks > Let users click through to the original URL'."
-    },
-    {
-      "n": 48,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-SafeLinksPolicy -Identity <PolicyName> -AllowClickThrough $false blocks users from clicking through warning pages under that policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-safelinkspolicy",
-      "quote": "Set-SafeLinksPolicy -Identity \"Engineering Block URL\" -AllowClickThrough $false\n\nThis example modifies the existing Safe Links policy named Engineering Block URL to not allow click through to the original URLs on warning pages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Governance controls: first bullet",
-      "type": "command",
-      "claim": "Set-ProtectionAlert cannot edit default alert policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-protectionalert",
-      "quote": "You can't use this cmdlet to edit default alert policies. You can only modify alerts that you created using the New-ProtectionAlert cmdlet.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Scope: Surfaces",
+      "where": "Scope",
       "type": "availability",
-      "claim": "Teams Safe Links protection is supported in desktop, web, Android and iOS apps.",
+      "claim": "Safe Links for Teams supports desktop, web and mobile Android and iOS apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/safe-links-about",
       "quote": "Safe Links protection for Teams is supported in Teams desktop, web, and mobile (android and iOS) apps.",
@@ -583,30 +548,19 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The change does not alter where data goes.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Teams URL click alerts data storage processing user experience new screen automated response'; 'Teams URL click data alert'. Opened alert-policies, safe-links-about and mdo-support-teams-about; none establishes unchanged data routing.",
-      "severity": "major",
-      "fix": "Remove 'No change to where data goes:' and retain the supported statement 'The alerts report click events inside the Defender portal.' The cited alert policies page establishes where alerts are displayed, not that data flows are unchanged."
-    },
-    {
-      "n": 52,
-      "where": "rationale: impact",
-      "type": "behaviour",
-      "claim": "Teams users see no new screen.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Teams URL click alerts data storage processing user experience new screen automated response'; 'Teams URL click user screen'. Opened alert-policies, safe-links-about and mdo-support-teams-about; no passage states this change adds no user screen.",
-      "severity": "minor",
-      "fix": "Remove 'Teams users see no new screen.' from the impact rationale. Keep the supported description of alerts appearing in the Defender portal and notification emails."
+      "n": 48,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Set-ProtectionAlert cannot edit default alert policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-protectionalert",
+      "quote": "You can't use this cmdlet to edit default alert policies. You can only modify alerts that you created using the New-ProtectionAlert cmdlet.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-01T05:53:35.780Z",
+    "at": "2026-12-01T07:38:47.229Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -673,6 +627,7 @@
           "Safe Links",
           "Protection settings",
           "Edit protection settings",
+          "URL & click protection settings",
           "Teams"
         ],
         "missing": [
@@ -716,9 +671,9 @@
           "Safe Links",
           "Protection settings",
           "Edit protection settings",
+          "URL & click protection settings",
           "Click protection settings",
-          "Track user clicks",
-          "Let users click through to the original URL"
+          "Track user clicks"
         ],
         "missing": [
           "Edit protection settings"
@@ -736,5 +691,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-01",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

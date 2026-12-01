@@ -53,7 +53,7 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft Defender portal"
-      path: "Email & collaboration > Policies & rules > Threat policies > Policies > Safe Links > policy > Protection settings > Edit protection settings > Teams"
+      path: "Email & collaboration > Policies & rules > Threat policies > Policies > Safe Links > policy > Protection settings > Edit protection settings > URL & click protection settings > Teams"
       docs: "https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure"
     api:
       kind: "powershell"
@@ -72,13 +72,13 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft Defender portal"
-      path: "Email & collaboration > Policies & rules > Threat policies > Policies > Safe Links > policy > Protection settings > Edit protection settings > Click protection settings > Track user clicks > Let users click through to the original URL"
+      path: "Email & collaboration > Policies & rules > Threat policies > Policies > Safe Links > policy > Protection settings > Edit protection settings > URL & click protection settings > Click protection settings > Track user clicks"
       docs: "https://learn.microsoft.com/defender-office-365/safe-links-policies-configure"
     api:
       kind: "powershell"
       call: "Set-SafeLinksPolicy -Identity <PolicyName> -AllowClickThrough $false"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-safelinkspolicy"
-    note: "Decides whether users can continue past the warning page, which the clicked-through alert reports."
+    note: "The setting under Track user clicks is Let users click through to the original URL. Decides whether users can continue past the warning page, which the clicked-through alert reports."
 confidence: "medium"
 created: "2026-12-01"
 updated: "2026-12-01"
@@ -88,19 +88,23 @@ changes:
     note: "New briefing on Defender for Office 365 URL click alerts for Microsoft Teams."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 52 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected: email notifications now described as going to configured recipients within the daily limit; removed unsupported statements on unchanged data routing and no new user screen; completed two Safe Links admin paths."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 49
-  unconfirmed: 2
+  claims: 48
+  confirmed: 47
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "27b787e1e2e5b6cf55e4cfc20da0c053"
+  attempts: 2
+  hash: "69a7e4004eaf32016b407c358ac4ba66"
 ---
 
 ## What's changing
@@ -115,14 +119,14 @@ The roadmap record lists the item as Launched, with preview in February CY2026 a
 
 ## Why it matters
 
-With these policies on by default, a High-severity alert reaches the Alerts page, and the inbox of anyone on the policy's notification list, for each qualifying click in Teams. Expect more alerts in tenants with heavy external Teams chat, and expect them to need manual triage: Microsoft states that automated investigation and response (AIR) isn't currently available for the Teams case, although the same policies trigger AIR in Defender for Office 365 Plan 2 for email.
+With these policies on by default, generated High-severity alerts appear on the Alerts page. Email notifications go to the configured recipients if enabled, subject to the daily notification limit. Expect more alerts in tenants with heavy external Teams chat, and expect them to need manual triage: Microsoft states that automated investigation and response (AIR) isn't currently available for the Teams case, although the same policies trigger AIR in Defender for Office 365 Plan 2 for email.
 
 The alerts are only as complete as Safe Links coverage. Safe Links checks Teams links only for users in an active Safe Links policy with Teams protection turned on, so a user under a custom policy with that setting off falls outside the condition these alerts describe. Coverage of Safe Links policies is the main thing to check.
 
 ## Risk assessment
 
 **Data exposure**
-- No change to where data goes: the alerts report click events inside the Defender portal. Which roles can see them is decided by alert category; the alert policies page lists Security Administrator and Security Reader among the roles that can view Threat management alerts.
+- The alerts report click events inside the Defender portal. Which roles can see them is decided by alert category; the alert policies page lists Security Administrator and Security Reader among the roles that can view Threat management alerts.
 
 **Security & identity**
 - Gaps in Safe Links Teams coverage become gaps in alerting. Custom Safe Links policies take precedence over the Built-in protection preset security policy, so a custom policy with the **Teams** setting off removes Teams time-of-click checking, and with it these alerts, for its users.
@@ -170,9 +174,9 @@ The alerts are only as complete as Safe Links coverage. Safe Links checks Teams 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Safe Links checks links users click in Teams, which the URL click alerts depend on</strong><br><small>User</small><br><small class="controls__note">In the Teams section, select the On: Safe Links checks... setting. Set per policy; on in Built-in protection, but custom policies take precedence. Might take up to 24 hours to take effect.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Email &amp; collaboration › Policies &amp; rules › Threat policies › Policies › Safe Links › policy › Protection settings › Edit protection settings › Teams <a href="https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SafeLinksPolicy -Identity &lt;PolicyName&gt; -EnableSafeLinksForTeams $true</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-safelinkspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Safe Links checks links users click in Teams, which the URL click alerts depend on</strong><br><small>User</small><br><small class="controls__note">In the Teams section, select the On: Safe Links checks... setting. Set per policy; on in Built-in protection, but custom policies take precedence. Might take up to 24 hours to take effect.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Email &amp; collaboration › Policies &amp; rules › Threat policies › Policies › Safe Links › policy › Protection settings › Edit protection settings › URL &amp; click protection settings › Teams <a href="https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SafeLinksPolicy -Identity &lt;PolicyName&gt; -EnableSafeLinksForTeams $true</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-safelinkspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the built-in URL click alert policies are on, who is emailed and the daily notification limit</strong><br><small>Tenant</small><br><small class="controls__note">Built-in policies can be turned off or on and given recipients and a daily limit; other settings can't be edited. Editing needs the Manage Alerts role.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Email &amp; collaboration › Policies &amp; rules › Alert policy › policy <a href="https://learn.microsoft.com/defender-xdr/alert-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether users can click through the Safe Links warning page to the original URL</strong><br><small>User</small><br><small class="controls__note">Decides whether users can continue past the warning page, which the clicked-through alert reports.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Email &amp; collaboration › Policies &amp; rules › Threat policies › Policies › Safe Links › policy › Protection settings › Edit protection settings › Click protection settings › Track user clicks › Let users click through to the original URL <a href="https://learn.microsoft.com/defender-office-365/safe-links-policies-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SafeLinksPolicy -Identity &lt;PolicyName&gt; -AllowClickThrough $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-safelinkspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can click through the Safe Links warning page to the original URL</strong><br><small>User</small><br><small class="controls__note">The setting under Track user clicks is Let users click through to the original URL. Decides whether users can continue past the warning page, which the clicked-through alert reports.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Email &amp; collaboration › Policies &amp; rules › Threat policies › Policies › Safe Links › policy › Protection settings › Edit protection settings › URL &amp; click protection settings › Click protection settings › Track user clicks <a href="https://learn.microsoft.com/defender-office-365/safe-links-policies-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SafeLinksPolicy -Identity &lt;PolicyName&gt; -AllowClickThrough $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-safelinkspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -190,18 +194,14 @@ The alerts are only as complete as Safe Links coverage. Safe Links checks Teams 
 <!-- rationale
 risk: Low. The change adds detection: the alerts report clicks that Safe Links already checks, and no automated response runs on them, because Microsoft states AIR isn't currently available for the Teams case.
 cost: Low. The URL click alert policies require E5/G5 or a Defender for Office 365 Plan 2 add-on subscription; for tenants that hold it, the cost is security operations time triaging the new alerts.
-impact: Low. Only the security team notices: new High-severity alerts appear on the Defender portal Alerts page and in any notification emails. Teams users see no new screen.
+impact: Low. Only the security team notices: new High-severity alerts appear on the Defender portal Alerts page and in any notification emails.
 -->
 
 <!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: first sentence / behaviour: For each qualifying click in Teams, an email reaches everyone on the policy notification list. | Found: You can set up the policy so that email notifications are sent (or not sent) to a list of users when an alert is triggered. [...] once the maximum number of notifications is reached, no more notifications are sent for the alert during that day. | Fix: Replace the first sentence of Why it matters with: 'With these policies on by default, generated High-severity alerts appear on the Alerts page. Email notifications go to the configured recipients if enabled, subject to the daily notification limit.' See https://learn.microsoft.com/defender-xdr/alert-policies. | Source: https://learn.microsoft.com/defender-xdr/alert-policies
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The change does not alter where data goes. | Found: Searched: 'Microsoft Teams URL click alerts data storage processing user experience new screen automated response'; 'Teams URL click data alert'. Opened alert-policies, safe-links-about and mdo-support-teams-about; none establishes unchanged data routing. | Fix: Remove 'No change to where data goes:' and retain the supported statement 'The alerts report click events inside the Defender portal.' The cited alert policies page establishes where alerts are displayed, not that data flows are unchanged.
+- [contradicted, blocker] Scope; Governance controls / role: Creating or modifying Safe Links policies requires Organization Management or Security Administrator in Email & collaboration RBAC plus Organization Management in Exchange Online RBAC, without qualification. | Found: You have the following options: ... [Microsoft Defender XDR Unified role based access control (RBAC)] ... **Authorization and settings/Security settings/Core Security settings (manage)** or **Authorization and settings/Security settings/Core Security settings (read)**. | Fix: Replace the Safe Links permissions sentence in Scope and Governance controls with: 'Under Email & collaboration and Exchange Online RBAC, creating or modifying Safe Links policies requires Organization Management or Security Administrator in Email & collaboration RBAC and Organization Management in Exchange Online RBAC.' This limits the existing requirement to the permission model Microsoft documents it for, rather than incorrectly requiring those memberships under every model. | Source: https://learn.microsoft.com/defender-office-365/safe-links-policies-configure
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Defender portal path through Safe Links, policy, Protection settings and Edit protection settings reaches the Teams protection setting. | Found: select **Edit protection settings** at the bottom of the **Protection settings** section. In the **URL & click protection settings** flyout that opens, select the check box in the **Teams** section | Fix: The automatic pre-check's missing navigation labels are supplied by the already-cited https://learn.microsoft.com/defender-office-365/safe-links-policies-configure. Complete controls[0].ui.path and its table copy as 'Email & collaboration > Policies & rules > Threat policies > Policies > Safe Links > policy > Protection settings > Edit protection settings > URL & click protection settings > Teams > On: Safe Links checks a list of known, malicious links when users click links in Microsoft Teams. URLs are not rewritten'. The omitted flyout heading and final setting do not invalidate the printed route. | Source: https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure
-- [supported, minor] controls[1].note; Scope: Roles; Governance controls / role: Creating and editing alert policies requires the Manage Alerts role. | Found: You have to be assigned the Manage Alerts role to create and edit alert policies. | Fix: Keep the cited page's requirement attributed to that page and cite https://learn.microsoft.com/defender-office-365/alert-policies-defender-portal for its different permissions guidance: 'The XDR alert policies article lists Manage Alerts for creating and editing policies; the Defender for Office 365 article also documents Organization Management or Security Administrator role-group membership for Threat management policies, and Detection tuning (manage) under activated Unified RBAC.' | Source: https://learn.microsoft.com/defender-xdr/alert-policies
-- [supported, minor] Scope: Roles / role: Viewing alert policies requires View-Only Manage Alerts. | Found: You have to be assigned the View-Only Manage Alerts role to view alert policies in the Microsoft Defender portal. | Fix: Attribute this requirement and cite the differing guidance: 'The XDR alert policies article lists View-Only Manage Alerts to view policies; https://learn.microsoft.com/defender-office-365/alert-policies-defender-portal lists Security data basics (read) for read-only access to the Alert policies page under activated Unified RBAC.' | Source: https://learn.microsoft.com/defender-xdr/alert-policies
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Safe Links policy editing path reaches Let users click through to the original URL under Click protection settings and Track user clicks. | Found: **Track user clicks**: Leave this option selected to enable the tracking user clicks on URLs. If you select this option, the following options are available: - **Let users click through to the original URL** | Fix: The already-cited https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure supplies Edit protection settings, confirming the automatic pre-check is not a wrong-path finding. Add the omitted flyout heading in controls[2].ui.path and its table copy: 'Email & collaboration > Policies & rules > Threat policies > Policies > Safe Links > policy > Protection settings > Edit protection settings > URL & click protection settings > Click protection settings > Track user clicks > Let users click through to the original URL'. | Source: https://learn.microsoft.com/defender-office-365/safe-links-policies-configure
-- [unsupported, minor] rationale: impact / behaviour: Teams users see no new screen. | Found: Searched: 'Microsoft Teams URL click alerts data storage processing user experience new screen automated response'; 'Teams URL click user screen'. Opened alert-policies, safe-links-about and mdo-support-teams-about; no passage states this change adds no user screen. | Fix: Remove 'Teams users see no new screen.' from the impact rationale. Keep the supported description of alerts appearing in the Defender portal and notification emails.
+- [supported, minor] controls[0].ui; Governance controls / admin-path: The Defender portal path through Threat policies, Safe Links, policy, Protection settings, Edit protection settings and URL & click protection settings reaches the Teams control section. | Found: If the value is **Off**, select **Edit protection settings** at the bottom of the **Protection settings** section. In the **URL & click protection settings** flyout that opens, select the check box in the **Teams** section | Fix: Append ' > On: Safe Links checks a list of known, malicious links when users click links in Microsoft Teams. URLs are not rewritten' to controls[0].ui.path and its rendered counterpart. The existing navigation prefix is supported by the already-cited safe-links-policies-configure page; the cited quick-configure page supports the remaining steps. | Source: https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure
+- [supported, minor] controls[2].ui; Governance controls / admin-path: The Safe Links click-through path reaches Track user clicks through Protection settings, Edit protection settings, URL & click protection settings and Click protection settings. | Found: **Track user clicks**: Leave this option selected to enable the tracking user clicks on URLs. If you select this option, the following options are available: - **Let users click through to the original URL** | Fix: Append ' > Let users click through to the original URL' to controls[2].ui.path and its rendered counterpart. The already-cited mdo-support-teams-quick-configure page supplies the Edit protection settings step that the pre-check did not find on safe-links-policies-configure. | Source: https://learn.microsoft.com/defender-office-365/safe-links-policies-configure
 -->

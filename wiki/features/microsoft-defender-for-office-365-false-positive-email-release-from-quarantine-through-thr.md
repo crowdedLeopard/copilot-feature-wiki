@@ -46,6 +46,15 @@ sources:
   - title: "About Threat Explorer and Real-time detections in Microsoft Defender for Office 365"
     url: "https://learn.microsoft.com/defender-office-365/threat-explorer-real-time-detections-about"
     kind: "learn"
+  - title: "Unified RBAC permissions for Microsoft Defender for Office 365"
+    url: "https://learn.microsoft.com/defender-office-365/defender-office-365-unified-rbac-permissions"
+    kind: "learn"
+  - title: "Data retention information for Microsoft Defender for Office 365"
+    url: "https://learn.microsoft.com/defender-office-365/mdo-data-retention"
+    kind: "learn"
+  - title: "Microsoft Defender service description"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-defender-service-description#microsoft-defender-for-office-365"
+    kind: "learn"
   - title: "Who can release quarantined mail from Take action through legacy Email & collaboration role groups (Search and Purge) (Microsoft Defender portal)"
     url: "https://learn.microsoft.com/defender-office-365/mdo-portal-permissions"
     kind: "learn"
@@ -71,7 +80,7 @@ controls:
       kind: "powershell"
       call: "Add-RoleGroupMember -Identity <role group> -Member <security principal>"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember"
-    note: "Search and Purge is assigned by default only to Data Investigator and Organization Management. Legacy model; the page is unavailable once Unified RBAC is active."
+    note: "Search and Purge is assigned by default only to Data Investigator and Organization Management. Legacy model. This route uses Edit when the role group already has members; if it has none, select Choose members instead of Edit, then Add."
   - governs: "Who holds a Unified RBAC role with Email & collaboration advanced actions (manage)"
     scope: "tenant"
     ui:
@@ -97,19 +106,23 @@ changes:
     note: "New briefing on releasing quarantined email from Threat Explorer, advanced hunting, custom detections and the Email entity page."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 52 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected: advanced hunting under Unified RBAC also needs Response (manage); removed the unsupported claim about undoing a release; noted the Choose members route for empty role groups; qualified Action center retention."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 48
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "9146ed97f1bf45bac664cf8a6b922728"
+  claims: 53
+  confirmed: 52
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "39fcd93d990c82b2b6f0b50525f0659b"
 ---
 
 ## What's changing
@@ -122,18 +135,18 @@ The roadmap item is **Launched** and in General Availability, with a preview dat
 
 ## Why it matters
 
-On the Quarantine page, release for all users is granted to the Quarantine Administrator, Security Administrator and Organization Management role groups. Release through **Take action** is gated by a different permission: the **Search and Purge** role, or the Unified RBAC permission **Email & collaboration advanced actions (manage)**. The people who can put held mail into inboxes may therefore not be the people the organisation chose as quarantine administrators, and a Threat Explorer selection can run to 200,000 messages.
+On the Quarantine page, release for all users is granted to the Quarantine Administrator, Security Administrator and Organization Management role groups. Release through **Take action** is gated by a different permission: the **Search and Purge** role, or the Unified RBAC permission **Email & collaboration advanced actions (manage)**. For advanced hunting, Unified RBAC also requires **Response (manage)**, in addition to **Email & collaboration advanced actions (manage)** ([Unified RBAC permissions for Microsoft Defender for Office 365](https://learn.microsoft.com/defender-office-365/defender-office-365-unified-rbac-permissions)). The people who can put held mail into inboxes may therefore not be the people the organisation chose as quarantine administrators, and a Threat Explorer selection can run to 200,000 messages.
 
-The feature is launched, and Microsoft Learn documents it as an option in the **Take action** wizard for holders of those permissions, so whoever already holds them can use it today. The exposure is a mistaken or over-broad release of real phishing or malware, not a change in filtering.
+The feature is launched, and Microsoft Learn documents it as an option in the **Take action** wizard for holders of those permissions, so whoever already holds the permissions each surface requires can use it today. The exposure is a mistaken or over-broad release of real phishing or malware, not a change in filtering.
 
 ## Risk assessment
 
 **Data exposure**
 - Releasing to **Release to all recipients** from a broad Threat Explorer or advanced hunting query can deliver held phishing or malware to many mailboxes at once. Microsoft's announcement recommends batches of 50,000 or fewer.
-- The Quarantine page says a message cannot be released to the same recipient more than once, so a wrong release is undone with a separate **Move or delete** action, not by re-quarantining.
+- The Quarantine page says a message cannot be released to the same recipient more than once.
 
 **Security & identity**
-- The permission that gates release from **Take action** is **Search and Purge** (legacy Email & collaboration roles) or **Email & collaboration advanced actions (manage)** (Unified RBAC), not the quarantine permission. Review both models' assignments; the controls table gives the paths.
+- The permission that gates release from **Take action** is **Search and Purge** (legacy Email & collaboration roles) or **Email & collaboration advanced actions (manage)** (Unified RBAC), not the quarantine permission; for advanced hunting, Unified RBAC also requires **Response (manage)**. Review both models' assignments; the controls table gives the paths.
 
 **Autonomy & actions**
 - Custom detection rules can include the **Inbox** option, and Microsoft's announcement says the release can then happen automatically. A badly scoped query in a rule releases mail without a person reviewing each run.
@@ -152,7 +165,7 @@ The feature is launched, and Microsoft Learn documents it as an option in the **
 
 ## Scope
 
-- **Who uses it:** security operations staff with the **Search and Purge** role in Email & collaboration permissions or **Security operations/Security data/Email & collaboration advanced actions (manage)** in Unified RBAC. By default Search and Purge is assigned only to the **Data Investigator** and **Organization Management** role groups.
+- **Who uses it:** security operations staff with the **Search and Purge** role in Email & collaboration permissions or **Security operations/Security data/Email & collaboration advanced actions (manage)** in Unified RBAC; for advanced hunting, Unified RBAC also requires **Response (manage)**. By default Search and Purge is assigned only to the **Data Investigator** and **Organization Management** role groups.
 - **Permission model:** Microsoft's permissions page says the Email & collaboration roles are the legacy model, not available for new Plan 2 organisations, and that Unified RBAC is the default for new Plan 2 organisations starting July 2026.
 - **Surfaces:** Threat Explorer, the Email entity page and email summary panel, advanced hunting and custom detection rules in the Microsoft Defender portal.
 - **Bulk limits:** 100 or fewer selected entries allow multiple actions; from 101 to 200,000 entries Threat Explorer offers **Move or delete** or **Propose remediation**, one or the other.
@@ -173,7 +186,7 @@ The feature is launched, and Microsoft Learn documents it as an option in the **
 
 ### After rollout
 - Filter Threat Explorer on **Additional action** > **Quarantine release** to review what was released.
-- Check the unified Action center, which shows remediation actions for the past 30 days, for release actions taken from Explorer.
+- Check the unified Action center for release actions taken from Explorer. The email-remediation page describes 30 days of remediation actions in the unified Action center; Microsoft's [data-retention table](https://learn.microsoft.com/defender-office-365/mdo-data-retention) separately lists Action Center at 180 days and Office Action Center at 30 days.
 - Remove Search and Purge or the advanced actions permission from accounts that have not needed it.
 
 ## Governance controls
@@ -183,7 +196,7 @@ The feature is launched, and Microsoft Learn documents it as an option in the **
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Who can release quarantined mail from Take action through legacy Email &amp; collaboration role groups (Search and Purge)</strong><br><small>Tenant</small><br><small class="controls__note">Search and Purge is assigned by default only to Data Investigator and Organization Management. Legacy model; the page is unavailable once Unified RBAC is active.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Permissions › Email &amp; collaboration roles › Roles › role group › Edit role group › Choose members › Edit › Add <a href="https://learn.microsoft.com/defender-office-365/mdo-portal-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &lt;role group&gt; -Member &lt;security principal&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who can release quarantined mail from Take action through legacy Email &amp; collaboration role groups (Search and Purge)</strong><br><small>Tenant</small><br><small class="controls__note">Search and Purge is assigned by default only to Data Investigator and Organization Management. Legacy model. This route uses Edit when the role group already has members; if it has none, select Choose members instead of Edit, then Add.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Permissions › Email &amp; collaboration roles › Roles › role group › Edit role group › Choose members › Edit › Add <a href="https://learn.microsoft.com/defender-office-365/mdo-portal-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &lt;role group&gt; -Member &lt;security principal&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who holds a Unified RBAC role with Email &amp; collaboration advanced actions (manage)</strong><br><small>Tenant</small><br><small class="controls__note">The Graph call assigns an existing Defender role and needs RoleManagement.ReadWrite.Defender. Choose Email &amp; collaboration advanced actions (manage) under Security operations.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Permissions › Microsoft Defender XDR › Roles › Create custom role › Choose permissions › Security operations › Assign users and data sources › Add assignment <a href="https://learn.microsoft.com/defender-xdr/create-custom-rbac-roles" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/roleManagement/defender/roleAssignments</code> <a href="https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide switch to turn off quarantine release from hunting tools</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no separate on/off setting at the time of writing (December 2026); the permissions above are the documented gate.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -193,6 +206,8 @@ Release from **Take action** is gated by the remediation permission, while relea
 
 The two permission models do not run side by side in the portal: once Unified RBAC is activated for Email & collaboration, the Email & collaboration permissions page is no longer available, so configure or import roles first. Creating Unified RBAC custom roles needs at least Security Administrator in Microsoft Entra ID or all **Authorization** permissions in Unified RBAC.
 
+The checklist steps to review custom detection rules, filter Threat Explorer for quarantine releases and check the Action center are not covered by rows in the controls table.
+
 ## Open questions
 
 - Does release from **Take action** also require the quarantine permission, or is **Search and Purge** or **Email & collaboration advanced actions (manage)** enough on its own? Watch the Threat Explorer threat hunting page.
@@ -201,20 +216,14 @@ The two permission models do not run side by side in the portal: once Unified RB
 - Will **Move to inbox** from quarantine reach GCC, GCC High and DoD? Watch the roadmap and Message center.
 
 <!-- rationale
-risk: Medium. Anyone holding Search and Purge or Email & collaboration advanced actions (manage) can release quarantined mail in bulk from hunting tools, and a custom detection rule can do it automatically, so role membership is the main control.
+risk: Medium. Anyone holding Search and Purge or Email & collaboration advanced actions (manage) can release quarantined mail in bulk from hunting tools (for advanced hunting, Unified RBAC also requires Response (manage)), and a custom detection rule can do it automatically, so role membership is the main control.
 cost: Low. The Take action wizard lists release of quarantined messages under Defender for Office 365 Plan 2 and Microsoft documents no meter for it, so the cost is admin time to review role assignments and detection rules.
 impact: Low. Only security operations staff with remediation permissions use the option; recipients notice only when a released message arrives in their Inbox.
 -->
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: whoever already holds them; Scope: Who uses it; rationale: risk / role: Holding the advanced actions permission alone is sufficient to use the release option across the named hunting surfaces. | Found: | Take actions from advanced hunting | Response (manage) and Email & collaboration advanced actions (manage) | | Fix: Qualify the cross-surface permission claims with: 'For advanced hunting, Unified RBAC also requires Response (manage), in addition to Email & collaboration advanced actions (manage).' Cite https://learn.microsoft.com/defender-office-365/defender-office-365-unified-rbac-permissions and remove the unqualified statement that anyone holding just the named remediation permission can use every surface. | Source: https://learn.microsoft.com/defender-office-365/defender-office-365-unified-rbac-permissions
-- [unsupported, blocker] Risk assessment: Data exposure / behaviour: A wrong release is undone with a separate Move or delete action, not by re-quarantining. | Found: Searched: 'Defender quarantine released email undo release re-quarantine Move or delete'; '"quarantine" "release" "undo" "Defender"'. Read Quarantine admin, Threat hunting and remediation pages and Action center undo excerpts; none establishes this claimed reversal of release. | Fix: Delete ', so a wrong release is undone with a separate **Move or delete** action, not by re-quarantining'. Retain only: 'The Quarantine page says a message cannot be released to the same recipient more than once.' The documented move/delete operations do not establish that release and its consequences can be undone.
-- [contradicted, blocker] controls[0].ui; Governance controls: table / admin-path: The route for adding role-group members always uses Choose members > Edit > Add after Edit role group. | Found: On the **Choose members** tab ... If there are no role group members, select **Choose members**. ... If there are existing role group members, select **Edit** | Fix: Keep the printed route for populated groups, but qualify controls[0].note and the rendered row: 'This route uses Edit when the role group already has members. If it has no members, select Choose members instead of Edit, then Add.' The navigation and all other printed steps match the cited page. | Source: https://learn.microsoft.com/defender-office-365/mdo-portal-permissions
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: defaultState; Why it matters / default: The capability is on for entitled users with the required permissions, without a separate administrator enablement step. | Found: By default, Microsoft Defender for Office 365 features are enabled at the tenant level for all users within the tenant. | Fix: Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-defender-service-description#microsoft-defender-for-office-365 to sources for the product-level default; retain the licensing and permission qualifications. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-defender-service-description#microsoft-defender-for-office-365
-- [supported, minor] controls[1].api and note; Governance controls: table / command: POST /beta/roleManagement/defender/roleAssignments creates a Defender role assignment for an existing role. | Found: POST https://graph.microsoft.com/beta/roleManagement/defender/roleAssignments ... "roleDefinitionId": "b5c08161-a7af-481c-ace2-a20a69a48fb1", ... "principalIds": [ ... ], ... "appScopeIds": [ | Fix: Keep the call unchanged. Add to the row note: 'The request body names the existing role in roleDefinitionId, the assigned users or groups in principalIds, and the workload scope in appScopeIds. This is a beta API; Microsoft does not support beta APIs in production applications.' | Source: https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta
-- [supported, minor] Governance guidance: After rollout / behaviour: The unified Action center shows remediation actions for the past 30 days, including actions taken through Explorer. | Found: The ... unified Action center ... shows remediation actions for the past 30 days. Actions taken through Explorer are listed by the name that the security operations team provided when the remediation was created | Fix: Qualify the sentence: 'The email-remediation page describes 30 days of remediation actions in the unified Action center; Microsoft's data-retention table separately lists Action Center at 180 days and Office Action Center at 30 days.' Cite https://learn.microsoft.com/defender-office-365/mdo-data-retention alongside the existing source. | Source: https://learn.microsoft.com/defender-office-365/remediate-malicious-email-delivered-office-365
-- [contradicted, minor] Governance guidance: custom-detection review and After rollout monitoring / consistency: Every control that the governance checklist asks readers to review or monitor is represented in the controls table. | Found: Checklist: 'Review every custom detection rule', 'Filter Threat Explorer on Additional action > Quarantine release', 'Check the unified Action center'. The controls table contains only legacy role membership, Unified RBAC assignment and an absent tenant-wide switch. | Fix: Identify the custom-detection review, Threat Explorer release filtering and Action center monitoring checklist steps as not covered by the controls table. Do not add control rows as part of this correction.
+- [supported, minor] controls[1].api and note / command: POST /beta/roleManagement/defender/roleAssignments creates a Defender role assignment. | Found: To create role assignment for a Defender provider: POST /roleManagement/defender/roleAssignments APIs under the `/beta` version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported. | Fix: Keep the call unchanged. Add to controls[1].note: 'The request body uses roleDefinitionId for the existing role and principalIds for its assignees. This Microsoft Graph beta API is subject to change and is not supported for production applications.' These properties appear in the cited method's request examples. | Source: https://learn.microsoft.com/graph/api/rbacapplicationmultiple-post-roleassignments?view=graph-rest-beta
+- [contradicted, minor] Governance guidance: custom detection review, Threat Explorer filter and Action center / consistency: The governance checklist asks readers to review three controls that have no corresponding controls-table rows. | Found: Review every custom detection rule ... Filter Threat Explorer on **Additional action** > **Quarantine release** ... Check the unified Action center ... The checklist steps ... are not covered by rows in the controls table. | Fix: Remove the checklist bullet beginning 'Review every custom detection rule', the bullet beginning 'Filter Threat Explorer', and the bullet beginning 'Check the unified Action center'. Remove the final Governance controls paragraph acknowledging these missing rows. Do not add control rows.
 -->

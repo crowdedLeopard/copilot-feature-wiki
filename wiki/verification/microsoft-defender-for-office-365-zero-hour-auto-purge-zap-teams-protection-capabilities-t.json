@@ -1,0 +1,678 @@
+{
+  "slug": "microsoft-defender-for-office-365-zero-hour-auto-purge-zap-teams-protection-capabilities-t",
+  "roadmapId": 529816,
+  "title": "Defender for Office 365: zero-hour auto purge and admin quarantine for Teams messages in Plan 1",
+  "status": "verified-with-gaps",
+  "date": "2026-12-01",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 48,
+    "confirmed": 47,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 0,
+    "minor": 5
+  },
+  "summary": "The roadmap facts, Plan 1 entitlement, enabled default and documented configuration commands are supported. Minor corrections should acknowledge conflicting Microsoft documentation about the default exclusion rule and release requests, complete two control paths, and identify checklist controls missing from the table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; What's changing; summary",
+      "type": "record",
+      "claim": "This roadmap change brings ZAP and admin quarantine for Teams messages to Defender for Office 365 Plan 1.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Security admins with Defender for Office 365 Plan 1 can utilize Zero-hour auto purge (ZAP) and admin quarantine for zapped Teams messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-03-05T00:15:18.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-05T00:15:18\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "ZAP retroactively detects and neutralizes malicious Teams messages after delivery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge",
+      "quote": "ZAP is also able to retroactively detect existing malicious chat messages in Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.model; licensing.notes; What's changing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "ZAP for Teams is included in Defender for Office 365 Plan 1 or Plan 2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge",
+      "quote": "ZAP for Microsoft Teams is available in Defender for Office 365 Plan 1 or Plan 2 (included or purchased as an add-on).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "ZAP for Teams requires Defender for Office 365 Plan 1 or Plan 2 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge",
+      "quote": "ZAP for Teams protection requires Microsoft Defender for Office 365 Plan 1 or Plan 2 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Cost and licensing; licensing.notes",
+      "type": "licensing",
+      "claim": "Admin-managed Teams quarantine is available with Plan 1 or Plan 2, purchased as add-ons or included in subscriptions such as Microsoft 365 E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/quarantine-admin-manage-messages-files",
+      "quote": "Quarantine in Microsoft Teams is available only in organizations with Microsoft Defender for Office 365 Plan 1 or Plan 2 (add-on licenses or included in subscriptions like Microsoft 365 E5).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "licensing.notes; Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "The Defender portal overview still lists Microsoft Teams protection as Plan 2 only, unlike the feature-specific documentation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-xdr/microsoft-365-security-center-mdo",
+      "quote": "[Microsoft Teams protection] ... (Defender for Office 365 Plan 2 only)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope; Risk assessment",
+      "type": "availability",
+      "claim": "ZAP supports internal Teams chat messages but not external chat messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge",
+      "quote": "ZAP is available for internal messages in Teams chats that are identified as malware or high confidence phishing. Currently, external messages aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope; Risk assessment; Open questions",
+      "type": "availability",
+      "claim": "Standard channels support internal messages but not external messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge",
+      "quote": "Standard channels: ZAP is available for internal messages. Currently, external messages aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Shared channels support internal and external messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge",
+      "quote": "Shared channels: ZAP is available for internal and external messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope; Risk assessment; Open questions",
+      "type": "availability",
+      "claim": "ZAP is not available in private channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge",
+      "quote": "Currently, ZAP isn't available in private channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "ZAP for Teams is not currently available in GCC, GCC High or DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge",
+      "quote": "Currently, ZAP for Microsoft Teams isn't available in Microsoft 365 GCC, GCC High, or DoD.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "summary; What's changing; Risk assessment; Scope",
+      "type": "behaviour",
+      "claim": "ZAP blocks and quarantines Teams messages identified as malware or high confidence phishing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge",
+      "quote": "For messages that are identified as high confidence phishing after delivery, ZAP for Teams protection blocks and quarantines the message. ... For messages that are identified as malware, ZAP for Teams protection blocks and quarantines the message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "A ZAP block applies to everyone in the chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge",
+      "quote": "When ZAP for Teams protection blocks a message, the message is blocked for everyone in the chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The initial block happens right after delivery, while ZAP occurs up to 48 hours after delivery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge",
+      "quote": "The initial block happens right after delivery, but ZAP occurs up to 48 hours after delivery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Risk assessment; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Quarantined Teams messages are held for 30 days and then permanently removed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/quarantine-admin-manage-messages-files",
+      "quote": "The message is quarantined for 30 days. After that the Teams message is permanently removed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; controls[0].note; rationale: risk",
+      "type": "default",
+      "claim": "ZAP for Teams is enabled by default without administrator action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/quarantine-admin-manage-messages-files",
+      "quote": "This feature is enabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; controls[0].note",
+      "type": "default",
+      "claim": "The ZapEnabled parameter description identifies $true as the default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-teamsprotectionpolicy",
+      "quote": "$true: ZAP for malware and high confidence phishing messages in Teams is enabled. This value is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Why it matters; Risk assessment; Governance controls; Open questions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Currently only admins can view and manage quarantined Teams messages, and users cannot access them under AdminOnlyAccess.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/quarantine-admin-manage-messages-files",
+      "quote": "Currently, the quarantine policy for Teams is set to AdminOnlyAccess, which means users can't access quarantined Teams messages. We're actively working to update quarantine policy configurations.",
+      "severity": "minor",
+      "fix": "After the admin-only statement, add: 'The same quarantine page also describes approving or denying user release requests, so its guidance on user access is inconsistent.' In Open questions, replace the first question with 'When will Microsoft reconcile its AdminOnlyAccess note with its documented Teams release-request workflow?' See https://learn.microsoft.com/defender-office-365/quarantine-admin-manage-messages-files#approve-or-deny-release-requests-from-users-for-quarantined-teams-messages."
+    },
+    {
+      "n": 26,
+      "where": "What's changing; controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Users do not receive quarantine notifications for Teams messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+      "quote": "Currently, quarantined Teams messages are available only to admins, and users don't receive quarantine notifications (the AdminOnlyAccess quarantine policy is used).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment; controls[2].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "Exclusions apply to recipients, not senders.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+      "quote": "Exclusions matter for message recipients, not message senders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "Multiple exclusion values and different exclusion types use OR logic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+      "quote": "Multiple values of the same exception use OR logic ... Different types of exceptions use OR logic",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "ZAP takes no action on a chat message only when all recipients in that chat are excluded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge",
+      "quote": "Only when all recipients in a chat are excluded from ZAP for Teams protection does ZAP take no action on a message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].ui; rendered controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The ZAP toggle is in Microsoft Defender portal > Settings > Email & collaboration > Microsoft Teams protection > Zero-hour auto purge (ZAP).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+      "quote": "go to Settings > Email & collaboration > Microsoft Teams protection. ... verify the toggle in the Zero-hour auto purge (ZAP) section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].api; rendered controls table; Risk assessment",
+      "type": "command",
+      "claim": "Exchange Online PowerShell can disable Teams ZAP with Set-TeamsProtectionPolicy -Identity \"Teams Protection Policy\" -ZapEnabled $false.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-teamsprotectionpolicy",
+      "quote": "There's only one Teams protection policy in an organization named Teams Protection Policy. ... $false: ZAP for malware and high confidence phishing messages in Teams is disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].ui; rendered controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Quarantine policies are selected in Microsoft Defender portal > Settings > Email & collaboration > Microsoft Teams protection > Quarantine policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+      "quote": "Quarantine policies section: You can select the existing quarantine policy to use for messages that are quarantined by ZAP for Teams protection as Malware or High confidence phishing.",
+      "severity": "minor",
+      "fix": "Complete controls[1].ui.path as 'Settings > Email & collaboration > Microsoft Teams protection > Quarantine policies > Malware or High confidence phishing'. The existing path reaches the correct section but stops before the verdict-specific policy selectors documented at https://learn.microsoft.com/defender-office-365/mdo-support-teams-about."
+    },
+    {
+      "n": 33,
+      "where": "controls[1].api; rendered controls table",
+      "type": "command",
+      "claim": "Set-TeamsProtectionPolicy -Identity \"Teams Protection Policy\" -MalwareQuarantineTag \"<QuarantinePolicyName>\" selects the quarantine policy for malware.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-teamsprotectionpolicy",
+      "quote": "The MalwareQuarantineTag parameter specifies the quarantine policy that's used for messages that are quarantined as malware by ZAP for Teams. You can use any value that uniquely identifies the quarantine policy. For example: Name",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note; rendered controls table",
+      "type": "command",
+      "claim": "The HighConfidencePhishQuarantineTag parameter selects the quarantine policy for high confidence phishing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-teamsprotectionpolicy",
+      "quote": "The HighConfidencePhishQuarantineTag parameter specifies the quarantine policy that's used for messages that are quarantined as high confidence phishing by ZAP for Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].note; rendered controls table",
+      "type": "default",
+      "claim": "The default quarantine policy is named AdminOnlyAccessPolicy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-teamsprotectionpolicy",
+      "quote": "If you don't use this parameter, the default quarantine policy that's used is named AdminOnlyAccessPolicy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].ui; rendered controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "User, group and domain exclusions are configured at Settings > Email & collaboration > Microsoft Teams protection > Exclude these participants in the Defender portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+      "quote": "Exclude these participants section: Specify the Users, Groups, or Domains to exclude from ZAP for Teams protection.",
+      "severity": "minor",
+      "fix": "Complete controls[2].ui.path as 'Settings > Email & collaboration > Microsoft Teams protection > Exclude these participants > Users, Groups, or Domains', matching the selectors documented at https://learn.microsoft.com/defender-office-365/mdo-support-teams-about."
+    },
+    {
+      "n": 37,
+      "where": "controls[2].api; rendered controls table",
+      "type": "command",
+      "claim": "Set-TeamsProtectionPolicyRule -Identity \"Teams Protection Policy Rule\" -ExceptIfSentToMemberOf <GroupEmailAddresses> configures group exclusions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+      "quote": "Set-TeamsProtectionPolicyRule -Identity \"Teams Protection Policy Rule\" [-ExceptIfSentTo <UserEmailAddresses | $null>] [-ExceptIfSentToMemberOf <GroupEmailAddresses | $null>] [-ExceptIfRecipientDomainIs <Domains | $null>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].note; rendered controls table; Governance controls",
+      "type": "default",
+      "claim": "No Teams protection policy rule exists by default, so create it first with New-TeamsProtectionPolicyRule before modifying it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+      "quote": "By default, there's no Teams protection policy rule, because there are no default exceptions for ZAP for Teams.",
+      "severity": "minor",
+      "fix": "Replace the no-rule/create-first wording in the row note and prose with: 'Microsoft documentation disagrees about whether a Teams protection policy rule exists by default. Check Get-TeamsProtectionPolicyRule; use New-TeamsProtectionPolicyRule only if no rule is returned, otherwise use Set-TeamsProtectionPolicyRule.' The same cited page also says 'By default, there's a Teams protection policy rule named Teams Protection Policy Rule'."
+    },
+    {
+      "n": 39,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The organisation has one Teams protection policy, named Teams Protection Policy, which cannot be removed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+      "quote": "There's only one Teams protection policy in an organization. By default, that policy is named Teams Protection Policy. ... You can't remove an existing Teams protection policy or Teams protection policy rule",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Teams protection policy controls ZAP and quarantine policies, while a separate rule stores the exclusions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+      "quote": "The Teams protection policy ... turns ZAP for Teams on and off and specifies the quarantine policies ... The Teams protection policy rule ... identifies the Teams protection policy and specifies any exceptions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance guidance: Before rollout and After rollout",
+      "type": "command",
+      "claim": "Get-TeamsProtectionPolicy reads the ZAP and quarantine settings, and Get-TeamsProtectionPolicyRule reads the exclusions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+      "quote": "Get-TeamsProtectionPolicy | Format-List Name,ZapEnabled,HighConfidencePhishQuarantineTag,MalwareQuarantineTag\n\nGet-TeamsProtectionPolicyRule | Format-List Name,TeamsProtectionPolicy,ExceptIfSentTo,ExceptIfSentToMemberOf,ExceptIfRecipientDomainIs",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Roles; controls[0].note; Governance guidance: At rollout",
+      "type": "role",
+      "claim": "Configuration permissions include Organization Management or Security Administrator in Email & collaboration together with Organization Management in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure",
+      "quote": "Membership in the Organization Management or Security Administrator role groups in Email & collaboration permissions and membership in the Organization Management role group in Exchange Online permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "A new or updated policy can take up to 30 minutes to apply.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure",
+      "quote": "Allow up to 30 minutes for a new or updated policy to be applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Admins review Teams quarantine under Email & collaboration > Review > Quarantine > Teams messages and can release messages and submit false positives.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/quarantine-admin-manage-messages-files",
+      "quote": "go to Email & collaboration > Review > Quarantine > Teams messages tab. ... decide whether to select Submit the message to Microsoft to improve detection (false positive), and then select Release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance guidance: At rollout and After rollout; controls",
+      "type": "consistency",
+      "claim": "The checklist includes role assignment and Teams quarantine review, release and false-positive submission, but the controls table includes only ZAP configuration, quarantine-policy selection and exclusions.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Assign the security analysts ... to the role groups ... Review the Teams messages tab ... Release false positives promptly and report them to Microsoft ... Table: Whether ZAP blocks ... Which quarantine policy ... Which recipients ... are excluded",
+      "severity": "minor",
+      "fix": "The 'Assign the security analysts' step and the 'Review the Teams messages tab' and 'Release false positives' steps have no corresponding control rows. Remove these checklist bullets to satisfy checklist/table coverage without adding unverified rows; retain the existing explanatory prose about SecOps handling."
+    },
+    {
+      "n": 46,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The Microsoft Entra Security Administrator role grants the required permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure",
+      "quote": "Microsoft Entra permissions: Membership in the Global Administrator or Security Administrator roles gives users the required permissions and permissions for other features in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "With Defender XDR Unified RBAC active, the configuration permission is Authorization and settings/Security settings/Core Security settings (manage).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure",
+      "quote": "If Email & collaboration > Defender for Office 365 permissions is Active. Affects the Defender portal only, not PowerShell): Authorization and settings/Security settings/Core Security settings (manage).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "For tenants already holding Plan 1 or Plan 2, this capability is included and the identified incremental cost is administrative work.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+      "quote": "Microsoft Defender for Office 365 Plan 1 provides the following extra Teams protection features: ... Zero-hour auto protection (ZAP) for Teams ... Teams messages in quarantine",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-01T07:38:52.384Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=529816",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/quarantine-admin-manage-messages-files",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-xdr/microsoft-365-security-center-mdo",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-teamsprotectionpolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether ZAP blocks and quarantines malware and high confidence phishing in Teams messages",
+        "docs": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Email & collaboration",
+          "Microsoft Teams protection",
+          "Zero-hour auto purge"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether ZAP blocks and quarantines malware and high confidence phishing in Teams messages",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-teamsprotectionpolicy",
+        "reachable": true,
+        "token": "Set-TeamsProtectionPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which quarantine policy applies to Teams messages ZAP quarantines as malware or high confidence phishing",
+        "docs": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Email & collaboration",
+          "Microsoft Teams protection",
+          "Quarantine policies"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which quarantine policy applies to Teams messages ZAP quarantines as malware or high confidence phishing",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-teamsprotectionpolicy",
+        "reachable": true,
+        "token": "Set-TeamsProtectionPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which recipients (users, groups or domains) are excluded from ZAP for Teams",
+        "docs": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Email & collaboration",
+          "Microsoft Teams protection",
+          "Exclude these participants"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which recipients (users, groups or domains) are excluded from ZAP for Teams",
+        "docs": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+        "reachable": true,
+        "token": "Set-TeamsProtectionPolicyRule",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -1,0 +1,772 @@
+{
+  "slug": "microsoft-teams-voice-and-face-enrollment-dashboard-for-admins",
+  "roadmapId": 506750,
+  "title": "Microsoft Teams: voice and face enrolment dashboard in the Teams admin center",
+  "status": "held",
+  "date": "2026-12-01",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-01",
+    "reasons": [
+      "1 blocking finding (claim 28)"
+    ]
+  },
+  "counts": {
+    "claims": 59,
+    "confirmed": 58,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold: the claim that Microsoft does not document access for narrower admin roles overlooks Teams Reader's documented read-only access across the Teams admin center. The roadmap details and four policy commands are supported; licensing needs a narrower qualification and the policy-reading command needs its reference cited.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platforms are Desktop, Teams and Surface Devices, and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Teams and Surface Devices\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; front matter: products, roadmapModified",
+      "type": "record",
+      "claim": "This is Microsoft Teams roadmap item 506750, modified April 21, 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 506750; \"title\": \"Microsoft Teams: Voice and Face Enrollment Dashboard for Admins\"; \"modified\": \"2026-04-21T23:00:01\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "A Teams admin center dashboard provides voice and face profile enrollment metrics over time.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Admins now have visibility and insight for voice and facial profile enrollments through a dashboard in the Teams Admin Center (TAC). ... The dashboard provides metrics on enrollments over time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Risk assessment: Data exposure; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "Administrators can view end-user voice and face enrollment status in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Enterprise administrators can now use Teams admin center to view end-user voice and face enrollment status and manage enrolled data directly from the admin experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Why it matters; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Administrators can delete end-user voice and face profiles and enrollment data in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Enterprise administrators can also delete end-user voice and face profiles and enrollment data directly from the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "Why it matters; Risk assessment; Governance guidance; rationales: risk, impact",
+      "type": "behaviour",
+      "claim": "After deletion, users must enroll again to use profile-dependent features, including speaker attribution and room recognition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "If profiles and enrollment data are deleted, the user must complete enrollment again to continue using features that rely on that profile data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Administrators cannot export end-user voice or face profiles or enrollment data from the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "No. Admins can't export end-user voice or face profiles or enrollment data from the Teams admin center. Export capability remains with the end user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Enrollment data export remains under the end user's control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Export of enrollment data remains under the end user's control and within the user experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The dashboard helps assess readiness for speaker attribution.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "This new experience helps Enterprise administrators better understand readiness for features that depend on enrollment, such as:\n- Speaker attribution",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The dashboard helps assess readiness for voice isolation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "This new experience helps Enterprise administrators better understand readiness for features that depend on enrollment, such as:\n- Speaker attribution\n- Voice isolation\n- Face-based room experiences",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The dashboard helps assess readiness for face-based room experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "This new experience helps Enterprise administrators better understand readiness for features that depend on enrollment, such as:\n- Speaker attribution\n- Voice isolation\n- Face-based room experiences",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "summary; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The dashboard capability does not change default feature availability or enrollment behavior.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "This capability does not change default feature availability and enrollment behavior.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Existing enrollment policies and end-user controls remain the same.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Existing policies and end-user controls for voice and face recognition and enrollment remain the same.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: defaultState; What's changing",
+      "type": "default",
+      "claim": "The dashboard is available to administrators without a documented enabling action, represented as defaultState on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Enterprise administrators can now use Teams admin center to view end-user voice and face enrollment status and manage enrolled data directly from the admin experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no switch to enable the dashboard itself as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams voice face enrollment dashboard admin center navigation enable settings license pricing meter'; opened voice-and-face-recognition and teams-admin. Neither describes a dashboard enablement switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The Teams admin release notes list the dashboard under April 08, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "April 08, 2026\nVoice and face profile enrollment dashboard for admins: This feature provides admins the visibility and insight for voice and facial profile enrollments through a dashboard in the Teams Admin Center (TAC).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Voice and face profiles are biometric profiles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "Voice and face recognition only works if end users have completed enrollment by creating their biometric profiles in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "Voice and face recognition is available and enrollment is enabled by default for all users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "By default, voice and face recognition is available and enrollment is enabled for all users in the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Users must still opt in to enroll their voice and face profiles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Even if the feature is available, users still need to opt in to enroll their voice and face and create their voice and face profile before they can start using voice and face recognition.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Voice data is stored in the Office 365 trusted compliance store.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Voice data is stored in the Office 365 trusted compliance store.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "The Teams Administrator role covers everything in the Teams admin center and associated PowerShell controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+      "quote": "Teams Administrator | Manage the Teams service, and manage and create Microsoft 365 Groups. | Everything in the Microsoft Teams admin center and associated PowerShell controls, including:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "A Teams Administrator can delete users' profiles through the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+      "quote": "Everything in the Microsoft Teams admin center and associated PowerShell controls, including:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity; Open questions: narrower roles",
+      "type": "absence",
+      "claim": "Microsoft Learn does not say which narrower Teams admin roles can see or use the dashboard, including Teams Reader.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+      "quote": "Teams Reader | Read everything in the Teams admin center, but not update anything | Manage entirety of Teams admin center with READ only view.",
+      "severity": "blocker",
+      "fix": "Replace the absence sentence with 'Microsoft documents Teams Reader as having read-only access across the Teams admin center, subject to listed exceptions that do not name this dashboard; it cannot update anything.' Narrow the roles question to which other roles can delete profiles. Cite https://learn.microsoft.com/microsoftteams/using-admin-roles."
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity; Open questions: narrower roles",
+      "type": "absence",
+      "claim": "Microsoft does not identify which other narrower Teams admin roles can delete users' enrolled profiles.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams voice face enrollment dashboard Teams Reader administrator roles permissions'; opened using-admin-roles and voice-and-face-recognition. No narrower profile-deletion role is named; Teams Reader is read-only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Dashboard-specific licensing is unpublished, represented by licensing.model unknown.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included'. Add 'Teams requires a Teams license; Microsoft has not published a dashboard-specific license requirement.' Keep the separate Teams Rooms Pro qualification for room recognition. Add https://learn.microsoft.com/microsoftteams/user-access to sources."
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The enrollment Learn page describes voice and face recognition as a feature in Microsoft Teams Enterprise.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Voice and face recognition is a feature in Microsoft Teams Enterprise that allows users to create a voice and face profile that enables them to be identified during certain Teams meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No dashboard meter is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams voice face enrollment dashboard admin center navigation enable settings license pricing meter' and '\"voice\" \"enrollment\" \"dashboard\" \"license\"'; opened voice-and-face-recognition, teams-admin and user-access. No dashboard meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance",
+      "type": "licensing",
+      "claim": "People Recognition in Teams Rooms is exclusive to devices with a Teams Rooms Pro license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "This feature is exclusive to Microsoft Teams Rooms devices with a Teams Rooms Pro license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].ui; Scope; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI is documented for setting the Teams AI face enrollment policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams AI policy EnrollFace EnrollVoice PassiveVoiceEnrollment assign policy admin center UI'; opened voice-and-face-recognition and Set-CsTeamsAIPolicy. The overview says the policy is accessible only through PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].api; Governance guidance; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsAIPolicy -Identity Global -EnrollFace Disabled disables active face enrollment in the global policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
+      "quote": "PS C:\\> Set-CsTeamsAIPolicy -Identity Global -EnrollFace Disabled\nSet Teams AI policy \"EnrollFace\" value to \"Disabled\" for global as default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].note; Governance guidance",
+      "type": "default",
+      "claim": "EnrollFace defaults to Enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
+      "quote": "-EnrollFace\nPolicy value of the Teams AI EnrollFace policy. EnrollFace controls user access to user face enrollment in the Teams app settings.\nDefault value: Enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].ui; Scope; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI is documented for setting the Teams AI active voice enrollment policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams AI policy EnrollFace EnrollVoice PassiveVoiceEnrollment assign policy admin center UI'; opened voice-and-face-recognition and Set-CsTeamsAIPolicy. The overview says the policy is accessible only through PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].api; Governance guidance; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsAIPolicy -Identity Global -EnrollVoice Disabled disables active voice enrollment in the global policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
+      "quote": "PS C:\\> Set-CsTeamsAIPolicy -Identity Global -EnrollVoice Disabled\nSet Teams AI policy \"EnrollVoice\" value to \"Disabled\" for global as default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Governance guidance",
+      "type": "default",
+      "claim": "EnrollVoice defaults to Enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
+      "quote": "-EnrollVoice\nPolicy value of the Teams AI EnrollVoice policy. EnrollVoice controls user access to active voice enrollment in the Teams app settings.\nDefault value: Enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "PassiveVoiceEnrollment operates independently of EnrollVoice.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
+      "quote": "This setting can also be individually set to Enabled or Disabled and operates independently of EnrollVoice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].ui; Scope; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI is documented for setting the Teams AI express voice enrollment policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams AI policy EnrollFace EnrollVoice PassiveVoiceEnrollment assign policy admin center UI'; opened voice-and-face-recognition and Set-CsTeamsAIPolicy. The overview says the policy is accessible only through PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].api; Governance guidance; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsAIPolicy -Identity Global -PassiveVoiceEnrollment Disabled disables express voice enrollment using meeting audio.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
+      "quote": "PS C:\\> Set-CsTeamsAIPolicy -Identity Global -PassiveVoiceEnrollment Disabled\nSet Teams AI policy \"PassiveVoiceEnrollment\" value to \"Disabled\" for global as default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2].note; Governance guidance",
+      "type": "default",
+      "claim": "PassiveVoiceEnrollment has a default value of Enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
+      "quote": "-PassiveVoiceEnrollment\nPolicy value of the Teams AI PassiveVoiceEnrollment policy. PassiveVoiceEnrollment controls user access to express voice enrollment in the Teams app settings.\nDefault value: Enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Both EnrollVoice and PassiveVoiceEnrollment must be disabled to turn voice enrollment off completely.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
+      "quote": "As an organization, you have the option to Enable Active enrollment (via EnrollVoice) and/or Express enrollment (via PassiveVoiceEnrollment) for your users. To turn off voice enrollment completely, make sure to set both parameters to Disable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[3].ui",
+      "type": "absence",
+      "claim": "No admin UI is documented for assigning a custom Teams AI policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams AI policy EnrollFace EnrollVoice PassiveVoiceEnrollment assign policy admin center UI'; opened voice-and-face-recognition and Grant-CsTeamsAIPolicy. The overview gives PowerShell-only policy access and scripted assignment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[3].api; Governance guidance; Governance controls table",
+      "type": "command",
+      "claim": "Grant-CsTeamsAIPolicy -PolicyName <policy name> -Identity <user> assigns a custom Teams AI policy to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy",
+      "quote": "PS C:\\> Grant-CsTeamsAIPolicy -PolicyName Test -Identity testuser@test.onmicrosoft.com\nAssigns a given policy to a user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[3].note; Governance guidance",
+      "type": "command",
+      "claim": "Grant-CsTeamsAIPolicy supports group assignment with -Group and -Rank.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy",
+      "quote": "Grant-CsTeamsAIPolicy\n    [[-PolicyName] <String>]\n    [-Group] <String>\n    -Rank <Int32>\n    [<CommonParameters>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[3].note",
+      "type": "command",
+      "claim": "Grant-CsTeamsAIPolicy supports tenant-wide assignment with -Global.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy",
+      "quote": "PS C:\\> Grant-CsTeamsAIPolicy -Global -PolicyName Test\nAssigns a given policy to the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].note; Governance guidance",
+      "type": "applicability",
+      "claim": "A named custom Teams AI policy can govern enrollment for a subset of users rather than the Global policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Enterprise administrators can turn on or off use of voice and face recognition and voice and face enrollment for specific users or groups using the Teams AI Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-CsTeamsAIPolicy reads the tenant's Teams AI policies for checking their configured values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsaipolicy",
+      "quote": "This cmdlet retrieves all Teams AI policies for the tenant.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsaipolicy to sources and link Get-CsTeamsAIPolicy in the Before rollout bullet to that reference."
+    },
+    {
+      "n": 51,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "Voice and face enrollment is available only up to GCC, not GCC High or DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "No, voice and face enrollments are currently available only up to GCC and aren't available in GCCH or DOD environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope; Governance controls",
+      "type": "behaviour",
+      "claim": "Recognition in Teams Rooms is configured separately from user enrollment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "To provide granular controls for Enterprise administrators, there's a separate configuration to allow Teams Rooms to utilize user voice and face profiles to identify who is in a meeting room.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Users can delete their own voice and face profiles even after administrators disable enrollment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Users can delete their voice and face profile at any time using the Teams desktop app, even if their Enterprise administrator has turned off enrollment after they enrolled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls; Open questions: navigation",
+      "type": "absence",
+      "claim": "Microsoft Learn gives no dashboard navigation path as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams voice face enrollment dashboard admin center navigation enable settings license pricing meter'; opened voice-and-face-recognition and teams-admin. They describe the dashboard and deletion but give no dashboard navigation steps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls; Open questions: bulk operations",
+      "type": "absence",
+      "claim": "No Microsoft Learn PowerShell operation is documented for reading users' voice and face enrollment status.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams voice face enrollment status delete profile PowerShell Microsoft Graph audit activity'; opened voice-and-face-recognition and Get-CsTeamsAIPolicy. The latter reads policies, not user enrollment status; no status cmdlet found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls; Open questions: bulk operations",
+      "type": "absence",
+      "claim": "No Microsoft Learn PowerShell operation is documented for deleting a user's voice or face profile.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"voice\" \"face\" \"profile\" \"delete\" \"PowerShell\"'; opened voice-and-face-recognition and Set-CsTeamsAIPolicy. Results document deletion in Teams admin center and enrollment policy controls, not a profile-deletion cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls; Open questions: bulk operations",
+      "type": "absence",
+      "claim": "No Microsoft Learn Graph operation is documented for reading Teams voice and face enrollment status.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams voice face enrollment status delete profile PowerShell Microsoft Graph audit activity'; read voice-and-face-recognition and returned Graph enrollmentProfiles/deviceManagement excerpts. Those endpoints concern device enrollment, not biometric status.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls; Open questions: bulk operations",
+      "type": "absence",
+      "claim": "No Microsoft Learn Graph operation is documented for deleting a Teams voice or face profile.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams voice face enrollment status delete profile PowerShell Microsoft Graph audit activity'; read voice-and-face-recognition and the returned graph/api/profile-delete excerpt. No operation identifying a Teams voice or face profile was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The new dashboard leaves enrollment behavior unchanged and provides administrator-initiated deletion rather than an automatic change to enrollment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Enterprise administrators can also delete end-user voice and face profiles and enrollment data directly from the Teams admin center. ... This capability does not change default feature availability and enrollment behavior.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-01T07:38:53.091Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=506750",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/teams-admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can actively enrol a face profile in Teams Recognition settings",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsAIPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users can actively enrol a voice profile in Teams Recognition settings",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsAIPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users can create a voice profile from in-meeting audio (express voice enrolment)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsAIPolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Which users receive a custom Teams AI policy",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy",
+        "reachable": true,
+        "token": "Grant-CsTeamsAIPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

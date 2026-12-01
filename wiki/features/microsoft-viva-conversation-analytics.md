@@ -4,7 +4,7 @@ slug: "microsoft-viva-conversation-analytics"
 roadmapId: 576271
 topic: "modern-work"
 products: ["Microsoft Viva"]
-summary: "Viva Engage conversation analytics gains open rate, click-through rate, dwell time and video performance metrics from December 2026. It rolls out automatically with no admin action; brief communicators and check privacy expectations."
+summary: "Viva Engage plans a staged conversation analytics rollout beginning in December 2026, adding open rate, click-through rate, dwell time and video signals. It rolls out automatically with no admin action; brief communicators and check privacy expectations."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -18,7 +18,7 @@ defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "The Viva Engage analytics page reserves all analytics features for Viva Engage Premium (bundled with Viva Suite and Employee Communications and Communities) but says users without those licences can still access conversation analytics. Whether the new metrics follow that rule is not yet published."
+  notes: "The Viva Engage analytics page reserves all analytics features for Viva Engage Premium (bundled with Viva Suite and Employee Communications and Communities) but says users without those licences can still access conversation analytics."
 audiences: ["m365-admin","change-adoption","compliance"]
 tags: ["viva-engage","analytics","privacy","admin-controls"]
 sources:
@@ -45,14 +45,14 @@ controls:
     ui: null
     api: null
     note: "MC1574673 says the updates roll out automatically with no admin action."
-  - governs: "Which Viva Engage analytics features are turned on for the network"
+  - governs: "Whether Answers advanced metrics and the campaign top content creator feature are enabled"
     scope: "tenant"
     ui:
       surface: "Viva Engage admin center"
       path: "Setup & configuration > Manage analytics"
       docs: "https://learn.microsoft.com/viva/engage/analytics"
     api: null
-    note: "Network admin roles. Documented settings cover AI features, Answers metrics and top content creators; none is documented for conversation analytics."
+    note: "Network admin roles. Documented settings cover Answers metrics and top content creators; none is documented for conversation analytics."
 confidence: "medium"
 created: "2026-12-01"
 updated: "2026-12-01"
@@ -62,24 +62,28 @@ changes:
     note: "New briefing: conversation analytics metrics from MC1574673, the analytics licensing rule and the absence of a documented switch."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 45 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected: the Manage analytics row now covers only Answers advanced metrics and the top content creator feature, not AI features; summary reworded; removed gap statements on Learn coverage, the Premium boundary and viewer roles."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
+  claims: 44
   confirmed: 44
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "7959e992b87ff78872d7301fcfa68cab"
+  contradicted: 0
+  attempts: 0
+  hash: "3bfeec5d812306e05fea6e0864ae4dde"
 ---
 
 ## What's changing
 
-Viva Engage conversation analytics, the per-post view of how people engage with a post or announcement, gains four new measures: open rate, click-through rate, dwell time and video performance signals. Microsoft Learn does not describe these metrics yet, so what follows about their behaviour is the roadmap item's and Microsoft's notice's description.
+Viva Engage conversation analytics, the per-post view of how people engage with a post or announcement, gains four new measures: open rate, click-through rate, dwell time and video performance signals.
 
 According to Microsoft's notice MC1574673, open rate shows whether employees opened a conversation, click-through rate shows engagement with linked resources, dwell time shows average time spent per post, and video performance signals show engagement with video content. The metrics arrive in stages: click-through rate and open rate first, then dwell time and video performance signals. The notice says no admin action is required and that the updates roll out automatically when available.
 
@@ -110,7 +114,7 @@ The service-owner question is expectations. Dwell time and open rate describe re
 
 ## Cost and licensing
 
-**Licence.** The Viva Engage analytics page says: "To use all analytics features, users must have Viva Engage Premium, which is bundled with the Viva Suite and Employee Communications and Communities (C&C) licenses. Users without those licenses can still access conversations, live events, and some community analytics without the Viva Suite or C&C license." Conversation analytics is therefore among the analytics available without Viva Engage Premium. Microsoft has not published whether the new metrics follow that rule or are reserved for Premium users.
+**Licence.** The Viva Engage analytics page says: "To use all analytics features, users must have Viva Engage Premium, which is bundled with the Viva Suite and Employee Communications and Communities (C&C) licenses. Users without those licenses can still access conversations, live events, and some community analytics without the Viva Suite or C&C license." Conversation analytics is therefore among the analytics available without Viva Engage Premium.
 
 **Meter.** None is documented for this feature at the time of writing (December 2026).
 
@@ -118,8 +122,8 @@ The service-owner question is expectations. Dwell time and open rate describe re
 
 ## Scope
 
-- **Who sees it:** communicators and content creators who use conversation analytics in Viva Engage, according to MC1574673. Microsoft Learn does not describe which roles can open conversation analytics for a given post, at the time of writing (December 2026).
-- **Licences:** see Cost and licensing; the Premium boundary for the new metrics is not yet published.
+- **Who sees it:** communicators and content creators who use conversation analytics in Viva Engage, according to MC1574673.
+- **Licences:** see Cost and licensing.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists.
 - **Platforms:** Web, as the roadmap record lists.
 - **Rollout:** automatic, in stages, beginning in December 2026 (MC1574673).
@@ -147,7 +151,7 @@ The service-owner question is expectations. Dwell time and open rate describe re
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether the new conversation analytics metrics are shown, for the tenant, groups or users</strong><br><small>Tenant</small><br><small class="controls__note">MC1574673 says the updates roll out automatically with no admin action.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which Viva Engage analytics features are turned on for the network</strong><br><small>Tenant</small><br><small class="controls__note">Network admin roles. Documented settings cover AI features, Answers metrics and top content creators; none is documented for conversation analytics.</small></td><td data-label="Admin UI"><strong>Viva Engage admin center</strong><br>Setup &amp; configuration › Manage analytics <a href="https://learn.microsoft.com/viva/engage/analytics" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Answers advanced metrics and the campaign top content creator feature are enabled</strong><br><small>Tenant</small><br><small class="controls__note">Network admin roles. Documented settings cover Answers metrics and top content creators; none is documented for conversation analytics.</small></td><td data-label="Admin UI"><strong>Viva Engage admin center</strong><br>Setup &amp; configuration › Manage analytics <a href="https://learn.microsoft.com/viva/engage/analytics" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -157,24 +161,12 @@ The **Manage analytics** page is managed by holders of Network admin roles. The 
 
 ## Open questions
 
-- Do open rate, click-through rate, dwell time and video signals require Viva Engage Premium, or do they come with conversation analytics for all users? Watch the Viva Engage analytics page.
 - Does any of the new metrics show which individual employees opened a post, clicked a link or watched a video, or only aggregates? Watch MC1574673 and the Learn analytics page.
 - How is dwell time measured (for example, time in view on screen or time with the conversation open)? Watch the Learn analytics page.
 - Will Microsoft add a setting in Manage analytics or Viva feature access management to turn the new metrics off for the network or for groups? Watch Message center.
 
 <!-- rationale
 risk: Low. The metrics are added to the existing conversation analytics view, and Microsoft's notice MC1574673 identifies no compliance considerations; dwell time does measure reading behaviour, so check how it is shown before staff ask.
-cost: Low. The only cost shown is the time to brief communicators. The Viva Engage analytics page lists conversation analytics among what users without Viva Engage Premium can access; a licence for the new metrics is not separately published.
+cost: Low. The only cost shown is the time to brief communicators. The Viva Engage analytics page lists conversation analytics among what users without Viva Engage Premium can access.
 impact: Medium. Communicators and content creators who use conversation analytics see the new metrics; employees are measured but Microsoft names no change to what they see.
--->
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].api / absence: No automation is documented for the network analytics feature controls, including AI features. | Found: Engage admins can create access policies in PowerShell to turn off AI summarization for the entire network, or for select groups and individuals. | Fix: Narrow controls[1].governs to 'Whether Answers advanced metrics and the campaign top content creator feature are enabled' and remove AI features from that row's note. Keep the existing UI path and API null for those settings; do not present the null as covering AI Summarization, which has documented PowerShell access policies at https://learn.microsoft.com/viva/manage-access-policies. | Source: https://learn.microsoft.com/viva/engage/engage-ai-summarization
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary / date: Conversation analytics gains the four metrics from December 2026. | Found: General Availability (Worldwide): Beginning in December 2026. | Fix: Replace the first summary sentence with 'Viva Engage plans a staged conversation analytics rollout beginning in December 2026, adding open rate, click-through rate, dwell time and video signals.'
-- [supported, minor] What's changing / absence: Microsoft Learn does not describe the new metrics, so their behaviour is described only from the roadmap and notice. | Found: Post open rate measures how often people open a thread after seeing it, while click through rate measures how often viewers interact with shared links or attachments. | Fix: Narrow the statement to 'Microsoft Support documents post open rate and click through rate; the dwell time and video performance descriptions here come from the roadmap and notice.' Add https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895 to sources. | Source: https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895
-- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost / absence: The Premium boundary for the new metrics has not been published. | Found: All Engage users have access to conversation and community analytics. | Fix: Narrow the gap to 'Microsoft Support lists post open rate and click through rate among conversation metrics, separately from its Premium-only metrics. The Premium boundary for dwell time and video performance signals is not yet published.' Cite https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895. | Source: https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895
-- [supported, minor] Scope: Who sees it / absence: Microsoft Learn does not describe which roles can open conversation analytics for a given post. | Found: Post creators, their delegates, and corporate communicators can view conversation analytics. | Fix: The Learn-specific gap is misleading because Microsoft Support supplies the answer. Replace it with 'Microsoft Support says post creators, their delegates and corporate communicators can view conversation analytics; community admins can view analytics for communities they manage.' Cite https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895. | Source: https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895
 -->

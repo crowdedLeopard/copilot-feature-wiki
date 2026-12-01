@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "Microsoft's Current Channel release notes cover new features for Microsoft 365 Apps for enterprise and Microsoft 365 Apps for business; Office LTSC 2024 doesn't receive feature updates after launch. No licence, price or meter specific to this feature is published."
+  notes: "Microsoft's Current Channel release notes cover new features for Microsoft 365 Apps for enterprise and Microsoft 365 Apps for business; Office LTSC 2024 doesn't receive feature updates after launch. To use Microsoft 365 Apps, users need the appropriate licence. No licence, price or meter specific to this feature is published."
 audiences: ["m365-admin","change-adoption","end-user"]
 tags: ["powerpoint","microsoft-365-apps","group-policy"]
 sources:
@@ -40,6 +40,12 @@ sources:
   - title: "Overview of Cloud Policy service for Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
     kind: "learn"
+  - title: "Group Policy Management Console"
+    url: "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-management-console"
+    kind: "learn"
+  - title: "Overview of licensing and activation in Microsoft 365 Apps"
+    url: "https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps"
+    kind: "learn"
 videos: []
 related: ["powerpoint-customize-your-presenter-view-layout","powerpoint-present-with-ease-using-a-modernized-presenter-view-577178"]
 controls:
@@ -51,7 +57,7 @@ controls:
   - governs: "Which Microsoft 365 Apps update channel a device uses, and so when new PowerPoint features arrive"
     scope: "other"
     ui:
-      surface: "Group Policy Management"
+      surface: "Group Policy Management Editor"
       path: "Computer Configuration > Policies > Administrative Templates > Microsoft Office 2016 (Machine) > Updates > Update Channel"
       docs: "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels"
     api:
@@ -68,19 +74,23 @@ changes:
     note: "New briefing: desktop Presenter view layout controls; no admin setting, licence or default beyond the roadmap is documented, and update channels decide timing."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 44 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected the update channel row's admin surface to Group Policy Management Editor, and added the Microsoft 365 Apps licence requirement to the licensing notes."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 43
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "c7819012aea70ff609d082f2171ddb1a"
+  contradicted: 0
+  attempts: 0
+  hash: "86fb6f9fa9e71704a82699a4f68bf8dd"
 ---
 
 ## What's changing
@@ -148,7 +158,7 @@ Because Office LTSC 2024 doesn't receive feature updates after launch, expect th
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Switch for Presenter view layout customisation in PowerPoint desktop</strong><br><small>Tenant</small><br><small class="controls__note">No admin setting, policy or API is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which Microsoft 365 Apps update channel a device uses, and so when new PowerPoint features arrive</strong><br><small class="controls__note">Computer-scoped Group Policy Object. The Office Deployment Tool configuration file sets the channel in the Updates element, for example Channel=&quot;Current&quot;. Decides timing only, not whether the feature can be used.</small></td><td data-label="Admin UI"><strong>Group Policy Management</strong><br>Computer Configuration › Policies › Administrative Templates › Microsoft Office 2016 (Machine) › Updates › Update Channel <a href="https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>setup.exe /configure yourconfigfile.xml</code> <a href="https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which Microsoft 365 Apps update channel a device uses, and so when new PowerPoint features arrive</strong><br><small class="controls__note">Computer-scoped Group Policy Object. The Office Deployment Tool configuration file sets the channel in the Updates element, for example Channel=&quot;Current&quot;. Decides timing only, not whether the feature can be used.</small></td><td data-label="Admin UI"><strong>Group Policy Management Editor</strong><br>Computer Configuration › Policies › Administrative Templates › Microsoft Office 2016 (Machine) › Updates › Update Channel <a href="https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>setup.exe /configure yourconfigfile.xml</code> <a href="https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -167,12 +177,4 @@ The update channel row decides when an updated build is installed on a device, n
 risk: Low. The roadmap describes layout controls for the presenter only and says the existing layout remains the default unless the user changes it; it names no new data access or automated action.
 cost: Low. No separate licence, price or meter is published for this feature; the only cost the sources show is admin time to brief presenters. New features reach Microsoft 365 Apps through its update channels.
 impact: Low. Only desktop presenters who choose to customise Presenter view notice it, because the roadmap says the existing layout stays the default.
--->
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: In Group Policy Management, the route starts at Computer Configuration and continues through Policies, Administrative Templates, Microsoft Office 2016 (Machine), Updates and Update Channel. | Found: Right-click the GPO that you want to edit, and then select Edit. ... In the console tree of the Group Policy Management Editor, expand items as needed to locate the policy item | Fix: Change controls[1].ui.surface from 'Group Policy Management' to 'Group Policy Management Editor' and retain the existing Computer Configuration > Policies > Administrative Templates > Microsoft Office 2016 (Machine) > Updates > Update Channel path and computer-scoped GPO note. The cited change-update-channels page verifies that inner path; add https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-management-console to sources for the editor name. Make the same surface correction in the rendered table. | Source: https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-management-console
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: The feature is included within the licence the Microsoft 365 Apps product already requires. | Found: To use Microsoft 365 Apps, your users need the appropriate license. | Fix: Keep licensing.model as included. Add 'Microsoft 365 Apps requires an appropriate Microsoft 365 Apps licence' to licensing.notes and cite https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps in sources; retain the narrower feature-specific licensing gap. | Source: https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps
 -->
