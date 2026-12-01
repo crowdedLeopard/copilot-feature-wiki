@@ -93,15 +93,17 @@ changes:
     note: "Corrected the Microsoft 365 Apps admin center path for the policy-tip setting, extended the Purview portal path, added the general Exchange DLP licensing entitlement and the conflicting troubleshooting note."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -197,9 +199,9 @@ cost: Low. The only cost the sources show is admin and communication time; Micro
 impact: Medium. Users of Outlook for Mac who write meeting invites in the scope of a DLP policy would notice policy tips and any enforcement; users on other platforms are not named by the roadmap item.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Solutions > Data Loss Prevention > Policies > + Create policy opens policy creation in the Microsoft Purview portal for configuring scope and policy state. | Found: Open the Data loss prevention solution and go to Policies > + Create policy. ... Choose where to apply the policy. Select only the Exchange email location. ... Select Next, then select Run the policy in simulation mode. | Fix: Extend controls[1].ui.path and the rendered path to 'Solutions > Data Loss Prevention > Policies > + Create policy > Enterprise applications & devices > Custom > Custom > Choose where to apply the policy > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > Run the policy in simulation mode'. The cited https://learn.microsoft.com/purview/dlp-create-policy-cc-email supplies these steps; configure and save the desired rule between Create rule and the policy-state choice. | Source: https://learn.microsoft.com/purview/dlp-create-policy-cc-email
-- [supported, minor] Why it matters / behaviour: The dedicated mobile/macOS Learn reference says all actions and information types for email communications are supported. | Found: All actions and information types for email communications are supported. | Fix: After the quoted support statement, add: 'Microsoft's broader DLP policy-tip support matrix instead describes Outlook Mac support as a subset, varying by version and licence.' Cite https://learn.microsoft.com/purview/dlp-policy-tips-reference#support-matrix-for-dlp-policy-tips-across-microsoft-apps, whose Outlook Mac row says 'Varies by version and license' and 'Subset', and add that URL to sources. | Source: https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref
+- [supported, minor] Why it matters / behaviour: The dedicated mobile/macOS reference says all actions and information types for email communications are supported. | Found: All actions and information types for email communications are supported. | Fix: After this quotation, add: "Microsoft's broader DLP policy-tip support matrix instead describes Outlook Mac sensitive-information-type support as varying by version and licence, and conditions and actions as a subset." Cite and add to sources https://learn.microsoft.com/purview/dlp-policy-tips-reference#support-matrix-for-dlp-policy-tips-across-microsoft-apps. | Source: https://learn.microsoft.com/purview/dlp-outlook-mobile-policy-tip-ref
+- [supported, minor] controls[1].ui; controls[1].note; Governance controls table / admin-path: Microsoft Purview portal > Solutions > Data Loss Prevention > Policies > + Create policy opens the policy creation route for configuring Exchange scope and simulation or enforcement. | Found: Open the Data loss prevention solution and go to Policies > + Create policy. ... Select only the Exchange email location. ... On the Define policy settings page ... Create or customize advanced DLP rules ... select Run the policy in simulation mode. | Fix: Extend controls[1].ui.path and the rendered path to 'Solutions > Data Loss Prevention > Policies > + Create policy > Enterprise applications & devices > Custom > Custom > Choose where to apply the policy > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > Run the policy in simulation mode'. In its note, say 'Configure and save the desired rule between Create rule and the policy-state choice.' These steps are documented at https://learn.microsoft.com/purview/dlp-create-policy-cc-email; the Solutions entry is confirmed by the already-cited https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications. | Source: https://learn.microsoft.com/purview/dlp-create-policy-cc-email
 -->

@@ -79,15 +79,17 @@ changes:
     note: "Corrected after verification: replaced the claim that the tenant switch is the only documented memory control, narrowed the Office-app coverage wording, clarified the eDiscovery search step and added the Copilot (Basic) and (Premium) licence entitlement."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 62
+  claims: 69
+  confirmed: 66
   unconfirmed: 0
   contradicted: 3
   attempts: 0
@@ -191,10 +193,10 @@ cost: Low. Learn says Copilot memory is available to Copilot Chat users with and
 impact: Medium. Users of Copilot in Word, Excel, PowerPoint, OneNote and Workspaces would notice responses shaped by their own history; the roadmap target is November CY2026.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instructs an eDiscovery search without a corresponding controls-table row. | Found: Run a Purview eDiscovery search for item class IPM.Contact for a test user, export the results, and locate memory data in the CopilotMemory folder. / The eDiscovery search and Customer Lockbox checks in the governance guidance have no row in this table. | Fix: Remove the After rollout checklist bullet beginning 'Run a Purview eDiscovery search'. Keep the supported eDiscovery description in Risk assessment; do not add a controls row.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks the compliance team to check the Customer Lockbox process without a corresponding controls-table row. | Found: Ask the compliance team to confirm that memory held in a hidden mailbox folder fits your eDiscovery and Customer Lockbox process. / The eDiscovery search and Customer Lockbox checks in the governance guidance have no row in this table. | Fix: Remove the Before rollout checklist bullet beginning 'Ask the compliance team to confirm'. Keep the supported mailbox-protection description in Risk assessment; do not add a controls row.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist tells administrators to check user-level memory switches without a corresponding controls-table row. | Found: Check that users who are excluded see their Custom instructions, Saved memories and Chat history switches in Settings > Personalization as turned off. / The controls table contains only Enhanced personalization, information restrictions, retention rules and audit entries. | Fix: Remove the At rollout checklist bullet beginning 'Check that users who are excluded'. Keep the supported user-control description in Governance controls; do not add a controls row.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks the reader to check the Customer Lockbox process without a corresponding controls-table row. | Found: Ask the compliance team to confirm that memory held in a hidden mailbox folder fits your eDiscovery and Customer Lockbox process. / The eDiscovery search and Customer Lockbox checks in the governance guidance have no row in this table. | Fix: Remove the Before rollout checklist bullet beginning 'Ask the compliance team to confirm'. Keep the supported mailbox-protection description in Risk assessment; do not add a controls row.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist tells administrators to check user-level memory switches without a corresponding controls-table row. | Found: Check that users who are excluded see their Custom instructions, Saved memories and Chat history switches in Settings > Personalization as turned off. / The table lists tenant Enhanced personalization, information restrictions, retention and audit, not user switches. | Fix: Remove the At rollout checklist bullet beginning 'Check that users who are excluded'. Keep the supported user-control description in Governance controls; do not add a controls row.
 -->

@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
-  notes: "Microsoft's requirements page says users need a OneDrive licence and an active OneDrive site to use Copilot Pages. It publishes nothing on whether Copilot Shortcuts in Pages need a Microsoft 365 Copilot licence."
+  notes: "Microsoft's requirements page says users need a OneDrive licence and an active OneDrive site to use Copilot Pages; if a OneDrive site exists and the licence is later removed, Copilot Pages continue to work. It publishes nothing on whether Copilot Shortcuts in Pages need a Microsoft 365 Copilot licence."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["copilot-pages","mobile","m365-copilot","cloud-policy","copilot"]
 sources:
@@ -43,6 +43,15 @@ sources:
   - title: "Use eDiscovery with Copilot Pages"
     url: "https://learn.microsoft.com/microsoft-365/loop/copilot-pages-ediscovery"
     kind: "learn"
+  - title: "Supported Copilot resources for Tenant Configuration Management (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-copilot-resources"
+    kind: "learn"
+  - title: "Supported resources for remediation and applyOnce (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources"
+    kind: "learn"
+  - title: "Create configurationMonitor"
+    url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    kind: "learn"
 videos: []
 related: ["m365-copilot-use-copilot-to-make-on-canvas-edits-on-pages","m365-copilot-increased-efficiency-with-auto-generated-copilot-pages","cloud-policy","copilot-notebooks","m365-app-new-copilot-notebooks-design-in-the-m365-copilot-app-android"]
 controls:
@@ -52,8 +61,11 @@ controls:
       surface: "Microsoft 365 Apps admin center"
       path: "Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks"
       docs: "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration"
-    api: null
-    note: "Governs Pages as a whole, not Copilot Shortcuts. Defaults to Enabled. Existing Pages are not deleted when it is disabled. Recommended role: Office Apps Administrator."
+    api:
+      kind: "graph"
+      call: "POST /beta/admin/configurationManagement/configurationMonitors"
+      docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    note: "Governs Pages as a whole, not Copilot Shortcuts. Defaults to Enabled. API is preview, tenant-level only: mode applyOnce, resource microsoft.copilot.copilotpagesnotebooks, properties.value \"0\" or \"1\"."
   - governs: "Separate switch for Copilot Shortcuts or Copilot edits in Pages on mobile"
     scope: "tenant"
     ui: null
@@ -76,19 +88,23 @@ changes:
     note: "Corrected: the summary now says no separate switch is documented for this feature, rather than that none exists. Removed the storage location and quota statements and the storage-review checklist step."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-01"
+    note: "Corrected: added the preview Microsoft Graph (Tenant Configuration Management) call for the Pages policy, removed the claim that the Pages policy is the only lever, and noted that Pages keep working if a OneDrive licence is later removed."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-01"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 43
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
-  contradicted: 3
-  attempts: 3
-  hash: "78636e4ec873ce5f700de59e495e402b"
+  contradicted: 0
+  attempts: 0
+  hash: "9a05ebc9c28c4f3bea93f11b88d8eec1"
 ---
 
 ## What's changing
@@ -103,7 +119,7 @@ The roadmap record lists the item as **In development**, with a General Availabi
 
 This feature puts Copilot edits to Pages on phones, where users review changes on a small screen. Expect more Pages content written or rewritten by Copilot on mobile. Copilot edits a Page that is already shared with colleagues, and they see the result. Plan to tell Android users that a suggested prompt can change a shared Page.
 
-Microsoft has not stated what happens on arrival: whether the shortcuts appear for every user or need any setting. No source says that existing Pages behaviour changes. The only documented lever is the Pages policy itself, and it governs all of Pages, not the shortcuts on their own.
+Microsoft has not stated what happens on arrival: whether the shortcuts appear for every user or need any setting. No source says that existing Pages behaviour changes. The Pages creation policy controls creation and integration, not the shortcuts on their own.
 
 ## Risk assessment
 
@@ -121,7 +137,7 @@ Microsoft has not stated what happens on arrival: whether the shortcuts appear f
 
 ## Cost and licensing
 
-**Licence.** Microsoft's [requirements page](https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements) says that for Copilot Pages "Users need a OneDrive license and an active OneDrive site." Microsoft has not published whether Copilot Shortcuts in Pages also need a Microsoft 365 Copilot licence, or whether Copilot Chat users get them too. The [Microsoft Copilot app overview](https://learn.microsoft.com/copilot/plan/copilot-app-overview) says that work or school features depend on the licences assigned, and that users with a Copilot licence get the full app experience.
+**Licence.** Microsoft's [requirements page](https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements) says that for Copilot Pages "Users need a OneDrive license and an active OneDrive site." The same page says that if a OneDrive site exists and the licence is later removed, Copilot Pages continue to work. Microsoft has not published whether Copilot Shortcuts in Pages also need a Microsoft 365 Copilot licence, or whether Copilot Chat users get them too. The [Microsoft Copilot app overview](https://learn.microsoft.com/copilot/plan/copilot-app-overview) says that work or school features depend on the licences assigned, and that users with a Copilot licence get the full app experience.
 
 **Meter.** No meter or credit rate for this feature is published at the time of writing (December 2026).
 
@@ -130,7 +146,7 @@ Microsoft has not stated what happens on arrival: whether the shortcuts appear f
 ## Scope
 
 - **Users:** Android users who open Copilot Pages on mobile, according to the roadmap record. No other platform is listed for this item.
-- **Licences:** Copilot Pages need a OneDrive licence and an active OneDrive site. Full functionality, including @mentions, needs an Exchange Online mailbox.
+- **Licences:** Copilot Pages need a OneDrive licence and an active OneDrive site. If a OneDrive site exists and the licence is later removed, Copilot Pages continue to work. Full functionality, including @mentions, needs an Exchange Online mailbox.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists it.
 - **Admin role:** the Cloud Policy service lists Office Apps Administrator as its recommended role for managing policy configurations.
 - **Rollout:** Not yet published. The record gives a General Availability target of June CY2026, and the status is still In development.
@@ -156,12 +172,14 @@ Microsoft has not stated what happens on arrival: whether the shortcuts appear f
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can create and view Copilot Pages and Copilot Notebooks</strong><br><small>Group</small><br><small class="controls__note">Governs Pages as a whole, not Copilot Shortcuts. Defaults to Enabled. Existing Pages are not deleted when it is disabled. Recommended role: Office Apps Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create and view Copilot Pages and Copilot Notebooks</strong><br><small>Group</small><br><small class="controls__note">Governs Pages as a whole, not Copilot Shortcuts. Defaults to Enabled. API is preview, tenant-level only: mode applyOnce, resource microsoft.copilot.copilotpagesnotebooks, properties.value &quot;0&quot; or &quot;1&quot;.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for Copilot Shortcuts or Copilot edits in Pages on mobile</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting specific to this feature at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 The **Create and view Copilot Pages and Copilot Notebooks** policy governs Pages as a whole. Microsoft's page describes no setting for Copilot Shortcuts or for Copilot edits inside a Page. Disabling the policy stops users creating new Pages. It does not remove existing Pages or stop users editing them. Microsoft's page says a change can take up to 90 minutes to apply, or up to 24 hours where no policy configuration existed before. The Cloud Policy service says its settings are available for Android, "although not all policy settings are available for all operating systems". Cloud Policy changes are recorded in Microsoft Purview audit when auditing is enabled. Office Apps Administrator is the recommended role.
+
+The Microsoft Graph automation is Tenant Configuration Management (TCM), in preview in Microsoft Graph beta, and it is tenant-level only: TCM supports this setting only in tenant-level policies in the Microsoft 365 Apps admin center, and `applyOnce` fails for it if the setting is configured in any group-level policy there. For `applyOnce`, the signed-in user needs AI Administrator, the calling app needs the delegated `ConfigurationMonitoring.ReadWrite.All` permission, and the TCM service principal needs the delegated `CopilotPolicySettings.ReadWrite` permission.
 
 ## Open questions
 
@@ -172,14 +190,6 @@ The **Create and view Copilot Pages and Copilot Notebooks** policy governs Pages
 
 <!-- rationale
 risk: Low. According to the roadmap, users edit a Page with Copilot prompts. Microsoft documents no new data access, and the existing Pages policy governs Pages as a whole.
-cost: Low. Copilot Pages need a OneDrive licence. No licence or meter specific to Copilot Shortcuts is published, so the cost known today is admin and support time.
+cost: Low. Copilot Pages need a OneDrive licence; if a OneDrive site exists and the licence is later removed, Pages continue to work. No licence or meter specific to Copilot Shortcuts is published, so the cost known today is admin and support time.
 impact: Low. Only Android users who open Copilot Pages on mobile will see the suggested prompts, and the roadmap describes them as something users choose to use.
--->
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls table / absence: Microsoft has not documented automation for the Create and view Copilot Pages and Copilot Notebooks policy. | Found: Controls whether users can create and view Copilot Pages and Copilot Notebooks through Microsoft 365 Copilot Chat and Copilot Actions. ... `0` disables the setting; `1` enables the setting. | Fix: Replace controls[0].api with kind 'graph', call 'POST /beta/admin/configurationManagement/configurationMonitors', docs 'https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta'. Add this note: 'Preview automation is tenant-level only: use mode applyOnce and a baseline resource of type microsoft.copilot.copilotpagesnotebooks, resourceVersion 1, with properties.value set to the string "0" to disable or "1" to enable. TCM fails for this resource if the setting is configured in any group-level policy. The signed-in user needs AI Administrator; the calling app needs delegated ConfigurationMonitoring.ReadWrite.All and the TCM service principal needs delegated CopilotPolicySettings.ReadWrite.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Do not present this as group-scoped automation. | Source: https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type
-- [contradicted, blocker] Why it matters, second paragraph / applicability: The Pages policy itself is the only documented lever governing Pages. | Found: Because Copilot Pages and Copilot Notebooks are features of the Microsoft Copilot app, Conditional Access applies to the entire app at m365.cloud.microsoft. | Fix: Replace 'The only documented lever is the Pages policy itself, and it governs all of Pages, not the shortcuts on their own.' with 'The Pages creation policy controls creation and integration, not the shortcuts on their own.' This removes the unsupported exclusivity without adding a control row. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary?view=o365-worldwide#data-security-and-devices
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; Scope; rationale: cost / licensing: Copilot Pages users need a OneDrive licence, without an exception for users whose licence is later removed. | Found: Users need a OneDrive license and an active OneDrive site. If a OneDrive site exists and the license is later removed, Copilot Pages continue to work. | Fix: Qualify the OneDrive licensing statements in licensing.notes, Cost and licensing, Scope and the cost rationale with: 'If a OneDrive site exists and the licence is later removed, Copilot Pages continue to work.' Keep the general prerequisite and do not infer a licence exemption for Copilot Shortcuts. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
 -->

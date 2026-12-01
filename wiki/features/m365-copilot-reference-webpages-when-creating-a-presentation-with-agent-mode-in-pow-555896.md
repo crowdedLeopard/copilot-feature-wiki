@@ -78,15 +78,17 @@ changes:
     note: "Correction: removed the claim that the web search policy is the only documented switch for Copilot's use of web content; it is Microsoft's primary admin policy, alongside a user-level Web content toggle."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -182,10 +184,10 @@ cost: Low. No licence or meter specific to this capability is published; Copilot
 impact: Medium. People who build presentations with Copilot in desktop PowerPoint will notice it; Microsoft has not stated whether it arrives on by default or needs a user or admin to switch it on.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Microsoft 365 admin center route is Copilot > Settings > Data access > Web search for Microsoft Copilot and Microsoft Copilot Chat. | Found: In the left navigation, expand **Copilot**, and then select **Settings**. 3. Browse **User access**, **Data access**, **Copilot actions**, and **Other settings**. | Fix: Keep the documented entry-point path, but complete its note: 'Follow the link to the Microsoft 365 Apps admin center, then Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow web search in Copilot.' Cite https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy for the continuation. The existing route stops at the correct setting's link rather than the policy itself. | Source: https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center
-- [supported, minor] Governance controls / availability: The documented TCM applyOnce capability is for the global service, not national clouds. | Found: TCM is available only in the global service, not in national clouds. | Fix: Replace 'It is for the global service, not national clouds' with 'The TCM remediation and applyOnce support page limits the capability to the global service; the Create configurationMonitor reference separately lists endpoint availability in Global, US Government L4 and US Government L5 (DOD), but not China operated by 21Vianet.' Both cited pages were read and their availability statements differ. | Source: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources
-- [supported, minor] Scope; Governance controls / role: The Copilot settings page says creating Cloud Policy settings requires the Office Apps admin role. | Found: For example, creating Cloud Policy settings for Microsoft 365 apps requires the **Office Apps admin** role. | Fix: Use 'Microsoft's Copilot settings page names the Office Apps admin role for creating Cloud Policy settings. The Cloud Policy overview recommends Office Apps Administrator and also lists Security Administrator and Global Administrator as supported roles.' Cite https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy, whose role table gives those alternatives, and replace the unqualified 'needs the Office Apps admin role' wording in Governance controls. | Source: https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center
+- [supported, minor] Scope; Governance controls / role: The Copilot settings page names the Office Apps admin role for creating Cloud Policy settings, described later as required. | Found: For example, creating Cloud Policy settings for Microsoft 365 apps requires the Office Apps admin role. | Fix: Replace the unqualified 'needs the Office Apps admin role' wording with: 'The Copilot settings page names the Office Apps admin role for creating Cloud Policy settings; the Cloud Policy overview recommends Office Apps Administrator and also supports Security Administrator and Global Administrator.' Add https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy to sources. | Source: https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The policy entry point is Microsoft 365 admin center > Copilot > Settings > Data access > Web search for Microsoft Copilot and Microsoft Copilot Chat. | Found: In the left navigation, expand Copilot, and then select Settings. ... Web search for Microsoft Copilot and Microsoft Copilot Chat ... Follow the link from Copilot settings to create an Allow web search in Copilot cloud policy in the Microsoft 365 Apps admin center. | Fix: Keep the documented entry-point path and append to the note: 'Follow the link to the Microsoft 365 Apps admin center, then Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow web search in Copilot.' Add https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy to sources. The current path stops at the correct setting's link rather than the policy itself. | Source: https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center
+- [supported, minor] Governance controls, second paragraph / availability: The TCM capability is for the global service, not national clouds. | Found: TCM is available only in the global service, not in national clouds. | Fix: Replace 'It is for the global service, not national clouds' with: 'The TCM remediation and applyOnce support page limits the capability to the global service; the Create configurationMonitor reference separately lists endpoint availability in Global, US Government L4 and US Government L5 (DOD), but not China operated by 21Vianet.' Both pages are already cited. | Source: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources
 -->

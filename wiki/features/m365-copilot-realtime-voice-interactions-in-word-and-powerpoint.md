@@ -69,15 +69,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 57 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 60 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 55
+  claims: 60
+  confirmed: 58
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -173,10 +175,10 @@ cost: Low. No meter or voice-specific licence is published, so the known cost is
 impact: Medium. Users with Copilot in Word and PowerPoint would notice a new way to talk to it, and the roadmap gives no default, so help desks may field questions about microphones and noise.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure, first bullet / behaviour: Spoken prompts in this feature would be answered from content the user has open. | Found: Searched: Microsoft 365 Copilot realtime voice Word PowerPoint spoken prompts answer open document presentation content grounding. Read record, overview and release-notes results; explicit open-content answering examples concern other roadmap IDs, not 487852. | Fix: Remove ', so spoken prompts would be answered from content the user has open' from the first Data exposure bullet. Keep the attributed roadmap statement that voice lets Copilot understand a document or presentation's content.
+- [unsupported, major] Risk assessment: Data exposure, first bullet / behaviour: Spoken prompts in this feature would be answered from content the user has open. | Found: Searched: Copilot Word PowerPoint realtime voice spoken prompts answer open document presentation content grounding 487852. Read record, overview, release notes and application-card excerpts; examples concern other items, not the open-content mechanism of this item. | Fix: Remove ', so spoken prompts would be answered from content the user has open' from the first Data exposure bullet. Retain the attributed roadmap statement.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks readers to review reporting and audit processes, but these monitoring controls have no controls-table row. | Found: Review whether voice use in Word and PowerPoint appears in your existing Copilot reporting and audit processes, and record any gap. The table contains only: A feature-specific switch for voice in Word and PowerPoint. | Fix: Remove the After rollout bullet beginning 'Review whether voice use in Word and PowerPoint appears in your existing Copilot reporting and audit processes': it names monitoring controls without a controls-table row.
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist names reporting and audit controls that have no corresponding controls-table row. | Found: Review whether voice use in Word and PowerPoint appears in your existing Copilot reporting and audit processes, and record any gap. The sole table row is: A feature-specific switch for voice in Word and PowerPoint. | Fix: Remove the After rollout bullet beginning 'Review whether voice use in Word and PowerPoint appears in your existing Copilot reporting and audit processes': it names monitoring controls without a controls-table row.
 -->

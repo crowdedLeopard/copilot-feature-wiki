@@ -4,8 +4,8 @@ title: "Dataverse semantic model: what do agents know about your business data, 
 slug: "semantic-model"
 summary: "The Dataverse semantic model gives Copilot and agents business context for Dataverse tables. Administrators and makers use it to choose which tables, signals and glossary terms agents see; it does not change who can read the data."
 created: "2026-11-25"
-updated: "2026-11-25"
-version: 2
+updated: "2026-12-01"
+version: 3
 tags: ["semantic-model","dataverse","work-iq","glossary","ai","agents","data-governance"]
 covers: []
 sources:
@@ -91,7 +91,7 @@ controls:
     scope: "environment"
     ui:
       surface: "Power Apps"
-      path: "environment > More > Discover all > AI > Semantic models > model > Configure > Manage signals"
+      path: "environment > More > Discover all > AI > Semantic models > model > Configure > Manage signals > signal > On or Off"
       docs: "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals"
     api: null
     note: "Per-table and per-view or relationship toggles are on the same Configure page. Sample table rows is off by default."
@@ -154,18 +154,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 99 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-01"
+    note: "Corrected: the open question on index storage no longer asks how semantic indexes are billed, which Microsoft documents; the signal route now ends at the toggle; the app setting's two Learn labels are noted."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 98 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-01"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 99
+  claims: 98
   confirmed: 98
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "03f8091109047fb2d2c591d8a5e649b8"
+  contradicted: 0
+  attempts: 0
+  hash: "186bd33acc80c3bed920156654600a48"
 ---
 
 ## What it is
@@ -218,7 +222,7 @@ Not yet documented: a licence requirement or price specific to the semantic mode
 <tbody>
 <tr><td data-label="Control"><strong>Which semantic models exist in an environment and which apps and agents use them</strong><br><small>Environment</small><br><small class="controls__note">Add the include=botinfo query parameter to list the apps and agents that use each model.</small></td><td data-label="Admin UI"><strong>Power Apps</strong><br>environment › More › Discover all › AI › Semantic models <a href="https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>GET [Organization URI]/api/iq/v1.0/semanticmodel</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/ask/manage-semantic-models" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which Dataverse tables a model covers</strong><br><small>Environment</small><br><small class="controls__note">The API creates a custom model; name its tables in the tables property of the request body. Custom models are preview.</small></td><td data-label="Admin UI"><strong>Power Apps</strong><br>environment › More › Discover all › AI › Semantic models › model › Configure › Configure table sources › Included in model › table › Remove table <a href="https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST [Organization URI]/api/iq/v1.0/semanticmodel</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/ask/manage-semantic-models" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which signal types, views and relationships feed a model</strong><br><small>Environment</small><br><small class="controls__note">Per-table and per-view or relationship toggles are on the same Configure page. Sample table rows is off by default.</small></td><td data-label="Admin UI"><strong>Power Apps</strong><br>environment › More › Discover all › AI › Semantic models › model › Configure › Manage signals <a href="https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which signal types, views and relationships feed a model</strong><br><small>Environment</small><br><small class="controls__note">Per-table and per-view or relationship toggles are on the same Configure page. Sample table rows is off by default.</small></td><td data-label="Admin UI"><strong>Power Apps</strong><br>environment › More › Discover all › AI › Semantic models › model › Configure › Manage signals › signal › On or Off <a href="https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Glossary terms and definitions agents use</strong><br><small>Environment</small><br><small class="controls__note">The entity type supports POST, GET, PATCH and DELETE. System-defined entries can be edited but not deleted. The request body uses term for the term and description for its explanation.</small></td><td data-label="Admin UI"><strong>Power Apps</strong><br>environment › More › Discover all › AI › Semantic models › model › Glossary › Add term <a href="https://learn.microsoft.com/power-apps/maker/data-platform/manage-semantic-model-glossary" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST [organization URI]/api/data/v9.2/copilotglossaryterms</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/copilotglossaryterm" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>When a model is regenerated after a change</strong><br><small>Environment</small><br><small class="controls__note">Save changes first. Regeneration runs across all semantic models in the environment.</small></td><td data-label="Admin UI"><strong>Power Apps</strong><br>environment › More › Discover all › AI › Semantic models › model › Regenerate <a href="https://learn.microsoft.com/power-apps/maker/data-platform/regenerate-semantic-model" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether Work IQ features, including semantic modeling, are on in an environment</strong><br><small>Environment</small><br><small class="controls__note">Environment administrator account required.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › environment › Settings › Product › Features › Work IQ <a href="https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -233,6 +237,8 @@ Not yet documented: a licence requirement or price specific to the semantic mode
 
 **New experience.** The Configure-based routes require the new semantic model experience; its availability depends on the environment and the documented Dataverse and solution versions.
 
+**App setting name.** The model-driven app setup article labels the app option Microsoft Copilot in model-driven apps; the Work IQ default-settings article calls it Enable Microsoft 365 Copilot in model-driven apps.
+
 **What they do not enforce.** Participation settings do not prevent agentic access to environment data; Microsoft points to App Access controls for that (see [Work IQ](/concepts/work-iq/)). No Dataverse API or PowerShell cmdlet is documented for the signal or regeneration settings or for the environment and tenant Work IQ switches.
 
 ## What to check
@@ -246,15 +252,6 @@ Not yet documented: a licence requirement or price specific to the semantic mode
 ## Open questions
 
 - Is a licence or price specific to the semantic model published? Microsoft's semantic model articles do not state one.
-- How much index storage does a model consume, and is the semantic index billed in the same way as other Dataverse search indexes?
+- How much index storage does an individual semantic model consume?
 - Which audit events record changes to a model's tables, signals or glossary? Microsoft's semantic model articles list none.
 - Which environments get the new semantic model experience, beyond the version and solution requirements stated for it?
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: index storage, second clause / absence: Whether semantic indexes are billed in the same way as other Dataverse search indexes remains an open documentation question. | Found: All Dataverse indexes are reported at the Dataverse database capacity rate. ... It includes data from all searchable, retrievable, and filterable fields of the tables you indexed for your environment and Copilot semantic indexes. | Fix: Replace the second Open questions bullet with 'How much index storage does an individual semantic model consume?' Remove the billing question: https://learn.microsoft.com/power-platform/admin/capacity-storage explicitly includes Copilot semantic indexes in DataverseSearch and states that all Dataverse indexes are reported at the Dataverse database capacity rate, as the Cost and licensing section already says. | Source: https://learn.microsoft.com/power-platform/admin/capacity-storage
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui / admin-path: The Power Apps model route ending Configure > Manage signals reaches model-wide signal settings. | Found: Open the model and select Configure. 2. Under Manage signals, turn the relevant signal On or Off. | Fix: Complete controls[2].ui.path and the rendered route as 'environment > More > Discover all > AI > Semantic models > model > Configure > Manage signals > signal > On or Off'. The current route stops on the right page but before its toggle. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals
-- [supported, minor] controls[7].ui / admin-path: Power Apps > Apps > app > Edit > Settings > Features > Enable Microsoft 365 Copilot in model-driven apps controls app participation. | Found: Select Apps. ... select Edit. ... select Settings. 5. Select Features. 6. Set Enable Microsoft 365 Copilot in model-driven apps to On or Off. | Fix: Keep the cited path. Add to controls[7].note and the rendered note: 'The model-driven app setup article labels this option Microsoft Copilot in model-driven apps; the Work IQ default-settings article calls it Enable Microsoft 365 Copilot in model-driven apps.' Both https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot and https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings are already cited. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings
--->

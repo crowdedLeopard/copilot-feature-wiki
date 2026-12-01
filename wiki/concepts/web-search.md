@@ -90,9 +90,11 @@ changes:
     note: "Corrected the unset-policy default, the three-layer description, the Cloud Policy path source, the Graph cloud restriction and the Purview path."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -174,8 +176,8 @@ The controls have their own prerequisites. Cloud Policy supports most Microsoft 
 - Does the **Allow web search in Copilot** policy govern web references in other features, such as PowerPoint Agent Mode or Facilitator? Microsoft's policy page names Copilot, Copilot Chat, Researcher, Analyst and Cowork.
 - Will the Microsoft Graph copilotPolicySetting API move beyond preview? It is documented under /beta/ at the time of writing.
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: '(not Chat)' / behaviour: The document-informed query explanation is restricted to Copilot, not Copilot Chat. | Found: Unlike with Microsoft Copilot, users can't invoke organizational content like files, emails, or chats, when prompting in Microsoft Copilot Chat. | Fix: Remove '(not Chat)' so the sentence starts 'In Microsoft Copilot, the query can still be informed by data in a document'. The cited article supports the Copilot conditions, but https://learn.microsoft.com/copilot/plan/copilot-overview says Chat can use explicitly provided organizational content and open content in Teams and Outlook; it does not establish how that content informs Chat's web queries. | Source: https://learn.microsoft.com/copilot/plan/manage-public-web-access
+- [supported, minor] What it is: '(not Chat)' / behaviour: The explanation of document-informed queries excludes Copilot Chat. | Found: Unlike with Microsoft Copilot, users can't invoke organizational content like files, emails, or chats, when prompting in Microsoft Copilot Chat. | Fix: Remove '(not Chat)' so the sentence begins 'In Microsoft Copilot, the query can still be informed by data in a document'. Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources: it says 'Copilot Chat can use organizational content, but you must explicitly provide that content with your prompt' and describes open content in Teams and Outlook. It does not specify how that content informs Chat's web queries. | Source: https://learn.microsoft.com/copilot/plan/manage-public-web-access
 -->

@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "on"
 action: "prepare"
 licensing:
-  model: "unknown"
-  notes: "Not yet published for the tabs themselves. The multi-line page says alternate lines have the same licensing requirements as the user's primary phone number."
+  model: "included"
+  notes: "A new Calls app view for users who already have Teams Phone and multi-line calling configured. Alternate lines have the same licensing requirements as the user's primary phone number. No licence or charge specific to the tabs is published."
 audiences: ["m365-admin","change-adoption"]
 tags: ["teams","teams-phone","multi-line-calling","user-experience","gcc","gcc-high","dod"]
 sources:
@@ -52,7 +52,7 @@ controls:
     note: "Existing multi-line control; it governs who has alternate lines, not the new tabs. Needs a Teams Administrator, Teams Communications Administrator or Teams Telephony Administrator role."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-17"
+updated: "2026-12-01"
 roadmapModified: "2026-11-03T00:14:11"
 changes:
   - date: "2026-11-17"
@@ -61,19 +61,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
-version: 1
+  - date: "2026-12-01"
+    note: "Licensing model corrected to included: alternate lines carry the same licensing requirements as the primary number. General Availability completion updated to late January 2027 per MC1484013's 1 December update."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
+version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-24"
-  version: 1
+  status: "verified"
+  date: "2026-12-01"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "643d248db52f4bc43320c0b1b7ca20d5"
+  hash: "c7dab6e77e5cb95d4e612e464396905b"
 ---
 
 ## What's changing
@@ -84,7 +88,7 @@ Microsoft's notice MC1484013 says a tab is created for each assigned phone line,
 
 Microsoft's multi-line page describes the Calls app differently: it says each alternate number appears as a separate tab in the Calls app, but that call history is unified, with identifiers showing which number was used, and that all lines share one voicemail box. The two sources differ on whether history and voicemail are split by line, and the page does not yet reflect the roadmap description.
 
-The roadmap record shows the status as Rolling out, with a target of November CY2026, the General Availability and Targeted Release phases, and the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds. MC1484013, updated 6 October 2026, gives Targeted Release as beginning in early November 2026 and expected to complete by early November 2026, and General Availability (Worldwide, GCC, GCC High, DoD) as beginning in early November 2026 and expected to complete by end of November 2026. The notice lists no act-by date.
+The roadmap record shows the status as Rolling out, with a target of November CY2026, the General Availability and Targeted Release phases, and the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds. MC1484013, updated 1 December 2026, gives Targeted Release as beginning in early November 2026 and expected to complete by early November 2026, and General Availability (Worldwide, GCC, GCC High, DoD) as beginning in early November 2026 and expected to complete by late January 2027 (previously end of November 2026). The notice lists no act-by date.
 
 ## Why it matters
 
@@ -175,10 +179,4 @@ Removing the primary line also removes all alternate lines from the user, accord
 risk: Low. The change reorganises how existing call history, voicemail and recordings are shown in the Calls app; Microsoft's notice describes no new data access or sharing.
 cost: Low. The only cost the sources show is admin time for help desk, training and documentation updates; a licence for the tabs themselves is not yet published.
 impact: Medium. Only Teams Phone users with multi-line calling and several assigned numbers see the new layout, but it changes where they find call history, voicemail and recordings.
--->
-
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown because tabs-specific licensing is not published. | Found: Alternate lines have the same licensing requirements as the user’s primary phone number. | Fix: Set licensing.model to "included". Replace licensing.notes with "A new Calls app view for users who already have Teams Phone and multi-line calling configured. Alternate lines have the same licensing requirements as the user's primary phone number. No licence or charge specific to the tabs is published." The product-level requirement is documented at https://learn.microsoft.com/microsoftteams/multi-line; this is the standard's minor understatement, not an assertion of a tabs-specific charge. | Source: https://learn.microsoft.com/microsoftteams/multi-line
 -->

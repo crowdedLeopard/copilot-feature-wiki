@@ -62,19 +62,23 @@ changes:
     note: "New briefing: library search and an updated Libraries view planned for OneDrive on iPhone and iPad, with Intune app protection as the existing control."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 38 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected after the independent check: narrowed the Autonomy & actions bullet and the service desk briefing to what the roadmap describes, and removed an unsupported claim from the impact rationale."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 34
-  unconfirmed: 3
-  contradicted: 1
-  attempts: 1
-  hash: "7da5a5f9e86627f5fbfdf210a03367db"
+  claims: 39
+  confirmed: 39
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "51dd0bced853025339cc7be9855eeec4"
 ---
 
 ## What's changing
@@ -100,7 +104,7 @@ Microsoft has not stated how it is enabled, and no source says existing access c
 - No change described: the roadmap describes navigation, not a new sign-in or permission. Intune app protection policies can target OneDrive on iOS through the **Core Microsoft Apps** group (row 2 of the table).
 
 **Autonomy & actions**
-- No change: the feature finds and opens libraries; nothing acts on the user's behalf.
+- The roadmap describes finding and opening libraries; it describes no actions on the user's behalf.
 
 **Change & support**
 - A redesigned Libraries view with new sorting changes where users look for familiar libraries, so expect some "where did my library go?" questions. Microsoft Learn documents no setting to keep the current view at the time of writing (December 2026).
@@ -127,7 +131,7 @@ Microsoft has not stated how it is enabled, and no source says existing access c
 - Prepare a short note for iOS users describing library search, the recent and alphabetical sorting and the link to a site's default library.
 ### At rollout
 - Send the note to OneDrive users on iPhone and iPad when the updated Libraries view appears.
-- Brief the service desk that the roadmap describes a navigation change, so a library a user cannot find is a search or sorting question, and a library they cannot open is a SharePoint permissions question.
+- Brief the service desk that the roadmap describes a navigation change.
 ### After rollout
 - Revisit this page when Microsoft Learn documents the feature, to check for a setting that controls it.
 
@@ -156,16 +160,11 @@ Microsoft has not stated how it is enabled, and no source says existing access c
 <!-- rationale
 risk: Low. The roadmap describes new ways to find and open SharePoint document libraries in the OneDrive iOS app, not new access, sharing or actions on the user's behalf.
 cost: None. The OneDrive service description lists mobile features in every OneDrive plan, and Microsoft publishes no separate licence or charge for this change.
-impact: Medium. People who use OneDrive on iPhone or iPad see an updated Libraries view and library search; other platforms and administrators see no change.
+impact: Medium. People who use OneDrive on iPhone or iPad see an updated Libraries view and library search; the roadmap lists only iOS.
 -->
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on the user's behalf. | Found: Searched: OneDrive iOS updated Libraries view library search autonomous actions other platforms administrators change permissions cannot open libraries. Read roadmap and OneDrive overview excerpts; they describe navigation but do not state this categorical absence. | Fix: Replace the Autonomy & actions bullet with: 'The roadmap describes finding and opening libraries; it describes no actions on the user's behalf.'
-- [unsupported, major] Governance guidance: At rollout, second bullet / behaviour: A library a user cannot find is a search or sorting question. | Found: Searched: SharePoint document library access permissions users open library permissions OneDrive iOS. Read roadmap, permission-level search excerpts and SharePoint Online inaccessible guide; none establishes that every missing library is a search or sorting issue. | Fix: Replace the complete second At rollout bullet with: 'Brief the service desk that the roadmap describes a navigation change.'
-- [contradicted, blocker] Governance guidance: At rollout, second bullet / behaviour: A library a user cannot open is a SharePoint permissions question. | Found: There are several reasons why Microsoft SharePoint or Microsoft OneDrive might become inaccessible. ... If the SharePoint or OneDrive site is slow or delayed for multiple users, a temporary service issue may be occurring. | Fix: Replace the complete second At rollout bullet with: 'Brief the service desk that the roadmap describes a navigation change.' Do not diagnose all library-opening failures as permissions problems. | Source: https://learn.microsoft.com/troubleshoot/sharepoint/administration/sharepoint-online-inaccessible
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Administrators see no change from this update. | Found: Searched: OneDrive iOS updated Libraries view library search autonomous actions other platforms administrators change permissions cannot open libraries. Read roadmap and OneDrive overview excerpts; no statement rules out administrative changes. | Fix: Replace 'other platforms and administrators see no change' with 'the roadmap lists only iOS'.
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Microsoft Intune admin center > Apps > Protection is where an administrator checks the app protection policy targeting OneDrive. | Found: In the Protection pane, select the policy you want to change. In the Intune App Protection pane, select Properties. Next to the section titled Apps, select Edit. | Fix: Extend the parenthetical route to 'Microsoft Intune admin center > Apps > Protection > policy > Properties > Apps > Edit', following https://learn.microsoft.com/intune/app-management/protection/create-policy. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Microsoft Intune admin center > Apps > Protection is the starting location for checking whether an existing policy targets OneDrive. | Found: Select Apps > Protection. This selection opens the Protection details, where you create new policies and edit existing policies. | Fix: Expand the parenthetical route to 'Microsoft Intune admin center > Apps > Protection > policy > Properties > Apps > Edit' so the existing-policy check reaches its app targeting settings, as documented at https://learn.microsoft.com/intune/app-management/protection/create-policy. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
 -->

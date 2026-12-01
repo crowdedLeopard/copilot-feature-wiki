@@ -22,6 +22,9 @@ licensing:
 audiences: ["m365-admin","security","service-owner","finops"]
 tags: ["intune","intune-suite","remote-help","intune-rbac","least-privilege","conditional-access","settings-catalog"]
 sources:
+  - title: "Use Remote Help with Microsoft Intune"
+    url: "https://learn.microsoft.com/intune/remote-help/"
+    kind: "learn"
   - title: "Planning for Remote Help with Microsoft Intune"
     url: "https://learn.microsoft.com/intune/remote-help/plan"
     kind: "learn"
@@ -46,20 +49,20 @@ sources:
   - title: "remoteAssistanceSettings resource type"
     url: "https://learn.microsoft.com/graph/api/resources/intune-remoteassistance-remoteassistancesettings?view=graph-rest-beta"
     kind: "docs"
+  - title: "Create a custom role in Intune"
+    url: "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role"
+    kind: "learn"
+  - title: "Assign Microsoft Intune roles for role-based access control"
+    url: "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 499154"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=499154"
     kind: "roadmap"
   - title: "Whether Remote Help, including unattended sessions, can be used in the tenant (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/intune-remoteassistance-remoteassistancesettings-update?view=graph-rest-beta"
     kind: "learn"
-  - title: "Which roles carry the Windows unattended control remote sign-in permission (Microsoft Intune admin center)"
-    url: "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role"
-    kind: "learn"
   - title: "Which roles carry the Windows unattended control remote sign-in permission (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0"
-    kind: "learn"
-  - title: "Which helpers hold the role and which devices they can reach unattended (Microsoft Intune admin center)"
-    url: "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role"
     kind: "learn"
   - title: "Which helpers hold the role and which devices they can reach unattended (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0"
@@ -88,7 +91,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Tenant administration > Roles > All roles > Create > Basics > Permissions"
+      path: "Tenant administration > Roles > All roles > Create > Basics > Permissions > Remote Help app > Windows unattended control remote sign-in"
       docs: "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role"
     api:
       kind: "graph"
@@ -105,7 +108,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/deviceManagement/roleAssignments"
       docs: "https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0"
-    note: "The request body sets members and resourceScopes. Needs Intune Role Administrator or a custom role with Roles permissions."
+    note: "The request body sets members and resourceScopes. Needs Intune Role Administrator or a custom role with Roles Assign, Create, Delete, Read and Update, plus Organization Read."
   - governs: "Whether target Windows devices accept Remote Desktop connections"
     scope: "group"
     ui:
@@ -142,19 +145,23 @@ changes:
     note: "New briefing: Windows unattended remote sign-in for Remote Help, with its custom-role permission, device prerequisites, session report and licensing."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 84 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected the permissions a custom role needs to assign roles; extended the custom-role path to the unattended permission; added that Remote Help Conditional Access does not apply to unattended access."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 97 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 82
+  claims: 97
+  confirmed: 96
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "c584eec7c63e23042b9a9b8eaf2c3df4"
+  contradicted: 1
+  attempts: 2
+  hash: "4c2988af30b43d77e71ebe0262ad98b6"
 ---
 
 ## What's changing
@@ -180,7 +187,7 @@ If nobody acts, nothing changes: Remote Help is disabled for a tenant by default
 - Microsoft keeps session metadata (who helped whom, on which device, start and end times, features used) for 30 days; session content such as screen images or keystrokes is not recorded.
 
 **Security & identity**
-- A compromised helper account holding the permission reaches every device in its assignment's scope groups without user acceptance. Microsoft's planning guidance highly recommends requiring MFA or a compliant device for helper accounts through Conditional Access, and scoping the role only to device groups that need unattended support.
+- A compromised helper account holding the permission reaches every device in its assignment's scope groups without user acceptance. Microsoft's planning guidance highly recommends requiring MFA or a compliant device for helper accounts through Conditional Access, and scoping the role only to device groups that need unattended support. The [Remote Help overview](https://learn.microsoft.com/intune/remote-help/) separately states that Remote Help Conditional Access policies apply to attended sessions and do not apply to unattended access.
 - The helper signs in to the device with a local, Active Directory or Entra account. Learn states that signing in with a standard user account does not grant administrator privileges, so the account the helper chooses decides what the session can do.
 - Target devices must have Remote Desktop enabled, and Learn asks you to make sure the firewall allows Remote Desktop Protocol traffic first. Confirm that your firewall rules limit inbound RDP to what this feature needs.
 
@@ -208,7 +215,7 @@ If nobody acts, nothing changes: Remote Help is disabled for a tenant by default
 - **Helpers:** users in the admin group of a role assignment that includes **Remote Help app - Windows unattended control remote sign-in**, together with **Remote Tasks - Offer remote assistance** and **Remote Assistance Connector - Read**. The built-in Help Desk Operator role does not include the Windows unattended permission.
 - **Devices:** physical, corporate-owned, Intune-managed x64 Windows devices, Microsoft Entra joined or hybrid joined, with the Intune Management Extension, the Azure Virtual Desktop agent and bootloader, and Remote Desktop enabled. Helpers, sharers and devices must be in the same tenant.
 - **Clouds:** the roadmap item lists Worldwide (Standard Multi-Tenant). Learn states Remote Help is not supported in DoD tenants, and Windows unattended remote sign-in is not available for tenants in the Switzerland North datacenter region.
-- **Roles to configure:** creating and assigning the custom role needs the Intune Role Administrator built-in role or a custom role with the Roles permissions.
+- **Roles to configure:** creating and assigning the custom role needs the Intune Role Administrator built-in role or a custom role with Roles Assign, Create, Delete, Read and Update, plus Organization Read. Microsoft's [custom-role creation page](https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role) instead names Intune Service Administrator as the required Microsoft Entra role.
 
 ## Governance guidance
 
@@ -236,8 +243,8 @@ If nobody acts, nothing changes: Remote Help is disabled for a tenant by default
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether Remote Help, including unattended sessions, can be used in the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Disabled by default. The request body sets remoteAssistanceState. Applies to all Remote Help, not only unattended sessions.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Remote Help › Settings › Enable Remote Help <a href="https://learn.microsoft.com/intune/remote-help/deploy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/deviceManagement/remoteAssistanceSettings</code> <a href="https://learn.microsoft.com/graph/api/intune-remoteassistance-remoteassistancesettings-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which roles carry the Windows unattended control remote sign-in permission</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets rolePermissions. The built-in Help Desk Operator role does not include this permission.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › All roles › Create › Basics › Permissions <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceManagement/roleDefinitions</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which helpers hold the role and which devices they can reach unattended</strong><br><small>Group</small><br><small class="controls__note">The request body sets members and resourceScopes. Needs Intune Role Administrator or a custom role with Roles permissions.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › All roles › role › Assignments › + Assign › Basics › Admin Groups › Add groups › group › Scope (Groups) <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceManagement/roleAssignments</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which roles carry the Windows unattended control remote sign-in permission</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets rolePermissions. The built-in Help Desk Operator role does not include this permission.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › All roles › Create › Basics › Permissions › Remote Help app › Windows unattended control remote sign-in <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceManagement/roleDefinitions</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which helpers hold the role and which devices they can reach unattended</strong><br><small>Group</small><br><small class="controls__note">The request body sets members and resourceScopes. Needs Intune Role Administrator or a custom role with Roles Assign, Create, Delete, Read and Update, plus Organization Read.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › All roles › role › Assignments › + Assign › Basics › Admin Groups › Add groups › group › Scope (Groups) <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceManagement/roleAssignments</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether target Windows devices accept Remote Desktop connections</strong><br><small>Group</small><br><small class="controls__note">A prerequisite for unattended sessions. The request body sets settingInstance.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Devices › Manage devices › Configuration › Create › New policy › Windows 10 and later › Settings catalog › Create › Basics › Configuration settings › Add settings › Allow users to connect remotely by using Remote Desktop Services <a href="https://learn.microsoft.com/intune/remote-help/deploy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings</code> <a href="https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide switch for Windows unattended sessions only</strong><br><small>Tenant</small><br><small class="controls__note">The tenant Remote Help settings cover enabling Remote Help, unenrolled devices and chat; unattended access is granted through the role permission.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Record of Remote Help sessions, including unattended sessions</strong><br><small>Tenant</small><br><small class="controls__note">Records persist for 30 days on Microsoft servers. Only metadata is stored.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant admin › Remote Help › Remote Help sessions <a href="https://learn.microsoft.com/intune/remote-help/troubleshoot" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/reports/getRemoteAssistanceSessionsReport</code> <a href="https://learn.microsoft.com/graph/api/intune-remoteassistance-devicemanagementreports-getremoteassistancesessionsreport?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -253,7 +260,6 @@ Conditional Access for helpers is set in Microsoft Entra after creating the Remo
 - Does a Windows device reached in an unattended session with nobody signed in need a licensed sharer, as attended sessions do? Watch the Remote Help planning page.
 - When will the roadmap item move from In development to Launched, given that Learn already documents the procedure? Watch the roadmap and Message center.
 - Will Microsoft add a tenant-level setting to allow or block Windows unattended sessions separately from Remote Help as a whole? Watch the Remote Help deployment page and the remoteAssistanceSettings Graph reference.
-- Do Conditional Access policies apply to the helper's sign-in to Windows App in the browser during an unattended session? Watch the Remote Help deployment page.
 
 <!-- rationale
 risk: Medium. Nothing happens until an admin grants the Windows unattended control remote sign-in permission, but once granted a helper's session starts automatically if the device's user does not respond within 30 seconds.
@@ -264,10 +270,7 @@ impact: Low. Only helpers given the custom role and the users of the Windows dev
 <!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].note; Scope: Roles to configure; Governance controls table / role: A custom role with the Roles permissions is sufficient to create and assign the unattended-support role. | Found: A custom role that includes the following permissions and actions: ... **Roles**: ... Assign ... Create ... Delete ... Read ... Update ... **Organization**: ... Read | Fix: Replace 'a custom role with Roles permissions' in controls[2].note, its rendered note and Scope with 'a custom role with Roles Assign, Create, Delete, Read and Update, plus Organization Read', as documented at https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role
+- [contradicted, blocker] front matter: licensing.notes; rationale: cost / licensing: Plans other than Microsoft 365 E3, E5 and E7 must buy Remote Help as a standalone add-on or in the Intune Suite. | Found: Microsoft Intune and Remote Help are included in the following Microsoft 365 Education plans: ... Microsoft 365 A1 for devices ... Microsoft 365 Education A3 Faculty and Student Use Benefit ... Microsoft 365 Education A5 Faculty and Student Use Benefit | Fix: In licensing.notes replace 'other plans buy it as a standalone add-on or in the Intune Suite' with 'it is also available as a standalone add-on or in the Intune Suite'. In the cost rationale replace 'otherwise a standalone add-on or the Intune Suite' with 'also available as a standalone add-on or in the Intune Suite'. This removes the unsupported implication that every other plan requires an additional purchase without expanding the plan list. | Source: https://learn.microsoft.com/intune-education/remote-assist-mobile-devices#licensing-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Custom-role permissions are reached through Tenant administration > Roles > All roles > Create > Basics > Permissions. | Found: choose **Tenant administration** > **Roles** > **All roles** > **Create**. ... On the **Permissions** page, choose the permissions you want to use with this role. | Fix: The path stops on the right page; extend controls[1].ui and its rendered counterpart to 'Tenant administration > Roles > All roles > Create > Basics > Permissions > Remote Help app > Windows unattended control remote sign-in', using the permission listed on the cited custom-role page. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
-- [supported, minor] Scope: Roles to configure; controls[2].note / role: Intune Role Administrator is the built-in role needed to manage custom roles and assignments. | Found: To manage RBAC roles and assignments in Intune, your account must have one of the following permission sets: ... The Intune built-in role of **Intune Role Administrator**. Least privileged built-in role | Fix: Keep the role-assignment page's requirement, but append to Scope: 'Microsoft's custom-role creation page instead names Intune Service Administrator as the required Microsoft Entra role.' Cite https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role for that differing guidance. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role
-- [supported, minor] Risk assessment: Security & identity; Governance controls; Open questions / applicability: The Remote Help planning page highly recommends MFA or compliant-device Conditional Access for helper accounts. | Found: Requiring MFA or compliant device status for helper accounts through Conditional Access is highly recommended. | Fix: Keep the attributed recommendation but add: 'The Remote Help overview separately states that Remote Help Conditional Access policies apply to attended sessions and do not apply to unattended access.' Cite https://learn.microsoft.com/intune/remote-help/#platform-specific-capabilities. Replace the final Open questions bullet with that documented limitation rather than presenting unattended applicability as wholly unpublished. | Source: https://learn.microsoft.com/intune/remote-help/plan
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: Every control the governance checklist tells administrators to configure appears in the controls table. | Found: Checklist: 'Deploy the Azure Virtual Desktop agent, then the bootloader with a dependency on the agent, as Win32 apps'. The controls table covers tenant enablement, roles, role assignment, Remote Desktop, the absent unattended switch and session reporting, but not Win32 app deployment. | Fix: The At rollout step for deploying the agent and bootloader and configuring their dependency has no corresponding controls-table row. Record this checklist/table gap; do not add a control row as part of this correction.
+- [supported, minor] Governance guidance: After rollout / behaviour: Remote Help session reporting data can be exported for keeping records beyond service retention. | Found: The following table contains the possible values for the reportName parameter and the corresponding reports you can export. ... RemoteAssistanceSessions | Fix: Add https://learn.microsoft.com/intune/device-management/reports/ref-graph-available-reports to sources to substantiate the export advice. | Source: https://learn.microsoft.com/intune/device-management/reports/ref-graph-available-reports
 -->

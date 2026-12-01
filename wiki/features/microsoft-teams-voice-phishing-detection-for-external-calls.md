@@ -85,10 +85,12 @@ changes:
     note: "Added the call reporting qualifications from the User reported settings page, and updated the release phases and preview target to match the roadmap record."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-01"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -194,10 +196,10 @@ cost: Low. The only cost the sources show is admin time and user communication; 
 impact: Medium. Users who take one-to-one calls from outside the organisation would see alerts, but only when Teams detects suspicious activity on a call.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity / applicability: Users can report suspicious calls when Report call is enabled in the Teams calling policy. | Found: go to **Voice > Calling policies**. Select a policy. Turn on the setting: **Report call**. | Fix: Add: 'The User reported settings page gives a different UI location: Calling settings > General > Report a call (https://learn.microsoft.com/defender-office-365/submissions-teams); the preview calling page describes Report call in a calling policy.' | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
-- [supported, minor] Risk assessment: Security & identity; Governance guidance: At rollout / behaviour: Users can report a call incorrectly flagged as Scam Suspected as not a security concern, attributed to the User reported settings page. | Found: In the Teams call history, locate the call that incorrectly flagged as "Scam Suspected". Hover over the call without selecting it. Select **...** > **Report as not a security concern**. | Fix: Replace 'The same page says' with 'The End user reporting for Teams Calling (Preview) page says', linking https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling. The User reported settings page does not give these Scam Suspected instructions. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
-- [contradicted, minor] front matter: action / consistency: The prepare action fits the assessment scale for this new control with an unstated rollout default. | Found: action: "prepare"; defaultState: "unknown"; risk: "medium". Standard: "If nothing changes until someone chooses it, including a new capability whose default is not stated when no source says existing behaviour will change, it is review." | Fix: Set action to 'review': this is a new control with an unknown release default, no verified automatic change to existing behaviour, and medium rather than high exposure. Keep the specific review and communication advice.
+- [supported, minor] Risk assessment: Security & identity / applicability: The preview reporting page lets users report suspicious calls when Report call is enabled in a Teams calling policy. | Found: go to **Voice > Calling policies**. 3. Select a policy. 4. Turn on the setting: **Report call**. | Fix: After the calling-policy statement add: 'The User reported settings page instead gives Calling settings > General > Report a call (https://learn.microsoft.com/defender-office-365/submissions-teams); the preview call-reporting page describes Report call in a calling policy.' | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
+- [supported, minor] Risk assessment: Security & identity; Governance guidance: At rollout / behaviour: Users can report a call incorrectly flagged as Scam Suspected as not a security concern, although this is attributed to the User reported settings page. | Found: In the Teams call history, locate the call that incorrectly flagged as "Scam Suspected". 2. Hover over the call without selecting it. 3. Select **...** > **Report as not a security concern**. | Fix: Replace 'The same page says users can report' with 'The End user reporting for Teams Calling (Preview) page says users can report', linking https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
+- [contradicted, minor] front matter: action / consistency: The prepare action fits this new control with an unknown release default and medium exposure. | Found: action: "prepare"; defaultState: "unknown"; risk: "medium". Standard: a new capability whose default is not stated when no source says existing behaviour will change is review. | Fix: Set action to 'review': this is a new control with an unstated release default, no verified automatic change to existing behaviour, and medium rather than high exposure. Keep the specific configuration-review and communication advice.
 -->

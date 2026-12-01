@@ -115,15 +115,17 @@ changes:
     note: "Corrected after verification: removed the statement that Learn names no roles for the Power Platform admin center step."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-01"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 91
+  claims: 88
+  confirmed: 88
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -226,9 +228,10 @@ cost: Variable. Each agent account uses one Microsoft 365 Frontier for AI Teamma
 impact: Medium. Only makers selected by an admin can create these agents, but colleagues will see the agent in Teams, email and the directory, and anyone who talks to it contributes to its shared memory.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: previewDate; What's changing / record: The roadmap preview date is September CY2026. | Found: "previewDate": "September CY2026" | Fix: Keep the roadmap date and add: 'The Microsoft 365 Resources for Agents service description instead lists Copilot Studio Frontier Public preview availability as December 1, 2026, with consumption billing beginning on availability.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents.
-- [supported, minor] front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost / licensing: The cited account documentation describes mixed licensing: maker entitlement, a per-agent account licence and separate usage charges. | Found: An agent account requires a Microsoft 365 Frontier for AI Teammates license and tenant Frontier enrollment, as described in Prerequisites. Account licensing and usage-based service charges are separate. | Fix: Retain the cited Frontier requirements but add to Cost and licensing: 'Microsoft's Microsoft 365 Resources for Agents service description describes automatic resource provisioning rather than a manageable user licence, billed through Copilot Credits at 100 credits per agent per month plus activity. It requires consumption billing for the Copilot Studio maker. These published descriptions differ.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents and note that distinction in licensing.notes. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-account
+- [supported, minor] front matter: previewDate; What's changing / record: The roadmap preview date is September CY2026. | Found: "previewDate": "September CY2026" | Fix: Keep the roadmap date and add to What's changing: 'The Microsoft 365 Resources for Agents service description instead lists Copilot Studio Public Preview availability as December 1, 2026, for Frontier customers, with consumption billing beginning on availability.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents.
+- [supported, minor] front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost / licensing: The cited feature documentation describes mixed maker entitlement, per-agent account licensing and usage charges. | Found: An agent account requires a Microsoft 365 Frontier for AI Teammates license and tenant Frontier enrollment, as described in Prerequisites. Account licensing and usage-based service charges are separate. | Fix: Retain the attributed feature-page requirements and mixed model, but append to licensing.notes: 'Microsoft's Public Preview service description instead describes consumption-based resource provisioning, not a manageable user licence.' Add to Cost and licensing: 'Microsoft's Microsoft 365 Resources for Agents service description lists Copilot Studio Public Preview from December 1, 2026. It describes automatic resource provisioning, not a manageable user licence, with a recurring charge of 100 Copilot Credits per agent per month plus activity, and requires consumption billing for the maker. The Agent 365 Frontier FAQ now says agent blueprints reaching Public Preview use these resources instead of the Frontier licence. These descriptions differ from the feature page.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents and retain https://learn.microsoft.com/microsoft-agent-365/frontier. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-account
+- [supported, minor] Cost and licensing / licensing: The Agent 365 Frontier page requires at least one Microsoft E7 licence for Agent 365 preview features. | Found: To access Agent 365 preview features in the Frontier program, your tenant must have at least one license of Microsoft E7. | Fix: Keep the attribution to the Agent 365 Frontier page and append: 'The Microsoft 365 Resources for Agents service description instead says Public Preview Frontier enrollment requires at least one Microsoft 365 Copilot or E7 licence.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents. | Source: https://learn.microsoft.com/microsoft-agent-365/frontier
 -->

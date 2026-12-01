@@ -99,15 +99,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -208,8 +210,8 @@ cost: Low. The connector needs a Microsoft 365 Copilot add-on licence (or Micros
 impact: Medium. Sales, marketing and other HubSpot users with a Copilot licence notice it in Researcher's Sources menu; admins see a new connector in Your connections.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4].ui; Governance controls / admin-path: Tool and connector blocking is available at Agents > Tools in Microsoft 365 admin center. | Found: Tools block / unblock | Agents > Tools | Tool-level and connector-level blocking. | Fix: Expand the route to 'Agents > Tools > Registry > tool > Block / Unblock' and cite https://learn.microsoft.com/microsoft-agent-365/admin/agent-tools-overview alongside the existing management page. It documents the Registry tab, selecting a tool and the Block and Unblock actions; the existing route stops on the correct Tools page. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors
+- [supported, minor] controls[4].ui; Governance controls / admin-path: Tool-level and connector-level blocking is available on Microsoft 365 admin center's Agents > Tools page. | Found: Tools block / unblock | Agents > Tools | Tool-level and connector-level blocking. | Fix: Expand the path to 'Agents > Tools > Registry > tool > Block / Unblock' and cite https://learn.microsoft.com/microsoft-agent-365/admin/agent-tools-overview alongside the management page. The Tools overview documents the Registry tab, selecting a tool, and Block and Unblock actions; the existing path stops on the correct page. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors
 -->

@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap 115482"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=115482"
     kind: "roadmap"
+  - title: "Learn about Information Barriers"
+    url: "https://learn.microsoft.com/purview/information-barriers"
+    kind: "learn"
   - title: "Get started with Information Barriers"
     url: "https://learn.microsoft.com/purview/information-barriers-policies"
     kind: "learn"
@@ -101,19 +104,23 @@ changes:
     note: "New briefing on the opt-in upgrade from Legacy Information Barriers to IB v2, with the documented differences between modes."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 62 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected the licensing note: verify IB subscriptions rather than assume a Legacy tenant holds them; replaced the unsupported \"no automated actions\" line with the documented rule that policies take effect once active and applied."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 59
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "15a5bf25e5f75257532d7b0d6b1a833a"
+  claims: 67
+  confirmed: 65
+  unconfirmed: 0
+  contradicted: 2
+  attempts: 0
+  hash: "8ebf996cd6bc5151a02b7069d2b9fac2"
 ---
 
 ## What's changing
@@ -128,7 +135,7 @@ The roadmap item is In development, with a preview date of October CY2025 and a 
 
 For a regulated firm on IB v1, this is the route to features it cannot use today: users in several segments, more than 250 segments, turning off the people picker restriction, and moderated meetings, which Learn says need the IBv2 architecture and MultiSegment mode. On the roadmap's description, a tenant that does nothing stays in Legacy mode.
 
-The upgrade is not cosmetic. Learn documents behaviour that differs by mode: in Legacy mode, users under *allow* policies cannot see users and groups outside IB, while in SingleSegment or MultiSegment mode they can; in Legacy mode IB is not enforced in Teams for hidden or disabled accounts and guests, while in the newer modes it is; and Legacy IB is built on Exchange Online address book policies, which the newer modes no longer use. If an upgraded tenant behaves as Learn documents for SingleSegment and MultiSegment mode, expect the upgrade to change who can find whom, so treat it as a policy redesign that compliance signs off, not a switch.
+The upgrade is not cosmetic. Learn documents behaviour that differs by mode: in Legacy mode, users under *allow* policies cannot see users and groups outside IB, while in SingleSegment or MultiSegment mode they can; in Legacy mode IB is not enforced in Teams for hidden or disabled accounts and guests, while in the newer modes it is; and Legacy IB is built on Exchange Online address book policies, which the newer modes no longer rely on. If an upgraded tenant behaves as Learn documents for SingleSegment and MultiSegment mode, expect the upgrade to change who can find whom, so treat it as a policy redesign that compliance signs off, not a switch.
 
 ## Risk assessment
 
@@ -140,7 +147,7 @@ The upgrade is not cosmetic. Learn documents behaviour that differs by mode: in 
 - In Legacy mode, IB policies are not enforced in Teams for accounts hidden from address lists, which Learn says includes disabled accounts and guests; in SingleSegment or MultiSegment mode they are. If an upgrade brings the newer behaviour, it would close that gap and could block conversations that work today.
 
 **Autonomy & actions**
-- No change: the feature adds no automated actions; policies still take effect only when an administrator applies them (row 5).
+- IB policies take effect when an administrator sets them to active status and applies them (row 5).
 
 **Change & support**
 - Learn says multi-segment doesn't work if any Block policies are configured, so a tenant built on Block policies faces a rewrite to Allow policies before it can use multi-segment.
@@ -148,7 +155,7 @@ The upgrade is not cosmetic. Learn documents behaviour that differs by mode: in 
 
 ## Cost and licensing
 
-**Licence.** The [Microsoft Purview service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description) states that, when defining an IB policy, users belonging to segments defined under "Assigned Segments" require licences. [Get started with Information Barriers](https://learn.microsoft.com/purview/information-barriers-policies) points to the subscription requirements for Information Barriers. A tenant already running Legacy IB already holds that entitlement; a licence, price or meter specific to the v2 upgrade is not yet published.
+**Licence.** The [Microsoft Purview service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description) states that, when defining an IB policy, users belonging to segments defined under "Assigned Segments" require licences. [Get started with Information Barriers](https://learn.microsoft.com/purview/information-barriers-policies) points to the subscription requirements for Information Barriers. Verify the supporting subscriptions or add-ons before using IB, including for a tenant already running Legacy IB; a licence, price or meter specific to the v2 upgrade is not yet published.
 
 **Licences for v2-only features.** Moderated meetings, which need IB v2, have their own prerequisites on [Information Barriers and moderated meetings](https://learn.microsoft.com/purview/information-barriers-teams-moderated-meetings): all users and the admin must have a Microsoft 365 E5 licence, and users scheduling a moderated meeting in Teams must have a Microsoft Teams Premium licence.
 
@@ -216,15 +223,11 @@ cost: Low. The cost shown is admin time to re-plan segments and policies; Inform
 impact: Low. Only tenants in Legacy mode are in scope, and the compliance administrators who run Information Barriers notice it first; users notice only if the tenant upgrades and changes its policies.
 -->
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The upgrade adds no automated actions. | Found: Searched: "Information Barriers" "automatically" "attributes" policies applied. Opened Get started and Learn about Information Barriers; neither states that the future upgrade adds no automated actions. | Fix: Remove 'No change: the feature adds no automated actions;'. Retain only the documented statement: 'IB policies take effect when an administrator sets them to active status and applies them (row 5).'
-- [unsupported, blocker] Cost and licensing: Licence / licensing: A tenant already running Legacy IB already holds the required entitlement. | Found: Searched: Information Barriers existing Legacy tenants already licensed entitlement verify subscriptions upgrade IB v2. Opened Get started, Use multi-segment support and the Purview service description. They require supporting licences, but do not establish entitlement from deployment alone. | Fix: Replace 'A tenant already running Legacy IB already holds that entitlement' with 'Verify the supporting subscriptions or add-ons before using IB, including for a tenant already running Legacy IB'. The cited prerequisite at https://learn.microsoft.com/purview/information-barriers-policies requires confirming the subscription rather than assuming it from existing deployment.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: definition of Information Barriers / behaviour: IB policies can stop specified groups from finding, chatting with or sharing files with each other. | Found: When you create IB policies, users who can't communicate or share files with other specific users can't find, select, chat, or call those users. | Fix: Add https://learn.microsoft.com/purview/information-barriers to sources for the introductory description of IB's communication and file-sharing restrictions. | Source: https://learn.microsoft.com/purview/information-barriers
-- [supported, minor] controls[3].ui; Governance guidance: Before rollout / admin-path: In Microsoft Purview portal, Information Barriers > Segments > New segment leads to segment configuration. | Found: On the Segments page, select New segment to create and configure a new segment. | Fix: Extend controls[3].ui.path to 'Information Barriers > Segments > New segment > User group filter > Add'. The existing route reaches the correct wizard; the cited page locates membership filtering on its User group filter page. | Source: https://learn.microsoft.com/purview/information-barriers-policies
-- [supported, minor] controls[4].ui; Governance guidance: At rollout / admin-path: In Microsoft Purview portal, Information Barriers > Policies > Policy applications > Apply all policies applies policies. | Found: To apply these changes in your organization, go to Information Barriers > Policies > Policy applications and select Apply all policies. | Fix: Keep the cited route, but add this qualification to controls[4].note: 'Get started with Information Barriers gives an alternative route: Information Barriers > Policy application > Apply all policies (https://learn.microsoft.com/purview/information-barriers-policies#step-4-apply-ib-policies).' | Source: https://learn.microsoft.com/purview/information-barriers-teams-moderated-meetings
-- [supported, minor] Why it matters / behaviour: The newer IB modes no longer use Exchange Online address book policies. | Found: For organizations in SingleSegment or MultiSegment mode: Information Barriers no longer uses Exchange Online Address Book Policies (ABPs). | Fix: Replace 'which the newer modes no longer use' with 'which the newer modes no longer rely on'. Cite https://learn.microsoft.com/purview/information-barriers#information-barriers-and-exchange-online, which also says the system automatically creates an ABP with empty address lists for users without an ABP defined with associated IB segments and policies; this qualifies the cited configuration page's broader 'no longer uses' wording. | Source: https://learn.microsoft.com/purview/information-barriers-policies
-- [contradicted, minor] Governance guidance versus Governance controls / consistency: The governance checklist's policy inventory and policy-status checks are both represented in the controls table. | Found: Checklist: 'List every Block policy with Get-InformationBarrierPolicy' and 'Check the latest policy application with Get-InformationBarrierPoliciesApplicationStatus'. The table covers upgrade, mode, people search, segment definition and policy application, not these two read-only checks. | Fix: The checklist's Get-InformationBarrierPolicy inventory step and Get-InformationBarrierPoliciesApplicationStatus status step have no corresponding controls-table rows. Record this as a checklist/table coverage gap; do not add rows as part of this correction.
+- [supported, minor] controls[3].ui; Governance guidance: Before rollout / admin-path: Microsoft Purview portal > Information Barriers > Segments > New segment is the route into defining segment membership. | Found: Select Segments. ... On the Segments page, select New segment to create and configure a new segment. ... On the User group filter page, select Add to configure the group and user attributes for the segment. | Fix: The path correctly reaches segment creation but stops before its membership control. Extend controls[3].ui.path to 'Information Barriers > Segments > New segment > User group filter > Add'. The cited page documents entering the segment name before reaching User group filter. | Source: https://learn.microsoft.com/purview/information-barriers-policies
+- [supported, minor] Why it matters; Risk assessment: Security & identity; Governance guidance: Before rollout / behaviour: Legacy IB is not enforced in Teams for hidden or disabled accounts and guests. | Found: When the organization mode is Legacy for IB-enabled organizations, IB policies aren't enforced for these accounts in Microsoft Teams. Administrators can change this behavior by manually setting the HiddenFromAddressListEnabled parameter to False | Fix: Qualify the Legacy statements with 'while HiddenFromAddressListEnabled remains True; Learn also documents that setting it to False allows Legacy IB enforcement for these accounts'. Keep the existing advice to identify affected accounts rather than assuming every disabled account or guest is still exempt. | Source: https://learn.microsoft.com/purview/information-barriers-policies
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's instruction to take stock of Block policies is represented in the controls table. | Found: List every Block policy with Get-InformationBarrierPolicy ... [The table has rows for upgrade, organisation mode, people picker restriction, segment membership and applying policies, but none for policy inventory.] | Fix: The 'List every Block policy with Get-InformationBarrierPolicy' checklist step has no corresponding control row. Remove this standalone checklist instruction; keep the existing documented warning that multi-segment requires Allow-only policies. Do not add a control row in this correction.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist's instruction to check the latest policy application's status is represented in the controls table. | Found: Check the latest policy application with Get-InformationBarrierPoliciesApplicationStatus ... [The table covers applying policies, but has no row for checking application status.] | Fix: The 'Check the latest policy application with Get-InformationBarrierPoliciesApplicationStatus' checklist step has no corresponding control row. Remove this standalone checklist instruction rather than adding a row in this correction.
 -->

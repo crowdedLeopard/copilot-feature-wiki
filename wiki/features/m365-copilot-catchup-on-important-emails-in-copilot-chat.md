@@ -40,6 +40,9 @@ sources:
   - title: "copilotPackage: block"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
     kind: "learn"
+  - title: "Learn about using Microsoft Purview Data Loss Prevention to protect interactions with Microsoft 365 Copilot, Copilot Chat, and Cowork"
+    url: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
+    kind: "learn"
   - title: "Whether the Copilot app (Copilot Chat in Outlook and the Microsoft Copilot app) is blocked for the whole organisation (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365"
     kind: "learn"
@@ -83,7 +86,7 @@ controls:
       kind: "powershell"
       call: "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()"
       docs: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
-    note: "Decides grounding scope, not whether the feature appears."
+    note: "Microsoft Copilot licence assignment determines entitlement to full work data grounding; availability of this specific catch-up feature by licence is not yet published."
 confidence: "medium"
 created: "2026-12-01"
 updated: "2026-12-01"
@@ -93,19 +96,23 @@ changes:
     note: "New briefing: inbox catch-up in Copilot Chat, with the Copilot app and licence controls that govern it today."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 52 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected after the independent check: sensitivity-label DLP coverage of emails now stated from Purview, Integrated Apps availability advice and licence-control note narrowed, impact rationale aligned with the unstated default."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 48
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "bcfb8218f5d644d8db83ac329fd97310"
+  claims: 61
+  confirmed: 60
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "187c8a556b5f35e98be005ae45e09abc"
 ---
 
 ## What's changing
@@ -126,7 +133,7 @@ Microsoft has not stated what happens on arrival. No source says existing behavi
 
 **Data exposure**
 - The feature works over the user's own mailbox. Microsoft's privacy page says user data used by Copilot Chat in Outlook is accessed through lexical indexing, and that the security, privacy and compliance commitments for Microsoft Copilot extend to Copilot Chat. No new data source is described for this feature.
-- Microsoft's Manage Copilot Chat page points to Microsoft Purview data loss prevention (DLP) to stop items with specific sensitivity labels being used in response summarisation in Microsoft Copilot and Copilot Chat. Whether that covers labelled emails in this feature is not stated on that page.
+- Microsoft's Manage Copilot Chat page points to Microsoft Purview data loss prevention (DLP) to stop items with specific sensitivity labels being used in response summarisation in Microsoft Copilot and Copilot Chat. The linked [Purview documentation](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#coverage-of-email-and-file-content) says sensitivity-label DLP applies to Microsoft 365 Copilot and Copilot Chat and covers emails sent on or after January 1, 2025; calendar invites are not supported.
 
 **Security & identity**
 - No change described. Copilot Chat users sign in with a Microsoft Entra ID work or school account for enterprise data protection.
@@ -159,7 +166,7 @@ Microsoft has not stated what happens on arrival. No source says existing behavi
 
 ### Before rollout
 - Check which users hold a Microsoft Copilot licence (Users > Active users > user > Licenses and Apps), since full work data grounding depends on it.
-- Confirm in Integrated Apps whether the Copilot app is available to all users or only to a licensed group, because that setting decides who can ask Copilot Chat in Outlook about their inbox.
+- Review Copilot app self-install availability and existing admin deployments in Integrated Apps. Availability controls self-install access; it does not override admin deployments.
 - Prepare a short user note explaining that the important-email list is a triage aid and does not replace reading the inbox.
 
 ### At rollout
@@ -180,7 +187,7 @@ Microsoft has not stated what happens on arrival. No source says existing behavi
 <tr><td data-label="Control"><strong>Separate on/off switch for inbox catch-up in Copilot Chat</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no feature-specific setting at the time of writing (December 2026); the Copilot app controls below govern Copilot Chat as a whole.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether the Copilot app (Copilot Chat in Outlook and the Microsoft Copilot app) is blocked for the whole organisation</strong><br><small>Tenant</small><br><small class="controls__note">Global Admin. Blocks Copilot Chat for every user, including users with a Microsoft 365 Copilot licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Integrated Apps › Available Apps › app › Block app <a href="https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users can self-install and use the Copilot app in Outlook and the Microsoft Copilot app</strong><br><small>Group</small><br><small class="controls__note">Global Admin. Microsoft suggests this setting with a licensed-only group to keep the Copilot app from unlicensed users. Admin deployments are still honoured.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Integrated Apps › Available Apps › app › Users › Specific users/group in the organization can install <a href="https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users hold a Microsoft Copilot licence (full work data grounding)</strong><br><small>User</small><br><small class="controls__note">Decides grounding scope, not whether the feature appears.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users hold a Microsoft Copilot licence (full work data grounding)</strong><br><small>User</small><br><small class="controls__note">Microsoft Copilot licence assignment determines entitlement to full work data grounding; availability of this specific catch-up feature by licence is not yet published.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -189,7 +196,7 @@ Microsoft Learn documents no setting that turns this feature on or off separatel
 - Blocking the Copilot app in Integrated Apps blocks it tenant-wide across the Microsoft Copilot app, Outlook and the web, including for users assigned a Microsoft 365 Copilot licence. On the Integrated Apps page, the Copilot app settings apply to both the Microsoft Copilot and Copilot Chat apps.
 - The Integrated Apps controls are documented as available only to Global Admins.
 - Microsoft Graph's Package Management API includes a `block` operation for Copilot packages (beta, requiring a Microsoft Agent 365 licence); its reference does not say whether the Copilot app itself is managed as a package, so it is not listed as the automation for the Copilot app rows.
-- Licence assignment decides who gets full work data grounding; it does not switch this feature on or off.
+- Microsoft Copilot licence assignment determines entitlement to full work data grounding; availability of this specific catch-up feature by licence is not yet published.
 
 ## Open questions
 
@@ -202,14 +209,12 @@ Microsoft Learn documents no setting that turns this feature on or off separatel
 <!-- rationale
 risk: Low. The feature answers a user's own prompt about their own mailbox, and Microsoft documents mailbox access by Copilot Chat in Outlook and by licensed Microsoft Copilot as existing behaviour.
 cost: Low. Copilot Chat is available with an eligible Microsoft 365 subscription; no feature-specific licence or meter is published, so the known cost is admin time and user communication.
-impact: Medium. Copilot Chat users on desktop who ask about their inbox notice it; nothing changes for users who do not use those prompts.
+impact: Medium. The roadmap describes a desktop inbox catch-up capability invoked through prompts; no source says existing behaviour changes for users who do not ask about their inbox.
 -->
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure / absence: Whether sensitivity-label DLP covers labelled emails in this catch-up experience remains unstated. | Found: Restrict Microsoft 365 Copilot, Copilot Chat, and Cowork from processing sensitive files and emails. You can create a DLP policy to prevent these Copilot experiences from using files and emails that have sensitivity labels when generating responses. | Fix: Replace the caveat with: 'The linked Purview documentation says sensitivity-label DLP applies to Microsoft 365 Copilot and Copilot Chat and covers emails sent on or after January 1, 2025; calendar invites are not supported.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#coverage-of-email-and-file-content. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [unsupported, blocker] controls[3].note; Governance controls / applicability: Microsoft Copilot licence assignment does not determine whether this feature appears or switch it on or off. | Found: Searched: "Copilot Chat" "catch up" "emails" "license"; "494515" "Copilot". Read requirements, privacy, licence options and release-note excerpts; none establishes this item's appearance or availability independently of licence assignment. | Fix: Replace controls[3].note and the final Governance controls bullet with: 'Microsoft Copilot licence assignment determines entitlement to full work data grounding; availability of this specific catch-up feature by licence is not yet published.'
-- [contradicted, blocker] Governance guidance: Before rollout, second bullet / applicability: The app's all-users or licensed-group availability setting decides who can ask Copilot Chat in Outlook about their inbox. | Found: The availability setting of an app doesn't impact any admin deployed apps. The availability setting only allows you to control which end users can install and use these apps on their own. | Fix: Replace the second Before rollout bullet with: 'Review Copilot app self-install availability and existing admin deployments in Integrated Apps. Availability controls self-install access; it does not override admin deployments.' | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
-- [contradicted, blocker] rationale: impact; front matter: defaultState; What's changing / consistency: Nothing changes for users who do not use inbox prompts, although the briefing also says Microsoft's arrival behaviour is unstated. | Found: defaultState: "unknown"; "Microsoft has not stated what happens on arrival."; "nothing changes for users who do not use those prompts." | Fix: Replace the impact rationale with: 'Medium. The roadmap describes a desktop inbox catch-up capability invoked through prompts; no source says existing behaviour changes for users who do not ask about their inbox.'
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters; Governance guidance: At rollout / behaviour: The privacy page describes Copilot Chat as web-grounded except in select cases, including broader user-data access in Outlook. | Found: Unlike Microsoft Copilot, Copilot Chat is not grounded in organizational content like files, emails, or chats as part of the chat experience—it is grounded in data from the web only. | Fix: After the Outlook-access explanation, add: "Microsoft's overview instead describes Copilot Chat (Basic) in Outlook as using content the user has open; the privacy page documents broader mailbox access." Cite https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps alongside the existing privacy citation. | Source: https://learn.microsoft.com/copilot/plan/privacy-and-protections
+- [contradicted, minor] Governance guidance: Before rollout, second bullet / consistency: The checklist asks the reader to review existing admin deployments, but the controls table has no deployment-assignment control row. | Found: Checklist: "Review Copilot app self-install availability and existing admin deployments in Integrated Apps." Table: separate feature switch, app blocking, self-install availability and licence assignment; no admin deployment-assignment row. | Fix: Replace the checklist sentence with: "Review Copilot app self-install availability in Integrated Apps." Retain the following sentence explaining that availability does not override admin deployments.
 -->

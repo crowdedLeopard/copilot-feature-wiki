@@ -73,10 +73,12 @@ changes:
     note: "Corrected the admin path (adds the Edit step), the delegate and audit open questions, and the licensing entry (Teams licence applies; nothing specific to this setting published)."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 35 statements confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 35 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-24"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"

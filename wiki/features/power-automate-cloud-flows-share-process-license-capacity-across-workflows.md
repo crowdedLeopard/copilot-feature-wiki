@@ -91,10 +91,12 @@ changes:
     note: "Correction: removed the claim that no admin setting limits who can create flow groups, narrowed the roles question, added the pay-as-you-go restriction on Process licenses, and noted what the usage report omits."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -208,8 +210,8 @@ cost: Medium. Flow groups require paid Power Automate Process capacity. Existing
 impact: Medium. Makers and flow owners who hold or request Process capacity see a new Flow groups page and licensing option.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance; Governance controls / consistency: All controls that the governance checklist asks readers to set or check have corresponding controls-table rows. | Found: Identify candidate flows by their daily action count ... Create the group ... and add each parent and child flow explicitly ... Review group consumption regularly ... The Analytics usage check and the regular group-consumption review ... have no monitoring row | Fix: The checklist's Analytics check, regular group-consumption review, member-flow additions and dedicated-license assignments have no corresponding controls-table rows. This is a checklist/table coverage finding, not a request to add rows.
+- [contradicted, minor] Governance guidance; Governance controls / checklist coverage / consistency: Every control the governance checklist asks readers to set or check has a corresponding controls-table row. | Found: Identify candidate flows by their daily action count ... add each parent and child flow explicitly ... Review group consumption regularly ... The Analytics usage check and the regular group-consumption review ... have no monitoring row | Fix: The checklist's Analytics usage check, regular group-consumption review, member-flow additions and dedicated-license assignments have no corresponding controls-table rows. This is a checklist/table coverage finding, not a request to add rows.
 -->

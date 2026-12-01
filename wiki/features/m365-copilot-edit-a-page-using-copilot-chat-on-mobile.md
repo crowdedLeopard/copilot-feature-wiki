@@ -37,11 +37,23 @@ sources:
   - title: "Requirements for Copilot Pages and Copilot Notebooks"
     url: "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements"
     kind: "learn"
+  - title: "Overview of Copilot Pages and Copilot Notebooks storage"
+    url: "https://learn.microsoft.com/microsoft-365/loop/cpcn-storage"
+    kind: "learn"
   - title: "Microsoft Copilot requirements"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements"
     kind: "learn"
+  - title: "Data protection and auditing for Microsoft Copilot"
+    url: "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing"
+    kind: "learn"
   - title: "Overview of Cloud Policy service for Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+    kind: "learn"
+  - title: "Supported Copilot resources for Tenant Configuration Management (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-copilot-resources"
+    kind: "learn"
+  - title: "Supported resources for remediation and applyOnce (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources"
     kind: "learn"
 videos: []
 related: ["m365-copilot-increased-efficiency-with-auto-generated-copilot-pages","cloud-policy","copilot-notebooks","m365-copilot-initiate-copilot-chat-by-sharing-files-to-the-m365-copilot-app-on-iphone-and"]
@@ -68,19 +80,23 @@ changes:
     note: "New briefing: Copilot Chat editing of Copilot Pages on iOS, with the Copilot Pages Cloud Policy setting and the release-notes entry that lists the capability."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected: replaced the no-API statement with Tenant Configuration Management's tenant-level preview support for the Pages setting; qualified storage, quota and audit statements with the storage page; removed two unsupported after-rollout steps."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 47
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "57a830ec1fdcc5ab9aac3b6ce9e5305d"
+  contradicted: 0
+  attempts: 0
+  hash: "85c7c6244d06fe24d02613b189c03ed0"
 ---
 
 ## What's changing
@@ -100,11 +116,11 @@ The practical consequence is for shared Pages: a single prompt on a phone can re
 ## Risk assessment
 
 **Data exposure**
-- No new storage location is documented: Copilot Pages are kept in the user-owned SharePoint Embedded container that Loop My workspace also uses, and storage counts toward the organisation's SharePoint quota.
-- Pages created from chat on mobile (the release notes' "auto-triggering") add files to that container.
+- No new storage location is documented for mobile editing. The admin policies page describes shared SharePoint Embedded storage, but the [storage page](https://learn.microsoft.com/microsoft-365/loop/cpcn-storage) says current Pages use OneDrive for Business and only Pages created before November 2025 remain in SharePoint Embedded. The admin policies page says Pages count toward the SharePoint quota; the storage page instead says current Pages count against the user's OneDrive storage limit, while legacy Pages count against SharePoint storage.
+- Mobile chat can create new Pages; Microsoft documentation disagrees about storage, with the requirements page naming SharePoint Embedded and the storage page naming OneDrive for Business for current Pages.
 
 **Security & identity**
-- No change documented. In SharePoint admin center, PowerShell and Purview audit data the container appears with the application name Loop, so activity on Pages edited from a phone is found under Loop, not under a Copilot Pages filter.
+- No change documented. For Pages stored in the shared SharePoint Embedded container, investigate the container under the Loop application name. The storage page describes this as legacy storage; current Pages are documented there as OneDrive for Business files.
 
 **Autonomy & actions**
 - Copilot changes page content in response to the user's prompt; the release notes' guidance is to "Review and edit the generated page content as needed". On a shared Page, a careless rewrite reaches every collaborator. No admin control over this editing step is documented.
@@ -116,7 +132,7 @@ The practical consequence is for shared Pages: a single prompt on a phone can re
 
 - **Licence.** The Copilot Pages requirements page says users need a OneDrive licence and an active OneDrive site, and that Pages keep working if the licence is later removed once the site exists. The Microsoft Copilot requirements page says Copilot Chat is available to users with an eligible Microsoft 365 subscription.
 - **Meter.** Microsoft publishes no separate price, meter or licence for editing Pages with Copilot on mobile at the time of writing.
-- **Indirect costs.** Page storage counts toward the organisation's SharePoint quota. Admin time goes on communicating the change and on support.
+- **Indirect costs.** The admin policies page says Pages count toward the SharePoint quota; the [storage page](https://learn.microsoft.com/microsoft-365/loop/cpcn-storage) instead says current Pages count against the user's OneDrive storage limit, while legacy Pages count against SharePoint storage. Admin time goes on communicating the change and on support.
 - **Not yet published.** Whether any part of mobile page editing depends on a Microsoft Copilot licence rather than Copilot Chat eligibility.
 
 ## Scope
@@ -139,8 +155,6 @@ The practical consequence is for shared Pages: a single prompt on a phone can re
 - Allow up to 90 minutes, or up to 24 hours where no policy configuration existed before, for a Cloud Policy change to take effect.
 
 ### After rollout
-- Search Purview audit data under the Loop application name when investigating changes to a Page.
-- Watch SharePoint storage use, since Pages created and edited from mobile count toward the tenant quota.
 - Track support tickets about unexpected edits to shared Pages, and revisit the Cloud Policy decision if they recur.
 
 ## Governance controls
@@ -155,7 +169,7 @@ The practical consequence is for shared Pages: a single prompt on a phone can re
 </tbody>
 </table>
 
-The Cloud Policy setting governs creation of and integration with Copilot Pages and Copilot Notebooks as a whole. Its page says that when it is disabled, existing Pages are not deleted and users can still view and edit existing items if they have permission; it does not say whether Copilot Chat editing of an existing Page on mobile stops. Cloud Policy settings exist for Windows, macOS, iOS and Android, but not every setting is available on every operating system, and the Pages page does not list platforms for this one. Changes take up to 90 minutes, or up to 24 hours where no policy configuration existed before. Microsoft Learn documents no API for Cloud Policy configurations at the time of writing (December 2026).
+The Cloud Policy setting governs creation of and integration with Copilot Pages and Copilot Notebooks as a whole. Its page says that when it is disabled, existing Pages are not deleted and users can still view and edit existing items if they have permission; it does not say whether Copilot Chat editing of an existing Page on mobile stops. Cloud Policy settings exist for Windows, macOS, iOS and Android, but not every setting is available on every operating system, and the Pages page does not list platforms for this one. Changes take up to 90 minutes, or up to 24 hours where no policy configuration existed before. Microsoft Graph Tenant Configuration Management supports preview remediation and applyOnce for the tenant-level microsoft.copilot.copilotpagesnotebooks Cloud Policy setting ([Copilot resources](https://learn.microsoft.com/graph/utcm-copilot-resources), [remediation and applyOnce](https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources)). It does not support group-level configurations and fails if that setting is configured in a group-level policy.
 
 ## Open questions
 
@@ -165,20 +179,7 @@ The Cloud Policy setting governs creation of and integration with Copilot Pages 
 - Will Microsoft add a setting that turns off Copilot editing of Pages separately from Pages themselves? Watch Message center.
 
 <!-- rationale
-risk: Low. Copilot edits Pages the user can already edit, stored in the same user-owned container as before; no new data path or admin surface is documented.
+risk: Low. Copilot respects existing SharePoint and OneDrive permissions, and no new storage location, data path or admin surface is documented for editing Pages with Copilot on mobile.
 cost: Low. Copilot Pages need a OneDrive licence and Copilot Chat needs an eligible Microsoft 365 subscription; no separate licence or meter is published for this capability, so the cost is communication and support time.
 impact: Low. Only iPhone users who open a Copilot Page and ask Copilot to change it notice; nothing changes for anyone else.
--->
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: final sentence / absence: Microsoft Learn documents no API for Cloud Policy configurations as of December 2026. | Found: The 20 Copilot resources are Office Cloud Policy Service (OCPS) settings. TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center. | Fix: Replace the blanket no-API sentence with: 'Microsoft Graph Tenant Configuration Management supports preview remediation and applyOnce for the tenant-level microsoft.copilot.copilotpagesnotebooks Cloud Policy setting. It does not support group-level configurations and fails if that setting is configured in a group-level policy.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Keep controls[0].api null for its group scope. | Source: https://learn.microsoft.com/graph/utcm-copilot-resources
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; rationale: risk / behaviour: Pages use the user-owned SharePoint Embedded container shared with Loop My workspace, with no new mobile storage location documented. | Found: Copilot Pages (.page files) and Copilot Notebooks are stored in the same user-owned SharePoint Embedded container used by Loop My workspace. | Fix: Acknowledge the conflicting storage page and cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage: 'The admin policies page describes shared SharePoint Embedded storage, but the storage page says current Pages use OneDrive for Business and only Pages created before November 2025 remain in SharePoint Embedded.' Replace the unqualified storage sentence and qualify the risk rationale accordingly. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
-- [supported, minor] Risk assessment: Data exposure; Cost and licensing; Governance guidance: After rollout / cost: Page storage counts toward the organisation's SharePoint quota. | Found: Storage counts toward your organization's overall SharePoint quota. | Fix: Qualify each storage-cost statement: 'The admin policies page says Pages count toward the SharePoint quota; the storage page instead says current Pages count against the user's OneDrive storage limit, while legacy Pages count against SharePoint storage.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
-- [supported, minor] Risk assessment: Data exposure / behaviour: Pages newly created from mobile chat add files to the shared SharePoint Embedded container. | Found: Copilot Pages create .page files and Copilot Notebooks create .pod files, both stored in the same user-owned SharePoint Embedded container used by Loop My workspace. | Fix: Replace the bullet with 'Mobile chat can create new Pages; Microsoft documentation disagrees about storage, with the requirements page naming SharePoint Embedded and the storage page naming OneDrive for Business for current Pages.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
-- [supported, minor] Risk assessment: Security & identity; Governance guidance: After rollout / applicability: The Pages container appears as Loop in SharePoint administration, PowerShell and Purview audit data, which the briefing uses to direct mobile Page investigations. | Found: In the SharePoint admin center, PowerShell, and Purview audit data, this container always appears with an application name of Loop | Fix: Narrow the audit advice to 'For Pages stored in the shared SharePoint Embedded container, investigate the container under the Loop application name. The storage page describes this as legacy storage; current Pages are documented there as OneDrive for Business files.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage and retain the admin policies citation. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
-- [supported, minor] rationale: risk / behaviour: Copilot editing stays within the user's existing content permissions. | Found: Copilot respects existing SharePoint and OneDrive permissions. | Fix: Cite https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing for the existing-permissions premise, and phrase it as 'Copilot respects existing SharePoint and OneDrive permissions.' | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing#how-sharepoint-and-onedrive-access-controls-affect-copilot
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to use audit and storage monitoring controls that are not represented in the controls table. | Found: After rollout: 'Search Purview audit data under the Loop application name' and 'Watch SharePoint storage use'. The table contains only the Pages creation setting and the missing mobile-specific switch. | Fix: Remove the two After rollout checklist bullets about searching Purview audit data and watching SharePoint storage use; retain the qualified background discussion in Risk assessment and Cost and licensing. No additional control rows are requested.
 -->

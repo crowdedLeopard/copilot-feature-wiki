@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "Microsoft's overview describes Copilot in PowerPoint as a Basic experience without the Microsoft 365 Copilot add-on licence and a full (Premium) experience with it. Which covers this option is not yet published, nor is a price or meter for it."
+  notes: "Microsoft's overview gives the full (Premium) Copilot in PowerPoint experience with the Microsoft 365 Copilot add-on licence; without it, Microsoft 365 Copilot (Basic) users get in-app Copilot but Copilot Chat (Basic) users do not. Which covers this option is not yet published, nor is a price or meter for it."
 audiences: ["m365-admin","service-owner","security","change-adoption"]
 tags: ["powerpoint","m365-copilot","teams","meeting-transcripts","macos","licensing"]
 sources:
@@ -45,6 +45,12 @@ sources:
     kind: "learn"
   - title: "Microsoft 365 Roadmap item 555885"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=555885"
+    kind: "roadmap"
+  - title: "Microsoft 365 Roadmap item 555883"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=555883"
+    kind: "roadmap"
+  - title: "Microsoft 365 Roadmap item 555884"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=555884"
     kind: "roadmap"
 videos: []
 related: ["meeting-transcripts","m365-copilot-reference-files-saved-in-sharepoint-libraries-and-onedrive-folders-whe-555897","m365-copilot-attach-and-reference-an-image-when-creating-a-presentation-with-copilot-in-po"]
@@ -73,7 +79,7 @@ controls:
     note: "Existing Teams control, not a switch for this option. Microsoft says Copilot needs transcription or recording to reference meeting content after a meeting ends; whether this option reads transcripts is not yet published."
 confidence: "medium"
 created: "2026-11-24"
-updated: "2026-11-24"
+updated: "2026-12-01"
 roadmapModified: "2026-06-03T23:00:57"
 changes:
   - date: "2026-11-24"
@@ -86,19 +92,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 52 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-01"
+    note: "Corrected: in-app Copilot without the add-on licence is now limited to Microsoft 365 Copilot (Basic), not Copilot Chat (Basic); replaced the 'new file' claim with the release-note wording; removed a checklist item with no control row; added the Web and Desktop roadmap items to sources."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-01"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 49
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "eceeaae92b33db161bd6e207e087ebff"
+  claims: 50
+  confirmed: 50
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "7334ce2d137421ef9cf404e56b9a14e9"
 ---
 
 ## What's changing
@@ -121,7 +131,7 @@ Microsoft has not stated what happens on arrival, so no source says existing beh
 
 **Data exposure**
 - Copilot builds a deck from a meeting or chat the user names in the prompt. Microsoft's release note calls this secure but gives no permission details. Microsoft states that Copilot only surfaces organizational data to which the individual user has at least view permissions, so confirm in a test that a user cannot pull in a meeting or chat they could not already open.
-- The resulting deck is a new file. Meeting or chat content that was limited to attendees can end up in a deck that is shared more widely, so check how decks created this way are labelled and shared. See [Sensitivity labels](/concepts/sensitivity-labels/).
+- Copilot creates a presentation using the referenced Teams content. Meeting or chat content that was limited to attendees can end up in a deck that is shared more widely, so check how decks created this way are labelled and shared. See [Sensitivity labels](/concepts/sensitivity-labels/).
 - Microsoft's Copilot requirements page says that to allow Copilot to reference meeting content after a meeting ends, you configure transcription or recording. Whether this option relies on a transcript is not yet published. See [Meeting transcripts](/concepts/meeting-transcripts/).
 
 **Security & identity**
@@ -136,7 +146,7 @@ Microsoft has not stated what happens on arrival, so no source says existing beh
 
 ## Cost and licensing
 
-Microsoft's Microsoft Copilot overview says users with the Microsoft 365 Copilot add-on licence have access to the full experience of Copilot in Word, Excel, PowerPoint and OneNote. Users without the add-on licence can still use Copilot in those apps under a Basic experience, with some features subject to fair use limits. Its list of Basic PowerPoint features reads "Create presentations from prompts or existing content, summarize presentations or edit presentations", and the Premium experience includes everything in Basic.
+Microsoft's Microsoft Copilot overview says users with the Microsoft 365 Copilot add-on licence have access to the full experience of Copilot in Word, Excel, PowerPoint and OneNote. Users with Microsoft 365 Copilot (Basic) can use Copilot in those apps without the add-on licence, subject to fair use limits; Copilot Chat (Basic) does not include that in-app access. Availability depends on tenant configuration and licence. Its list of Microsoft 365 Copilot (Basic) PowerPoint features reads "Create presentations from prompts or existing content, summarize presentations or edit presentations", and the Premium experience includes everything in Basic.
 
 Which of the two experiences covers referencing a Teams meeting or chat in Agent Mode is not yet published, and the release-note entry names no licence. A price, meter or credit rate for this option is not yet published. The indirect cost is admin time to brief users and to review Teams transcription settings and deck sharing.
 
@@ -146,14 +156,13 @@ To see or change who holds the add-on licence, use the licence row in the contro
 
 The roadmap record lists the Mac platform, the Worldwide (Standard Multi-Tenant) cloud and General Availability, with status Launched and a target of March CY2026. Other clouds are not listed on this item. Web (555883) and Desktop (555884) are separate roadmap items.
 
-The feature is part of Copilot in PowerPoint. The Microsoft Copilot overview describes the full experience as needing the Microsoft 365 Copilot add-on licence, and a Basic experience without it. Prerequisites specific to this option, such as whether a Teams transcript must exist, are not yet published.
+The feature is part of Copilot in PowerPoint. The Microsoft Copilot overview describes the full experience as needing the Microsoft 365 Copilot add-on licence; without it, users with Microsoft 365 Copilot (Basic) can use Copilot in the apps, while Copilot Chat (Basic) does not include that in-app access. Prerequisites specific to this option, such as whether a Teams transcript must exist, are not yet published.
 
 ## Governance guidance
 
 ### Before rollout
 - Confirm which Mac users hold the Microsoft 365 Copilot add-on licence in the Microsoft 365 admin center (licence row in the controls table), because the overview ties the full Copilot in PowerPoint experience to that licence.
 - Review the Teams meeting policy **Transcription** setting for the users who would reference meetings (Teams admin center row in the controls table), because Microsoft says Copilot needs transcription or recording to reference meeting content after a meeting ends.
-- Decide how decks built from meetings and chats should be labelled and shared, and tell users before the option reaches them.
 
 ### At rollout
 - Test with a Mac user who is an attendee of a meeting and one who is not, to validate the documented user-permission boundary.
@@ -189,17 +198,6 @@ Microsoft's licence page says you must be at least a License or User Administrat
 
 <!-- rationale
 risk: Medium. Teams meeting and chat content becomes a source for new decks, and Microsoft's release note names no setting for this option; existing Teams transcription and licence controls cover it only in part.
-cost: Low. The only cost the sources show is admin time; Microsoft's overview splits Copilot in PowerPoint into Basic and Premium (add-on licence) experiences, and which covers this option, or any price or meter for it, is not yet published.
+cost: Low. The only cost the sources show is admin time; Microsoft's overview splits Copilot in PowerPoint into Microsoft 365 Copilot (Basic) and Premium (add-on licence) experiences, and which covers this option, or any price or meter for it, is not yet published.
 impact: Low. Only Mac users of Copilot in PowerPoint who build decks with Agent Mode will see the option; Windows and web are separate roadmap items.
--->
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure, second bullet / behaviour: The resulting deck is a new file. | Found: Searched: '"PowerPoint" "Copilot" "new file"'; read the feature entry, Create a new presentation with Copilot, and July 22, 2025 release-note excerpts. Explicit new-file wording applies when starting from an existing presentation, not specifically this option. | Fix: Replace 'The resulting deck is a new file.' with 'Copilot creates a presentation using the referenced Teams content.' as stated at https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026.
-- [contradicted, blocker] Cost and licensing, first paragraph; front matter: licensing.notes; Scope / licensing: Users without the Copilot add-on licence can still use Copilot in Word, Excel, PowerPoint and OneNote under a Basic experience, without qualifying which Basic experience they have. | Found: Copilot Chat (Basic) license: You don't have the Microsoft 365 Copilot add-on license and don't have access to Copilot in Word, Excel, PowerPoint, and OneNote. | Fix: Replace 'Users without the add-on licence can still use Copilot in those apps under a Basic experience, with some features subject to fair use limits.' with 'Users with Microsoft 365 Copilot (Basic) can use Copilot in those apps without the add-on licence, subject to fair use limits; Copilot Chat (Basic) does not include that in-app access. Availability depends on tenant configuration and licence.' Use the same qualification wherever the notes or Scope imply that absence of the add-on alone establishes in-app access. Source: https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope; Risk assessment: Change & support; Governance guidance / record: Roadmap item 555883 is the separate Web item for this capability. | Found: "id": 555883; "description": "You can now reference a Teams meeting or chat when creating a presentation with Agent Mode in PowerPoint."; "platforms": ["Web"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=555883 to sources for the Web record facts.
-- [supported, minor] What's changing; Scope; Risk assessment: Change & support; Governance guidance / record: Roadmap item 555884 is the separate Desktop item for this capability. | Found: "id": 555884; "description": "You can now reference a Teams meeting or chat when creating a presentation with Agent Mode in PowerPoint."; "platforms": ["Desktop"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=555884 to sources for the Desktop record facts.
-- [contradicted, minor] Governance guidance: Before rollout, third bullet; Governance controls table / consistency: The checklist's instruction to decide deck labelling and sharing has a corresponding controls-table row. | Found: Decide how decks built from meetings and chats should be labelled and shared ... The two rows in the table are ... one decides who holds the Copilot add-on licence, the other whether Teams meeting transcription is allowed. | Fix: Remove the Before rollout bullet 'Decide how decks built from meetings and chats should be labelled and shared, and tell users before the option reaches them.' It has no corresponding controls-table row; do not add a row.
 -->

@@ -76,7 +76,7 @@ controls:
     note: "Learn's Plan for Teams meetings page lists admins as having no control; organisers choose per meeting."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-21"
+updated: "2026-12-01"
 roadmapModified: "2026-11-20T23:20:27"
 changes:
   - date: "2026-11-17"
@@ -97,26 +97,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
-version: 4
+  - date: "2026-12-01"
+    note: "Corrected the General Availability timing to the wording of Microsoft's notice MC1519857, which as updated on 2026-12-01 expects rollout to complete by late December 2026 (previously late November)."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
-  version: 4
+  date: "2026-12-01"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "370499d35e65084ea8ee3534394dbb09"
+  hash: "09ffb23a7d1c3460ca8ddc18ffd52f62"
 ---
 
 ## What's changing
 
 When a Teams Rooms on Android device acts as an organiser, co-organiser or presenter in a structured meeting or webinar, the people in the room get access to the private chat that organisers and presenters use to manage the event, known as the Event Group. They can also switch to a separate chat with attendees. The roadmap item says the feature is available in Teams Rooms Pro-licensed rooms.
 
-Microsoft's notice MC1519857 (published 2026-10-21) adds detail. It applies when the meeting or event has green room enabled, and the private chat appears as a separate tab on the meeting chat pane, labelled "Event group" for events and "Planning group" for meetings. It describes the private chat as a place for backstage coordination between presenters. The notice gives General Availability (Worldwide) as beginning mid November 2026 and completing by late November 2026, and a Public Preview (Worldwide) that began in late August 2025 and is expected to complete by mid November 2026. It states that no Teams admin center or Teams Pro Management portal configuration changes are required to enable the feature.
+Microsoft's notice MC1519857 (published 2026-10-21) adds detail. It applies when the meeting or event has green room enabled, and the private chat appears as a separate tab on the meeting chat pane, labelled "Event group" for events and "Planning group" for meetings. It describes the private chat as a place for backstage coordination between presenters. The notice, updated 2026-12-01, gives General Availability (Worldwide) as beginning mid November 2026 and expected to complete by late December 2026 (previously late November), and a Public Preview (Worldwide) that began in late August 2025 and is expected to complete by mid November 2026. It states that no Teams admin center or Teams Pro Management portal configuration changes are required to enable the feature.
 
 The roadmap item is Rolling out with a target of November CY2026, and lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD. Microsoft Learn's Teams Rooms release notes already record the same capability for town halls on Android, in build 1449/1.0.96.2026249711 (September 2026). Microsoft Learn also lists private chat for organisers and presenters in webinars and structured meetings in Android build 1449/1.0.96.2026344105 (November 2026).
 
@@ -159,7 +163,7 @@ No separate meter, price or cap is documented for this feature at the time of wr
 - **Who**: organisers, co-organisers and presenters using a Teams Rooms on Android device in structured meetings and webinars, in Pro-licensed rooms.
 - **Prerequisite**: the notice says the meeting or event must have green room enabled.
 - **Platform and clouds**: Android; the roadmap item lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD. The notice's rollout schedule names Worldwide only.
-- **Rollout**: Rolling out, targeted for November CY2026. The notice gives General Availability (Worldwide) as starting mid November 2026 and completing by late November 2026.
+- **Rollout**: Rolling out, targeted for November CY2026. The notice gives General Availability (Worldwide) as beginning mid November 2026 and expected to complete by late December 2026 (previously late November).
 - **Roles to configure**: none required, per the notice. The Meeting chat policy sits in the Teams admin center.
 
 ## Governance guidance
@@ -208,8 +212,8 @@ cost: Low. The feature is included for Teams Rooms Pro-licensed Android rooms; t
 impact: Low. Only people in a Teams Rooms on Android Pro room who join a green-room-enabled webinar or structured meeting as organiser, co-organiser or presenter will notice the extra chat tab.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope: Rollout / date: The notice gives General Availability as completing by late November 2026. | Found: General Availability (Worldwide): We will begin rolling out in mid November 2026 and expect to complete by late November 2026. | Fix: In What's changing and Scope, replace the General Availability timing with 'The notice gives General Availability (Worldwide) as beginning mid November 2026 and expected to complete by late November 2026.' This retains the notice's distinction between a scheduled start and expected completion.
+- [supported, minor] Risk assessment: Data exposure / behaviour: Learn says Teams Rooms on Windows with a Pro licence cannot use chat when joining meetings as presenters. | Found: Microsoft Teams Rooms on Windows with a Pro license can't use chat when they join meetings as a presenter. | Fix: Replace the final sentence of this bullet with: "Learn's Manage chat in Microsoft Teams meetings page says Windows Rooms with Pro can't use chat as presenters, whereas its Plan for Teams meetings page says they can see but can't send chat messages (https://learn.microsoft.com/microsoftteams/plan-meetings)." Both pages are already cited. | Source: https://learn.microsoft.com/microsoftteams/manage-meeting-chat
 -->

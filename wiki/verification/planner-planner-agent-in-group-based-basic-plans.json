@@ -3,7 +3,7 @@
   "roadmapId": 511820,
   "title": "Planner: Planner Agent in group-based basic plans",
   "status": "verified-with-gaps",
-  "date": "2026-11-24",
+  "date": "2026-12-01",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,41 +14,30 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 50,
-    "confirmed": 49,
+    "claims": 52,
+    "confirmed": 51,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: Microsoft documentation supports the Planner PowerShell controls, their security-group behaviour and the Copilot licence requirement. The default and a separate feature-specific price or meter remain undocumented; two small checklist corrections would improve the governance instructions.",
+  "summary": "The roadmap facts, Copilot licence requirement and Planner PowerShell controls are supported, including by the updated service description. Only minor corrections are needed to an abbreviated licence-checking path and a checklist step without a matching controls-table row.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products",
+      "where": "front matter: title, roadmapId",
       "type": "record",
-      "claim": "This item concerns Planner Agent in group-based basic plans, under Planner and Microsoft Copilot (Microsoft 365).",
+      "claim": "Roadmap item 511820 concerns Planner Agent in group-based basic plans.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"title\": \"Planner: Planner Agent in group-based basic plans\"; \"products\": [\"Planner\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "quote": "\"id\": 511820, \"title\": \"Planner: Planner Agent in group-based basic plans\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Scope; rationale: risk and impact",
-      "type": "record",
-      "claim": "Planner Agent is available to Microsoft 365 Copilot licensed users in all group-based Planner plans, including basic plans.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"; \"description\": \"Planner Agent will now be available for M365 Copilot licensed users in all group-based Planner plans, including basic plans.\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: status; What's changing; Scope",
+      "where": "front matter: status; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
@@ -58,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is March CY2026.",
@@ -69,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is March CY2025.",
@@ -80,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "The roadmap phases are General Availability, Preview and Targeted Release.",
+      "claim": "The release phases are General Availability, Preview and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\", \"Targeted Release\"]",
@@ -91,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: clouds; What's changing; Scope",
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope: Where",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed on the roadmap item.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed on the roadmap item, not an exclusion of other clouds.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -102,8 +91,8 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: platforms; What's changing; Scope",
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope: Where",
       "type": "record",
       "claim": "The roadmap platforms are Desktop, Mac and Web.",
       "status": "supported",
@@ -113,21 +102,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-06-05T22:00:28.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-06-05T22:00:28\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Copilot release notes say Planner Agent was previously limited to premium plans.",
+      "n": 8,
+      "where": "summary; What's changing; Scope: Who; rationale: risk, impact",
+      "type": "availability",
+      "claim": "Planner Agent is available to Microsoft 365 Copilot licensed users in all group-based Planner plans, including basic plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Planner Agent, previously limited to premium plans, is now available in all group-based Planner plans for users with a Microsoft 365 Copilot license.",
@@ -135,10 +113,32 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "n": 9,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Basic plans gain Planner Agent task execution.",
+      "claim": "The release notes say Planner Agent was previously limited to premium plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Planner Agent, previously limited to premium plans, is now available in all group-based Planner plans for users with a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Task execution is a Planner Agent feature that basic plans gain.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "This expands access to Planner Agent features such as task execution and status reporting within basic plans, enhancing productivity without requiring plan upgrades.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Status reporting is a Planner Agent feature that basic plans gain.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "This expands access to Planner Agent features such as task execution and status reporting within basic plans, enhancing productivity without requiring plan upgrades.",
@@ -147,17 +147,6 @@
     },
     {
       "n": 12,
-      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
-      "type": "behaviour",
-      "claim": "Basic plans gain Planner Agent status reporting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "This expands access to Planner Agent features such as task execution and status reporting within basic plans, enhancing productivity without requiring plan upgrades.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Basic plans are now unified plans.",
@@ -168,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Risk assessment: Change & support; Cost and licensing",
+      "n": 13,
+      "where": "What's changing",
       "type": "licensing",
-      "claim": "Premium capabilities are increasingly available in unified plans based on each user's assigned licence.",
+      "claim": "Premium capabilities are increasingly available in unified plans based on individual users' licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/planner-for-admins",
       "quote": "Premium capabilities are increasingly available in unified plans based on the licenses assigned to individual users.",
@@ -179,21 +168,21 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 14,
+      "where": "What's changing; Risk assessment: Data exposure, Change & support",
       "type": "licensing",
-      "claim": "A unified plan does not require every member to hold the same licence.",
+      "claim": "A unified plan does not require every member to have the same licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/planner-for-admins",
-      "quote": "A unified plan doesn't require every member of the plan to have the same license. Users can collaborate in the same plan, while the capabilities available to each user depend on their assigned license.",
+      "quote": "A unified plan doesn't require every member of the plan to have the same license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: licensing.model and notes; Cost and licensing; controls[2].note; rationale: cost and impact",
+      "n": 15,
+      "where": "What's changing; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Planner Agent requires a Microsoft Copilot licence assigned to the user, and is a capability included with that licence.",
+      "claim": "Microsoft Copilot includes premium and AI-powered capabilities such as Planner Agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/planner-for-admins",
       "quote": "For example, users with Microsoft Copilot can use premium and AI-powered capabilities included with that license, such as Planner Agent, Goals, task scheduling, task history, and task dependencies.",
@@ -201,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Planner Agent chat is a separate capability from the task execution and status reporting experience.",
+      "claim": "Planner Agent chat is a separate capability from Planner Agent task execution and status reporting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
       "quote": "This article contains instructions for how to restrict access to the Planner Agent experience for task execution and status reporting in both basic and premium plans as well as the Planner Agent chat in premium plans only.",
@@ -212,43 +201,54 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 17,
       "where": "Why it matters",
       "type": "licensing",
-      "claim": "Planner basic capabilities are included in qualifying Microsoft 365 subscription plans.",
+      "claim": "Basic Planner capabilities are included in qualifying Microsoft 365 plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/planner-for-admins",
-      "quote": "Which Microsoft 365 plans include Planner and its basic capabilities? Planner in Microsoft 365 is included with the following subscription plans: Microsoft 365 Business Basic",
+      "quote": "Users with a qualifying Microsoft 365 license have access to a rich set of capabilities for individual and team work management. These capabilities include basic plan creation and editing capabilities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: defaultState; summary; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated the tenant default or what happens on arrival if administrators do nothing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner Agent default AllowPlannerCopilot'; 'AllowPlannerCopilot default enabled admin UI'. Read turn-off-planner-agent, planner-for-admins, service description and release notes; none states the initial policy value. The roadmap states availability, not a default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "front matter: defaultState; summary; Why it matters; Open questions",
+      "where": "controls[0].ui; Governance controls; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft has not stated the tenant default for Planner Agent in basic plans when nobody changes AllowPlannerCopilot.",
+      "claim": "No admin UI is documented for the tenant-wide Planner Agent switch in Planner.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Planner Agent AllowPlannerCopilot default enabled admin center UI restrict security group. Read turn-off-planner-agent, planner-for-admins, the service description and release notes; none states the initial Planner policy value. Copilot agent-store defaults concern another surface.",
+      "quote": "Searched: 'Planner Agent admin center restrict basic'; 'AllowPlannerCopilot default enabled admin UI'. Read turn-off-planner-agent and manage-copilot-agents-integrated-apps. The former gives PowerShell for Planner and directs the Microsoft Copilot experience to separate agent management.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "controls[0].note; Why it matters; Scope; Governance guidance",
-      "type": "behaviour",
-      "claim": "Planner administration requires downloading and loading the Planner Tenant Admin PowerShell module.",
+      "where": "controls[0].api; summary; Risk assessment: Security & identity; Governance controls",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration -AllowPlannerCopilot $false turns off Planner Agent for all users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/planner/prerequisites-for-powershell",
-      "quote": "Download the Planner Tenant Admin PowerShell file. Unzip it to a location you can access from PowerShell. After unblocking your plannertenantadmin.psm1, do the following to load the Planner Tenant Admin PowerShell module:",
+      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
+      "quote": "To turn off Planner Agent and Planner Agent chat for all users:\nSet-PlannerConfiguration -AllowPlannerCopilot $false",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "controls[0].note; Why it matters; Scope; Governance guidance; Governance controls; rationale: risk",
+      "where": "controls[0].note; Why it matters; Scope: Administration; Governance controls; rationale: risk",
       "type": "role",
-      "claim": "A global admin is required to run the Planner Tenant Admin PowerShell commands.",
+      "claim": "Running Planner Tenant Admin PowerShell commands requires a global admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/prerequisites-for-powershell",
       "quote": "You must be a global admin to run the Planner Tenant Admin Powershell Commands.",
@@ -257,141 +257,31 @@
     },
     {
       "n": 22,
-      "where": "Risk assessment: Data exposure",
+      "where": "controls[0].note; Why it matters; Scope: Administration; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Learn describes Planner Agent as built on Microsoft's security, compliance and privacy approach and links to Copilot privacy guidance.",
+      "claim": "Planner administration uses a separately downloaded and loaded Planner Tenant Admin PowerShell module.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
-      "quote": "Planner Agent and Planner Agent chat in premium plans are built on Microsoft's comprehensive approach to security, compliance, and privacy. For more information about security and privacy in Microsoft Copilot, see Data, Privacy, and Security for Microsoft Copilot.",
+      "source": "https://learn.microsoft.com/planner/prerequisites-for-powershell",
+      "quote": "Download the Planner Tenant Admin PowerShell file. Unzip it to a location you can access from PowerShell.\nImport-module \"<location of the plannertenantadmin.psm1 file you unzipped>\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Risk assessment: Autonomy & actions",
+      "where": "controls[0].note; Risk assessment: Change & support; Governance guidance; Governance controls",
       "type": "behaviour",
-      "claim": "Planner for admins describes Copilot and Planner Agent as helping identify risks.",
+      "claim": "Planner policy changes may take up to one hour to apply.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/planner/planner-for-admins",
-      "quote": "Keep work moving with Copilot and the Planner Agent. Identify and address risks, communicate progress, and drive work forward, while turning meeting discussions into actionable tasks.",
+      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
+      "quote": "Changes may take up to 1 hour to reflect across your organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Planner for admins describes Copilot and Planner Agent as helping address risks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/planner/planner-for-admins",
-      "quote": "Keep work moving with Copilot and the Planner Agent. Identify and address risks, communicate progress, and drive work forward, while turning meeting discussions into actionable tasks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Planner for admins describes Copilot and Planner Agent as helping communicate progress.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/planner/planner-for-admins",
-      "quote": "Keep work moving with Copilot and the Planner Agent. Identify and address risks, communicate progress, and drive work forward, while turning meeting discussions into actionable tasks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Planner for admins describes Copilot and Planner Agent as helping drive work forward.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/planner/planner-for-admins",
-      "quote": "Keep work moving with Copilot and the Planner Agent. Identify and address risks, communicate progress, and drive work forward, while turning meeting discussions into actionable tasks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[0].note; Risk assessment; Governance guidance; Governance controls",
-      "type": "behaviour",
-      "claim": "Planner policy changes may take up to one hour to apply.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
-      "quote": "The policy changes may require up to an hour to become effective.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Turning off Planner Agent also disables Facilitator's document authoring skill.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
-      "quote": "Turning off Planner Agent will also disable document authoring skill of Facilitator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "All other Facilitator skills are unaffected by turning off Planner Agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
-      "quote": "All other Facilitator skills remain unaffected.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "A separate price specific to Planner Agent in basic plans is not published in the cited product documentation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Planner Agent basic plans pricing meter Copilot Credits license. Read Planner service description, turn-off-planner-agent, planner-for-admins and release notes. These specify Copilot entitlement but no separate basic-plan Agent price; results for Studio and Cowork concern different products.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "A meter specific to Planner Agent in basic plans is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Planner Agent basic plans pricing meter Copilot Credits license. Read Planner service description and turn-off-planner-agent. The service description notes metered Graph APIs, not a Planner Agent meter; search excerpts for Studio and Cowork billing do not describe this feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[0].ui; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "No admin UI is documented for the Planner Agent tenant-wide on/off policy in Planner.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Planner Agent AllowPlannerCopilot default enabled admin center UI restrict security group; Planner Agent PlannerCopilotAllowedGroupId admin UI security group Microsoft 365 admin center. Read turn-off-planner-agent and manage-copilot-agents-integrated-apps; no UI for the Planner policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[0].api; summary; Governance controls",
-      "type": "command",
-      "claim": "Set-PlannerConfiguration -AllowPlannerCopilot $false turns off Planner Agent for all users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
-      "quote": "To turn off Planner Agent and Planner Agent chat for all users: Set-PlannerConfiguration -AllowPlannerCopilot $false",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
       "where": "controls[0].note",
       "type": "behaviour",
-      "claim": "With PlannerCopilotAllowedGroupId set to $null, AllowPlannerCopilot $true turns Planner Agent on for all users.",
+      "claim": "AllowPlannerCopilot $true with PlannerCopilotAllowedGroupId $null turns the feature on for all users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
       "quote": "| $true | $null (00000000-0000-0000-0000-000000000000) | 'ON' for all users |",
@@ -399,32 +289,32 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 25,
       "where": "controls[1].ui; Governance controls",
       "type": "absence",
-      "claim": "No admin UI is documented for setting the Planner Agent allowed security group in Planner.",
+      "claim": "No admin UI is documented for restricting Planner Agent in Planner to a security group.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Planner Agent PlannerCopilotAllowedGroupId admin UI security group Microsoft 365 admin center. Read turn-off-planner-agent and manage-copilot-agents-integrated-apps; group selection for this Planner policy is documented in PowerShell, not UI. Cowork plugin controls are a different experience.",
+      "quote": "Searched: 'Planner Agent admin center restrict basic'; 'Planner Agent basic plans block admin center'. Read turn-off-planner-agent and manage-copilot-agents-integrated-apps; group restriction in Planner is documented through PlannerCopilotAllowedGroupId, not a UI.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[1].api; Risk assessment; Governance guidance; Governance controls",
+      "n": 26,
+      "where": "controls[1].api; summary; Governance guidance: At rollout; Governance controls",
       "type": "command",
-      "claim": "Set-PlannerConfiguration -AllowPlannerCopilot $true -PlannerCopilotAllowedGroupId <security group id> restricts Planner Agent to the specified security group.",
+      "claim": "Set-PlannerConfiguration -AllowPlannerCopilot $true -PlannerCopilotAllowedGroupId <security group id> restricts access to that group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
-      "quote": "To turn on Planner Agent and Planner Agent chat for a specific security group: Set-PlannerConfiguration -AllowPlannerCopilot $true -PlannerCopilotAllowedGroupId <security group id>",
+      "quote": "To turn on Planner Agent and Planner Agent chat for a specific security group:\nSet-PlannerConfiguration -AllowPlannerCopilot $true -PlannerCopilotAllowedGroupId <security group id>",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 27,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "Members of nested groups are included in the allowed security-group scope.",
+      "claim": "Members of nested security groups are included in the group restriction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
       "quote": "Users who are members of the specified security group, including those in nested groups, will have access.",
@@ -432,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[1].note; Risk assessment; Governance controls",
+      "n": 28,
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
       "type": "behaviour",
-      "claim": "An invalid security group ID disables access for all users even when AllowPlannerCopilot is $true.",
+      "claim": "An invalid security group ID turns access off for all users even when AllowPlannerCopilot is $true.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
       "quote": "If the Security Group ID is invalid, no users will have access, even if AllowPlannerCopilot is set to $true.",
@@ -443,29 +333,29 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[2].ui",
+      "n": 29,
+      "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "User licence assignment is at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "claim": "Licences can be assigned at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "In the admin center, go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section, select the boxes for the licenses that you want to assign",
+      "quote": "In the admin center, go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[2].api",
+      "n": 30,
+      "where": "controls[2].api; Governance controls table",
       "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns the specified licence to the user.",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a user licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 31,
       "where": "controls[2].note; Governance controls",
       "type": "role",
       "claim": "Licence assignment requires at least a License or User Administrator.",
@@ -476,21 +366,153 @@
       "fix": null
     },
     {
+      "n": 32,
+      "where": "front matter: licensing; controls[2]; Cost and licensing; Risk assessment; rationale: impact",
+      "type": "licensing",
+      "claim": "Access is licensed per user through the required Microsoft Copilot licence, rather than a licence shared by every plan member.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
+      "quote": "Users must have the following license to access Planner Agent in Planner:\nA Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter and price; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a meter specific to Planner Agent in basic plans.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner Agent price credits meter'; 'Planner Agent licensing pricing basic plans'. Read the Planner service description, planner-for-admins and turn-off-planner-agent; no Planner Agent-specific meter is given. General Copilot Studio meters do not establish one for this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter and price; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a separate price specific to Planner Agent in basic plans.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner Agent licensing pricing basic plans'; 'Planner Agent price credits meter'. Read the Planner service description, planner-for-admins, turn-off-planner-agent and release notes; these give Copilot entitlement, not a separate Planner Agent price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Learn says Planner Agent is built on Microsoft's comprehensive approach to security, compliance and privacy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
+      "quote": "Planner Agent and Planner Agent chat in premium plans are built on Microsoft’s comprehensive approach to security, compliance, and privacy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Planner Agent admin page points to Data, Privacy, and Security for Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
+      "quote": "For more information about security and privacy in Microsoft Copilot, see Data, Privacy, and Security for Microsoft Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Planner for admins describes Copilot and Planner Agent as helping identify and address risks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Keep work moving with Copilot and the Planner Agent. Identify and address risks, communicate progress, and drive work forward, while turning meeting discussions into actionable tasks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Planner for admins describes Copilot and Planner Agent as helping communicate progress.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Keep work moving with Copilot and the Planner Agent. Identify and address risks, communicate progress, and drive work forward, while turning meeting discussions into actionable tasks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Planner for admins describes Copilot and Planner Agent as helping drive work forward.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Keep work moving with Copilot and the Planner Agent. Identify and address risks, communicate progress, and drive work forward, while turning meeting discussions into actionable tasks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Turning off Planner Agent also disables Facilitator's document authoring skill.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
+      "quote": "Turning off Planner Agent will also disable document authoring skill of Facilitator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Other Facilitator skills remain unaffected by turning off Planner Agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
+      "quote": "All other Facilitator skills remain unaffected.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 42,
       "where": "Governance guidance: Before rollout; Governance controls",
       "type": "command",
-      "claim": "Get-PlannerConfiguration reports the current AllowPlannerCopilot and PlannerCopilotAllowedGroupId values.",
+      "claim": "Get-PlannerConfiguration verifies the current Planner settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
-      "quote": "To verify your settings, run the following command: Get-PlannerConfiguration. AllowPlannerCopilot: True or False; PlannerCopilotAllowedGroupId: Displays the Security Group ID when these features are turned on for your organization",
+      "quote": "To verify your settings, run the following command:\nGet-PlannerConfiguration",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Get-PlannerConfiguration returns the AllowPlannerCopilot value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
+      "quote": "The value for -AllowPlannerCopilot returned by the Get-PlannerConfiguration command shows whether these features are turned on for your organization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Get-PlannerConfiguration shows PlannerCopilotAllowedGroupId.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
+      "quote": "PlannerCopilotAllowedGroupId: Displays the Security Group ID when these features are turned on for your organization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Scope: Administration",
       "type": "applicability",
-      "claim": "The Planner PowerShell instructions apply to task execution and status reporting in both basic and premium plans.",
+      "claim": "The Planner Agent admin instructions apply to task execution and status reporting in both basic and premium plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
       "quote": "This article contains instructions for how to restrict access to the Planner Agent experience for task execution and status reporting in both basic and premium plans",
@@ -498,21 +520,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The allowed security-group ID must correspond to an existing group in Microsoft Entra ID.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
-      "quote": "Ensure the Security Group ID is valid and corresponds to an existing group in Microsoft Entra ID.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Governance controls; Open questions",
+      "n": 46,
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "The Planner admin page directs readers to Microsoft 365 admin center agent management for Planner Agent in Microsoft Copilot.",
+      "claim": "The Planner Agent admin page directs readers to Manage agents in the Microsoft 365 admin center for Planner Agent in Microsoft Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
       "quote": "For information on how to manage the Planner Agent in Microsoft Copilot, please see Manage agents in the Microsoft 365 admin center.",
@@ -520,18 +531,40 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 47,
       "where": "Governance controls",
       "type": "absence",
       "claim": "The cited Manage agents in the Microsoft 365 admin center page does not mention Planner.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Planner Agent PlannerCopilotAllowedGroupId admin UI security group Microsoft 365 admin center. Opened and read the full manage-copilot-agents-integrated-apps page: no Planner reference; it describes Copilot agents generally rather than the Planner policy.",
+      "quote": "Searched: 'Planner Agent basic plans block admin center'. Opened and read manage-copilot-agents-integrated-apps in full: no Planner mention. Its general agent controls do not explicitly identify the in-Planner experience.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 48,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The security group ID used for the Planner restriction must correspond to an existing group in Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
+      "quote": "Ensure the Security Group ID is valid and corresponds to an existing group in Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Planner service description has a Microsoft 365 Copilot licence column and says unified-plan features depend on each user's licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Capability | Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\nThe features available to each user in a unified plan depend on their license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "Open questions",
       "type": "behaviour",
       "claim": "Learn says Planner Agent plans to provide the same auditing capabilities as premium plans.",
@@ -542,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 51,
       "where": "Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Users > Active users is the starting page for identifying a user's Copilot licence.",
+      "claim": "Microsoft 365 admin center > Users > Active users is the page from which administrators can identify users' Copilot licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "In the admin center, go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section",
@@ -553,37 +586,26 @@
       "fix": "Replace the abbreviated path in the first Before rollout bullet with 'Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses', matching controls[2].ui and https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users."
     },
     {
-      "n": 49,
+      "n": 52,
       "where": "Governance guidance: Before rollout; Governance controls",
       "type": "consistency",
-      "claim": "The checklist tells readers to inspect current Planner policy values without a corresponding inspection row in the controls table.",
+      "claim": "The checklist asks readers to inspect current Planner policy values without a corresponding inspection row in the controls table.",
       "status": "contradicted",
       "source": "page",
       "quote": "Run Get-PlannerConfiguration and record the AllowPlannerCopilot and PlannerCopilotAllowedGroupId values before changing anything. The table contains two Set-PlannerConfiguration rows and one licence-assignment row, but no configuration-inspection row.",
       "severity": "minor",
       "fix": "Remove the 'Run Get-PlannerConfiguration and record the AllowPlannerCopilot and PlannerCopilotAllowedGroupId values before changing anything' checklist bullet. Retain the supported Get-PlannerConfiguration explanation in Governance controls; do not add a row."
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The Planner service description includes a Microsoft 365 Copilot licence column and states that unified-plan features depend on each user's licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
-      "quote": "| Capability | Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot | ... The features available to each user in a unified plan depend on their license.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-24T11:32:46.184Z",
+    "at": "2026-12-01T20:08:05.459Z",
     "summary": {
       "links": 9,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -594,23 +616,23 @@
       },
       {
         "url": "https://learn.microsoft.com/planner/turn-off-planner-agent",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/planner/planner-for-admins",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/planner/prerequisites-for-powershell",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
@@ -619,8 +641,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-copilot-agents-integrated-apps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
@@ -639,18 +661,18 @@
         "side": "api",
         "governs": "Whether Planner Agent is on or off for all users",
         "docs": "https://learn.microsoft.com/planner/turn-off-planner-agent",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-PlannerConfiguration",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which security group can use Planner Agent",
         "docs": "https://learn.microsoft.com/planner/turn-off-planner-agent",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-PlannerConfiguration",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
@@ -683,6 +705,12 @@
       "date": "2026-11-24",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-24",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

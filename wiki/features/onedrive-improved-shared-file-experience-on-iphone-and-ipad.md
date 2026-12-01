@@ -40,6 +40,9 @@ sources:
   - title: "External sharing level for a specific user's OneDrive (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite"
     kind: "learn"
+  - title: "Export Microsoft OneDrive experience settings"
+    url: "https://learn.microsoft.com/sharepoint/export-odfb-lists"
+    kind: "learn"
 videos: []
 related: ["onedrive-find-your-group-sites-faster-with-the-new-my-sites-tab-in-onedrive-for-ios","onedrive-presentation-mode-for-pdfs-in-the-ios-app-on-ipad","m365-the-next-generation-of-file-and-folder-sharing","guest-access"]
 controls:
@@ -79,19 +82,23 @@ changes:
     note: "New briefing: two-tab Shared view planned for OneDrive on iPhone and iPad, with external sharing levels as the existing controls."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 37 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected: Scope now states that Set-SPOSite also requires site collection administrator rights; removed the unsupported reference to a previous single-list Shared view; added the OneDrive experience settings page as a source."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 35
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "36c92388e6bfeaa067d71e45b94702d9"
+  claims: 42
+  confirmed: 42
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "866447ee1e1cb1d58672a9baf671f50c"
 ---
 
 ## What's changing
@@ -121,7 +128,7 @@ A clearer **By you** list may also make people notice how much they have shared,
 - No change described: the item adds viewing, sorting and filtering, not actions taken on the user's behalf.
 
 **Change & support**
-- Users who look for shared files in the old single list will need to know which tab to open. Help desk articles and mobile training material for the Shared view need updating.
+- Prepare users to choose between the With you and By you tabs. Help desk articles and mobile training material for the Shared view need updating.
 - Microsoft Learn documents no admin setting to keep the previous layout or to switch the new one on or off at the time of writing (December 2026), so plan communication rather than a switch.
 
 ## Cost and licensing
@@ -138,7 +145,7 @@ A clearer **By you** list may also make people notice how much they have shared,
 - **Licence:** OneDrive through a Microsoft 365, Office 365, SharePoint or standalone OneDrive plan (see Cost and licensing).
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap item lists. US Government clouds are not listed on the item.
 - **Release phase:** General Availability, In development, target June CY2026.
-- **Admin roles:** none are named for the feature itself. The external sharing settings in the table are changed by a SharePoint Administrator.
+- **Admin roles:** none are named for the feature itself. The external sharing settings in the table are changed by a SharePoint Administrator. For the Set-SPOSite command in the table, Microsoft also requires the caller to be a site collection administrator.
 - **Rollout mechanics and prerequisites:** not stated, including the minimum app version.
 
 ## Governance guidance
@@ -184,13 +191,4 @@ The organisation-level OneDrive sharing level can be more restrictive than the S
 risk: Low. The roadmap item describes a new layout, sorting and filters for files already shared with or by the user, not a new way to share or reach content.
 cost: Low. OneDrive mobile features are listed in every OneDrive plan; the only cost the sources show is updating user guidance and help desk scripts.
 impact: Medium. Everyone who uses the Shared view in OneDrive on iPhone or iPad sees a changed layout; desktop, web and Android users are not named in the roadmap item.
--->
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Admin roles / role: The external sharing settings in the table are changed by a SharePoint Administrator, without stating the additional site collection role needed for its PowerShell command. | Found: You must be a SharePoint Online administrator and be a site collection administrator to run the cmdlet. | Fix: After the existing SharePoint Administrator sentence in Scope, add: 'For the Set-SPOSite command in the table, Microsoft also requires the caller to be a site collection administrator.' The requirement is documented at https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite
-- [unsupported, major] Risk assessment: Change & support / behaviour: The previous Shared view was a single list. | Found: Searched: OneDrive iPhone iPad shared files Shared tab single list previous experience. Opened Export Microsoft OneDrive experience settings; it describes shared-item views but not a previous single-list iOS layout. The roadmap states only the planned two-tab layout. | Fix: Replace 'Users who look for shared files in the old single list will need to know which tab to open.' with 'Prepare users to choose between the With you and By you tabs.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure; Governance controls / applicability: Existing sharing settings govern external sharing of OneDrive content, while the Shared list reflects shared documents and their permissions rather than a new sharing control. | Found: Shared items | A list of documents shared with the user by others. It also presents a view of the documents the user has shared with others, which is a view of the permissions the user has set on the items in their OneDrive account. | Fix: Add 'Export Microsoft OneDrive experience settings' at https://learn.microsoft.com/sharepoint/export-odfb-lists to sources for the explanation that the Shared view reflects existing sharing permissions. Keep the existing sharing-settings citations. | Source: https://learn.microsoft.com/sharepoint/export-odfb-lists
 -->

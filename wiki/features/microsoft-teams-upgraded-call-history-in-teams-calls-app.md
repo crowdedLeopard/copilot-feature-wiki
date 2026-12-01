@@ -18,7 +18,7 @@ defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "Microsoft Learn describes the Calls app, with call history and voicemail, as part of native Teams calling for Teams users, and says the Microsoft Teams Enterprise license includes native calling features. A licence or price specific to this upgrade is not yet published."
+  notes: "Microsoft Learn describes the Calls app, with call history and voicemail, as part of native Teams calling for Teams users, and says the Microsoft Teams Enterprise license includes native calling features. Microsoft's call history support page says call history is available with an Enterprise Voice or Business Voice license. A licence specific to this upgrade is not yet published."
 audiences: ["m365-admin","service-owner","change-adoption","end-user"]
 tags: ["teams","teams-phone","user-experience","retention","admin-controls","gcc","gcc-high","dod"]
 sources:
@@ -43,6 +43,9 @@ sources:
   - title: "Create and configure retention policies"
     url: "https://learn.microsoft.com/purview/create-retention-policies"
     kind: "learn"
+  - title: "View your call history in Microsoft Teams"
+    url: "https://support.microsoft.com/teams/calls-devices/view-your-call-history-in-microsoft-teams"
+    kind: "docs"
   - title: "Whether users can use calling at all, including seeing the Calls app (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy"
     kind: "learn"
@@ -81,7 +84,7 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (November 2026). MC1485056 says no admin action is required."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-01"
 roadmapModified: "2026-11-03T00:14:11"
 changes:
   - date: "2026-11-22"
@@ -94,26 +97,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
-version: 2
+  - date: "2026-12-01"
+    note: "MC1485056 now expects General Availability to finish in late January 2027; added the Enterprise Voice or Business Voice wording from the call history support page and noted that a call log retention policy covers only new call logs."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-29"
-  version: 2
+  status: "verified"
+  date: "2026-12-01"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "d9bb0d6b471da7713e3de29b971b912c"
+  hash: "bbf1e7a85e4e2e79b845e8e8a7e716a2"
 ---
 
 ## What's changing
 
 Call history in the Teams Calls app is being upgraded so that users can find and act on past calls more easily. The roadmap item says missed calls and their associated voicemails will be consolidated into a single call history entry, and that call history will grow from 100 records to up to 3,000 records or 6 months of history, whichever limit is reached first.
 
-Microsoft's notice MC1485056, published 1 October 2026, gives the rollout window. Targeted Release (Worldwide) begins in mid-November 2026 and is expected to finish in mid-November 2026. General Availability (Worldwide) begins in early November 2026 and is expected to finish in late November 2026. The notice says no admin action is required before rollout, and suggests informing users and updating internal support guidance.
+Microsoft's notice MC1485056, published 1 October 2026 and updated 1 December 2026, gives the rollout window. Targeted Release (Worldwide) begins in mid-November 2026 and is expected to finish in mid-November 2026. General Availability (Worldwide) begins in early November 2026 and is expected to finish in late January 2027 (previously late November 2026). The notice says no admin action is required before rollout, and suggests informing users and updating internal support guidance.
 
 The roadmap item has the status Rolling out, with a target date of November CY2026, and lists Desktop, Mac and Web as platforms. It is listed for Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD. Microsoft Learn has no page about this upgrade yet, so how the consolidated entry looks and behaves is known only from the roadmap and the notice.
 
@@ -126,7 +133,7 @@ Microsoft has described no admin setting for this upgrade, so if nobody acts the
 ## Risk assessment
 
 **Data exposure**
-- Each user's Calls app can show up to 3,000 records or 6 months of call history, where it showed 100 records before. The roadmap item describes a display limit. Microsoft Learn's retention page says Teams call logs are retained indefinitely by default, and that a retention policy for call logs is the way to delete them. Whether this upgrade changes retention is not stated in the sources.
+- Each user's Calls app can show up to 3,000 records or 6 months of call history, where it showed 100 records before. The roadmap item describes a display limit. Microsoft Learn's retention page says Teams call logs are retained indefinitely by default, and that a retention policy for call logs is the way to delete them. The policy applies only to new call logs created after it is configured and active. Whether this upgrade changes retention is not stated in the sources.
 - On shared or unattended computers, a longer history is visible to whoever uses that signed-in Teams session.
 
 **Security & identity**
@@ -137,11 +144,11 @@ Microsoft has described no admin setting for this upgrade, so if nobody acts the
 
 **Change & support**
 - Missed calls and their voicemails appear as one entry, so users who scan the list for separate voicemail rows will look in a different place. Update support scripts for the Calls app on Desktop, Mac and Web.
-- Rollout is staged: Targeted Release (Worldwide) in mid-November 2026 and General Availability (Worldwide) from early to late November 2026, so users in one tenant may see the change on different days.
+- Rollout is staged: Targeted Release (Worldwide) in mid-November 2026 and General Availability (Worldwide) from early November 2026 to late January 2027, so users in one tenant may see the change on different days.
 
 ## Cost and licensing
 
-**Licence.** The Teams calling overview on Microsoft Learn says the Calls app lets users place calls to other Teams users, view call history and access voicemail that is automatically set up for all Teams users. The Microsoft Teams Enterprise license includes native calling features, according to the [Teams Calling features](https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system) page. The roadmap item and MC1485056 name no licence for the upgrade. A licence requirement specific to this upgrade is not yet published.
+**Licence.** The Teams calling overview on Microsoft Learn says the Calls app lets users place calls to other Teams users, view call history and access voicemail that is automatically set up for all Teams users. The Microsoft Teams Enterprise license includes native calling features, according to the [Teams Calling features](https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system) page. Microsoft's [call history support page](https://support.microsoft.com/teams/calls-devices/view-your-call-history-in-microsoft-teams) separately says call history is available with an Enterprise Voice or Business Voice license as part of a Microsoft 365 subscription; the pages use different licensing wording. The roadmap item and MC1485056 name no licence for the upgrade. A licence requirement specific to this upgrade is not yet published.
 
 **Meter.** The roadmap item and notice describe no meter or charge for the upgraded call history.
 
@@ -184,7 +191,7 @@ Microsoft Learn documents no setting that turns this upgrade on or off, so the t
 
 **Make private calls** is all-or-nothing: Microsoft's calling policy page says it controls all calling capabilities in Teams, and the calling overview says users with it off cannot see the Calls app. Use it only if you intend to remove calling from those users. **Voicemail for inbound calls** controls whether calls route to voicemail, not how history is displayed.
 
-Teams call log retention policies are created and modified only with PowerShell and are visible but read-only in the Microsoft Purview portal; see [Create and configure retention policies](https://learn.microsoft.com/purview/create-retention-policies). The retention page says Teams call logs are retained indefinitely by default and that a retention policy for call logs deletes them; see the [Teams retention page](https://learn.microsoft.com/purview/retention-policies-teams). Both calling policy settings are changed by someone with a Teams administration role; Microsoft's calling overview says a privileged role is needed to administer Teams features.
+Teams call log retention policies are created and modified only with PowerShell and are visible but read-only in the Microsoft Purview portal; see [Create and configure retention policies](https://learn.microsoft.com/purview/create-retention-policies). The policy applies only to new call logs created after it is configured and active. The retention page says Teams call logs are retained indefinitely by default and that a retention policy for call logs deletes them; see the [Teams retention page](https://learn.microsoft.com/purview/retention-policies-teams). Both calling policy settings are changed by someone with a Teams administration role; Microsoft's calling overview says a privileged role is needed to administer Teams features.
 
 ## Open questions
 
@@ -197,11 +204,4 @@ Teams call log retention policies are created and modified only with PowerShell 
 risk: Low. The change reshapes how existing call history is shown to users; Microsoft's notice MC1485056 identifies no compliance considerations and no admin action.
 cost: Low. The only cost the sources show is admin and help-desk time to brief users; a licence or meter specific to this feature is not yet published.
 impact: High. It changes what every user of the Calls app sees in call history by default, as missed calls and voicemails merge into one entry and the history list grows.
--->
-
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing: Licence / licensing: The upgrade is treated as included native Teams calling under the Microsoft Teams Enterprise license. | Found: The Microsoft Teams Enterprise license includes native calling features [...] Support: Your call history is available if you have an Enterprise Voice or Business Voice license as part of your Microsoft 365 subscription. | Fix: Keep the native-calling entitlement, but add: 'Microsoft's call-history support page separately says call history is available with an Enterprise Voice or Business Voice license as part of a Microsoft 365 subscription; the pages use different licensing wording.' Cite https://support.microsoft.com/teams/calls-devices/view-your-call-history-in-microsoft-teams. | Source: https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system
-- [supported, minor] Risk assessment: Data exposure; Governance controls / applicability: A retention policy for Teams call logs is the documented mechanism for deleting those logs. | Found: Use a retention policy for call logs if you need to delete this data for compliance reasons. [...] Configuration: The policy applies only to new call logs that are created after the policy is configured and active. | Fix: Add to the retention-policy statement: 'The policy applies only to new call logs created after it is configured and active.' This qualification is documented at https://learn.microsoft.com/purview/create-retention-policies. | Source: https://learn.microsoft.com/purview/retention-policies-teams
 -->

@@ -83,18 +83,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 63 statements not yet confirmed"
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 59 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 64 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-01"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 57
+  claims: 64
+  confirmed: 61
   unconfirmed: 1
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "9a9df4e29cf0bf9ea90f6a5663a76762"
 ---
 
@@ -193,12 +195,13 @@ cost: Low. The only cost the sources show is admin time to review connectors; no
 impact: Medium. Users licensed for Microsoft 365 Copilot get a new source selection control in the Copilot Chat prompt area, so they will notice it and may ask why a connector is missing.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Connector health becomes visible to users in the selector. | Found: Searched: Copilot Chat connector health selector; Copilot Chat content source filter selector connector health visible. Read MC1548004, connector availability and overview; no passage describes user-visible health information. The notice describes omission of error or unpublished connectors. | Fix: Replace 'The change for an administrator is that connector display names and connector health become visible to users in the selector.' with 'Connector display names appear in the selector, and connectors in an error or unpublished state do not appear, per MC1548004.'
+- [unsupported, major] Why it matters / behaviour: Connector health becomes visible to users in the selector. | Found: Searched: Copilot Chat connector health selector; Copilot content source filter selector admin pricing health. Read MC1548004, federated overview and availability. These describe omitted unavailable connectors, not user-visible health information in the selector. | Fix: Replace 'The change for an administrator is that connector display names and connector health become visible to users in the selector.' with 'Published Graph connector display names appear in the selector; connectors in an error or unpublished state do not appear, per MC1548004.'
+- [contradicted, blocker] controls[3].api; Governance controls table / absence: No API is documented for setting which users or groups can access an individual federated connector. | Found: PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id} allowedUsersAndGroups | packageAccessEntity collection | Users/groups for whom the package is available. | Fix: Replace controls[3].api null and its rendered gap with kind 'graph', call 'PATCH /beta/copilot/admin/catalog/packages/{id}', and docs 'https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update'. Add to that row's note: 'For connector packages, the preview Package Management API sets availableTo and allowedUsersAndGroups; availableTo is required when updating allowedUsersAndGroups. Access requires a Microsoft Agent 365 licence; beta APIs are not supported for production use.' The API overview covers organization-catalog tool packages, including MCP servers; the connector availability page places federated connectors in Microsoft 365 app packages. Do not describe acquireUsersAndGroups as connector staging. | Source: https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Publisher-type availability is managed in Microsoft 365 admin center > Agents > Settings > Agent and plugin access. | Found: In the Microsoft 365 admin center, go to Agents > Settings > Agent and plugin access. Clear the publisher types you want to block: | Fix: Set controls[1].ui.path and the rendered path to 'Agents > Settings > Agent and plugin access > publisher type'. The published choices are 'Allow agents and plugins built by Microsoft', 'Allow agents and plugins built by your organization', and 'Allow agents and plugins built by external publishers', at https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Tenant-wide user access is managed in Microsoft 365 admin center > Agents > Settings > User access. | Found: User access | Agents > Settings > User access | Tenant-wide ceiling on who can use any agent or plugin, including MOS connector packages. | Fix: Set controls[2].ui.path and the rendered path to 'Agents > Settings > User access > All users / Specific users or groups / No users'. These are the deciding options documented at https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors
-- [contradicted, minor] Governance guidance: Before rollout; After rollout / consistency: Every checklist instruction to review or change a control is represented in the controls table. | Found: Review the display names of published Graph connectors; Check the health and search permissions; Re-check connector health regularly; fix the connector name or state. The table contains the selector switch and federated connector availability, not these controls. | Fix: Remove the Before rollout checklist bullets instructing display-name review and health/search-permission checks, and the After rollout bullets instructing health rechecks and name/state corrections: those controls have no table rows. Retain the verified recommendations in the prose; do not add control rows.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Publisher-type availability is managed in Microsoft 365 admin center > Agents > Settings > Agent and plugin access. | Found: In the Microsoft 365 admin center, go to Agents > Settings > Agent and plugin access. 2. Clear the publisher types you want to block: | Fix: Set controls[1].ui.path and the corresponding rendered path to 'Agents > Settings > Agent and plugin access > publisher type'. The options are 'Allow agents and plugins built by Microsoft', 'Allow agents and plugins built by your organization', and 'Allow agents and plugins built by external publishers'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Tenant-wide user access is managed in Microsoft 365 admin center > Agents > Settings > User access. | Found: User access | Agents > Settings > User access | Tenant-wide ceiling on who can use any agent or plugin, including MOS connector packages. Options: All users (default), Specific users or groups, No users. | Fix: Set controls[2].ui.path and the corresponding rendered path to 'Agents > Settings > User access > All users / Specific users or groups / No users'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors
+- [contradicted, minor] Governance guidance: Before rollout; After rollout / consistency: Every checklist instruction to review or change a control is represented in the controls table. | Found: Checklist: 'Review the display names', 'Check the health and search permissions', 'Re-check connector health regularly', 'fix the connector name or state'. Table: selector switch, publisher-type access, User access, individual staged rollout. | Fix: Remove the Before rollout bullets directing display-name review and health/search-permission checks, and the After rollout bullets directing health rechecks and name/state corrections: these controls have no table rows. Retain the verified Microsoft recommendations in the prose; do not add control rows.
 -->

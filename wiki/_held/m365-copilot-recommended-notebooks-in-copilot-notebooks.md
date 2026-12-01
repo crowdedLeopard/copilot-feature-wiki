@@ -68,19 +68,23 @@ changes:
     note: "New briefing: Recommended Notebooks in Copilot Notebooks, with the Cloud Policy control that governs notebook creation and the licence the requirements page names."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 50 statements contradicted, 4 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected the notebook-sharing statements to Microsoft's qualified wording, narrowed the data-path and identity statements, reworded the impact rationale, and removed two after-rollout steps with no matching control."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 52 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 44
-  unconfirmed: 4
-  contradicted: 2
-  attempts: 1
-  hash: "3daa78bcc73872489ae3b562b6432938"
+  claims: 52
+  confirmed: 51
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 2
+  hash: "b3be2cc58e27013d90a9e8191e0df1ae"
 ---
 
 ## What's changing
@@ -93,7 +97,7 @@ The roadmap item is **In development**, for General Availability, with a target 
 
 ## Why it matters
 
-This is a new way into an existing product rather than a new data path. A notebook created from a recommendation is still a Copilot Notebook: a `.pod` file in the user-owned SharePoint Embedded container shared with Loop My workspace, governed by the same Cloud Policy setting as every other notebook. Expect the main effect to be more notebooks created, by users who would not have started one from a blank page, and so more content in those containers and more sharing of notebooks.
+The roadmap describes a new way to create a Copilot Notebook. A notebook created from a recommendation is still a Copilot Notebook: a `.pod` file in the user-owned SharePoint Embedded container shared with Loop My workspace, governed by the same Cloud Policy setting as every other notebook. Expect the main effect to be more notebooks created, by users who would not have started one from a blank page, and so more content in those containers and more sharing of notebooks.
 
 Microsoft has not stated what happens on arrival. No source says existing notebooks or settings change. Tenants that already turned Copilot Notebooks off through Cloud Policy have the Notebooks module hidden, so the wiki's view is that those users would not reach the recommendations either; confirm this once Microsoft documents the feature.
 
@@ -101,11 +105,11 @@ Microsoft has not stated what happens on arrival. No source says existing notebo
 
 **Data exposure**
 - Recommendations draw on recent work activity. Microsoft states that Copilot presents only data that each individual can access, using the same access controls as other Microsoft 365 services, so the exposure rests on existing oversharing in SharePoint and OneDrive rather than on this feature.
-- Sharing a notebook gives the recipient access to all the files it references. If a recommended notebook is created with references already attached (Microsoft has not said), a quick share could pass on access to files the creator did not choose one by one.
+- Sharing a notebook grants access to linked files automatically where possible; some files can remain restricted if permissions cannot be updated. Referenced OneNote sections or pages require sharing the entire OneNote notebook. If a recommended notebook is created with references already attached (Microsoft has not said), a quick share could pass on access to files the creator did not choose one by one.
 - Information Barriers are not supported for content in SharePoint Embedded containers, which is where notebooks are stored. Organisations that rely on Information Barriers should already treat Copilot Notebooks as out of bounds; this feature adds nothing to change that.
 
 **Security & identity**
-- No change: Microsoft documents no new identity, connection or permission for this feature.
+- Microsoft documents no new identity, connection or permission for this feature.
 
 **Autonomy & actions**
 - The roadmap describes recommendations that the user acts on. Microsoft has not described Copilot creating notebooks without the user choosing a recommendation.
@@ -134,15 +138,13 @@ The [requirements page for Copilot Pages and Copilot Notebooks](https://learn.mi
 - Check the **Create and view Copilot Pages and Copilot Notebooks** Cloud Policy setting in the Microsoft 365 Apps admin center, and decide which groups should have Copilot Notebooks at all.
 - Confirm which licence your users hold for Copilot Notebooks, given the requirements page names both the Microsoft Copilot licence and Copilot Chat.
 - Review oversharing on the SharePoint sites and OneDrive content most used by notebook users, since suggestions reflect what each user can open.
-- Brief notebook users that sharing a notebook grants access to every file it references.
+- Brief notebook users that sharing a notebook grants access to linked files automatically where possible; some files can remain restricted if permissions cannot be updated, and referenced OneNote sections or pages require sharing the entire OneNote notebook.
 
 ### At rollout
 - Watch Message center and the Microsoft 365 Copilot release notes for this item, which would confirm the default and the activity sources used.
-- Test Recommended Notebooks with a pilot user and record what activity it suggests and whether references are pre-added.
 
 ### After rollout
-- Track SharePoint storage use, since notebook storage counts toward the organisation's quota.
-- Audit changes to the Cloud Policy configuration through Microsoft Purview, which records policy configuration creation, deletion and setting changes.
+- Test Recommended Notebooks with a pilot user and record what activity it suggests and whether references are pre-added.
 
 ## Governance controls
 
@@ -171,18 +173,13 @@ Changes take up to 90 minutes to apply where policy configurations already exist
 <!-- rationale
 risk: Low. Copilot presents only data each user can already access, and the user chooses whether to create a notebook from a recommendation; the Copilot Notebooks Cloud Policy setting can turn notebook creation off.
 cost: Low. Copilot Notebooks need a Microsoft Copilot licence (the requirements page also names Copilot Chat); nothing separate is published for this feature. Notebook storage counts against SharePoint quota.
-impact: Low. Only users who open Copilot Notebooks on the web would see recommendations, and nothing is created until a user picks one.
+impact: Low. The roadmap describes users creating notebooks from recommendations on the web. Microsoft has not documented where recommendations appear or whether anything is prepared before selection.
 -->
 
 <!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: opening sentence / behaviour: Recommended Notebooks does not introduce a new data path. | Found: Searched: 'Copilot Notebooks recommended notebooks recent work activity data processing recommendations visibility'; opened privacy, requirements and Copilot release notes. Notebook storage is documented; recommendation processing and data paths are not. | Fix: Replace 'This is a new way into an existing product rather than a new data path.' with 'The roadmap describes a new way to create a Copilot Notebook.'
-- [contradicted, blocker] Risk assessment: Data exposure; Governance guidance: Before rollout / behaviour: Sharing a notebook grants the recipient access to every file it references. | Found: Access to linked files is granted automatically where possible. Some linked files might remain restricted if permissions can't be updated. | Fix: Replace both unqualified all-files sharing statements with: 'Sharing a notebook grants access to linked files automatically where possible; some files can remain restricted if permissions cannot be updated. Referenced OneNote sections or pages require sharing the entire OneNote notebook.' These qualifications are stated at https://learn.microsoft.com/microsoft-365/loop/cpcn-permission. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-permission
-- [unsupported, major] Risk assessment: Security & identity: 'No change' / behaviour: Recommended Notebooks makes no security or identity change. | Found: Searched: '"Recommended Notebooks" "identity" "data" "automatically"'; opened notebook requirements, permissions, privacy and Copilot release notes. No passage establishes that the feature makes no identity or connection change. | Fix: Remove 'No change:' from the Security & identity bullet. Retain the narrower statement: 'Microsoft documents no new identity, connection or permission for this feature.'
+- [contradicted, blocker] controls[0].api; Governance controls table / absence: No API or automation is documented for the Copilot Pages and Copilot Notebooks policy. | Found: Controls whether users can create and view Copilot Pages and Copilot Notebooks through Microsoft 365 Copilot Chat and Copilot Actions. | Fix: Replace the unqualified automation gap with Graph call 'POST /beta/admin/configurationManagement/configurationMonitors', docs https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. Qualify it: 'Preview, tenant-level only; not group-scoped automation. The request uses mode=applyOnce and baseline.resources with resourceType=microsoft.copilot.copilotpagesnotebooks, resourceVersion=1 and properties.value="0" to disable or "1" to enable. It fails if this setting is configured in any group-level policy. The calling app requires delegated ConfigurationMonitoring.ReadWrite.All; the TCM service principal requires delegated CopilotPolicySettings.ReadWrite, and the signed-in user requires AI Administrator.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources for the resource and restrictions. Keep the existing UI group scope distinct from this tenant-only API. | Source: https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Nothing is created until a user picks a recommendation. | Found: Searched: '"Recommended Notebooks" "identity" "data" "automatically"'; read the roadmap and opened Copilot release notes. The record says users can create notebooks, not that no notebook or draft is created before selection. | Fix: Replace the impact rationale with: 'Low. The roadmap describes users creating notebooks from recommendations on the web. Microsoft has not documented where recommendations appear or whether anything is prepared before selection.'
-- [unsupported, minor] rationale: impact / behaviour: Only users who open Copilot Notebooks on the web would see recommendations. | Found: Searched: 'Copilot Notebooks recommended notebooks recent work activity data processing recommendations visibility'; opened Copilot release notes and notebook admin policies. The roadmap names Web but does not locate the recommendations or say users must first open Notebooks. | Fix: Replace the impact rationale with: 'Low. The roadmap describes users creating notebooks from recommendations on the web. Microsoft has not documented where recommendations appear or whether anything is prepared before selection.'
-- [supported, minor] Governance guidance: After rollout: auditing / behaviour: Microsoft Purview records Cloud Policy configuration creation, deletion and setting changes. | Found: When auditing is enabled, events such as the creation, deletion, modification of policy configurations, changes to configured policy settings, and adjustments to priority order are tracked. | Fix: Qualify the auditing sentence: 'When auditing is enabled, Microsoft Purview records policy configuration creation, deletion and setting changes.' | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The governance checklist's storage monitoring and policy-change auditing steps have corresponding controls-table rows. | Found: Checklist: 'Track SharePoint storage use' and 'Audit changes to the Cloud Policy configuration through Microsoft Purview'. The table has only notebook creation and the absent separate recommendation switch. | Fix: The checklist steps 'Track SharePoint storage use' and 'Audit changes to the Cloud Policy configuration through Microsoft Purview' have no matching controls-table rows. Remove these checklist instructions; retain the documented storage-cost statement in Cost and licensing.
+- [supported, minor] front matter: licensing.notes; Cost and licensing; Governance guidance; Open questions; rationale: cost / licensing: The same requirements page's licence section names Microsoft Copilot or Copilot Chat, leaving conflicting wording about Copilot Chat eligibility. | Found: ### Copilot Notebooks Users need the [Microsoft Copilot or Copilot Chat license] | Fix: After the existing description of the conflicting requirements wording, add: 'The preview Tenant Configuration Management resource reference separately says, "Copilot Notebooks also require a Microsoft 365 Copilot license."' Cite https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type. Retain the existing advice to plan on the stricter reading. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
 -->

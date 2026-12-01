@@ -91,15 +91,17 @@ changes:
     note: "Status moved to Launched on the roadmap record; re-checked the service description (Plan 3 only, Plan 5 end of sale 1 May 2026) and controls, with no admin switch for the view documented."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-11-24"
+  date: "2026-12-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0

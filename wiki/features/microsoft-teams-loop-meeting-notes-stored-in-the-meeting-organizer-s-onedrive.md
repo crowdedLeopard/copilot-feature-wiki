@@ -25,7 +25,7 @@ sources:
   - title: "Microsoft 365 Roadmap 576194"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=576194"
     kind: "roadmap"
-  - title: "MC1523076: Microsoft Teams: Loop meeting notes stored in the meeting organizer's OneDrive"
+  - title: "MC1523076: (Updated) Microsoft Teams: Loop meeting notes stored in the meeting organizer's OneDrive"
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1523076"
     kind: "message-center"
   - title: "Overview of Loop storage"
@@ -61,6 +61,9 @@ sources:
   - title: "Create holds in eDiscovery"
     url: "https://learn.microsoft.com/purview/edisc-hold-create"
     kind: "learn"
+  - title: "Data sources in eDiscovery"
+    url: "https://learn.microsoft.com/purview/edisc-data-sources"
+    kind: "learn"
 videos: []
 related: ["microsoft-teams-facilitator-in-gcc","cloud-policy","ediscovery"]
 controls:
@@ -90,7 +93,7 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (November 2026); the notice says no configuration is required."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-01"
 roadmapModified: "2026-11-11T00:51:09"
 changes:
   - date: "2026-11-22"
@@ -103,19 +106,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
-version: 2
+  - date: "2026-12-01"
+    note: "Cited eDiscovery data sources for search scoping, replaced the retention checklist step with MC1523076's review recommendation, dropped 'check both properties', and moved the rollout end to late December 2026 per MC1523076's 1 December update."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-29"
-  version: 2
+  status: "verified"
+  date: "2026-12-01"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 69
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "3e95f14639bd73a409d6a629bdc2ab44"
+  hash: "9326a601c3c1e1a1b7d5d4eef6010911"
 ---
 
 ## What's changing
@@ -124,7 +131,7 @@ For non-channel Microsoft Teams meetings, collaborative meeting notes, including
 
 Microsoft's notice MC1523076 gives the detail. Newly created notes for non-channel meetings go into the organiser's OneDrive for Business, in the Meetings folder, and the organiser owns the file even when another participant starts notes or Facilitator. Participants can keep opening and editing notes in Teams, subject to the organisation's existing sharing policies. Notes created before the change stay where they are and are not moved. Storage for channel meeting notes is not changing. The notice says no configuration change is required.
 
-The roadmap record lists the item as Rolling out with a target of November CY2026, in General Availability and Targeted Release, for Android, Desktop, iOS, Mac and Web, in Worldwide (Standard Multi-Tenant) and GCC. The notice's rollout schedule names Worldwide: rollout begins in mid-November 2026 and is expected to complete by late November 2026. It sets no act-by date.
+The roadmap record lists the item as Rolling out with a target of November CY2026, in General Availability and Targeted Release, for Android, Desktop, iOS, Mac and Web, in Worldwide (Standard Multi-Tenant) and GCC. The notice's rollout schedule names Worldwide: rollout begins in mid-November 2026 and, as updated on 1 December 2026, is expected to complete by late December 2026 (previously late November). It sets no act-by date.
 
 At the time of writing (November 2026), Microsoft Learn's Loop storage page still lists a Teams private meeting's Loop content as stored in the user's OneDrive Meetings folder, and the Facilitator page still says Facilitator data is stored in the OneDrive of the user who initiated Facilitator. Neither page yet describes the organiser rule, so what this briefing says about the new behaviour comes from the roadmap record and MC1523076.
 
@@ -138,7 +145,7 @@ The change arrives on its own: the default is on and the notice names no setting
 
 **Data exposure**
 
-- New non-channel notes, including text other participants type and Facilitator's AI-generated notes, sit in one person's OneDrive Meetings folder: the organiser's (MC1523076). Anything scoped to the note-starter's OneDrive, such as a retention policy, an eDiscovery custodian list or a hold, will not cover new notes unless it also covers the organiser. Microsoft Learn says retention policies can be scoped to individual OneDrive accounts (https://learn.microsoft.com/purview/retention-settings#locations) and that an eDiscovery hold is placed on the OneDrive accounts of the people in a case (https://learn.microsoft.com/purview/edisc-hold-create).
+- New non-channel notes, including text other participants type and Facilitator's AI-generated notes, sit in one person's OneDrive Meetings folder: the organiser's (MC1523076). Anything scoped to the note-starter's OneDrive, such as a retention policy, an eDiscovery custodian list or a hold, will not cover new notes unless it also covers the organiser. Microsoft Learn says retention policies can be scoped to individual OneDrive accounts (https://learn.microsoft.com/purview/retention-settings#locations), that an eDiscovery hold is placed on the OneDrive accounts of the people in a case (https://learn.microsoft.com/purview/edisc-hold-create), and that a search by specific data sources searches only the locations specified in the data source (https://learn.microsoft.com/purview/edisc-data-sources).
 - The SharePoint and OneDrive retention page marks Facilitator notes support as preview (https://learn.microsoft.com/purview/retention-policies-sharepoint#what's-included-for-retention-and-deletion), while the Facilitator Purview page lists it as supported (https://learn.microsoft.com/purview/ai-teams-facilitator).
 - Notes created before the change are not moved, so the same meeting series can have notes in more than one OneDrive. Check both locations when searching or placing holds.
 
@@ -170,7 +177,7 @@ Storage: Microsoft Learn says Loop files in OneDrive and SharePoint locations fo
 
 **Notes covered:** Loop-powered collaborative meeting notes and Facilitator notes, per the roadmap description.
 
-**Clouds and rollout:** the roadmap record lists Worldwide (Standard Multi-Tenant) and GCC; the notice's schedule names Worldwide, with rollout from mid-November 2026 to late November 2026. Microsoft Learn's Loop requirements page lists Loop components in Teams, including meeting notes, as available in the commercial cloud and in US government cloud environments (GCC, GCC High, DoD).
+**Clouds and rollout:** the roadmap record lists Worldwide (Standard Multi-Tenant) and GCC; the notice's schedule names Worldwide, with rollout from mid-November 2026, now expected to complete by late December 2026. Microsoft Learn's Loop requirements page lists Loop components in Teams, including meeting notes, as available in the commercial cloud and in US government cloud environments (GCC, GCC High, DoD).
 
 **Platforms:** Android, Desktop, iOS, Mac and Web, per the record.
 
@@ -181,12 +188,12 @@ Storage: Microsoft Learn says Loop files in OneDrive and SharePoint locations fo
 ### Before rollout
 
 - Find internal guidance, runbooks and helpdesk scripts that say meeting notes live in the OneDrive of whoever starts them, and rewrite them for organiser-owned storage of new non-channel notes, as MC1523076 asks.
-- Check that the retention policies, holds and eDiscovery collections you use for meeting content reach organisers' OneDrive locations, since MC1523076 asks administrators to review data location and retention policies.
+- Ask compliance owners to review the effect of organiser-owned storage on meeting-content governance, as MC1523076 recommends.
 - Check the current value of the tenant's collaborative meeting notes setting (first row below) so you know whether notes are being created at all.
 
 ### At rollout
 
-- Brief Teams champions and the helpdesk that, as the storage update reaches users during the rollout beginning in mid-November 2026 and expected to complete by late November 2026, newly created notes appear in the organiser's OneDrive Meetings folder; older notes stay where they are.
+- Brief Teams champions and the helpdesk that, as the storage update reaches users during the rollout beginning in mid-November 2026 and now expected to complete by late December 2026, newly created notes appear in the organiser's OneDrive Meetings folder; older notes stay where they are.
 - Run a test meeting in which someone other than the organiser starts notes and Facilitator, then confirm which OneDrive holds the file and that participants can open it.
 
 ### After rollout
@@ -209,7 +216,7 @@ Storage: Microsoft Learn says Loop files in OneDrive and SharePoint locations fo
 
 No row below chooses where notes are stored: Microsoft Learn documents no setting that selects between the organiser's and the note-starter's OneDrive, and the notice says no configuration is required. The collaborative meeting notes property decides whether notes can be created, for the whole tenant, so it is a switch for the feature and not a way to keep the old location.
 
-Microsoft Learn's admin policies page gives two places for this. IsCollabMeetingNotesFluidEnabled is described there as controlling collaborative meeting notes creation in Teams and applying to the entire tenant, and the Facilitator page names it for AI-generated notes; but that page's creation-path table lists IsLoopEnabled for a Teams private meeting, so check both properties. For notes created in Teams New Calendar, the same page says the SharePoint property does not apply and lists the Cloud Policy settings Create and view Loop files in Microsoft apps that support Loop and Create and view Loop files in Outlook instead (https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration).
+Microsoft Learn's admin policies page gives two places for this. IsCollabMeetingNotesFluidEnabled is described there as controlling collaborative meeting notes creation in Teams and applying to the entire tenant, and the Facilitator page names it for AI-generated notes; but that page's creation-path table lists IsLoopEnabled for a Teams private meeting. For notes created in Teams New Calendar, the same page says the SharePoint property does not apply and lists the Cloud Policy settings Create and view Loop files in Microsoft apps that support Loop and Create and view Loop files in Outlook instead (https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration).
 
 Blocking Facilitator stops Facilitator, not Loop notes started by people.
 
@@ -224,11 +231,4 @@ Blocking Facilitator stops Facilitator, not Loop notes started by people.
 risk: Medium. Newly created notes move from the note-starter's OneDrive to the organiser's, so retention, hold and leaver handling that assumes the starter's OneDrive no longer matches where new notes are; Microsoft's notice asks administrators to review this.
 cost: Low. Microsoft's notice and the roadmap item name no new licence or charge; the cost is admin time to update guidance, plus where the files count against OneDrive storage. Microsoft Learn says Loop files in OneDrive follow that location's quotas.
 impact: Medium. Anyone who starts notes in a meeting they did not organise stops owning the file, and organisers become owners of files others created. The notes experience in Teams is described as unchanged for participants.
--->
-
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / applicability: An eDiscovery investigation scoped to the note-starter's data locations does not automatically search the organiser's OneDrive. | Found: When you create a search by using specific data sources, you search only the locations specified in the data source. | Fix: Cite https://learn.microsoft.com/purview/edisc-data-sources for the eDiscovery custodian/data-source scoping statement. | Source: https://learn.microsoft.com/purview/edisc-data-sources
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control the checklist tells readers to check is represented in the controls table. | Found: Check that the retention policies, holds and eDiscovery collections ... reach organisers' OneDrive locations; so check both properties. The table contains only collaborative notes creation, Facilitator availability and the storage-choice gap. | Fix: Replace the retention/hold/collection checklist bullet with 'Ask compliance owners to review the effect of organiser-owned storage on meeting-content governance, as MC1523076 recommends.' Remove 'so check both properties' from Governance controls because IsLoopEnabled has no row. Do not add rows.
 -->
