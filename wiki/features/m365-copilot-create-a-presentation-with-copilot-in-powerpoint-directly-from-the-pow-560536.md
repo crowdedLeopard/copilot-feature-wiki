@@ -115,15 +115,17 @@ changes:
     note: "Corrected the managed-Mac control: added the Intune admin center preference-file path and the Graph beta update call in place of the preference tuple; added the full Cloud Policy path and its supported roles."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -218,8 +220,8 @@ cost: Low. No new licence or meter is documented for this entry point; the only 
 impact: Medium. It appears by default on PowerPoint Home for eligible PowerPoint for Mac users, a defined group rather than the whole organisation.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].api; Governance controls table / command: PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId} updates the existing Intune macOSCustomAppConfiguration used for the preference. | Found: Update the properties of a macOSCustomAppConfiguration object. [...] PATCH https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations/{deviceConfigurationId} [...] bundleId [...] configurationXml | Fix: Append to controls[2].note: 'The Graph request body sets bundleId to com.microsoft.office and configurationXml to the UTF-8 encoded preference XML containing OfficeExperiencesAnalyzingContentPreference with Boolean FALSE.' These properties are documented at https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta and already explained in the prose. | Source: https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta
+- [supported, minor] controls[2].api; Governance controls table / command: PATCH /beta/deviceManagement/deviceConfigurations/{deviceConfigurationId} updates an existing macOSCustomAppConfiguration. | Found: Update the properties of a macOSCustomAppConfiguration object. [...] PATCH https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations/{deviceConfigurationId} [...] bundleId [...] configurationXml | Fix: Append to controls[2].note: 'The Graph request body sets bundleId to com.microsoft.office and configurationXml to the UTF-8 encoded preference XML containing OfficeExperiencesAnalyzingContentPreference with Boolean FALSE.' The same explanation is already in the prose. | Source: https://learn.microsoft.com/graph/api/intune-deviceconfig-macoscustomappconfiguration-update?view=graph-rest-beta
 -->

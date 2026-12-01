@@ -5,7 +5,7 @@ slug: "intune-rbac"
 summary: "Intune RBAC is the permission model of the Intune admin center. Roles say what an administrator may do, scope groups say whose users and devices they may manage, and scope tags say which policies, apps and devices they can see."
 created: "2026-12-01"
 updated: "2026-12-01"
-version: 1
+version: 2
 tags: ["intune-rbac","intune","least-privilege","endpoint-security","endpoint-privilege-management","microsoft-graph","delegation"]
 covers: ["scope-tags"]
 sources:
@@ -17,6 +17,9 @@ sources:
     kind: "learn"
   - title: "Create a custom role in Intune"
     url: "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role"
+    kind: "learn"
+  - title: "Step 10 - Create and assign a custom RBAC role in Microsoft Intune"
+    url: "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/quickstart-custom-role"
     kind: "learn"
   - title: "Use role-based access control (RBAC) and scope tags for distributed IT"
     url: "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/scope-tags"
@@ -45,6 +48,12 @@ sources:
   - title: "Create operationApprovalPolicy"
     url: "https://learn.microsoft.com/graph/api/intune-rbac-operationapprovalpolicy-create?view=graph-rest-beta"
     kind: "docs"
+  - title: "enableTenantPerPermissionsScopeTagSetting action"
+    url: "https://learn.microsoft.com/graph/api/intune-deviceconfig-devicemanagement-enabletenantperpermissionsscopetagsetting?view=graph-rest-beta"
+    kind: "docs"
+  - title: "enableUnlicensedAdminstrators action"
+    url: "https://learn.microsoft.com/graph/api/intune-deviceconfig-devicemanagement-enableunlicensedadminstrators?view=graph-rest-beta"
+    kind: "docs"
 related: ["microsoft-intune-additional-granular-rbac-controls-to-manage-antivirus-firewall-bitlocker","microsoft-intune-windows-enrollment-attestation","microsoft-intune-intune-suite-endpoint-privilege-management-virtual-account-support","microsoft-intune-enrollment-time-grouping-for-ios-ipados-automated-device-enrollment","role-groups","security-roles"]
 controls:
   - governs: "Which permissions a custom Intune role grants"
@@ -57,7 +66,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/deviceManagement/roleDefinitions"
       docs: "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0"
-    note: "Permissions are set in the rolePermissions property. Built-in roles cannot be edited."
+    note: "Permissions are set in the rolePermissions property. Built-in roles cannot be edited. The quickstart also has you select Intune role from the Create drop-down."
   - governs: "Which administrators hold a role and which users or devices they manage"
     scope: "group"
     ui:
@@ -69,7 +78,7 @@ controls:
       call: "POST /v1.0/deviceManagement/roleAssignments"
       docs: "https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0"
     note: "Admin groups go in members, scope groups in resourceScopes. Least privileged built-in role: Intune Role Administrator."
-  - governs: "Scope tags and the devices they are assigned to"
+  - governs: "Scope tag definitions"
     scope: "tenant"
     ui:
       surface: "Microsoft Intune admin center"
@@ -79,20 +88,23 @@ controls:
       kind: "graph"
       call: "POST /beta/deviceManagement/roleScopeTags"
       docs: "https://learn.microsoft.com/graph/api/intune-rbac-rolescopetag-create?view=graph-rest-beta"
-    note: "Needs the Entra Intune Administrator role. Beta API."
+    note: "Needs the Entra Intune Administrator role. Beta API. The API creates the tag only; it does not assign devices."
   - governs: "Whether each role assignment's permissions stay within its own scope tags (Scoped permissions)"
     scope: "tenant"
     ui:
       surface: "Microsoft Intune admin center"
       path: "Tenant administration > Roles > Settings > Scoped permissions"
       docs: "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/scope-tags"
-    api: null
-    note: "Opt-in public preview; cannot be undone. Run the Permissions Assessment Report on the same page first."
+    api:
+      kind: "graph"
+      call: "POST /beta/deviceManagement/enableTenantPerPermissionsScopeTagSetting"
+      docs: "https://learn.microsoft.com/graph/api/intune-deviceconfig-devicemanagement-enabletenantperpermissionsscopetagsetting?view=graph-rest-beta"
+    note: "Opt-in public preview; cannot be undone. Run the Permissions Assessment Report on the same page first. Beta API; requires DeviceManagementServiceConfig.ReadWrite.All."
   - governs: "Second-administrator approval for changes to roles (Multi Admin Approval)"
     scope: "tenant"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Tenant administration > Multi Admin Approval > Access policies > Create"
+      path: "Tenant administration > Multi Admin Approval > Access policies > Create > Basics > Profile type > Approvers"
       docs: "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval"
     api:
       kind: "graph"
@@ -105,27 +117,34 @@ controls:
       surface: "Microsoft Intune admin center"
       path: "Tenant administration > Roles > Administrator Licensing > Allow access to unlicensed admins"
       docs: "https://learn.microsoft.com/intune/fundamentals/licensing"
-    api: null
-    note: "Only needed in tenants created before July 2021. Cannot be undone. Needs the Entra Intune Administrator role."
+    api:
+      kind: "graph"
+      call: "POST /beta/deviceManagement/enableUnlicensedAdminstrators"
+      docs: "https://learn.microsoft.com/graph/api/intune-deviceconfig-devicemanagement-enableunlicensedadminstrators?view=graph-rest-beta"
+    note: "Only needed in tenants created before July 2021. Cannot be undone. Needs the Entra Intune Administrator role. Beta API; requires DeviceManagementServiceConfig.ReadWrite.All."
 confidence: "high"
-dependents: 8
+dependents: 9
 changes:
   - date: "2026-12-01"
     note: "New page: how Intune roles, role assignments and scope tags work, the Scoped permissions preview, and where each control sits."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 98 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-01"
+    note: "Corrected: Graph APIs now listed for Scoped permissions and unlicensed admin access; the scope tag API row narrowed to tag creation; Graph permissions stated per operation; Default scope tag and licensing dates qualified."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 93
+  claims: 110
+  confirmed: 109
   unconfirmed: 0
-  contradicted: 5
-  attempts: 1
-  hash: "fbcc6fee7d43f3ce066fb6171a28bd46"
+  contradicted: 1
+  attempts: 0
+  hash: "387d0c8be74c3908f9c4e484d3aa5d11"
 ---
 
 ## What it is
@@ -145,7 +164,7 @@ Built-in roles, such as Help Desk Operator, Policy and Profile Manager, Endpoint
 
 Several Microsoft Entra roles also reach into Intune. Intune Administrator (shown as Intune Service Administrator in Microsoft Graph and PowerShell) and Global Administrator have read/write access to all Intune data; Security Administrator has read-only access with full permissions for the Endpoint security node. Intune RBAC does not apply to Entra roles, so an Intune Administrator has full access whatever scope tags they hold.
 
-An object with no tag gets the **Default** scope tag, and an object an administrator creates inherits all of that administrator's scope tags.
+An untagged object that supports scope tags gets the **Default** scope tag, and an object an administrator creates inherits all of that administrator's scope tags.
 
 ## Why it matters
 
@@ -155,7 +174,7 @@ Permissions from several groups add up and there is no deny permission. By defau
 
 ## Cost and licensing
 
-- **Administrators:** unlicensed admin access is on by default for tenants created after July 2021; older tenants need an Intune licence for each administrator unless **Allow access to unlicensed admins** is turned on. That setting cannot be undone.
+- **Administrators:** the licensing page says unlicensed admin access is on by default for tenants created after July 2021; older tenants need an Intune licence for each administrator unless **Allow access to unlicensed admins** is turned on. That setting cannot be undone. The RBAC overview instead describes unlicensed access by user-account creation after June 2021.
 - **Microsoft Graph:** the Intune RBAC APIs require an active Intune licence for the tenant.
 - **Just-in-time access:** Privileged Identity Management (PIM) for the Intune Administrator role needs Microsoft Entra ID P2 or Microsoft Entra ID Governance.
 - A separate charge or meter for roles, role assignments or scope tags is not documented.
@@ -179,16 +198,16 @@ Permissions from several groups add up and there is no deny permission. By defau
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which permissions a custom Intune role grants</strong><br><small>Tenant</small><br><small class="controls__note">Permissions are set in the rolePermissions property. Built-in roles cannot be edited.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › All roles › Create › Basics › Permissions <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceManagement/roleDefinitions</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which permissions a custom Intune role grants</strong><br><small>Tenant</small><br><small class="controls__note">Permissions are set in the rolePermissions property. Built-in roles cannot be edited. The quickstart also has you select Intune role from the Create drop-down.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › All roles › Create › Basics › Permissions <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceManagement/roleDefinitions</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which administrators hold a role and which users or devices they manage</strong><br><small>Group</small><br><small class="controls__note">Admin groups go in members, scope groups in resourceScopes. Least privileged built-in role: Intune Role Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › All roles › role › Assignments › + Assign › Basics › Admin Groups › Scope (Groups) › Scope (Tags) <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceManagement/roleAssignments</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Scope tags and the devices they are assigned to</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Entra Intune Administrator role. Beta API.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › Scope (Tags) › Create › Basics › Assignments <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/scope-tags" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/roleScopeTags</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-rolescopetag-create?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether each role assignment's permissions stay within its own scope tags (Scoped permissions)</strong><br><small>Tenant</small><br><small class="controls__note">Opt-in public preview; cannot be undone. Run the Permissions Assessment Report on the same page first.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › Settings › Scoped permissions <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/scope-tags" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Second-administrator approval for changes to roles (Multi Admin Approval)</strong><br><small>Tenant</small><br><small class="controls__note">Approver groups go in approverGroupIds and the protected area in policyType. Beta API.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Multi Admin Approval › Access policies › Create <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/operationApprovalPolicies</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-operationapprovalpolicy-create?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether administrators need an Intune licence to use the admin center</strong><br><small>Tenant</small><br><small class="controls__note">Only needed in tenants created before July 2021. Cannot be undone. Needs the Entra Intune Administrator role.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › Administrator Licensing › Allow access to unlicensed admins <a href="https://learn.microsoft.com/intune/fundamentals/licensing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Scope tag definitions</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Entra Intune Administrator role. Beta API. The API creates the tag only; it does not assign devices.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › Scope (Tags) › Create › Basics › Assignments <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/scope-tags" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/roleScopeTags</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-rolescopetag-create?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether each role assignment's permissions stay within its own scope tags (Scoped permissions)</strong><br><small>Tenant</small><br><small class="controls__note">Opt-in public preview; cannot be undone. Run the Permissions Assessment Report on the same page first. Beta API; requires DeviceManagementServiceConfig.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › Settings › Scoped permissions <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/scope-tags" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/enableTenantPerPermissionsScopeTagSetting</code> <a href="https://learn.microsoft.com/graph/api/intune-deviceconfig-devicemanagement-enabletenantperpermissionsscopetagsetting?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Second-administrator approval for changes to roles (Multi Admin Approval)</strong><br><small>Tenant</small><br><small class="controls__note">Approver groups go in approverGroupIds and the protected area in policyType. Beta API.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Multi Admin Approval › Access policies › Create › Basics › Profile type › Approvers <a href="https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/operationApprovalPolicies</code> <a href="https://learn.microsoft.com/graph/api/intune-rbac-operationapprovalpolicy-create?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether administrators need an Intune licence to use the admin center</strong><br><small>Tenant</small><br><small class="controls__note">Only needed in tenants created before July 2021. Cannot be undone. Needs the Entra Intune Administrator role. Beta API; requires DeviceManagementServiceConfig.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Tenant administration › Roles › Administrator Licensing › Allow access to unlicensed admins <a href="https://learn.microsoft.com/intune/fundamentals/licensing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceManagement/enableUnlicensedAdminstrators</code> <a href="https://learn.microsoft.com/graph/api/intune-deviceconfig-devicemanagement-enableunlicensedadminstrators?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-**Roles needed.** Intune Role Administrator is the least privileged built-in role for managing roles and assignments; a custom role needs Roles (Assign, Create, Delete, Read, Update) and Organization (Read). Creating, updating or deleting scope tags needs the Entra Intune Administrator role. Turning on Scoped permissions needs a custom role with Organization Update, which no built-in Intune role includes, or Intune Administrator. Graph calls need DeviceManagementRBAC.ReadWrite.All.
+**Roles needed.** Intune Role Administrator is the least privileged built-in role for managing roles and assignments; a custom role needs Roles (Assign, Create, Delete, Read, Update) and Organization (Read). Creating, updating or deleting scope tags needs the Entra Intune Administrator role. Turning on Scoped permissions needs a custom role with Organization Update, which no built-in Intune role includes, or Intune Administrator. Role-definition, role-assignment and scope-tag creation require DeviceManagementRBAC.ReadWrite.All; use each operation reference for other calls.
 
 **How they interact.** A role grants actions; the assignment's Scope (Groups) limits whose users and devices; scope tags limit which objects are visible. An administrator can assign only scope tags they hold and target only groups in their own Scope (Groups). Multi Admin Approval adds a second approver for role changes; app-only callers can be excluded from it, which bypasses the approval for that resource type.
 
@@ -208,20 +227,11 @@ Permissions from several groups add up and there is no deny permission. By defau
 
 - Which is the current limit of unlicensed admins per security group: 1,000 or 350? Microsoft's two pages differ.
 - The custom role page asks for the Entra Intune Service Administrator role to create or assign roles, while the assignment page names Intune Role Administrator. Which applies to custom role creation?
-- When will Scoped permissions become the default, and is there a Graph API for the setting?
+- When will Scoped permissions become the default?
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].api / command: POST /beta/deviceManagement/roleScopeTags governs both scope tags and the devices they are assigned to. | Found: Create a new roleScopeTag object. | displayName | String | The display or friendly name of the Role Scope Tag. | | description | String | Description of the Role Scope Tag. | | Fix: Narrow controls[2].governs to 'Scope tag definitions' in front matter and the rendered table, and append to its note: 'The API creates the tag only; it does not assign devices.' The cited create operation has no assignment property. Device assignments instead use the separate action documented at https://learn.microsoft.com/graph/api/intune-rbac-rolescopetag-assign?view=graph-rest-beta . | Source: https://learn.microsoft.com/graph/api/intune-rbac-rolescopetag-create?view=graph-rest-beta
-- [contradicted, blocker] controls[3].api; Open questions: Graph API / absence: Microsoft has not documented an API for enabling Scoped permissions. | Found: This action will enable per permissions scope tag on the tenant. POST https://graph.microsoft.com/beta/deviceManagement/enableTenantPerPermissionsScopeTagSetting | Fix: Set controls[3].api to kind 'graph', call 'POST /beta/deviceManagement/enableTenantPerPermissionsScopeTagSetting', and docs 'https://learn.microsoft.com/graph/api/intune-deviceconfig-devicemanagement-enabletenantperpermissionsscopetagsetting?view=graph-rest-beta'. Update the rendered table. Append 'Beta API; requires DeviceManagementServiceConfig.ReadWrite.All.' to the note. Remove 'and is there a Graph API for the setting?' from Open questions. | Source: https://learn.microsoft.com/graph/api/intune-deviceconfig-devicemanagement-enabletenantperpermissionsscopetagsetting?view=graph-rest-beta
-- [contradicted, blocker] controls[5].api / absence: Microsoft has not documented an API for enabling unlicensed administrator access. | Found: Upon enabling, users assigned as administrators via Role Assignment Memberships will no longer require an assigned Intune license. POST https://graph.microsoft.com/beta/deviceManagement/enableUnlicensedAdminstrators | Fix: Set controls[5].api to kind 'graph', call 'POST /beta/deviceManagement/enableUnlicensedAdminstrators', and docs 'https://learn.microsoft.com/graph/api/intune-deviceconfig-devicemanagement-enableunlicensedadminstrators?view=graph-rest-beta'. Preserve Microsoft's spelling 'Adminstrators'. Update the rendered table and append 'Beta API; requires DeviceManagementServiceConfig.ReadWrite.All.' to the note. | Source: https://learn.microsoft.com/graph/api/intune-deviceconfig-devicemanagement-enableunlicensedadminstrators?view=graph-rest-beta
-- [contradicted, blocker] Governance controls: Roles needed / role: Graph calls need DeviceManagementRBAC.ReadWrite.All. | Found: One of the following permissions is required to call this API. Delegated (work or school account) | DeviceManagementRBAC.Read.All, DeviceManagementRBAC.ReadWrite.All Application | DeviceManagementRBAC.Read.All, DeviceManagementRBAC.ReadWrite.All | Fix: Replace the blanket sentence with 'Role-definition, role-assignment and scope-tag creation require DeviceManagementRBAC.ReadWrite.All; use each operation reference for other calls.' The approval-policy creation reference also accepts DeviceManagementRBAC.Read.All, while the two enable actions identified in this verdict require DeviceManagementServiceConfig.ReadWrite.All. | Source: https://learn.microsoft.com/graph/api/intune-rbac-operationapprovalpolicy-create?view=graph-rest-beta
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: Default scope tag / behaviour: An object with no tag gets the Default scope tag. | Found: The default scope tag is automatically added to all untagged objects that support scope tags. | Fix: Replace with 'An untagged object that supports scope tags gets the Default scope tag.' The page already lists unsupported object types later; carry that qualification into this sentence. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/scope-tags
-- [supported, minor] Why it matters: Windows enrollment attestation example / applicability: Windows enrollment attestation includes an RBAC-controlled device action. | Found: To use the Attest device action, you require a role based permission known as Remote tasks: Indicates mobile device management (MDM) attestation if device is capable for it. | Fix: Add the missing Microsoft sources used by the examples and cross-product comparison: https://learn.microsoft.com/intune/device-enrollment/windows/attestation ; https://learn.microsoft.com/intune/device-configuration/endpoint-security/manage-policies ; https://learn.microsoft.com/purview/purview-permissions ; https://learn.microsoft.com/power-platform/admin/security-roles-privileges . These support the attestation example, granular endpoint-security transition, Purview role groups and Dataverse security roles respectively. | Source: https://learn.microsoft.com/intune/device-enrollment/windows/attestation#attest-device-action
-- [supported, minor] Cost and licensing: Administrators; controls[5].note / default: Unlicensed admin access is enabled by default for tenants created after July 2021. | Found: This access is enabled by default for tenants created after July 2021 and applies to all administrator roles, including Intune administrators and Microsoft Entra administrators. | Fix: Attribute the July rule explicitly to the licensing page and add: 'The RBAC overview instead describes unlicensed access by user-account creation after June 2021.' Both sources are already cited: https://learn.microsoft.com/intune/fundamentals/licensing and https://learn.microsoft.com/intune/fundamentals/role-based-access-control/overview . | Source: https://learn.microsoft.com/intune/fundamentals/licensing
-- [supported, minor] controls[0].ui / admin-path: The custom-role permission path is Microsoft Intune admin center > Tenant administration > Roles > All roles > Create > Basics > Permissions. | Found: choose Tenant administration > Roles > All roles > Create. 2. On the Basics page, enter a name and description for the new role, then choose Next. 3. On the Permissions page, choose the permissions you want to use with this role. | Fix: The cited article supports the printed route, but https://learn.microsoft.com/intune/fundamentals/role-based-access-control/quickstart-custom-role#create-a-custom-role additionally says to select 'Intune role' from the Create drop-down. Add this documented alternate step to the row note and cite that page. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role
-- [supported, minor] controls[4].ui / admin-path: Multi Admin Approval access-policy creation starts at Tenant administration > Multi Admin Approval > Access policies > Create in the Intune admin center. | Found: go to Tenant administration > Multi Admin Approval > Access policies > select Create. 2. On Basics, enter a Name, and optional Description. For Profile type, select from available options. | Fix: The path reaches the correct creation wizard but stops before its controls. Extend it to 'Tenant administration > Multi Admin Approval > Access policies > Create > Basics > Profile type (Role) > Approvers' in front matter and the rendered table; the cited article identifies the Role policy type and the Approvers page. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval
-- [contradicted, minor] What to check: list Entra role holders / consistency: Every control reviewed in What to check has a controls-table row. | Found: What to check: 'List who holds Intune Administrator or Global Administrator'. The controls table covers Intune role definitions, assignments, scope tags, Scoped permissions, MAA and administrator licensing, but not Entra role membership. | Fix: The checklist step 'List who holds Intune Administrator or Global Administrator and move routine work to Intune roles' has no corresponding Entra role-membership control row. This is a checklist/table coverage finding only; do not add a new unverified row as part of this correction.
+- [supported, minor] Why it matters; Governance controls: Watching it / behaviour: The attestation, granular endpoint-security, file-elevation, Purview and Dataverse statements rely on Microsoft pages missing from sources. | Found: Intune is transitioning from using the unified *Security baselines* permission for all endpoint security workloads to granular permissions for individual policy types. | Fix: Add these supporting URLs to sources: https://learn.microsoft.com/intune/device-enrollment/windows/attestation ; https://learn.microsoft.com/intune/device-configuration/endpoint-security/manage-policies ; https://learn.microsoft.com/intune/epm/manage-support-approvals ; https://learn.microsoft.com/purview/purview-permissions ; https://learn.microsoft.com/power-platform/admin/security-roles-privileges . | Source: https://learn.microsoft.com/intune/device-configuration/endpoint-security/manage-policies
+- [contradicted, minor] What to check: Entra role holders and Multi Admin Approval app exclusions / consistency: Every control the checklist asks readers to review has a corresponding control in the table. | Found: List who holds Intune Administrator or Global Administrator ... review its app exclusions. The table covers Intune role definitions and assignments and approval policies, not Entra role membership or application exclusions. | Fix: The first checklist bullet's review of Entra Intune Administrator and Global Administrator holders has no matching control row. The sixth bullet's review of app exclusions also has no matching control row. Remove those review instructions from What to check; retain 'Move routine work to Intune roles' and 'Decide whether role changes should need Multi Admin Approval'.
 -->

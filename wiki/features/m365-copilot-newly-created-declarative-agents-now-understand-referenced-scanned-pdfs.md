@@ -104,15 +104,17 @@ changes:
     note: "Corrected after the independent check: cost rating changed from low to variable, because SharePoint-grounded declarative agents can be billed in Copilot Credits under usage-based billing."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-01"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -209,8 +211,8 @@ cost: Variable. SharePoint-grounded declarative agents can use usage-based billi
 impact: Medium. Makers and users of declarative agents grounded in SharePoint libraries of scans, such as contracts, forms and archived records, notice better answers; other users see no change.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot reaches Restricted Content Discovery. | Found: In the SharePoint admin center, expand Sites and select Active sites. Select the site you want to configure. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the cited path. Add to the row note: 'Microsoft's Get ready for Microsoft 365 Copilot and agents with SharePoint Advanced Management page calls this setting Restrict content discovery.' Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing, which says 'Under Restrict content discovery, select On.' | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] controls[1].ui; Governance controls / admin-path: SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot reaches Restricted Content Discovery. | Found: In the SharePoint admin center, expand Sites and select Active sites. Select the site you want to configure. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the cited path. Add to the row note: 'Microsoft's Get ready for Microsoft Copilot and agents with SharePoint Advanced Management page calls this setting Restrict content discovery.' Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing, which says 'Under Restrict content discovery, select On.' | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

@@ -2,9 +2,9 @@
   "slug": "microsoft-teams-open-and-collaborate-on-pages-in-teams",
   "roadmapId": 580886,
   "title": "Microsoft Teams: open, edit and discuss shared pages inside Teams",
-  "status": "verified-with-gaps",
-  "date": "2026-11-26",
-  "version": 3,
+  "status": "verified",
+  "date": "2026-12-01",
+  "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
   "attempts": 0,
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 56,
-    "confirmed": 56,
+    "claims": 65,
+    "confirmed": 65,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 3
+    "minor": 0
   },
-  "summary": "The briefing passes: its roadmap facts and existing Loop controls are supported, and it does not infer a default or a new feature-specific switch. Minor corrections should acknowledge differences between Microsoft's permissions and Cloud Policy pages and cite the Copilot Pages policy reference.",
+  "summary": "The briefing matches the roadmap's January 2027 targets and correctly documents the existing Loop controls. It distinguishes those controls and product licensing requirements from the still-undocumented default, licensing details and switch for opening shared pages in Teams.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
+      "where": "summary; What's changing; Scope: Users",
       "type": "record",
-      "claim": "Microsoft plans to let users open pages already shared in a Teams chat or channel inside Teams.",
+      "claim": "Microsoft plans to let users open a page shared in a Teams chat inside Teams.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When someone shares a page in chat or a channel, you can open it in Teams, edit, and discuss with teammates.",
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; Risk assessment",
+      "where": "summary; What's changing; Scope: Users",
       "type": "record",
-      "claim": "The planned experience lets users edit the shared page in Teams.",
+      "claim": "Microsoft plans to let users open a page shared in a Teams channel inside Teams.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When someone shares a page in chat or a channel, you can open it in Teams, edit, and discuss with teammates.",
@@ -48,9 +48,9 @@
     },
     {
       "n": 3,
-      "where": "title; summary; What's changing",
+      "where": "title; summary; What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The planned experience lets users discuss shared pages with teammates.",
+      "claim": "Users will be able to edit shared pages inside Teams.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When someone shares a page in chat or a channel, you can open it in Teams, edit, and discuss with teammates.",
@@ -59,9 +59,20 @@
     },
     {
       "n": 4,
-      "where": "summary; What's changing; Risk assessment; Governance guidance",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Users can choose the main Teams window or a new window for the planned page experience.",
+      "claim": "Users will be able to discuss shared pages with teammates inside Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When someone shares a page in chat or a channel, you can open it in Teams, edit, and discuss with teammates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing; Risk assessment: Change & support; Governance guidance",
+      "type": "record",
+      "claim": "Users can choose to open a page in the main Teams window or a new window.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Open a page in your main Teams window or a new window, whichever works best for you.",
@@ -69,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -80,8 +91,8 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: targetDate; What's changing; Scope",
+      "n": 7,
+      "where": "front matter: targetDate; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "General availability is targeted for January CY2027.",
       "status": "supported",
@@ -91,8 +102,8 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: previewDate; What's changing; Scope",
+      "n": 8,
+      "where": "front matter: previewDate; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "Preview is targeted for January CY2027.",
       "status": "supported",
@@ -102,21 +113,21 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "n": 9,
+      "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The record lists General Availability, Preview and Targeted Release.",
+      "claim": "The record lists General Availability and Preview as release phases.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\", \"Targeted Release\"]",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: platforms; What's changing; Scope",
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The listed platforms are Desktop, Mac and Web; Mobile is not listed.",
+      "claim": "The record lists Desktop, Mac and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
@@ -124,10 +135,21 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: clouds; What's changing; Risk assessment; Scope",
+      "n": 11,
+      "where": "Scope: Platforms",
       "type": "record",
-      "claim": "The listed clouds are Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "claim": "Mobile is not listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: clouds; What's changing; Risk assessment: Change & support; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
@@ -135,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 13,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap's more-information link is the support article on managing pages and Loop components in channels.",
@@ -146,10 +168,21 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 14,
       "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this specific opening-pages feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams \"open and collaborate\" \"pages\"; \"Teams\" \"opening shared pages\". Opened Loop admin configuration, requirements and the linked Teams support article; none describes the roadmap's new main-window/new-window capability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap does not specify whether Copilot Pages are included.",
+      "claim": "The roadmap does not say whether shared Copilot Pages are included.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When someone shares a page in chat or a channel, you can open it in Teams, edit, and discuss with teammates.",
@@ -157,76 +190,54 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes user actions, not autonomous actions.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When someone shares a page in chat or a channel, you can open it in Teams, edit, and discuss with teammates. Open a page in your main Teams window or a new window, whichever works best for you.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the specific planned shared-page opening experience.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams shared pages open 580886; Pages in Teams opening shared pages license price default admin policy. Read Loop admin configuration, requirements and channel pages support; results describe existing integrations, not this roadmap experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
+      "n": 16,
       "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
       "type": "default",
-      "claim": "The default is unknown: Microsoft has not stated what this feature does on arrival.",
+      "claim": "The default state of opening shared pages in Teams is unknown.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams shared page open default Loop; Pages in Teams opening shared pages default admin policy. Read roadmap, channel pages support and Loop admin configuration. Existing Loop defaults are stated, but the new opening experience's default is not.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether the new experience replaces today's browser or Loop app opening behaviour.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams shared page open default Loop; Teams opening pages policy. Read roadmap and channel pages support; Loop components ecosystem search excerpt describes browser links, but no text describes replacement by this planned experience.",
+      "quote": "Searched: Teams \"open\" \"pages\" \"580886\" default license admin policy; \"Teams\" \"shared page\" \"default\" \"policy\". Read the record, Loop admin configuration and Teams support article; no default for the new opening experience was stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The support article describes the channel pages as Loop pages.",
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the new experience replaces today's shared-link opening behaviour.",
       "status": "supported",
-      "source": "https://support.microsoft.com/en-us/teams/teams-channels/manage-pages-and-loop-components-in-channels",
-      "quote": "In the Loop page you want to copy, select Share > Page link. ... Paste your Loop page link into the text box, and select Add page.",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"opening shared pages\"; Teams \"open and collaborate\" \"pages\". Read the roadmap record and linked Teams support article; neither specifies replacement of browser or Loop-app opening.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "A user creates a channel page through the channel header's Add a tab > New page.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The support article describes channel pages as Loop pages.",
       "status": "supported",
       "source": "https://support.microsoft.com/en-us/teams/teams-channels/manage-pages-and-loop-components-in-channels",
-      "quote": "Find the channel you want to work in and select Add a tab in the channel header. Select New page.",
+      "quote": "In the Loop page you want to copy, select Share > Page link.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "A page can be created in a channel through Add a tab > New page.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/teams/teams-channels/manage-pages-and-loop-components-in-channels",
+      "quote": "Find the channel you want to work in and select Add a tab in the channel header. 2. Select New page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Pages created through a channel are found in that channel's Shared tab.",
+      "claim": "Pages created through a channel are listed in that channel's Shared tab.",
       "status": "supported",
       "source": "https://support.microsoft.com/en-us/teams/teams-channels/manage-pages-and-loop-components-in-channels",
       "quote": "You can find all pages created through a channel in that channel's Shared tab.",
@@ -234,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 21,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The support article says users with channel access can see and contribute to a created channel page.",
+      "claim": "Users with access to a channel can see its created pages.",
       "status": "supported",
       "source": "https://support.microsoft.com/en-us/teams/teams-channels/manage-pages-and-loop-components-in-channels",
       "quote": "Once a page is created or a Loop component is sent, all users who have access to the channel will be able to see and contribute to it.",
@@ -245,32 +256,76 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "The Loop admin page says components are always shared as editable, even when other files' default share links are view-only.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
-      "quote": "the components are always shared as editable by others, even if your organization is set to create shareable links that have view-only permissions as the default value for other file types.",
-      "severity": "minor",
-      "fix": "After that sentence add: 'Microsoft's Loop permissions page also documents page and component sharing with edit or read-only access; the admin page's statement should not be read as granting every recipient edit access.' Cite https://learn.microsoft.com/microsoft-365/loop/loop-permission."
-    },
-    {
       "n": 22,
-      "where": "Why it matters; rationale: risk",
-      "type": "absence",
-      "claim": "No source describes a change to existing sharing, permissions or storage for this feature.",
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Users with access to a channel can contribute to its created pages.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams shared page open default Loop; Pages in Teams opening shared pages license price default admin policy. Read roadmap, channel pages support, Loop storage and permissions; no description of a new sharing, permission or storage mechanism was found.",
+      "source": "https://support.microsoft.com/en-us/teams/teams-channels/manage-pages-and-loop-components-in-channels",
+      "quote": "Once a page is created or a Loop component is sent, all users who have access to the channel will be able to see and contribute to it.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a new place to open already-shared content, not a new sharing or data-access mechanism.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When someone shares a page in chat or a channel, you can open it in Teams, edit, and discuss with teammates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The Loop admin page says components are shared as editable even when other file types default to view-only links.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
+      "quote": "the components are always shared as editable by others, even if your organization is set to create shareable links that have view-only permissions as the default value for other file types.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Loop page and component sharing can grant edit or read-only access rather than necessarily granting every recipient edit access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-permission",
+      "quote": "Page and Component Sharing: Grants access to a specific page (not the whole workspace) with options for edit or read-only access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "No source states that the new opening experience changes existing permissions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"opening shared pages\"; Teams \"open and collaborate\" \"pages\". Read the record, Teams support article, Loop permissions and admin configuration; no permission change for this feature was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "No source states that the new opening experience changes existing storage.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"opening shared pages\"; Teams \"open and collaborate\" \"pages\". Read the record, Teams support article and Loop storage; no storage change for this feature was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Loop content is stored in OneDrive, SharePoint or SharePoint Embedded.",
+      "claim": "Loop files are stored in OneDrive, SharePoint or SharePoint Embedded.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/loop-storage",
       "quote": "Loop content is stored in SharePoint, OneDrive, and SharePoint Embedded.",
@@ -278,21 +333,21 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 29,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The channel support article locates channel pages in SharePoint for deletion.",
+      "claim": "Channel page content can be located and deleted in SharePoint.",
       "status": "supported",
       "source": "https://support.microsoft.com/en-us/teams/teams-channels/manage-pages-and-loop-components-in-channels",
-      "quote": "To delete the content: 1. Locate the Loop page in SharePoint. 2. Hover over the item and select More options > Delete",
+      "quote": "To delete the content: 1. Locate the Loop page in SharePoint. 2. Hover over the item and select More options > Delete, then confirm you want to Delete again.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Existing SharePoint retention rules govern Loop content stored in SharePoint.",
+      "claim": "Existing SharePoint retention policy governs Loop content stored in SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/loop-storage",
       "quote": "When content is stored in SharePoint, the standard SharePoint IT policy is applied. Learn more about OneDrive and SharePoint Retention and Deletion.",
@@ -300,21 +355,21 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 31,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Organizational sharing settings govern Loop page and component sharing.",
+      "claim": "Organizational sharing settings remain controls for Loop page and component sharing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/loop-permission",
-      "quote": "Page and Component Sharing: Grants access to a specific page (not the whole workspace) with options for edit or read-only access. The user can choose to use a company share link or people-specific share link, based on your organizational sharing settings.",
+      "quote": "The user can choose to use a company share link or people-specific share link, based on your organizational sharing settings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 32,
       "where": "Risk assessment: Security & identity; controls[1].note; Governance controls",
       "type": "applicability",
-      "claim": "Loop creation controls do not restrict access to existing files or workspaces.",
+      "claim": "The Loop creation controls do not restrict access to existing Loop files or workspaces.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
       "quote": "However, these admin controls don't restrict access to existing Loop files or workspaces.",
@@ -322,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 33,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
-      "claim": "The Loop admin page points to Conditional Access to block access to existing Loop content.",
+      "claim": "Microsoft's Loop admin page directs administrators to Conditional Access for blocking access to existing Loop content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
       "quote": "To block access to existing Loop content or the Loop application, use Conditional Access policies.",
@@ -333,21 +388,43 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[0].api; Governance controls; Open questions",
-      "type": "command",
-      "claim": "Set-SPOTenant -IsLoopEnabled $false is a SharePoint Online PowerShell call disabling Loop components in Teams.",
+      "n": 34,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap does not describe autonomous actions or say what happens automatically on arrival.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-      "quote": "Module: Microsoft.Online.SharePoint.PowerShell Module. ... -IsLoopEnabled ... Controls whether Loop components are available in Microsoft Teams. PARAMVALUE: True | False",
+      "source": "roadmap record",
+      "quote": "When someone shares a page in chat or a channel, you can open it in Teams, edit, and discuss with teammates. Open a page in your main Teams window or a new window, whichever works best for you.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[0].note; Why it matters; Risk assessment; Governance controls",
+      "n": 35,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "command",
+      "claim": "Set-SPOTenant -IsLoopEnabled $false is a SharePoint Online PowerShell call that disables Loop component creation and integration in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Module: Microsoft.Online.SharePoint.PowerShell Module. -IsLoopEnabled: Controls whether Loop components are available in Microsoft Teams. PARAMVALUE: True | False",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No admin UI equivalent for the Teams Loop component switch is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Loop IsLoopEnabled admin center UI setting. Opened Loop admin configuration and Set-SPOTenant; Teams components use SharePoint PowerShell, while the admin-center checkbox controls workspace creation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note; Why it matters; Risk assessment: Change & support; Governance controls",
       "type": "applicability",
-      "claim": "IsLoopEnabled controls Teams Loop creation and integration tenant-wide.",
+      "claim": "IsLoopEnabled applies to the entire tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
       "quote": "This property controls Loop component creation and integration in Microsoft Teams. It applies to the entire tenant and can't be configured at the user level.",
@@ -355,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[0].note; Risk assessment: Change & support",
+      "n": 38,
+      "where": "controls[0].note; Risk assessment: Change & support; Governance controls",
       "type": "applicability",
-      "claim": "Teams Loop settings cannot be configured per user or scoped to a group for a pilot.",
+      "claim": "The Teams Loop switch cannot be configured per user, so it does not offer a per-group pilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
       "quote": "Admin controls can be applied to specific groups or the entire tenant, except for Teams-related settings, which always apply tenant-wide.",
@@ -366,76 +443,21 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[0].note; Scope: Roles",
-      "type": "role",
-      "claim": "Set-SPOTenant requires a SharePoint Online administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-      "quote": "You must be a SharePoint Online administrator to run the cmdlet.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[0].ui",
-      "type": "absence",
-      "claim": "No admin UI is documented for the Teams IsLoopEnabled control.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Loop IsLoopEnabled admin UI settings Teams creation SharePoint. Read Loop admin configuration and Set-SPOTenant; the Teams creation control is documented through SharePoint PowerShell, not an admin UI.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
+      "n": 39,
       "where": "controls[0].note; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated whether IsLoopEnabled specifically governs the new shared-page opening experience.",
+      "claim": "Microsoft has not stated whether IsLoopEnabled governs this new shared-page opening experience.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Pages in Teams opening shared pages admin policy; Loop IsLoopEnabled admin UI settings Teams creation SharePoint. Read roadmap, channel support and Loop admin configuration; existing component integration is documented, not this new opening operation.",
+      "quote": "Searched: Teams \"open\" \"pages\" \"580886\" default license admin policy; \"Teams\" \"opening shared pages\". Read Loop admin configuration and Set-SPOTenant; their component-integration wording does not identify this new page-opening experience.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[1].ui; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Loop workspace creation is configured in Microsoft 365 admin center > Home > Org settings > Services > Loop > Loop workspaces.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
-      "quote": "Navigate to Home > Org settings > Services > Loop. Choose your desired state for Loop workspaces via the checkbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[1].note; Scope: Roles",
-      "type": "role",
-      "claim": "Office Apps Administrator, Security Administrator or Global Administrator can change the admin center Loop setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
-      "quote": "Sign in to the Microsoft 365 admin center as Office Apps Administrator, Security Administrator, or Global Administrator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The admin center checkbox configures Create Loop workspaces in Loop for all users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
-      "quote": "The Microsoft Admin Center configures the Cloud Policy setting Create Loop workspaces in Loop, described in the next section, targeted at All users (your full tenant).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
+      "n": 40,
       "where": "controls[1].governs; Governance controls",
       "type": "applicability",
-      "claim": "Create Loop workspaces in Loop governs workspace creation including Teams channel workspaces.",
+      "claim": "Create Loop workspaces in Loop controls workspace creation, including Teams channel workspaces.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
       "quote": "Loop workspaces creation | Cloud Policy | Create Loop workspaces in Loop | Applies to: Loop workspaces, including Teams channel workspaces.",
@@ -443,142 +465,65 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[1].api",
-      "type": "absence",
-      "claim": "No API or PowerShell equivalent is documented for setting Create Loop workspaces in Loop.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Create Loop workspaces in Loop Graph API PowerShell Cloud Policy; Cloud Policy Graph Loop configure policy API. Read Loop admin configuration, Cloud Policy overview and Set-SPOTenant reference; no operation setting this Cloud Policy was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[2]; summary; Governance controls; rationale: impact",
-      "type": "absence",
-      "claim": "No feature-specific switch for opening shared pages inside Teams is documented on either UI or automation surfaces.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Pages in Teams opening shared pages default admin policy; Teams opening pages policy; Loop IsLoopEnabled admin UI settings. Read roadmap, channel support, Loop admin configuration and Teams policies search excerpts; no feature-specific switch was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 41,
-      "where": "Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "Get-SPOTenant without arguments retrieves the tenant state, including IsLoopEnabled.",
+      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "The workspace-creation checkbox is at Microsoft 365 admin center > Home > Org settings > Services > Loop > Loop workspaces.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
-      "quote": "To check if Loop components are enabled, run Get-SPOTenant without any arguments. Verify the value of IsLoopEnabled is true.",
+      "quote": "Navigate to Home > Org settings > Services > Loop. 3. Choose your desired state for Loop workspaces via the checkbox.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Governance guidance: Before rollout",
+      "where": "controls[1].note; Scope: Roles",
       "type": "role",
-      "claim": "Get-SPOTenant requires a SharePoint Online administrator.",
+      "claim": "Office Apps Administrator, Security Administrator or Global Administrator can configure the Loop setting in the Microsoft 365 admin center.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spotenant",
-      "quote": "You must be a SharePoint Online administrator to run the cmdlet.",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
+      "quote": "Sign in to the Microsoft 365 admin center as Office Apps Administrator, Security Administrator, or Global Administrator.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "Governance guidance: After rollout",
-      "type": "applicability",
-      "claim": "Microsoft says Loop components must be disabled in all tenant regions for consistent results.",
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API or automation equivalent for Create Loop workspaces in Loop is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
-      "quote": "If your organization has multiple regions (that is, organization URLs), you need to disable loop components for all the regions to have consistent results across the organization.",
+      "source": null,
+      "quote": "Searched: \"Create Loop workspaces in Loop\" \"API\" \"PowerShell\"; \"Loop workspaces\" \"cloud policy\" \"Microsoft Graph\" API; \"Loop\" \"workspace creation\" \"API\" \"officeCloudPolicy\". Read Loop admin configuration and Cloud Policy overview; no setting-write API found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "The Loop admin page gives config.office.com > Customization > Policy Management > policy configuration > Choose the scope > group > Configure Settings > Create Loop workspaces in Loop for group scoping.",
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Microsoft 365 admin center checkbox configures Create Loop workspaces in Loop for all users in the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
-      "quote": "Select Customization from the left pane. Select Policy Management. Create a new policy configuration or edit an existing one. From the Choose the scope dropdown list, choose either All users or select the group for which you want to apply the policy.",
-      "severity": "minor",
-      "fix": "After the path add: 'The Cloud Policy overview describes selecting Add Groups on Choose the scope before Configure Settings: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy.' This acknowledges the different group-selection steps without invalidating the cited Loop route."
+      "quote": "The Microsoft Admin Center configures the Cloud Policy setting Create Loop workspaces in Loop, described in the next section, targeted at All users (your full tenant).",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 45,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The Loop admin page says Teams creation and integration checks SharePoint properties, whereas channel workspace creation uses Cloud Policy.",
+      "where": "controls[2].ui and controls[2].api; summary; Governance controls; rationale: impact",
+      "type": "absence",
+      "claim": "No UI or API switch specific to opening shared pages inside Teams is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
-      "quote": "Teams creation and integration | SharePoint property | See Settings management for Loop components in Teams | Teams only checks the settings in this row.",
+      "source": null,
+      "quote": "Searched: Teams \"open\" \"pages\" \"580886\" default license admin policy; \"Teams\" \"shared page\" \"default\" \"policy\"; \"Teams\" \"opening shared pages\". Read Loop admin configuration, Set-SPOTenant and Teams support article; no feature-specific switch found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "front matter: licensing; Cost and licensing; Open questions",
-      "type": "licensing",
-      "claim": "The included licensing model rests on the product's existing Loop entitlements rather than a published feature-specific add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-requirements",
-      "quote": "Loop components license | OneDrive or SharePoint license. Loop workspaces license | Loop with workspaces service plan",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost; Open questions",
-      "type": "absence",
-      "claim": "No licensing requirement specific to this planned opening experience is published, including which general Loop entitlement applies.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams pages Loop license pricing; Pages in Teams opening shared pages license price default admin policy. Read Loop requirements, storage and admin configuration, channel support, and Teams licensing excerpts; no entitlement or meter specific to this roadmap option was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "The Loop admin page states that Loop storage counts against the organization's SharePoint quota.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
-      "quote": "Storage counts against your organization's SharePoint quota.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Change & support; Scope; Open questions",
-      "type": "availability",
-      "claim": "The Loop requirements page lists workspaces as unavailable in GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-requirements",
-      "quote": "US government cloud environments (GCC, GCC High, DoD) ... Loop workspaces ... ❌ Not available",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Open questions",
-      "type": "applicability",
-      "claim": "Copilot Pages have the separate Cloud Policy setting Create and view Copilot Pages and Copilot Notebooks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "Copilot Pages and Copilot Notebooks creation | Cloud Policy: Create and view Copilot Pages and Copilot Notebooks | Enabled",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration to sources, titled 'Admin policies for Copilot Pages and Copilot Notebooks', and cite it on the existing sentence naming that policy."
-    },
-    {
-      "n": 51,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions",
       "type": "licensing",
-      "claim": "The Loop requirements page lists a OneDrive or SharePoint license for Loop components.",
+      "claim": "Microsoft lists a OneDrive or SharePoint license for Loop components.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/loop-requirements",
       "quote": "Loop components license | OneDrive or SharePoint license",
@@ -586,21 +531,109 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 47,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions",
       "type": "licensing",
-      "claim": "The Loop requirements page lists the Loop with workspaces service plan for Loop workspaces.",
+      "claim": "Microsoft lists the Loop with workspaces service plan for Loop workspaces.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/loop-requirements",
-      "quote": "Loop workspaces license | Loop with workspaces service plan",
+      "quote": "Loop workspaces license | Loop with workspaces service plan (see eligible licenses)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included under the existing product licensing requirements described in the notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-requirements",
+      "quote": "Loop components license | OneDrive or SharePoint license; Loop workspaces license | Loop with workspaces service plan (see eligible licenses)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "No license specific to the new opening-pages feature has been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"shared pages\" \"license\" \"meter\"; Teams \"open\" \"pages\" \"580886\" default license admin policy. Read Loop requirements, Loop admin configuration and Teams support article; no feature-specific license stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published which Loop component or workspace licensing requirement applies specifically to opening a shared page in Teams.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"shared pages\" \"license\" \"meter\"; \"Teams\" \"opening shared pages\". Read Loop requirements and Teams support article; they do not map the new opening experience to one of the two Loop entitlements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to this feature is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"shared pages\" \"license\" \"meter\". Read Loop requirements, Loop storage and Teams support article; no feature-specific meter was stated. Loop storage distinguishes developer SharePoint Embedded billing from Loop storage quota management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Indirect costs; rationale: cost",
+      "type": "cost",
+      "claim": "Loop file storage counts against the organization's SharePoint quota.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
+      "quote": "Loop components and their integrations are powered by .loop files (earlier releases created .fluid files), stored in OneDrive, SharePoint, or SharePoint Embedded. Storage counts against your organization's SharePoint quota.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
+      "where": "controls[0].note; Scope: Roles",
+      "type": "role",
+      "claim": "Set-SPOTenant must be run by a SharePoint Online administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "You must be a SharePoint Online administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Running Get-SPOTenant without arguments and reading IsLoopEnabled checks whether Loop components are enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
+      "quote": "To check if Loop components are enabled, run Get-SPOTenant without any arguments. Verify the value of IsLoopEnabled is true.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Get-SPOTenant must be run by a SharePoint Online administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spotenant",
+      "quote": "You must be a SharePoint Online administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Loop real-time collaboration requires allowing WebSocket traffic to *.svc.ms and *.office.com.",
+      "claim": "Loop real-time collaboration requires allowing WebSocket traffic to *.svc.ms.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/loop-requirements",
       "quote": "Allow WebSocket traffic to *.svc.ms and *.office.com endpoints. WebSocket connections enable real-time collaboration features including live editing, presence indicators, and shared cursors.",
@@ -608,10 +641,21 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 57,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Loop requires an Exchange Online mailbox for full functionality including @mentions and workspace sharing.",
+      "claim": "Loop real-time collaboration requires allowing WebSocket traffic to *.office.com.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-requirements",
+      "quote": "Allow WebSocket traffic to *.svc.ms and *.office.com endpoints. WebSocket connections enable real-time collaboration features including live editing, presence indicators, and shared cursors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "An Exchange Online mailbox is required for full functionality including @mentions and workspace sharing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/loop-requirements",
       "quote": "For full functionality including @mentions and workspace sharing, users need an Exchange Online mailbox.",
@@ -619,37 +663,92 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Risk assessment: Change & support; Scope: Clouds",
-      "type": "availability",
-      "claim": "The Loop requirements page lists Loop components in Teams chats, channels, chat notes and meeting notes as available in GCC, GCC High and DoD.",
+      "n": 59,
+      "where": "Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "Microsoft says multiregion organizations must disable Loop components in every region for consistent results.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-requirements",
-      "quote": "US government cloud environments (GCC, GCC High, DoD) ... Loop components in Teams (chat, channels, chat notes, meeting notes) ... ✅ Available",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
+      "quote": "If your organization has multiple regions (that is, organization URLs), you need to disable loop components for all the regions to have consistent results across the organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "No meter specific to this planned opening experience is documented as of November 2026.",
+      "n": 60,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The Loop admin policy table says Teams creation and integration checks the SharePoint properties rather than Cloud Policy alone.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams pages Loop license pricing; Pages in Teams opening shared pages license price default admin policy. Read Loop requirements, storage and admin configuration, channel support, and Teams licensing excerpts; no feature-specific meter was found.",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
+      "quote": "Teams creation and integration | SharePoint property | See Settings management for Loop components in Teams | Teams only checks the settings in this row.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: Cloud Policy route",
+      "type": "admin-path",
+      "claim": "The Loop Cloud Policy route goes through config.office.com > Customization > Policy Management > policy configuration > Choose the scope > group > Configure Settings > Create Loop workspaces in Loop, with Add Groups identified in the following sentence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
+      "quote": "Select Customization from the left pane. 3. Select Policy Management. 4. Create a new policy configuration or edit an existing one. 5. From the Choose the scope dropdown list, choose either All users or select the group for which you want to apply the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls: Cloud Policy route",
+      "type": "behaviour",
+      "claim": "Cloud Policy uses Add Groups on Choose the scope before Configure Settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "To add groups, select Add Groups and choose the relevant groups. ... On the Configure Settings page, select the policies that you want to include in the policy configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Open questions: Copilot Pages",
+      "type": "applicability",
+      "claim": "Copilot Pages have their own Cloud Policy setting, Create and view Copilot Pages and Copilot Notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Copilot Pages and Copilot Notebooks creation | Cloud Policy: Create and view Copilot Pages and Copilot Notebooks | Enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risk assessment: Change & support; Scope: Clouds; Open questions",
+      "type": "availability",
+      "claim": "The Loop requirements matrix lists Loop workspaces as unavailable in GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-requirements",
+      "quote": "US government cloud environments (GCC, GCC High, DoD) ... Loop workspaces | Available [Commercial cloud] | Not available [US government cloud environments]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Risk assessment: Change & support; Scope: Clouds",
+      "type": "availability",
+      "claim": "The Loop requirements matrix lists Loop components in Teams chats, channels, chat notes and meeting notes as available in GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-requirements",
+      "quote": "US government cloud environments (GCC, GCC High, DoD) ... Loop components in Teams (chat, channels, chat notes, meeting notes) | Available [Commercial cloud] | Available [US government cloud environments]",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T06:53:59.639Z",
+    "at": "2026-12-01T04:02:08.769Z",
     "summary": {
-      "links": 10,
-      "unreachable": 7,
+      "links": 11,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -665,23 +764,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/loop/loop-requirements",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spotenant",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
@@ -690,18 +789,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/loop/loop-storage",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/loop/loop-permission",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/control-access-from-unmanaged-devices",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -710,16 +814,16 @@
         "side": "api",
         "governs": "Loop component creation and integration in Teams chats and channels",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-SPOTenant",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether users can create Loop workspaces, including Teams channel workspaces",
         "docs": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Home",
           "Org settings",
@@ -727,13 +831,7 @@
           "Loop",
           "Loop workspaces"
         ],
-        "missing": [
-          "Home",
-          "Org settings",
-          "Services",
-          "Loop",
-          "Loop workspaces"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -749,6 +847,12 @@
       "date": "2026-11-26",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
+      "status": "verified-with-gaps",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

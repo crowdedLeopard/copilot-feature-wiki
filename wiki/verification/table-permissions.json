@@ -1,0 +1,1223 @@
+{
+  "slug": "table-permissions",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "Table permissions: which Dataverse records can a Power Pages visitor see or change?",
+  "status": "held",
+  "date": "2026-12-01",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-01",
+    "reasons": [
+      "2 blocking findings (claims 61, 76)"
+    ]
+  },
+  "counts": {
+    "claims": 89,
+    "confirmed": 86,
+    "unconfirmed": 0,
+    "contradicted": 3,
+    "blocker": 2,
+    "major": 0,
+    "minor": 7
+  },
+  "summary": "Hold: the governance notes say Web API column permissions apply to every request, although enhanced authorization bypasses them. The plug-in identity statement also omits Microsoft's explicit exception for plug-ins configured to run as another user. The REST endpoints flagged by the pre-check are documented operations, not invented commands.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "In Power Pages design studio, Security > Protect > Table permissions > table permission opens the permission editor.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "On the left pane in the Protect section, select Table permissions to view table permissions.\n3. Select the table permission that you want to edit",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "PATCH /api/data/v9.2/mspp_entitypermissions(<mspp_entitypermissionid>) updates table-permission configuration using the named privilege and scope properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_entitypermission",
+      "quote": "PATCH /mspp_entitypermissions(mspp_entitypermissionid)",
+      "severity": "minor",
+      "fix": "Add mspp_entitylogicalname to the body-property list in controls[0].note: the reference identifies it as Table Name. The existing PATCH method, entity set, identifier and other named properties are documented."
+    },
+    {
+      "n": 3,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Security > Protect > Table permissions > table permission > More commands > Deactivate deactivates a permission in design studio.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "Select the table permission that you want to deactivate/activate or delete.\n4. Select More commands (...), and then select Deactivate or Delete.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "PATCH /api/data/v9.2/mspp_entitypermissions(<mspp_entitypermissionid>) can update statecode and statuscode to activate or deactivate a permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_entitypermission",
+      "quote": "PATCH /mspp_entitypermissions(mspp_entitypermissionid)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Portal Management app > Security > Web Roles > New > Anonymous Users Role configures the anonymous default role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/create-web-roles",
+      "quote": "If unauthenticated users should have this role by default, select Yes for Anonymous Users Role.",
+      "severity": "minor",
+      "fix": "Qualify the UI surface and opening-app note: 'For standard data model sites, use Portal Management; for enhanced data model sites, use Power Pages Management. In the matching app, go to Security > Web Roles > New > Anonymous Users Role.' The cited create-web-roles page uses Portal Management generically, but https://learn.microsoft.com/troubleshoot/power-platform/power-pages/troubleshoot-portal-management-app explicitly distinguishes the two apps."
+    },
+    {
+      "n": 6,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "PATCH /api/data/v9.2/mspp_webroles(<mspp_webroleid>) sets mspp_anonymoususersrole or mspp_authenticatedusersrole.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_webrole",
+      "quote": "PATCH /mspp_webroles(mspp_webroleid)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Portal Management app > Website > Site settings > New creates a site setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/configure/configure-site-settings",
+      "quote": "Using the Portal Management app, select Site settings under the Website section.\n2. To create a new setting, select New.",
+      "severity": "minor",
+      "fix": "Qualify the surface as 'Portal Management (standard data model) / Power Pages Management (enhanced data model)' while retaining Website > Site settings > New. The cited page uses Portal Management generically; https://learn.microsoft.com/troubleshoot/power-platform/power-pages/troubleshoot-portal-management-app says enhanced sites must use Power Pages Management."
+    },
+    {
+      "n": 8,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "POST /api/data/v9.2/mspp_sitesettings creates site settings with mspp_name and mspp_value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_sitesetting",
+      "quote": "POST /mspp_sitesettings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "In Power Pages, site > ... > Admin center > Edit > Enable Enhanced Authorization reaches the enhanced authorization switch.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+      "quote": "Select Edit next to the site details.\n4. Select the Enable Enhanced Authorization check box and save.",
+      "severity": "minor",
+      "fix": "Include the initial environment selection: surface 'Power Pages', path 'environment > site > ... > Admin center > Edit > Enable Enhanced Authorization'. The existing path reaches the correct control but omits the environment selection documented before choosing the site."
+    },
+    {
+      "n": 10,
+      "where": "controls[4].api; Open questions",
+      "type": "absence",
+      "claim": "An API or CLI operation to enable enhanced authorization is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Power Pages enhanced authorization Power Platform API pac pages enable authorization mspp_website'; opened the enablement article, Websites API operations, pac power-pages reference and mspp_website columns; no enablement operation or property found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Table permissions grant site users access to Dataverse records through their web roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/assign-table-permissions",
+      "quote": "Table permissions assigned to web roles allow members of the web role to access data that's stored in Dataverse tables.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What it is",
+      "type": "default",
+      "claim": "Dataverse record access is automatically restricted across forms, lists, Liquid, the Portals Web API and other Power Pages components.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "Access to Dataverse records is automatically restricted in Power Pages when using forms, lists, Liquid, the Portals Web API, and other components accessing Dataverse tables.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What it is > How a permission is built",
+      "type": "behaviour",
+      "claim": "A table permission specifies its table, access type, privileges and applicable web roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "Change table permission details, such as the name, table, access type, privileges, and applicable roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What it is > How a permission is built",
+      "type": "behaviour",
+      "claim": "The privileges are Read, Write, Create, Delete, Append and Append To.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_entitypermission",
+      "quote": "DisplayName | Append ... DisplayName | Append To ... DisplayName | Create ... DisplayName | Delete ... DisplayName | Read ... DisplayName | Write",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What it is > How a permission is built",
+      "type": "default",
+      "claim": "Each of the six privilege Boolean columns defaults to No in the Dataverse reference.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_entitypermission",
+      "quote": "DefaultValue | False |\n| True Label | Yes |\n| False Label | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What it is > access type table: Global; Why it matters",
+      "type": "behaviour",
+      "claim": "Global access grants the selected privileges for all records in the table to the selected roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "Global access - Applies the selected table permission and privileges to the users from the selected roles for all records.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What it is > access type table: Contact",
+      "type": "behaviour",
+      "claim": "Contact access covers records associated with the signed-in user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "Contact access - Applies the selected table permission and privileges to the users from the selected role associated to the signed-in user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What it is > access type table: Account",
+      "type": "behaviour",
+      "claim": "Account access covers records associated with the signed-in user's account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "Account access - Applies the selected table permission and privileges to the users from the selected role associated to the signed-in user's account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What it is > access type table: Self",
+      "type": "behaviour",
+      "claim": "Self access covers only the user's own Contact record.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "Self access - Applies the selected table permission and privileges to the users from the selected role for only their own Contact record.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What it is > access type table: Parent",
+      "type": "availability",
+      "claim": "The Parent access type is available only in the Portal Management app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "The Parent access type is only available in the Portal Management app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What it is > access type table: Parent; child permissions",
+      "type": "behaviour",
+      "claim": "Child permissions extend a parent permission through a relationship to the child's table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "Relationship between the table for primary table permission, and the selected table for the child permission",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What it is > access type table: Custom",
+      "type": "behaviour",
+      "claim": "Custom access covers records satisfying a FetchXML filter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "With custom access, the selected table permissions and privileges are applied only to records that satisfy the configured filter criteria and are associated with the assigned web roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What it is > access type table: Custom; Risks and limits",
+      "type": "availability",
+      "claim": "The Custom access type is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "Custom access type (Preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What it is > child permissions",
+      "type": "role",
+      "claim": "Child table permissions inherit their web roles from the parent permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "Roles (These roles are inherited from the parent table permission. To add or remove roles, edit the parent table permission instead.)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What it is > How a permission is built",
+      "type": "behaviour",
+      "claim": "A table permission without an associated web role has no effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "For a table permission to take effect, it has to be associated to one or more web roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What it is > Web roles",
+      "type": "behaviour",
+      "claim": "A web role is a collection of permissions to site content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/create-web-roles",
+      "quote": "A web role is basically a collection of permissions to the content of your site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What it is > Web roles",
+      "type": "behaviour",
+      "claim": "Site users are represented by contact records that can hold web roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/create-web-roles",
+      "quote": "You can assign site users to web roles from either the contact record or the web role record.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What it is > Web roles",
+      "type": "role",
+      "claim": "One user can have multiple web roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/create-web-roles",
+      "quote": "Keep in mind that users can have multiple web roles",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What it is > Web roles",
+      "type": "role",
+      "claim": "A site can have only one Authenticated Users web role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/create-web-roles",
+      "quote": "a site can have only one Authenticated Users web role for authenticated users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What it is > Web roles",
+      "type": "role",
+      "claim": "The Authenticated Users Role is the default for signed-in users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/create-web-roles",
+      "quote": "If authenticated users should have this role by default, select Yes for Authenticated Users Role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What it is > Web roles",
+      "type": "role",
+      "claim": "A site can have only one Anonymous Users web role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/create-web-roles",
+      "quote": "A site can have only one Anonymous Users web role for unauthenticated users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What it is > Web roles",
+      "type": "role",
+      "claim": "The Anonymous Users Role is the default role for visitors who do not sign in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/create-web-roles",
+      "quote": "If unauthenticated users should have this role by default, select Yes for Anonymous Users Role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What it is > Web roles",
+      "type": "behaviour",
+      "claim": "The Anonymous Users Role respects only table permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/create-web-roles",
+      "quote": "The Anonymous Users Role respects only table permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What it is > Web roles",
+      "type": "default",
+      "claim": "The Authenticated Users Role and Anonymous Users Role options both default to No on a new web role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/create-web-roles",
+      "quote": "Select whether authenticated or unauthenticated users should have this role by default. The default for both is No.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What it is > Where it is enforced",
+      "type": "behaviour",
+      "claim": "In the standard model Power Pages evaluates table and record permissions after retrieving data from Dataverse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+      "quote": "In the standard authorization model, Power Pages evaluates table and record permissions after data retrieval from Dataverse",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What it is > Where it is enforced",
+      "type": "role",
+      "claim": "Standard authorization retrieves data through the Power Pages application user with elevated privilege.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+      "quote": "by using the Power Pages application user that runs with elevated privilege",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What it is > Where it is enforced; controls[4].note",
+      "type": "availability",
+      "claim": "Enhanced authorization is a preview feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+      "quote": "This is a preview feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What it is > Where it is enforced",
+      "type": "behaviour",
+      "claim": "Enhanced authorization moves permission evaluation into Dataverse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+      "quote": "When you enable enhanced authorization, permission evaluation shifts directly to Dataverse.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What it is > Where it is enforced; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Enhanced authorization maps each contact to a corresponding Dataverse system user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+      "quote": "With enhanced authorization enabled, each contact is mapped to a corresponding system user in Dataverse.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What it is > Where it is enforced",
+      "type": "behaviour",
+      "claim": "Enhanced authorization associates each web role with a corresponding Dataverse security role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+      "quote": "Each web role is associated with a corresponding Dataverse security role",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters; controls[3].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Portals Web API follows table permissions granted through the user's associated web roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/configure/web-api-overview",
+      "quote": "The portal Web API accesses table (entity) records and follows the table permissions given to users through the associated web role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Script can read and write exposed Dataverse records through the Portals Web API subject to those permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/configure/web-api-overview",
+      "quote": "You can use the Web API to perform create, read, update, and delete operations across all Microsoft Dataverse tables from your webpages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "The Power Pages client API works with site data within server-enforced table permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/configure/client-api/examples",
+      "quote": "Power Pages applies form metadata and table permissions on the server, and the client API can't override those settings.",
+      "severity": "minor",
+      "fix": "Add these Microsoft pages to sources: https://learn.microsoft.com/power-pages/configure/client-api/examples and https://learn.microsoft.com/power-pages/configure/mcp-overview. They support the client API and MCP examples but are absent from the page's source list."
+    },
+    {
+      "n": 44,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "The Power Pages MCP server works over site data while respecting web roles and table permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/configure/mcp-overview",
+      "quote": "It lets AI agents like Microsoft 365 Copilot perform secure CRUD (Create, Read, Update, Delete) operations on Dataverse data while respecting web roles, table permissions, and authentication boundaries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft warns that Web API exposure amplifies the risk of Global table access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/security-best-practices",
+      "quote": "Global access grants the associated web roles access to all records in the table. This risk is amplified when the table is exposed through the Web API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft advises treating anonymous table permissions as public data access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/security-best-practices",
+      "quote": "Treat anonymous table permissions as public data access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Why it matters",
+      "type": "role",
+      "claim": "Global permissions on the default authenticated or anonymous role reach the entire corresponding user category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/security-best-practices",
+      "quote": "The Authenticated Users and Anonymous Users roles apply broadly to their respective user categories.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Power Platform licensing FAQ publishes no separate licence or meter for table permissions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Power Pages table permissions separate license pricing licensing meter'; opened the cited licensing FAQ and read its Power Pages licensing section, the table-permissions article and Web API overview. They describe Power Pages licensing, not a separate table-permission licence or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Power Pages licensing is capacity based with Authenticated users per website/month capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "Power Pages (formerly Power Apps portals) licensing is capacity based and offers two types of capacities based on user type: Authenticated users per website/month and Anonymous users per website/month.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Power Pages offers Anonymous users per website/month capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "Authenticated users per website/month and Anonymous users per website/month.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Authenticated user capacity is available as a subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "The Authenticated user capacity subscription license can be purchased for the anticipated number of unique, authenticated users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Anonymous user capacity is available as a subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "The Anonymous user monthly capacity subscription license can be purchased for the anticipated number of unique, anonymous users accessing a website in a month.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "An authenticated-user pay-as-you-go meter bills actual authenticated users accessing a website in a month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "The Authenticated user pay-as-you-go meter enables customers to pay-as-you-go based on the actual number of authenticated users who have accessed a website in a month.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "An anonymous-user pay-as-you-go meter bills actual anonymous users accessing a website in a month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "The Anonymous user pay-as-you-go meter enables customers to pay-as-you-go based on the actual number of anonymous users who have accessed a website in a month.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The system users created for enhanced authorization require no additional licensing; Power Pages licensing still governs access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+      "quote": "These system users are managed internally, don't provide direct access to Dataverse, and don't require additional licensing. Access continues to be governed by Power Pages licensing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risks and limits > Anonymous Users role",
+      "type": "applicability",
+      "claim": "Granting the Anonymous users web role table access allows any site visitor to access that data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/assign-table-permissions",
+      "quote": "When the Anonymous users web role is granted access to a table, any user who visits the site can access the data in the table.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risks and limits > Client-side filtering",
+      "type": "behaviour",
+      "claim": "Users can bypass or modify JavaScript filters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/security-best-practices",
+      "quote": "User can bypass or modify JavaScript filters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risks and limits > Client-side filtering",
+      "type": "applicability",
+      "claim": "Table permissions or other server-side authorization controls prevent unauthorized Dataverse records being returned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/security-best-practices",
+      "quote": "Use table permissions or other server-side authorization controls to ensure that unauthorized Dataverse records aren't returned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risks and limits > Column permissions",
+      "type": "applicability",
+      "claim": "Web API column permissions do not protect search, Liquid, FetchXML, forms or lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/security-best-practices",
+      "quote": "Don't assume that Web API column permissions protect data exposed through search, Liquid, FetchXML, forms, lists, or other server-side rendering paths.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risks and limits > Enhanced authorization",
+      "type": "behaviour",
+      "claim": "Enhanced authorization bypasses Power Pages Web API column permissions in favor of Dataverse column security profiles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+      "quote": "Column level permissions that you configure in the Power Pages for Web API are bypassed, and Dataverse column security profiles are used instead.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risks and limits > Enhanced authorization",
+      "type": "behaviour",
+      "claim": "With enhanced authorization enabled, plug-ins run as the calling user.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+      "quote": "If any plugin is registered, it runs as the calling user unless explicitly configured otherwise.",
+      "severity": "blocker",
+      "fix": "Replace 'plug-ins run as the calling user' with 'plug-ins run as the calling user unless explicitly configured otherwise'."
+    },
+    {
+      "n": 62,
+      "where": "Risks and limits > Parent and child; controls[1].note",
+      "type": "behaviour",
+      "claim": "Deactivating a parent permission makes its still-active child permissions ineffective.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "When a table permission is deactivated, its child table permissions remain active, but don't remain in effect due to the ineffective parent table permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risks and limits > Parent and child",
+      "type": "behaviour",
+      "claim": "Deleting a table permission deletes all associated child permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "When a table permission is deleted, all associated child permissions are also deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risks and limits > Parent and child",
+      "type": "behaviour",
+      "claim": "Polymorphic lookups are unsupported in parent-child table permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "Polymorphic lookups are not supported when configuring parent-child table permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Risks and limits > Custom access type",
+      "type": "availability",
+      "claim": "Custom access is available only on sites enabled for enhanced authorization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "Custom Access is available only for the sites enabled for enhanced authorization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Risks and limits > Custom access type",
+      "type": "behaviour",
+      "claim": "Custom access evaluates only the filter element of FetchXML.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "Only the filter element of the FetchXML is evaluated, while other elements, such as attribute, are ignored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[4].note",
+      "type": "availability",
+      "claim": "Enhanced authorization requires Power Pages Core version 1.1.2605.258 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+      "quote": "Power Pages Core: version 1.1.2605.258 or later",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[4].note",
+      "type": "availability",
+      "claim": "Enhanced authorization requires Dataverse Base Portal version 9.3.2605.265 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+      "quote": "Dataverse Base Portal: version 9.3.2605.265 or later",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls > Who sets them",
+      "type": "role",
+      "claim": "By default only system administrators can edit websites in design studio.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/admin/admin-roles",
+      "quote": "By default, Power Pages design studio only allows system administrators to edit websites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls > Who sets them",
+      "type": "role",
+      "claim": "The System Customizer role can be assigned and updated to allow other makers to edit sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/admin/admin-roles",
+      "quote": "The system customizer role can be assigned and updated to allow other makers and developers to edit sites in your environment using design studio.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance controls > Who sets them",
+      "type": "admin-path",
+      "claim": "Add roles in the table-permission pane associates web roles with the permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "Select Add roles to add the roles that this table permission will apply to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls > Who sets them",
+      "type": "behaviour",
+      "claim": "The mspp_entitypermission_webrole relationship links permissions and web roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_entitypermission",
+      "quote": "IntersectEntityName | mspp_entitypermission_webrole",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls > Which tables the calls write to",
+      "type": "behaviour",
+      "claim": "The mspp_ tables used by the calls are virtual tables.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_entitypermission",
+      "quote": "TableType | Virtual",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls > Which tables the calls write to",
+      "type": "behaviour",
+      "claim": "Standard-data-model sites store configuration in adx_ tables.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/power-platform/power-pages/troubleshoot-portal-management-app",
+      "quote": "Standard data model: The app is named Portal Management. Configuration is stored in standard tables that have the adx_ prefix",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Governance controls > Which tables the calls write to",
+      "type": "admin-path",
+      "claim": "Power Platform admin center > Resources > Power Pages sites > site > Manage displays the Data Model field.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/power-platform/power-pages/troubleshoot-portal-management-app",
+      "quote": "go to Resources > Power Pages sites, select your site, and then select Manage. The Data Model field in the Site Details section shows the data model.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Governance controls > Web API exposure is a second gate",
+      "type": "consistency",
+      "claim": "The Web API applies Power Pages column permissions to every request, including sites using enhanced authorization.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+      "quote": "Column level permissions that you configure in the Power Pages for Web API are bypassed, and Dataverse column security profiles are used instead.",
+      "severity": "blocker",
+      "fix": "Replace 'the Web API still applies table permissions and column permissions to every request' with 'the Web API still applies table permissions; with enhanced authorization, Dataverse column security profiles replace Power Pages Web API column permissions'. This also resolves the conflict with Risks and limits."
+    },
+    {
+      "n": 77,
+      "where": "Governance controls > Watching it",
+      "type": "behaviour",
+      "claim": "In the standard model customers lack native visibility or auditability into requests executed for end users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+      "quote": "customers do not have native visibility or auditability into requests executed on behalf of end users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance controls > Watching it",
+      "type": "behaviour",
+      "claim": "With enhanced authorization and table auditing enabled, site operations are tracked under the respective site user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+      "quote": "When auditing is enabled on a Dataverse table, any operation performed from the Power Pages site tracks under the respective site user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Governance controls > Watching it",
+      "type": "behaviour",
+      "claim": "Portals Web API request headers carry a contact ID for auditing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/configure/web-api-overview",
+      "quote": "All request headers use a contact ID for auditing purposes. For an anonymous user, the value is null.",
+      "severity": "minor",
+      "fix": "Append 'For an anonymous user, the value is null.' to the contact-ID auditing sentence."
+    },
+    {
+      "n": 80,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "POST /mspp_entitypermissions creates a table permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_entitypermission",
+      "quote": "POST /mspp_entitypermissions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "statecode 0 means Active and 1 means Inactive, with corresponding statuscode values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_entitypermission",
+      "quote": "0 | Label: ActiveDefaultStatus: 1InvariantName: Active |\n| 1 | Label: InactiveDefaultStatus: 2InvariantName: Inactive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "controls[2].note",
+      "type": "admin-path",
+      "claim": "More items > Portal Management opens the management app from design studio.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/create-web-roles",
+      "quote": "In the left side panel, select More items (…) > Portal Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "mspp_anonymoususersrole controls the anonymous default and mspp_authenticatedusersrole controls the authenticated default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_webrole",
+      "quote": "DisplayName | Anonymous Users Role ... LogicalName | mspp_anonymoususersrole ... DisplayName | Authenticated Users Role ... LogicalName | mspp_authenticatedusersrole",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "controls[3].note; Governance controls > Web API exposure",
+      "type": "applicability",
+      "claim": "Webapi/<table-name>/enabled enables or disables Web API exposure for the named table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/configure/web-api-overview",
+      "quote": "Webapi/<table-name>/enabled | Enables or disables the Web API for <table name>.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "controls[3].note; What to check",
+      "type": "applicability",
+      "claim": "Webapi/<table-name>/fields configures an explicit column allow list for the Web API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/configure/web-api-overview",
+      "quote": "Defines a comma-separated list of column logical names available through the Web API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "controls[3].note",
+      "type": "command",
+      "claim": "mspp_name and mspp_value are writable site-setting properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_sitesetting",
+      "quote": "mspp_name\n- mspp_sitesettingId\n- mspp_source\n- mspp_value",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "controls[0].api; controls[1].api; controls[2].api; controls[3].api",
+      "type": "command",
+      "claim": "The Dataverse Web API base path and version used in the controls are /api/data/v9.2/.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/compose-http-requests-handle-errors",
+      "quote": "The path to the web API is /api/data/. ... The current version is v9.2.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "What to check",
+      "type": "consistency",
+      "claim": "Every control the checklist tells the reader to review has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Confirm which data model each site uses before scripting changes against mspp_ tables.\nReview who holds System Administrator or System Customizer in environments that host Power Pages sites.",
+      "severity": "minor",
+      "fix": "The data-model and administrator-role review bullets have no corresponding control rows; neither does the instruction to recreate restrictions as Dataverse column security profiles. Remove those three checklist bullets; retain the existing explanatory prose. Do not add rows as part of this correction."
+    },
+    {
+      "n": 89,
+      "where": "Governance controls > Which tables the calls write to",
+      "type": "behaviour",
+      "claim": "Enhanced-data-model sites store configuration in mspp_ tables.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/power-platform/power-pages/troubleshoot-portal-management-app",
+      "quote": "Enhanced data model: The app is named Power Pages Management. Configuration is stored in tables that have the mspp_ prefix",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-01T04:02:05.435Z",
+    "summary": {
+      "links": 17,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 4,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/power-pages/security/table-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-pages/security/assign-table-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-pages/security/create-web-roles",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-pages/security/security-best-practices",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-pages/configure/web-api-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-pages/configure/webapi-how-to",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-pages/configure/configure-site-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-pages/admin/admin-roles",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_entitypermission",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_webrole",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_sitesetting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/compose-http-requests-handle-errors",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/troubleshoot/power-platform/power-pages/troubleshoot-portal-management-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/troubleshoot/power-platform/power-pages/migrate-web-api-wildcard",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-pages",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which table, access type, privileges and web roles a table permission grants",
+        "docs": "https://learn.microsoft.com/power-pages/security/table-permissions",
+        "reachable": true,
+        "segments": [
+          "Security",
+          "Protect",
+          "Table permissions",
+          "table permission"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which table, access type, privileges and web roles a table permission grants",
+        "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_entitypermission",
+        "reachable": true,
+        "token": "PATCH /api/data/v9.2/mspp_entitypermissions(<mspp_entitypermissionid>)",
+        "found": false
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether a table permission is in effect (deactivate or activate)",
+        "docs": "https://learn.microsoft.com/power-pages/security/table-permissions",
+        "reachable": true,
+        "segments": [
+          "Security",
+          "Protect",
+          "Table permissions",
+          "table permission",
+          "More commands",
+          "Deactivate"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether a table permission is in effect (deactivate or activate)",
+        "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_entitypermission",
+        "reachable": true,
+        "token": "PATCH /api/data/v9.2/mspp_entitypermissions(<mspp_entitypermissionid>)",
+        "found": false
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which web role unauthenticated visitors receive by default",
+        "docs": "https://learn.microsoft.com/power-pages/security/create-web-roles",
+        "reachable": true,
+        "segments": [
+          "Security",
+          "Web Roles",
+          "New",
+          "Anonymous Users Role"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which web role unauthenticated visitors receive by default",
+        "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_webrole",
+        "reachable": true,
+        "token": "PATCH /api/data/v9.2/mspp_webroles(<mspp_webroleid>)",
+        "found": false
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether the portals Web API exposes a table, and which columns",
+        "docs": "https://learn.microsoft.com/power-pages/configure/configure-site-settings",
+        "reachable": true,
+        "segments": [
+          "Website",
+          "Site settings",
+          "New"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether the portals Web API exposes a table, and which columns",
+        "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/mspp_sitesetting",
+        "reachable": true,
+        "token": "POST /api/data/v9.2/mspp_sitesettings",
+        "found": false
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether Dataverse, rather than Power Pages, evaluates a site's permissions (enhanced authorization)",
+        "docs": "https://learn.microsoft.com/power-pages/security/unify-pages-security-with-dataverse",
+        "reachable": true,
+        "segments": [
+          "Admin center",
+          "Edit",
+          "Enable Enhanced Authorization"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

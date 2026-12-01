@@ -1,0 +1,938 @@
+{
+  "slug": "microsoft-intune-on-demand-remediations-single-device",
+  "roadmapId": 124890,
+  "title": "Microsoft Intune: run a remediation script on demand on a single Windows device",
+  "status": "verified-with-gaps",
+  "date": "2026-12-01",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 67,
+    "confirmed": 64,
+    "unconfirmed": 2,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 2,
+    "minor": 1
+  },
+  "summary": "Pass: the documented controls, licensing and roadmap details are supported. Narrow the unsupported descriptions of unrestricted device-data access and immediate execution; the optional log-routing recommendation also has no matching controls row.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Custom-role permissions are reached in the Intune admin center through Tenant administration > Roles > All roles > Create > Basics > Permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
+      "quote": "choose **Tenant administration** > **Roles** > **All roles** > **Create**.\n2. On the **Basics** page, enter a name and description for the new role, then choose **Next**.\n3. On the **Permissions** page, choose the permissions you want to use with this role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "POST /v1.0/deviceManagement/roleDefinitions creates a role with permissions specified through rolePermissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/deviceManagement/roleDefinitions\n\nrolePermissions | [rolePermission](resources/intune-rbac-rolepermission?view=graph-rest-1.0) collection | List of Role Permissions this role is allowed to perform.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "A package's scope tags can be edited in the Intune admin center through Devices > Manage devices > Scripts and remediations > script package > Properties > Edit > Select scope tags.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "go to **Devices** > **Manage devices** > **Scripts and remediations** node, and select one of the built-in script packages.\n2. Select **Properties**\n\nSelect **Edit** then **Select scope tags** to change the **Scope tags**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "PATCH /beta/deviceManagement/deviceHealthScripts/{deviceHealthScriptId} changes package scope tags through roleScopeTagIds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-devices-devicehealthscript-update?view=graph-rest-beta",
+      "quote": "PATCH https://graph.microsoft.com/beta/deviceManagement/deviceHealthScripts/{deviceHealthScriptId}\n\nroleScopeTagIds | String collection | List of Scope Tag IDs for the device health script",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The Intune action is reached through Devices > All devices > device > Run remediation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/actions/run-remediation",
+      "quote": "In the Microsoft Intune admin center, select Devices > All devices. From the devices list, select a device. At the top of the device overview pane, find the row of action icons. Select Run remediation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/managedDevices/{managedDeviceId}/initiateOnDemandProactiveRemediation runs an on-demand remediation with scriptPolicyId in its request body.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-devices-manageddevice-initiateondemandproactiveremediation?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/managedDevices/{managedDeviceId}/initiateOnDemandProactiveRemediation\n\nContent-type: application/json\nContent-length: 50\n\n{\n  \"scriptPolicyId\": \"Script Policy Id value\"\n}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Intune audit logs are reached through Tenant administration > Audit logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
+      "quote": "Select **Tenant administration** > **Audit logs**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "GET /v1.0/deviceManagement/auditEvents retrieves the read-only audit record.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-auditing-auditevent-list?view=graph-rest-1.0",
+      "quote": "List properties and relationships of the [auditEvent](resources/intune-auditing-auditevent?view=graph-rest-1.0) objects.\n\nGET https://graph.microsoft.com/v1.0/deviceManagement/auditEvents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not stated the action's general-availability default or automatic arrival behaviour, and the sources do not announce a change to existing device behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Intune on demand remediation default enabled automatic general availability'; opened Remediations, Device action: run remediation (preview), and the roadmap record. They describe prerequisites and an admin-triggered preview action, not a GA default or automatic change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "On-demand remediation falls under the existing Remediations licensing requirements, supporting the included model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/actions/run-remediation",
+      "quote": "To learn more about remediations in Microsoft Intune—including what they are, along with prerequisites and licensing requirements—see [Use Remediations to detect and fix support issues](../tools/deploy-remediations).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Windows Enterprise E3 or E5, included in Microsoft 365 F3, E3 or E5, is an eligible device-user licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "Remediations require users of the devices to have one of the following licenses:\n\n- Windows Enterprise E3 or E5 (included in Microsoft 365 F3, E3, or E5)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Windows Education A3 or A5, included in Microsoft 365 A3 or A5, is an eligible device-user licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "Windows Education A3 or A5 (included in Microsoft 365 A3 or A5)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Windows Virtual Desktop Access per user is an eligible device-user licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "Windows Virtual Desktop Access (VDA) per user",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No separate licence specific to the on-demand action is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Intune Remediations on demand additional license pricing metered charge'; opened Remediations and Device action: run remediation (preview). The action links to the general Remediations licensing requirements and names no additional licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Remediations page lists no additional charge specific to the on-demand action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Intune Remediations on demand additional license pricing metered charge'; opened Remediations and Device action: run remediation (preview). Neither publishes an additional on-demand-action charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter specific to running the on-demand action is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Intune Remediations on demand additional license pricing metered charge'; opened Remediations and Device action: run remediation (preview). No on-demand-run meter was documented in the relevant results or these pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\",\n  \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is December CY2025, which precedes the December 2026 run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is June CY2023.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"June CY2023\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The record lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Preview\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\",\n    \"GCC\",\n    \"GCC High\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Desktop\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2025-06-11T23:00:02.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-06-11T23:00:02\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "An Intune administrator can trigger an on-demand remediation on a single Windows device rather than wait for a scheduled assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "Use the **Run remediation** device action to run a remediation script on demand for a single Windows device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Remediations are script packages that detect and fix common device support issues.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "Remediations are script packages that can detect and fix common support issues on a user's device before users even realize there's a problem.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft describes each script package as consisting of detection and remediation scripts and metadata.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "Each script package consists of a detection script, a remediation script, and metadata.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; controls[2].note; Risk assessment; Open questions",
+      "type": "availability",
+      "claim": "Microsoft Learn still labels the on-demand action as preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/actions/run-remediation",
+      "quote": "# Device action: run remediation (preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "summary; What's changing; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "The package need not be assigned to the user or device to be run on demand.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "Make built-in or custom script packages available for users to run a remediation on demand. You don't need to assign them to a user or device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "summary; controls[1].note; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Scope tags limit which remediation packages a user can see and select for an on-demand run.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "Use **Scope tags** to limit which remediation script packages a user can see.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "summary; controls[0].note; Scope; Governance controls; rationale: risk",
+      "type": "role",
+      "claim": "The action requires an Intune admin or a role with Run remediation under Remote tasks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "Be an Intune admin or have a role with the **Run remediation** permission, available under **Remote tasks**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope; Governance guidance; Open questions",
+      "type": "role",
+      "claim": "During the public preview the user also needs Organization: Read.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "During the public preview, the user must also have **Organization: Read**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note; Why it matters; Risk assessment; Scope; Governance guidance; rationale: risk",
+      "type": "role",
+      "claim": "The built-in Help Desk Operator role includes Remote tasks/Run Remediation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/ref-built-in-roles",
+      "quote": "## Help Desk Operator\n\nHelp Desk Operators perform remote tasks on users and devices and can assign applications or policies to users or devices.\n\n| Remote tasks | Run Remediation |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].note; Why it matters; Risk assessment; Scope; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "The built-in School Administrator role includes Remote tasks/Run Remediation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/ref-built-in-roles",
+      "quote": "## School Administrator\n\nSchool Administrators can manage apps and settings for their groups.\n\n| Remote tasks | Run Remediation |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope",
+      "type": "role",
+      "claim": "The device-action page requires custom roles to include both Run Remediation and permissions providing access to managed devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/actions/run-remediation",
+      "quote": "The permission **Remote tasks/Run Remediation**\n    - Permissions that provide visibility into and access to managed devices in Intune (for example, Organization/Read, Managed devices/Read)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Remediations must already be configured before running a script on demand.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "Configure Remediations before you can use a remediation script on demand.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "A device that is offline when the action is sent does not receive it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "The device doesn't receive the **Run remediation** device action if the device is offline or can't successfully communicate with Intune or Windows Push Notification Service (WNS) when you send the device action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "The device must be able to communicate with both Intune and WNS when the action is sent or it does not receive it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "The device doesn't receive the **Run remediation** device action if the device is offline or can't successfully communicate with Intune or Windows Push Notification Service (WNS) when you send the device action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "The Intune Management Extension must be installed on the device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "The [Intune Management Extension](management-extension-windows) must be installed on devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Intune automatically installs the extension when a Win32 app, PowerShell script or Remediation is assigned to a user or device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "The installation is done automatically when a Win32 app, PowerShell script, or Remediation is assigned to a user or device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Only one Run remediation action can be issued at a time for the same device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "You can issue only one **Run remediation** device action at a time for the same device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Several actions sent to a device in a short period can overwrite each other.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "If you run multiple **Run remediation** device actions in a short period of time to a device, they can overwrite each other.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The action pane lets the administrator select a package and inspect detection and remediation script contents through View details before running it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "select the **Script package** you want to run from the list. Select **View details** to see properties of the script package, like detection and remediation script contents, description, and configured settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "The Remediations page also documents Devices > By platform > Windows > device > Overview > ... > Run remediation (preview).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "Go to **Devices** > **By platform** > **Windows**, and select a supported device.\n3. On the device's **Overview** page, select **...** > **Run remediation (preview).**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing; Governance guidance",
+      "type": "admin-path",
+      "claim": "On-demand remediation status is available on the selected Windows device under Monitor > Remediations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "You can view the status of Remediations that are assigned or run on-demand to a device.\n\nGo to **Devices** > **By platform** > **Windows**, and then select a supported device.\n3. Select **Remediations** in the **Monitor** section.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Devices must be Microsoft Entra joined or Microsoft Entra hybrid joined.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "Devices must be Microsoft Entra joined or Microsoft Entra hybrid joined and meet one of the following conditions:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "An eligible device can be MDM enrolled in Intune running Windows Enterprise, Professional or Education.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "Device is Mobile Device Management (MDM) enrolled in Intune and runs Windows Enterprise, Professional, or Education edition.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Co-managed Windows devices are the alternative supported management condition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "**OR**\n    - Device is [co-managed](../../configmgr/comanage/overview) running Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope",
+      "type": "role",
+      "claim": "An Intune Service Administrator must confirm licensing requirements before first using Remediations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "An Intune Service Administrator must confirm licensing requirements before using Remediations for the first time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "Remediations requires tenant attestation of ownership of eligible Windows licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/privacy/enable-windows-diagnostic-data",
+      "quote": "Some Intune features require an attestation that your tenant owns eligible Windows licenses.\n\nFeatures that require license verification include:\n\n- [Remediations](../device-management/tools/deploy-remediations)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope",
+      "type": "admin-path",
+      "claim": "Licence attestation is under Tenant administration > Connectors and tokens > Windows data, using I confirm that my tenant owns one of these licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/privacy/enable-windows-diagnostic-data",
+      "quote": "select **Tenant administration** > **Connectors and tokens** > **Windows data**.\n\nToggle **I confirm that my tenant owns one of these licenses** to **On**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope",
+      "type": "default",
+      "claim": "The Windows licence-attestation toggle is Off by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/privacy/enable-windows-diagnostic-data",
+      "quote": "Toggle **I confirm that my tenant owns one of these licenses** to **On**. By default, it's *Off*.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "Microsoft's script requirements prohibit including sensitive information such as passwords in scripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "Don't include any type of sensitive information in scripts, such as passwords.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "Microsoft's script requirements prohibit including personal data in scripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "Don't include personal data in scripts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft's script requirements prohibit using scripts to collect personal data from devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+      "quote": "Don't use scripts to collect personal data from devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A script package can read anything its script is written to read on the device.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Intune remediation script permissions read data execution context logged on credentials system user' and 'Intune remediation read any data permissions'; opened Remediations and deviceHealthScript reference. Neither states unrestricted access to anything a script requests.",
+      "severity": "major",
+      "fix": "Remove 'A script package can read anything its script is written to read on the device; ' and begin the remaining sentence 'Microsoft's script requirements tell admins not to put passwords or personal data in scripts and not to use scripts to collect personal data.'"
+    },
+    {
+      "n": 56,
+      "where": "controls[2].note; Risk assessment",
+      "type": "role",
+      "claim": "The Graph action accepts delegated work-or-school permission DeviceManagementManagedDevices.PrivilegedOperations.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-devices-manageddevice-initiateondemandproactiveremediation?view=graph-rest-beta",
+      "quote": "| Delegated (work or school account) | DeviceManagementManagedDevices.PrivilegedOperations.All |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[2].note; Risk assessment; Governance guidance",
+      "type": "role",
+      "claim": "An application granted DeviceManagementManagedDevices.PrivilegedOperations.All can call the Graph on-demand action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-devices-manageddevice-initiateondemandproactiveremediation?view=graph-rest-beta",
+      "quote": "| Application | DeviceManagementManagedDevices.PrivilegedOperations.All |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Microsoft Graph API for Intune requires an active Intune licence for the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-devices-manageddevice-initiateondemandproactiveremediation?view=graph-rest-beta",
+      "quote": "The Microsoft Graph API for Intune requires an [active Intune license](https://go.microsoft.com/fwlink/?linkid=839381) for the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft supports Intune beta APIs but says they are subject to more frequent change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-devices-manageddevice-initiateondemandproactiveremediation?view=graph-rest-beta",
+      "quote": "Microsoft supports Intune /beta APIs, but they are subject to more frequent change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[3]; Governance controls; Governance guidance",
+      "type": "applicability",
+      "claim": "Intune remote actions create audit events, so the remote Run remediation action falls within the documented audit coverage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
+      "quote": "In Microsoft Intune, there are audit logs that include a record of activities that generate a change. For example, the create, update (edit), delete, assign, and remote actions all create audit events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "Intune auditing is enabled for all customers and cannot be disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
+      "quote": "Auditing is enabled for all customers. It can't be disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[3].note; Governance controls",
+      "type": "role",
+      "claim": "The Intune Administrator Microsoft Entra role can review Intune audit logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
+      "quote": "Users with the following permissions can review audit logs:\n\n- [Intune Administrator Microsoft Entra role](/en-us/entra/identity/role-based-access-control/permissions-reference#intune-administrator)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[3].note; Governance controls",
+      "type": "role",
+      "claim": "Administrators with an Intune role granting Audit data - Read can review Intune audit logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
+      "quote": "Administrators assigned to an Intune role with **Audit data** - **Read** permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Audit logs can be filtered by the Device category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
+      "quote": "Select **Add filters** > **Category**. Select a category from the list, like **Compliance**, **Device**, or **Role**. Then, select **Apply**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "Intune audit logs can be routed to Log Analytics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/governance/integrate-azure-monitor",
+      "quote": "**LOG** > **AuditLogs**: Choose this option to send the [Intune audit logs](monitor-audit-logs) to your storage account, Event Hubs, or Log Analytics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "summary; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The script executes immediately, as soon as the device receives the on-demand action.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Intune Run remediation on demand immediately execution latency as soon as device receives script'; opened Remediations, Device action: run remediation (preview), and the Graph action reference. These describe on-demand triggering, not execution immediately upon receipt.",
+      "severity": "major",
+      "fix": "Replace 'straight away' with 'on demand' in the summary, delete ', as soon as the device receives it' from the Autonomy & actions bullet, and delete 'immediately' from the risk rationale. The sources support on-demand execution, not a receipt-to-execution timing guarantee."
+    },
+    {
+      "n": 67,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The log-routing control recommended in the checklist is represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'route them to Log Analytics if your security team reviews them there.' The only audit row is 'Record of remote actions taken against devices', with Tenant administration > Audit logs and GET /v1.0/deviceManagement/auditEvents; it does not configure routing.",
+      "severity": "minor",
+      "fix": "Remove 'and route them to Log Analytics if your security team reviews them there' from the After rollout checklist bullet. Keep the recommendation to review Tenant administration > Audit logs, Category: Device."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-01T04:02:04.218Z",
+    "summary": {
+      "links": 12,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/device-management/actions/run-remediation",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/ref-built-in-roles",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/privacy/enable-windows-diagnostic-data",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/governance/integrate-azure-monitor",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=124890",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-devices-devicehealthscript-update?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-devices-manageddevice-initiateondemandproactiveremediation?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-auditing-auditevent-list?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which administrators may run a remediation on demand (Run Remediation permission)",
+        "docs": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
+        "reachable": true,
+        "segments": [
+          "Tenant administration",
+          "Roles",
+          "All roles",
+          "Create",
+          "Basics",
+          "Permissions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which administrators may run a remediation on demand (Run Remediation permission)",
+        "docs": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/deviceManagement/roleDefinitions",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which script packages a role holder can see and run on demand",
+        "docs": "https://learn.microsoft.com/intune/device-management/tools/deploy-remediations",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Manage devices",
+          "Scripts and remediations",
+          "script package",
+          "Properties",
+          "Edit",
+          "Select scope tags"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which script packages a role holder can see and run on demand",
+        "docs": "https://learn.microsoft.com/graph/api/intune-devices-devicehealthscript-update?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/deviceHealthScripts",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Sending a script package to one Windows device on demand",
+        "docs": "https://learn.microsoft.com/intune/device-management/actions/run-remediation",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "All devices",
+          "device",
+          "Run remediation"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Sending a script package to one Windows device on demand",
+        "docs": "https://learn.microsoft.com/graph/api/intune-devices-manageddevice-initiateondemandproactiveremediation?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/managedDevices",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Record of remote actions taken against devices",
+        "docs": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
+        "reachable": true,
+        "segments": [
+          "Tenant administration",
+          "Audit logs"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Record of remote actions taken against devices",
+        "docs": "https://learn.microsoft.com/graph/api/intune-auditing-auditevent-list?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/deviceManagement/auditEvents",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

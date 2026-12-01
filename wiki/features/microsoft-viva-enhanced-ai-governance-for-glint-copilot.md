@@ -59,7 +59,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Org-wide setting > Manage"
+      path: "Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Org-wide setting > Manage > On or Off"
       docs: "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access"
     api:
       kind: "powershell"
@@ -98,19 +98,23 @@ changes:
     note: "Corrected: the Autonomy bullet now covers comment summarisation only; added the PowerShell 3.5.1 requirement for non-mail-enabled groups; noted the Highlights view-comments prerequisite; extended the custom policy path; removed the Purview change-log checklist step."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 63 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-01"
+    note: "Corrected: removed the open question on whether the Copilot in Viva Glint policy governs Survey Taking, which Microsoft documents as managed by its own setting; the org-wide path now ends at On or Off."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-01"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 63
-  confirmed: 62
+  confirmed: 63
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "e95d3be3153d6471aad4326b3c38654b"
+  contradicted: 0
+  attempts: 0
+  hash: "ee3fc33c3e393e2aa34ebe205131a160"
 ---
 
 ## What's changing
@@ -187,7 +191,7 @@ Microsoft does not state whether an earlier choice to keep Copilot off in the Gl
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Copilot in Viva Glint is on for the whole tenant (org-wide setting)</strong><br><small>Tenant</small><br><small class="controls__note">Default configuration is on for all Viva Glint users. Global Administrator, Viva Glint Tenant Administrator or AI Administrator per the access page. Changes can take up to 24 hours.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Viva Glint › Manage settings for Microsoft Copilot in Viva Glint › Org-wide setting › Manage <a href="https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaGlint -FeatureId &lt;featureID from Get-VivaModuleFeature&gt; -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/manage-access-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot in Viva Glint is on for the whole tenant (org-wide setting)</strong><br><small>Tenant</small><br><small class="controls__note">Default configuration is on for all Viva Glint users. Global Administrator, Viva Glint Tenant Administrator or AI Administrator per the access page. Changes can take up to 24 hours.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Viva Glint › Manage settings for Microsoft Copilot in Viva Glint › Org-wide setting › Manage › On or Off <a href="https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaGlint -FeatureId &lt;featureID from Get-VivaModuleFeature&gt; -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/manage-access-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Copilot in Viva Glint is on or off for named users or groups (custom policies)</strong><br><small>Group</small><br><small class="controls__note">In the pane, choose On for specific people or Off for specific people. Off policies take precedence over On policies and the org-wide setting.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Viva Glint › Manage settings for Microsoft Copilot in Viva Glint › Custom policies for people or groups › Create policy › Off for specific people <a href="https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaGlint -FeatureId &lt;featureID from Get-VivaModuleFeature&gt; -Name &lt;policy name&gt; -IsFeatureEnabled $false -GroupIds &lt;groups&gt; -UserIds &lt;users&gt;</code> <a href="https://learn.microsoft.com/viva/manage-access-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the Viva Glint Service Admin role can use Copilot</strong><br><small>Tenant</small><br><small class="controls__note">Works only after Copilot in Viva Glint is enabled through VFAM in the Microsoft 365 admin center.</small></td><td data-label="Admin UI"><strong>Viva Glint admin dashboard</strong><br>Configuration › Service Configuration › General Settings › Features › Copilot for Service Admin User Role <a href="https://learn.microsoft.com/viva/glint/setup/manage-general-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -200,18 +204,9 @@ Policies combine by precedence: a custom Off policy wins over a custom On policy
 - Were tenants that had switched Copilot off in the old Glint admin UI given a matching VFAM policy when the toggles were removed? Watch Message center and the [access page](https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access).
 - Which roles can manage the Copilot in Viva Glint policy: the three named on the access page, or Global admin only, as the VFAM feature table lists?
 - What is the FeatureId for Copilot in Viva Glint, so scripts can be prepared before running Get-VivaModuleFeature in each tenant?
-- Does the Copilot in Viva Glint policy also govern Copilot in Viva Glint Survey Taking, which has its own setting and is off by default?
 
 <!-- rationale
 risk: Medium. Copilot in Viva Glint summarises employee survey comments, and Microsoft documents the VFAM default as on for all Viva Glint users, so any earlier choice made in the Glint admin UI needs checking in VFAM.
 cost: Low. Microsoft states that a Viva Glint, Viva Suite or Viva Workplace Analytics and Employee Feedback licence covers Copilot in Viva Glint and no Microsoft Copilot licence is needed; the cost is admin time to set VFAM policies.
 impact: Medium. Glint administrators lose their in-product toggles, and HR users, leaders and managers whose Glint roles allow comments or dashboards see Copilot unless a VFAM policy turns it off for them.
--->
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: Does the Copilot in Viva Glint policy also govern Survey Taking? / absence: It remains an open question whether the existing Copilot in Viva Glint policy also governs Copilot in Viva Glint Survey Taking. | Found: Can I manage access to the Rewrite with Copilot feature separately from other Copilot features in Glint? Yes. A new setting controls the feature, and you can manage it independently from the existing Copilot in Viva Glint setting in the Microsoft 365 Admin Center. | Fix: Remove the final Open questions bullet. The already-cited Survey Taking page explicitly confirms independent management, so this control relationship is not an open question. | Source: https://learn.microsoft.com/viva/glint/setup/rewrite-comments-copilot-viva-glint
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: org-wide UI / admin-path: The org-wide control is reached through Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Org-wide setting > Manage. | Found: In the Manage Microsoft Copilot in Viva Glint pane, select Manage in the Org-wide setting section. Choose On. | Fix: Extend controls[0].ui.path and the matching rendered path to 'Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Org-wide setting > Manage > On or Off'. The cited page documents On in scenario 1 and Off in scenario 2. | Source: https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access
 -->

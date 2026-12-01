@@ -4,7 +4,7 @@ slug: "m365-copilot-reference-an-email-with-work-iq-when-using-edit-with-copilot
 roadmapId: 555888
 topic: "m365-copilot"
 products: ["PowerPoint","Microsoft Copilot (Microsoft 365)"]
-summary: "Launched for desktop: Copilot in PowerPoint can build a presentation from an email the user names in a prompt, using Work IQ. Microsoft documents no switch for it; licence assignment and Purview DLP decide what it can use."
+summary: "Launched for desktop: Copilot in PowerPoint can build a presentation from an email the user names in a prompt, using Work IQ. No feature-specific tenant switch is documented; licence assignment and Purview DLP decide what it can use."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -84,7 +84,7 @@ controls:
     note: "No setting specific to this capability is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-01"
 roadmapModified: "2026-08-21T22:00:23"
 changes:
   - date: "2026-11-30"
@@ -97,19 +97,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-01"
+    note: "Corrected the no-switch wording to 'no feature-specific tenant switch' and added that Microsoft describes turning Work IQ on or off, which stops grounding in emails; the overview gives no admin path or API for it."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-01"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "8112e44f21aaefaa291baaf010bd5936"
+  contradicted: 0
+  attempts: 0
+  hash: "e83080e67c7d025639e0568ad1707cdb"
 ---
 
 ## What's changing
@@ -124,7 +128,7 @@ This roadmap item covers the Desktop platform. Microsoft lists the same feature 
 
 Email becomes source material for slides. A thread a user can read can be turned into a deck that is then shared with a wider audience than the original message. Microsoft's Purview DLP page says all Microsoft 365 Copilot prompts run in the security context of the user who initiates the prompt, so the feature gives no new access; it makes existing access easier to repackage.
 
-Users choose to use it by referencing an email in a prompt, and Microsoft Learn documents no admin setting specific to it at the time of writing (November 2026). The controls that matter are the ones already in place: who holds a Microsoft Copilot licence, and whether a Microsoft Purview DLP policy keeps emails with particular sensitivity labels out of Copilot's processing.
+Users choose to use it by referencing an email in a prompt, and Microsoft Learn documents no admin setting specific to it at the time of writing (November 2026). The controls that matter are the ones already in place: who holds a Microsoft Copilot licence, and whether a Microsoft Purview DLP policy keeps emails with particular sensitivity labels out of Copilot's processing. Microsoft also describes turning Work IQ on or off: when off, Copilot responses are not grounded in Microsoft Graph and Work IQ and are not enriched with work-specific context such as emails. The [Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) does not give a tenant admin path or API for that control.
 
 ## Risk assessment
 
@@ -194,15 +198,13 @@ Neither row is a switch for this capability. Licence assignment governs entitlem
 - Does the presentation record which email it was built from, for later review? Watch the release notes.
 
 <!-- rationale
-risk: Medium. Email content a user can already read can be turned into slides and shared more widely; Purview DLP can keep labelled emails out of Copilot, but no switch for this capability is documented.
+risk: Medium. Email content a user can already read can be turned into slides and shared more widely; Purview DLP can keep labelled emails out of Copilot, but no feature-specific tenant switch is documented.
 cost: Medium. Microsoft lists grounding in emails through Work IQ under Microsoft 365 Copilot (Premium), the add-on licensed experience; no charge specific to this feature is published.
 impact: Medium. Licensed users who build decks in PowerPoint on desktop notice it, and only when they reference an email in a prompt.
 -->
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary; Why it matters; rationale: risk / absence: Microsoft documents no switch for the capability, leaving licence assignment and Purview DLP as the controls that matter. | Found: You can turn Work IQ on or off. ... When Work IQ is off, Copilot responses aren't grounded in Microsoft Graph and Work IQ. | Fix: Replace the summary's 'Microsoft documents no switch for it' and the rationale's unqualified no-switch wording with 'No feature-specific tenant switch is documented'. After the controls sentence in Why it matters add: 'Microsoft also describes turning Work IQ on or off: when off, Copilot responses are not grounded in Microsoft Graph and Work IQ and are not enriched with work-specific context such as emails. The overview does not give a tenant admin path or API for that control.' Cite https://learn.microsoft.com/copilot/plan/copilot-overview. Keep the narrow feature-specific null row; do not invent an admin path or infer this is a dedicated PowerPoint switch. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Purview path through Data Loss Prevention, Policies, Create policy, Custom, Custom policy and Locations reaches the Copilot policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Extend controls[1].ui.path and the matching table path to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. The cited page says to add that condition to exclude labelled items; the current route stops early at the correct policy location. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[1].ui; Governance controls / admin-path: The printed Purview route reaches the Copilot policy location used for sensitivity-label exclusions. | Found: Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**. ... Select the **Custom** template, then **Custom policy**. ... On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on. | Fix: The route stops on the right policy page but before its label rule. Extend controls[1].ui.path to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Content contains > Sensitivity labels'. In the note, append 'Set the action to Prevent Copilot and Cowork from processing content', as documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

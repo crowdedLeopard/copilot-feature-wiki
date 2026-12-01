@@ -1,0 +1,406 @@
+{
+  "slug": "m365-copilot-customize-copy-behavior-on-copilot",
+  "roadmapId": 581795,
+  "title": "Microsoft Copilot (Microsoft 365): choose whether citations are copied with a Copilot response",
+  "status": "verified-with-gaps",
+  "date": "2026-12-01",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 31,
+    "confirmed": 30,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 0
+  },
+  "summary": "The briefing passes: its planned copy behaviour, default and rollout scope match the roadmap, and its general licensing statements match Microsoft Learn. The assertion that the option reads no new data should be narrowed to what the roadmap actually describes.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Why it matters; Scope; controls[0].note; rationale: impact",
+      "type": "record",
+      "claim": "Microsoft plans a choice each user makes about including citations when copying a Copilot response.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Choose whether citations are included when you copy a Copilot response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap names the option Copy with sources.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Keep Copy with sources turned on to include citations with your copied content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "Keeping Copy with sources on includes citations with copied content.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Keep Copy with sources turned on to include citations with your copied content, making it easier to preserve and reference the original sources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support; Governance guidance",
+      "type": "record",
+      "claim": "Turning the option off produces text without the copied citations, avoiding their manual removal.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Turn it off when you want clean text that’s ready to paste and reuse without removing citations manually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; controls[0].note; rationales",
+      "type": "default",
+      "claim": "Copy citations is on by default, supporting defaultState on.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copy citations is on by default",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing; Why it matters; Scope",
+      "type": "record",
+      "claim": "The roadmap target is December CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "Web is the only platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant) and does not list a US Government cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: previewDate; Scope",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: products; Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap lists the product as Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The record does not specify the format or contents of a copied citation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Keep Copy with sources turned on to include citations with your copied content, making it easier to preserve and reference the original sources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The record does not say whether the user's choice persists between sessions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Choose whether citations are included when you copy a Copilot response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Cost and licensing; Scope",
+      "type": "record",
+      "claim": "The roadmap does not distinguish entitlement for Copilot Chat users from Microsoft Copilot licence holders.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]; \"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the Copy with sources feature, leaving the roadmap as the feature-specific source.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot \"Copy with sources\"', '\"Copilot\" \"copy citations\"'. Opened Microsoft 365 Copilot release notes and searched its full text for Copy with sources and copy/citation combinations; no matches. Search results describe other citation features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn says Microsoft 365 Copilot is now named Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft 365 Copilot is now named Microsoft Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn says Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Copilot requires a Microsoft Copilot licence and a qualifying prerequisite licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Users need a Microsoft Copilot license and a qualifying prerequisite license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "The copy option is included within the product's general licensing model, with the notes distinguishing the two Copilot experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing; changes; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has published no licence requirement specific to Copy with sources.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Copilot\" \"Copy with sources\" citations default admin policy license price' and '\"Copilot\" \"copy\" \"citations\" \"price\" \"license\"'. Opened Microsoft Copilot requirements; results and requirements give product licensing, not a licence for this option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has published no meter specific to Copy with sources.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Copilot\" \"Copy with sources\" citations default admin policy license price' and '\"Copilot\" \"copy\" \"citations\" \"price\" \"license\"'. Read product licensing and billing search excerpts and Microsoft Copilot requirements; none meters copying citations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has published no price specific to Copy with sources.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Copilot\" \"Copy with sources\" citations default admin policy license price' and '\"Copilot\" \"copy\" \"citations\" \"price\" \"license\"'. Opened Microsoft Copilot requirements and read licence-options excerpts; no price for the copy option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0] (ui and api null); summary; Why it matters; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "No tenant admin UI or policy API is documented to set or lock whether citations accompany copied responses.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot copy citations tenant admin setting Cloud Policy Microsoft Graph copy sources' and 'Microsoft Copilot \"copy\" \"citations\" \"policy\"'. Opened Configure Microsoft Copilot settings and copilotPolicySetting; neither documents this control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Scope: Configuration",
+      "type": "absence",
+      "claim": "No admin role is documented for configuring this particular copy option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot copy citations tenant admin setting Cloud Policy Microsoft Graph copy sources'. Opened Configure Microsoft Copilot settings and Microsoft Copilot requirements; their general admin roles are not attached to any copy-citations setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The copilotPolicySetting reference lists five accepted settings, none about copying citations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "Pin Microsoft 365 Copilot Chat; Block Copilot Access to Open Content; Control access to Designer Image Generation; Allow web search in Copilot; Control Admin Copilot availability in Microsoft 365 Admin Center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The option does not change what Copilot reads and reads no new data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Copilot \"Copy with sources\" \"data\" permissions'. Read privacy and security search excerpts and the roadmap; these describe general access boundaries or copied output, not whether this option reads additional data.",
+      "severity": "major",
+      "fix": "Replace 'The option changes what is copied, not what Copilot reads.' with 'The roadmap describes a choice about whether copied content includes citations.' Remove 'it reads no new data, and' from the risk rationale. The remaining risk assessment can stand as analysis."
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new sign-in, permission or identity behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Choose whether citations are included when you copy a Copilot response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes user-initiated copying, not a new autonomous action by Copilot.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Choose whether citations are included when you copy a Copilot response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 admin center has a Copilot settings page that administrators can monitor for settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "As an administrator, you can manage many Microsoft Copilot settings from Copilot > Settings in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-01T04:02:08.158Z",
+    "summary": {
+      "links": 4,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=581795",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

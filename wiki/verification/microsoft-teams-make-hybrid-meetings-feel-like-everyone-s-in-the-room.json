@@ -1,0 +1,782 @@
+{
+  "slug": "microsoft-teams-make-hybrid-meetings-feel-like-everyone-s-in-the-room",
+  "roadmapId": 581892,
+  "title": "Microsoft Teams Rooms on Android: Cloud IntelliFrame recognises enrolled people by face and names them in the roster",
+  "status": "held",
+  "date": "2026-12-01",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-01",
+    "reasons": [
+      "3 blocking findings (claims 50, 51, 52)"
+    ]
+  },
+  "counts": {
+    "claims": 58,
+    "confirmed": 53,
+    "unconfirmed": 5,
+    "contradicted": 0,
+    "blocker": 3,
+    "major": 2,
+    "minor": 0
+  },
+  "summary": "The roadmap details, Teams Rooms Pro requirement and documented controls check out. However, the rollout checklist tells administrators to use portal settings and enforce an invitation requirement that Microsoft has not documented for Android face recognition, despite acknowledging those gaps elsewhere.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: platforms; title; Scope",
+      "type": "record",
+      "claim": "The planned feature is for Microsoft Teams Rooms on Android.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In meetings in Teams Rooms on Android with Cloud IntelliFrame",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap targets February CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-11-30T23:56:15.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-30T23:56:15\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "record",
+      "claim": "Microsoft plans recognition of face-enrolled people in Android rooms using Cloud IntelliFrame.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In meetings in Teams Rooms on Android with Cloud IntelliFrame, Teams recognizes you",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "The planned feature adds recognized in-room people to the meeting roster.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams recognizes you, adds you to the meeting roster",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The planned feature adjusts camera views to frame people in the room.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "adjusts camera views to frame the people in the room",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap asks users to enroll their face profile in Teams Settings.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "To get started, enroll your face profile in Teams Settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Android recognition is admin-opt-in: the organization must turn facial recognition on before it can be used.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Your organization must also turn on facial recognition in its policies",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.model and notes; summary; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Recognition is included with Teams Rooms Pro and requires that license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "This feature is exclusive to Microsoft Teams Rooms devices with a Teams Rooms Pro license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The cited feature and licensing pages and roadmap name no separate meter, per-use charge or add-on for recognition.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms Cloud IntelliFrame face recognition pricing meter per use charge Teams Rooms Pro'; read People Recognition, Cloud IntelliFrame, Rooms licenses, Multi-Stream IntelliFrame, Android release-note excerpts and the roadmap; no separate recognition meter or add-on found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The documented Pro Management portal recognition path is Rooms > Settings > Recognition > Configure with device settings > Face Recognition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "Select Rooms. Select Settings followed by the Recognition tab. Enable Configure with device settings. Modify to the desired configuration\nFace Recognition | Off | Users with enrolled face profile are identified with their face when using this device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -roomPeopleNameUserOverride Off disables video-based identification through the documented meeting policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "Set-CsTeamsMeetingPolicy -Identity PolicyName -roomAttributeUserOverride Attribute -roomPeopleNameUserOverride On\nroomPeopleNameUserOverride | Control the video-based user identification in meeting rooms. | Off - The room won't send video for identification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].note; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The documented device Face Recognition setting is per room and Off by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "Face Recognition | Off | Users with enrolled face profile are identified with their face when using this device. Others are distinguished as meeting participants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Governance controls prose",
+      "type": "behaviour",
+      "claim": "Microsoft recommends device settings because meeting policy-based recognition configuration will be retired.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "We recommend using device-level settings because meeting policy-based configuration will be retired in the future.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].note; What's changing; Scope",
+      "type": "availability",
+      "claim": "The current People Recognition documentation lists Android face recognition as not supported and Windows face recognition as supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "Teams Rooms on Windows | ✅ Supported | ✅ Supported | Device settings or meeting policy\nTeams Rooms on Android | ✅ Supported | 🚫 Not supported | Device settings or meeting policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "absence",
+      "claim": "There is no documented admin UI for setting face enrollment permissions through the Teams AI policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams EnrollFace enrollment policy admin center UI only PowerShell'; read voice-and-face-recognition and copilot-admin-mtr excerpts: Teams AI policy is accessible only through PowerShell; the latter explicitly says there is no Teams admin center setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].api; Risk assessment: Security & identity; Governance guidance",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell supports Set-CsTeamsAIPolicy -Identity <policy name> -EnrollFace Disabled to disallow face enrollment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
+      "quote": "PS C:\\> Set-CsTeamsAIPolicy -Identity Test -EnrollFace Disabled\nSet Teams AI policy \"EnrollFace\" value to \"Disabled\" for identity \"Test\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Why it matters; Risk assessment: Security & identity",
+      "type": "default",
+      "claim": "Face enrollment is enabled by default for all users through the Teams AI policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "By default, voice and face recognition is available and enrollment is enabled for all users in the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance guidance",
+      "type": "command",
+      "claim": "Administrators can use Grant-CsTeamsAIPolicy to assign the enrollment policy to particular users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "To disable active voice and face enrollment for specific users, Enterprise administrators can create and assign a custom meeting policy to the users:\nNew-CsTeamsAIPolicy -Identity DisableEnrollment -EnrollVoice Disabled -EnrollFace Disabled\nGrant-CsTeamsAIPolicy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Cloud IntelliFrame page documents Pro Management portal > Rooms > Settings > Peripherals > Enable Cloud IntelliFrame.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/cloud-intelliframe",
+      "quote": "Enable Cloud IntelliFrame | True | Enable or disable Cloud IntelliFrame for this room.\nSelect Rooms. Select Settings followed by the Peripherals tab. Modify to the desired configuration for Cloud IntelliFrame",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].api; controls[2].note; Open questions",
+      "type": "absence",
+      "claim": "No scripted control for Cloud IntelliFrame on Android is documented, with the Windows XML control explicitly distinguished.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms Android Cloud IntelliFrame enable disable PowerShell Graph XML configuration'; read Cloud IntelliFrame, Android release notes and XML configuration excerpts. Android console management is stated; XML uses a Windows filesystem path; no Android scripting operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "The EnableCloudIntelliFrame XML element is documented in a configuration file deployed to a Windows path.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
+      "quote": "an XML file named SkypeSettings.xml located at C:\\Users\\Skype\\AppData\\Local\\Packages\\Microsoft.SkypeRoomSystem_8wekyb3d8bbwe\\LocalState\n<EnableCloudIntelliFrame> | Boolean ❷ | First ❶ | Enabled by default. If true, Cloud IntelliFrame is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].note; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not confirmed that these Pro Management portal Recognition and Peripherals paths govern the planned Android face-recognition feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms Android Cloud IntelliFrame face recognition invited scheduled meeting Pro management Recognition settings'; read People Recognition, Cloud IntelliFrame and release notes. Learn limits recognition to Windows; Android Cloud IntelliFrame management names the console.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Cloud IntelliFrame crops the room camera view into individual video tiles for remote attendees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Cloud IntelliFrame, the AI-powered video enhancement feature for Microsoft Teams Rooms, transforms the traditional wide-angle room view into a gallery of individual video tiles to enhance participant visibility.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "On Windows, Cloud IntelliFrame matches in-room faces against invited attendees who have enrolled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/cloud-intelliframe",
+      "quote": "Cloud IntelliFrame will match in-room participants using facial recognition against the list of invited attendees who have completed enrollment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The documented Windows recognition experience requires a scheduled Teams meeting and the participant to be listed in its invitation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/cloud-intelliframe",
+      "quote": "The meeting must be scheduled in Teams (ad-hoc \"Meet Now\" meetings aren't supported).\nThe participant must be listed in the meeting invite.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Learn has not documented whether the planned Android recognition experience inherits the Windows meeting and invitation conditions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms Android Cloud IntelliFrame face recognition invited scheduled meeting Pro management Recognition settings'; read People Recognition, Cloud IntelliFrame and release notes. Recognition conditions are specified for Windows, not Android.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Cost and licensing",
+      "type": "availability",
+      "claim": "Teams Rooms release notes say Cloud IntelliFrame itself is available on Android with a Teams Rooms Pro license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "This feature is now available on Teams Rooms for Android with a Teams Rooms Pro license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "In the Android feature, names of enrolled, invited people will be visible to everyone in the meeting, including external attendees.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms Android Cloud IntelliFrame face recognition invited scheduled meeting Pro management Recognition settings'; read Cloud IntelliFrame and release notes. All-participants visibility is scoped to Windows; the Android roadmap only says people are added to the roster.",
+      "severity": "major",
+      "fix": "Qualify both roster-visibility statements as Windows documentation: 'For the documented Windows experience, recognized individuals appear by name in the roster for all meeting participants.' Keep the Android description limited to the roadmap's statement that recognized people are added to the roster."
+    },
+    {
+      "n": 34,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance",
+      "type": "applicability",
+      "claim": "Microsoft makes organizations responsible for local notice, consent and data-retention requirements when enabling Cloud IntelliFrame.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/cloud-intelliframe",
+      "quote": "You're responsible for compliance with local laws and regulations when you enable Cloud IntelliFrame in a particular jurisdiction, including with respect to obligations around notice, consent, and data retention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft instructs organizations to install appropriate signage outside rooms where Cloud IntelliFrame is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/cloud-intelliframe",
+      "quote": "Install appropriate signage outside any meeting room where you enable Cloud IntelliFrame advising people about the feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance",
+      "type": "availability",
+      "claim": "Microsoft says Cloud IntelliFrame is not intended for use in Illinois.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/cloud-intelliframe",
+      "quote": "Due to the uncertainty regarding the scope of \"biometrics\" in the State of Illinois law; Cloud IntelliFrame isn't intended for use in Illinois.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Images submitted during active face enrollment are retained for one year.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "If users enroll via active enrollment, the audio, images, and videos submitted during active enrollment are retained for one year.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A face profile unused for one year is removed automatically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "In addition, a voice and face profile that isn't used for one year is removed automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft does not use users' face profiles to train models.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Microsoft doesn't use the voice and face profiles of users to train any models or for any other purposes other than providing the voice and face recognition feature in Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Face profiles are user-specific biometric data associated with the user's Teams account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "If the organization deletes the user's Teams account, the user's voice and face profile is removed within 90 days of the Teams account being deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity; Governance controls prose",
+      "type": "behaviour",
+      "claim": "Enterprise administrators can delete users' face profiles and enrollment data in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Enterprise administrators can also delete end-user voice and face profiles and enrollment data directly from the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Enterprise administrators cannot export end-user face profiles or enrollment data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Admins don't have access to export voice and face data, giving users full control over their face and voice data and profiles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Only the end user can export their enrollment data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Only the end user can export their data. Users can unenroll and remove their profile from the Teams app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The Android feature takes no action on content or data beyond changing the roster and video view.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Cloud IntelliFrame Android face recognition data actions roster video only transcription recap'; read People Recognition, Cloud IntelliFrame and release-note excerpts. No source confines the planned Android feature's data effects to roster and video changes.",
+      "severity": "major",
+      "fix": "Replace the bullet with 'The roadmap describes identifying in-room people, adding them to the roster and adjusting camera views.' Remove the assertion that these are its only effects on content or data."
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "A Teams Rooms feature requires assigning its qualifying license to the room device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "To use a feature on a Teams Rooms device, assign the license in which that feature is available to that device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Indirect costs; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Rooms on Teams Rooms Basic would need Teams Rooms Pro to use the planned Android recognition feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "the feature requires Teams Rooms Pro",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: People; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Users manage face enrollment and unenrollment in Teams Settings > Recognition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Enrollment starts in the Teams app: users go to Settings > Recognition\nUsers can delete their voice and face profile at any time using the Teams desktop app",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: People; Governance controls prose",
+      "type": "behaviour",
+      "claim": "Users must opt in and create a face profile even when enrollment policy allows it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Even if the feature is available, users still need to opt in to enroll their voice and face and create their voice and face profile before they can start using voice and face recognition",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "Voice and face enrollment is available up to GCC, but not GCC High or DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "No, voice and face enrollments are currently available only up to GCC and aren't available in GCCH or DOD environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Configuration; Governance guidance: At rollout and After rollout",
+      "type": "applicability",
+      "claim": "Administrators can enable and verify the planned Android Face Recognition setting through Configure with device settings in the Pro Management portal.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms Android Cloud IntelliFrame face recognition invited scheduled meeting Pro management Recognition settings'; read People Recognition, Cloud IntelliFrame and release notes. They do not establish this portal procedure for the planned Android face-recognition release.",
+      "severity": "blocker",
+      "fix": "Replace the At rollout instruction to turn on Face Recognition and the After rollout instruction to verify it in the portal with 'Recheck the People Recognition documentation for Android support and its documented configuration before enabling recognition in approved rooms.' In Scope, qualify the portal recognition route as existing documentation whose applicability to Android is not yet documented."
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: Before rollout, Cloud IntelliFrame check; Scope: Configuration",
+      "type": "applicability",
+      "claim": "Administrators should use the Pro Management portal Peripherals settings to check Cloud IntelliFrame on the Android rooms covered by this briefing.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms Android Cloud IntelliFrame enable disable PowerShell Graph XML configuration'; read Cloud IntelliFrame and Android release notes. The latter documents console management, not applicability of the Pro Management portal path to Android.",
+      "severity": "blocker",
+      "fix": "Replace that Before rollout bullet with 'Check that Cloud IntelliFrame is enabled only in approved Android rooms, using the console settings described in the Android release notes.' In Scope, say 'Android release notes document console management for Cloud IntelliFrame; applicability of the Pro Management portal path to Android is not yet documented.'"
+    },
+    {
+      "n": 52,
+      "where": "Governance guidance: At rollout, user communication",
+      "type": "applicability",
+      "claim": "Recognition in the planned Android release depends on the person being in the meeting invitation.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms Android Cloud IntelliFrame face recognition invited scheduled meeting Pro management Recognition settings'; read Cloud IntelliFrame and Windows/Android release notes. The invitation prerequisite is stated only for Windows recognition.",
+      "severity": "blocker",
+      "fix": "Remove 'and that recognition depends on being in the meeting invite' from the At rollout instruction. Keep the existing Open question about whether Android inherits the Windows invitation requirement."
+    },
+    {
+      "n": 53,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "Room recognition configuration and user enrollment are separate gates, and recognition requires an enrolled user profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "Voice and face recognition only works if end users have completed enrollment by creating their biometric profiles in Teams. IT admins can manage enrollment permissions using the Teams AI Policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "Enterprise administrators can view end-user enrollment status in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Enterprise administrators can now use Teams admin center to view end-user voice and face enrollment status and manage enrolled data directly from the admin experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls prose",
+      "type": "absence",
+      "claim": "The cited enrollment page gives no navigation path for viewing enrollment status or deleting profiles in the Teams admin center.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams EnrollFace enrollment policy admin center UI only PowerShell'; read the full voice-and-face-recognition page, including Manage enrollment data in Teams admin center and FAQs. It names those capabilities but supplies no Teams admin center navigation steps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls prose; controls[2].note",
+      "type": "behaviour",
+      "claim": "Cloud IntelliFrame can be managed on the room console, and in-room participants can turn it off using in-meeting console settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/cloud-intelliframe",
+      "quote": "People in the room can disable IntelliFrame by using the in-meeting settings on the console. These settings turn off Cloud IntelliFrame and switch back to standard view of the room.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "Teams desktop users can turn Cloud IntelliFrame off for their own client view.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/cloud-intelliframe",
+      "quote": "People on Teams Desktop can also toggle IntelliFrame on/off by right-clicking on the room's video tile and selecting Turn off IntelliFrame. This option switches off the IntelliFrame view just on their Teams client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "A medium cost rating reflects the required Teams Rooms Pro upgrade for participating rooms currently on Basic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "If a feature isn't available for a license, that feature can't be used on Teams Rooms devices that have been assigned that license. To use a feature on a Teams Rooms device, assign the license in which that feature is available to that device.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-01T04:02:04.960Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=581892",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/devices/cloud-intelliframe",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a Teams Room uses enrolled face profiles to identify people on camera",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+        "reachable": true,
+        "segments": [
+          "Rooms",
+          "Settings",
+          "Recognition",
+          "Configure with device settings",
+          "Face Recognition"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether a Teams Room uses enrolled face profiles to identify people on camera",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users may create a face profile for recognition",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsAIPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether Cloud IntelliFrame runs in a room",
+        "docs": "https://learn.microsoft.com/microsoftteams/devices/cloud-intelliframe",
+        "reachable": true,
+        "segments": [
+          "Rooms",
+          "Settings",
+          "Peripherals",
+          "Enable Cloud IntelliFrame"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

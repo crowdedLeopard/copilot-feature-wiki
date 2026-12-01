@@ -95,15 +95,17 @@ changes:
     note: "Corrected: removed the unsupported claim that the Anthropic setting does not turn editing off, reworded the opening of Why it matters, and described 499655 as a separate licensed-user item."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -196,9 +198,9 @@ cost: Low. The roadmap says no Microsoft 365 Copilot licence is needed, leaving 
 impact: Medium. PowerPoint desktop users who open Copilot notice it, including people without a Copilot licence; nothing changes for users who do not use Copilot.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].governs/note; Why it matters; Scope; Governance guidance; Governance controls; rationale: risk / applicability: Turning off connected experiences that analyse content makes Copilot features unavailable in Excel, OneNote, Outlook, PowerPoint and Word. | Found: If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Add to controls[0].note and qualify the corresponding prose: 'This applies when running the most current version of these apps.' The qualification is stated at https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy#microsoft-copilot-and-privacy-controls-for-connected-experiences. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
-- [supported, minor] controls[1].governs; Risk assessment; Governance guidance; Governance controls; rationale: risk / applicability: BlockContentAnalysisServices excludes labelled content from Microsoft 365 Copilot in Word, Excel, PowerPoint and Outlook. | Found: Although content with the configured sensitivity label will be excluded from Microsoft 365 Copilot in the named Office apps ... Support for this setting differs for clients and apps. | Fix: Add to controls[1].note: 'Support differs by client and app; check the minimum supported Office versions in the sensitivity-label capabilities tables.' Cite https://learn.microsoft.com/purview/sensitivity-labels-office-apps#prevent-connected-experiences-that-analyze-content for this qualification. | Source: https://learn.microsoft.com/purview/sensitivity-labels-office-apps
+- [supported, minor] controls[0].note; Why it matters; Scope; Governance guidance; Governance controls; rationale: risk / applicability: Turning off connected experiences that analyze content makes Copilot features unavailable in Excel, OneNote, Outlook, PowerPoint and Word. | Found: If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Add 'This applies when running the most current version of these apps' to controls[0].note and qualify the corresponding prose with the same clause, as stated at https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy#microsoft-copilot-and-privacy-controls-for-connected-experiences. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
+- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: Where enabled, users of Edit with Copilot can select Claude models. | Found: In capabilities such as Edit with Copilot in Microsoft 365 apps or Researcher, users can select Claude. | Fix: Add this qualification beside the Claude model-selection statement: 'The Copilot overview limits Anthropic subprocessors to applicable Microsoft 365 licensed experiences and says they are not available to all users by default; eligibility for this roadmap item's users without the add-on remains an open question.' The passage is at https://learn.microsoft.com/copilot/plan/copilot-overview under Compare Microsoft 365 Copilot licenses. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 -->

@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "act-now"
 licensing:
   model: "included"
-  notes: "Microsoft's overview ties automatic grounding of Copilot Chat in organisational data to the Microsoft 365 Copilot (Premium) licence, including usage-based billing capabilities that also require that licence; Microsoft Copilot is available with Microsoft 365 E7 or as an add-on. Nothing specific to scanned PDFs is published."
+  notes: "Microsoft's overview ties automatic grounding of Copilot Chat in organisational data to the Microsoft 365 Copilot (Premium) licence; Microsoft Copilot is available with Microsoft 365 E7 or as an add-on. Nothing specific to scanned PDFs is published."
 audiences: ["m365-admin","service-owner","security","end-user"]
 tags: ["copilot-chat","m365-copilot","copilot-search","microsoft-365-files","sharepoint","onedrive","oversharing","restricted-content-discovery"]
 sources:
@@ -78,7 +78,7 @@ controls:
     note: "Existing control. Decides who holds Microsoft 365 Copilot, which the overview ties to automatic grounding in organisational data. Needs License or User Administrator."
 confidence: "low"
 created: "2026-11-29"
-updated: "2026-11-30"
+updated: "2026-12-01"
 roadmapModified: "2026-10-01T23:00:07"
 changes:
   - date: "2026-11-29"
@@ -95,19 +95,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-01"
+    note: "Corrected the held page: removed the claim that usage-based billing capabilities also require the Premium licence, and reworded how Basic users supply content (copy and paste, upload or select a file)."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-01"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 54
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "244fc153237c5fb0ec9b41d615ad55a8"
+  contradicted: 0
+  attempts: 0
+  hash: "46e8b498bb9e2bf4c63707dee3430c80"
 ---
 
 ## What's changing
@@ -141,7 +145,7 @@ Microsoft has not stated what happens on arrival, and no switch is documented. P
 
 ## Cost and licensing
 
-**Licence.** Microsoft has published no licence specific to this feature. The Learn page "License options for Microsoft Copilot" says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education plans. The "Microsoft Copilot overview" says responses grounded in organisational data are automatic via Microsoft Graph and Work IQ with the Microsoft 365 Copilot (Premium) licence and with usage-based billing capabilities; with the Basic licences, users must upload files with the prompt, use Copilot Chat with open content in Outlook and Teams, or use a pay-as-you-go agent. Usage-based billing capabilities also require a Microsoft 365 Copilot (Premium) licence.
+**Licence.** Microsoft has published no licence specific to this feature. The Learn page "License options for Microsoft Copilot" says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education plans. The "Microsoft Copilot overview" says responses grounded in organisational data are automatic via Microsoft Graph and Work IQ with the Microsoft 365 Copilot (Premium) licence and with usage-based billing capabilities; with the Basic licences, users can explicitly provide content with the prompt by copying and pasting, uploading or selecting a file, use Copilot Chat with open content in Outlook and Teams, or use a pay-as-you-go agent.
 
 **Meter.** No meter or price for scanned-PDF matching is published.
 
@@ -200,13 +204,4 @@ The other two rows are existing controls, not switches for this feature. Restric
 risk: Medium. Scanned PDFs that were hard to find become search targets in Copilot Chat, so files that are already overshared are more likely to surface; no setting specific to this feature is documented.
 cost: Low. Microsoft publishes no licence, meter or price specific to this improvement; the known cost is admin time to review access to libraries that hold scanned documents.
 impact: Medium. Copilot Chat users who search their work files notice different results; administrators and site owners handle any questions about scans that start to appear.
--->
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence, final sentence / licensing: Usage-based billing capabilities also require a Microsoft 365 Copilot (Premium) licence. | Found: Work IQ is included with Microsoft 365 Copilot (Premium), whereas the Work IQ API is a distinct usage-based billing offering that can be purchased and consumed independently for custom apps, agents, and integrations. | Fix: Remove 'including usage-based billing capabilities that also require that licence' from licensing.notes and remove 'Usage-based billing capabilities also require a Microsoft 365 Copilot (Premium) licence.' from Cost and licensing. The updated cited overview distinguishes independent usage-based Work IQ API purchases; it does not support a blanket Premium prerequisite for usage-based capabilities. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-- [contradicted, blocker] Cost and licensing: Licence / licensing: Basic users must use file uploads, open content in Outlook and Teams, or a pay-as-you-go agent to supply organizational content. | Found: To use organizational content with Copilot Chat: Copy and paste content, upload a file, or select a file when creating your prompt. | Fix: Replace 'with the Basic licences, users must upload files with the prompt, use Copilot Chat with open content in Outlook and Teams, or use a pay-as-you-go agent' with 'with the Basic licences, users can explicitly provide content with the prompt by copying and pasting, uploading or selecting a file, use Copilot Chat with open content in Outlook and Teams, or use a pay-as-you-go agent'. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / applicability: Restricted Content Discovery includes recently interacted files. | Found: including recently interacted files | Fix: Add: 'Microsoft's Restricted Content Discovery page includes recently interacted files, but its Copilot Search FAQ still says restricted sites can surface after a recent interaction.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-faq#how-can-i-manage-what-information-microsoft-copilot-search-can-find, which says 'unless a user had a recent interaction'. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

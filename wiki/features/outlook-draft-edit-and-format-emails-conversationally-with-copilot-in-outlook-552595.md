@@ -84,15 +84,17 @@ changes:
     note: "Corrected after the independent check: removed the unsupported claim about unchanged data reach and the 'only device-level control' claim, pointed the Cloud Policy path to the Mac privacy page, and qualified the Cloud Policy roles."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -188,8 +190,8 @@ cost: Low. Microsoft lists email drafting in Outlook among the Microsoft 365 Cop
 impact: Medium. Outlook for Mac users in Worldwide tenants who use Copilot notice a new way of composing mail; Windows, web and government-cloud users are not covered by this item.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: table / admin-path: The content-analysis policy is reached in Microsoft 365 Apps admin center through Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content. | Found: You can also use Cloud Policy and these five policy settings: ... Allow the use of connected experiences in Office that analyze content | Fix: Add https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration to sources for the shared editing route: Customization > Policy Management > an existing policy configuration > Choose the scope > Configure Settings. Keep controls[0].ui.docs as the Mac privacy page, which documents this policy's own label. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences
+- [supported, minor] controls[0].ui; Governance controls: table / admin-path: The content-analysis setting is reached through Microsoft 365 Apps admin center > Customization > Policy Management > policy configuration > Choose the scope > Configure Settings. | Found: You can also use Cloud Policy and these five policy settings: - Configure the level of client software diagnostic data sent by Office to Microsoft - Allow the use of connected experiences in Office that analyze content | Fix: Add https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration to sources: its Settings management in Cloud Policy section gives Customization > Policy Management > edit an existing policy configuration > Choose the scope > Configure Settings. Keep the existing path and controls[0].ui.docs, since the Mac privacy page documents this control's own policy label. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences
 -->

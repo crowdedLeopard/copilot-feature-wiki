@@ -91,15 +91,17 @@ changes:
     note: "Corrected the arrival wording: \"No admin action is forced\" now reads that neither the roadmap record nor the release note specifies required admin action."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-11-28"
+  date: "2026-12-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
   contradicted: 0
   attempts: 0

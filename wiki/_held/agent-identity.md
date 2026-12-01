@@ -176,17 +176,19 @@ changes:
     note: "Corrected the Dataverse agent-user row: removed unsupported preview labels, completed the admin path to the security role and added the Web API role-association call; completed the Conditional Access admin path."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 108 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 109 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-01"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 108
+  claims: 109
   confirmed: 108
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "4d845cf52ff77b0f61c9873d5e5e55bf"
 ---
 
@@ -277,9 +279,10 @@ The embedded-credentials setting is documented on two Learn pages with different
 - Will the embedded-maker-credentials control leave preview, and will dependency-based enforcement change which agents are blocked?
 - Does Microsoft document an API for the Copilot Studio maker-credential option? None was found at the time of writing (November 2026). Microsoft documents general on-demand Dataverse user provisioning through Add-AdminPowerAppsSyncUser; a dedicated agent-user provisioning example is not stated on the agent-user page.
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].api; Governance controls table; Open questions: maker-credential API / absence: Microsoft has not documented an API for the maker-credential control. | Found: blockcopilotauthorauthentication | Edm.Boolean | Prevent makers from allowing end-users to use their credentials during authentication to use connectors, actions, flows, and triggers that are connected to an agent | Fix: Replace controls[0].api null with kind 'rest', call 'PATCH [Organization Uri]/api/data/v9.2/organizations({organizationid})', docs 'https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization'. Add to its note: 'For an environment with Dataverse, the request body sets blockcopilotauthorauthentication to true to prevent maker-provided authentication for connected tools; this does not document the full environment-group option set.' The Organization table reference at https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization lists this column as writable and PATCH /organizations(organizationid) as its Update operation. Replace the Open questions API-absence sentence with 'Microsoft documents the Dataverse organization property blockcopilotauthorauthentication for preventing maker-provided authentication.' Update the rendered table consistently. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[5].ui / admin-path: Agent-targeted Conditional Access starts at Entra ID > Conditional Access > Policies > New policy > Assignments > Users, agents (Preview) or workload identities > What does this policy apply to > Agents. | Found: Under Assignments, select Users, agents (Preview) or workload identities. Under What does this policy apply to, select Agents. Select the agent identity option for your scenario: | Fix: The route reaches the correct policy page but stops before choosing its agent target. Replace it with 'Entra ID > Conditional Access > Policies > New policy > Assignments > Users, agents (Preview) or workload identities > What does this policy apply to > Agents > All agent identities (or All agent users (Preview))', following https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities. | Source: https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities
-- [supported, minor] What it is: Entra agent identity subsection / behaviour: Copilot Studio automatically provisions Entra Agent IDs for new agents. | Found: Copilot Studio automatically provisions Entra Agent IDs for new agents. | Fix: Replace the sentence with 'Copilot Studio automatically provisions Entra Agent IDs for new agents; Microsoft’s What’s new page still labels automatic Agent ID creation as preview.' The second cited source, https://learn.microsoft.com/microsoft-copilot-studio/whats-new, states '(Preview) Automatically create Microsoft Entra Agent IDs for agents.' | Source: https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview
+- [supported, minor] controls[5].ui; Governance controls table; What to check / admin-path: Agent-targeted Conditional Access is reached at Entra ID > Conditional Access > Policies > New policy > Assignments > Users, agents (Preview) or workload identities > What does this policy apply to > Agents. | Found: Under Assignments, select Users, agents (Preview) or workload identities. 2. Under What does this policy apply to, select Agents. 3. Select the agent identity option for your scenario: | Fix: Complete the path as 'Entra ID > Conditional Access > Policies > New policy > Assignments > Users, agents (Preview) or workload identities > What does this policy apply to > Agents > All agent identities (or All agent users (Preview))', following https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities. Update both front matter and rendered table. | Source: https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities
 -->

@@ -6,7 +6,7 @@ topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Microsoft plans to let users open a page shared in a Teams chat or channel inside Teams, in the main window or a new one, and edit and discuss it there. No new admin control is documented; check existing Loop settings and brief users."
 status: "in-development"
-releasePhase: ["General Availability","Preview","Targeted Release"]
+releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Desktop","Mac","Web"]
 targetDate: "January CY2027"
@@ -49,6 +49,9 @@ sources:
   - title: "Overview of Loop workspaces and Loop components permissions"
     url: "https://learn.microsoft.com/microsoft-365/loop/loop-permission"
     kind: "learn"
+  - title: "Admin policies for Copilot Pages and Copilot Notebooks"
+    url: "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration"
+    kind: "learn"
 videos: []
 related: ["cloud-policy","copilot-notebooks","conditional-access"]
 controls:
@@ -75,8 +78,8 @@ controls:
     note: "No setting specific to this feature is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-26"
-updated: "2026-11-26"
-roadmapModified: "2026-11-26T00:16:54"
+updated: "2026-12-01"
+roadmapModified: "2026-11-30T23:56:15"
 changes:
   - date: "2026-11-26"
     note: "New briefing: shared pages open and can be edited inside Teams, with the existing Loop controls for Teams and workspaces."
@@ -90,19 +93,23 @@ changes:
     note: "Corrected: Autonomy & actions now says the roadmap does not state what happens on arrival; completed the Cloud Policy group-scoping route; cited Get-SPOTenant; removed the firewall checklist item."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
-version: 3
+  - date: "2026-12-01"
+    note: "Corrected: noted that Loop page and component sharing can be edit or read-only; added the Cloud Policy Add Groups step; cited the Copilot Pages admin policies page; removed Targeted Release, which the roadmap record no longer lists."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
-  version: 3
+  status: "verified"
+  date: "2026-12-01"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "1ab2202181235e717f1c231522358595"
+  hash: "cf20301946997956a8467359c4045d45"
 ---
 
 ## What's changing
@@ -113,11 +120,11 @@ The roadmap's more-information link is the support article on managing pages and
 
 Microsoft has not stated whether opening pages in Teams will be on by default, or how it changes what happens today when someone selects a shared page link.
 
-The item is In development, with preview and general availability both targeted for January CY2027. The record lists the release phases General Availability, Preview and Targeted Release, the platforms Desktop, Mac and Web, and the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds.
+The item is In development, with preview and general availability both targeted for January CY2027. The record lists the release phases General Availability and Preview, the platforms Desktop, Mac and Web, and the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds.
 
 ## Why it matters
 
-This is a change to where people work on content they can already reach, not a new way to share it. The governance questions are the existing Loop ones: who can create pages and components, where they are stored, and who can edit them. Microsoft's Loop admin page says Loop components "are always shared as editable by others", even where the tenant's default link is view-only, so editing beside the conversation makes it easier for people with edit access to change shared content.
+This is a change to where people work on content they can already reach, not a new way to share it. The governance questions are the existing Loop ones: who can create pages and components, where they are stored, and who can edit them. Microsoft's Loop admin page says Loop components "are always shared as editable by others", even where the tenant's default link is view-only, so editing beside the conversation makes it easier for people with edit access to change shared content. Microsoft's [Loop permissions page](https://learn.microsoft.com/microsoft-365/loop/loop-permission) also documents page and component sharing with edit or read-only access; the admin page's statement should not be read as granting every recipient edit access.
 
 Microsoft has not stated what happens on arrival, and no source says existing permissions or storage change. The work is telling users and the help desk where pages will open, and confirming that the tenant's Loop settings are what it wants, bearing in mind that the Teams Loop switch applies to the whole tenant.
 
@@ -151,7 +158,7 @@ Microsoft has not stated what happens on arrival, and no source says existing pe
 - **Clouds:** the record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD. The Loop requirements page lists "Loop components in Teams (chat, channels, chat notes, meeting notes)" as available in the US government clouds and Loop workspaces as not available there.
 - **Roles:** `Set-SPOTenant` must be run by a SharePoint Online administrator. The Loop setting in the Microsoft 365 admin center is changed as Office Apps Administrator, Security Administrator or Global Administrator.
 - **Prerequisites:** the Loop requirements page asks for WebSocket traffic to `*.svc.ms` and `*.office.com` for real-time collaboration, and an Exchange Online mailbox for @mentions and workspace sharing.
-- **Rollout:** preview and general availability targeted for January CY2027, with Targeted Release among the listed phases.
+- **Rollout:** preview and general availability targeted for January CY2027.
 
 ## Governance guidance
 
@@ -162,7 +169,7 @@ Microsoft has not stated what happens on arrival, and no source says existing pe
 
 ### At rollout
 - Watch Message center for a post on this item that states the default and the rollout window.
-- Test with a Targeted Release user that a page shared in a chat, and one added through **Add a tab** > **New page** in a channel, open and edit in Teams on desktop, Mac and web.
+- Test with a pilot user that a page shared in a chat, and one added through **Add a tab** > **New page** in a channel, open and edit in Teams on desktop, Mac and web.
 
 ### After rollout
 - Recheck `IsLoopEnabled` in every region if the tenant has several, since Microsoft says Loop components must be disabled in all regions for consistent results.
@@ -183,12 +190,12 @@ Microsoft has not stated what happens on arrival, and no source says existing pe
 
 Microsoft Learn documents no admin setting that governs opening shared pages inside Teams at the time of writing (November 2026); the other rows are the existing Loop controls. `IsLoopEnabled` "controls Loop component creation and integration in Microsoft Teams", applies to the entire tenant and can't be configured at the user level. For Teams creation and integration, the Loop admin page says "Teams only checks" this SharePoint property, while it lists Teams channel shared workspaces under the Cloud Policy setting **Create Loop workspaces in Loop**.
 
-The Loop admin page says these controls govern creation and "don't restrict access to existing Loop files or workspaces"; it points to [Conditional Access policies](https://learn.microsoft.com/sharepoint/control-access-from-unmanaged-devices) for blocking access to existing Loop content. The admin centre checkbox sets **Create Loop workspaces in Loop** for all users; to scope it to groups, the same page uses Cloud Policy (config.office.com > Customization > Policy Management > policy configuration > Choose the scope > group > Configure Settings > Create Loop workspaces in Loop).
+The Loop admin page says these controls govern creation and "don't restrict access to existing Loop files or workspaces"; it points to [Conditional Access policies](https://learn.microsoft.com/sharepoint/control-access-from-unmanaged-devices) for blocking access to existing Loop content. The admin centre checkbox sets **Create Loop workspaces in Loop** for all users; to scope it to groups, the same page uses Cloud Policy (config.office.com > Customization > Policy Management > policy configuration > Choose the scope > group > Configure Settings > Create Loop workspaces in Loop). The [Cloud Policy overview](https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy) describes selecting **Add Groups** on **Choose the scope** before **Configure Settings**.
 
 ## Open questions
 
 - Will opening shared pages in Teams be on by default, and does it replace opening them in the browser or the Loop app? Watch Message center for a post on this item.
-- Does the feature cover Copilot Pages shared in chats and channels, which have their own Cloud Policy setting, **Create and view Copilot Pages and Copilot Notebooks**?
+- Does the feature cover Copilot Pages shared in chats and channels, which have their own Cloud Policy setting, **Create and view Copilot Pages and Copilot Notebooks** ([Admin policies for Copilot Pages and Copilot Notebooks](https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration))?
 - Does `Set-SPOTenant -IsLoopEnabled $false` stop pages opening in Teams, or only the creation of Loop components?
 - Will GCC, GCC High and DoD tenants get this for workspace pages, given that the Loop requirements page lists Loop workspaces as not available in those clouds?
 - Which licence covers opening and editing a workspace page in Teams: a OneDrive or SharePoint licence, or the Loop with workspaces service plan?
@@ -197,12 +204,4 @@ The Loop admin page says these controls govern creation and "don't restrict acce
 risk: Low. The roadmap describes opening and editing pages that have already been shared into a chat or channel, and no source says sharing, permissions or storage change.
 cost: Low. No licence or meter specific to this feature is published; the known costs are user communication and Loop files counting against SharePoint storage quota.
 impact: Medium. People who receive and work on pages in Teams chats and channels will notice where pages open; administrators see no new setting.
--->
-
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: The Loop admin page says components are always shared as editable, even when other files' default share links are view-only. | Found: the components are always shared as editable by others, even if your organization is set to create shareable links that have view-only permissions as the default value for other file types. | Fix: After that sentence add: 'Microsoft's Loop permissions page also documents page and component sharing with edit or read-only access; the admin page's statement should not be read as granting every recipient edit access.' Cite https://learn.microsoft.com/microsoft-365/loop/loop-permission. | Source: https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration
-- [supported, minor] Governance controls / admin-path: The Loop admin page gives config.office.com > Customization > Policy Management > policy configuration > Choose the scope > group > Configure Settings > Create Loop workspaces in Loop for group scoping. | Found: Select Customization from the left pane. Select Policy Management. Create a new policy configuration or edit an existing one. From the Choose the scope dropdown list, choose either All users or select the group for which you want to apply the policy. | Fix: After the path add: 'The Cloud Policy overview describes selecting Add Groups on Choose the scope before Configure Settings: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy.' This acknowledges the different group-selection steps without invalidating the cited Loop route. | Source: https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration
-- [supported, minor] Open questions / applicability: Copilot Pages have the separate Cloud Policy setting Create and view Copilot Pages and Copilot Notebooks. | Found: Copilot Pages and Copilot Notebooks creation | Cloud Policy: Create and view Copilot Pages and Copilot Notebooks | Enabled | Fix: Add https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration to sources, titled 'Admin policies for Copilot Pages and Copilot Notebooks', and cite it on the existing sentence naming that policy. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
 -->

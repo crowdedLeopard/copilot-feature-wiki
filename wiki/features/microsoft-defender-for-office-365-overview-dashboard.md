@@ -4,7 +4,7 @@ slug: "microsoft-defender-for-office-365-overview-dashboard"
 roadmapId: 497548
 topic: "governance"
 products: ["Microsoft Defender for Office 365"]
-summary: "An Overview dashboard in the Defender portal shows how much phishing and malware Defender for Office 365 caught, which allow entries and mail flow rules let mail through, and a comparison with other email gateways. No admin action is required."
+summary: "An Overview dashboard in the Defender portal shows phishing and malware Defender for Office 365 caught, allow entries and mail flow rules that let mail through, and an email gateway comparison. Microsoft has not stated what happens on arrival."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "on"
+defaultState: "unknown"
 action: "none"
 licensing:
   model: "included"
@@ -39,6 +39,9 @@ sources:
     kind: "learn"
   - title: "Manage allows and blocks in the Tenant Allow/Block List"
     url: "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-about"
+    kind: "learn"
+  - title: "Allow or block IPv6 addresses using the Tenant Allow/Block List"
+    url: "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-ip-addresses-configure"
     kind: "learn"
   - title: "Microsoft 365 Roadmap item 497548"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=497548"
@@ -106,19 +109,23 @@ changes:
     note: "Corrected: Email & collaboration role groups marked as the legacy model; removed unsupported read-only, no-action and identity statements; extended the role group path."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 59 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-01"
+    note: "Corrected: default state set to Not stated, since Microsoft has not said what happens on arrival; removed an unmatched Unified RBAC checklist clause; cited the IP addresses Tenant Allow/Block List page."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-01"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 57
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 2
-  hash: "2b23f39a0ce4f9f24ee543536fb531a5"
+  claims: 62
+  confirmed: 62
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "890c5649356ae7eb17873fc92b6039c5"
 ---
 
 ## What's changing
@@ -173,7 +180,7 @@ Treat the efficacy figures with care. Microsoft's page says false negatives it d
 ## Governance guidance
 
 ### Before rollout
-- Confirm which security staff hold Security Reader or Global Reader in Microsoft Entra ID, in Email & collaboration role groups where the legacy permissions model remains available, or the Unified RBAC report-viewing permissions where Unified RBAC is active, so the people expected to review the dashboard can open it.
+- Confirm which security staff hold Security Reader or Global Reader in Microsoft Entra ID, or in Email & collaboration role groups where the legacy permissions model remains available, so the people expected to review the dashboard can open it.
 - Brief the security lead that the efficacy figure leaves out undetected false negatives that were never submitted.
 
 ### At rollout
@@ -212,13 +219,4 @@ Microsoft Learn documents no on/off setting for the dashboard itself at the time
 risk: Low. The dashboard reports on mail filtering and is visible to holders of the existing security and reader roles.
 cost: Low. The dashboard is part of Defender for Office 365 (Plan 1 or Plan 2); Microsoft publishes no separate licence or meter for it, so the cost is security team time to review what it flags.
 impact: Low. Only security administrators and readers with Defender portal permissions see the dashboard; end users notice nothing.
--->
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; summary: No admin action is required / default: The dashboard arrives on with no administrator action required. | Found: Searched: Defender for Office 365 Overview dashboard enable disable default automatic no action. Read reports-mdo-email-collaboration-dashboard, reports-defender-for-office-365 and reports-email-security; none states automatic arrival or a no-action rollout default. | Fix: Set defaultState to "unknown". Replace the summary's "No admin action is required." with "Microsoft has not stated what happens on arrival." Retain the separately supported statement that Learn documents the dashboard as available; do not turn that availability statement into automatic-rollout wording.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; Governance controls / behaviour: IP allow entries are managed separately on their own Tenant Allow/Block List tab. | Found: On the **Tenant Allow/Block Lists** page, select the **IP addresses** tab. | Fix: Add https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-ip-addresses-configure to sources to support the statement that IP entries are managed on their own tab. | Source: https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-ip-addresses-configure
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every permission control the before-rollout checklist asks administrators to check is represented in the controls table. | Found: Checklist: "or the Unified RBAC report-viewing permissions where Unified RBAC is active". The table covers legacy role groups, Microsoft Entra roles, file hash allows and an undocumented dashboard switch, but no Unified RBAC permission control. | Fix: The first Before rollout bullet asks readers to check Unified RBAC report-viewing permissions without a corresponding controls row. Remove that clause from the checklist; retain the supported explanation of Unified RBAC permissions in Scope and Governance controls.
 -->

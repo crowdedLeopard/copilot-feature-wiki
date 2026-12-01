@@ -1,0 +1,718 @@
+{
+  "slug": "microsoft-teams-sensitivity-label-inheritance-for-meeting-recordings-and-notes",
+  "roadmapId": 582254,
+  "title": "Microsoft Teams: meeting recordings and Loop notes inherit the meeting's sensitivity label",
+  "status": "held",
+  "date": "2026-12-01",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-01",
+    "reasons": [
+      "1 blocking finding (claim 33)"
+    ]
+  },
+  "counts": {
+    "claims": 52,
+    "confirmed": 50,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 1,
+    "minor": 0
+  },
+  "summary": "The briefing needs a narrower description of what happens when inheritance is disabled: recordings and Loop notes can still be labelled through existing methods. The roadmap details and the documented configuration controls are supported, but Microsoft does not substantiate the blanket assertion that the feature takes no other action.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans for a labelled meeting's MP4 recording to inherit the meeting's sensitivity label when administrators enable inheritance.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When admins enable label inheritance in the sensitivity label policy, any labeled meeting applies the same label to its MP4 recording and Loop note",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans for a labelled meeting's Loop note to inherit the meeting's sensitivity label when administrators enable inheritance.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When admins enable label inheritance in the sensitivity label policy, any labeled meeting applies the same label to its MP4 recording and Loop note",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "The inheritance control is admin-opt-in: administrators enable it in the sensitivity label policy.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When admins enable label inheritance in the sensitivity label policy, any labeled meeting applies the same label to its MP4 recording and Loop note",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap says Copilot and agent responses based on transcripts will reflect the meeting's sensitivity.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This also ensures that Copilot and agent responses based on transcripts accurately reflect the meeting’s sensitivity",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; summary; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap targets January CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Android, Desktop, iOS and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[0].note; What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Learn documents Apply meeting label to artifacts as a preview setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "Apply meeting label to artifacts\n\n        This setting is in preview",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[0].governs; What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The setting applies the meeting's label to recordings and their transcripts in MP4 files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "For Teams meetings, automatically apply the meeting's sensitivity label to recordings and their transcripts (.mp4 files)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].governs; What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The setting applies the meeting's label to meeting notes in .loop files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "and to meeting notes (.loop files) at the time the artifact is saved to SharePoint or OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Inheritance happens when the artifact is saved to SharePoint or OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "at the time the artifact is saved to SharePoint or OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Changing the meeting's label later does not automatically update the inherited artifact label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "If the meeting label changes later, the inherited label doesn't automatically change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].note; What's changing; Scope; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "MP4 labelling support must be enabled for the artifact setting to label recordings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "If MP4 support isn't enabled, these files aren't labeled when you select this option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Purview route is Solutions > Information Protection > Publishing policies > Label policies > Publish label > Apply meeting label to artifacts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+      "quote": "Sign in to the Microsoft Purview portal > Solutions > Information Protection > Publishing policies.\n2. On the Label policies page, select Publish label to start the Create policy configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].api; Open questions",
+      "type": "absence",
+      "claim": "An automation call for the artifact inheritance policy setting is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Apply meeting label to artifacts\" Set-LabelPolicy PowerShell organizer licensing' and '\"Apply meeting label to artifacts\" \"policy\" \"PowerShell\"'; opened sensitivity-labels-meetings, create-sensitivity-labels and Set-LabelPolicy; no deciding parameter or advanced-setting key documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No admin UI switch is documented for enabling MP4 sensitivity labelling support.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"EnableSensitivityLabelForVideoFiles\" \"admin center\"'; opened sensitivity-labels-sharepoint-onedrive-files and read video-purview and Set-SPOTenant search excerpts. These describe the SharePoint Online PowerShell setting, not a portal switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].api; Governance guidance: At rollout; Governance controls table",
+      "type": "command",
+      "claim": "Set-SPOTenant -EnableSensitivityLabelForVideoFiles $true enables MP4 labelling support in SharePoint Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "To turn on support for MP4 video files, use the Set-SPOTenant cmdlet with the EnableSensitivityLabelForVideoFiles parameter:\n\n```PowerShell\n Set-SPOTenant -EnableSensitivityLabelForVideoFiles $true\n```",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].note; Cost and licensing; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Multi-Geo tenants must connect to each geo-location and run the MP4 setting command separately.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "For Microsoft 365 Multi-Geo, you must connect to each of your geo-locations and run the command separately.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The MP4 support setting also controls sensitivity label behaviour for Clipchamp projects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "The same setting also controls sensitivity label behavior for Clipchamp projects.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The portal route to enable SharePoint and OneDrive labelling is Solutions > Information Protection > Sensitivity labels > Turn on now.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "Sign in to the Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels.\n2. If you see a message to turn on the ability to process content in Office online files, select Turn on now:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-SPOTenant -EnableAIPIntegration $true enables sensitivity label support for SharePoint and OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "Run the following command and press Y to confirm:\n\n```PowerShell\nSet-SPOTenant -EnableAIPIntegration $true\n```",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "The portal route to enable SharePoint and OneDrive sensitivity label support requires a global administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "You must sign in as a global administrator for your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The PowerShell route to enable SharePoint and OneDrive sensitivity label support requires SharePoint admin privileges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "Using a work or school account that has SharePoint admin privileges in Microsoft 365, connect to SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "Multi-Geo tenants must use PowerShell to enable SharePoint and OneDrive sensitivity label support in every geo-location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "If you have Microsoft 365 Multi-Geo, you must use PowerShell to enable these capabilities for all your geo-locations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].note; Scope; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Sensitivity labels on Loop components and pages require sensitivity label support enabled for SharePoint and OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-loop",
+      "quote": "The ability to apply sensitivity labels to Loop components and pages requires that SharePoint and OneDrive is enabled for sensitivity labels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; Risk assessment: Data exposure; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Label publishing policy settings apply to the users and groups selected in that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+      "quote": "As part of the label policy, you select users and groups to have sensitivity labels and label policy settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Learn does not specify whether the organiser's or participants' policy determines artifact inheritance.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Apply meeting label to artifacts\" \"organizer\"'; opened sensitivity-labels-meetings and create-sensitivity-labels. The former says publish labels to organizers and participants, but does not identify whose policy decides artifact inheritance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "A sensitivity label can encrypt a meeting invitation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "Optionally, the meeting invite can be encrypted so only authorized people can see it and access the meeting link.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "A meeting sensitivity label can enforce meeting options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "When the meeting starts, it will enforce any meeting options, such as who can bypass the lobby and present.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Scope",
+      "type": "behaviour",
+      "claim": "Recordings and Loop meeting notes are separate MP4 and .loop artifacts saved to SharePoint or OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "recordings and their transcripts (.mp4 files), and to meeting notes (.loop files) at the time the artifact is saved to SharePoint or OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "With inheritance off, recordings and Loop notes of labelled meetings stay unlabelled and do not carry the meeting label's encryption.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-loop",
+      "quote": "Users can manually apply sensitivity labels that are published to them with the Files & other data assets label scope, including sensitivity labels that apply encryption",
+      "severity": "blocker",
+      "fix": "Replace the first Data exposure bullet with: 'Selecting Apply meeting label to artifacts applies the meeting label to saved recordings and Loop notes; without it, this policy setting does not supply that inheritance.' Replace the risk rationale's first clause with: 'Medium. Left at its default, this setting does not automatically carry the meeting label to recordings and Loop notes'. Existing manual MP4 labelling and manual/default Loop labelling remain documented at https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files and https://learn.microsoft.com/purview/sensitivity-labels-loop; do not describe the artifacts as necessarily unlabelled."
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A downloaded recording with a non-encrypting label loses its labelling information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "You can download them if the label doesn't apply encryption, but a downloaded file in this case doesn't retain the labeling information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Labelled recordings respect the access permissions and usage rights in label encryption settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "Recordings respect any access permissions and usage rights from label encryption settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Encrypting labels for MP4 files must use Assign permissions now rather than user-defined permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "Sensitivity labels that apply encryption must be configured with the Assign permissions now option, rather than user-defined permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Loop components and pages do not support labels configured with Let users assign permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-loop",
+      "quote": "Sensitivity labels that are configured for any of the following encryption settings:\n    - Let users assign permissions, sometimes known as \"user-defined permissions\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature takes no action other than applying a label when a file is saved.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams sensitivity label artifact inheritance applies label no other action'; opened sensitivity-labels-meetings, sensitivity-labels-loop and sensitivity-labels-sharepoint-onedrive-files. They document labelling and resulting protections, not an exhaustive no-other-action guarantee.",
+      "severity": "major",
+      "fix": "Remove 'No change:' and 'and takes no other action', leaving 'The feature applies a label when a file is saved.'"
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Copilot honours EXTRACT for encrypted Loop content and will not summarise it without that usage right.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-loop",
+      "quote": "When Loop components and pages are encrypted by sensitivity labels, Microsoft 365 Copilot honors the EXTRACT usage right. Microsoft 365 Copilot won't summarize this Loop data unless the user is granted this usage right.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: At rollout; rationale: risk",
+      "type": "behaviour",
+      "claim": "Recordings and transcripts with an encrypting label cannot be downloaded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "However, if a recording and transcript has a label that applies encryption, you can't download them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Labelled recordings can play in SharePoint, Teams and Clipchamp.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "can be played directly in a web browser and supported experiences such as SharePoint, Teams, or Clipchamp.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout and After rollout",
+      "type": "admin-path",
+      "claim": "The file's Details pane in SharePoint or OneDrive supports manual relabelling, including choosing a non-encrypting label to permit downloading.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "You can, if required, manually relabel these files in SharePoint or OneDrive, by using the file's Details pane. For example, change the label to one that doesn't apply encryption so that you can then download and share with others.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Change & support",
+      "type": "role",
+      "claim": "Changing a label that applies encryption requires appropriate permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "As with all sensitivity labels, you must have the appropriate permissions to change a sensitivity label that applies encryption, which is always the case for the meeting owner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Manual Sensitivity Labeling for scheduled meetings is included with the service description's listed E5/A5/G5 and Purview suites, and Office 365 E5/A5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Manual Sensitivity Labeling for scheduled meetings | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The mixed licensing description reflects the service description's listed suites plus Teams Premium for Manual Sensitivity Labeling for Teams online meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5 + Teams Premium, Microsoft Purview Suite/EDU/GOV/FLW + Teams Premium",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Some options on the meetings Learn page cannot be configured if no Teams Premium licence is found in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "You won't be able to configure all the options referenced on this page if a Teams Premium license isn't found for your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter for this inheritance setting at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams meeting artifact label inheritance recordings Loop notes licensing meter Teams Premium' and '\"meeting label\" \"artifacts\" \"meter\" licensing'; opened meetings and Purview service description pages. No inheritance-specific meter was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "A licence statement specific to applying the meeting label to recordings and Loop notes is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams meeting artifact label inheritance recordings Loop notes licensing meter Teams Premium'; opened sensitivity-labels-meetings and Purview service description; read Teams Premium licensing excerpts. Published meeting-label entitlements did not separately specify artifact inheritance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Who",
+      "type": "applicability",
+      "claim": "Selecting the Meetings label scope requires Files & other data assets and Emails to be selected too.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+      "quote": "You can't select Meetings unless Files & other data assets and Emails are also selected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Out of scope",
+      "type": "applicability",
+      "claim": "Sensitivity labels cannot be applied to live events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+      "quote": "Sensitivity labels can't be applied to live events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-SPOTenant | Select-Object EnableSensitivityLabelForVideoFiles checks the current MP4 labelling support setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "Connect to SharePoint Online PowerShell and run:\n\n```PowerShell\nGet-SPOTenant | Select-Object EnableSensitivityLabelForVideoFiles\n```",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "rationale: impact; Scope: Who",
+      "type": "record",
+      "claim": "This inheritance capability acts on meetings that carry a sensitivity label.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "any labeled meeting applies the same label to its MP4 recording and Loop note",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-01T04:02:09.542Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582254",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-meetings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-loop",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-meetings#configure-a-corresponding-sensitivity-label-publishing-policy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a label policy applies the meeting's sensitivity label to recordings, transcripts and Loop meeting notes",
+        "docs": "https://learn.microsoft.com/purview/sensitivity-labels-meetings#configure-a-corresponding-sensitivity-label-publishing-policy",
+        "reachable": true,
+        "segments": [
+          "Solutions",
+          "Information Protection",
+          "Publishing policies",
+          "Label policies",
+          "Publish label",
+          "Apply meeting label to artifacts"
+        ],
+        "missing": [
+          "Solutions",
+          "Information Protection",
+          "Publishing policies",
+          "Label policies",
+          "Publish label"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether MP4 recordings and transcripts in SharePoint and OneDrive can carry a sensitivity label",
+        "docs": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether sensitivity labels can be applied to files in SharePoint and OneDrive, including Loop components and pages",
+        "docs": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+        "reachable": true,
+        "segments": [
+          "Solutions",
+          "Information Protection",
+          "Sensitivity labels",
+          "Turn on now"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether sensitivity labels can be applied to files in SharePoint and OneDrive, including Loop components and pages",
+        "docs": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

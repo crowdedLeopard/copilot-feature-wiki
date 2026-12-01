@@ -1,10 +1,10 @@
 ---
-title: "Microsoft Teams: Facilitator follow-up mode lets users chat without tagging it"
+title: "Microsoft Teams: Facilitator follow-up mode answers related questions in meeting chat without an @mention"
 slug: "microsoft-teams-facilitator-follow-up-mode"
 roadmapId: 566523
 topic: "m365-copilot"
 products: ["Microsoft Teams","Microsoft Copilot (Microsoft 365)"]
-summary: "Microsoft plans a Facilitator follow-up mode in Teams so users can chat with it without tagging it each time. Targeted January CY2027; default and controls not yet stated. Review Facilitator availability settings."
+summary: "Facilitator will treat untagged messages in Teams meeting chat as follow-ups when it judges they are meant for it. Rolling out from mid December 2026 to Copilot-licensed users; no separate switch is documented. Brief users and support."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -14,14 +14,17 @@ previewDate: "December CY2026"
 risk: "medium"
 cost: "low"
 impact: "medium"
-defaultState: "unknown"
-action: "review"
+defaultState: "on"
+action: "act-now"
 licensing:
   model: "included"
-  notes: "Learn says Facilitator is included with a Microsoft Copilot licence, subject to available capacity, and lists an eligible Microsoft 365 base licence and Teams licence as prerequisites. Nothing specific to follow-up mode is published."
+  notes: "Learn says Facilitator is included with a Microsoft Copilot licence, subject to available capacity, and also requires an eligible Microsoft 365 base licence and Teams licence. MC1574663 says follow-up mode is for Copilot-licensed users."
 audiences: ["m365-admin","service-owner","compliance","end-user"]
-tags: ["facilitator","teams","m365-copilot","agents","ai"]
+tags: ["facilitator","teams","m365-copilot","agents","ai","app-management"]
 sources:
+  - title: "MC1574663: Facilitator followup mode"
+    url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1574663"
+    kind: "message-center"
   - title: "Microsoft 365 Roadmap 566523"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=566523"
     kind: "roadmap"
@@ -31,6 +34,9 @@ sources:
   - title: "Overview of agent and app management and governance in Teams admin center"
     url: "https://learn.microsoft.com/microsoftteams/manage-apps"
     kind: "learn"
+  - title: "Understand Microsoft Teams apps and their capabilities"
+    url: "https://learn.microsoft.com/microsoftteams/apps-in-teams"
+    kind: "learn"
   - title: "Use Microsoft Purview to manage data security & compliance for Microsoft Facilitator"
     url: "https://learn.microsoft.com/purview/ai-teams-facilitator"
     kind: "learn"
@@ -38,7 +44,7 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
     kind: "learn"
 videos: []
-related: ["microsoft-teams-facilitator-detects-and-answers-questions","microsoft-teams-unified-agent-and-app-availability-management-across-m365-and-teams-admin","microsoft-teams-facilitator-s-enhanced-protection-skill-can-alert-you-to-potential-scams","meeting-transcripts","microsoft-teams-meeting-shared-files"]
+related: ["microsoft-teams-facilitator-detects-and-answers-questions","app-management","microsoft-teams-unified-agent-and-app-availability-management-across-m365-and-teams-admin","microsoft-teams-facilitator-can-help-manage-tasks-and-create-documents","microsoft-teams-facilitator-s-enhanced-protection-skill-can-alert-you-to-potential-scams"]
 controls:
   - governs: "Who can use Facilitator, and so follow-up mode"
     scope: "tenant"
@@ -58,15 +64,15 @@ controls:
       kind: "powershell"
       call: "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean>"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "This is a general Teams app control; its reference does not confirm that it manages built-in Facilitator. Its examples describe -IsBlocked $true as unblocking, so check the value. Differs from the Built-in Teams agents page."
+    note: "A general Teams app control; its reference does not confirm it manages built-in Facilitator. Its examples describe -IsBlocked $true as unblocking, so check the value. Differs from the Built-in Teams agents page."
   - governs: "A tenant-wide switch for follow-up mode itself"
     scope: "tenant"
     ui: null
     api: null
-    note: "Learn documents no such control at the time of writing (November 2026)."
+    note: "Microsoft Learn documents no such control at the time of writing (December 2026); MC1574663 says no action is required."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-29"
+updated: "2026-12-01"
 roadmapModified: "2026-11-20T23:20:27"
 changes:
   - date: "2026-11-22"
@@ -83,88 +89,95 @@ changes:
     note: "Corrected after the independent check: removed three statements that said Facilitator's visibility rule, licensed-user rule and current prerequisites and limits were not stated for follow-up mode."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
-version: 3
+  - date: "2026-12-01"
+    note: "Added MC1574663: follow-up mode reaches Copilot-licensed users from mid December 2026 with no action required, so the default is now on and the action is act-now; behaviour described from the notice."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+version: 4
 verification:
-  status: "verified"
-  date: "2026-11-29"
-  version: 3
+  status: "verified-with-gaps"
+  date: "2026-12-01"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "6f07ef10933583a5a13a56cf64160a96"
+  hash: "6bf65405e417c14aa189c7caf2971fa1"
 ---
 
 ## What's changing
 
-The roadmap item describes Facilitator follow-up mode in Microsoft Teams as the ability to "chat naturally with Facilitator without tagging it each time". That sentence is all the record says about it. Microsoft Learn does not describe follow-up mode at the time of writing (November 2026), so what follows about behaviour is the roadmap's description only.
+Facilitator, the AI meeting agent in Microsoft Teams, will answer follow-up messages in meeting chat without users having to @mention it each time. Microsoft's notice [MC1574663](https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1574663) says that after Facilitator responds, it uses recent conversation context to determine whether subsequent messages are intended as follow-ups; when uncertain, it remains silent, and users can still @mention it at any time.
 
-Today Learn documents that licensed users can interact with Facilitator by mentioning it in the chat, and that when a user prompts Facilitator, all users can view that communication and Facilitator's response in the meeting's conversation. Where follow-up mode works (meeting chat, other chats, Teams Rooms) and how Facilitator decides that an untagged message is meant for it are not stated.
+The notice says the experience will be available to Copilot-licensed users in meetings where Facilitator is enabled, and that no action is required. Microsoft Learn does not yet describe follow-up mode; the [Facilitator setup page](https://learn.microsoft.com/microsoftteams/facilitator-teams) still says licensed users interact with the agent by mentioning it in the chat. What follows about follow-up behaviour comes from the notice and the roadmap item.
 
-The record gives the status In development, a preview date of December CY2026 and a target date of January CY2027, with release phases General Availability and Preview. It lists Android, Desktop, iOS, Mac and Web, and the Worldwide (Standard Multi-Tenant) cloud. These are Microsoft's targets, not commitments.
+MC1574663 gives the rollout as: Targeted Release (Worldwide) begins mid December 2026 and is expected to complete by late January 2027; General Availability (Worldwide) begins late January 2027 and is expected to complete by late January 2027. The notice sets no act-by date. The roadmap record gives the status In development, a preview date of December CY2026 and a target date of January CY2027, with release phases General Availability and Preview, the Worldwide (Standard Multi-Tenant) cloud, and Android, Desktop, iOS, Mac and Web.
 
 ## Why it matters
 
-Follow-up mode removes the explicit mention that Learn describes today as one way to address Facilitator. For a service owner this changes what users expect from the agent in a conversation, and it may change how many messages Facilitator acts on. Microsoft has not said how.
+Today a user has to address Facilitator by name before it answers. With follow-up mode, Facilitator itself judges which messages are for it, and Learn says its responses appear in the meeting's conversation for everyone to see. Expect some replies that participants did not ask for, and some questions it stays silent on, and expect users to ask the help desk why.
 
-Microsoft has not stated whether the mode is on when it arrives or whether it has its own admin switch, so the availability controls shown here govern Facilitator as a whole, not follow-up mode separately. If nobody acts, Microsoft has not stated what happens. Plan from the controls that exist today and watch Message center for the notice that settles the default.
+The notice describes the mode as arriving for Copilot-licensed users in meetings where Facilitator is enabled, with no action required, and Learn says Facilitator is allowed by default. If nobody acts, follow-up mode reaches those users during the rollout. The only documented way to keep it out of meetings is to restrict Facilitator itself.
 
 ## Risk assessment
 
 **Data exposure**
 
-- Learn says Facilitator's responses appear in the conversation for everyone, as if another person were talking in the chat.
-- The Purview page for Facilitator marks data loss prevention and sensitivity labels as not supported for Facilitator AI interactions, and Learn says Prevent copy and paste and Watermarks are not applied to Facilitator's responses. These gaps are documented for Facilitator today; nothing says whether follow-up mode changes them.
+- Learn says that when a user prompts Facilitator, all users can view that communication, and Facilitator displays its response within the meeting's conversation for everyone to see. A follow-up that Facilitator wrongly takes as meant for it produces an answer every participant reads.
+- The [Purview page for Facilitator](https://learn.microsoft.com/purview/ai-teams-facilitator) marks sensitivity labels, data loss prevention and Insider Risk Management as not supported for Facilitator AI interactions. Learn also says Prevent copy and paste and Watermarks aren't applied to Facilitator's responses. Nothing published says follow-up mode changes this.
 
 **Security & identity**
 
-- Learn says unlicensed users cannot prompt Facilitator but can see others' prompts and its responses. Confirm that the licence check holds for untagged messages before relying on it.
+- Learn says unlicensed users can't prompt Facilitator but can see others' prompts and its responses, and the notice limits follow-up mode to Copilot-licensed users. Microsoft has not said how follow-up mode treats an untagged message from an unlicensed participant.
 
 **Autonomy & actions**
 
-- Learn lists Word document creation and adding topics to the agenda among Facilitator's mention-triggered capabilities. The roadmap text for follow-up mode mentions chat only, so confirm whether untagged messages can trigger the same actions.
+- Learn's examples for Word document creation and for adding topics to the agenda use an @Facilitator mention. The notice describes follow-ups as related questions; it does not say whether an untagged follow-up can start those actions.
 
 **Change & support**
 
-- Facilitator is allowed by default on Learn's page, and blocked if all apps are blocked for the organisation. Expect help-desk questions about why Facilitator replied to a message that did not tag it.
-- Audit supports Facilitator AI-generated notes, moderation, and questions and answers for meetings. Learn points to a retention policy with the Teams chats option for Facilitator interactions in meetings.
+- The notice says you may want to inform your support teams and users about the new conversational experience. Facilitator interactions are supported by Purview Audit, eDiscovery and Communication compliance, and the Purview page says to use a retention policy with the **Teams chats** option for Facilitator interactions in meetings.
 
 ## Cost and licensing
 
-Learn says Facilitator is included with a Microsoft Copilot licence and subject to available capacity. The same page lists an eligible Microsoft 365 base licence, an eligible Microsoft Teams licence and a Microsoft Copilot licence as licensing requirements ([Set up Facilitator in Microsoft Teams](https://learn.microsoft.com/microsoftteams/facilitator-teams)).
+The [Facilitator setup page](https://learn.microsoft.com/microsoftteams/facilitator-teams) says Facilitator is included with a Microsoft Copilot license and subject to available capacity, and lists three licensing requirements: an eligible Microsoft 365 base licence, an eligible Microsoft Teams licence and a Microsoft Copilot licence. MC1574663 says follow-up mode will be available to Copilot-licensed users.
 
-A price, meter or licence specific to follow-up mode is not yet published. The indirect cost known today is admin time to review availability and brief users and compliance owners.
+Microsoft publishes no separate price, meter or licence for follow-up mode. The indirect cost is admin and support time: reviewing who has Facilitator and briefing users and the help desk.
 
 ## Scope
 
-**Users and licences:** Learn says only licensed users can initiate Facilitator today.
+**Users and licences:** Copilot-licensed users in meetings where Facilitator is enabled (MC1574663). Learn says only licensed users can initiate Facilitator.
 
-**Roles:** Learn says using the Teams admin center needs a Teams Administrator role.
+**Where:** the notice describes Teams meeting chat. Learn says Facilitator isn't currently supported in 1:1 chats, group chats, or external chats and meetings.
+
+**Prerequisites documented for Facilitator:** Loop experiences in Teams turned on for Facilitator in meetings; Teams Public preview participation for preview experiences.
+
+**Admin access:** Learn's steps sign in to the Teams admin center with Teams admin credentials.
 
 **Clouds and platforms:** the record lists Worldwide (Standard Multi-Tenant) and Android, Desktop, iOS, Mac and Web.
 
-**Prerequisites and limits documented for Facilitator today:** Learn lists Loop experiences in Teams for Facilitator in meetings as a user requirement, and says Facilitator is currently not supported in 1:1 chats, group chats, or external chats and meetings.
-
-**Rollout:** the record gives a preview date of December CY2026 and a target of January CY2027.
+**Rollout:** Targeted Release from mid December 2026, General Availability from late January 2027 (MC1574663).
 
 ## Governance guidance
 
 ### Before rollout
 
-- Check who can use Facilitator now in Teams admin center > Teams apps > Built-in Teams agents > agent > Edit availability (first controls row), and decide whether access should be everyone, specific users or groups, or no one.
-- Brief meeting organisers that Facilitator's responses are visible to everyone in the conversation, and that follow-up mode is planned but not yet described by Microsoft.
+- Check who can use Facilitator in Teams admin center > Teams apps > Built-in Teams agents > Edit availability (first controls row), and confirm the assignment is everyone, specific users or groups, or no one as intended.
+- Brief the help desk, using MC1574663, that Facilitator may answer untagged follow-up messages in meeting chat and stays silent when unsure.
+- Tell meeting organisers and users that Facilitator's replies are visible to everyone in the meeting chat, and that an @mention still addresses it directly.
 
 ### At rollout
 
-- Watch Message center and the roadmap item for the default state and any admin switch, because neither is stated yet.
-- Pilot with a specific users or groups assignment before widening availability, if the preview reaches the tenant.
+- Watch Message center for updates to MC1574663 as Targeted Release users receive the mode from mid December 2026.
+- Restrict Facilitator to specific users or groups through Edit availability if follow-up replies cause problems in sensitive meetings, since no follow-up-specific switch is documented.
 
 ### After rollout
 
-- Collect user reports of unexpected Facilitator replies and raise them with Microsoft, since no follow-up-specific control is documented.
+- Collect user reports of unwanted or missing Facilitator replies and raise them with Microsoft support.
+- Recheck the Facilitator setup page on Learn for a follow-up mode setting after General Availability in late January 2027.
 
 ## Governance controls
 
@@ -174,25 +187,31 @@ A price, meter or licence specific to follow-up mode is not yet published. The i
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Who can use Facilitator, and so follow-up mode</strong><br><small>Tenant</small><br><small class="controls__note">Learn says you can make an agent available to everyone, specific users or groups, or no one. It governs Facilitator as a whole, not follow-up mode.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Built-in Teams agents › agent › Edit availability <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Facilitator is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">This is a general Teams app control; its reference does not confirm that it manages built-in Facilitator. Its examples describe -IsBlocked $true as unblocking, so check the value. Differs from the Built-in Teams agents page.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › actions menu › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/facilitator-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>A tenant-wide switch for follow-up mode itself</strong><br><small>Tenant</small><br><small class="controls__note">Learn documents no such control at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Facilitator is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">A general Teams app control; its reference does not confirm it manages built-in Facilitator. Its examples describe -IsBlocked $true as unblocking, so check the value. Differs from the Built-in Teams agents page.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › actions menu › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/facilitator-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>A tenant-wide switch for follow-up mode itself</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such control at the time of writing (December 2026); MC1574663 says no action is required.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Learn's Teams admin center overview says built-in Teams agents such as Facilitator are managed from the Built-in Teams agents page, not the Manage apps page. The Facilitator setup page still describes Allow or Block on Manage apps. The two pages differ, so check which page lists Facilitator in your tenant. Both govern Facilitator as a whole, not follow-up mode.
+Learn's Teams admin center overview says built-in Teams agents such as Facilitator are managed from the **Built-in Teams agents** page, not the **Manage apps** page, and the apps overview says they are no longer manageable from Manage apps. The Facilitator setup page still gives Allow or Block on Manage apps. The pages disagree, so check which page lists Facilitator in your tenant. Both govern Facilitator as a whole, not follow-up mode.
 
-Learn documents no switch specific to follow-up mode at the time of writing (November 2026), which is the third row. Changing app availability needs a Teams Administrator role or a higher-privilege role.
+The Facilitator setup page's section on managing Facilitator skills documents only the tenant-wide `IsCollabMeetingNotesFluidEnabled` setting for AI-generated notes. Microsoft Learn documents no switch for follow-up mode at the time of writing (December 2026), which is the third row.
 
 ## Open questions
 
-- Is follow-up mode on by default when it arrives, and does the roadmap's January CY2027 target apply to all tenants? Watch Message center and the roadmap item.
-- Can an admin switch follow-up mode off separately from Facilitator itself? Watch the Facilitator setup page on Learn.
-- How does Facilitator decide that an untagged message is meant for it, and does it read every message in the conversation? Watch the Facilitator setup page on Learn.
-- Does follow-up mode work outside meeting chats, given Learn says Facilitator is not currently supported in 1:1 chats, group chats, or external chats and meetings?
-- Will Purview's current gaps for Facilitator (data loss prevention, sensitivity labels) apply unchanged to follow-up interactions?
+- Will Microsoft add a setting to turn follow-up mode off while keeping Facilitator available? Watch MC1574663 and the Facilitator setup page on Learn.
+- How does Facilitator treat an untagged message from an unlicensed participant once follow-up mode is on? Watch the Facilitator limitations section on Learn.
+- Can an untagged follow-up start actions such as creating a Word document or adding agenda topics, or only answer questions? Watch the Facilitator setup page.
+- How much recent conversation does Facilitator use to judge a follow-up, and does that change what Purview audits for Facilitator? Watch the Purview page for Facilitator.
+- Does follow-up mode reach channel meetings and Teams Rooms, or meeting chat only? Watch the Facilitator setup page.
 
 <!-- rationale
-risk: Medium. Microsoft has not said how follow-up mode decides a message is meant for Facilitator, and Purview marks DLP and sensitivity labels as unsupported for Facilitator AI interactions today.
-cost: Low. Learn says Facilitator is included with a Microsoft Copilot licence, so the known cost is admin time; a price or meter specific to follow-up mode is not yet published.
-impact: Medium. Licensed users who prompt Facilitator notice the change first, and Learn says everyone in the conversation sees Facilitator's responses to prompts today.
+risk: Medium. Facilitator will decide for itself whether an untagged message is meant for it and reply for everyone in the chat to see, and Purview marks data loss prevention and sensitivity labels as not supported for Facilitator AI interactions.
+cost: Low. Learn says Facilitator is included with a Microsoft Copilot licence, so the known cost is admin and support time; nothing specific to follow-up mode is priced or metered.
+impact: Medium. Copilot-licensed users in meetings where Facilitator is enabled notice the change, and everyone in those meeting chats sees Facilitator's replies.
+-->
+
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: The checklist gives Teams admin center > Teams apps > Built-in Teams agents > Edit availability. | Found: Sign in to the Teams admin center and go to Teams apps > Built-in Teams agents. To change who can use an agent, select one or more agents and choose Edit availability. | Fix: Replace the checklist path with 'Teams admin center > Teams apps > Built-in Teams agents > agent > Edit availability', matching controls[0].ui and https://learn.microsoft.com/microsoftteams/manage-apps. | Source: https://learn.microsoft.com/microsoftteams/manage-apps
 -->

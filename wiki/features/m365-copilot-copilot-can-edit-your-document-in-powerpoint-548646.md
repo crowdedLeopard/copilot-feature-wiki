@@ -107,15 +107,17 @@ changes:
     note: "Corrected: roadmap item 548520 is the listing for Copilot-licensed users, not a duplicate; removed 'from one request'; narrowed the co-authoring statement; gave both Claude regional defaults; action is now review."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-28"
+  status: "verified-with-gaps"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -210,4 +212,10 @@ If the service description is right, users without a licence will not see edit m
 risk: Medium. Copilot changes slide content and design in the presentation a user has open, and Microsoft Learn documents no admin setting that turns this editing on or off on its own.
 cost: Low. The roadmap item makes it available to Copilot Chat users without a Microsoft 365 Copilot licence and Microsoft names no meter for it, so the known cost is support and communication; the Copilot service description, however, lists Edit with Copilot as needing that licence.
 impact: Medium. PowerPoint on the web users who open Copilot, including those without a Copilot licence, gain a way to have Copilot rewrite and restyle their decks; users who never open Copilot notice nothing.
+-->
+
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].note; Governance controls / default: The apps-only page says its setting is enabled by default for EU/EFTA and UK tenants created after March 25, 2026. | Found: This setting is enabled by default for tenants in the EU, EFTA, and UK that were created after March 25, 2026. | Fix: Append to the existing note in front matter and the rendered table: 'Starting December 9, 2026, the apps-only option is removed; tenants with that option or no previous selection move to All users, while other selections remain unchanged. Microsoft recommends checking this setting before December 9.' Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps#important-setting-changes-taking-effect-on-december-9-2026. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
 -->

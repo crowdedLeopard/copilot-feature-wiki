@@ -87,15 +87,17 @@ changes:
     note: "Corrected: removed unsupported claims about Copilot (Basic) users and out-of-date Outlook builds, reworded the missing per-feature switch as undocumented, set licensing to included with the tier still unpublished, and added how group-based licence assignments appear."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-28"
+  date: "2026-12-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -89,15 +89,17 @@ changes:
     note: "New briefing: Copilot Chat side pane in Word, Excel, PowerPoint and OneNote for GCC, with the web-app gap for Basic users and the documented app-side controls."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-01"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,9 +201,9 @@ cost: Low. The roadmap item makes the pane available to users with a Microsoft 3
 impact: High. The pane sits inside the four Office apps most users open every day, for licensed and unlicensed users alike.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; rationale: risk / behaviour: The in-app Basic experience can work with open content. | Found: To access Copilot in OneNote you need a [M365 Copilot (Basic)](what-copilot-license-do-i-have), or [M365 Copilot (Premium)](what-copilot-license-do-i-have) label. Copilot Chat helps you make sense of your content on the page you’re working on. | Fix: Cite https://support.microsoft.com/Microsoft-365-Copilot/how-copilot-chat-works-in-microsoft-365-apps beside the statement about working with open content and add it to sources. That page describes asking questions about the current document, presentation, spreadsheet and OneNote page; the overview's open-content examples name Teams and Outlook. | Source: https://support.microsoft.com/Microsoft-365-Copilot/how-copilot-chat-works-in-microsoft-365-apps
-- [supported, minor] Risk assessment: Data exposure; Cost and licensing: Premium add-on / behaviour: Premium provides organisational-data grounding through Microsoft Graph and Work IQ. | Found: When Work IQ is **on**, Copilot responses are grounded in web, and in [Microsoft Graph](/en-us/graph/overview) and [Work IQ](/en-us/microsoft-365/copilot/extensibility/work-iq/). When Work IQ is **off**, Copilot responses aren't grounded in Microsoft Graph and Work IQ. | Fix: Replace the Premium grounding sentence in Risk assessment with 'Premium supports organisational-data grounding through Microsoft Graph and Work IQ when Work IQ is on; the overview says turning Work IQ off removes that grounding.' Qualify the equivalent grounding statement in Cost and licensing with 'when Work IQ is on'. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] Risk assessment: Data exposure; rationale: risk / behaviour: The in-app Basic experience can work with content currently open in the four apps. | Found: To access Copilot in OneNote you need a M365 Copilot (Basic), or M365 Copilot (Premium) label. ... Copilot Chat helps you make sense of your content on the page you're working on. | Fix: Cite https://support.microsoft.com/Microsoft-365-Copilot/how-copilot-chat-works-in-microsoft-365-apps beside the statement about working with open content and add it to sources. Its Word, Excel, PowerPoint and OneNote sections describe interacting with the current content; the cited overview's open-content examples name Teams and Outlook. | Source: https://support.microsoft.com/Microsoft-365-Copilot/how-copilot-chat-works-in-microsoft-365-apps
+- [supported, minor] Risk assessment: Data exposure; Cost and licensing: Premium add-on / behaviour: Premium responses use organisational data through Microsoft Graph and Work IQ. | Found: When Work IQ is on, Copilot responses are grounded in web, and in Microsoft Graph and Work IQ. ... When Work IQ is off, Copilot responses aren't grounded in Microsoft Graph and Work IQ. | Fix: Replace the Premium grounding sentence in Risk assessment with 'Premium supports organisational-data grounding through Microsoft Graph and Work IQ when Work IQ is on; the overview says turning Work IQ off removes that grounding.' Add 'when Work IQ is on' to the equivalent grounding statement in Cost and licensing. The overview's general grounding table supports the current wording, but its detailed Premium section supplies this qualification. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

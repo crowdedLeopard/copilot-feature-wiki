@@ -52,6 +52,9 @@ sources:
   - title: "Manage connector connections"
     url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector"
     kind: "learn"
+  - title: "Manage access permissions for connectors"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions"
+    kind: "learn"
 videos: []
 related: ["sensitivity-labels"]
 controls:
@@ -67,13 +70,13 @@ controls:
     scope: "other"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Connectors > Your Connections > connector > Custom setup > Users > Access Permissions"
-      docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview"
+      path: "Copilot > Connectors > Your Connections > connector > Permissions"
+      docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions"
     api:
       kind: "graph"
       call: "PUT /beta/external/connections/{connection-id}/items/{item-id}"
       docs: "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-put-items?view=graph-rest-beta"
-    note: "Access control, not a label. The request body sets acl per item; the admin centre page describes Custom setup for connectors deployed there. Needs the AI administrator role."
+    note: "Access control, not a label. The request body sets acl per item. The admin centre shows existing connection permissions; updating access permissions after creation is not supported. Needs the AI administrator role."
 confidence: "medium"
 created: "2026-11-22"
 updated: "2026-12-01"
@@ -89,19 +92,23 @@ changes:
     note: "Roadmap status is now Launched. Removed an unsupported claim about admin-centre visibility of label errors, added Your Connections to the connector paths, reworded the disconnect statement and risk rationale, and dropped a checklist step with no control row."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-01"
+    note: "Corrected the admin path for connection access permissions to the details pane's Permissions section, and noted that permissions cannot be updated after a connection is created."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-01"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "09d68d8f0998c586fe919c84b4042ed3"
+  contradicted: 0
+  attempts: 0
+  hash: "07bd01c217794468705398b24322dcf5"
 ---
 
 ## What's changing
@@ -150,7 +157,7 @@ The documented beta property applies to items on a Microsoft Graph connection. L
 ### Before rollout
 - Inventory the custom connectors in your tenant in the Microsoft 365 admin center (Copilot > Connectors > Your Connections) and ask each developer which content they index and whether the source holds sensitive data.
 - Ask developers whether their code uses the beta `informationProtectionLabel` property, and which Purview label GUIDs it sets.
-- Check each connector's access permissions (Users tab, Access Permissions) and the item access control lists, as the controls table shows.
+- Review each connection's permissions in its details pane under Permissions, and ask developers to check the item access control lists.
 
 ### At rollout
 - Test a labelled item in a pilot group before relying on labels, and compare what Copilot Chat returns with the label's intent.
@@ -167,7 +174,7 @@ The documented beta property applies to items on a Microsoft Graph connection. L
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Sensitivity label on items a custom connector indexes</strong><br><small class="controls__note">Beta. The request body sets informationProtectionLabel.sensitivityLabelId to a Purview label GUID. Developer-side; needs ExternalItem.ReadWrite.OwnedBy or ExternalItem.ReadWrite.All.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PUT /beta/external/connections/{connection-id}/items/{item-id}</code> <a href="https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-put-items?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Who can see items indexed by a connector</strong><br><small class="controls__note">Access control, not a label. The request body sets acl per item; the admin centre page describes Custom setup for connectors deployed there. Needs the AI administrator role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connector › Custom setup › Users › Access Permissions <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PUT /beta/external/connections/{connection-id}/items/{item-id}</code> <a href="https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-put-items?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who can see items indexed by a connector</strong><br><small class="controls__note">Access control, not a label. The request body sets acl per item. The admin centre shows existing connection permissions; updating access permissions after creation is not supported. Needs the AI administrator role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connector › Permissions <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PUT /beta/external/connections/{connection-id}/items/{item-id}</code> <a href="https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-put-items?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -186,10 +193,4 @@ The Graph row is a beta operation. Write calls need the `ExternalItem.ReadWrite.
 risk: Medium. Microsoft has not stated the planned control's default. On the basis of today's behaviour continuing, the Purview page's external-source label limitation warrants review, while the beta Graph reference separately says assigned Purview label rules are applied to indexed items.
 cost: Low. Learn says indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences; the sources show only developer and admin time, and no label-specific charge is published.
 impact: Low. Connector developers, AI administrators and compliance teams notice first; Microsoft has not said what users would see for a labelled connector item.
--->
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui; Governance guidance: Before rollout, third bullet / admin-path: For an existing connection, Copilot > Connectors > Your Connections > connector > Custom setup > Users > Access Permissions is the admin UI route to its access control. | Found: Select the connector you want to review to open the details pane. Under Permissions, you can view the permissions set for the connector. Updating access permissions after you create the connection isn't currently supported. | Fix: Replace controls[1].ui.path with 'Copilot > Connectors > Your Connections > connector > Permissions' and its docs URL with https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions; add that URL to sources. Replace the note's admin-centre sentence with 'The admin centre shows existing connection permissions; updating access permissions after creation is not supported.' Replace the third Before rollout bullet with 'Review each connection's permissions in its details pane under Permissions, and ask developers to check the item access control lists.' Keep the Graph acl operation unchanged. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions
 -->

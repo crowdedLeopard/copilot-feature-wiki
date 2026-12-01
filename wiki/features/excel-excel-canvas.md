@@ -4,8 +4,8 @@ slug: "excel-excel-canvas"
 roadmapId: 569424
 topic: "modern-work"
 products: ["Excel"]
-summary: "Users with Copilot in Excel on Windows and the web can have Copilot build an interactive report of charts, metrics and insights from a workbook. Rolling out now with no admin action required; tell users and check label and audit settings."
-status: "rolling-out"
+summary: "Users with Copilot in Excel on Windows and the web can have Copilot build an interactive report of charts, metrics and insights from a workbook. Launched with no admin action required; tell users and check label and audit settings."
+status: "launched"
 releasePhase: ["Current Channel","General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Desktop","Web"]
@@ -101,8 +101,8 @@ controls:
     note: "Needs a role that can search audit logs, such as Audit Reader. Records from Excel carry the AppHost value Excel."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-11-28"
-roadmapModified: "2026-10-15T22:47:30"
+updated: "2026-12-01"
+roadmapModified: "2026-11-30T23:56:15"
 changes:
   - date: "2026-11-28"
     note: "New briefing: Excel canvas rolling out per MC1485411, with the Copilot in Excel privacy, label and audit controls that govern it."
@@ -114,19 +114,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 65 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-01"
+    note: "Corrected: status now Launched, per the roadmap record (MC1485411's October 2026 rollout window kept as Microsoft's schedule); the Security & identity bullet now says only that no identity change is described."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-01"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 65
-  confirmed: 62
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "8929e5fa3439213981431ebdf6d72d8c"
+  confirmed: 65
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "d483b92b15a5e06e493a2e12850685c7"
 ---
 
 ## What's changing
@@ -135,7 +139,7 @@ Excel canvas is a new Copilot capability in Excel that builds an interactive rep
 
 Microsoft Learn does not describe Excel canvas at the time of writing (November 2026), so what follows about its behaviour comes from the roadmap item and MC1485411. Neither says where a canvas is saved, whether it can be shared separately from the workbook, or what happens to it when the workbook is copied.
 
-The roadmap item is **Rolling out**, with a target of September CY2026, for Excel on Desktop and Web in Current Channel, at General Availability, in the Worldwide (Standard Multi-Tenant) cloud. MC1485411 gives a later window: worldwide rollout begins in mid-October 2026 and is expected to complete by the end of October 2026, for Microsoft Excel for Windows and Microsoft Excel Online. The post sets no act-by date and says no action is required to prepare; Microsoft recommends notifying users and updating internal training or adoption materials for Copilot in Excel.
+The roadmap item is **Launched**, with a target of September CY2026, for Excel on Desktop and Web in Current Channel, at General Availability, in the Worldwide (Standard Multi-Tenant) cloud. MC1485411 gives a later window: worldwide rollout begins in mid-October 2026 and is expected to complete by the end of October 2026, for Microsoft Excel for Windows and Microsoft Excel Online. The post sets no act-by date and says no action is required to prepare; Microsoft recommends notifying users and updating internal training or adoption materials for Copilot in Excel.
 
 ## Why it matters
 
@@ -151,7 +155,7 @@ If nobody acts, the capability reaches users who already have Copilot in Excel, 
 - Where a canvas is stored, and who can see it when the workbook is shared, is not described by Microsoft (see Open questions).
 
 **Security & identity**
-- No change described: the roadmap item and MC1485411 present Excel canvas as part of Copilot in Excel, used by the signed-in user on their own workbook.
+- No identity change is described in the roadmap item or MC1485411; both present Excel canvas as part of Copilot in Excel.
 
 **Autonomy & actions**
 - The report refreshes automatically when workbook data changes, per the roadmap item. A canvas built on a linked or regularly updated workbook can therefore show new figures and new generated insights without the user re-reading them.
@@ -222,12 +226,4 @@ If nobody acts, the capability reaches users who already have Copilot in Excel, 
 risk: Medium. Excel canvas presents workbook data as a finished-looking, self-refreshing report written by Copilot. It reaches users without an admin switch of its own, so the existing Copilot privacy, label and audit controls are what govern it.
 cost: Low. The known cost is user communication and training. Copilot in Excel comes with or without the Microsoft 365 Copilot add-on licence, and Microsoft has not published which of those includes Excel canvas.
 impact: Medium. Microsoft says it affects users with access to Copilot in Excel. Analysts and report owners who build summaries from workbooks are the people most likely to notice it.
--->
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: status; summary; What's changing / record: The roadmap status is Rolling out and the feature is rolling out now. | Found: "status": "Launched", "statusKey": "launched" | Fix: Set status to "launched". Replace "Rolling out now with no admin action required" in the summary with "Launched with no admin action required" and "The roadmap item is **Rolling out**" with "The roadmap item is **Launched**". Keep the separately attributed MC1485411 rollout window as Microsoft's expected schedule.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The roadmap and MC1485411 present canvas as used by the signed-in user on their own workbook. | Found: Searched: Copilot Excel user signed in analyze workbook permissions. Read roadmap, MC1485411, Copilot overview, Copilot privacy and audit-copilot. None states a canvas-specific identity or workbook-ownership mechanism or attributes one to those notices. | Fix: Replace the Security & identity bullet with: 'No identity change is described in the roadmap item or MC1485411; both present Excel canvas as part of Copilot in Excel.'
-- [contradicted, blocker] front matter: status / record: status is "rolling-out" | Found: The roadmap record now gives status = "launched" (pipeline pre-check). | Fix: Rewrite the page from the current roadmap record (status is now "launched").
 -->

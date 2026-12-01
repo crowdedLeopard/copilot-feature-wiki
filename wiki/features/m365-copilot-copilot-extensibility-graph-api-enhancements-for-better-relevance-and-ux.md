@@ -64,6 +64,9 @@ sources:
   - title: "Semantic labels and property descriptions in a custom connector built directly with the Graph API (not the SDK) (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-patch-schema"
     kind: "learn"
+  - title: "schema resource type"
+    url: "https://learn.microsoft.com/graph/api/resources/externalconnectors-schema"
+    kind: "learn"
 videos: []
 related: ["copilot-connectors","m365-copilot-copilot-extensibility-customize-icons-and-display-names-for-custom-copilot-co","m365-copilot-copilot-extensibility-connector-metadata-enrichment-for-custom-copilot-connec","m365-copilot-copilot-extensibility-schema-recommendations-for-custom-connectors-in-m365-ad","m365-copilot-copilot-extensibility-admins-can-govern-and-manage-federated-copilot-connecto"]
 controls:
@@ -106,19 +109,23 @@ changes:
     note: "Status moved to Launched; added the contentCategory connection property and the connectors FAQ's note that API-built connectors show a default icon."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-01"
+    note: "Corrected after the independent check: the checklist no longer says the schema call sets connection metadata; it asks builders about property descriptions and semantic label mappings. The inline results route now gives the full path."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-01"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
+  claims: 68
   confirmed: 68
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "2e27c6c84bbe7ad3d9e0574e8caa00d2"
+  contradicted: 0
+  attempts: 0
+  hash: "3962d0cd53385ca48d735f83e647c193"
 ---
 
 ## What's changing
@@ -169,7 +176,7 @@ The people affected are developers who build custom connectors with the Copilot 
 
 ### Before rollout
 - Inventory custom connections in Copilot > Connectors > Your Connections and note who built each one (row 1).
-- Ask connector builders which of icons, descriptions, labels and connection metadata they plan to set through the schema call (row 2).
+- Ask connector builders which property descriptions and semantic label mappings they plan to set through the schema call (row 2).
 
 ### At rollout
 - Test relevance with a pilot group before widening, allowing up to 30 minutes after a visibility change (row 1).
@@ -190,7 +197,7 @@ The people affected are developers who build custom connectors with the Copilot 
 </tbody>
 </table>
 
-The Copilot Visibility toggle is described on Learn for partner data sources; turning it off excludes the connection from Copilot Search and Copilot Chat results without affecting declarative agents and their data. The admin centre also shows schema recommendations for published custom connectors, which highlight missing semantic labels. Property descriptions and semantic label mappings, including `iconUrl`, are set by the developer through the Graph schema call in row 2. Learn also asks search administrators to check that connections are enabled for inline results under Search & intelligence > Customizations > Verticals. The admin centre role Learn names is AI administrator.
+The Copilot Visibility toggle is described on Learn for partner data sources; turning it off excludes the connection from Copilot Search and Copilot Chat results without affecting declarative agents and their data. The admin centre also shows schema recommendations for published custom connectors, which highlight missing semantic labels. Property descriptions and semantic label mappings, including `iconUrl`, are set by the developer through the Graph schema call in row 2. Learn also asks search administrators to open Microsoft 365 admin center > Search & intelligence > Customizations > Verticals > All > Manage connector result, select Show results inline, and check the intended connections. The admin centre role Learn names is AI administrator.
 
 ## Open questions
 
@@ -203,12 +210,4 @@ The Copilot Visibility toggle is described on Learn for partner data sources; tu
 risk: Low. The options describe how content in existing custom connections is labelled and shown, not new data sources or actions; connector access permissions remain the exposure to check.
 cost: Low. Only developer and admin time is known; Microsoft publishes no charge or meter specific to these options, and connector licensing follows the Copilot connectors prerequisites page.
 impact: Low. Developers and AI administrators of custom connectors notice first; users may see different icons, titles and relevance in Copilot results once builders apply the options.
--->
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: Before rollout, second bullet / command: Connection metadata is among the options builders can set through the schema call in row 2. | Found: properties | property collection | The properties defined for the items in the connection. | Fix: Replace the bullet with: "Ask connector builders which property descriptions and semantic label mappings they plan to set through the schema call (row 2)." The schema operates on item property definitions, not connection metadata. Connection description is instead documented on https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-update. | Source: https://learn.microsoft.com/graph/api/resources/externalconnectors-schema
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: inline results path / admin-path: Learn asks search administrators to check inline results under Search & intelligence > Customizations > Verticals. | Found: Open the Admin Center, go to Search & intelligence > Customizations > Verticals and select the All vertical. Select Manage connector result. Ensure that Show results inline is selected | Fix: Replace the sentence with: "Learn also asks search administrators to open Microsoft 365 admin center > Search & intelligence > Customizations > Verticals > All > Manage connector result, select Show results inline, and check the intended connections." The full route is at https://learn.microsoft.com/graph/connecting-external-content-experiences. | Source: https://learn.microsoft.com/graph/connecting-external-content-experiences
 -->

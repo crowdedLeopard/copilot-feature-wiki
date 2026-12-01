@@ -105,15 +105,17 @@ changes:
     note: "Corrected after the independent check: Scope now names the eligible prerequisite licences Microsoft publishes for the Copilot add-on in the US Government clouds, in place of saying they are not documented."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-11-28"
+  date: "2026-12-01"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0

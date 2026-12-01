@@ -79,15 +79,17 @@ changes:
     note: "Correction: licensing model set to included, citing the Microsoft Copilot overview's statement of the licences the usage report requires; narrowed the remaining gap to whether the viewing administrator needs a licence."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -186,8 +188,8 @@ cost: Low. The only cost the sources show is administrator time to read the repo
 impact: Low. Administrators and report readers see the report. The roadmap item describes it as a report, not a change to Copilot behaviour.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope / admin-path: The report opens through Microsoft 365 admin center > Reports > Usage > Microsoft Copilot > Copilot, then the Usage tab. | Found: On the Usage page, under Reports, select Microsoft Copilot, and then select Copilot. On the report page, select the Usage tab to view adoption and usage metrics. | Fix: Include the non-selectable Reports heading on the Usage page: 'Microsoft 365 admin center > Reports > Usage > Reports > Microsoft Copilot > Copilot > Usage', as documented at https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage
+- [supported, minor] Scope / admin-path: The report opens through Microsoft 365 admin center > Reports > Usage > Microsoft Copilot > Copilot > Usage. | Found: On the Usage page, under Reports, select Microsoft Copilot, and then select Copilot. On the report page, select the Usage tab to view adoption and usage metrics. | Fix: Use 'Microsoft 365 admin center > Reports > Usage > Reports > Microsoft Copilot > Copilot > Usage' to include the non-selectable Reports heading. Add: 'The detailed report article gives this route; the reporting-options overview instead says Reports > Usage > Microsoft Copilot > Readiness or Usage (https://learn.microsoft.com/copilot/manage/copilot-admin-reports#microsoft-365-admin-center-reports).' | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage
 -->
