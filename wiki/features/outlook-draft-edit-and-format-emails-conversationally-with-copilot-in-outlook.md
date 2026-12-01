@@ -81,15 +81,17 @@ changes:
     note: "Corrected: the data and licensing gaps now name Microsoft's Outlook drafting and chat pages, the rollout line is narrowed to the roadmap, and the licence-check step is removed."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -188,8 +190,8 @@ cost: Low. Microsoft's Copilot overview lists Outlook email drafting among the i
 impact: Medium. Users who compose email in Outlook on the web with Copilot in GCC, GCC High and DoD tenants would notice a changed drafting experience; the roadmap item names no other audience.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].scope; Governance controls / applicability: Blocking an app through the documented Block app action applies to all users. | Found: When you choose to block an app, it is blocked for all users in your organization. | Fix: After the sentence about all-user blocking, add: "Microsoft's Manage Copilot Chat page also describes Integrated Apps blocking as scopeable to specific users or groups, unlike the all-user Block app instructions cited here." Cite https://learn.microsoft.com/copilot/manage/manage-copilot-chat#block-users-from-using-copilot-chat. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
+- [supported, minor] controls[0].scope; Governance controls / all-user blocking / applicability: The cited Block app instructions describe blocking for all users in the organization. | Found: When you choose to block an app, it is blocked for all users in your organization. | Fix: After the sentence about all-user blocking, add: "Microsoft's Manage Copilot Chat page also describes Integrated Apps blocking as scopeable to specific users or groups, unlike the all-user Block app instructions cited here." Cite https://learn.microsoft.com/copilot/manage/manage-copilot-chat#block-users-from-using-copilot-chat, which says: "Blocking Copilot through Integrated Apps is a tenant-wide control that you can scope to specific users or groups, including licensed users." | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
 -->

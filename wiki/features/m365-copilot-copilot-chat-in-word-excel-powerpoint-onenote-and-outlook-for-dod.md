@@ -112,10 +112,12 @@ changes:
     note: "Corrected: Premium organisational-data grounding now depends on Work IQ being on; the Integrated Apps availability control covers self-installation only, not admin deployments; reworded the licence-review step; noted the Manage Copilot Chat page's differing Teams statement."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-29"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"

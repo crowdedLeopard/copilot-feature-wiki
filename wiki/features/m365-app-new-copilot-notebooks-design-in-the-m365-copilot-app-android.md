@@ -18,7 +18,7 @@ defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "The Copilot Pages and Copilot Notebooks requirements page says users need the Microsoft Copilot or Copilot Chat licence for Copilot Notebooks. Nothing specific to the Android design is published."
+  notes: "The Copilot Pages and Copilot Notebooks requirements page says users need the Microsoft Copilot or Copilot Chat licence for Copilot Notebooks. Microsoft documentation is inconsistent: the TCM copilotpagesnotebooks reference says Copilot Notebooks also require a Microsoft 365 Copilot license. Nothing specific to the Android design is published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["copilot-notebooks","m365-copilot","mobile","cloud-policy","onedrive","licensing"]
 sources:
@@ -43,6 +43,15 @@ sources:
   - title: "Get started with the Microsoft Copilot app"
     url: "https://learn.microsoft.com/copilot/plan/copilot-app-overview"
     kind: "learn"
+  - title: "Supported Copilot resources for Tenant Configuration Management (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-copilot-resources"
+    kind: "learn"
+  - title: "Supported resources for remediation and applyOnce (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources"
+    kind: "learn"
+  - title: "Whether users can create and view Copilot Notebooks, including in the Microsoft Copilot app (Microsoft Graph)"
+    url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    kind: "learn"
   - title: "Which users hold the licence Copilot Notebooks require (direct assignment) (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
@@ -58,8 +67,11 @@ controls:
       surface: "Microsoft 365 Apps admin center"
       path: "Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks"
       docs: "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration"
-    api: null
-    note: "Default Enabled. Also governs Copilot Pages and all platforms. Office Apps Administrator recommended. Changes take up to 90 minutes, or 24 hours with no prior configuration."
+    api:
+      kind: "graph"
+      call: "POST /beta/admin/configurationManagement/configurationMonitors"
+      docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    note: "Default Enabled. Also governs Copilot Pages; Android-specific applicability is not separately documented. API is TCM preview, tenant-level policies only, mode applyOnce, AI Administrator; see notes below."
   - governs: "Which users hold the licence Copilot Notebooks require (direct assignment)"
     scope: "user"
     ui:
@@ -70,7 +82,7 @@ controls:
       kind: "powershell"
       call: "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()"
       docs: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
-    note: "The requirements page names the Microsoft Copilot or Copilot Chat licence for Copilot Notebooks."
+    note: "The requirements page names the Microsoft Copilot or Copilot Chat licence for Copilot Notebooks; the TCM copilotpagesnotebooks reference says they also require a Microsoft 365 Copilot license."
   - governs: "Separate switch for the new Notebooks design, apart from Notebooks as a whole"
     scope: "tenant"
     ui: null
@@ -78,26 +90,30 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-01"
 roadmapModified: "2026-07-09T23:00:39"
 changes:
   - date: "2026-11-30"
     note: "New briefing on the Android Copilot Notebooks redesign, with the Cloud Policy switch, the licence Notebooks need and where Notebooks are stored."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 59 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected: added the Graph beta Tenant Configuration Management call for the Notebooks Cloud Policy setting, removed the unsupported OneDrive retention and all-platforms statements, and noted Microsoft's inconsistent licence wording."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-11-30"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-01"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 55
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "81add50fcc9babafecaab8d90a58c394"
+  claims: 63
+  confirmed: 62
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "eaeba9d9d330852784bb4284e158eb84"
 ---
 
 ## What's changing
@@ -114,12 +130,12 @@ The roadmap record shows the item as In development, General Availability, for A
 
 This is a change users will notice rather than a new exposure. Android users who already have Copilot Notebooks get a different way to reach and work in them, with chats, creations and references gathered in one place, and the web version shows Microsoft is steering the Copilot app towards a lighter Notebooks experience while OneNote keeps the full one. Expect questions about why a Notebook looks different on a phone than in OneNote, and plan a short note for help desk and champions.
 
-If nobody acts, users with the licence get the new design when it reaches their app, under whatever the Cloud Policy setting already says. Organisations that turned Notebooks off keep them off; those that never configured the setting have Notebooks on. The decision to make now is whether that setting, and who holds the licence, still match what the organisation wants on mobile.
+Microsoft documents Notebooks creation as enabled by default and unavailable when the Cloud Policy setting is disabled. The Android redesign's specific policy behaviour is not yet documented.
 
 ## Risk assessment
 
 **Data exposure**
-- Notebooks ground Copilot on the references a user adds, which are files and content the user can already open; the roadmap describes no new data source. New Pages and Notebooks are stored in the user's OneDrive for Business, so existing OneDrive sharing and retention settings apply.
+- Notebooks ground Copilot on the references a user adds, which are files and content the user can already open; the roadmap describes no new data source. New Pages and Notebooks are stored in the user's OneDrive for Business.
 - Microsoft's pages disagree on storage: the admin policies page says Copilot Notebooks are stored in the user-owned SharePoint Embedded container used by Loop My workspace, while the storage page says Notebooks are stored in OneDrive for Business and only those created before November 2025 stay in that container.
 
 **Security & identity**
@@ -130,18 +146,18 @@ If nobody acts, users with the licence get the new design when it reaches their 
 
 **Change & support**
 - The layout on Android changes for existing Notebook users. The web release notes describe the app's version as lighter than OneNote's, so some users may look in the app for OneNote features.
-- Turning the Cloud Policy setting off hides the Notebooks module in the Microsoft Copilot app and stops sharing links to Copilot Notebooks working, so switching it off in reaction to the redesign affects every platform, not only Android.
+- Turning the Cloud Policy setting off hides the Notebooks module in the Microsoft Copilot app and stops sharing links to Copilot Notebooks working, so it is a control for Notebooks as a whole, not a documented Android-redesign-only switch.
 
 ## Cost and licensing
 
-- **Licence.** The requirements page for Copilot Pages and Copilot Notebooks says users need the Microsoft Copilot or Copilot Chat licence for Copilot Notebooks; its summary table lists the Copilot Notebooks licence as "Microsoft Copilot license". Nothing specific to the Android design is published.
+- **Licence.** The requirements page for Copilot Pages and Copilot Notebooks says users need the Microsoft Copilot or Copilot Chat licence for Copilot Notebooks; its summary table lists the Copilot Notebooks licence as "Microsoft Copilot license". Microsoft documentation is inconsistent: the TCM copilotpagesnotebooks reference says Copilot Notebooks also require a Microsoft 365 Copilot license. Nothing specific to the Android design is published.
 - **Meter.** Microsoft publishes no meter or separate charge for the Android Notebooks design at the time of writing (November 2026).
 - **Storage.** The storage page says Pages and Notebooks count against the user's OneDrive storage limit; Notebooks created before November 2025 count against the organisation's SharePoint storage quota.
 - **Indirect costs.** Help desk and adoption time to explain the new layout.
 
 ## Scope
 
-- **Users:** people who use Copilot Notebooks in the Microsoft 365 Copilot app (now called Microsoft Copilot) on Android, and who hold the Microsoft Copilot or Copilot Chat licence.
+- **Users:** people who use Copilot Notebooks in the Microsoft 365 Copilot app (now called Microsoft Copilot) on Android, and who hold the Microsoft Copilot or Copilot Chat licence (the TCM reference says Copilot Notebooks also require a Microsoft 365 Copilot license; see Cost and licensing).
 - **Platform:** Android, per the roadmap record. The web design shipped separately under roadmap item 562662.
 - **Cloud:** Worldwide (Standard Multi-Tenant), as the record lists it.
 - **Release phase:** General Availability; status In development; target August CY2026.
@@ -153,7 +169,7 @@ If nobody acts, users with the licence get the new design when it reaches their 
 ### Before rollout
 - Check the **Create and view Copilot Pages and Copilot Notebooks** setting in the Microsoft 365 Apps admin center and confirm which groups have it Enabled, Disabled or Not configured.
 - Confirm which users hold the Microsoft Copilot or Copilot Chat licence in the Microsoft 365 admin center, since that licence is what Copilot Notebooks require.
-- Prepare a short note for Android users and the help desk explaining that the app's Notebooks view is lighter than OneNote's.
+- Prepare a short note for Android users and the help desk about the planned Notebooks redesign; the web release notes describe a lighter experience than OneNote, but Android feature differences are not yet documented.
 
 ### At rollout
 - Watch Message center and the Microsoft 365 Copilot release notes for the Android entry, since the August CY2026 target has passed.
@@ -170,13 +186,15 @@ If nobody acts, users with the licence get the new design when it reaches their 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can create and view Copilot Notebooks, including in the Microsoft Copilot app</strong><br><small>Group</small><br><small class="controls__note">Default Enabled. Also governs Copilot Pages and all platforms. Office Apps Administrator recommended. Changes take up to 90 minutes, or 24 hours with no prior configuration.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users hold the licence Copilot Notebooks require (direct assignment)</strong><br><small>User</small><br><small class="controls__note">The requirements page names the Microsoft Copilot or Copilot Chat licence for Copilot Notebooks.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create and view Copilot Notebooks, including in the Microsoft Copilot app</strong><br><small>Group</small><br><small class="controls__note">Default Enabled. Also governs Copilot Pages; Android-specific applicability is not separately documented. API is TCM preview, tenant-level policies only, mode applyOnce, AI Administrator; see notes below.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users hold the licence Copilot Notebooks require (direct assignment)</strong><br><small>User</small><br><small class="controls__note">The requirements page names the Microsoft Copilot or Copilot Chat licence for Copilot Notebooks; the TCM copilotpagesnotebooks reference says they also require a Microsoft 365 Copilot license.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for the new Notebooks design, apart from Notebooks as a whole</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 The Cloud Policy setting governs Copilot Notebooks as a whole; Microsoft documents only two Cloud Policy settings for Copilot Pages and Copilot Notebooks, and neither separates the new Android design from Notebooks elsewhere. The Cloud Policy overview says settings are available for Android devices but that not all policy settings are available for all operating systems, and the admin policies page does not list platforms for this setting. Where groups hold conflicting configurations, the one with the higher priority (0 is highest) applies. Cloud Policy changes are recorded in Microsoft Purview audit when auditing is enabled. Turning the setting off does not delete existing Notebooks; files added to them stay in OneDrive and SharePoint.
+
+The Graph call for the Cloud Policy setting is Tenant Configuration Management (TCM), in preview through Microsoft Graph beta. TCM preview automation is tenant-level only and fails if this setting is configured in any group-level policy. Use mode applyOnce and a baseline resourceType microsoft.copilot.copilotpagesnotebooks, resourceVersion 1, with properties.value "0" to disable or "1" to enable. Requires delegated authorization and AI Administrator for the signed-in user; this is not automation for group-scoped policies. For the admin centre path, Office Apps Administrator is the recommended role, and changes take up to 90 minutes, or 24 hours with no prior configuration.
 
 ## Open questions
 
@@ -187,19 +205,14 @@ The Cloud Policy setting governs Copilot Notebooks as a whole; Microsoft documen
 
 <!-- rationale
 risk: Low. This is a new design for Copilot Notebooks on Android, not new data access: Notebooks keep the storage, licence and Cloud Policy switch that Microsoft documents for Copilot Notebooks.
-cost: Low. Copilot Notebooks need the Microsoft Copilot or Copilot Chat licence. Microsoft publishes no separate licence or meter for the Android design; the known cost is OneDrive storage and the time to tell users.
+cost: Low. The requirements page says Copilot Notebooks need the Microsoft Copilot or Copilot Chat licence; the TCM reference says they also require a Microsoft 365 Copilot license. Microsoft publishes no separate licence or meter for the Android design; the known cost is OneDrive storage and the time to tell users.
 impact: Medium. Users who open Copilot Notebooks in the Copilot app on Android see a changed layout; other platforms and users without Notebooks are not touched by this item.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls table / absence: Microsoft has not documented automation for the Copilot Pages and Notebooks Cloud Policy setting. | Found: These resources also support remediation and applyOnce. The 20 Copilot resources are Office Cloud Policy Service (OCPS) settings. TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center. | Fix: Replace the null API with graph call 'POST /beta/admin/configurationManagement/configurationMonitors', docs 'https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta'. Add to the note: 'TCM preview automation is tenant-level only and fails if this setting is configured in any group-level policy. Use mode applyOnce and a baseline resourceType microsoft.copilot.copilotpagesnotebooks, resourceVersion 1, with properties.value "0" to disable or "1" to enable. Requires delegated authorization and AI Administrator for the signed-in user; this is not automation for group-scoped policies.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. | Source: https://learn.microsoft.com/graph/utcm-copilot-resources
-- [unsupported, blocker] Risk assessment: Data exposure / applicability: Existing OneDrive retention settings apply to new Pages and Notebooks because they are stored in OneDrive. | Found: Searched: 'Copilot Notebooks references permissions files already access OneDrive retention sharing policies' and '"Copilot Notebooks" "OneDrive" "retention" "sharing"'; read cpcn-storage and cpcn-compliance-summary. Storage location is stated; this retention-scope inference is not. | Fix: Remove 'so existing OneDrive sharing and retention settings apply' from the storage sentence. Keep the documented OneDrive storage location and the existing explanation that Microsoft pages disagree; do not infer retention-policy scope from storage location.
-- [unsupported, major] Governance guidance: Before rollout / behaviour: The Android app's Notebooks view is lighter than OneNote's. | Found: Searched: '"Copilot Notebooks" "Android" "design"'; read roadmap description and release-notes entries for the redesign. The lighter-versus-OneNote comparison is documented for Web, not this Android redesign. | Fix: Replace the final Before rollout bullet with 'Prepare a short note for Android users and the help desk about the planned Notebooks redesign; the web release notes describe a lighter experience than OneNote, but Android feature differences are not yet documented.'
-- [contradicted, blocker] controls[0].note; Risk assessment: Change & support; Governance controls; Open questions / consistency: The briefing asserts that the policy governs all platforms while also treating its application to Android as unconfirmed. | Found: Also governs Copilot Pages and all platforms. / switching it off ... affects every platform / Does the ... Cloud Policy setting apply in the Android Copilot app in the same way as on the web? | Fix: Replace 'Also governs Copilot Pages and all platforms' in controls[0].note with 'Also governs Copilot Pages; Android-specific applicability is not separately documented.' Replace 'so switching it off in reaction to the redesign affects every platform, not only Android' with 'so it is a control for Notebooks as a whole, not a documented Android-redesign-only switch.' In Why it matters, replace the paragraph's first three sentences with 'Microsoft documents Notebooks creation as enabled by default and unavailable when the Cloud Policy setting is disabled. The Android redesign's specific policy behaviour is not yet documented.' Retain the Android applicability open question.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope; controls[1].note; rationale: cost / licensing: The requirements page says users need the Microsoft Copilot or Copilot Chat licence for Copilot Notebooks. | Found: Users need the Microsoft Copilot or Copilot Chat license. | Fix: Retain the attribution to the requirements page, but append: 'Microsoft documentation is inconsistent: the TCM copilotpagesnotebooks reference says Copilot Notebooks also require a Microsoft 365 Copilot license.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type. Do not present Copilot Chat-only entitlement as settled. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
-- [supported, minor] Risk assessment: Data exposure; rationale: risk / behaviour: Copilot respects the user's existing access to the SharePoint and OneDrive content it references. | Found: Copilot respects existing SharePoint and OneDrive permissions. If content is already overshared, Copilot can surface it to anyone who has access. | Fix: Add https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing to sources for the existing-permissions statement. | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing
-- [supported, minor] Risk assessment: Data exposure / applicability: Existing organisational sharing settings govern sharing of Pages. | Found: Page Sharing: Grants access to a specific page (not the whole notebook) with options for edit or read-only access. The user can choose to use a company share link or people-specific share link, based on your organizational sharing settings. | Fix: Narrow the sharing statement to 'Page sharing follows organisational sharing settings' and cite https://learn.microsoft.com/microsoft-365/loop/cpcn-permission. Do not infer the Notebooks sharing mechanism solely from its storage location. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-permission
+- [supported, minor] controls[0].api; controls[0].note; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the Notebooks policy using the described applyOnce baseline. | Found: POST /admin/configurationManagement/configurationMonitors mode ... monitorOnly, applyOnce, unknownFutureValue ... applies a desired-state baseline once in applyOnce mode. | Fix: Keep the call and append to controls[0].note and its rendered counterpart: 'Request body: mode applyOnce; baseline.resources uses resourceType microsoft.copilot.copilotpagesnotebooks, resourceVersion 1, and properties.value "0" to disable or "1" to enable.' These properties are currently explained only below the table. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] Risk assessment: Data exposure; Autonomy & actions; rationale: risk / behaviour: Notebooks ground responses in references the user adds and has permission to access. | Found: Copilot only uses content from the sites, folders, or files that you add as references and have permission to access. It doesn't use other organizational content unless you add those locations to your notebook. | Fix: Add https://support.microsoft.com/topic/73048ee1-fd1d-4f7b-b850-b011029e09f2 to sources as 'Add references to your Microsoft Copilot Notebook' and cite it for the reference-permissions statement. | Source: https://support.microsoft.com/topic/73048ee1-fd1d-4f7b-b850-b011029e09f2
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks the reader to review Cloud Policy audit records, but the controls table has no corresponding monitoring row. | Found: Review Purview audit records for changes to Cloud Policy configurations ... Table rows cover Notebooks creation, direct licence assignment and a separate design switch only. | Fix: Remove the checklist bullet 'Review Purview audit records for changes to Cloud Policy configurations if Notebooks access is changed after rollout.' It names a monitoring control with no table row; the explanatory audit statement below the table can remain.
 -->

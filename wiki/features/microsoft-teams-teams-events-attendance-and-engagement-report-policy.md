@@ -6,15 +6,15 @@ topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Microsoft plans a CsTeamsEventsPolicy setting for organisers' attendance and engagement reports, separate from CsTeamsMeetingPolicy. General Availability rollout is due to start mid-January 2027; administrators should choose a value for events first."
 status: "in-development"
-releasePhase: ["General Availability"]
+releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC"]
 platforms: ["Desktop"]
-targetDate: "December CY2026"
-previewDate: null
+targetDate: "January CY2027"
+previewDate: "December CY2026"
 risk: "medium"
 cost: "low"
 impact: "medium"
-defaultState: "admin-opt-in"
+defaultState: "on"
 action: "act-now"
 licensing:
   model: "included"
@@ -84,8 +84,8 @@ controls:
     note: "Learn says it covers meetings and events today; per Microsoft's notice MC1455014 events will stop inheriting from it once the new events setting applies."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-11-30"
-roadmapModified: "2026-11-04T00:02:09"
+updated: "2026-12-01"
+roadmapModified: "2026-11-30T23:56:15"
 changes:
   - date: "2026-11-16"
     note: "First briefing for this item, reflecting MC1455014 as updated on 3 November 2026 (rollout from mid-December 2026) and the events policy cmdlet reference."
@@ -105,19 +105,23 @@ changes:
     note: "Corrected after verification: licensing model set to included on the events licensing basis; removed the unmatched policy-assignment check; rollout dates updated to MC1455014 of 30 November 2026 (preview mid-December 2026, GA from mid-January 2027)."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-01"
+    note: "Corrected after verification: default state set to on (MC1455014 gives On, organizers can turn it off as the default); removed the untracked user inventory from the first checklist step; roadmap targets updated to January CY2027 GA and December CY2026 preview."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+version: 6
 verification:
-  status: "held"
-  date: "2026-11-30"
-  version: 5
+  status: "verified"
+  date: "2026-12-01"
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 67
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "0c9305ff3e89a867546e2c65e203a580"
+  contradicted: 0
+  attempts: 0
+  hash: "3a329156a09a4dcffa1df8bec648930d"
 ---
 
 ## What's changing
@@ -128,7 +132,7 @@ Microsoft's notice MC1455014 lists four values. **On** lets organisers view and 
 
 The Learn attendance report page still describes the meeting policy setting as covering "all meetings and events they create", and the Set-CsTeamsEventsPolicy reference already lists an `-AllowEngagementReport` parameter with matching values and says the Teams events policy is still in preview. At the time of writing (November 2026) the roadmap item is In development, so treat the parameter as documented ahead of rollout, not as shipped behaviour.
 
-The roadmap target is December CY2026 for General Availability in Worldwide (Standard Multi-Tenant) and GCC, on Desktop. MC1455014, updated 30 November 2026, gives a later window for Worldwide and GCC: General Availability rollout begins in mid-January 2027 (previously mid-December 2026) and is expected to complete by early February 2027 (previously early January). The notice also lists a public preview that begins in mid-December 2026 and is expected to complete by late December 2026. It sets no act-by date and says no immediate action is required before rollout.
+The roadmap item targets January CY2027 for General Availability and December CY2026 for preview, in Worldwide (Standard Multi-Tenant) and GCC, on Desktop. MC1455014, updated 30 November 2026, gives the rollout window for Worldwide and GCC: General Availability rollout begins in mid-January 2027 (previously mid-December 2026) and is expected to complete by early February 2027 (previously early January). The notice also lists a public preview that begins in mid-December 2026 and is expected to complete by late December 2026. It sets no act-by date and says no immediate action is required before rollout.
 
 ## Why it matters
 
@@ -173,7 +177,7 @@ Microsoft's notice says General Availability rollout begins in mid-January 2027 
 
 ### Before rollout
 
-- Record which meeting policies set Attendance and engagement report to Off or On and which users hold them, so you can compare event behaviour afterwards (Teams admin center > Meetings > Meeting policies).
+- Record which meeting policies set Attendance and engagement report to Off or On, so you can compare event behaviour afterwards (Teams admin center > Meetings > Meeting policies).
 - Decide which of the four values suits event organisers, and whether reports for events should differ from reports for meetings.
 - Tell help-desk staff and event organisers that event reporting will have its own policy and that the meeting policy setting may stop governing events.
 
@@ -214,12 +218,4 @@ The meeting policy row is the current alternative. Its Learn page says it covers
 risk: Medium. Under the notice's default (On, organizers can turn it off) event organisers can view and download reports, and Microsoft has not said whether a meeting policy set to Off carries over to events.
 cost: Low. The only cost shown is admin time to choose and communicate a value; Learn's events licensing page puts attendance and engagement reports under the advanced event features licences, and no separate licence for the new setting is published.
 impact: Medium. Teams events organisers notice if reports appear or disappear; organisers of ordinary meetings are not affected by the new events setting, per Microsoft's notice MC1455014.
--->
-
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState / default: The new report policy is administrator opt-in on arrival. | Found: On, organizers can turn it off (default)- Organizers can view and download attendance and engagement reports for events and can disable attendance and engagement reporting in event options. | Fix: Set defaultState to "on". The notice explicitly supplies an enabled default with organiser opt-out, not an administrator-enablement prerequisite; this also makes the field agree with What's changing, Why it matters and the risk rationale.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, first bullet / consistency: The checklist's instruction to record which users hold meeting policies is represented in the controls table. | Found: Checklist: "Record which meeting policies set Attendance and engagement report to Off or On and which users hold them"; the controls table has events-policy assignment and meeting-report settings, but no meeting-policy assignment inventory control. | Fix: Remove "and which users hold them" from the first Before rollout bullet. Retain the instruction to record which meeting policies set Attendance and engagement report to Off or On; do not add a control row.
 -->

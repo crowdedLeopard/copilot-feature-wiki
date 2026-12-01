@@ -9,13 +9,13 @@ status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","Desktop","iOS","Mac","Web"]
-targetDate: "December CY2026"
+targetDate: "January CY2027"
 previewDate: null
 risk: "low"
 cost: "low"
 impact: "medium"
-defaultState: "unknown"
-action: "review"
+defaultState: "on"
+action: "prepare"
 licensing:
   model: "add-on"
   notes: "Events with engagement features above 3,000 attendees need an Attendee Capacity Pack, an add-on for Teams Enterprise, assigned to the organiser; packs go up to 100,000. Legacy Teams Premium licences bought before 1 April 2026 keep 100,000 until their term ends."
@@ -25,12 +25,18 @@ sources:
   - title: "Microsoft 365 Roadmap 581719"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=581719"
     kind: "roadmap"
+  - title: "MC1574658: Reactions support for 100,000 person Events"
+    url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1574658"
+    kind: "message-center"
   - title: "Meetings and events feature and capacity comparison"
     url: "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison"
     kind: "learn"
   - title: "Manage reactions in Teams meetings and events"
     url: "https://learn.microsoft.com/microsoftteams/manage-reactions-meetings"
     kind: "learn"
+  - title: "Express yourself in Microsoft Teams meetings with live reactions"
+    url: "https://support.microsoft.com/office/express-yourself-in-microsoft-teams-meetings-with-live-reactions-a8323a40-3d07-4129-934b-305370a36e21"
+    kind: "docs"
   - title: "Teams events licensing overview"
     url: "https://learn.microsoft.com/microsoftteams/events-licensing"
     kind: "learn"
@@ -42,6 +48,9 @@ sources:
     kind: "learn"
   - title: "Manage who can schedule and attend events in Microsoft Teams"
     url: "https://learn.microsoft.com/microsoftteams/set-up-events"
+    kind: "learn"
+  - title: "Set-CsTeamsEventsPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps"
     kind: "learn"
   - title: "Default for reactions in organisers' Meeting options (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps"
@@ -84,7 +93,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled"
       docs: "https://learn.microsoft.com/microsoftteams/set-up-events"
-    note: "Blunt fallback: stops town halls altogether, not reactions alone."
+    note: "Blunt fallback: stops town halls altogether, not reactions alone. The Set-CsTeamsEventsPolicy reference marks the policy as still in preview."
   - governs: "Who can attend events optimised for a large audience"
     scope: "user"
     ui:
@@ -95,7 +104,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests"
       docs: "https://learn.microsoft.com/microsoftteams/set-up-events"
-    note: "Default is Everyone. Applies to town halls created by organisers with the policy."
+    note: "Default is Everyone. Applies to town halls created by organisers with the policy. The Set-CsTeamsEventsPolicy reference marks the policy as still in preview."
   - governs: "Which organisers can host events above 3,000 engaged attendees (Attendee Capacity Pack assignment)"
     scope: "user"
     ui:
@@ -109,8 +118,8 @@ controls:
     note: "Admin centre: Global Administrator; Teams Administrator is read-only. One pack per organiser. Graph: general licence API; addLicenses takes the pack skuId; removeLicenses is required, can be empty."
 confidence: "medium"
 created: "2026-11-26"
-updated: "2026-11-26"
-roadmapModified: "2026-11-25T00:10:31"
+updated: "2026-12-01"
+roadmapModified: "2026-11-30T23:56:15"
 changes:
   - date: "2026-11-26"
     note: "New briefing: reactions planned for Teams events up to 100,000 attendees, with today's 20,000 ceiling, attendee pack licensing and the controls."
@@ -120,11 +129,15 @@ changes:
     note: "Corrected: attendee pack assignment now shows the Microsoft Graph assignLicense call instead of 'Not yet documented'; added the pane step to its admin path; removed the per-event option from the At rollout checklist."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
-version: 2
+  - date: "2026-12-01"
+    note: "Corrected: events policy rows now note the cmdlet reference marks the policy as preview; added the live reactions support page. Target moved to January CY2027; added notice MC1574658 (no action required), so default is now On and action Prepare."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
-  version: 2
+  status: "verified"
+  date: "2026-12-01"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 55
@@ -132,7 +145,7 @@ verification:
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "30c7618d96ae5250a68ed972f04783f0"
+  hash: "7396b964d806ab9f1d171996040ceef3"
 ---
 
 ## What's changing
@@ -143,13 +156,13 @@ Today's documentation sets a lower ceiling. The [Meetings and events feature and
 
 Reactions are already governed in two places. Administrators set the default for reactions in organisers' **Meeting options** through the Teams meeting policy, where the default is **On**, and organisers can change the setting for each meeting and event they create ([Manage reactions in Teams meetings and events](https://learn.microsoft.com/microsoftteams/manage-reactions-meetings)). Microsoft has not stated whether events above 20,000 attendees will pick up that default when the change arrives.
 
-The roadmap item is **In development**, targeted for **December CY2026** for General Availability, on Android, Desktop, iOS, Mac and Web, and lists only the Worldwide (Standard Multi-Tenant) cloud.
+The roadmap item is **In development**, targeted for **January CY2027** for General Availability, on Android, Desktop, iOS, Mac and Web, and lists only the Worldwide (Standard Multi-Tenant) cloud. Microsoft's notice MC1574658 says that no action is required to adopt this feature and recommends updating internal documentation; it sets no act-by date. The notice gives the Worldwide rollout as beginning "mid January 2026" and completing "by late January 2026", dates that precede the notice itself (published 1 December 2026) and differ from the roadmap's January CY2027 target.
 
 ## Why it matters
 
 Few tenants will meet this change in practice: an event above 20,000 attendees with engagement features needs an organiser who holds an Attendee Capacity Pack of 35,000 or more, or a legacy Teams Premium licence still in term. For the few organisations that run events at that scale, typically all-company town halls, the audience gains a visible feedback channel that the producers have not had to manage before.
 
-Microsoft has not stated whether reactions will be on in those events without anyone choosing it. No source says existing behaviour changes before the target, so treat this as a decision for event owners: decide whether your largest broadcasts should carry reactions, and check that the meeting policy assigned to those organisers sets the default you want.
+Microsoft's notice MC1574658 says no action is required to adopt this feature, so expect reactions to become available in these events without an administrator enabling them. Microsoft has not stated whether such events will follow the meeting policy default, so treat this as a decision for event owners: decide whether your largest broadcasts should carry reactions, and check that the meeting policy assigned to those organisers sets the default you want.
 
 ## Risk assessment
 
@@ -184,7 +197,7 @@ Microsoft has not stated whether reactions will be on in those events without an
 - **Who configures:** Teams administrators edit meeting and events policies; assigning attendee packs in the Teams admin center needs the Global Administrator role, and the Teams Administrator role has read-only access there.
 - **Clouds:** the roadmap item lists Worldwide (Standard Multi-Tenant) only.
 - **Platforms:** Android, Desktop, iOS, Mac and Web.
-- **Rollout:** targeted for December CY2026; status In development.
+- **Rollout:** targeted for January CY2027; status In development. MC1574658 gives the Worldwide rollout as mid to late January 2026.
 
 ## Governance guidance
 
@@ -210,8 +223,8 @@ Microsoft has not stated whether reactions will be on in those events without an
 <tbody>
 <tr><td data-label="Control"><strong>Default for reactions in organisers' Meeting options</strong><br><small>User</small><br><small class="controls__note">Sets the default only; organisers can change reactions for each meeting and event. Default is On.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Meeting engagement › Reactions <a href="https://learn.microsoft.com/microsoftteams/manage-reactions-meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowMeetingReactions $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide switch for reactions in events above 20,000 attendees</strong><br><small>Tenant</small><br><small class="controls__note">Not documented at the time of writing (November 2026); the meeting policy default and the organiser's option are today's controls.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether users can create events optimised for a large audience (town halls)</strong><br><small>User</small><br><small class="controls__note">Blunt fallback: stops town halls altogether, not reactions alone.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -AllowTownhalls Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Who can attend events optimised for a large audience</strong><br><small>User</small><br><small class="controls__note">Default is Everyone. Applies to town halls created by organisers with the policy.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Who can attend events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create events optimised for a large audience (town halls)</strong><br><small>User</small><br><small class="controls__note">Blunt fallback: stops town halls altogether, not reactions alone. The Set-CsTeamsEventsPolicy reference marks the policy as still in preview.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -AllowTownhalls Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who can attend events optimised for a large audience</strong><br><small>User</small><br><small class="controls__note">Default is Everyone. Applies to town halls created by organisers with the policy. The Set-CsTeamsEventsPolicy reference marks the policy as still in preview.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Who can attend events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which organisers can host events above 3,000 engaged attendees (Attendee Capacity Pack assignment)</strong><br><small>User</small><br><small class="controls__note">Admin centre: Global Administrator; Teams Administrator is read-only. One pack per organiser. Graph: general licence API; addLicenses takes the pack skuId; removeLicenses is required, can be empty.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Add-on Licenses › Teams Events › Licenses › Assign to new users › Assign Add-on licenses › Attendee pack <a href="https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/users/{id}/assignLicense</code> <a href="https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -232,12 +245,4 @@ Microsoft Learn documents no tenant-wide or events-policy setting for reactions 
 risk: Low. Reactions are emoji feedback inside events organisers already run, and the existing meeting policy default and each organiser's event option already govern them.
 cost: Low. No licence specific to this change is published; events above 3,000 attendees with engagement features already need an Attendee Capacity Pack assigned to the organiser, so the known cost is admin and organiser time.
 impact: Medium. Only organisers able to run events above 20,000 attendees are affected, but their audiences, often the whole organisation, will see reactions they did not have before.
--->
-
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].api; Governance controls table / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organisers with the policy from creating town halls. | Found: To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled | Fix: Add to controls[2].note: 'The Set-CsTeamsEventsPolicy reference marks the policy as still in preview.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps, whose introduction says 'Note that this policy is currently still in preview.' | Source: https://learn.microsoft.com/microsoftteams/set-up-events
-- [supported, minor] controls[3].api; Governance controls table / command: Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests is documented for restricting town hall access. | Found: To only allow users in your organization and guests to attend events optimized for large audiences created by organizers with this policy, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests | Fix: Add to controls[3].note: 'The Set-CsTeamsEventsPolicy reference marks the policy as still in preview.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps, whose introduction says 'Note that this policy is currently still in preview.' | Source: https://learn.microsoft.com/microsoftteams/set-up-events
-- [supported, minor] Risk assessment: Data exposure; rationale: risk / behaviour: Live reactions are emoji feedback displayed during a meeting or event. | Found: Choose from a range of live reactions, including: Like [Image of the 3D emoji like reaction]. Your reaction pops up momentarily at the bottom of your meeting and over your profile picture or video feed. | Fix: Add https://support.microsoft.com/office/express-yourself-in-microsoft-teams-meetings-with-live-reactions-a8323a40-3d07-4129-934b-305370a36e21 to sources, titled 'Express yourself in Microsoft Teams meetings with live reactions'. The cited Manage reactions page links to this description. | Source: https://support.microsoft.com/office/express-yourself-in-microsoft-teams-meetings-with-live-reactions-a8323a40-3d07-4129-934b-305370a36e21
 -->

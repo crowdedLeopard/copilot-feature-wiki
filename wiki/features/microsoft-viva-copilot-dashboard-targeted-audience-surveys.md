@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "November CY2026"
+targetDate: "January CY2027"
 previewDate: "September CY2026"
 risk: "medium"
 cost: "low"
@@ -79,8 +79,8 @@ controls:
     note: "Viva Pulse admin role. Value between 3 and 25. Microsoft Learn documents no API for this setting at the time of writing (November 2026)."
 confidence: "high"
 created: "2026-11-17"
-updated: "2026-11-30"
-roadmapModified: "2026-10-12T23:01:05"
+updated: "2026-12-01"
+roadmapModified: "2026-11-30T23:56:15"
 changes:
   - date: "2026-11-17"
     note: "New briefing: leaders can survey all licensed or active Copilot users from the Copilot Dashboard; on by default, with a Viva feature access management switch."
@@ -100,19 +100,23 @@ changes:
     note: "Added where Microsoft's Pulse licensing pages differ, extended the feature access path to the Targeted Audience Surveys setting, and moved GA to mid-January 2027 per the updated MC1446805."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
-version: 3
+  - date: "2026-12-01"
+    note: "Removed checklist steps on dashboard role assignments and exclusion lists, which had no controls table row, and updated the roadmap target to January CY2027 to match the record."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-30"
-  version: 3
+  status: "verified"
+  date: "2026-12-01"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 70
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 2
+  contradicted: 0
   attempts: 0
-  hash: "3edb90c9d7b350d0a3ef1074f6246f00"
+  hash: "f11c098cf4221b399cdd6245516e676e"
 ---
 
 ## What's changing
@@ -121,7 +125,7 @@ Leaders can launch a Viva Pulse survey from the Microsoft Copilot Dashboard to a
 
 Microsoft Learn documents the behaviour. Viva Insights builds the audience from the filters applied on the **Readiness**, **Adoption** or **Impact** tab, and the survey button shows the audience size. Pre-built groups are privacy-protected: member identities are never shown to the author or in the report, "Record named responses" is off and cannot be enabled, only one pre-built group can be used per survey, and a survey is not offered to audiences below the Pulse minimum recipient count. Learn marks pre-built audience groups as Public Preview.
 
-Microsoft's notice MC1446805 (updated 30 November 2026) says the feature is enabled by default for eligible organisations, that no action is required to enable it, and that Viva Insights exclusion lists continue to be honoured for survey distribution. It gives a Public Preview from mid-August 2026 to late September 2026 and General Availability (Worldwide) from mid-January 2027 to late January 2027, moved from late November 2026 to mid-December 2026. The roadmap record lists the item as In development with a target of November CY2026 and a preview date of September CY2026. The notice sets no act-by date.
+Microsoft's notice MC1446805 (updated 30 November 2026) says the feature is enabled by default for eligible organisations, that no action is required to enable it, and that Viva Insights exclusion lists continue to be honoured for survey distribution. It gives a Public Preview from mid-August 2026 to late September 2026 and General Availability (Worldwide) from mid-January 2027 to late January 2027, moved from late November 2026 to mid-December 2026. The roadmap record lists the item as In development with a target of January CY2027 and a preview date of September CY2026. The notice sets no act-by date.
 
 ## Why it matters
 
@@ -167,8 +171,6 @@ Leader access and tenant eligibility still apply: Learn says other managers cann
 
 ### Before rollout
 
-- Review who holds the CxO or CxO-delegate role in the Copilot Dashboard, and remove anyone who should not survey the whole Copilot population. Role-assignment management is not covered by the controls table.
-- Check that the Viva Insights exclusion list is current, because the notice says it is honoured for survey distribution. Exclusion-list management is not covered by the controls table.
 - Decide whether to keep the feature on; if not, plan a Viva feature access management policy for Targeted Audience Surveys (first controls table row).
 - Tell change leaders and the privacy or works council contact what the feature does and that pre-built audiences hide individual identities.
 
@@ -181,7 +183,6 @@ Leader access and tenant eligibility still apply: Learn says other managers cann
 ### After rollout
 
 - Review which leaders have sent surveys and how often; Microsoft documents no cap on frequency.
-- Re-check exclusion lists and role assignments after reorganisations, as audiences update from Viva Insights data.
 
 ## Governance controls
 
@@ -210,11 +211,4 @@ Turning the setting off hides the pre-built audience options but, per Learn, doe
 risk: Medium. Microsoft says the feature is on by default for eligible organisations and builds survey audiences from Copilot Dashboard data, but individual identities are not exposed and a Viva feature access management control can switch it off.
 cost: Low. The only cost the sources show is admin and communication time; Microsoft documents no separate price or meter for targeted audience surveys at the time of writing (November 2026).
 impact: Medium. Leaders with the CxO or CxO-delegate role in the dashboard gain the option; employees in the Copilot licensed or active populations may start receiving Pulse surveys they did not receive before.
--->
-
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; After rollout / consistency: The checklist asks the reader to review and remove dashboard role assignments, but that control has no table row. | Found: Review who holds the CxO or CxO-delegate role ... and remove anyone who should not survey the whole Copilot population. Role-assignment management is not covered by the controls table. | Fix: Remove the Before rollout bullet beginning 'Review who holds the CxO or CxO-delegate role'. In the final After rollout bullet, remove 'and role assignments'. The checklist otherwise directs readers to a control not represented in the table.
-- [contradicted, minor] Governance guidance: Before rollout; After rollout / consistency: The checklist asks the reader to check exclusion lists, but that control has no table row. | Found: Check that the Viva Insights exclusion list is current ... Exclusion-list management is not covered by the controls table. ... Re-check exclusion lists and role assignments after reorganisations | Fix: Remove the Before rollout bullet beginning 'Check that the Viva Insights exclusion list is current' and the After rollout bullet beginning 'Re-check exclusion lists'. These checklist steps name a control absent from the table; the explanatory prose and linked reference can remain.
 -->

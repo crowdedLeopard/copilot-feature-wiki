@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "medium"
-defaultState: "on"
+defaultState: "user-opt-in"
 action: "prepare"
 licensing:
   model: "included"
@@ -45,6 +45,9 @@ sources:
     kind: "learn"
   - title: "Configure Microsoft Copilot settings in the Microsoft 365 admin center"
     url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
+    kind: "learn"
+  - title: "Overview of Cloud Policy service for Microsoft 365"
+    url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
     kind: "learn"
   - title: "Updated Windows and Microsoft Copilot Chat experience"
     url: "https://learn.microsoft.com/windows/client-management/manage-windows-copilot"
@@ -81,7 +84,7 @@ controls:
     note: "Microsoft Learn documents no such setting in Copilot settings, Cloud Policy or the Graph Copilot admin settings at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-01"
 roadmapModified: "2026-08-05T22:47:32"
 changes:
   - date: "2026-11-30"
@@ -92,19 +95,23 @@ changes:
     note: "Corrected: prompts and responses in Word are documented as stored and manageable in Purview; no-switch and only-controls wording narrowed; licensing model set to included, with the tier for this feature not yet published."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 45 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-01"
+    note: "Corrected: default state set to user opt-in (each user starts Read Aloud and asks a question); role wording now gives Cloud Policy's supported roles alongside the Copilot settings page."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-11-30"
-  version: 2
+  status: "verified"
+  date: "2026-12-01"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 44
-  unconfirmed: 1
+  claims: 50
+  confirmed: 50
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "2285b6a5bc3a9b5fe401d6181a405a39"
+  attempts: 0
+  hash: "034a9cec678faa09fc2f22efa02b42a8"
 ---
 
 ## What's changing
@@ -117,7 +124,7 @@ The release notes include it in the August 25, 2026 entry, which covers updates 
 
 ## Why it matters
 
-Users get this when it rolls out to them; the release notes describe no admin step. Expect it to change how people use Read Aloud more than what an administrator configures. The practical effects are spoken prompts in shared spaces, questions to the help desk about microphones and Read Aloud, and users relying on spoken summaries of documents they have not read in full.
+Each user chooses to use it by starting Read Aloud and asking a spoken question; the release notes describe no admin step. Expect it to change how people use Read Aloud more than what an administrator configures. The practical effects are spoken prompts in shared spaces, questions to the help desk about microphones and Read Aloud, and users relying on spoken summaries of documents they have not read in full.
 
 Microsoft documents no switch for this feature alone. Broader documented controls include the policy that turns off Copilot in Word along with other content-analysis features, and sensitivity label settings that keep labelled documents away from Copilot in Office apps.
 
@@ -148,7 +155,7 @@ No Copilot Credits or pay-as-you-go meter is documented for this feature at the 
 - **Platforms:** the roadmap record lists Desktop; the release notes list Windows.
 - **Clouds:** the record lists Worldwide (Standard Multi-Tenant) only. It lists no US Government cloud, and Microsoft Learn states nothing about government availability for this item.
 - **Rollout:** the release notes cover Current Channel and describe Copilot features rolling out gradually within a tenant.
-- **Roles:** creating Cloud Policy settings for Microsoft 365 apps requires the Office Apps admin role, according to the Copilot settings page.
+- **Roles:** the [Copilot settings page](https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center) specifies the Office Apps admin role; [Cloud Policy's own requirements](https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy) recommend Office Apps Administrator and also list Security Administrator and Global Administrator as supported roles.
 
 ## Governance guidance
 
@@ -177,7 +184,7 @@ No Copilot Credits or pay-as-you-go meter is documented for this feature at the 
 </tbody>
 </table>
 
-Microsoft documents no setting that switches off voice Q&A in Read Aloud alone at the time of writing (November 2026). The two controls in the table are broader: the connected-experiences policy removes Copilot features from Word, Excel, OneNote, Outlook and PowerPoint, not only this feature, and the label setting removes labelled content from Copilot in Office apps while, Microsoft notes, it stays available to Microsoft 365 Copilot in Teams and Copilot Chat. The connected-experiences policy can also be set through Cloud Policy, which needs the Office Apps admin role. The label setting is not in the Microsoft Purview portal and is set in Security & Compliance PowerShell.
+Microsoft documents no setting that switches off voice Q&A in Read Aloud alone at the time of writing (November 2026). The two controls in the table are broader: the connected-experiences policy removes Copilot features from Word, Excel, OneNote, Outlook and PowerPoint, not only this feature, and the label setting removes labelled content from Copilot in Office apps while, Microsoft notes, it stays available to Microsoft 365 Copilot in Teams and Copilot Chat. The connected-experiences policy can also be set through Cloud Policy. The Copilot settings page specifies the Office Apps admin role; Cloud Policy's own requirements recommend Office Apps Administrator and also list Security Administrator and Global Administrator as supported roles. The label setting is not in the Microsoft Purview portal and is set in Security & Compliance PowerShell.
 
 ## Open questions
 
@@ -190,12 +197,4 @@ Microsoft documents no setting that switches off voice Q&A in Read Aloud alone a
 risk: Low. It adds a spoken way to ask Copilot in Word about the document the user is already reading; the existing connected-experiences policy and label settings that govern Copilot in Word still apply.
 cost: Low. The only cost the sources show is admin and help-desk time; which Copilot licence tier includes voice Q&A in Read Aloud is not yet published, and no meter is documented for it.
 impact: Medium. Word users on Windows who use Read Aloud and have Copilot in Word will notice; others see no change.
--->
-
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState / default: Voice Q&A during Read Aloud has a documented default state of on. | Found: Searched: Word Read Aloud Copilot voice Q&A admin disable Cloud Policy Microsoft Graph setting default; opened release-notes, configure-copilot-admin-center, overview-cloud-policy and copilotAdminSetting. User steps and gradual rollout are documented, but no feature-specific on-by-default statement. | Fix: Set defaultState to user-opt-in: the documented capability is used when a user starts Read Aloud and asks a spoken question, and the targeted admin-setting searches found no feature-specific switch. Do not present general Copilot rollout language as a feature-specific on-by-default statement.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Roles; Governance controls / role: The Copilot settings page says creating Cloud Policy settings requires the Office Apps admin role. | Found: For example, creating Cloud Policy settings for Microsoft 365 apps requires the **Office Apps admin** role. | Fix: Replace the role sentences with: 'The Copilot settings page specifies the Office Apps admin role; Cloud Policy's own requirements recommend Office Apps Administrator and also list Security Administrator and Global Administrator as supported roles.' Cite https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy alongside the existing Copilot settings source. | Source: https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center
 -->

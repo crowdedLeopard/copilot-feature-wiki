@@ -101,15 +101,17 @@ changes:
     note: "Corrected: default state now Not stated; added the documented Copilot Chat side-pane Cloud Policy setting in place of the claim that no separate setting exists; narrowed licence-table, availability and self-install wording; removed the usage-report checklist step."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -214,10 +216,10 @@ cost: Low. Microsoft describes Copilot Chat as included with eligible Microsoft 
 impact: High. The roadmap describes access beyond Copilot add-on licence holders, while current Learn documentation distinguishes Basic users with and without in-app access.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: opening; summary; Scope: Users; rationale: impact / record: Commercial Microsoft 365 licence holders and Microsoft 365 Copilot licence holders can access the side pane according to the roadmap. | Found: Easily access Copilot Chat from the side pane in your Microsoft 365 apps with a commercial Microsoft 365 license or a Microsoft 365 Copilot license. | Fix: Replace the opening sentence with 'The launched roadmap item describes access to Copilot Chat from the side pane in Word, Excel, PowerPoint, Outlook and OneNote with a commercial Microsoft 365 licence or a Microsoft 365 Copilot licence.' This keeps the roadmap attribution explicit beside the later Learn qualifications.
-- [supported, minor] controls[0].governs; Why it matters; Risk assessment; Governance guidance; Governance controls / applicability: Disabling connected experiences that analyse content makes Copilot unavailable in Excel, OneNote, Outlook, PowerPoint and Word. | Found: If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Add 'when running the most current version of these apps' to the connected-experiences statement in Governance controls, and 'Most current app versions' to controls[0].note, retaining the Windows, Mac, iOS and Android scope. Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy#microsoft-copilot-and-privacy-controls-for-connected-experiences. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
+- [supported, minor] What's changing: opening; title; summary; Scope: Users; rationale: impact / record: The roadmap describes side-pane Copilot Chat access with a commercial Microsoft 365 licence or a Microsoft 365 Copilot licence. | Found: Easily access Copilot Chat from the side pane in your Microsoft 365 apps with a commercial Microsoft 365 license or a Microsoft 365 Copilot license. | Fix: Replace the opening sentence with 'The launched roadmap item describes access to Copilot Chat from the side pane in Word, Excel, PowerPoint, Outlook and OneNote with a commercial Microsoft 365 licence or a Microsoft 365 Copilot licence.' This makes its roadmap attribution explicit beside the later Learn qualifications.
+- [supported, minor] controls[0].governs; Why it matters; Risk assessment; Governance guidance; Governance controls / applicability: Disabling connected experiences that analyse content makes Copilot unavailable in Excel, OneNote, Outlook, PowerPoint and Word. | Found: If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Add 'when running the most current version of these apps' to the connected-experiences statement in Governance controls and 'Most current app versions' to controls[0].note, retaining the Windows, Mac, iOS and Android scope. Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy#microsoft-copilot-and-privacy-controls-for-connected-experiences. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
 - [supported, minor] rationale: risk / applicability: The documented connected-experiences off switch is a broad privacy policy. | Found: You can use the Allow the use of connected experiences in Office that analyze content policy setting to control whether these types of connected experiences are available to your users. | Fix: Replace the risk rationale with 'Medium. Users without a Copilot licence can send open document content to Copilot Chat; Enterprise Data Protection applies and Basic chat cannot use Microsoft Graph. Microsoft documents a narrower side-pane policy for unlicensed users as well as the broader connected-experiences privacy policy.' The narrower policy is documented at https://learn.microsoft.com/graph/utcm-copilot-resources#copilotchatsidepane-resource-type. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls
 -->

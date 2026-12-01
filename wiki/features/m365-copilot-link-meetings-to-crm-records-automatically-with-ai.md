@@ -4,7 +4,7 @@ slug: "m365-copilot-link-meetings-to-crm-records-automatically-with-ai"
 roadmapId: 567004
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)"]
-summary: "Microsoft plans for Copilot to connect sellers' meetings to the right CRM records automatically. Behaviour, default and licence are not yet documented; CRM and Copilot admins should review the Sales agent access settings now."
+summary: "Microsoft plans for Copilot to connect sellers' meetings to the right CRM records automatically. Behaviour, default and feature-specific licensing are not yet documented; CRM and Copilot admins should review the Sales agent access settings now."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Not yet published for this feature. Microsoft documents Sales agent, whose meeting experience already uses CRM-linked meetings, as available as part of the Microsoft 365 Copilot licence; the roadmap item does not name Sales agent."
+  model: "included"
+  notes: "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites; no licensing specific to automatic CRM linking is published. Microsoft documents Sales agent, whose meeting experience already uses CRM-linked meetings, as available as part of the Microsoft 365 Copilot licence; the roadmap item does not name Sales agent."
 audiences: ["m365-admin","service-owner","security"]
 tags: ["m365-copilot","sales-agent","dynamics-365","salesforce"]
 sources:
@@ -45,6 +45,9 @@ sources:
     kind: "learn"
   - title: "Functional overview of Sales agent"
     url: "https://learn.microsoft.com/microsoft-sales-copilot/functional-overview"
+    kind: "learn"
+  - title: "Microsoft Copilot"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"
     kind: "learn"
 videos: []
 related: ["m365-copilot-enable-semantic-model-in-sales-agent","dynamics-365-sales-opportunity-acceleration-chat-about-sales-opportunity-agent-insights-fr","m365-copilot-sales-development-agent-meeting-scheduling"]
@@ -80,26 +83,30 @@ controls:
     note: "Microsoft Learn documents no setting specific to this feature at the time of writing (November 2026)."
 confidence: "low"
 created: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-01"
 roadmapModified: "2026-07-08T23:10:57"
 changes:
   - date: "2026-11-30"
     note: "New briefing on the planned automatic linking of meetings to CRM records, with today's Sales agent access controls."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected: removed the Dataverse storage cost for meeting insights and the claim that automatic linking widens matching; licensing now cites the Microsoft 365 Copilot plan and Sales agent's CRM-only option."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-11-30"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-01"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 54
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "aeb76bec92194ed81b9a26a6aa39ab79"
+  claims: 63
+  confirmed: 63
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "cadeff42964a30abbbfeeeb9dd099068"
 ---
 
 ## What's changing
@@ -119,7 +126,7 @@ Microsoft has not stated what happens on arrival. No source says existing behavi
 ## Risk assessment
 
 **Data exposure**
-- Sales agent's meeting preparation already matches unsaved meetings, including other team members' meetings, to an opportunity; an automatic CRM link widens what is matched. Post-meeting insights from recorded sales meetings are stored in Dataverse by default, governed by **Allow meeting insights**. Whether this feature uses that store is not yet documented.
+- Sales agent's meeting preparation already matches unsaved meetings, including other team members' meetings, to an opportunity. Post-meeting insights from recorded sales meetings are stored in Dataverse by default, governed by **Allow meeting insights**. Whether this feature uses that store is not yet documented.
 - For external attendees, Sales agent's meeting preparation performs a public profile lookup through Bing web search; Microsoft has not said whether this feature does.
 
 **Security & identity**
@@ -133,9 +140,9 @@ Microsoft has not stated what happens on arrival. No source says existing behavi
 
 ## Cost and licensing
 
-- **Licence:** not yet published for this feature. For Sales agent, the Sales agent FAQ states that users must have a Microsoft 365 Copilot licence and that Sales agent "is available as part of Microsoft 365 Copilot license". The use-sales-chat page adds that specific licensing requirements apply to the meeting preparation card in Microsoft 365 Copilot and points to the Microsoft Product Terms. The access settings page states that Dynamics 365 Sales Enterprise or Dynamics 365 Sales Premium can make a user eligible for Sales agent and automatic distribution.
+- **Licence:** Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites, according to the [Microsoft 365 Copilot service description](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot); no licensing specific to automatic CRM linking is published. For Sales agent, the Sales agent FAQ states that users must have a Microsoft 365 Copilot licence and that Sales agent "is available as part of Microsoft 365 Copilot license". However, Use Sales agent in Microsoft 365 Copilot also documents Dynamics 365 Sales Enterprise or Premium access without a Microsoft 365 Copilot licence for CRM data only; Microsoft 365 Graph grounding requires the Copilot licence. The use-sales-chat page adds that specific licensing requirements apply to the meeting preparation card in Microsoft 365 Copilot and points to the Microsoft Product Terms. The access settings page states that Dynamics 365 Sales Enterprise or Dynamics 365 Sales Premium can make a user eligible for Sales agent and automatic distribution.
 - **Meter:** Microsoft documents no meter for this feature at the time of writing (November 2026).
-- **Indirect costs:** admin time in the Sales agent settings, and Dataverse storage where meeting insights are stored.
+- **Indirect costs:** admin time in the Sales agent settings.
 
 ## Scope
 
@@ -186,16 +193,12 @@ These rows are Sales agent controls. They govern Sales agent in Microsoft 365 Co
 
 <!-- rationale
 risk: Medium. Automatic matching of meetings to CRM records can attach customer conversations to the wrong deal or surface them to colleagues; the Sales agent access settings govern the documented meeting experience, but none is documented for this feature.
-cost: Low. The only known cost is admin time to check Sales agent and CRM settings; licensing for this feature is not yet published, though Sales agent is documented as part of the Microsoft 365 Copilot licence.
+cost: Low. The only known cost is admin time to check Sales agent and CRM settings; licensing specific to this feature is not yet published, though Sales agent is documented as part of the Microsoft 365 Copilot licence.
 impact: Medium. Sellers who prepare for customer meetings in Copilot notice it; other users are not the stated audience.
 -->
 
-<!-- verifier-findings (2026-11-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Indirect costs / cost: Dataverse storage of Sales agent meeting insights is an indirect cost. | Found: These tables are internal to Sales agent. The Power Platform admin center excludes them from storage usage reporting and charges, so you don't need to monitor them for storage capacity entitlements or overages. | Fix: Replace the indirect-cost bullet with '**Indirect costs:** admin time in the Sales agent settings.' Remove the claim that storing these meeting insights incurs a Dataverse storage cost. | Source: https://learn.microsoft.com/microsoft-sales-copilot/data-handling
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The planned automatic CRM link widens what meetings are matched relative to existing Sales agent soft-linking. | Found: Searched: '"Copilot" "Link meetings" "automatically" CRM' and 'Sales agent automatically link meetings CRM records default licensing meter identity confirmation'; read meeting-prep and use-sales-chat. Neither they nor the roadmap compare the matching scope with existing soft-linking. | Fix: Remove '; an automatic CRM link widens what is matched' and end the preceding statement with a full stop. Retain the documented existing soft-linking behaviour.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; summary; Cost and licensing; rationale: cost / licensing: Feature-specific licensing is unpublished and the licensing model is unknown. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Set licensing.model to included under the standard's product-level licensing rule. Replace the first licensing note sentence with: 'Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites; no licensing specific to automatic CRM linking is published.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. Preserve the narrower feature-specific uncertainty in the prose. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-- [supported, minor] Cost and licensing: Licence / licensing: The Sales agent FAQ states that users must have a Microsoft 365 Copilot licence to access Sales agent. | Found: You must have a Microsoft 365 Copilot license to access Sales agent. | Fix: Keep the FAQ attribution, then add: 'However, Use Sales agent in Microsoft 365 Copilot also documents Dynamics 365 Sales Enterprise or Premium access without a Microsoft 365 Copilot licence for CRM data only; Microsoft 365 Graph grounding requires the Copilot licence.' The differing guidance is at https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat, already cited. | Source: https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq
+- [supported, minor] controls[2].note; Governance controls / behaviour: With environment Sales Chat disabled, Sales can still answer questions but without Sales data. | Found: They can still ask questions and get responses, but the responses will not include any Sales data. | Fix: After the matching sentence in Governance controls, add: "The Sales agent FAQ's end-user troubleshooting section instead says that users whose CRM administrator disabled Sales Chat 'won't receive responses to your queries' (https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq#sales-agent-in-microsoft-365-copilot)." | Source: https://learn.microsoft.com/microsoft-sales-copilot/access-settings
 -->

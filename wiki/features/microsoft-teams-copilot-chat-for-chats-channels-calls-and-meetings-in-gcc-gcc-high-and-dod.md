@@ -102,15 +102,17 @@ changes:
     note: "Corrected: the April 2026 release notes are no longer described as a worldwide-first release; open-content grounding is stated as the Copilot overview gives it; the user guidance on organisational data now follows the overview; removed the usage report checklist step."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -211,8 +213,8 @@ cost: Low. Microsoft says Copilot Chat is available to users with an eligible Mi
 impact: High. It puts Copilot Chat into the Teams surfaces most users work in every day: chats, channels, calls and meetings, on desktop, web and mobile.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Teams apps > Permission policies > policy > Edit > Microsoft apps > Block specific apps or copilot agents and allow all others is the route to configuring a block list. | Found: Select the policy by clicking to the left of the policy name, and then select Edit. ... Under Microsoft apps ... Block specific apps or copilot agents and allow all others ... search and choose the apps that you want to block, and then select Block. | Fix: Complete controls[1].ui.path and the matching table path as 'Teams apps > Permission policies > policy > Edit > Microsoft apps > Block specific apps or copilot agents and allow all others > app > Block', following https://learn.microsoft.com/microsoftteams/teams-app-permission-policies. | Source: https://learn.microsoft.com/microsoftteams/teams-app-permission-policies
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Teams apps > Permission policies > policy > Edit > Microsoft apps > Block specific apps or copilot agents and allow all others is the route to a Microsoft-app block list. | Found: Select the policy by clicking to the left of the policy name, and then select Edit. ... Under Microsoft apps ... Block specific apps or copilot agents and allow all others ... search and choose the apps that you want to block, and then select Block. | Fix: Complete controls[1].ui.path and the matching table path as 'Teams apps > Permission policies > policy > Edit > Microsoft apps > Block specific apps or copilot agents and allow all others > app > Block', following https://learn.microsoft.com/microsoftteams/teams-app-permission-policies. | Source: https://learn.microsoft.com/microsoftteams/teams-app-permission-policies
 -->

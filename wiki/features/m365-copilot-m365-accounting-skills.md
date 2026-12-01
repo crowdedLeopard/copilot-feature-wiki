@@ -5,7 +5,7 @@ roadmapId: 578864
 topic: "m365-copilot"
 products: ["Excel","Microsoft Copilot (Microsoft 365)"]
 summary: "Accounting skills for reconciliations, journal entries and reporting are planned for Copilot in Excel and Cowork. Admins can block the Cowork plugin; Excel controls and any separate price are not yet documented."
-status: "in-development"
+status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Desktop","Mac","Web"]
@@ -65,8 +65,8 @@ controls:
     note: "Role: tenant administrator or Copilot administrator. API needs an Agent 365 licence; confirm the plugin appears as a package. Beta API: subject to change, not supported in production."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-11-19"
-roadmapModified: "2026-11-05T23:59:28"
+updated: "2026-12-01"
+roadmapModified: "2026-11-30T23:56:15"
 changes:
   - date: "2026-11-19"
     note: "First briefing for roadmap item 578864: accounting skills for Excel and Cowork, with the Cowork plugin block control and open questions on Excel."
@@ -78,19 +78,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
-version: 2
+  - date: "2026-12-01"
+    note: "Removed the instruction to ask users to switch on the audit trail, which no control enforces; updated the roadmap status to Launched and dropped the before-target wording."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
-  version: 2
+  status: "verified"
+  date: "2026-12-01"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 78
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "f7ed0cfe7d98766cccd1545a6a5bf89a"
+  hash: "1cf80ba6acd0d8741fe644625b9b630b"
 ---
 
 ## What's changing
@@ -101,13 +105,13 @@ The record also says finance professionals will be able to start an audit trail 
 
 On Cowork, Microsoft Learn documents a plugin called Accounting for Cowork (Frontier), described as currently available for users in the Frontier program. It includes skills for journal entries, reconciliation, financial statements, budget and forecast, financial presentations and tax preparation. A user adds it from the Plugins page in Cowork. The roadmap item does not name this plugin, so confirm that the two are the same before relying on the Learn page. At the time of writing (November 2026), the Learn pages found describe the Cowork plugin and not the Excel accounting skills, so the Excel behaviour below is the roadmap's description.
 
-The roadmap shows the status as In development, with a preview date of October CY2026 and a target date of November CY2026, for Desktop, Mac and Web in the Worldwide (Standard Multi-Tenant) cloud, in General Availability and Preview phases. The Learn page describes the Cowork plugin as already available to Frontier users, which differs from the roadmap's status. Treat the roadmap dates as Microsoft's targets.
+The roadmap shows the status as Launched, with a preview date of October CY2026 and a target date of November CY2026, for Desktop, Mac and Web in the Worldwide (Standard Multi-Tenant) cloud, in General Availability and Preview phases. The Learn page describes the Cowork plugin as currently available for users in the Frontier program.
 
 ## Why it matters
 
 This puts an AI assistant into accounting work: reconciliations, journal entries and reporting. Microsoft's Learn page for the Cowork plugin says Copilot does not provide accounting, tax, audit or financial advice, that output must be reviewed and verified against source records before entries are posted to a system of record, and that the plugin does not replace an organisation's internal controls, review or approval processes. For a service owner, that makes the change a question of finance controls as much as of IT.
 
-Microsoft has not stated what happens on arrival in Excel, so no source says existing behaviour changes. The Cowork plugin is added by the user from the Plugins page or deployed by an administrator. Decide now whether finance staff in your tenant should use it, so that the answer is in place before the November CY2026 target.
+Microsoft has not stated what happens on arrival in Excel, so no source says existing behaviour changes. The Cowork plugin is added by the user from the Plugins page or deployed by an administrator. Decide now whether finance staff in your tenant should use it.
 
 ## Risk assessment
 
@@ -128,7 +132,7 @@ Microsoft has not stated what happens on arrival in Excel, so no source says exi
 
 **Change & support**
 
-- The roadmap shows In development with a November CY2026 target, while Learn describes the Cowork plugin as available to Frontier users, so users may ask for it before the roadmap date. Agree the answer in advance.
+- The roadmap shows Launched, while Learn describes the Cowork plugin as currently available for users in the Frontier program, so users may ask for it. Agree the answer in advance.
 - The roadmap says the audit trail is available in Excel today and coming soon to Cowork, so users may see different behaviour in the two apps.
 
 ## Cost and licensing
@@ -158,7 +162,7 @@ Roles: a tenant administrator or the Copilot administrator role manages Cowork p
 ### At rollout
 
 - Set the plugin to be available to specific users or groups, or block it, on its Users tab in the Microsoft 365 admin center if the pilot is limited to finance.
-- Tell pilot users that the audit trail is a choice they make when invoking a capability, and ask them to switch it on for entries and reconciliations.
+- Tell pilot users that the audit trail is a choice they make when invoking a capability.
 
 ### After rollout
 
@@ -190,10 +194,4 @@ This row governs the Cowork plugin only. The Learn pages read do not describe a 
 risk: Medium. Accountants will point Copilot at ledgers, bank statements and journal entries, and Microsoft's own page says its output must be verified before entries are posted; the plugin can be blocked, but no Excel-side control is documented.
 cost: Variable. Cowork skill calls consume Copilot Credits under usage-based billing; admin and finance review time add indirect cost. No accounting-specific tariff was found.
 impact: Medium. Finance and accounting staff notice it, with roadmap figures of more than 8,000 Insiders users in seven days; most other users do not.
--->
-
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist asks users to enable the audit trail without a corresponding controls-table row. | Found: Checklist: 'ask them to switch it on for entries and reconciliations.' The sole controls-table row governs 'Whether the Accounting for Cowork plugin is blocked or available to users or groups', not the audit trail. | Fix: Remove 'and ask them to switch it on for entries and reconciliations' from the At rollout audit-trail bullet, leaving: 'Tell pilot users that the audit trail is a choice they make when invoking a capability.'
 -->

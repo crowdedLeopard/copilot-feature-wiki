@@ -1,0 +1,1262 @@
+{
+  "slug": "security-compute-units",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "Security Compute Units (SCUs): what Security Copilot runs on, what it costs and who sets the capacity",
+  "status": "verified-with-gaps",
+  "date": "2026-12-01",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 100,
+    "confirmed": 98,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 0,
+    "major": 0,
+    "minor": 5
+  },
+  "summary": "The capacity models, billing rules, roles and documented controls are supported by Microsoft's documentation. Minor corrections should complete two abbreviated paths, cite the Purview deployment permissions source and align the checklist with the controls table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What it is; title; summary",
+      "type": "behaviour",
+      "claim": "An SCU measures the compute capacity required to run Microsoft Security Copilot workloads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "Security Compute Units (SCUs) represent the compute capacity required to run Security Copilot workloads.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What it is; summary",
+      "type": "behaviour",
+      "claim": "Using the standalone Security Copilot portal consumes SCUs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "You consume SCUs in the following scenarios:\n- Using the Security Copilot standalone portal",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What it is",
+      "type": "applicability",
+      "claim": "Embedded Security Copilot experiences in Defender, Entra, Intune and Purview use SCUs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Core Experiences: All chat, promptbook, and agentic scenarios across Microsoft Entra, Microsoft Intune, Microsoft Purview, Microsoft Defender, and the standalone Security Copilot portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Microsoft-developed Security Copilot agents consume SCUs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "Invoking Security Copilot through Microsoft-developed agents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Partner-developed Security Copilot agents consume SCUs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "Invoking Security Copilot through partner-developed agents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Other Security Copilot features and capabilities consume SCUs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "Running other Security Copilot features and capabilities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What it is: Purview agents",
+      "type": "applicability",
+      "claim": "Microsoft Purview Security Copilot agents run on SCUs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-agents-overview",
+      "quote": "Microsoft Purview agents run on Security Compute Units (SCU).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What it is: Purview agents",
+      "type": "licensing",
+      "claim": "Purview agents require SCUs to be provisioned before they run.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-agents-overview",
+      "quote": "Your organization must have SCUs provisioned for the agents to run.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What it is: Three ways, Provisioned row",
+      "type": "licensing",
+      "claim": "Tenants without the E5 or E7 inclusion use provisioned capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manual-onboarding",
+      "quote": "If Security Copilot isn't included in your license, you need to provision SCUs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What it is: Three ways, Provisioned row",
+      "type": "behaviour",
+      "claim": "Provisioned capacity supplies the configured SCU count each fixed clock hour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "If you set up a capacity plan with three SCUs, you get three SCUs each full hour. Refresh happens on fixed clock-hour blocks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What it is: Three ways; Cost and licensing",
+      "type": "cost",
+      "claim": "Provisioned capacity requires at least one SCU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manual-onboarding",
+      "quote": "you'll need to purchase a minimum of 1 provisioned SCU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "Why it matters; Risks and limits: Provisioned SCUs",
+      "type": "cost",
+      "claim": "The provisioned hourly SCU count is billed whether or not it is consumed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Total usage: 3.5 SCUs across two hours. However, because billing is based on provisioned capacity, the customer is charged for 5 SCUs every hour, resulting in 10 SCUs billed for two hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What it is: Three ways; Risks and limits",
+      "type": "cost",
+      "claim": "Unused provisioned SCUs expire at the end of each hour without carrying over.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "Unused SCUs expire at the end of the hour and don't roll over",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What it is: Three ways, Overage row; Why it matters",
+      "type": "behaviour",
+      "claim": "Overage supplements provisioned capacity when provisioned units are depleted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "extra SCUs are available when initially provisioned units are depleted during unexpected workload spikes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What it is: Three ways; controls[1]; Risks and limits; What to check",
+      "type": "cost",
+      "claim": "Overage can have a maximum or be unlimited, leaving no configured maximum when unlimited.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "Overage units are billed on-demand and can be set as unlimited or a maximum amount.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What it is: Three ways; controls[1].note; Cost and licensing",
+      "type": "cost",
+      "claim": "Overage is charged on use rather than as fixed provisioned capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "Provisioned capacity is billed by the hour while the overage capacity is billed on usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What it is: Three ways, Inclusion row",
+      "type": "behaviour",
+      "claim": "The Default Security Copilot Capacity is created automatically for enabled eligible E5 and E7 tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Default Security Copilot Capacity is the automatically created inclusion capacity that appears in your tenant when Security Copilot inclusion is enabled through Microsoft 365 E5 and E7.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What it is: Three ways, Inclusion row; Cost and licensing",
+      "type": "cost",
+      "claim": "Included capacity is a monthly allocation rather than hourly provisioned capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "It isn't billed hourly (SCUs come from the monthly Microsoft 365 E5 and E7 inclusion bucket)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What it is: Three ways; controls[5].note; Risks and limits",
+      "type": "behaviour",
+      "claim": "The Default Security Copilot Capacity cannot be modified or resized by administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "It cannot be modified",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What it is: workspace",
+      "type": "behaviour",
+      "claim": "A workspace determines where its customer data is stored.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/auto-provisioning-security-copilot",
+      "quote": "A workspace is a logical container that defines three things:\n- Where your data is stored (Customer Data storage location)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What it is: workspace",
+      "type": "behaviour",
+      "claim": "A workspace is linked to the capacity that powers its experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/auto-provisioning-security-copilot",
+      "quote": "Security Copilot automatically creates a default workspace and links it to your Security Copilot capacity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What it is: workspace",
+      "type": "behaviour",
+      "claim": "The workspace defines who has access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/auto-provisioning-security-copilot",
+      "quote": "Who has access (Security Copilot owners and contributors are scoped per workspace)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What it is: workspace; Why it matters: embedded experiences",
+      "type": "applicability",
+      "claim": "Embedded Defender, Entra, Purview and Intune experiences use the default workspace and its capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/auto-provisioning-security-copilot",
+      "quote": "Security Copilot experiences across Microsoft Defender, Entra, Purview, and Intune use the default workspace.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What it is: workspace; controls[2].governs",
+      "type": "behaviour",
+      "claim": "A provisioned capacity is an Azure resource associated with a subscription and resource group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manual-onboarding",
+      "quote": "Select the Azure subscription, associate capacity to a resource group, add a name to the capacity",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What it is: workspace; What to check: Azure roles",
+      "type": "applicability",
+      "claim": "Azure RBAC governs access to the capacity resource.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "Azure RBAC controls access to Azure resources like Security Capacity Units (SCU) in a resource group",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; Risks and limits: Exhausted capacity",
+      "type": "behaviour",
+      "claim": "Exceeding provisioned and overage capacity produces an error and prevents further analyst prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "When the provisioned and overage SCUs is crossed, the analyst will see an error message stating that due to high usage in the organization Copilot can't respond to requests. Analysts can't submit more prompts at this time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risks and limits: Exhausted capacity",
+      "type": "behaviour",
+      "claim": "Under the provisioned model, capacity becomes available again in the next hour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "More capacity would become available in the next hour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters: embedded notifications",
+      "type": "behaviour",
+      "claim": "Capacity-limit notifications are also displayed in embedded Security Copilot experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "The capacity limit notifications are also shown in Security Copilot embedded experiences",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters: inclusion; Risks and limits: included capacity",
+      "type": "behaviour",
+      "claim": "The inclusion allocation is shared across all users and experiences in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "It's shared across all users and experiences in the tenant",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters: scheduled agents",
+      "type": "behaviour",
+      "claim": "The Purview DLP triage agent can run on a schedule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-agents-overview",
+      "quote": "you can select whether the agent runs automatically based on a set schedule or Agent runs manually on one alert at a time",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters: scheduled agents; Risks and limits: included capacity",
+      "type": "applicability",
+      "claim": "Agent runs and analysts' prompts consume the same inclusion allocation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Core Experiences: All chat, promptbook, and agentic scenarios across Microsoft Entra, Microsoft Intune, Microsoft Purview, Microsoft Defender, and the standalone Security Copilot portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing: Provisioned and overage",
+      "type": "licensing",
+      "claim": "An Azure subscription is required to purchase SCUs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manual-onboarding",
+      "quote": "Azure subscription: Required to purchase SCUs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: Provisioned and overage",
+      "type": "cost",
+      "claim": "The documented maximum provisioned purchase is 100 SCUs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manual-onboarding",
+      "quote": "You can purchase up to a maximum of 100 SCUs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing: Provisioned and overage",
+      "type": "cost",
+      "claim": "Provisioned billing uses clock-hour blocks with a one-hour minimum.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "Billing is calculated on hourly blocks based on provisioned capacity rather than by 60-minute increments and has a minimum of one hour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: Provisioned and overage",
+      "type": "cost",
+      "claim": "Provisioned usage within an hour is billed as a full SCU irrespective of its start or end time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "Any usage consumed within the same hour is billed as a full SCU for provisioned capacity, regardless of start or end times within that hour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Provisioned and overage",
+      "type": "cost",
+      "claim": "Overage is billed for the exact consumed units to one decimal place.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "Consumed units aren't rounded up to whole numbers. This means that you're charged precisely based on your usage (to one decimal place).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing; controls[2].note",
+      "type": "cost",
+      "claim": "Azure-created capacity starts billing immediately even if not attached to an environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manual-onboarding",
+      "quote": "Billing begins as soon as capacity is created, regardless of whether the SCU is attached to an environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing: pricing references",
+      "type": "cost",
+      "claim": "Microsoft publishes SCU rates on the pricing page and directs customers to the Azure pricing calculator.",
+      "status": "supported",
+      "source": "https://www.microsoft.com/security/pricing/microsoft-security-copilot/",
+      "quote": "You'll be charged for 4 SCUs (at $4 per provisioned SCU) plus 3.2 SCUs (at $6 per overage SCU), totaling $35.20 for that hour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: E5 and E7 inclusion",
+      "type": "licensing",
+      "claim": "Eligible E5 and E7 tenants receive 400 SCUs per month for every 1,000 paid user licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Customers with Microsoft 365 E5 and E7 will have 400 Security Compute Units (SCU) each month for every 1,000 paid user license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: E5 and E7 inclusion",
+      "type": "cost",
+      "claim": "The monthly inclusion allocation is capped at 10,000 SCUs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "up to 10,000 SCUs each month at no additional cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: E5 and E7 inclusion",
+      "type": "cost",
+      "claim": "The included SCU allocation has no additional charge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Microsoft 365 E5 and E7 eligible customers get Security Copilot at no additional cost as part of their license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: E5 and E7 inclusion",
+      "type": "cost",
+      "claim": "The allocation scales below 1,000 licences, with 400 licences yielding 160 SCUs per month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "This amount scales by user license count, including for customers with fewer than 1,000 user licenses.\n- Example 1: An organization with 400 user licenses gets 160 SCUs/month.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: E5 and E7 inclusion",
+      "type": "cost",
+      "claim": "The inclusion allocation resets monthly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "SCU allocations reset monthly",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: E5 and E7 inclusion",
+      "type": "cost",
+      "claim": "Unused inclusion SCUs do not roll over.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Customers can't carry forward unused SCUs to future months.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: E5 and E7 inclusion",
+      "type": "cost",
+      "claim": "Displayed cost values for Default Security Copilot Capacity are informational rather than charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "UI cost values shown for this capacity are informational only, not charges",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: E5 and E7 inclusion",
+      "type": "behaviour",
+      "claim": "Microsoft describes throttling beyond included capacity as a future change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Usage beyond the allocated SCUs will be throttled at a future date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing; Open questions: inclusion overage",
+      "type": "cost",
+      "claim": "Microsoft states a future option to scale beyond inclusion at $6 USD per SCU pay-as-you-go.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Customers have an option to scale beyond the allocated amount at $6 USD for each SCU on a pay-as-you go basis at that time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: E5 and E7 inclusion",
+      "type": "date",
+      "claim": "Microsoft promises 30 days' advance notification of that option becoming available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Customers will get a 30-day advanced notification when this option is available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: exclusions",
+      "type": "cost",
+      "claim": "Inclusion does not cover Azure Logic Apps charges for use with Security Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "What isn't covered as part of this inclusion? ... Charges for Azure Logic Apps for usage with Security Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: exclusions",
+      "type": "cost",
+      "claim": "Inclusion does not cover Microsoft Sentinel data lake compute or storage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Microsoft Sentinel data lake compute or storage costs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: exclusions",
+      "type": "licensing",
+      "claim": "Inclusion does not cover partner-built agent licences purchased through Security Store.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "Partner-built agent licensing paid through Security Store.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: By release stage",
+      "type": "cost",
+      "claim": "Generally available capabilities incur SCU charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "| Generally available (GA) | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing: By release stage; Risks and limits: Preview features",
+      "type": "cost",
+      "claim": "Public preview capabilities incur SCU charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "| Public preview | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing: By release stage",
+      "type": "cost",
+      "claim": "Private preview capabilities do not incur SCU charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "| Private preview | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risks and limits: Changing units mid-hour",
+      "type": "cost",
+      "claim": "Provisioning, deprovisioning and reprovisioning an SCU within one clock hour charges two units.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "if you provision an SCU at 9:05 a.m., then deprovision it at 9:35 am, and then provision another SCU at 9:45 am, you are charged for two units within the 9:00 a.m. to 10:00 a.m. hour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risks and limits: Changing units mid-hour",
+      "type": "behaviour",
+      "claim": "Microsoft advises making provisioning changes at the beginning of the hour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+      "quote": "To maximize usage, make SCU provisioning changes at the beginning of the hour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].note; Risks and limits: Changing units mid-hour",
+      "type": "behaviour",
+      "claim": "Capacity adjustments take effect within 30 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "Users can expect capacity adjustments to take effect within 30 minutes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[3].note; Risks and limits: Deleting a capacity",
+      "type": "behaviour",
+      "claim": "Deleting capacity permanently deletes it and its internal data and cannot be undone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "Deleting capacity and their internal data is a permanent action and cannot be undone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risks and limits: Deleting a capacity",
+      "type": "behaviour",
+      "claim": "Microsoft advises existing customers newly eligible for inclusion to retain previously provisioned capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "If you're an existing customer, we recommend that you don't delete the Security Copilot capacity you previously provisioned. Retain the capacity to ensure that you're able to use the product.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[0].ui; Governance controls: first table row",
+      "type": "admin-path",
+      "claim": "Provisioned units are changed in Security Copilot at Settings > Security compute units > Change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "go to Settings. ... Through the owner settings page: Under Security compute units or Number of overage units, select Change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[0].api; Governance controls: first table row",
+      "type": "absence",
+      "claim": "Microsoft has not documented an automation operation to change provisioned SCU count.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Security Copilot capacities REST create update properties provisioned units; capacity Azure CLI PowerShell provision overage REST API. Read manage-usage, owner-settings, manual-onboarding; ARM template candidate returned 404. No matching setting operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[0].note; controls[1].note; Governance controls: roles",
+      "type": "role",
+      "claim": "Changing provisioned and overage SCUs in Azure requires Azure capacity Owner or Contributor.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "Azure portal required role: Azure capacity owner or contributor.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[0].note; controls[1].note; Governance controls: roles",
+      "type": "role",
+      "claim": "Changing units through Security Copilot also requires Security Copilot owner access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "Security Copilot portal required role: Azure capacity owner or contributor who are also Security Copilot owners.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[1].ui; Governance controls: second table row",
+      "type": "admin-path",
+      "claim": "Overage is changed in Security Copilot at Settings > Number of overage units > Change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "go to Settings. ... Through the owner settings page: Under Security compute units or Number of overage units, select Change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[1].api; Governance controls: second table row",
+      "type": "absence",
+      "claim": "Microsoft has not documented an automation operation to set overage limits.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Security Copilot capacities REST create update properties overage; Microsoft.SecurityCopilot/capacities overage; capacity Azure CLI PowerShell provision overage REST API. Read manage-usage, owner-settings, capacity and manual-onboarding; no matching operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[2].ui; Governance controls: third table row",
+      "type": "admin-path",
+      "claim": "Azure capacity creation starts at Microsoft Security compute capacities > Resource groups > Plan > Microsoft Security Copilot > Create.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manual-onboarding",
+      "quote": "Under Plan, select Microsoft Security Copilot. Then select Create. ... select Review + create. ... select Create.",
+      "severity": "minor",
+      "fix": "The path reaches the creation form but stops before resource creation. Extend it to 'Microsoft Security compute capacities > Resource groups > Plan > Microsoft Security Copilot > Create > Review + create > Create' in both the front matter and rendered table."
+    },
+    {
+      "n": 67,
+      "where": "controls[2].api; Governance controls: third table row",
+      "type": "absence",
+      "claim": "Microsoft has not documented an automation operation to create this capacity.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Security Copilot capacities REST API create update delete Microsoft.SecurityCopilot capacity Azure resource manager reference; capacity Azure CLI PowerShell provision. Read manual-onboarding; ARM template candidate /azure/templates/microsoft.securitycopilot/capacities returned 404.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[2].note; Governance controls: provisioning roles",
+      "type": "role",
+      "claim": "Capacity provisioning requires Azure Contributor or Owner on the subscription or resource group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manual-onboarding",
+      "quote": "For capacity provisioning\n- Azure Contributor or Owner role on subscription/resource group",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[2].note; Governance controls: provisioning roles",
+      "type": "role",
+      "claim": "Capacity provisioning also requires Security Administrator or higher in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manual-onboarding",
+      "quote": "Security Administrator or higher in the tenant you're onboarding Security Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[3].ui; Governance controls: fourth table row",
+      "type": "admin-path",
+      "claim": "Capacity deletion is at Home menu > Owner settings > units section > Change > overflow menu (...) > Delete the capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "Select the Home menu icon. ... Owner settings or Usage monitoring section. ... In the units section, select Change. ... Select the overflow menu (...). ... Select Delete the capacity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[3].api; Governance controls: fourth table row",
+      "type": "absence",
+      "claim": "Microsoft has not documented an automation operation for offboarding and deleting active capacity and its data.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Security Copilot capacities REST create update delete; Security Copilot capacity Azure CLI PowerShell REST API. Read manage-usage offboarding and manual-onboarding; no matching offboarding operation found. Candidate ARM template page returned 404.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[3].note; Governance controls: fourth table row",
+      "type": "role",
+      "claim": "Deleting active capacity requires at least Security Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "You need to be at least a Security Administrator role to accomplish this task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[4].ui; Governance controls: fifth table row",
+      "type": "admin-path",
+      "claim": "Security Copilot access assignment is reached through Home menu > Role assignment > Add members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "Select Role assignment > Add members. ... Select the person or group. ... Select the Security Copilot role to assign (Copilot owner or Copilot contributor).",
+      "severity": "minor",
+      "fix": "Complete the path to the role control as 'Home menu > Role assignment > Add members > person or group > Copilot owner or Copilot contributor' in the front matter and rendered table."
+    },
+    {
+      "n": 74,
+      "where": "controls[4].api; Governance controls: fifth table row",
+      "type": "absence",
+      "claim": "Microsoft has not documented an API to assign the Security Copilot owner or contributor role itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Security Copilot role assignment API Copilot owner contributor role assignable groups; role assignment REST API PowerShell Microsoft Graph assign owner contributor workspace. Read authentication and activity-export-api excerpt; Graph workspace result only retrieves a workspace.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[4].note; Governance controls: fifth table row",
+      "type": "role",
+      "claim": "Group-based Security Copilot role assignments use role-assignable groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "Security Copilot only supports assigning permissions to Role-assignable groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[4].note; Governance controls: fifth table row",
+      "type": "role",
+      "claim": "Plugin service and data access still requires the product's own roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "Each Microsoft plugin has its own role requirements that remain in effect to access the plugin's service and its data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[5].ui and controls[5].api; Governance controls: sixth table row",
+      "type": "absence",
+      "claim": "No UI or API is documented to resize the included Default Security Copilot Capacity.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Security Copilot Default Security Copilot Capacity modify resize API UI monthly allocation. Read inclusion (It cannot be modified), auto-provisioning, owner-settings and capacity; no resizing surface found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance controls: capacity-management access",
+      "type": "role",
+      "claim": "Capacity management is available to Copilot owners, not contributors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "| Capacity management | Yes | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Governance controls: usage-dashboard access",
+      "type": "role",
+      "claim": "The usage dashboard is available to Copilot owners, not contributors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "| View usage dashboard | Yes | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Governance controls: inherited roles",
+      "type": "role",
+      "claim": "Default roles including Global Administrator and Security Administrator inherit owner access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/auto-provisioning-security-copilot",
+      "quote": "The following Microsoft Entra, Intune, Defender, and Purview roles automatically inherit Security Copilot owner access:\n- Global Administrator\n- Security Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Governance controls: retained owners",
+      "type": "role",
+      "claim": "Security Copilot retains two owners who cannot be removed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "Security Copilot enforces retention of two owners at all times. These two owners cannot be removed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Governance controls: Usage monitoring",
+      "type": "admin-path",
+      "claim": "Usage monitoring is reached at Home menu > Owner settings > Usage monitoring.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "go to the Home menu > Owner settings.\n2. Select Usage monitoring.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Governance controls: dashboard dimensions",
+      "type": "behaviour",
+      "claim": "The dashboard reports SCUs used by session.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "| Units used | Number of SCUs used in the session. | 0.6 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Governance controls: dashboard dimensions",
+      "type": "behaviour",
+      "claim": "The dashboard identifies the initiating user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "| Initiated by | The user that initiated the session. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Governance controls: dashboard dimensions",
+      "type": "behaviour",
+      "claim": "Dashboard categories include Prompt, Promptbook and Agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "Prompt- Promptbook- Agent- Primitive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Governance controls: dashboard dimensions",
+      "type": "behaviour",
+      "claim": "The dashboard reports invocation type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "There are two invocation types:- Manual Action - Automated Action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Governance controls: dashboard dimensions",
+      "type": "behaviour",
+      "claim": "The dashboard reports the Copilot experience from which the session originated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "Copilot experience | The user interface where the session was initiated from.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "Governance controls: dashboard dimensions",
+      "type": "behaviour",
+      "claim": "The dashboard reports the plugins used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "| Plugin used | The plugin used in the session. | Microsoft Entra, Microsoft Defender XDR. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Governance controls: dashboard history",
+      "type": "behaviour",
+      "claim": "The dashboard contains up to 90 days of usage data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "The dashboard includes up to 90 days of data, offering a robust window into recent activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "Governance controls: dashboard export",
+      "type": "behaviour",
+      "claim": "Usage dashboard data can be exported to Excel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "Export usage dashboard data into Excel files for easier analysis, sharing, or offline access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Governance controls: usage notifications",
+      "type": "behaviour",
+      "claim": "Users submitting prompts receive notifications as usage approaches the capacity limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "When the usage in your organization is nearing the limit, you're notified of it when submitting the prompts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "Governance controls: Purview deployment permissions",
+      "type": "role",
+      "claim": "Purview role-group permissions govern who can deploy its Security Copilot agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started",
+      "quote": "Permissions for enabling and configuring the Triage Agent in DLP from Microsoft Purview and Defender XDR portals ... Role | Role Groups containing the role",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/purview/copilot-in-purview-triage-dlp-agent-get-started to sources as 'Get started with the Microsoft Purview Triage Agent in Data Loss Prevention'; it supplies the deployment-permissions evidence that the wiki links themselves cannot supply."
+    },
+    {
+      "n": 93,
+      "where": "What to check: Everyone group",
+      "type": "role",
+      "claim": "Some tenants may still have the Everyone group assigned Copilot contributor access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/authentication",
+      "quote": "Some organizations may still have the Everyone group assigned to Copilot contributor access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "What to check: Agent filter",
+      "type": "behaviour",
+      "claim": "The usage dashboard can filter its table by the Agent category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/manage-usage",
+      "quote": "The following filters are available: ... Category",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
+      "where": "Open questions: inclusion throttling date and pay-as-you-go controls",
+      "type": "absence",
+      "claim": "A specific inclusion-throttling date and activation/capping procedure for its future pay-as-you-go option are not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Security Copilot E5 E7 inclusion throttling date $6 pay as you go enable cap spending limit 30 day notification. Read inclusion Usage and billing, auto-provisioning and manage-usage; the inclusion FAQ gives only a future date and no activation or capping procedure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 96,
+      "where": "Open questions: reserve or cap capacity per agent, plugin or user",
+      "type": "absence",
+      "claim": "Microsoft has not documented a reservation or cap of SCU capacity for an individual agent, plugin or user.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Security Copilot reserve capacity cap single agent user plugin default capacity modify. Read owner-settings, manage-usage, capacity and inclusion; no per-agent, per-plugin or per-user SCU allocation control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 97,
+      "where": "Open questions: mixed capacity priority",
+      "type": "absence",
+      "claim": "Microsoft has not explained consumption priority between included and provisioned capacity in a tenant with both.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Security Copilot included provisioned capacities both priority default workspace inclusion capacity consumption. Read inclusion, auto-provisioning, capacity and FAQ purchasing/billing excerpts; no included-versus-provisioned priority rule found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 98,
+      "where": "What to check: usage dashboard review and Agent filter",
+      "type": "consistency",
+      "claim": "The checklist's usage-dashboard checks have a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Review the provisioned SCU count against the hourly usage in the Usage monitoring dashboard. ... Filter the dashboard by the Agent category ... The table contains capacity, overage, creation, deletion, role assignment and inclusion-size rows only.",
+      "severity": "minor",
+      "fix": "No controls-table row covers the dashboard checks. Replace 'Review the provisioned SCU count against the hourly usage in the Usage monitoring dashboard' with 'Review the provisioned SCU count in Settings > Security compute units > Change', and remove the final Agent-category checklist bullet; retain the dashboard explanation in Governance controls."
+    },
+    {
+      "n": 99,
+      "where": "What to check: Azure Owner or Contributor review",
+      "type": "consistency",
+      "claim": "The checklist's review of Azure role holders has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check who holds Azure Owner or Contributor on the capacity resource. ... The table's role-assignment row governs Copilot owner or Copilot contributor, not Azure RBAC assignments.",
+      "severity": "minor",
+      "fix": "Remove 'Check who holds Azure Owner or Contributor on the capacity resource' from What to check because Azure RBAC assignment is not a row in the controls table; retain the documented role prerequisites in Governance controls."
+    },
+    {
+      "n": 100,
+      "where": "What to check: provisioned capacity and inclusion together",
+      "type": "behaviour",
+      "claim": "An existing tenant qualifying for inclusion can retain previously provisioned capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+      "quote": "As an existing Security Copilot customer with already provisioned capacity, should I delete my current capacity now that I qualify for Security Copilot inclusion with Microsoft 365 E5 and E7? ... No.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-01T02:11:36.033Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/copilot/security/security-compute-units-capacity",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/security/manage-usage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/security/security-copilot-inclusion",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/security/auto-provisioning-security-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/security/manual-onboarding",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/security/authentication",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/security/owner-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/copilot-in-purview-agents-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/security/pricing/microsoft-security-copilot/",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Number of provisioned SCUs available each hour",
+        "docs": "https://learn.microsoft.com/copilot/security/manage-usage",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Security compute units",
+          "Change"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Overage units allowed beyond provisioned capacity, as a maximum or unlimited",
+        "docs": "https://learn.microsoft.com/copilot/security/manage-usage",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Number of overage units",
+          "Change"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Creating a provisioned Security Copilot capacity as an Azure resource",
+        "docs": "https://learn.microsoft.com/copilot/security/manual-onboarding",
+        "reachable": true,
+        "segments": [
+          "Microsoft Security compute capacities",
+          "Resource groups",
+          "Plan",
+          "Microsoft Security Copilot",
+          "Create"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Deleting the tenant's active capacity",
+        "docs": "https://learn.microsoft.com/copilot/security/manage-usage",
+        "reachable": true,
+        "segments": [
+          "Home menu",
+          "Owner settings",
+          "units section",
+          "Change",
+          "overflow menu",
+          "Delete the capacity"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Who can use Security Copilot and so consume SCUs (Copilot owner or Copilot contributor)",
+        "docs": "https://learn.microsoft.com/copilot/security/authentication",
+        "reachable": true,
+        "segments": [
+          "Home menu",
+          "Role assignment",
+          "Add members"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

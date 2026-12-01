@@ -112,18 +112,20 @@ changes:
     note: "Corrected: the label setting is now qualified as not available for Excel for the web and still rolling out to Windows version 2606 and later; licensing model set to included; minor wording fixes."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 65 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-28"
+  status: "held"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 65
+  confirmed: 62
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "8929e5fa3439213981431ebdf6d72d8c"
 ---
 
@@ -222,8 +224,10 @@ cost: Low. The known cost is user communication and training. Copilot in Excel c
 impact: Medium. Microsoft says it affects users with access to Copilot in Excel. Analysts and report owners who build summaries from workbooks are the people most likely to notice it.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The roadmap and MC1485411 present canvas as used by the signed-in user on their own workbook. | Found: Searched: Copilot Excel signed-in identity permissions current workbook; Copilot Excel signed in workbook analyze data user. Read roadmap, MC1485411, Copilot privacy and audit-copilot; the records do not specify this identity or workbook-ownership mechanism. | Fix: Replace the Security & identity bullet with: 'No identity change is described in the roadmap item or MC1485411; both present Excel canvas as part of Copilot in Excel.'
+- [contradicted, blocker] front matter: status; summary; What's changing / record: The roadmap status is Rolling out and the feature is rolling out now. | Found: "status": "Launched", "statusKey": "launched" | Fix: Set status to "launched". Replace "Rolling out now with no admin action required" in the summary with "Launched with no admin action required" and "The roadmap item is **Rolling out**" with "The roadmap item is **Launched**". Keep the separately attributed MC1485411 rollout window as Microsoft's expected schedule.
+- [unsupported, major] Risk assessment: Security & identity / behaviour: The roadmap and MC1485411 present canvas as used by the signed-in user on their own workbook. | Found: Searched: Copilot Excel user signed in analyze workbook permissions. Read roadmap, MC1485411, Copilot overview, Copilot privacy and audit-copilot. None states a canvas-specific identity or workbook-ownership mechanism or attributes one to those notices. | Fix: Replace the Security & identity bullet with: 'No identity change is described in the roadmap item or MC1485411; both present Excel canvas as part of Copilot in Excel.'
+- [contradicted, blocker] front matter: status / record: status is "rolling-out" | Found: The roadmap record now gives status = "launched" (pipeline pre-check). | Fix: Rewrite the page from the current roadmap record (status is now "launched").
 -->

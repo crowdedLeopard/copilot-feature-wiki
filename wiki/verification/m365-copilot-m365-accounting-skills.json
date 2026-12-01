@@ -2,9 +2,9 @@
   "slug": "m365-copilot-m365-accounting-skills",
   "roadmapId": 578864,
   "title": "Microsoft 365 Copilot: accounting skills in Excel and Cowork",
-  "status": "verified-with-gaps",
-  "date": "2026-11-26",
-  "version": 2,
+  "status": "verified",
+  "date": "2026-12-01",
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
   "attempts": 0,
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 79,
-    "confirmed": 78,
+    "claims": 61,
+    "confirmed": 61,
     "unconfirmed": 0,
-    "contradicted": 1,
+    "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 0
   },
-  "summary": "The briefing passes: the updated Microsoft plugin pages still support its availability, licensing and blocking guidance, and the roadmap facts match the supplied record. The previously reported fetch failures did not recur. One minor correction remains: the rollout checklist asks users to enable an audit trail that has no corresponding controls-table row.",
+  "summary": "The roadmap facts, Cowork plugin controls and licensing statements are supported. The briefing correctly distinguishes the launched roadmap item from the Frontier plugin documentation and leaves Excel-specific controls and default behaviour unresolved.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "summary; What's changing; title",
       "type": "record",
-      "claim": "The roadmap adds accounting capabilities in Excel and Cowork.",
+      "claim": "The roadmap describes accounting capabilities in Excel and Cowork.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "New accounting capabilities in Excel and Cowork help accountants spend less time on repetitive, manual tasks in the places they already work",
@@ -42,7 +42,7 @@
       "claim": "Account reconciliation compares balances and transactions.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Compare balances and transactions, identify discrepancies, and prepare reconciling items for review.",
+      "quote": "Compare balances and transactions",
       "severity": null,
       "fix": null
     },
@@ -53,7 +53,7 @@
       "claim": "Account reconciliation identifies discrepancies.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Compare balances and transactions, identify discrepancies, and prepare reconciling items for review.",
+      "quote": "identify discrepancies",
       "severity": null,
       "fix": null
     },
@@ -61,18 +61,18 @@
       "n": 4,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "Account reconciliation prepares reconciling items for review.",
+      "claim": "The skills prepare reconciling items for review.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Compare balances and transactions, identify discrepancies, and prepare reconciling items for review.",
+      "quote": "prepare reconciling items for review.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "What's changing",
+      "where": "What's changing; summary; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The skills draft accrual journal entries.",
+      "claim": "The skills draft accruals, reclassifications, allocations, reversals and recurring journal entries.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Draft accruals, reclassifications, allocations, reversals, and recurring entries",
@@ -83,10 +83,10 @@
       "n": 6,
       "where": "What's changing",
       "type": "record",
-      "claim": "The skills draft reclassification journal entries.",
+      "claim": "Journal entry drafting includes checks for required inputs.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Draft accruals, reclassifications, allocations, reversals, and recurring entries",
+      "quote": "with checks for required inputs and balanced entries.",
       "severity": null,
       "fix": null
     },
@@ -94,10 +94,10 @@
       "n": 7,
       "where": "What's changing",
       "type": "record",
-      "claim": "The skills draft allocation journal entries.",
+      "claim": "Journal entry drafting includes checks for balanced entries.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Draft accruals, reclassifications, allocations, reversals, and recurring entries",
+      "quote": "with checks for required inputs and balanced entries.",
       "severity": null,
       "fix": null
     },
@@ -105,62 +105,18 @@
       "n": 8,
       "where": "What's changing",
       "type": "record",
-      "claim": "The skills draft reversal journal entries.",
+      "claim": "The reporting capabilities analyse financial performance against plan.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Draft accruals, reclassifications, allocations, reversals, and recurring entries",
+      "quote": "Analyze financial performance against plan",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing",
+      "where": "What's changing; summary",
       "type": "record",
-      "claim": "The skills draft recurring journal entries.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Draft accruals, reclassifications, allocations, reversals, and recurring entries",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Journal-entry drafting checks for required inputs.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "with checks for required inputs and balanced entries.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Journal-entry drafting checks for balanced entries.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "with checks for required inputs and balanced entries.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Reporting analyses financial performance against plan.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Analyze financial performance against plan, identify key drivers, and prepare reporting that explains what changed and why.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Reporting explains what changed.",
+      "claim": "The skills prepare reporting explaining what changed and why.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "prepare reporting that explains what changed and why.",
@@ -168,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 10,
       "where": "What's changing",
       "type": "record",
-      "claim": "Additional accounting capabilities span audit.",
+      "claim": "Additional capabilities span audit, tax, FP&A, compliance and training.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Additional capabilities span audit, tax, FP&A, compliance, and training.",
@@ -179,54 +135,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing",
+      "n": 11,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "record",
-      "claim": "Additional accounting capabilities span tax.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Additional capabilities span audit, tax, FP&A, compliance, and training.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Additional accounting capabilities span FP&A.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Additional capabilities span audit, tax, FP&A, compliance, and training.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Additional accounting capabilities span compliance.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Additional capabilities span audit, tax, FP&A, compliance, and training.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Additional accounting capabilities span training.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Additional capabilities span audit, tax, FP&A, compliance, and training.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance",
-      "type": "record",
-      "claim": "Finance professionals may choose to start an audit trail whenever they invoke an accounting capability.",
+      "claim": "The roadmap describes an optional audit trail chosen when a finance professional invokes an accounting capability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Across Excel and Cowork, finance professionals will also have the option to start an audit trail whenever they invoke an accounting capability.",
@@ -234,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 12,
       "where": "What's changing",
       "type": "record",
-      "claim": "Selecting the audit trail creates a record in the user's chat history.",
+      "claim": "Selecting the audit trail creates a chat-history record of what Copilot changed and why.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "If selected, this will create a record in their chat history of what Copilot changed and why.",
@@ -245,21 +157,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The audit-trail record describes what Copilot changed and why.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "If selected, this will create a record in their chat history of what Copilot changed and why.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
+      "n": 13,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "The roadmap says the audit trail is available in Excel today.",
+      "claim": "The roadmap says the audit trail is available today in Excel.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This is available today in Excel and coming soon to Cowork.",
@@ -267,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 14,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
       "claim": "The roadmap says the audit trail is coming soon to Cowork.",
@@ -278,62 +179,51 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 15,
       "where": "What's changing; rationale: impact",
       "type": "record",
-      "claim": "The roadmap's accounting-skills usage figures cover seven days of limited Insiders availability.",
+      "claim": "More than 8,000 unique users used accounting skills during seven days of limited Insiders availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "In seven days of limited Insiders availability",
+      "quote": "In seven days of limited Insiders availability, more than 8,000 unique users invoked accounting skills",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; rationale: impact",
-      "type": "record",
-      "claim": "More than 8,000 unique users invoked accounting skills during that period.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "more than 8,000 unique users invoked accounting skills over 44,000 times across more than 18,000 Copilot conversations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
+      "n": 16,
       "where": "What's changing",
       "type": "record",
-      "claim": "Accounting skills were invoked over 44,000 times during that period.",
+      "claim": "Accounting skills were invoked over 44,000 times during that limited Insiders period.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "more than 8,000 unique users invoked accounting skills over 44,000 times across more than 18,000 Copilot conversations.",
+      "quote": "invoked accounting skills over 44,000 times",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 17,
       "where": "What's changing",
       "type": "record",
-      "claim": "Accounting skills were invoked across more than 18,000 Copilot conversations during that period.",
+      "claim": "Those invocations spanned more than 18,000 Copilot conversations.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "more than 8,000 unique users invoked accounting skills over 44,000 times across more than 18,000 Copilot conversations.",
+      "quote": "across more than 18,000 Copilot conversations.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 18,
       "where": "front matter: status; What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 19,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is October CY2026.",
@@ -344,65 +234,54 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "front matter: targetDate; What's changing; Why it matters; Risk assessment",
+      "n": 20,
+      "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target date is November CY2026, described as a target rather than a commitment.",
+      "claim": "The roadmap target date is November CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"November CY2026\", \"status\": \"In development\"",
+      "quote": "\"targetDate\": \"November CY2026\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 21,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Desktop, Mac and Web platforms.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "quote": "\"platforms\": [\n    \"Desktop\",\n    \"Mac\",\n    \"Web\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 22,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists the Worldwide (Standard Multi-Tenant) cloud.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 23,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "claim": "The roadmap release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Preview\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap products are Excel and Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Excel\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "What's changing; Open questions",
+      "n": 24,
+      "where": "What's changing; controls[0].governs",
       "type": "behaviour",
-      "claim": "Microsoft Learn documents a plugin named Accounting for Cowork (Frontier).",
+      "claim": "Microsoft Learn documents an Accounting for Cowork (Frontier) plugin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
       "quote": "### Accounting for Cowork (Frontier)",
@@ -410,21 +289,21 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "What's changing; Risk assessment: Change & support; Scope",
+      "n": 25,
+      "where": "What's changing; Scope; Risk assessment: Change & support",
       "type": "availability",
-      "claim": "The Accounting for Cowork plugin is currently available to Frontier-program users.",
+      "claim": "The Accounting for Cowork plugin is described as currently available for Frontier program users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
-      "quote": "It's currently available for users in the Frontier program.",
+      "quote": "It's currently available for users in the [Frontier program](https://www.microsoft.com/copilot/resources/frontier-business-users).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 26,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Cowork accounting plugin includes a journal-entry skill.",
+      "claim": "The Cowork plugin includes a journal-entry skill.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
       "quote": "- `journal-entry`",
@@ -432,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 27,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Cowork accounting plugin includes a reconciliation skill.",
+      "claim": "The Cowork plugin includes a reconciliation skill.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
       "quote": "- `reconciliation`",
@@ -443,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 28,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Cowork accounting plugin includes a financial-statements skill.",
+      "claim": "The Cowork plugin includes a financial-statements skill.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
       "quote": "- `financial-statements`",
@@ -454,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 29,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Cowork accounting plugin includes a budget-and-forecast skill.",
+      "claim": "The Cowork plugin includes a budget-and-forecast skill.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
       "quote": "- `budget-and-forecast`",
@@ -465,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 30,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Cowork accounting plugin includes a financial-presentations skill.",
+      "claim": "The Cowork plugin includes a financial-presentations skill.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
       "quote": "- `financial-presentations`",
@@ -476,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 31,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Cowork accounting plugin includes a tax-preparation skill.",
+      "claim": "The Cowork plugin includes a tax-preparation skill.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
       "quote": "- `tax-preparation`",
@@ -487,21 +366,32 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 32,
       "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "A user adds the Cowork accounting plugin from Cowork's Plugins page.",
+      "claim": "A user can add the plugin from Cowork's Plugins page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
-      "quote": "Use the Plugins page to find and add role-based and industry plugins:",
+      "quote": "Use the **Plugins** page to find and add role-based and industry plugins:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "What's changing; Governance guidance: Before rollout",
+      "n": 33,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "An administrator can deploy Cowork plugins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "You can deploy plugins to your entire organization or to specific users and groups, the same way you deploy other Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The supplied roadmap description does not name the Accounting for Cowork plugin.",
+      "claim": "The roadmap item does not name the Accounting for Cowork plugin.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "New accounting capabilities in Excel and Cowork help accountants spend less time on repetitive, manual tasks in the places they already work",
@@ -509,150 +399,51 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 35,
       "where": "What's changing",
       "type": "absence",
-      "claim": "The Learn pages located describe the Cowork accounting plugin rather than the built-in Excel accounting skills.",
+      "claim": "Learn documentation found describes the Cowork accounting plugin rather than the built-in Excel accounting skills.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Excel accounting skills control', 'Excel accounting skills audit trail', 'Copilot Excel accounting skills license pricing default availability'; read Available plugins, Excel skills overview and licensing search excerpts. Excel overview covers custom skills, not built-in accounting skills.",
+      "quote": "Searched: 'Excel accounting skills', 'Copilot accounting skills Excel Cowork accounting specific price rate license rollout default'; opened cowork-available-plugins and office/dev/add-ins/excel/excel-skills. The latter covers custom skills, not built-in accounting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 36,
       "where": "front matter: defaultState; Why it matters",
       "type": "default",
-      "claim": "The accounting feature's default state is unknown because Excel arrival behaviour is not stated.",
+      "claim": "The default state of the accounting change is unknown because Excel arrival behaviour is not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Excel accounting skills rollout default', 'Accounting for Cowork default', 'Copilot Excel accounting skills license pricing default availability'; read roadmap, Available plugins, Manage plugins, Cowork governance, billing FAQ and Excel skills. No Excel accounting arrival default was stated.",
+      "quote": "Searched: 'Copilot Excel accounting skills default enabled rollout'; read roadmap description, cowork-available-plugins, cowork-manage-plugins and excel-skills. No result states the built-in Excel accounting default; custom-skill preview channels do not settle it.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Excel accounting-skills rollout mechanics are not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Excel accounting skills rollout default'; read roadmap and Excel skills overview. The roadmap reports limited Insiders use but no rollout procedure; the Excel overview's channel requirements apply to custom skills, not this accounting capability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "summary; Governance controls; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "No control specific to Excel accounting skills is documented in the Learn pages located.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Excel accounting skills control', 'Copilot in Excel built-in accounting skills administrator disable enable'; read Excel skills overview, Manage plugins and search excerpts. Results describe general Copilot settings or custom plugins, not a built-in Excel accounting-skills control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Microsoft warns that Copilot does not provide accounting, tax, audit or financial advice.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
-      "quote": "Copilot doesn't provide accounting, tax, audit, or financial advice or professional determinations",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Why it matters; Risk assessment; Governance guidance; Cost and licensing; rationale: risk",
-      "type": "behaviour",
-      "claim": "Microsoft requires users to review and verify output against source records before posting entries.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
-      "quote": "Review and verify all output, including calculations, account mappings, and tax treatments, against source records and applicable accounting standards, tax laws, and your organization's policies before you rely on it, post entries to a system of record",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Accounting for Cowork does not replace internal controls, review or approval processes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
-      "quote": "Accounting for Cowork doesn't replace your organization's internal controls, review, or approval processes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "The accounting plugin works from financial data in connected systems and materials the user provides.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
-      "quote": "You can use natural language to delegate tasks based on financial data from connected systems and materials you provide",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Documented financial materials include trial balances, ledger detail, bank statements, invoices, budgets and supporting schedules.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
-      "quote": "such as trial balances, general ledger and subledger detail, bank statements, invoices, budgets, and supporting schedules.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "An administrator can deploy the accounting plugin rather than requiring users to add it themselves.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "You can deploy plugins to your entire organization or to specific users and groups, the same way you deploy other Microsoft 365 apps. ... Users don't need to browse the plugin catalog or install it themselves.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[0].note; Risk assessment: Security & identity; Cost and licensing; Scope",
-      "type": "role",
-      "claim": "A tenant administrator can manage Cowork plugins.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "Microsoft 365 admin center access: You must be a tenant administrator, or have the Copilot administrator role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[0].note; Risk assessment: Security & identity; Cost and licensing; Scope",
-      "type": "role",
-      "claim": "The Copilot administrator role can manage Cowork plugins.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "Microsoft 365 admin center access: You must be a tenant administrator, or have the Copilot administrator role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
+      "n": 37,
       "where": "front matter: licensing.notes; Cost and licensing; Scope",
       "type": "licensing",
       "claim": "Users of Cowork plugins must have Microsoft 365 Copilot licences assigned.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "Microsoft 365 Copilot licenses: Users who use Cowork plugins must have Microsoft 365 Copilot licenses assigned.",
+      "quote": "**Microsoft 365 Copilot licenses**: Users who use Cowork plugins must have Microsoft 365 Copilot licenses assigned.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
+      "n": 38,
+      "where": "controls[0].note; Risk assessment: Security & identity; Cost and licensing; Scope",
+      "type": "role",
+      "claim": "Managing Cowork plugins requires a tenant administrator or the Copilot administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "**Microsoft 365 admin center access**: You must be a tenant administrator, or have the Copilot administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Everyday Copilot experiences in Microsoft 365 apps are included with a Microsoft 365 Copilot licence.",
@@ -663,43 +454,32 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
       "type": "absence",
       "claim": "No additional accounting-specific Excel licence requirement is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Excel accounting license Copilot', 'Copilot Excel accounting skills license pricing default availability'; read billing FAQ, Excel skills overview, Copilot overview and licence-options search excerpts. They name product licences, not a separate Excel accounting-skills licence.",
+      "quote": "Searched: 'accounting Copilot pricing license', 'Copilot accounting skills Excel Cowork accounting specific price rate license rollout default'; read billing FAQ, usage-based-billing overview and Excel skills page. No accounting-specific Excel entitlement found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Cowork uses usage-based billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
-      "quote": "Cowork uses a usage-based billing model.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
+      "n": 41,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
       "claim": "Cowork skill calls count toward usage-based consumption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
-      "quote": "Activities such as model responses, tool and skill calls, image generation, and browser tasks count toward your organization's consumption.",
+      "quote": "Cowork uses a usage-based billing model. Activities such as model responses, tool and skill calls, image generation, and browser tasks count toward your organization's consumption.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 42,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Cowork's usage-based consumption is measured in Copilot Credits.",
+      "claim": "Cowork usage-based consumption is measured in Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/usage-based-billing-faq-microsoft-365-copilot-business?view=o365-worldwide",
       "quote": "Certain advanced experiences, including Copilot Cowork and other long-running, autonomous agentic capabilities, use Copilot credits and are billed based on actual usage.",
@@ -707,32 +487,32 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Cost and licensing; rationale: cost",
+      "n": 43,
+      "where": "summary; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No accounting-specific Cowork tariff was found, and the cited Cowork admin page gives no accounting-specific rate.",
+      "claim": "No accounting-specific price or consumption rate was found, and the Cowork admin page gives none.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'accounting Copilot credits rate'; read Cowork admin governance, Available plugins, credit-billing overview, billing FAQ and rate-search results. They describe general consumption or other products' rates, not an Accounting for Cowork-specific tariff.",
+      "quote": "Searched: 'Accounting for Cowork accounting skills Copilot Credits rate price'; opened cowork-admin-governance, usage-based-billing-overview-copilot-credits and billing FAQ. Generic billing is documented; no accounting-specific price or rate was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
+      "n": 44,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The mixed licensing model reflects included app experiences and usage-based Cowork consumption.",
+      "claim": "The mixed licensing model reflects subscription-included app experiences and usage-billed Cowork.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/usage-based-billing-faq-microsoft-365-copilot-business?view=o365-worldwide",
-      "quote": "Everyday AI experiences, such as chat and Copilot in Microsoft 365 apps, are included with your Microsoft 365 Copilot license. Advanced experiences use Copilot credits and are billed based on actual usage. Current examples include Copilot Cowork",
+      "quote": "Your Microsoft 365 Copilot Business license includes core Copilot capabilities, such as chat and Copilot in Microsoft 365 apps. Certain advanced experiences, including Copilot Cowork and other long-running, autonomous agentic capabilities, use Copilot credits and are billed based on actual usage.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 45,
       "where": "front matter: cost; rationale: cost",
       "type": "cost",
-      "claim": "The variable cost rating reflects Cowork's Copilot Credits meter.",
+      "claim": "The variable cost rating reflects the documented Cowork consumption meter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/usage-based-billing-faq-microsoft-365-copilot-business?view=o365-worldwide",
       "quote": "Certain advanced experiences, including Copilot Cowork and other long-running, autonomous agentic capabilities, use Copilot credits and are billed based on actual usage.",
@@ -740,73 +520,117 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "controls[0].ui; Governance controls",
+      "n": 46,
+      "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The plugin block control is at Microsoft 365 admin center > Agents > Tools > plugin > Users > Block.",
+      "claim": "Microsoft 365 admin center > Agents > Tools > plugin > Users > Block blocks the Cowork plugin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "In the Microsoft 365 admin center, select Agents > Tools. Find the plugin you want to manage and go to the Users tab. Adjust the availability setting: ... Select Block: No users in your tenant can access the plugin.",
+      "quote": "select **Agents** > **Tools**.\n2. Find the plugin you want to manage and go to the **Users** tab.\n3. Adjust the availability setting:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[0].api; Governance controls",
+      "n": 47,
+      "where": "controls[0].api; Governance controls table",
       "type": "command",
       "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "quote": "Block a Copilot package to prevent its usage.\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
-      "where": "controls[0].api; controls[0].note",
-      "type": "applicability",
-      "claim": "The package API can govern a Cowork plugin identified as a package, with the note asking admins to confirm its package identity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
-      "quote": "Retrieves a list of the packages available in the tenant. ... To return titles that contain tools, such as plugins, MCP servers, and skills, filter on elementTypes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[0].note; Cost and licensing; Governance controls",
+      "n": 48,
+      "where": "controls[0].note; Cost and licensing",
       "type": "licensing",
-      "claim": "The Graph package-block API requires a Microsoft Agent 365 licence.",
+      "claim": "Access to the package block API requires a Microsoft Agent 365 licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "quote": "Access to the Package Management API requires a [Microsoft Agent 365](https://www.microsoft.com/microsoft-agent-365) license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
-      "where": "controls[0].note; Governance controls",
+      "n": 49,
+      "where": "controls[0].note",
       "type": "behaviour",
-      "claim": "The beta API is subject to change.",
+      "claim": "The beta API is subject to change and unsupported in production applications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "APIs under the /beta version are subject to change.",
+      "quote": "APIs under the `/beta` version are subject to change. Use of these APIs in production applications is not supported.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
-      "where": "controls[0].note; Governance controls",
+      "n": 50,
+      "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "The beta API is not supported in production applications.",
+      "claim": "Accounting for Cowork works with financial data from connected systems and user-provided materials.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Use of these APIs in production applications is not supported.",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
+      "quote": "You can use natural language to delegate tasks based on financial data from connected systems and materials you provide",
       "severity": null,
       "fix": null
     },
     {
-      "n": 72,
+      "n": 51,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Documented inputs include trial balances, general ledger and subledger detail, bank statements, invoices, budgets and supporting schedules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
+      "quote": "such as trial balances, general ledger and subledger detail, bank statements, invoices, budgets, and supporting schedules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft says Copilot does not provide accounting, tax, audit or financial advice.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
+      "quote": "Copilot doesn't provide accounting, tax, audit, or financial advice or professional determinations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; Cost and licensing; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft requires review and verification of output against source records before posting entries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
+      "quote": "Review and verify all output, including calculations, account mappings, and tax treatments, against source records and applicable accounting standards, tax laws, and your organization's policies before you rely on it, post entries to a system of record",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The plugin does not replace internal controls, review or approval processes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
+      "quote": "Accounting for Cowork doesn't replace your organization's internal controls, review, or approval processes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].governs; Governance controls; Governance guidance",
+      "type": "applicability",
+      "claim": "Plugin availability can be set for all users or specific users or groups, or blocked tenant-wide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "**Available to all users**: All licensed Copilot users in your tenant can find and acquire the plugin.\n**Available to specific users or groups**: Only the users or security groups you specify can view the plugin.\nSelect **Block**: No users in your tenant can access the plugin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Blocking a plugin takes effect for new conversations.",
@@ -817,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 57,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Already-running conversations that use a blocked plugin continue until they end.",
+      "claim": "Conversations already using a blocked plugin continue until they end.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
       "quote": "Conversations already in progress that use the plugin continue until they end.",
@@ -828,79 +652,57 @@
       "fix": null
     },
     {
-      "n": 74,
-      "where": "controls[0].governs; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "Plugin availability can be set to Available to all users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "Available to all users: All licensed Copilot users in your tenant can find and acquire the plugin.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "controls[0].governs; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "Plugin availability can be restricted to specific users or groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "Available to specific users or groups: Only the users or security groups you specify can view the plugin.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "summary; controls[0].governs; Governance guidance; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "Blocking a plugin prevents users throughout the tenant from accessing it, subject to the stated ongoing-conversation exception.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "Blocking a plugin makes it inaccessible to everyone in your tenant, including the people it was shared with. ... Blocking takes effect for new conversations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
+      "n": 58,
       "where": "Governance controls",
       "type": "applicability",
       "claim": "Cowork plugin activity appears in Microsoft Purview audit logs under Copilot activities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "Plugin activity, including interactions with shared plugins, appears in Microsoft Purview audit logs under Copilot activities.",
+      "quote": "Microsoft Purview audit logs capture Copilot activities for your organization, including interactions with Cowork and its plugins. Audit entries appear under **Copilot activities** in Microsoft Purview.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 78,
-      "where": "controls[0]; Governance controls",
+      "n": 59,
+      "where": "summary; Governance controls; rationale: risk; Open questions",
+      "type": "absence",
+      "claim": "No control specifically for the built-in Excel accounting skills is documented in the Learn material found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'accounting skills disable Excel', 'Copilot Excel accounting skills admin settings Microsoft Graph block accounting'; read Excel skills, plugin governance and package API pages, plus configure-copilot-admin-center search excerpts. No built-in Excel accounting switch or API found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls; controls[0].note",
       "type": "applicability",
-      "claim": "The table's availability control applies to the Accounting for Cowork plugin, not an Excel accounting-skills switch.",
+      "claim": "The control row describes governance of the Cowork plugin, conditional on identifying its package, rather than a verified Excel accounting control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "Microsoft also provides role-based and industry plugins, including Accounting for Cowork (Frontier Public) ... Use the same deployment and availability controls described in this article.",
+      "quote": "Microsoft also provides [role-based and industry plugins](cowork-available-plugins#role-based-and-industry-plugins), including Accounting for Cowork (Frontier Public), Finance for Cowork, and Capital Markets for Cowork. These packages provide role-specific skills.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
-      "where": "Governance guidance: At rollout; Governance controls",
-      "type": "consistency",
-      "claim": "The checklist asks users to enable the audit trail without a corresponding controls-table row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Checklist: 'ask them to switch it on for entries and reconciliations.' The sole controls-table row governs 'Whether the Accounting for Cowork plugin is blocked or available to users or groups', not the audit trail.",
-      "severity": "minor",
-      "fix": "Remove 'and ask them to switch it on for entries and reconciliations' from the At rollout audit-trail bullet, leaving: 'Tell pilot users that the audit trail is a choice they make when invoking a capability.'"
+      "n": 61,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Rollout mechanics specific to the built-in Excel accounting skills are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Excel accounting skills default enabled rollout'; read roadmap, available plugins and Excel skills. The record gives dates, platforms and limited Insiders usage, but no deployment mechanics; Excel skills documentation covers custom skills instead.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T02:11:20.147Z",
+    "at": "2026-12-01T02:11:41.435Z",
     "summary": {
       "links": 9,
-      "unreachable": 7,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -913,28 +715,28 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/cowork/cowork-available-plugins",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/commerce/usage-based-billing-faq-microsoft-365-copilot-business?view=o365-worldwide",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
@@ -943,13 +745,13 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office/dev/add-ins/excel/excel-skills",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -958,7 +760,7 @@
         "side": "ui",
         "governs": "Whether the Accounting for Cowork plugin is blocked or available to users or groups",
         "docs": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "Tools",
@@ -966,13 +768,7 @@
           "Users",
           "Block"
         ],
-        "missing": [
-          "Agents",
-          "Tools",
-          "plugin",
-          "Users",
-          "Block"
-        ]
+        "missing": []
       },
       {
         "index": 0,
@@ -995,6 +791,12 @@
     },
     {
       "date": "2026-11-19",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

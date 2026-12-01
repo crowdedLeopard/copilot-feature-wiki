@@ -81,15 +81,17 @@ changes:
     note: "Corrected: statements on data access, sign-in, actions and settings now say only what the roadmap describes; added the current-version qualifier to the connected experiences control and the usage report's unlicensed-user scope."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 40
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -183,8 +185,8 @@ cost: Low. The only cost the sources show is help desk and communication time; C
 impact: High. Every user eligible for Copilot Chat in Word, Excel and PowerPoint, on web, mobile and desktop, sees the button in a new place.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: After rollout / licensing: The Microsoft Copilot Chat usage report covers users without a Microsoft Copilot licence, including activity in Word, Excel and PowerPoint. | Found: The report currently supports only users without a Microsoft Copilot license who interact with Copilot Chat in Teams, Outlook, m365.cloud.microsoft/chat, Microsoft Copilot (app), Microsoft Edge, Word, Excel, PowerPoint, and OneNote. | Fix: Keep the report-specific limitation, and add: 'Microsoft's Copilot overview describes the Chat usage report as applying to all licenses, whereas the report's own documentation currently limits it to users without a Microsoft Copilot license.' Cite https://learn.microsoft.com/copilot/plan/copilot-overview#track-and-increase-copilot-adoption for the differing statement. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage
+- [supported, minor] Governance guidance: After rollout / applicability: The Copilot Chat usage report covers activity in Word, Excel and PowerPoint for users without a Microsoft Copilot license. | Found: The report currently supports only users without a Microsoft Copilot license who interact with Copilot Chat in Teams, Outlook, m365.cloud.microsoft/chat, Microsoft Copilot (app), Microsoft Edge, Word, Excel, PowerPoint, and OneNote. | Fix: Keep the report-specific limitation and add: 'Microsoft's Copilot overview says the Chat usage report applies to all licenses, while the report's own documentation currently limits it to users without a Microsoft Copilot license.' Cite https://learn.microsoft.com/copilot/plan/copilot-overview#track-and-increase-copilot-adoption, which says '(applies to all licenses)'. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage
 -->

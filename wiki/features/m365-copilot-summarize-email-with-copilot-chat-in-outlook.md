@@ -123,15 +123,17 @@ changes:
     note: "Corrected: user permissions and encrypting labels already limit summaries; removed the claim that no Copilot DLP policy exists until an admin creates one; a meter is not published rather than absent; noted the Teams disagreement on Integrated Apps blocking."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 89
+  claims: 94
+  confirmed: 94
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -239,9 +241,9 @@ cost: Low. Copilot Chat (Basic) is included with eligible Microsoft 365 licences
 impact: High. It reaches every Outlook user who has Copilot Chat pinned without a Microsoft 365 Copilot licence, and pinning is the default setting.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance: Before rollout; rendered controls table / admin-path: Tenant pinning is configured in Microsoft 365 admin center at Copilot > Settings > Pin Microsoft Copilot Chat. | Found: Sign in to the Microsoft 365 admin center. Go to Copilot > Settings. Select Pin Microsoft Copilot Chat. | Fix: Keep the cited route, but add: 'Configure Microsoft Copilot settings gives another route: Copilot > Settings > User access > Pin Copilot Chat.' Cite https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center#configure-user-access, whose table gives that route. | Source: https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar
-- [supported, minor] controls[4].ui; rendered controls table / admin-path: The Copilot DLP policy location is reached in Microsoft Purview portal through Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the supported location path and add to controls[4].note: 'The UI path ends at the policy location. In the rule, configure Content contains > Sensitivity labels and the action Prevent Copilot and Cowork from processing content.' The cited page documents both rule labels; this makes the remaining route explicit without inventing wizard labels. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[0].ui; Governance guidance: Before rollout; rendered controls table / admin-path: Tenant pinning is configured in Microsoft 365 admin center at Copilot > Settings > Pin Microsoft Copilot Chat. | Found: Sign in to the Microsoft 365 admin center. Go to Copilot > Settings. Select Pin Microsoft Copilot Chat. | Fix: Keep this supported route and add: 'Configure Microsoft Copilot settings also documents Copilot > Settings > User access > Pin Copilot Chat.' Cite https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center#configure-user-access, which gives that alternative route. | Source: https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar
+- [supported, minor] controls[4].ui; rendered controls table / admin-path: The DLP location is reached through Microsoft Purview portal > Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the supported path and add to controls[4].note: 'The UI path ends at the policy location; configure the rule using Content contains > Sensitivity labels and Prevent Copilot and Cowork from processing content.' These labels are documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

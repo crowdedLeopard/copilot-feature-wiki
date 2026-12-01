@@ -4,12 +4,12 @@ slug: "microsoft-purview-data-lifecycle-management-retention-capabilities-based-
 roadmapId: 565866
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "Microsoft plans to let retention labels and policies act on OneDrive and SharePoint files by last accessed date (GCC, GCC High, DoD; target March CY2027). Learn does not document it yet; review once it does."
+summary: "Microsoft plans to let retention labels and policies act on OneDrive and SharePoint files by last accessed date (GCC, GCC High, DoD; target April CY2027). Learn does not document it yet; review once it does."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["GCC","GCC High","DoD"]
 platforms: ["Web"]
-targetDate: "March CY2027"
+targetDate: "April CY2027"
 previewDate: null
 risk: "medium"
 cost: "low"
@@ -53,7 +53,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy"
+      path: "Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Choose the type of retention policy to create > Static > Choose locations > Decide if you want to retain content, delete it, or both"
       docs: "https://learn.microsoft.com/purview/create-retention-policies"
     api:
       kind: "powershell"
@@ -67,8 +67,8 @@ controls:
     note: "Learn documents no setting for this option at the time of writing (November 2026); the roadmap item describes the capability only."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
-roadmapModified: "2026-10-19T23:15:15"
+updated: "2026-12-01"
+roadmapModified: "2026-11-30T23:56:15"
 changes:
   - date: "2026-11-21"
     note: "Initial briefing for the GCC, GCC High and DoD roadmap item: planned last-accessed retention for SharePoint and OneDrive, not yet documented on Learn."
@@ -80,19 +80,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
-version: 2
+  - date: "2026-12-01"
+    note: "Target date moved from March to April CY2027 on the roadmap; the retention policy admin path now gives the full wizard route to the retention settings page."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
-  version: 2
+  date: "2026-12-01"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "94f73f8e023e0136d67be0a67c01d59f"
+  hash: "49e3c0eabc48dbd1b18c34c53a991527"
 ---
 
 ## What's changing
@@ -101,7 +105,7 @@ The roadmap item describes the ability to apply retention labels and retention p
 
 Learn's retention pages document four ways to start the retention period: when the content was created (the default), when it was last modified (files in SharePoint, OneDrive and Microsoft 365 Groups only), when it was labelled (retention labels) and when an event occurs. Last accessed is not among them at the time of writing (November 2026). The record does not say how an access is defined, which file types are covered, or whether the option deletes content, retains it or both.
 
-The roadmap record shows status In development, release phase General Availability, a target of March CY2027 and no preview date. It lists the clouds GCC, GCC High and DoD, and the Web platform. These dates are targets. The record has no more-info link, and no Message center post was supplied for this item. Learn's Purview plan pages for GCC and GCC High list retention policies as Available, with no row for this option.
+The roadmap record shows status In development, release phase General Availability, a target of April CY2027 and no preview date. It lists the clouds GCC, GCC High and DoD, and the Web platform. These dates are targets. The record has no more-info link, and no Message center post was supplied for this item. Learn's Purview plan pages for GCC and GCC High list retention policies as Available, with no row for this option.
 
 ## Why it matters
 
@@ -133,7 +137,7 @@ A licence, meter or price specific to the last-accessed option is not yet publis
 
 ## Scope
 
-The roadmap item covers items in OneDrive and SharePoint, and lists the clouds GCC, GCC High and DoD and the Web platform. Status is In development with a March CY2027 target, a date Microsoft may change.
+The roadmap item covers items in OneDrive and SharePoint, and lists the clouds GCC, GCC High and DoD and the Web platform. Status is In development with an April CY2027 target, a date Microsoft may change.
 
 People affected are the owners of files in sites and OneDrive accounts that a retention policy or label would cover. Learn recommends the Compliance Administrator role group for managing retention policies and labels; a restricted administrator with administrative units cannot configure a policy that includes SharePoint sites. Rollout mechanics and prerequisites for this option are not stated.
 
@@ -160,7 +164,7 @@ People affected are the owners of files in sites and OneDrive accounts that a re
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which date starts the retention period in a retention policy</strong><br><small>Tenant</small><br><small class="controls__note">Existing alternative, not a control over the new option. Settings sit on the 'Decide if you want to retain content, delete it, or both' page. The rule is added to an existing policy; no last-accessed value is documented.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Policies › Retention policies › New retention policy <a href="https://learn.microsoft.com/purview/create-retention-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-RetentionComplianceRule -Policy &lt;policy name&gt; -ExpirationDateOption ModificationAgeInDays</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which date starts the retention period in a retention policy</strong><br><small>Tenant</small><br><small class="controls__note">Existing alternative, not a control over the new option. Settings sit on the 'Decide if you want to retain content, delete it, or both' page. The rule is added to an existing policy; no last-accessed value is documented.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Policies › Retention policies › New retention policy › Choose the type of retention policy to create › Static › Choose locations › Decide if you want to retain content, delete it, or both <a href="https://learn.microsoft.com/purview/create-retention-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-RetentionComplianceRule -Policy &lt;policy name&gt; -ExpirationDateOption ModificationAgeInDays</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Last-accessed start option for retention policies and labels</strong><br><small>Tenant</small><br><small class="controls__note">Learn documents no setting for this option at the time of writing (November 2026); the roadmap item describes the capability only.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -183,8 +187,8 @@ cost: Low. Admin time is needed to design and test policies, and retained conten
 impact: Low. Compliance administrators configure retention policies and labels; file owners would notice only if a policy acted on their files.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; rendered Governance controls table / admin-path: Microsoft Purview portal > Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy opens the wizard containing retention-start settings. | Found: Sign in to the Microsoft Purview portal > Solutions > Data Lifecycle Management > Policies > Retention policies. ... Select New retention policy to start the Create retention policy configuration | Fix: Extend controls[0].ui.path and the rendered path to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations > Decide if you want to retain content, delete it, or both'. This is the documented static-policy route at https://learn.microsoft.com/purview/create-retention-policies. | Source: https://learn.microsoft.com/purview/create-retention-policies
+- [supported, minor] controls[0].ui; Governance controls / admin-path: The Purview wizard route through Retention policies, New retention policy, Static and Choose locations reaches the retention settings page. | Found: For the Choose the type of retention policy to create page, select Adaptive or Static ... If you chose Static: On the Choose locations page ... For Decide if you want to retain content, delete it, or both page, specify the configuration options for retaining and deleting content. | Fix: In controls[0].ui.path and its rendered table, use 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations > Decide if you want to retain content, delete it, or both'. The omitted Assign admin units page keeps its default unchanged, so this is not a wrong route. | Source: https://learn.microsoft.com/purview/create-retention-policies
 -->

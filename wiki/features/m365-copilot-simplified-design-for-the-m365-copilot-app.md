@@ -60,15 +60,17 @@ changes:
     note: "New briefing on the launched redesign of the Microsoft 365 Copilot app's home screen, response layout and navigation pane."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-01"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 50
+  claims: 49
+  confirmed: 48
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -160,8 +162,8 @@ cost: Low. The redesign comes with the app users already have under Copilot Chat
 impact: High. Users who open the Copilot app on the web or desktop see a rearranged home screen, navigation pane and answer layout.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist asks the network team to confirm domain allowlisting, but the controls table has no corresponding row. | Found: Ask the network team to confirm that *.cloud.microsoft and copilot.cloud.microsoft are allowed through proxies and firewalls The controls table contains only: Whether users keep or can return to the previous Copilot app design. | Fix: Remove the At rollout checklist bullet beginning 'Ask the network team to confirm'. Retain the sourced network requirements in Risk assessment; do not add a controls row.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The governance checklist asks readers to check network allowlisting, but the controls table does not represent that control. | Found: Ask the network team to confirm that *.cloud.microsoft and copilot.cloud.microsoft are allowed through proxies and firewalls The table's only row is: Whether users keep or can return to the previous Copilot app design. | Fix: Remove the At rollout bullet beginning 'Ask the network team to confirm'. Retain the sourced network requirements under Risk assessment; do not add a controls row.
 -->

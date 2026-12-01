@@ -6,11 +6,11 @@ topic: "governance"
 products: ["Microsoft Purview"]
 summary: "The roadmap plans a retention period for content a Communication Compliance policy captures. Learn already documents a Policy Match Preservation setting with a 1-year default. Compliance admins should check it against their records rules."
 status: "in-development"
-releasePhase: ["General Availability"]
+releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
 targetDate: "January CY2027"
-previewDate: "December CY2026"
+previewDate: "January CY2027"
 risk: "medium"
 cost: "low"
 impact: "low"
@@ -90,8 +90,8 @@ controls:
     note: "Members scoped by administrative units can configure policies only within their assigned scope and cannot configure global settings. Use an unrestricted administrator for the global period."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-24"
-roadmapModified: "2026-06-25T23:15:45"
+updated: "2026-12-01"
+roadmapModified: "2026-11-30T23:56:15"
 changes:
   - date: "2026-11-23"
     note: "First briefing on Communication Compliance policy retention, based on roadmap item 68688 and Learn's documentation of the Policy Match Preservation setting."
@@ -101,24 +101,28 @@ changes:
     note: "Correction: global period changes apply going forward; roles qualified for administrative-unit scoping; per-policy PowerShell call removed as undocumented; two checklist bullets removed."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 62 statements not yet confirmed"
-version: 2
+  - date: "2026-12-01"
+    note: "Correction: removed the unsupported statement that no reviewer approves deletion of expired policy matches; preview date and release phases now match the roadmap record (preview January CY2027)."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-24"
-  version: 2
+  status: "verified"
+  date: "2026-12-01"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
+  claims: 61
   confirmed: 61
-  unconfirmed: 1
+  unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "8b47b10999449d192b4d07f399cff81a"
+  hash: "6ca462aa46afddd5b4da0b4952ab5b1a"
 ---
 
 ## What's changing
 
-The roadmap item (68688) says Microsoft is "introducing the ability to define how long content captured by a Communication Compliance policy is retained". The record gives the status as In development, with a preview date of December CY2026 and a target date of January CY2027. It lists release phase General Availability, the Worldwide (Standard Multi-Tenant) cloud and the Web platform. These dates are Microsoft's targets, not commitments.
+The roadmap item (68688) says Microsoft is "introducing the ability to define how long content captured by a Communication Compliance policy is retained". The record gives the status as In development, with a preview date of January CY2027 and a target date of January CY2027. It lists release phases General Availability and Preview, the Worldwide (Standard Multi-Tenant) cloud and the Web platform. These dates are Microsoft's targets, not commitments.
 
 Microsoft Learn already documents a setting of this kind, called **Policy Match Preservation**. When a Communication Compliance policy finds a matching message, the solution stores a copy of the message, not the original. Learn says that starting June 1, 2025, you can use the setting to specify how long to save policy matches, with a choice of 1 month, 6 months, 1 year or 7 years, and a default of 1 year. A preservation period chosen in a policy takes precedence over the global setting. The system automatically deletes policy matches older than the selected period. Only the copies in Communication Compliance are deleted; Learn says original messages in user shards are not, and points to Microsoft Purview Data Lifecycle Management for a retention policy on the originals. The Learn channel-signals page still says Communication Compliance policies retain copies of messages used for analysis and investigation for as long as a policy is in place, which differs from the preservation-period behaviour documented on the investigate and remediate page.
 
@@ -143,7 +147,7 @@ Microsoft has not stated what item 68688 does on arrival, so no source says exis
 
 **Autonomy & actions**
 
-- Deletion is automatic: Learn says the system permanently deletes policy matches older than the selected period, and no reviewer approves it. A period that is too short removes matches that an open investigation may still need.
+- Deletion is automatic: Learn says the system permanently deletes policy matches older than the selected period. A period that is too short removes matches that an open investigation may still need.
 
 **Change & support**
 
@@ -164,7 +168,7 @@ Microsoft has not stated what item 68688 does on arrival, so no source says exis
 
 **Roles.** Learn's permissions page marks "Configure policies and settings" as available to the Communication Compliance and Communication Compliance Admins role groups. It says the Microsoft Entra Global Administrator and Compliance Administrator roles, and the Microsoft Purview portal Organization Management and Compliance Administrator role groups, have the same solution permissions as the Communication Compliance Admins role group. Members scoped by administrative units can configure policies only within their assigned scope and cannot configure global settings. Use an unrestricted administrator for the global period.
 
-**Rollout.** Not stated for item 68688. The roadmap gives a preview date of December CY2026 and a target of January CY2027.
+**Rollout.** Not stated for item 68688. The roadmap gives a preview date of January CY2027 and a target of January CY2027.
 
 ## Governance guidance
 
@@ -213,10 +217,4 @@ The audit log records policy creation, update and deletion as SupervisionPolicyC
 risk: Medium. Learn says the system automatically and permanently deletes Communication Compliance policy matches older than the chosen period, and the global default is 1 year. Whether this roadmap item changes that is not stated.
 cost: Low. Communication Compliance is listed as included in Microsoft 365 E5/A5/G5 and Office 365 E5/A5/G5, and no licence or meter specific to this setting is published, so the cost is admin time.
 impact: Low. Communication Compliance administrators configure it, and it decides how long the stored copies of matched messages that reviewers work from remain available.
--->
-
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: No reviewer approves deletion of expired policy matches. | Found: Searched: Policy Match Preservation approval reviewer deletion. Read the investigate/remediate page, including preservation and remediation instructions; it states automatic deletion, but does not explicitly state that no reviewer approves it. | Fix: Remove ', and no reviewer approves it' from the Autonomy & actions bullet; retain the supported statement that deletion is automatic.
 -->

@@ -4,7 +4,7 @@ slug: "purview-retention-last-accessed-sharepoint-onedrive"
 roadmapId: 472030
 topic: "governance"
 products: ["Microsoft Copilot (Microsoft 365)","Microsoft Purview"]
-summary: "Microsoft plans retention policies and labels that delete Office files in SharePoint and OneDrive not accessed for a set period. Preview is planned from mid-January 2027; licensing is not yet published."
+summary: "Microsoft plans retention policies and labels that delete Office files in SharePoint and OneDrive not accessed for a set period. Preview is planned from late January 2027; feature-specific licensing is not yet published."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -17,15 +17,15 @@ impact: "medium"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Feature-specific licensing for last-accessed retention is not yet published. General retention licensing is set out in the Microsoft Purview service description and does not by itself establish this option's licence."
+  model: "included"
+  notes: "General retention policies are included with Microsoft 365 E5/A5/G5/E3/A3/G3 and Business Premium, among other listed plans in the Microsoft Purview service description. Requirements specific to the last-accessed option are not yet published."
 audiences: ["compliance","m365-admin","service-owner","security"]
 tags: ["purview","retention","data-lifecycle-management","sharepoint","onedrive","last-accessed","oversharing","copilot-control-system","stale-content"]
 sources:
   - title: "Microsoft 365 Roadmap 472030"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=472030"
     kind: "roadmap"
-  - title: "MC999442"
+  - title: "MC999442: Microsoft Purview | Data Lifecycle Management: Retention based on “last accessed” for OneDrive and SharePoint files"
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC999442"
     kind: "message-center"
   - title: "Learn about retention policies and retention labels"
@@ -56,7 +56,7 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spofilearchivepolicy"
     kind: "learn"
 videos: []
-related: ["microsoft-purview-dspm-copilot-readiness-and-data-explorer"]
+related: ["microsoft-purview-data-lifecycle-management-retention-capabilities-based-on-files-last-acc","oversharing"]
 controls:
   - governs: "Retention policies for SharePoint and OneDrive"
     scope: "tenant"
@@ -84,7 +84,7 @@ controls:
     note: "Announced in MC999442; not in Learn's retention guidance at the time of writing."
 confidence: "medium"
 created: "2026-11-13"
-updated: "2026-11-16"
+updated: "2026-12-01"
 roadmapModified: "2026-10-13T23:01:05"
 changes:
   - date: "2026-11-13"
@@ -105,28 +105,32 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
-version: 4
+  - date: "2026-12-01"
+    note: "Corrected after the check: licensing model is now included, citing the general retention entitlements in the Purview service description; rollout windows updated to MC999442's November 30, 2026 timeline."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
-  version: 4
+  date: "2026-12-01"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 85
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "e931409768552db274af37766d00a343"
+  hash: "b456a3fabe1652bd5cfec971556014cc"
 ---
 
 ## What's changing
 
-The roadmap item describes the ability to apply retention to each SharePoint or OneDrive item based on when a user last accessed it. Microsoft's notice MC999442 (updated October 13, 2026) says admins will be able to apply a retention policy or retention label in OneDrive and SharePoint to files that nobody in the organisation has accessed after a period of time. In this release, users will be able to set up delete policies based on the Last Accessed Date of Office file types. Non-Office file types are not supported in this release.
+The roadmap item describes the ability to apply retention to each SharePoint or OneDrive item based on when a user last accessed it. Microsoft's notice MC999442 (updated November 30, 2026) says admins will be able to apply a retention policy or retention label in OneDrive and SharePoint to files that nobody in the organisation has accessed after a period of time. In this release, users will be able to set up delete policies based on the Last Accessed Date of Office file types. Non-Office file types are not supported in this release.
 
 Purview retention policies and labels currently start the retention clock from one of four points: when content was created, when it was last modified (SharePoint, OneDrive and Microsoft 365 Groups files only), when it was labelled, or when an event occurs. This item adds a fifth: when the item was last accessed. The roadmap item is tagged #copilotcontrolsystem, and the notice says the feature will help delete obsolete data, which will improve the quality and relevance of Microsoft 365 Copilot responses.
 
-The roadmap record shows status In development, with preview targeted for January CY2027 and General Availability for February CY2027, for Worldwide (Standard Multi-Tenant) on the web. The item was created in December 2024; the timeline was revised in Microsoft's October 13, 2026 update to MC999442. The notice gives these windows: preview begins mid-January 2027 (previously late November 2026) and completes by late February 2027 (previously end of December 2026); General Availability (Worldwide) begins late February 2027 (previously early January) and completes by late March 2027 (previously early February). The notice has no act-by date. It says the feature will be available by default, that no admin action is required before rollout, and that after rollout admins can use the retention control 'When items were last accessed' when configuring labels and policies. Microsoft has not stated whether existing retention configurations change automatically. Microsoft says it will update the notice with documentation before rollout.
+The roadmap record shows status In development, with preview targeted for January CY2027 and General Availability for February CY2027, for Worldwide (Standard Multi-Tenant) on the web. The item was created in December 2024; the timeline was revised in Microsoft's November 30, 2026 update to MC999442. The notice gives these windows: preview begins late January 2027 (previously mid-January) and completes by early March 2027 (previously late February); General Availability (Worldwide) begins early March 2027 (previously late February) and completes by early April 2027 (previously late March). The notice has no act-by date. It says the feature will be available by default, that no admin action is required before rollout, and that after rollout admins can use the retention control 'When items were last accessed' when configuring labels and policies. Microsoft has not stated whether existing retention configurations change automatically. Microsoft says it will update the notice with documentation before rollout.
 
 Microsoft Learn does not yet describe the Purview option at the time of writing (November 2026), so the behaviour above is the notice's description. The related SharePoint Advanced Management inactive files policy, a separate archive preview that archives rather than deletes, documents how its last access date works: it is the recorded date a human last accessed a file, and AI agent, application, script and system access don't update it; updates can take up to 30 days; and human access before July 2025 might not have been captured. Microsoft has not said whether the Purview option shares any of these behaviours.
 
@@ -216,8 +220,8 @@ cost: Low. The only cost the sources show is administrator and records-managemen
 impact: Medium. Site owners and users whose Office files are deleted would notice; compliance teams gain a new retention rule.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes / licensing: The licensing model is unknown because requirements specific to last-accessed retention are unpublished despite published general retention entitlements. | Found: For organization-wide, location-wide, or include/exclude retention policies, the following licenses provide user rights: ... Microsoft 365 E5/A5/G5/E3/A3/G3, Business Premium | Fix: Set licensing.model to included. Replace licensing.notes with 'General retention policies are included with Microsoft 365 E5/A5/G5/E3/A3/G3 and Business Premium, among other listed plans in the Microsoft Purview service description. Requirements specific to the last-accessed option are not yet published.' This records the general entitlement, not a confirmed feature-specific licence. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Microsoft Purview portal > Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy opens policy creation. | Found: Sign in to the Microsoft Purview portal > Solutions > Data Lifecycle Management > Policies > Retention policies. ... Select New retention policy to start the Create retention policy configuration | Fix: The printed route is correct but stops at wizard entry. For the documented static-policy route, extend controls[0].ui.path to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Choose the type of retention policy to create > Static > Choose locations > Decide if you want to retain content, delete it, or both'. | Source: https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy
 -->

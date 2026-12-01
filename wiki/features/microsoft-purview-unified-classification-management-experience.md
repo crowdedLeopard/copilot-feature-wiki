@@ -17,18 +17,18 @@ impact: "low"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Not yet published for the new Classifiers experience: its Learn page lists permissions and names no licence. Separately, the sensitive information types page says an E5 licence is required for credential scanning sensitive information types."
+  model: "included"
+  notes: "The Classifiers management experience uses the existing Purview entitlement: the Microsoft 365 E3/E5/A5/F5/G5 per-user licensing model, and users assigned a Purview role for portal use require the appropriate licence. A licence specific to the new Classifiers page is not yet published. Credential scanning SITs require an E5 licence."
 audiences: ["security","compliance","m365-admin"]
 tags: ["purview","sensitive-information-types","information-protection","dlp","dspm","classifiers"]
 sources:
   - title: "Microsoft 365 Roadmap item 570844"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=570844"
     kind: "roadmap"
-  - title: "MC1486289: Microsoft Purview |Unified Classification Management Experience"
+  - title: "MC1486289"
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1486289"
     kind: "message-center"
-  - title: "MC1481315: Microsoft Purview: Retirement of Data Security Posture Management (DSPM) classic and DSPM for AI classic experiences"
+  - title: "MC1481315"
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1481315"
     kind: "message-center"
   - title: "Microsoft Purview classifiers overview"
@@ -46,14 +46,20 @@ sources:
   - title: "Add-RoleGroupMember"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember?view=exchange-ps"
     kind: "learn"
+  - title: "Learn about Microsoft Purview billing models"
+    url: "https://learn.microsoft.com/purview/purview-billing-models"
+    kind: "learn"
+  - title: "Microsoft Purview service description"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description"
+    kind: "learn"
 videos: []
-related: ["microsoft-purview-dspm-copilot-readiness-and-data-explorer"]
+related: ["classifiers","sensitive-information-types","role-groups"]
 controls:
   - governs: "Which admins and role groups can open the Classifiers page"
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Settings > Roles and scopes > Role groups > role group > Edit > Choose users"
+      path: "Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users"
       docs: "https://learn.microsoft.com/purview/purview-permissions"
     api:
       kind: "powershell"
@@ -78,7 +84,7 @@ controls:
     note: "Microsoft Learn documents no such switch at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-17"
+updated: "2026-12-01"
 roadmapModified: "2026-10-30T22:08:34"
 changes:
   - date: "2026-11-17"
@@ -91,19 +97,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
-version: 2
+  - date: "2026-12-01"
+    note: "Licensing now names the existing Purview per-user entitlement; the role-group path lists every step; MC1486289's General Availability date updated to March 2027, now matching the roadmap target."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
-  version: 2
+  date: "2026-12-01"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 81
+  claims: 72
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
-  hash: "6609319c2ef7763c18ae9f1ee48bc5c9"
+  hash: "9d7d78d1d7564fe61e7cf50f0f97fe70"
 ---
 
 ## What's changing
@@ -112,7 +122,7 @@ Microsoft Purview is bringing its classification types into one **Classifiers** 
 
 The Microsoft Learn page "Microsoft Purview classifiers overview" describes the page: search and filtering to find classifiers, a view of how each classifier type works when you create one, a **Classified items** count, and the number of policies that use a classifier so you can inspect those dependencies before changing it. Learn marks the new experience as preview, says it is available alongside the existing classification experiences, and says classifiers created, edited or deleted in either experience are reflected in the other. Learn also says features might change before general availability.
 
-Microsoft's notice MC1486289 gives a different schedule from the roadmap record. It says Public Preview (Worldwide) begins rolling out in early October 2026 and completes by mid October 2026, and General Availability (Worldwide) begins in mid November 2026 and completes by late November 2026. The roadmap record shows the status as In development, with a preview date of October CY2026 and a target date of March CY2027. Treat the roadmap dates as targets and confirm what your tenant shows. The record lists Worldwide (Standard Multi-Tenant) only.
+Microsoft's notice MC1486289, updated on 30 November 2026, says Public Preview (Worldwide) begins rolling out in early October 2026 and completes by mid October 2026, and General Availability (Worldwide) begins rolling out in March 2027 and is expected to complete by end of March 2027 (previously mid November to late November 2026). The roadmap record shows the status as In development, with a preview date of October CY2026 and a target date of March CY2027. Treat the dates as targets and confirm what your tenant shows. The record lists Worldwide (Standard Multi-Tenant) only.
 
 ## Why it matters
 
@@ -139,11 +149,11 @@ Microsoft has not stated what happens on arrival if an administrator does nothin
 **Change & support**
 
 - Two experiences run in parallel while the new one is in preview, and Learn says its features might change before general availability. Expect admins to follow different instructions for the same task.
-- The roadmap target (March CY2027) and MC1486289 (General Availability from mid November 2026) differ, so help desk guidance written from either date may be wrong.
+- MC1486289 moved General Availability from mid November 2026 to March 2027, in line with the roadmap target (March CY2027), so help desk guidance written from the earlier date may be wrong.
 
 ## Cost and licensing
 
-No licence is published for the new Classifiers experience. The Learn page "Microsoft Purview classifiers overview" lists permissions (Microsoft Entra roles and Microsoft Purview role groups) and names no licence, and neither the roadmap record nor MC1486289 states one or any meter. Licensing is Not yet published.
+The Classifiers management experience uses the existing Purview entitlement. Microsoft documents the Microsoft 365 E3/E5/A5/F5/G5 per-user licensing model for Microsoft 365 and Windows/macOS endpoint assets; users assigned a Purview role for portal use require the appropriate licence. A licence specific to the new Classifiers page is not yet published. Neither the roadmap record nor MC1486289 states a licence or any meter.
 
 One existing licence condition applies to a classifier type the page covers: the SIT page says an E5 licence is required to use credential scanning SITs. The overview page lists **Credentials** among the classification types, and the **All credentials** SIT groups the individual credential types; check the licence of the people who rely on it.
 
@@ -186,7 +196,7 @@ The cost the sources show is indirect: admin time to learn the page and to check
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which admins and role groups can open the Classifiers page</strong><br><small>Tenant</small><br><small class="controls__note">Entra roles listed on the overview page also grant access. The Role management role is needed to change role groups. Security &amp; Compliance PowerShell; manages Purview role-group membership, not Microsoft Entra role assignments.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and scopes › Role groups › role group › Edit › Choose users <a href="https://learn.microsoft.com/purview/purview-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;&lt;role-group&gt;&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which admins and role groups can open the Classifiers page</strong><br><small>Tenant</small><br><small class="controls__note">Entra roles listed on the overview page also grant access. The Role management role is needed to change role groups. Security &amp; Compliance PowerShell; manages Purview role-group membership, not Microsoft Entra role assignments.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and scopes › Role groups › Role groups for Microsoft Purview solutions › role group › Edit › Edit members of the role group › Choose users <a href="https://learn.microsoft.com/purview/purview-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;&lt;role-group&gt;&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Review and baseline of sensitive information types</strong><br><small>Tenant</small><br><small class="controls__note">Security &amp; Compliance PowerShell; lists sensitive information types only. An existing control, not a switch for the new experience.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Information Protection › Classifiers <a href="https://learn.microsoft.com/purview/data-classification-overview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Get-DlpSensitiveInformationType -IncludeDetails</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/get-dlpsensitiveinformationtype?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide switch to turn the new Classifiers experience on or off</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such switch at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -199,20 +209,18 @@ Access to the page is decided by the roles in the first row. The SIT listing cmd
 ## Open questions
 
 - Is the new Classifiers experience on for every tenant when it rolls out, or does an administrator switch it on? Watch MC1486289 and the Learn page "Microsoft Purview classifiers overview".
-- Which licence do users need for the new experience, and does any meter apply? Licensing is Not yet published.
-- Is General Availability mid-to-late November 2026, as MC1486289 states, or March CY2027, as the roadmap record targets?
+- Which licence do users need for the new experience, and does any meter apply? Licensing specific to the new page is Not yet published.
 - Which commands manage exact data match, trainable classifiers and fingerprinting from the new page's perspective, and does the page have its own audit trail? Watch the Learn page "Microsoft Purview classifiers overview".
 - Does the retirement of the DSPM classic experiences in March 2027 (MC1481315) change where the Classifiers page can be reached?
 
 <!-- rationale
 risk: Low. Learn describes a page for managing classifiers that already exist, available alongside the existing experiences; the exposure is an edit to a classifier that policies depend on.
-cost: Low. Licensing for the new experience is not yet published and the Learn page names no licence; the cost the sources show is admin time to learn the page and check classifier changes.
+cost: Low. Licensing specific to the new page is not yet published and the Learn page names no licence; the cost the sources show is admin time to learn the page and check classifier changes.
 impact: Low. The audience is administrators with access to the Classifiers page through the Microsoft Entra roles or Microsoft Purview role groups that Learn lists.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; Cost and licensing; Open questions; rationale: cost / licensing: Licensing is unknown because no licence specific to the new Classifiers experience is published. | Found: The per-user licensing model is the familiar Microsoft 365 E3/E5/A5/F5/G5 model. It remains unchanged. This licensing model enables you to apply Microsoft Purview controls and protections to Microsoft 365 and Windows/macOS endpoint-based assets. | Fix: Set licensing.model to included. Replace the opening licensing paragraph and notes with: 'The Classifiers management experience uses the existing Purview entitlement. Microsoft documents the Microsoft 365 E3/E5/A5/F5/G5 per-user licensing model for Microsoft 365 and Windows/macOS endpoint assets; users assigned a Purview role for portal use require the appropriate licence. A licence specific to the new Classifiers page is not yet published. Credential scanning SITs require an E5 licence.' Cite https://learn.microsoft.com/purview/purview-billing-models and https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description. In Open questions and the cost rationale, narrow 'Licensing is Not yet published' to 'Licensing specific to the new page is Not yet published'. | Source: https://learn.microsoft.com/purview/purview-billing-models
-- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: Role-group membership is managed in Microsoft Purview portal > Settings > Roles and scopes > Role groups > role group > Edit > Choose users. | Found: On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group you want to add users to. Select Edit on the control bar. 4. On Edit members of the role group, select Choose users or Choose groups. | Fix: Expand controls[0].ui.path and the corresponding rendered table path to 'Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users', retaining https://learn.microsoft.com/purview/purview-permissions as its documentation link. | Source: https://learn.microsoft.com/purview/purview-permissions
+- [contradicted, minor] front matter: action / consistency: The review action rating fits an arriving redesign of classifier management that needs administrator communication. | Found: action: "review"; "Microsoft Purview is bringing its classification types into one Classifiers page"; "Tell the admins who author classifiers". The standard assigns prepare to an arriving redesign needing communication, even with an unknown default. | Fix: Set action to "prepare": this is a management-interface change arriving alongside existing experiences, and the briefing recommends administrator communication before rollout.
 -->

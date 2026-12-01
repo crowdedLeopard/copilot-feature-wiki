@@ -5,7 +5,7 @@ roadmapId: 577174
 topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "A new Workflows template adds people to selected channels when they join a team tag. It is optional and runs only once a team owner configures it, so no admin action is required; review Workflows and data policy settings first."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","Desktop","Mac","Web"]
@@ -101,8 +101,8 @@ controls:
     note: "No template-specific setting is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-11-25"
-roadmapModified: "2026-11-25T00:10:31"
+updated: "2026-12-01"
+roadmapModified: "2026-11-30T23:56:15"
 changes:
   - date: "2026-11-19"
     note: "First briefing for this item, including MC1540351's updated general availability rollout of mid-March 2027."
@@ -126,19 +126,23 @@ changes:
     note: "Correction: the data policy PowerShell call now takes a policy ID and a connector identifier, and the after-rollout checklist no longer mentions flow ownership."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
-version: 5
+  - date: "2026-12-01"
+    note: "Correction: removed the after-rollout step to review which teams have configured the workflow, which had no matching control; the roadmap status in the text now reads Rolling out, as the record does."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+version: 6
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-25"
-  version: 5
+  status: "verified"
+  date: "2026-12-01"
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 69
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "d052b4074b3d1a9807ba28eb1ba18c4b"
+  hash: "b94c3c8178f49daa694bdb9aa58621ba"
 ---
 
 ## What's changing
@@ -147,7 +151,7 @@ Microsoft is adding a Workflows app template called **Join member to channel whe
 
 The notice says the template applies to channels that all team members can access by default: standard channels, and shared channels that are shared with everyone on the team. It says nothing changes by default: the template is optional and does not run until someone in a team configures it. Microsoft Learn does not describe this template yet, so what this page says about its behaviour comes from the roadmap item and MC1540351.
 
-The roadmap item is **In development**, with a target date of November CY2026, for Worldwide (Standard Multi-Tenant) on Android, Desktop, Mac and Web. MC1540351 (updated 2026-11-19) gives Targeted Release as a gradual rollout from November 2026 through January 2027. It gives General Availability (Worldwide) as starting mid-March 2027, previously mid-December 2026, and completing by end of March 2027. The notice sets no act-by date.
+The roadmap item is **Rolling out**, with a target date of November CY2026, for Worldwide (Standard Multi-Tenant) on Android, Desktop, Mac and Web. MC1540351 (updated 2026-11-19) gives Targeted Release as a gradual rollout from November 2026 through January 2027. It gives General Availability (Worldwide) as starting mid-March 2027, previously mid-December 2026, and completing by end of March 2027. The notice sets no act-by date.
 
 ## Why it matters
 
@@ -199,7 +203,6 @@ Learn's Power Automate licensing page says users with seeded licences from Micro
 - Pilot it in one team with a location-based or project-based tag before encouraging wider use.
 
 ### After rollout
-- Review which teams have configured the workflow.
 - Check tag sizes against the 200-member tag limit for groups that grow.
 
 ## Governance controls
@@ -231,10 +234,4 @@ The Teams admin center needs the Teams Administrator role. Creating tenant-level
 risk: Low. Microsoft's notice MC1540351 says nothing runs until someone in a team configures the template, and it covers only channels that all team members can access by default.
 cost: Low. The only cost the sources show is admin and team-owner time; the licence and connectors the template needs are not yet published.
 impact: Low. Team owners who set the template up and members added to the tag notice it; nothing changes for anyone else by default, according to MC1540351.
--->
-
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist tells administrators to take stock of configured workflows, but the controls table has no corresponding inventory control. | Found: Review which teams have configured the workflow. Whether the Workflows app is allowed in the organisation Which connectors flows in the default environment may use Who can manage tags, whose membership triggers the workflow Tenant switch for the Join member to channel template alone | Fix: Remove the After rollout bullet 'Review which teams have configured the workflow.' It names a take-stock operation not represented in the controls table; do not add a new control row in this correction.
 -->
