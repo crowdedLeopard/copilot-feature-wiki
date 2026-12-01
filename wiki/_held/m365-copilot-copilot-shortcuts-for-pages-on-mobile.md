@@ -4,7 +4,7 @@ slug: "m365-copilot-copilot-shortcuts-for-pages-on-mobile"
 roadmapId: 529858
 topic: "m365-copilot"
 products: ["Microsoft 365 app","Microsoft Copilot (Microsoft 365)"]
-summary: "Microsoft plans Copilot Shortcuts on Android, which offer suggested prompts that edit a Copilot Page. Users who can edit Pages are affected. No admin action is documented, and there is no separate switch for this feature."
+summary: "Microsoft plans Copilot Shortcuts on Android, which offer suggested prompts that edit a Copilot Page. Users who can edit Pages are affected. No admin action is documented, and no separate switch is documented for this feature."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -72,26 +72,30 @@ changes:
     note: "Corrected: the page no longer says disabling the Pages policy removes the shortcuts or decides who has Pages on mobile; existing Pages stay viewable and editable. Added the eDiscovery page as a source."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-01"
+    note: "Corrected: the summary now says no separate switch is documented for this feature, rather than that none exists. Removed the storage location and quota statements and the storage-review checklist step."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-01"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 48
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 2
-  hash: "986b56dedebb87776102a6fdf0738f70"
+  claims: 46
+  confirmed: 43
+  unconfirmed: 0
+  contradicted: 3
+  attempts: 3
+  hash: "78636e4ec873ce5f700de59e495e402b"
 ---
 
 ## What's changing
 
 Microsoft plans to add Copilot Shortcuts to Pages on mobile. The roadmap item states: "Mobile users can utilize Copilot Shortcuts with suggested prompts to edit a Page." Microsoft Learn has no page for Copilot Shortcuts yet, so what follows about the feature's behaviour comes from the roadmap's description. That description does not say which prompts are suggested, or whether Copilot applies an edit straight away or asks the user to confirm it first.
 
-A Copilot Page is a `.page` file. It lives in the same user-owned SharePoint Embedded container (a storage area that Microsoft 365 apps create for each user) that Loop My workspace uses. Microsoft's Copilot release notes for August 25, 2026 list **Page steering and auto-triggering of pages on mobile** for Android and iOS. That entry describes editing pages with Copilot commands such as "Shorten this page". It does not cite roadmap item 529858, and Microsoft has not said whether it is the same feature.
+Microsoft's Copilot release notes for August 25, 2026 list **Page steering and auto-triggering of pages on mobile** for Android and iOS. That entry describes editing pages with Copilot commands such as "Shorten this page". It does not cite roadmap item 529858, and Microsoft has not said whether it is the same feature.
 
 The roadmap record lists the item as **In development**, with a General Availability target of **June CY2026**. The record lists Android and the Worldwide (Standard Multi-Tenant) cloud. The products listed are the Microsoft 365 app and Microsoft Copilot (Microsoft 365). The June CY2026 target has passed and the status has not moved, so treat the date as out of date.
 
@@ -104,7 +108,7 @@ Microsoft has not stated what happens on arrival: whether the shortcuts appear f
 ## Risk assessment
 
 **Data exposure**
-- Microsoft does not describe the feature reading anything beyond the Page being edited. Pages stay in the user-owned SharePoint Embedded container, and that storage counts towards the organisation's SharePoint quota.
+- Microsoft does not describe the feature reading anything beyond the Page being edited.
 
 **Security & identity**
 - No change is documented. Microsoft Learn does not describe how the shortcuts work, or which identity Copilot uses when it edits.
@@ -121,7 +125,7 @@ Microsoft has not stated what happens on arrival: whether the shortcuts appear f
 
 **Meter.** No meter or credit rate for this feature is published at the time of writing (December 2026).
 
-**Indirect costs.** Pages storage counts towards the organisation's SharePoint quota, according to the [admin policies page](https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration). Expect some user communication and helpdesk time for Android users.
+**Indirect costs.** Expect some user communication and helpdesk time for Android users.
 
 ## Scope
 
@@ -143,7 +147,6 @@ Microsoft has not stated what happens on arrival: whether the shortcuts appear f
 - Watch the Microsoft 365 Copilot release notes and Message center for a notice that links to this roadmap item.
 
 ### After rollout
-- Review Pages storage in the SharePoint admin center. The container appears there with the application name `Loop`.
 - Gather helpdesk reports of unwanted Copilot edits to shared Pages. If needed, scope the Pages policy to a group.
 
 ## Governance controls
@@ -168,17 +171,15 @@ The **Create and view Copilot Pages and Copilot Notebooks** policy governs Pages
 - Will Microsoft add a Cloud Policy setting or admin switch for Copilot edits in Pages that is separate from **Create and view Copilot Pages and Copilot Notebooks**?
 
 <!-- rationale
-risk: Low. According to the roadmap, users edit a Page with Copilot prompts. Microsoft documents no new data access, and Pages stay in the user-owned container that the existing Pages policy governs.
-cost: Low. Copilot Pages need a OneDrive licence, and Pages storage counts towards the SharePoint quota. No licence or meter specific to Copilot Shortcuts is published, so the cost known today is admin and support time.
+risk: Low. According to the roadmap, users edit a Page with Copilot prompts. Microsoft documents no new data access, and the existing Pages policy governs Pages as a whole.
+cost: Low. Copilot Pages need a OneDrive licence. No licence or meter specific to Copilot Shortcuts is published, so the cost known today is admin and support time.
 impact: Low. Only Android users who open Copilot Pages on mobile will see the suggested prompts, and the roadmap describes them as something users choose to use.
 -->
 
 <!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary / applicability: There is no separate switch for this feature. | Found: Searched: Copilot Shortcuts Pages mobile disable setting editing prompts confirmation 529858. Read Pages admin policies, Cloud Policy overview and TCM Copilot resources; none states that no separate switch exists. Searches establish only a documentation gap. | Fix: Replace 'there is no separate switch for this feature' with 'no separate switch is documented for this feature'.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Data exposure; rationale: risk / behaviour: Pages live in the user-owned SharePoint Embedded container shared with Loop My workspace. | Found: Copilot Pages (`.page` files) and Copilot Notebooks are stored in the same user-owned SharePoint Embedded container used by Loop My workspace. | Fix: Acknowledge the disagreement wherever storage is stated unconditionally: 'The admin policies page describes Pages in the user-owned SharePoint Embedded container shared with Loop My workspace. The storage overview instead says Pages are stored in OneDrive for Business, with only Pages created before November 2025 remaining in SharePoint Embedded.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
-- [supported, minor] Data exposure; Cost and licensing; rationale: cost / cost: Pages storage counts towards the organisation's SharePoint quota. | Found: Storage counts toward your organization's overall SharePoint quota. | Fix: Replace unconditional quota statements with: 'The admin policies page says Pages storage counts towards the organisation's SharePoint quota. The storage overview instead says current Pages count against the user's OneDrive storage limit and applies the SharePoint quota to legacy Pages created before November 2025.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The storage-review checklist step has a corresponding controls-table row. | Found: Checklist: 'Review Pages storage in the SharePoint admin center.' The controls table has only the Pages creation policy and the undocumented separate Shortcuts switch. | Fix: Remove the checklist bullet 'Review Pages storage in the SharePoint admin center. The container appears there with the application name Loop.' It names a storage-review control that has no table row.
+- [contradicted, blocker] controls[0].api; Governance controls table / absence: Microsoft has not documented automation for the Create and view Copilot Pages and Copilot Notebooks policy. | Found: Controls whether users can create and view Copilot Pages and Copilot Notebooks through Microsoft 365 Copilot Chat and Copilot Actions. ... `0` disables the setting; `1` enables the setting. | Fix: Replace controls[0].api with kind 'graph', call 'POST /beta/admin/configurationManagement/configurationMonitors', docs 'https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta'. Add this note: 'Preview automation is tenant-level only: use mode applyOnce and a baseline resource of type microsoft.copilot.copilotpagesnotebooks, resourceVersion 1, with properties.value set to the string "0" to disable or "1" to enable. TCM fails for this resource if the setting is configured in any group-level policy. The signed-in user needs AI Administrator; the calling app needs delegated ConfigurationMonitoring.ReadWrite.All and the TCM service principal needs delegated CopilotPolicySettings.ReadWrite.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Do not present this as group-scoped automation. | Source: https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type
+- [contradicted, blocker] Why it matters, second paragraph / applicability: The Pages policy itself is the only documented lever governing Pages. | Found: Because Copilot Pages and Copilot Notebooks are features of the Microsoft Copilot app, Conditional Access applies to the entire app at m365.cloud.microsoft. | Fix: Replace 'The only documented lever is the Pages policy itself, and it governs all of Pages, not the shortcuts on their own.' with 'The Pages creation policy controls creation and integration, not the shortcuts on their own.' This removes the unsupported exclusivity without adding a control row. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary?view=o365-worldwide#data-security-and-devices
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; Scope; rationale: cost / licensing: Copilot Pages users need a OneDrive licence, without an exception for users whose licence is later removed. | Found: Users need a OneDrive license and an active OneDrive site. If a OneDrive site exists and the license is later removed, Copilot Pages continue to work. | Fix: Qualify the OneDrive licensing statements in licensing.notes, Cost and licensing, Scope and the cost rationale with: 'If a OneDrive site exists and the licence is later removed, Copilot Pages continue to work.' Keep the general prerequisite and do not infer a licence exemption for Copilot Shortcuts. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
 -->

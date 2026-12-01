@@ -88,15 +88,17 @@ changes:
     note: "First briefing for this roadmap item: documents the Agent Builder list limits, the licensing route, the move of SharePoint and OneDrive agents to Agent Builder, and the available site and agent controls."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-01"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 58
+  claims: 65
+  confirmed: 64
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -212,8 +214,8 @@ cost: Variable. Microsoft Learn says agents grounded in SharePoint data need a M
 impact: Medium. Agent builders and site owners notice first, followed by anyone who uses an agent grounded in a list; most users see no change until such an agent is shared with them.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls table / consistency: Every control the governance checklist asks readers to check has a controls-table row. | Found: The checklist says 'check who can open each', 'Check that Restricted SharePoint Search is not enabled' and 'Confirm which users hold a Microsoft 365 Copilot licence, and whether pay-as-you-go billing is set up'; the table has only discovery, agent blocking and the missing list switch. | Fix: The checklist's list-permission review, Restricted SharePoint Search check, and licence or pay-as-you-go configuration check have no corresponding controls-table rows. Do not add rows as part of this correction.
+- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls table / consistency: Every control that the governance checklist asks readers to check has a controls-table row. | Found: The checklist says 'check who can open each', 'Check that Restricted SharePoint Search is not enabled' and 'Confirm which users hold a Microsoft 365 Copilot licence'; the table contains only discovery, agent blocking and the missing list switch. | Fix: The list-permission review, Restricted SharePoint Search check, and licence or pay-as-you-go configuration check in the governance checklist have no corresponding controls-table rows. Do not add rows as part of this correction.
 -->

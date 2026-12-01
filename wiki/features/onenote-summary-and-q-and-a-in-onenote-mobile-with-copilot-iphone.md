@@ -82,15 +82,17 @@ changes:
     note: "Corrected after the independent check: removed the sentence calling licence assignment the only control tied to this feature, since the connected experiences setting also makes Copilot unavailable in OneNote on iOS."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-25"
+  date: "2026-12-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
   contradicted: 0
   attempts: 0

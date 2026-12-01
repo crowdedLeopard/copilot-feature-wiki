@@ -4,7 +4,7 @@ slug: "m365-copilot-create-executive-summary-slides-with-agent-mode-in-powerpoin
 roadmapId: 555876
 topic: "m365-copilot"
 products: ["PowerPoint","Microsoft Copilot (Microsoft 365)"]
-summary: "PowerPoint desktop users can ask Copilot Agent Mode for an Executive Summary slide (roadmap item 555876, Launched). Microsoft names no admin action; licence tier, default and settings for this feature are not yet published."
+summary: "PowerPoint desktop users can ask Copilot Agent Mode for an Executive Summary slide (roadmap item 555876, Launched). Microsoft names no admin action; it lists Edit with Copilot in PowerPoint as needing a Microsoft 365 Copilot licence."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -17,11 +17,17 @@ impact: "low"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "mixed"
-  notes: "Microsoft's Copilot overview lists Copilot in PowerPoint under both the Microsoft 365 Copilot (Basic) licence, which has no add-on, and the Premium add-on licence. Which one covers this feature is not yet published."
+  model: "add-on"
+  notes: "Microsoft's service description lists Edit with Copilot in PowerPoint as a Microsoft 365 Copilot (Premium) feature that requires a Microsoft 365 Copilot licence, an add-on plan. The Copilot overview separately lets Basic users use Copilot in PowerPoint. No entitlement specific to executive summary slides is published."
 audiences: ["m365-admin","change-adoption"]
 tags: ["powerpoint","m365-copilot","copilot","licensing"]
 sources:
+  - title: "Microsoft Copilot"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"
+    kind: "learn"
+  - title: "Microsoft Copilot requirements"
+    url: "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements"
+    kind: "learn"
   - title: "Microsoft Copilot overview"
     url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
     kind: "learn"
@@ -53,10 +59,10 @@ controls:
       kind: "powershell"
       call: "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()"
       docs: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
-    note: "Existing route for licences, not a switch for this feature. Which licence covers executive summary slides is not yet published. Role: at least a License or User Administrator to assign licences."
+    note: "Existing route for licences, not a switch for this feature. Microsoft lists Edit with Copilot in PowerPoint as needing a Microsoft 365 Copilot licence. Role: at least a License or User Administrator to assign licences."
 confidence: "medium"
 created: "2026-11-25"
-updated: "2026-11-25"
+updated: "2026-12-01"
 roadmapModified: "2026-04-21T23:00:01"
 changes:
   - date: "2026-11-25"
@@ -69,19 +75,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-01"
+    note: "Corrected after the independent check: licensing now cites the service description, which lists Edit with Copilot in PowerPoint as a Microsoft 365 Copilot (Premium) feature, and prerequisites now give Microsoft's general desktop Copilot requirements."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-01"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 48
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "00cc8a3fee7ae7b51754c583e78983e5"
+  contradicted: 0
+  attempts: 0
+  hash: "5ddb65f5dac3ac70d8345771624bc0b9"
 ---
 
 ## What's changing
@@ -115,23 +125,25 @@ If nobody acts, Microsoft has not stated what happens on arrival, and no source 
 
 **Change & support**
 
-- Expect questions about why some users see Agent Mode or the summary and others do not, because Microsoft's overview ties Copilot in PowerPoint to licence experiences and this feature's tier is not yet published.
+- Expect questions about why some users see Agent Mode or the summary and others do not: Microsoft's service description lists Edit with Copilot in PowerPoint as a feature that needs a Microsoft 365 Copilot licence, while the overview lets Basic users use Copilot in PowerPoint without the add-on.
 - Tell users to read the generated slide against the deck before sharing it; the summary can read as authoritative whatever its accuracy.
 
 ## Cost and licensing
 
-**Licence.** Microsoft's Copilot overview says users with Microsoft 365 Copilot (Basic) do not have the Copilot add-on licence but can use Copilot in Word, Excel, PowerPoint and OneNote, and that users with the Premium add-on licence get the full experience of Copilot in those apps. It also says users with only Copilot Chat (Basic) do not have access to Copilot in PowerPoint. The overview does not say which of these experiences includes executive summary slides.
+**Licence.** Microsoft's Copilot service description lists Edit with Copilot in Word, Excel, PowerPoint, and OneNote as a Microsoft 365 Copilot (Premium) feature: "A Microsoft 365 Copilot license is required to access this feature." It describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites. Microsoft's release notes describe Edit with Copilot in Excel as "formerly Agent Mode". The service description names no separate entitlement for executive summary slides.
 
-**Meter and limits.** The overview says some features are subject to fair use limits. A fair use limit, licence tier or meter specific to this feature is not yet published, and the roadmap item names none.
+Microsoft's Copilot overview says users with Microsoft 365 Copilot (Basic) do not have the Copilot add-on licence but can use Copilot in Word, Excel, PowerPoint and OneNote, and that users with the Premium add-on licence get the full experience of Copilot in those apps. It also says users with only Copilot Chat (Basic) do not have access to Copilot in PowerPoint. The overview describes Copilot in PowerPoint in general; the service description is the page that labels the editing feature.
+
+**Meter and limits.** The overview says some features are subject to fair use limits. A fair use limit or meter specific to this feature is not yet published, and the roadmap item names none.
 
 **Indirect cost.** Admin time to pilot the feature, and user time to review generated slides.
 
 ## Scope
 
 - **Platform and cloud:** the roadmap record lists Desktop and Worldwide (Standard Multi-Tenant). Mac (555875) and Web (555877) are separate roadmap items.
-- **Users:** people with a Copilot experience that includes Copilot in PowerPoint, per Microsoft's Copilot overview. Which experience covers this feature is not yet published.
+- **Users:** people with a Microsoft 365 Copilot licence: Microsoft's service description lists Edit with Copilot in PowerPoint as a Microsoft 365 Copilot (Premium) feature that requires one. No separate entitlement for executive summary slides is identified.
 - **Rollout:** the record gives status Launched, release phase General Availability and target March CY2026. Microsoft says Copilot features gradually roll out to a subset of users within a tenant before expanding across the organisation. A rollout schedule and default specific to executive summary slides are not stated.
-- **Prerequisites:** none are stated for this feature.
+- **Prerequisites:** Microsoft's general desktop Copilot requirements apply, including a work or school Microsoft Entra ID account and Microsoft 365 Apps. No additional prerequisites specific to executive summary slides are identified.
 
 ## Governance guidance
 
@@ -157,31 +169,22 @@ If nobody acts, Microsoft has not stated what happens on arrival, and no source 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users hold a Microsoft 365 Copilot licence (the licence experience that covers Copilot in PowerPoint)</strong><br><small>User</small><br><small class="controls__note">Existing route for licences, not a switch for this feature. Which licence covers executive summary slides is not yet published. Role: at least a License or User Administrator to assign licences.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users hold a Microsoft 365 Copilot licence (the licence experience that covers Copilot in PowerPoint)</strong><br><small>User</small><br><small class="controls__note">Existing route for licences, not a switch for this feature. Microsoft lists Edit with Copilot in PowerPoint as needing a Microsoft 365 Copilot licence. Role: at least a License or User Administrator to assign licences.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Licence assignment decides which Copilot experience a user has. It is not a switch for this feature, and Microsoft has not said which experience includes it.
+Licence assignment decides which Copilot experience a user has. It is not a switch for this feature; Microsoft's service description lists Edit with Copilot in PowerPoint as a feature that needs a Microsoft 365 Copilot licence.
 
 Microsoft Learn's Copilot settings page lists settings for user access, data access, Copilot actions and other areas, and none names PowerPoint or executive summary slides at the time of writing (November 2026). Assigning licences needs at least a License or User Administrator role, and the Graph PowerShell route requires User.ReadWrite.All or one of the other permissions listed in the Assign license Microsoft Graph API reference, per the pages the table links to.
 
 ## Open questions
 
-- Which Copilot experience (Basic or Premium) includes executive summary slides, and does a fair use limit apply? Watch the Copilot overview and the release notes on Microsoft Learn.
+- Does a fair use limit apply to executive summary slides? Watch the Copilot overview and the release notes on Microsoft Learn.
 - Is the feature on by default for licensed desktop users, and does Microsoft document a setting that turns it off separately? Watch Message center and the Copilot settings page.
 - Does Copilot read anything beyond the open presentation when it drafts the summary? Watch the Learn pages for Copilot in PowerPoint.
 
 <!-- rationale
 risk: Low. The roadmap describes a draft slide generated for the user's presentation, and Microsoft Learn describes no new data access, connection or autonomous action for it.
-cost: Low. Microsoft's Copilot overview lists Copilot in PowerPoint under the Basic and Premium licences; a licence tier or meter specific to this feature is not yet published, so the known cost is admin time.
+cost: Low. Microsoft's service description lists Edit with Copilot in PowerPoint as a Premium feature that needs a Microsoft 365 Copilot licence; no separate charge for executive summary slides is published, so for licensed users the known cost is admin and review time.
 impact: Low. People who build decks with Copilot in PowerPoint on desktop notice it; the roadmap item names no change for other users and no administrator step.
--->
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] licensing.notes; summary; controls[0].note; Cost and licensing; Scope; Governance controls; Open questions / absence: Microsoft has not published which Copilot licence experience covers executive summary slides in Agent Mode. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote ... Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Replace the repeated unqualified statements that the licence tier is unpublished with: 'Microsoft's service description identifies Edit with Copilot in PowerPoint as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot license; Microsoft formerly marketed the editing experience as Agent Mode. No separate executive-summary-slide entitlement is identified.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot and https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office. Retain the overview's Basic in-app access as general guidance rather than treating it as proof that the editing feature's licence is unknown. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-- [contradicted, blocker] Scope: Prerequisites / absence: No prerequisites are stated for this feature. | Found: Requirements vary based on the Copilot experience and Microsoft 365 app that your users access. ... Users must have a work or school account in Microsoft Entra ID. ... Deploy Microsoft 365 Apps to users who need Copilot in desktop apps. | Fix: Replace 'Prerequisites: none are stated for this feature' with 'Prerequisites: Microsoft's general desktop Copilot requirements apply, including a work or school Microsoft Entra ID account and Microsoft 365 Apps. No additional prerequisites specific to executive summary slides are identified.' Cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes / licensing: The mixed model reflects the overview's Basic in-app access and Premium add-on experience for Copilot in PowerPoint. | Found: You don't have the Microsoft 365 Copilot add-on license but can use Copilot in Word, Excel, PowerPoint, and OneNote. | Fix: Keep the overview's general Basic/Premium distinction, but add: 'The Microsoft Copilot service description separately labels Edit with Copilot in Word, Excel, PowerPoint, and OneNote as a Premium feature requiring a Microsoft 365 Copilot license.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot alongside the overview so the differing scopes of the two Microsoft pages are visible. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 559022,
   "title": "SharePoint and OneDrive: Microsoft Lists as a knowledge source for agents",
   "status": "verified-with-gaps",
-  "date": "2026-11-25",
+  "date": "2026-12-01",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 59,
-    "confirmed": 58,
+    "claims": 65,
+    "confirmed": 64,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing's roadmap facts, list limits, licensing routes and published control paths are supported. The governance checklist names permission, Restricted SharePoint Search and licensing or billing controls that are missing from the controls table.",
+  "summary": "The briefing passes: the roadmap facts, documented list limits, licensing routes and control paths are supported by the sources checked. The governance checklist still names permission, Restricted SharePoint Search and licensing checks that have no corresponding controls-table rows; this is a minor consistency finding.",
   "claims": [
     {
       "n": 1,
       "where": "summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "Microsoft plans Microsoft Lists support as a knowledge source for custom agents in SharePoint and OneDrive.",
+      "claim": "Microsoft plans Microsoft Lists knowledge sources for custom agents in SharePoint and OneDrive.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We’re introducing support for Microsoft Lists as a knowledge source for custom agents in SharePoint and OneDrive.",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "What's changing",
       "type": "record",
-      "claim": "The planned agents can ground responses in a list stored on a SharePoint site or in OneDrive.",
+      "claim": "The planned agents can ground responses in a list stored on a SharePoint site.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "These custom agents can now ground responses in a list stored on a SharePoint site or your OneDrive.",
@@ -48,20 +48,31 @@
     },
     {
       "n": 3,
-      "where": "front matter: status; What's changing; Open questions",
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The planned knowledge source can also be a list stored in OneDrive.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\"",
+      "quote": "These custom agents can now ground responses in a list stored on a SharePoint site or your OneDrive.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The target is April CY2026, a month already past on the run date.",
+      "claim": "The roadmap target is April CY2026, a target month already past on the run date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"April CY2026\"",
@@ -69,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -80,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The record lists Worldwide (Standard Multi-Tenant).",
@@ -91,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists the Web platform.",
+      "claim": "Web is the listed platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -102,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: products; Scope",
       "type": "record",
       "claim": "The products are OneDrive and SharePoint.",
@@ -113,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record supplies no preview date.",
+      "claim": "The record publishes no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -124,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "Scope",
       "type": "record",
-      "claim": "The record states no rollout mechanism or rollout window.",
+      "claim": "The record states no rollout mechanism or rollout window beyond its target month.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"targetDate\": \"April CY2026\", \"previewDate\": null",
@@ -135,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Microsoft Learn documents lists as knowledge sources in Agent Builder.",
+      "claim": "Microsoft Learn documents SharePoint lists as Agent Builder knowledge sources.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/agent-builder-add-knowledge",
       "quote": "Reference specific files, folders, lists, and sites as agent knowledge sources.",
@@ -146,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Builders can add a list using its own URL without query parameters.",
+      "claim": "A builder can add the list's own URL without query parameters.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/agent-builder-add-knowledge",
       "quote": "You can also add a SharePoint list by URL. On the list, select Share or Copy link to get the link, then paste the list URL (without query parameters).",
@@ -157,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Builders can choose Recent lists in the file picker to select a list.",
+      "claim": "A builder can select Recent lists in the file picker to add a list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/agent-builder-add-knowledge",
       "quote": "To browse for a SharePoint list, select Recent lists in the left pane of the picker, and then select the list that you want to add.",
@@ -168,24 +179,13 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Risk assessment; Scope; Governance guidance",
-      "type": "behaviour",
-      "claim": "Each Agent Builder agent can use up to one SharePoint list.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/agent-builder-add-knowledge",
-      "quote": "Select up to 1 SharePoint list for each agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
       "where": "What's changing; Risk assessment; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "The documented list item limit is 20,000 rows.",
+      "claim": "Agent Builder permits one SharePoint list per agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/agent-builder-add-knowledge",
-      "quote": "A list can have a maximum of 20,000 items (rows) and 50 MB of raw text.",
+      "quote": "SharePoint lists | Select up to 1 SharePoint list for each agent.",
       "severity": null,
       "fix": null
     },
@@ -193,7 +193,7 @@
       "n": 16,
       "where": "What's changing; Risk assessment; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "The documented list raw-text limit is 50 MB.",
+      "claim": "The documented Agent Builder list limit is 20,000 items or rows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/agent-builder-add-knowledge",
       "quote": "A list can have a maximum of 20,000 items (rows) and 50 MB of raw text.",
@@ -202,9 +202,20 @@
     },
     {
       "n": 17,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "The documented Agent Builder list limit is 50 MB of raw text.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/agent-builder-add-knowledge",
+      "quote": "A list can have a maximum of 20,000 items (rows) and 50 MB of raw text.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "What's changing; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "Exceeding either list limit causes truncation that the agent notes in its response.",
+      "claim": "The agent truncates a list that exceeds either documented limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/agent-builder-add-knowledge",
       "quote": "If your list exceeds either limit, the agent truncates it and notes the truncation in its response.",
@@ -212,10 +223,21 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The response reports when the list was truncated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/agent-builder-add-knowledge",
+      "quote": "If your list exceeds either limit, the agent truncates it and notes the truncation in its response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The Attachments column is not indexed or used for grounding, so agents do not answer from attachment contents.",
+      "claim": "The Attachments column is not used for grounding and attachment contents are not searched.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/agent-builder-add-knowledge",
       "quote": "The Attachments column (list attachments) isn't indexed or used for grounding; agents don't answer from attachment contents.",
@@ -223,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Selecting a SharePoint site does not include that site's lists.",
+      "claim": "Selecting a SharePoint site as knowledge does not include that site's lists.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/agent-builder-add-knowledge",
       "quote": "Selecting a SharePoint site doesn't include its lists. To use a list as knowledge, select the specific list.",
@@ -234,21 +256,21 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The cited Agent Builder knowledge page does not identify this roadmap item.",
+      "n": 22,
+      "where": "What's changing; Cost and licensing; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not identify whether list support is for .agent files or Agent Builder agents.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: read the complete Add knowledge sources to an agent in Agent Builder page for roadmap identification and 559022; the page documents lists without identifying this roadmap item.",
+      "source": "roadmap record",
+      "quote": "We’re introducing support for Microsoft Lists as a knowledge source for custom agents in SharePoint and OneDrive.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "date",
-      "claim": "Creation of agents from SharePoint and OneDrive moves to Microsoft Copilot Agent Builder starting mid-November 2026.",
+      "claim": "The upgrade page dates the move to Agent Builder for new SharePoint and OneDrive agents from mid-November 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
       "quote": "Starting in mid-November 2026, you'll use Microsoft Copilot Agent Builder to create agents for SharePoint and OneDrive.",
@@ -256,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Creating an agent through the new experience no longer saves a .agent file.",
@@ -267,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "date",
       "claim": "Existing .agent files continue working until the end of March 2027.",
@@ -278,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "Risk assessment: Change & support",
       "type": "date",
       "claim": ".agent files stop responding after March 2027.",
@@ -289,21 +311,21 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Cost and licensing; Open questions",
-      "type": "record",
-      "claim": "The roadmap does not distinguish Agent Builder agents from .agent files for list support.",
+      "n": 27,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Access to or sharing of the agent does not itself grant access to underlying SharePoint or OneDrive content.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "We’re introducing support for Microsoft Lists as a knowledge source for custom agents in SharePoint and OneDrive.",
+      "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
+      "quote": "Access to an agent doesn't grant access to its underlying SharePoint or OneDrive content.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 28,
       "where": "Why it matters; Risk assessment; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "Users need permission to the agent to use it.",
+      "claim": "Users need permission to both the agent and its knowledge sources.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
       "quote": "Users must have permission to both the agent and the knowledge sources it uses.",
@@ -311,21 +333,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Why it matters; Risk assessment; Scope; Governance guidance",
-      "type": "behaviour",
-      "claim": "Users also need permission to underlying knowledge sources; agent access does not grant content access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
-      "quote": "Access to an agent doesn't grant access to its underlying SharePoint or OneDrive content. Users must have permission to both the agent and the knowledge sources it uses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
+      "n": 29,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Agent Builder uses agent-level sharing separately from sharing SharePoint content.",
+      "claim": "Agent Builder agent-level sharing is separate from sharing files on a SharePoint site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
       "quote": "Sharing a Microsoft Copilot Agent Builder agent is separate from sharing files on a SharePoint site.",
@@ -333,21 +344,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "A builder needs access to a list used as a knowledge source.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/agent-builder-add-knowledge",
-      "quote": "Attach cloud files - Attach cloud files that you have access to.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 30,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Admins cannot disable Agent Builder creation separately while keeping agents enabled.",
+      "claim": "Administrators cannot disable creation in Agent Builder separately while leaving agents enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/agent-builder",
       "quote": "Administrators can't disable agent creation in Agent Builder separately while keeping agents enabled.",
@@ -358,7 +358,7 @@
       "n": 31,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The Agent Builder knowledge page says existing permissions and sensitivity labels are respected for files in SharePoint or OneDrive.",
+      "claim": "Agent Builder respects permissions and sensitivity labels for files already uploaded to SharePoint or OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/agent-builder-add-knowledge",
       "quote": "The agent respects existing permissions and sensitivity labels for files already uploaded to SharePoint or OneDrive.",
@@ -369,10 +369,10 @@
       "n": 32,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "The cited knowledge page does not establish list-content sensitivity-label or DLP behaviour.",
+      "claim": "The cited Agent Builder knowledge page does not state equivalent list-specific sensitivity-label behaviour.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Agent Builder\" \"SharePoint list\" \"sensitivity\"'; read agent-builder-add-knowledge and manage-access-agents-in-sharepoint. Their sensitivity-label and DLP passages discuss files, not list rows.",
+      "quote": "Searched: \"SharePoint lists\" \"Agent Builder\" \"sensitivity\". Read agent-builder-add-knowledge and manage-access-agents-in-sharepoint; the label passages describe files, not list content.",
       "severity": null,
       "fix": null
     },
@@ -380,7 +380,7 @@
       "n": 33,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Restricted Content Discovery removes the Agent icon on the site's global header.",
+      "claim": "Restricted Content Discovery removes the Agent icon on a restricted SharePoint site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
       "quote": "Once you flag a site with restricted content discovery, users can't see the Agent icon on the global header of the site.",
@@ -389,9 +389,9 @@
     },
     {
       "n": 34,
-      "where": "Risk assessment: Data exposure; controls[0]",
+      "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Microsoft documents Restricted Content Discovery as preventing content from the site being added to other agents.",
+      "claim": "Microsoft says users cannot add restricted-site content to other agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
       "quote": "Therefore, they don't have access to use the ready-made agent, create new agents, or add content from that site to any other agents.",
@@ -402,7 +402,7 @@
       "n": 35,
       "where": "controls[0].note; Risk assessment; Scope; Governance guidance; Open questions",
       "type": "applicability",
-      "claim": "Restricted Content Discovery is supported on SharePoint sites, not OneDrive sites.",
+      "claim": "Restricted Content Discovery is supported for SharePoint sites but not OneDrive sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "You can only apply this feature to SharePoint sites. It's not supported for OneDrive sites.",
@@ -411,20 +411,9 @@
     },
     {
       "n": 36,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Restricted Content Discovery changes discoverability, not existing permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Restricted Content Discovery doesn't change existing permissions. Users who already have access to content can continue to access that content directly.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
       "where": "Risk assessment: Security & identity; Governance guidance: At rollout",
       "type": "applicability",
-      "claim": "Restricted SharePoint Search prevents using SharePoint as an Agent Builder knowledge source.",
+      "claim": "The Agent Builder knowledge page says SharePoint cannot be used as knowledge when Restricted SharePoint Search is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/agent-builder-add-knowledge",
       "quote": "If Restricted SharePoint Search is enabled, you can't use SharePoint as a knowledge source.",
@@ -432,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 37,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap describes response grounding, not actions on list items.",
+      "claim": "The roadmap describes list grounding, not actions on list items.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "These custom agents can now ground responses in a list stored on a SharePoint site or your OneDrive.",
@@ -443,10 +432,21 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "A mixed model covers SharePoint grounding through Microsoft 365 Copilot licences or Copilot Studio pay-as-you-go.",
+      "claim": "Microsoft 365 Copilot licensed users have access to agents grounded in SharePoint data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
+      "quote": "Users in tenants that have Copilot Studio pay-as-you-go billing enabled (consumed as Copilot Credits) and users with Microsoft 365 Copilot licenses have access to agents with enhanced capabilities, such as grounding with SharePoint data and Microsoft 365 Copilot connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Tenant Copilot Studio pay-as-you-go billing provides another access route to agents grounded in SharePoint data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
       "quote": "Users in tenants that have Copilot Studio pay-as-you-go billing enabled (consumed as Copilot Credits) and users with Microsoft 365 Copilot licenses have access to agents with enhanced capabilities, such as grounding with SharePoint data and Microsoft 365 Copilot connectors.",
@@ -455,12 +455,12 @@
     },
     {
       "n": 40,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The prerequisites page states that usage billing applies to tenant-data-grounded agents in its pay-as-you-go model.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, with licensed-user and usage-based routes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
-      "quote": "Usage billing applies to agents grounded in tenant data, while agents grounded in public data or instructions are free to use.",
+      "quote": "Users in tenants that have Copilot Studio pay-as-you-go billing enabled (consumed as Copilot Credits) and users with Microsoft 365 Copilot licenses have access to agents with enhanced capabilities, such as grounding with SharePoint data and Microsoft 365 Copilot connectors.",
       "severity": null,
       "fix": null
     },
@@ -468,7 +468,7 @@
       "n": 41,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The prerequisites page says agents grounded in public data or instructions are free to use.",
+      "claim": "For pay-as-you-go users, usage billing applies to agents grounded in tenant data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
       "quote": "Usage billing applies to agents grounded in tenant data, while agents grounded in public data or instructions are free to use.",
@@ -477,9 +477,20 @@
     },
     {
       "n": 42,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The prerequisites page describes agents grounded in public data or instructions as free to use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
+      "quote": "Usage billing applies to agents grounded in tenant data, while agents grounded in public data or instructions are free to use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "front matter: cost; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "The pay-as-you-go route meters consumption in Copilot Credits, supporting the variable cost rating.",
+      "claim": "The usage-based meter is Copilot Credits, supporting the variable cost rating.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
       "quote": "Usage-based billing (pay-as-you-go) - Tenants can enable agent access without a full license, with some limitations to agent configuration options. Consumption is measured in Copilot Credits.",
@@ -487,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 44,
       "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "The prerequisites page points to Billing rates and management for usage billing rates.",
+      "type": "cost",
+      "claim": "The prerequisites page points to Copilot Studio Billing rates and management for usage rates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites",
       "quote": "For information about usage billing rates, see Billing rates and management.",
@@ -498,7 +509,7 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 45,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "SharePoint Agents pay-as-you-go applies only to .agent files.",
@@ -509,7 +520,7 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 46,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Upgraded agents follow the capabilities and licensing model for agents in Microsoft Copilot app.",
@@ -520,21 +531,43 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Restricted Content Discovery is reached in SharePoint admin center through Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
+      "n": 47,
+      "where": "Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "A rate specific to lists used as Agent Builder knowledge is not published in the checked documentation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "In the SharePoint admin center, expand Sites and select Active sites. 2. Select the site you want to configure. 3. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
+      "source": null,
+      "quote": "Searched: \"SharePoint lists\" \"agents\" \"Copilot Credits\"; \"Agent Builder\" \"SharePoint list\" \"rate\". Read prerequisites, upgrade-sharepoint-agents and requirements-messages-management; they give licensing and general rates, not a list-specific rate.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 48,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "A builder needs access to a list used as knowledge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/agent-builder-add-knowledge",
+      "quote": "Attach cloud files - Attach cloud files that you have access to. ... Browse - Use the Attach cloud files picker to browse for and select SharePoint or OneDrive files, folders, or lists.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Restricted Content Discovery is at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "In the SharePoint admin center, expand Sites and select Active sites. ... Select the site you want to configure. ... Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables the site's Restricted Content Discovery setting.",
+      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
@@ -542,10 +575,21 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 51,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery changes discoverability, not existing permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "No. Restricted Content Discovery affects discoverability, not access permissions. Users who already have access to content can continue to access it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "Governance controls",
       "type": "role",
-      "claim": "By default only SharePoint administrators can manage Restricted Content Discovery.",
+      "claim": "By default, SharePoint administrators manage Restricted Content Discovery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
@@ -553,21 +597,21 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 53,
       "where": "Governance controls",
-      "type": "behaviour",
+      "type": "role",
       "claim": "A tenant setting can delegate Restricted Content Discovery management to site administrators.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true",
+      "quote": "If you want site administrators to manage the setting for their own sites, enable delegation by using the following PowerShell command: Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 54,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Restricted Content Discovery changes can take time to propagate across search and Copilot.",
+      "claim": "Restricted Content Discovery can take time to propagate across search and Copilot experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "Updates can take time to propagate throughout search and Microsoft Copilot experiences.",
@@ -575,21 +619,21 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[1].ui; Governance controls table; Governance guidance: After rollout",
+      "n": 55,
+      "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "An agent can be blocked in Microsoft 365 admin center through Agents > All agents > agent > Block.",
+      "claim": "An organisation-wide agent block is available at Microsoft 365 admin center > Agents > All agents > agent > Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents. 3. In the All agents page, select an agent from the list of agents. 4. In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
+      "quote": "Select Agents > All agents. ... In the All agents page, select an agent from the list of agents. ... In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 56,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package from use.",
+      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block is the documented package-block operation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
@@ -597,43 +641,32 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 57,
       "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "Blocking a SharePoint-created agent affects only its availability in Microsoft Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Blocking an Agent Builder agent also affects its availability and functionality in other host products.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "It also affects availability and functionality in other host products, such as Microsoft Outlook, Microsoft Teams, or other Microsoft 365 applications.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[1].note; Governance controls",
-      "type": "licensing",
-      "claim": "The beta Package Management API requires a Microsoft Agent 365 licence.",
+      "type": "availability",
+      "claim": "The Graph package-block route is a beta API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "APIs under the /beta version are subject to change. ... Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 58,
+      "where": "controls[1].note; Governance controls",
+      "type": "licensing",
+      "claim": "The Package Management API requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
       "where": "Governance controls",
       "type": "role",
-      "claim": "Tenant admins and AI admins can manage actively used SharePoint agents in Microsoft 365 admin center.",
+      "claim": "Tenant admins can manage actively used SharePoint agents in Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
       "quote": "Tenant admins and AI admins can manage actively used agents in SharePoint in the Microsoft 365 admin center, under the Agents section of the Copilot Control System (formerly known as integrated apps).",
@@ -641,10 +674,54 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 60,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "AI admins can manage actively used SharePoint agents in Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "Tenant admins and AI admins can manage actively used agents in SharePoint in the Microsoft 365 admin center, under the Agents section of the Copilot Control System (formerly known as integrated apps).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Blocking an agent created using SharePoint affects its Microsoft Copilot Chat availability only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Blocking an Agent Builder agent also affects its availability in other host products.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Blocking or unblocking an agent that you created by using Microsoft Copilot Agent Builder and Microsoft Copilot Studio affects its availability and functionality in Microsoft Copilot. It also affects availability and functionality in other host products",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[2]; Why it matters; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant UI or API switch specifically turning lists on or off as Agent Builder knowledge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Agent Builder\" \"lists\" \"disable\"; SharePoint list knowledge source agent tenant disable PowerShell Set-SPOTenant Microsoft Graph. Read Agent Builder overview, knowledge sources, SharePoint access, discovery and agent actions pages; no list-specific switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
       "where": "front matter: defaultState; Why it matters; rationale: impact",
       "type": "default",
-      "claim": "List grounding is user-opt-in through a builder selecting a list rather than an automatic change to existing agents.",
+      "claim": "List grounding is user-opt-in: a builder selects a list, rather than a site's lists being included automatically.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/agent-builder-add-knowledge",
       "quote": "Selecting a SharePoint site doesn't include its lists. To use a list as knowledge, select the specific list.",
@@ -652,30 +729,19 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "controls[2]; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "No list-specific tenant UI or API switch for agent knowledge grounding is documented as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Agent Builder\" \"lists\" \"disable\"'; 'SharePoint list agent knowledge source Set-SPOTenant Graph enable disable lists'. Read Agent Builder admin controls, knowledge sources, SharePoint access/discovery pages and Set-SPOTenant search excerpts; no list-specific grounding switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
+      "n": 65,
       "where": "Governance guidance: Before rollout and At rollout; Governance controls table",
       "type": "consistency",
-      "claim": "Every control the governance checklist asks readers to check has a controls-table row.",
+      "claim": "Every control that the governance checklist asks readers to check has a controls-table row.",
       "status": "contradicted",
       "source": "page",
-      "quote": "The checklist says 'check who can open each', 'Check that Restricted SharePoint Search is not enabled' and 'Confirm which users hold a Microsoft 365 Copilot licence, and whether pay-as-you-go billing is set up'; the table has only discovery, agent blocking and the missing list switch.",
+      "quote": "The checklist says 'check who can open each', 'Check that Restricted SharePoint Search is not enabled' and 'Confirm which users hold a Microsoft 365 Copilot licence'; the table contains only discovery, agent blocking and the missing list switch.",
       "severity": "minor",
-      "fix": "The checklist's list-permission review, Restricted SharePoint Search check, and licence or pay-as-you-go configuration check have no corresponding controls-table rows. Do not add rows as part of this correction."
+      "fix": "The list-permission review, Restricted SharePoint Search check, and licence or pay-as-you-go configuration check in the governance checklist have no corresponding controls-table rows. Do not add rows as part of this correction."
     }
   ],
   "precheck": {
-    "at": "2026-11-25T07:21:10.314Z",
+    "at": "2026-12-01T14:14:23.492Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -781,5 +847,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-11-25",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

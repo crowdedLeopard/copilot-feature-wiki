@@ -17,8 +17,8 @@ impact: "low"
 defaultState: "on"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Microsoft has not published a licence for the dashboard. The Learn page describes voice and face recognition as a feature in Microsoft Teams Enterprise; recognition in Teams Rooms is exclusive to devices with a Teams Rooms Pro licence."
+  model: "included"
+  notes: "Teams requires a Teams licence; Microsoft has not published a dashboard-specific licence requirement. Recognition in Teams Rooms is exclusive to devices with a Teams Rooms Pro licence."
 audiences: ["m365-admin","service-owner","compliance","security"]
 tags: ["teams","voice-and-face-recognition","speaker-attribution","teams-rooms","privacy","powershell","gcc"]
 sources:
@@ -36,6 +36,12 @@ sources:
     kind: "learn"
   - title: "Use Microsoft Teams administrator roles to manage Teams"
     url: "https://learn.microsoft.com/microsoftteams/using-admin-roles"
+    kind: "learn"
+  - title: "Manage Teams licenses"
+    url: "https://learn.microsoft.com/microsoftteams/user-access"
+    kind: "learn"
+  - title: "Get-CsTeamsAIPolicy (MicrosoftTeams)"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsaipolicy"
     kind: "learn"
   - title: "Whether users can actively enrol a face profile in Teams Recognition settings (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy"
@@ -87,19 +93,23 @@ changes:
     note: "New briefing: launched enrolment dashboard in the Teams admin center, with the Teams AI policy cmdlets that decide who can enrol."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 59 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected the Teams admin roles statement: Teams Reader has read-only access across the Teams admin center. Licensing now states the Teams licence requirement; linked the Get-CsTeamsAIPolicy reference."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 58
-  unconfirmed: 0
+  claims: 64
+  confirmed: 62
+  unconfirmed: 1
   contradicted: 1
-  attempts: 1
-  hash: "6e64b146cd83785fae11cbf577290368"
+  attempts: 0
+  hash: "9c5ec4f5fb67d4de2ae3d045a5ec6944"
 ---
 
 ## What's changing
@@ -123,7 +133,7 @@ The change that needs a decision is deletion. A Teams administrator can now remo
 - Learn states voice data is stored in the Office 365 trusted compliance store; this does not change.
 
 **Security & identity**
-- Anyone with the Teams Administrator role, which covers everything in the Teams admin center, can delete users' profiles. Microsoft Learn does not say which narrower Teams admin roles can see or use the dashboard.
+- Anyone with the Teams Administrator role, which covers everything in the Teams admin center, can delete users' profiles. Microsoft documents Teams Reader as having read-only access across the Teams admin center, subject to listed exceptions that do not name this dashboard; it cannot update anything.
 
 **Autonomy & actions**
 - No change: the dashboard takes no action on its own. Deletion is a manual administrator action, and the user must re-enrol to continue using features that rely on the profile.
@@ -133,7 +143,7 @@ The change that needs a decision is deletion. A Teams administrator can now remo
 
 ## Cost and licensing
 
-Microsoft has not published a licence requirement for the dashboard. The voice and face enrolment page describes voice and face recognition as a feature in Microsoft Teams Enterprise and names no separate licence for the admin view. No meter is documented for the dashboard at the time of writing (December 2026).
+Teams requires a Teams licence: Manage Teams licenses states that, except for joining Teams meetings anonymously, each user in the organisation must have a Teams licence before they can use Teams. Microsoft has not published a dashboard-specific licence requirement. The voice and face enrolment page describes voice and face recognition as a feature in Microsoft Teams Enterprise and names no separate licence for the admin view. No meter is documented for the dashboard at the time of writing (December 2026).
 
 The features the dashboard reports readiness for carry their own licensing: Enable People Recognition on Teams Rooms states that recognition is exclusive to Microsoft Teams Rooms devices with a Teams Rooms Pro licence. The indirect cost here is admin time to review enrolment and handle deletion requests.
 
@@ -148,7 +158,7 @@ The features the dashboard reports readiness for carry their own licensing: Enab
 
 ### Before rollout
 - Decide which administrators may delete users' voice and face profiles, and record that decision with your privacy or data protection lead.
-- Run Get-CsTeamsAIPolicy to confirm whether EnrollVoice, EnrollFace and PassiveVoiceEnrollment are still at their default of Enabled for the Global policy.
+- Run [Get-CsTeamsAIPolicy](https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsaipolicy) to confirm whether EnrollVoice, EnrollFace and PassiveVoiceEnrollment are still at their default of Enabled for the Global policy.
 - Agree with HR and privacy teams when a profile should be deleted by an administrator, for example on a data subject request.
 
 ### At rollout
@@ -180,21 +190,21 @@ The controls above decide what the dashboard will show, because they govern whet
 ## Open questions
 
 - Where in the Teams admin center navigation does the dashboard sit, and does it show users by name or only counts? Watch the voice and face enrolment Learn page.
-- Which Teams admin roles other than Teams Administrator, such as Teams Reader or Teams Communications Administrator, can view the dashboard or delete profiles?
+- Which Teams admin roles other than Teams Administrator, such as Teams Communications Administrator, can delete users' voice and face profiles from the dashboard?
 - Is an administrator's deletion of a user's profile recorded in the Microsoft Purview audit log, and under which activity name?
 - Will Microsoft publish a PowerShell or Graph operation to read enrolment status or delete profiles in bulk, for example for leavers?
 
 <!-- rationale
 risk: Low. Microsoft Learn says the capability does not change default availability or enrolment behaviour; the one new power is an administrator deleting a user's voice and face profiles, which forces re-enrolment.
-cost: Low. The only cost the sources show is admin time to review the dashboard; Microsoft has not published a licence requirement for the dashboard itself.
+cost: Low. The only cost the sources show is admin time to review the dashboard; Teams requires a Teams licence and Microsoft has not published a dashboard-specific licence requirement.
 impact: Low. Only Teams administrators see the dashboard; users notice it when an administrator deletes their profile and they must enrol again.
 -->
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Security & identity; Open questions: narrower roles / absence: Microsoft Learn does not say which narrower Teams admin roles can see or use the dashboard, including Teams Reader. | Found: Teams Reader | Read everything in the Teams admin center, but not update anything | Manage entirety of Teams admin center with READ only view. | Fix: Replace the absence sentence with 'Microsoft documents Teams Reader as having read-only access across the Teams admin center, subject to listed exceptions that do not name this dashboard; it cannot update anything.' Narrow the roles question to which other roles can delete profiles. Cite https://learn.microsoft.com/microsoftteams/using-admin-roles. | Source: https://learn.microsoft.com/microsoftteams/using-admin-roles
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The dashboard takes no action on its own. | Found: Searched: Teams voice face enrollment dashboard biometric data manual administrator deletion automatic actions. Opened voice-and-face-recognition and teams-admin; they describe administrator actions but do not state that the dashboard never acts autonomously. | Fix: Remove 'No change: the dashboard takes no action on its own.' Keep the following sentence about administrator deletion and re-enrolment.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model, licensing.notes; Cost and licensing; rationale: cost / licensing: Dashboard-specific licensing is unpublished, represented by licensing.model unknown. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to 'included'. Add 'Teams requires a Teams license; Microsoft has not published a dashboard-specific license requirement.' Keep the separate Teams Rooms Pro qualification for room recognition. Add https://learn.microsoft.com/microsoftteams/user-access to sources. | Source: https://learn.microsoft.com/microsoftteams/user-access
-- [supported, minor] Governance guidance: Before rollout / command: Get-CsTeamsAIPolicy reads the tenant's Teams AI policies for checking their configured values. | Found: This cmdlet retrieves all Teams AI policies for the tenant. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsaipolicy to sources and link Get-CsTeamsAIPolicy in the Before rollout bullet to that reference. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsaipolicy
+- [supported, minor] controls[2].note; Governance guidance / default: PassiveVoiceEnrollment has a default value of Enabled. | Found: This setting is typically enabled by default; however any organization that previously had EnrollVoice set to disabled will see a one-time manual state duplication so that both EnrollVoice and PassiveVoiceEnrollment will have the same state when launching this new functionality. | Fix: Replace controls[2].note's first sentence with 'Default value Enabled; at express voice enrolment launch, organisations with EnrollVoice already Disabled inherited Disabled for PassiveVoiceEnrollment.' Add the same qualification after the default-value statement in Governance guidance, citing https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy
+- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls / consistency: Every control the governance checklist asks readers to check is represented in the controls table. | Found: Checklist: 'Open the dashboard in the Teams admin center' and 'Review the dashboard after policy changes'. The table contains only EnrollFace, EnrollVoice, PassiveVoiceEnrollment and custom AI policy assignment. | Fix: The dashboard review steps in At rollout and After rollout have no controls-table row. Remove those two checklist bullets; retain the existing prose describing the dashboard and its undocumented navigation.
 -->

@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap 580864"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=580864"
     kind: "roadmap"
+  - title: "MC1575196: Copilot Studio - Share workflows with co-owners for collaborative editing"
+    url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1575196"
+    kind: "message-center"
   - title: "Workflows overview (Microsoft Copilot)"
     url: "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview"
     kind: "learn"
@@ -39,6 +42,9 @@ sources:
     kind: "learn"
   - title: "Limit sharing"
     url: "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits"
+    kind: "learn"
+  - title: "Control how agents are shared"
+    url: "https://learn.microsoft.com/microsoft-copilot-studio/admin-sharing-controls-limits"
     kind: "learn"
   - title: "Manage Copilot Credits and capacity for Copilot Studio"
     url: "https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity"
@@ -59,7 +65,7 @@ controls:
       kind: "powershell"
       call: "Set-AdminPowerAppEnvironmentGovernanceConfiguration -EnvironmentName <EnvironmentId> -UpdatedGovernanceConfiguration $governanceConfiguration"
       docs: "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits"
-    note: "Page names canvas apps, solution-aware cloud flows and agent flows, and agents; it does not mention Copilot Studio workflows. Existing alternative, not confirmed for workflows."
+    note: "Page names canvas apps, solution-aware cloud flows and agent flows, and agents; it does not mention Copilot Studio workflows. Not confirmed for workflows. Agent sharing limits apply only to agents that require authentication."
   - governs: "Credit capacity allocated to an environment and where it draws when that runs out"
     scope: "environment"
     ui:
@@ -73,7 +79,7 @@ controls:
     note: "Role: Power Platform Administrator, Global Administrator or equivalent. When the environment has no Copilot Credits available, new workflow runs, including test runs, are blocked until credits are available."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-25"
+updated: "2026-12-01"
 roadmapModified: "2026-11-19T21:30:10"
 changes:
   - date: "2026-11-20"
@@ -86,19 +92,23 @@ changes:
     note: "Corrected the capacity-exhaustion wording to Learn's: new workflow runs, including test runs, are blocked when the environment has no Copilot Credits available. Also extended two control paths and removed an unsupported impact sentence."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
-version: 2
+  - date: "2026-12-01"
+    note: "Added Microsoft's notice MC1575196 (general availability by December 18, 2026); noted that agent sharing limits apply only to agents requiring authentication; removed a Share-review checklist step and a control-gap sentence the table did not show."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
-  version: 2
+  date: "2026-12-01"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "d6893f2fd704a49c426dc4eaa9caf892"
+  hash: "f1a1754a3d3772ad5aefc8625de1e915"
 ---
 
 ## What's changing
@@ -107,7 +117,7 @@ The roadmap item says makers will be able to share a Copilot Studio workflow wit
 
 Microsoft Learn does not describe sharing workflows yet, so what follows about its behaviour is the roadmap's description. For background, Learn describes workflows as an automation experience built in Copilot Studio and powered by the Microsoft Copilot harness, with a Workflows page for managing them and a visual designer for editing them.
 
-The record lists the item as In development with a target of December CY2026, release phase General Availability, for Worldwide (Standard Multi-Tenant) on the Web platform. No preview date is given. The target is Microsoft's plan, not a commitment.
+The record lists the item as In development with a target of December CY2026, release phase General Availability, for Worldwide (Standard Multi-Tenant) on the Web platform. No preview date is given. The target is Microsoft's plan, not a commitment. Microsoft's notice MC1575196, published on 2026-12-01, says the feature will reach general availability by December 18, 2026, and that the message is for awareness and no action is required.
 
 ## Why it matters
 
@@ -168,7 +178,6 @@ Microsoft has not stated what happens on arrival, and no source says existing wo
 
 ### After rollout
 
-- Ask owners of sensitive workflows to reopen Share and check who the workflow is shared with.
 - Watch Message center and the Workflows pages on Microsoft Learn for the documented sharing behaviour.
 
 ## Governance controls
@@ -178,12 +187,12 @@ Microsoft has not stated what happens on arrival, and no source says existing wo
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Who users can share flows and agents with, in managed environments</strong><br><small>Environment</small><br><small class="controls__note">Page names canvas apps, solution-aware cloud flows and agent flows, and agents; it does not mention Copilot Studio workflows. Existing alternative, not confirmed for workflows.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › managed environment › Edit Managed Environments › Manage sharing › Let people share solution-aware cloud flows <a href="https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AdminPowerAppEnvironmentGovernanceConfiguration -EnvironmentName &lt;EnvironmentId&gt; -UpdatedGovernanceConfiguration $governanceConfiguration</code> <a href="https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who users can share flows and agents with, in managed environments</strong><br><small>Environment</small><br><small class="controls__note">Page names canvas apps, solution-aware cloud flows and agent flows, and agents; it does not mention Copilot Studio workflows. Not confirmed for workflows. Agent sharing limits apply only to agents that require authentication.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › managed environment › Edit Managed Environments › Manage sharing › Let people share solution-aware cloud flows <a href="https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AdminPowerAppEnvironmentGovernanceConfiguration -EnvironmentName &lt;EnvironmentId&gt; -UpdatedGovernanceConfiguration $governanceConfiguration</code> <a href="https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Credit capacity allocated to an environment and where it draws when that runs out</strong><br><small>Environment</small><br><small class="controls__note">Role: Power Platform Administrator, Global Administrator or equivalent. When the environment has no Copilot Credits available, new workflow runs, including test runs, are blocked until credits are available.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Licensing › Products › Copilot Studio › Summary › Copilot Studio › Manage Copilot Credits › environment › Copilot Credits <a href="https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01</code> <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Learn documents no setting specific to sharing workflows at the time of writing (November 2026). The two rows are existing controls that an administrator uses for nearby behaviour; neither is confirmed to govern workflow sharing itself.
+The two rows are existing controls that an administrator uses for nearby behaviour; neither is confirmed to govern workflow sharing itself.
 
 The sharing limits apply only in managed environments, and their note says rules are enforced when users try to share and do not affect users who already have access. Rules can take up to an hour to be enforced. The capacity row governs what workflow runs can consume, not who can share a workflow. Learn's credit allocation tutorial says that if a published environment group rule governs Draw from the available capacity in my tenant, a change to an individual environment is rejected with the TenantPoolLockedByPolicy error, and the group rule has to be changed and republished.
 
@@ -200,11 +209,8 @@ cost: Variable. Workflows consume Copilot Studio capacity for each action they e
 impact: Medium. Makers who build workflows notice it first, as co-owners and as the people asked to review connections before sharing.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Risk assessment; Scope; Governance controls / applicability: Managed Environments sharing limits cover canvas apps, solution-aware cloud flows and agent flows, and agents in managed environments. | Found: In managed environments, admins can limit how broadly users can share canvas apps, flows, and agents. When selected: Users can share solution-aware cloud flows and agent flows with any number of individuals or security groups. | Fix: Add to controls[0].note: 'Agent sharing limits apply only to agents that require authentication.' Cite https://learn.microsoft.com/microsoft-copilot-studio/admin-sharing-controls-limits, which states that qualification. | Source: https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits
-- [supported, minor] controls[1].ui / admin-path: The capacity control is reached through Licensing > Products > Copilot Studio > Summary > Copilot Studio > Manage Copilot Credits > environment > Copilot Credits in the Power Platform admin center. | Found: Under the Copilot Studio heading, select Manage Copilot Credits or Manage sessions. In the allocation panel, select an environment and specify the number of Copilot Credits to allocate in the Copilot Credits textbox. | Fix: Keep the allocation path. Add to controls[1].note: 'In the same allocation panel, under Capacity overages, select Draw from the available capacity in my tenant and/or Bill to my pay-as-you-go billing plan to configure overage sources.' The printed path reaches allocation but omits the overage controls the row also describes. | Source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity
-- [supported, minor] controls[1].api / command: PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01 writes environment Copilot Credit allocations and tenant-pool enforcement. | Found: $apiBaseUrl = "https://api.powerplatform.com" $apiVersion = "2024-10-01" Invoke-RestMethod -Method Put ` -Uri "$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion" | Fix: Keep the call and add to controls[1].note: 'The request body identifies scope.environmentId and allocatedEntitlements.entitlementId MCSMessages, sets allocation.quantity, and sets enforcementRules with ruleType TenantPool and enabled true or false for tenant-capacity draw. The cited tutorial does not document a pay-as-you-go enforcement property.' | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist's Share access review and the stated workflow-specific control gap are represented in the controls table. | Found: Ask owners of sensitive workflows to reopen Share and check who the workflow is shared with. / Learn documents no setting specific to sharing workflows ... / The table contains only managed-environment sharing limits and credit capacity. | Fix: Remove the After rollout bullet asking owners to reopen Share, since that checklist control has no table row; the roadmap fact can remain in What's changing. Remove 'Learn documents no setting specific to sharing workflows at the time of writing (November 2026)' from Governance controls, since no both-null row represents that gap. Do not add rows.
+- [supported, minor] controls[1].api / command: PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01 sets environment credit allocations and tenant-capacity draw. | Found: All programmatic examples in this article use API version 2024-10-01. ... Invoke-RestMethod -Method Put ... -Uri "$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion" | Fix: Keep the API call. Append to controls[1].note: 'For entitlementId MCSMessages, the request body sets allocatedEntitlements[].allocation.quantity and allocatedEntitlements[].enforcementRules with ruleType TenantPool and enabled to control tenant-capacity draw; scope.environmentId identifies the environment.' The cited tutorial documents these fields. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
 -->

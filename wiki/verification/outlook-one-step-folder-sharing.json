@@ -1,0 +1,716 @@
+{
+  "slug": "outlook-one-step-folder-sharing",
+  "roadmapId": 557680,
+  "title": "Outlook: share a mail folder in one step, with permissions applied to its parent folders",
+  "status": "held",
+  "date": "2026-12-01",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-01",
+    "reasons": [
+      "1 blocking finding (claim 43)"
+    ]
+  },
+  "counts": {
+    "claims": 54,
+    "confirmed": 52,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 0,
+    "minor": 9
+  },
+  "summary": "Hold: the REST removal URL is not qualified for GCC High and DoD, which require different hosts. The roadmap facts and PowerShell removal command are supported; licensing, policy navigation and conflicting audit guidance need smaller corrections.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "record",
+      "claim": "Outlook supports sharing a mail folder in a single step.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Outlook will simplify this by allowing users to share a folder in a single step",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "Sharing a folder automatically applies the required permissions to its parent folders.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "automatically applying the required permissions to its parent folders",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Users see which folders, including parent folders, will be shared before sharing.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Before sharing, users will clearly see which folders (including parent folders) will be shared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The previous sharing process required manually sharing each parent folder.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Today, sharing a folder requires manually sharing each parent folder in the hierarchy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing; Why it matters; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists General Availability and Preview as release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Desktop and Web as platforms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: products; Scope",
+      "type": "record",
+      "claim": "The roadmap product is Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: clouds; Scope; Open questions",
+      "type": "record",
+      "claim": "The record lists GCC, GCC High and DoD, without listing Worldwide.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: troubleshooting article",
+      "type": "behaviour",
+      "claim": "The troubleshooting article requires granting access to the shared folder and every parent, not just the shared folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/exchange/outlook-issues/cannot-access-another-mailbox-folder",
+      "quote": "the user has to grant the other person access to the specific folder that the user wants to share and also to all other parent folders in the folder hierarchy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: troubleshooting example",
+      "type": "behaviour",
+      "claim": "The article's Invoices example requires permissions on Invoices, Inbox and the parent Mailbox folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/exchange/outlook-issues/cannot-access-another-mailbox-folder",
+      "quote": "user B has to grant permissions to user A for the following folders in Outlook:\n- The Invoices subfolder\n- The Inbox folder\n- The parent Mailbox folder",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: root-folder note",
+      "type": "role",
+      "claim": "The article requires at least Folder visible permissions for the default role on the root Mailbox folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/exchange/outlook-issues/cannot-access-another-mailbox-folder",
+      "quote": "The root folder (the Mailbox folder) in Outlook must be assigned at least Folder visible permissions for the default role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; front matter: changes",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the one-step flow itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook one-step folder sharing parent folders permissions default licensing 557680; Outlook \"one-step\" \"sharing\". Opened the cited folder-access troubleshooting and folder-permission restriction articles; neither describes this flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Why it matters; Risk assessment; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not stated which permission level the one-step flow grants to parent folders.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook one-step folder sharing parent folders permissions default licensing 557680; \"one-step folder sharing\" permissions license default. Opened cannot-access-another-mailbox-folder and the folder-permission restriction article; no one-step permission level was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether stopping a one-step share removes the automatically added parent permissions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook one-step folder sharing disable tenant policy parent folder permission remove unshare. Opened the cited folder-access troubleshooting and restriction pages and Remove-MailboxFolderPermission; none describes automatic one-step unsharing cleanup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default on arrival and whether administrators must act to expose the flow are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook one-step folder sharing parent folders permissions default licensing 557680; \"one-step folder sharing\" permissions license default. Read the roadmap and cited Outlook articles; none states rollout defaults or an enabling requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Scope: Product and platforms; Open questions",
+      "type": "absence",
+      "claim": "The specific Outlook clients receiving the one-step flow are not stated beyond Desktop and Web.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook one-step folder sharing parent folders permissions default licensing 557680; Outlook \"one-step\" \"sharing\". Read the roadmap and restriction article; the latter names clients for its existing control, not for the one-step flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No new identity or sign-in path is described for this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook one-step folder sharing parent folders permissions default licensing 557680. Read the roadmap description and cited Outlook folder-access and restriction articles; none describes a new identity or sign-in mechanism for this flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Folder owners grant access to users they choose.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions",
+      "quote": "users who have owner permissions on a mailbox folder can change those permissions to grant access to other users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Whether a recipient can read items in a parent folder depends on the access rights granted there.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-mailboxfolderpermission?view=exchange-ps",
+      "quote": "The AccessRights parameter specifies the permissions that you want to add for the user on the mailbox folder.\nReadItems: The user can read items within the specified folder.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/powershell/module/exchangepowershell/add-mailboxfolderpermission?view=exchange-ps to sources for the distinction between folder visibility and reading items."
+    },
+    {
+      "n": 23,
+      "where": "Scope: Who can share",
+      "type": "role",
+      "claim": "Users with owner permissions on a mailbox folder can change its permissions to grant others access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions",
+      "quote": "users who have owner permissions on a mailbox folder can change those permissions to grant access to other users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is unknown rather than the entitlement of the existing product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Each user who accesses the Exchange Online service must be assigned to a subscription plan, and each user subscription has its own mailbox.",
+      "severity": "minor",
+      "fix": "Set licensing.model to included. Replace the licensing notes and opening licensing paragraph with: 'Each user accessing Exchange Online must be assigned an Exchange Online subscription plan. Microsoft has not published a licensing requirement specific to one-step folder sharing as of December 2026.' Cite https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description. In the cost rationale, replace 'licensing for this feature is not yet published' with 'no licensing requirement specific to this feature is published'."
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Cloud Policy supports most Microsoft 365 subscriptions that include Microsoft 365 Apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Cloud Policy supports most Microsoft 365 subscription plans that include Microsoft 365 Apps. Check your licensing documentation for specific requirements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "Cloud Policy for Microsoft 365 Apps for business supports only privacy-control policy settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "You can create a policy configuration for Microsoft 365 Apps for business, but only policy settings related to privacy controls are supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope: Admin roles; Governance controls",
+      "type": "role",
+      "claim": "Office Apps Administrator, Security Administrator and Global Administrator can manage Cloud Policy, with Office Apps Administrator recommended.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "You can use the following built-in Microsoft Entra roles for accessing and managing the feature:\nOffice Apps Administrator (Recommended)\nSecurity Administrator\nGlobal Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "Microsoft 365 Apps admin center > Customization > Policy Management reaches the folder-permission policy configurations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions",
+      "quote": "To view a list of policy configurations, select Customization > Policy Management.\nCreate a new policy configuration, and select the applicable scope.",
+      "severity": "minor",
+      "fix": "Expand the path to 'Customization > Policy Management > Create > Choose the scope > Configure Settings > Do not allow users to change permissions on folders'. Retain the note that Turn off sharing recommendation and Control Calendar Sharing must also be enabled. The wizard labels are documented at the already cited https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy."
+    },
+    {
+      "n": 29,
+      "where": "controls[0].api; Governance controls: first row",
+      "type": "absence",
+      "claim": "No API or PowerShell operation is documented for setting this Cloud Policy configuration.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Cloud Policy service API PowerShell policy configuration Do not allow users to change permissions on folders; Cloud Policy service Microsoft Graph officeConfiguration policyConfigurations API PowerShell. Opened Cloud Policy overview; Graph results concern Intune, not this service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Each Cloud Policy configuration is scoped to a set of users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions",
+      "quote": "Each policy configuration is scoped to a set of users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].note; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The documented restriction procedure enables Do not allow users to change permissions on folders.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions",
+      "quote": "Enable each of the following policies:\n- Turn off sharing recommendation\n- Do not allow users to change permissions on folders\n- Control Calendar Sharing",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The documented restriction procedure enables Turn off sharing recommendation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions",
+      "quote": "Enable each of the following policies:\n- Turn off sharing recommendation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].note; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The documented restriction procedure enables Control Calendar Sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions",
+      "quote": "Enable each of the following policies:\n- Turn off sharing recommendation\n- Do not allow users to change permissions on folders\n- Control Calendar Sharing",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].governs; Governance controls: Cloud Policy explanation",
+      "type": "behaviour",
+      "claim": "The Cloud Policy procedure removes the Permissions tab for targeted users in classic Outlook, new Outlook and Outlook on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions",
+      "quote": "Restrict users from changing folder permissions in classic Outlook, new Outlook, and Outlook on the Web\nUse the following steps to remove the Permissions tab from the folder context menu for the targeted users:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether this existing Permissions-tab restriction also hides the new one-step flow.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook one-step folder sharing disable tenant policy parent folder permission remove unshare. Opened restrict-users-from-modifying-folder-permissions and overview-cloud-policy; they document the Permissions tab but do not describe the new flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A Cloud Policy configuration change can take up to 90 minutes to reach Outlook clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions",
+      "quote": "After a policy configuration is created or changed, it can take up to 90 minutes for the change to be applied to the Outlook clients.",
+      "severity": "minor",
+      "fix": "Add to the timing bullet: 'The Cloud Policy overview also says policies apply only when the Office app is restarted; restart Outlook before testing.' The qualification is at the already cited https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy#how-the-policy-configuration-is-applied."
+    },
+    {
+      "n": 37,
+      "where": "Governance controls: classic Outlook registry paragraph",
+      "type": "behaviour",
+      "claim": "For classic Outlook, DisableEditPermissions is documented as a registry restriction set directly or through Group Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions",
+      "quote": "Either directly or through Group Policy, set the value of the following registry entries to 1:\nHKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\Office\\16.0\\Outlook\\Options\\Folders\\DisableEditPermissions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls: classic Outlook registry paragraph",
+      "type": "behaviour",
+      "claim": "The same classic-Outlook procedure documents DisableEditDefaultUserPermissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions",
+      "quote": "HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\Office\\16.0\\Outlook\\Options\\Folders\\DisableEditDefaultUserPermissions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls: classic Outlook registry paragraph",
+      "type": "behaviour",
+      "claim": "The registry method leaves the Permissions tab visible but disables its modification options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions",
+      "quote": "users can still view the Permissions tab in a folder's Properties dialog box. However, the options to modify folder permissions are disabled (grayed out).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].api; Governance controls: second row; Governance guidance",
+      "type": "command",
+      "claim": "Remove-MailboxFolderPermission -Identity <mailbox>:\\<folder> -User <user> removes the user's permissions on the identified folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/remove-mailboxfolderpermission?view=exchange-ps",
+      "quote": "Remove-MailboxFolderPermission -Identity kim@contoso.com:\\Training -User john@contoso.com\nThis example removes John's permissions to the Training folder in Kim's mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "The cmdlet removes all of the user's permissions on one specified folder, not selected rights or an entire folder hierarchy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/remove-mailboxfolderpermission?view=exchange-ps",
+      "quote": "You can't use this cmdlet to selectively remove permissions from a user on a mailbox folder. The cmdlet removes all permissions that are assigned to the user on the specified folder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].ui; controls[2].ui; Governance controls: second and third rows",
+      "type": "absence",
+      "claim": "No admin-center UI for removing a user's permissions on an individual mailbox mail folder is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Exchange admin center individual mailbox folder permissions remove user UI; Outlook remove user folder permissions Permissions tab remove sharing mailbox folder. Opened Remove-MailboxFolderPermission and MailboxFolderPermission endpoint; no admin-center procedure was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2].api; Governance controls: third row",
+      "type": "command",
+      "claim": "POST https://outlook.office365.com/adminapi/v2.0/<TenantID>/MailboxFolderPermission is the REST removal URL for the briefing's cloud scope without qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/exchange/reference/admin-api-get-started#supported-environments-and-base-urls",
+      "quote": "Each environment uses a different base URL for requests\nMicrosoft 365 or Microsoft 365 GCC | https://outlook.office365.com\nMicrosoft 365 GCC High | https://outlook.office365.us\nMicrosoft 365 DoD | https://outlook-dod.office365.us",
+      "severity": "blocker",
+      "fix": "Keep the printed call but add to controls[2].note: 'The URL shown is for GCC. For GCC High use POST https://outlook.office365.us/adminapi/v2.0/<TenantID>/MailboxFolderPermission; for DoD use POST https://outlook-dod.office365.us/adminapi/v2.0/<TenantID>/MailboxFolderPermission.' Cite https://learn.microsoft.com/exchange/reference/admin-api-get-started#supported-environments-and-base-urls. Apply the same qualification to the rendered row."
+    },
+    {
+      "n": 44,
+      "where": "controls[2].note; Governance controls",
+      "type": "availability",
+      "claim": "The Exchange Online Admin API endpoint is in preview and is not available in all organizations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/reference/admin-api-endpoints-mailbox-folder-permission",
+      "quote": "The features described in this article are currently in Preview, aren't available in all organizations, and are subject to change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[2].note; Governance controls: third row",
+      "type": "command",
+      "claim": "The REST endpoint can execute Remove-MailboxFolderPermission with Identity and User.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/reference/admin-api-endpoints-mailbox-folder-permission",
+      "quote": "\"CmdletInput\": {\n  \"CmdletName\": \"Remove-MailboxFolderPermission\",\n  \"Parameters\": {\n    \"Identity\": \"alex@contoso.com:\\\\Calendar\",\n    \"User\": \"delegate1@contoso.com\",",
+      "severity": "minor",
+      "fix": "Make the deciding body properties explicit in controls[2].note: 'The request body sets CmdletInput.CmdletName to Remove-MailboxFolderPermission and supplies CmdletInput.Parameters.Identity and CmdletInput.Parameters.User.' Retain the preview and cloud-host qualifications."
+    },
+    {
+      "n": 46,
+      "where": "controls[3]; Governance controls: fourth row; Open questions",
+      "type": "absence",
+      "claim": "No tenant-wide UI or API switch specific to one-step sharing or automatic parent-folder permissions is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook one-step folder sharing disable tenant policy parent folder permission remove unshare; Set-OwaMailboxPolicy folder sharing parent folders one step disable permissions. Read restriction article, Cloud Policy overview and Exchange PowerShell excerpts; no specific switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Added permissions to folder has the audit operation name AddFolderPermissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities#exchange-mailbox-activities",
+      "quote": "Added permissions to folder | AddFolderPermissions | A folder permission was added.",
+      "severity": "minor",
+      "fix": "Replace the audit-review bullet with: 'Review folder-permission audit records on sensitive mailboxes. The audit activity catalog lists Added permissions to folder (AddFolderPermissions) and Modified folder permission (ModifyFolderPermissions), while Manage mailbox auditing says these actions are included in UpdateFolderPermissions and are not audited separately.' Both https://learn.microsoft.com/purview/audit-log-activities and https://learn.microsoft.com/purview/audit-mailboxes are already cited."
+    },
+    {
+      "n": 48,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Modified folder permission has the audit operation name ModifyFolderPermissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities#exchange-mailbox-activities",
+      "quote": "Modified folder permission | ModifyFolderPermissions | A folder permission was changed.",
+      "severity": "minor",
+      "fix": "Use the replacement audit-review bullet given for Added permissions to folder, reporting that https://learn.microsoft.com/purview/audit-mailboxes says ModifyFolderPermissions is included in UpdateFolderPermissions and is not audited separately."
+    },
+    {
+      "n": 49,
+      "where": "Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "Mailbox auditing lists UpdateFolderPermissions for admin, delegate and owner sign-ins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-mailboxes#sign-in-types-and-mailbox-actions",
+      "quote": "UpdateFolderPermissions | A folder permission was changed. Folder permissions control which users in your organization can access folders in a mailbox and the messages located in those folders. | ✔^\\*^ | ✔^\\*^ | ✔^\\*^",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance: Before rollout, pilot mailbox",
+      "type": "admin-path",
+      "claim": "The Inbox and mailbox root have permission UI that can be inspected during a pilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/outlook/user-interface/cannot-copy-this-folder-because-it-may-contain-private-items#workaround",
+      "quote": "Right-click the top-level folder, and then select Folder Permissions.\nRight-click the folder that you want to move, and then select Properties.\nOn the Permissions tab",
+      "severity": "minor",
+      "fix": "Replace the pilot instruction after the colon with: 'share a subfolder of the Inbox; in classic Outlook, right-click Inbox > Properties > Permissions, and right-click the mailbox root > Folder Permissions, to inspect the grants.' Cite https://learn.microsoft.com/troubleshoot/outlook/user-interface/cannot-copy-this-folder-because-it-may-contain-private-items#workaround for these existing inspection paths, without implying that it documents the one-step flow."
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The troubleshooting article attributes the Unable to open default folders error to insufficient mailbox-folder permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/exchange/outlook-issues/cannot-access-another-mailbox-folder",
+      "quote": "Unable to open default folders-you do not have permissions to logon\nThis issue occurs if the user doesn't have sufficient permissions to access the mailbox folder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes the automatic permission changes as part of a user-initiated share, not as an autonomous action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "allowing users to share a folder in a single step, automatically applying the required permissions to its parent folders. Before sharing, users will clearly see which folders (including parent folders) will be shared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist instructs readers to review audit records, but the controls table has no corresponding audit control.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Review audit records for Added permissions to folder (AddFolderPermissions) and Modified folder permission (ModifyFolderPermissions) on sensitive mailboxes. The four control rows cover sharing restrictions, PowerShell removal, REST removal and a tenant switch, not audit review.",
+      "severity": "minor",
+      "fix": "Remove the audit-review bullet from the governance checklist rather than adding an unverified control row. This also resolves the two audit-catalog findings on that bullet; retain the existing UpdateFolderPermissions statement in Governance controls."
+    },
+    {
+      "n": 54,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licensing requirement specific to one-step folder sharing is published as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook one-step folder sharing license Exchange Online service description plans. Opened Exchange Online service description and read its plans, feature table and footnotes; it gives product requirements but does not name one-step sharing. The roadmap names no licence.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-01T14:14:15.551Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=557680",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/troubleshoot/exchange/outlook-issues/cannot-access-another-mailbox-folder",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-log-activities",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-mailboxes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/remove-mailboxfolderpermission?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/reference/admin-api-endpoints-mailbox-folder-permission",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users can change folder permissions in classic Outlook, new Outlook and Outlook on the web",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/restrict-users-from-modifying-folder-permissions",
+        "reachable": true,
+        "segments": [
+          "Customization",
+          "Policy Management"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Removing a user's access to one mailbox folder, including a parent folder opened by a share",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/remove-mailboxfolderpermission?view=exchange-ps",
+        "reachable": true,
+        "token": "Remove-MailboxFolderPermission",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Removing a user's access to a mailbox folder through REST",
+        "docs": "https://learn.microsoft.com/exchange/reference/admin-api-endpoints-mailbox-folder-permission",
+        "reachable": true,
+        "token": "outlook.office365.com/adminapi/v2.0/<TenantID>/MailboxFolderPermission",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -17,7 +17,7 @@ impact: "medium"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "mixed"
+  model: "included"
   notes: "Copilot in PowerPoint is usable without the Microsoft 365 Copilot add-on (Basic) and in full with it (Premium), per the Microsoft Copilot overview. Which of these includes the image model choice is not yet published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["powerpoint","m365-copilot","model-selector","image-generation","m365-admin-center","microsoft-graph"]
@@ -71,19 +71,23 @@ changes:
     note: "New briefing for the web roadmap item: image model choice in Copilot in PowerPoint, the image generation setting and its Graph call."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 57 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected: Auto is described as the roadmap's dynamic selection rather than per request; the same-prompt comparison is removed; licensing model is now included (Copilot in PowerPoint's Basic and Premium tiers)."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 57 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 57
-  confirmed: 54
-  unconfirmed: 3
+  confirmed: 55
+  unconfirmed: 2
   contradicted: 0
-  attempts: 1
-  hash: "d8ae02225200c9c44b65f8c53c0d1c99"
+  attempts: 0
+  hash: "b98783cbefbda620140bce1b14e63def"
 ---
 
 ## What's changing
@@ -96,7 +100,7 @@ The roadmap record for this item (559477, PowerPoint on the web, Worldwide) show
 
 ## Why it matters
 
-Model choice puts the decision in the hands of each user, and Auto hands it back to Microsoft per request. For a service owner the main question is where the prompt and any image being edited are processed. Microsoft's AI models overview puts Black Forest Labs FLUX and Azure OpenAI in the category of models "hosted on Azure and provided to customers directly by Microsoft", offered under Microsoft's Data Protection Addendum, where "Data does not leave Microsoft".
+Model choice puts the decision in the hands of each user, and Auto uses smart, dynamic selection, per the roadmap. For a service owner the main question is where the prompt and any image being edited are processed. Microsoft's AI models overview puts Black Forest Labs FLUX and Azure OpenAI in the category of models "hosted on Azure and provided to customers directly by Microsoft", offered under Microsoft's Data Protection Addendum, where "Data does not leave Microsoft".
 
 Microsoft has not stated what happens on arrival if nobody acts, and no source says existing image generation in PowerPoint changes behaviour. Expect support questions about why images differ between models, and decide whether training material should name the models.
 
@@ -109,10 +113,10 @@ Microsoft has not stated what happens on arrival if nobody acts, and no source s
 - No change documented: the feature adds a choice inside an existing Copilot experience and Microsoft describes no new sign-in, connection or permission.
 
 **Autonomy & actions**
-- Auto selects a model per request without the user choosing. The output is an image placed in the user's presentation; the roadmap describes nothing that acts outside the deck.
+- Auto selects a model dynamically, per the roadmap. The output is an image placed in the user's presentation; the roadmap describes nothing that acts outside the deck.
 
 **Change & support**
-- Different models give different results for the same prompt, which can change the look of decks that teams produce. The **Copilot image generation** setting allows or prevents "supported image-generation experiences"; Microsoft does not list PowerPoint among them, so test it before relying on it as the off switch.
+- Expect model choice to affect the look of decks that teams produce. The **Copilot image generation** setting allows or prevents "supported image-generation experiences"; Microsoft does not list PowerPoint among them, so test it before relying on it as the off switch.
 
 ## Cost and licensing
 
@@ -171,10 +175,9 @@ cost: Low. Copilot in PowerPoint comes with the Basic experience or the Microsof
 impact: Medium. Users who generate or edit images with Copilot in PowerPoint on the web see a new model choice; other users and admins see nothing new.
 -->
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; Risk assessment: Autonomy & actions / behaviour: Auto selects a model separately per request. | Found: Searched: PowerPoint Copilot Auto image model selects per request different results same prompt. Read roadmap, June 16 release-note excerpt and Cowork model documentation. The roadmap states dynamic selection, not its cadence; Cowork is a different feature. | Fix: Replace 'Auto hands it back to Microsoft per request' with 'Auto uses smart, dynamic selection, per the roadmap'. Replace 'Auto selects a model per request without the user choosing' with 'Auto selects a model dynamically, per the roadmap'.
-- [unsupported, major] Risk assessment: Change & support; Governance guidance / behaviour: Different image models give different results for the same prompt. | Found: Searched: PowerPoint Copilot Auto image model selects per request different results same prompt. Read AI models overview and June 16 release-note excerpt: they describe differing strengths and rendering quality, not an identical-prompt result comparison. | Fix: Replace 'Different models give different results for the same prompt, which can change the look of decks that teams produce' with 'Expect model choice to affect the look of decks that teams produce'. The service-desk advice that images can differ may remain as advice.
-- [unsupported, blocker] front matter: licensing.model / licensing: The image model choice has a mixed licensing model. | Found: Searched: Copilot PowerPoint image generation choose model Basic Premium license FLUX; PowerPoint image model licensing. Read Copilot overview and June 16 release-note excerpt. They establish product-level tiers, not mixed entitlement to the image model selector. | Fix: Set licensing.model to 'included', as the schema specifies for a new option inside a licensed product with published product-level entitlements. Retain the existing notes naming the Basic and Premium experiences and saying that which tier includes image model choice is not yet published.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: Prompts and images sent for editing go to the model the user or Auto picks. | Found: Searched: Copilot PowerPoint image model selection prompts reference images processing selected model; Copilot PowerPoint GPT Image Azure OpenAI data processing. Read roadmap, ai-models-overview and release notes; none specifies the routing of both editing inputs to the selected model. | Fix: Replace the first sentence with: 'The roadmap describes choosing an image model when creating or editing images with Copilot in PowerPoint.'
+- [unsupported, major] Governance guidance: At rollout / behaviour: Images can differ between GPT Image, Flux and Auto for the same prompt. | Found: Searched: Copilot PowerPoint GPT Image Flux same prompt image models differences. Read release-notes#june-16,-2026 and ai-models-overview; neither states a same-prompt comparison of these PowerPoint options. | Fix: Replace the service-desk bullet with: 'Brief the service desk that the roadmap describes GPT Image, Flux and Auto as image-model choices.'
 -->

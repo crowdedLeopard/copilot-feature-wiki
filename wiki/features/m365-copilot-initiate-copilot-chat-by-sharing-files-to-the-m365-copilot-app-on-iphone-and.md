@@ -72,10 +72,12 @@ changes:
     note: "Corrected after verification: Intune app protection now stated as listed for Microsoft Copilot on iOS, and the Integrated Apps control described as blocking organisational Copilot Chat access, not as removing the app or the only tenant control."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-24"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"

@@ -152,17 +152,19 @@ changes:
     note: "Corrected: the model-driven app Work IQ setting now lists its SaveSettingValue API; removed two checklist items without control rows; narrowed the environment copy or move limit and the view signal wording."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 99 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-25"
+  status: "held"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 96
+  claims: 99
+  confirmed: 98
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "03f8091109047fb2d2c591d8a5e649b8"
 ---
 
@@ -248,9 +250,11 @@ Not yet documented: a licence requirement or price specific to the semantic mode
 - Which audit events record changes to a model's tables, signals or glossary? Microsoft's semantic model articles list none.
 - Which environments get the new semantic model experience, beyond the version and solution requirements stated for it?
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Open questions: index storage, second clause / absence: Whether semantic indexes are billed in the same way as other Dataverse search indexes remains an open documentation question. | Found: All Dataverse indexes are reported at the Dataverse database capacity rate. ... It includes data from all searchable, retrievable, and filterable fields of the tables you indexed for your environment and Copilot semantic indexes. | Fix: Replace the second Open questions bullet with 'How much index storage does an individual semantic model consume?' Remove the billing question: https://learn.microsoft.com/power-platform/admin/capacity-storage explicitly includes Copilot semantic indexes in DataverseSearch and states that all Dataverse indexes are reported at the Dataverse database capacity rate, as the Cost and licensing section already says. | Source: https://learn.microsoft.com/power-platform/admin/capacity-storage
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Power Apps model route through Configure > Manage signals reaches model-wide signal settings. | Found: Open the model and select Configure. Under Manage signals, turn the relevant signal On or Off. | Fix: Complete controls[2].ui.path and its rendered counterpart as 'environment > More > Discover all > AI > Semantic models > model > Configure > Manage signals > signal > On or Off'. Keep the existing note that per-table, view and relationship controls are on Configure. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals
-- [supported, minor] controls[7].ui; Governance controls table / admin-path: Power Apps > Apps > app > Edit > Settings > Features > Enable Microsoft 365 Copilot in model-driven apps controls app participation. | Found: select Apps. Find the app that you want to manage, and then select Edit. ... select Settings. Select Features. Set Enable Microsoft 365 Copilot in model-driven apps to On or Off. | Fix: Keep the cited route, but add to controls[7].note and the rendered note: 'The model-driven app setup article labels this option Microsoft Copilot in model-driven apps; the Work IQ default-settings article calls it Enable Microsoft 365 Copilot in model-driven apps.' Both pages are already cited: https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot and https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings
+- [supported, minor] controls[2].ui / admin-path: The Power Apps model route ending Configure > Manage signals reaches model-wide signal settings. | Found: Open the model and select Configure. 2. Under Manage signals, turn the relevant signal On or Off. | Fix: Complete controls[2].ui.path and the rendered route as 'environment > More > Discover all > AI > Semantic models > model > Configure > Manage signals > signal > On or Off'. The current route stops on the right page but before its toggle. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals
+- [supported, minor] controls[7].ui / admin-path: Power Apps > Apps > app > Edit > Settings > Features > Enable Microsoft 365 Copilot in model-driven apps controls app participation. | Found: Select Apps. ... select Edit. ... select Settings. 5. Select Features. 6. Set Enable Microsoft 365 Copilot in model-driven apps to On or Off. | Fix: Keep the cited path. Add to controls[7].note and the rendered note: 'The model-driven app setup article labels this option Microsoft Copilot in model-driven apps; the Work IQ default-settings article calls it Enable Microsoft 365 Copilot in model-driven apps.' Both https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot and https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings are already cited. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings
 -->

@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap item 500381"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=500381"
     kind: "roadmap"
+  - title: "Microsoft 365 Roadmap item 500380"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=500380"
+    kind: "roadmap"
   - title: "IT Admins - Private channels in Microsoft Teams"
     url: "https://learn.microsoft.com/microsoftteams/private-channels"
     kind: "learn"
@@ -112,19 +115,23 @@ changes:
     note: "Corrected the Teams admin center path for the private channel creation setting to include Edit, and noted that Add-TeamChannelUser is a Public Preview cmdlet."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 70 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-01"
+    note: "Removed the open question on adaptive retention scopes, which Microsoft's adaptive scopes page answers, and the checklist step with no matching control; added the Worldwide roadmap item 500380 as a source."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-01"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
+  claims: 69
   confirmed: 68
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "7a756634cf970b36dd1a18f5650e80e5"
+  contradicted: 1
+  attempts: 0
+  hash: "95169575c450a880e9e699bff14c2f8b"
 ---
 
 ## What's changing
@@ -180,7 +187,6 @@ For government tenants the timing matters as much as the mechanism. The Learn pa
 
 ### Before rollout
 - Run `Get-TenantPrivateChannelMigrationStatus` (Teams admin) to see whether migration has started in your tenant.
-- List the retention policies on the **Teams private channel messages** location and note their retention type and duration (compliance admin).
 - Create a retention policy on the **Teams channel messages** location for the parent teams whose private channels need different retention, and exclude those teams from the existing channel policy (compliance admin).
 - Decide whether the **Create private channels** setting in Teams policies should stay on for everyone, now that teams can hold many more of them (Teams admin).
 
@@ -218,7 +224,6 @@ For government tenants the timing matters as much as the mechanism. The Learn pa
 - When does migration start and finish for GCC, GCC High and DoD tenants, given that the Learn page still says special clouds get the higher limits later? Watch Message center and the [private channels page](https://learn.microsoft.com/microsoftteams/private-channels).
 - Do the higher channel and member limits and channel meetings arrive as soon as a tenant's migration status reads Completed, or separately? The Learn page does not say.
 - Which mailbox should eDiscovery target for post-migration private channel messages: the group mailbox the private channels and retention pages name, or the dedicated private channel mailbox the eDiscovery pages name?
-- How do adaptive retention scopes treat private channels after migration? Microsoft's retention page describes inheritance only for the parent team.
 
 <!-- rationale
 risk: Medium. After migration, new private channel messages fall under the parent team's Teams channel messages retention policy, not the user-scoped policies that covered them before, so coverage changes unless compliance admins rescope.
@@ -226,12 +231,9 @@ cost: Low. Private channels are part of the Teams plans for GCC, GCC High and Do
 impact: Medium. Compliance, eDiscovery and Teams admins carry the work; channel owners notice the higher channel and member limits and channel meetings.
 -->
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: adaptive retention scopes / absence: The treatment of private channel messages under adaptive retention scopes after migration remains an unanswered governance question. | Found: Microsoft 365 Groups - applies to: ... Teams channel messages (standard, shared, and private post-migration) | Fix: Remove the final Open questions bullet: Microsoft's Adaptive scopes page explicitly lists post-migration private channel messages under the Microsoft 365 Groups adaptive scope type. | Source: https://learn.microsoft.com/purview/purview-adaptive-scopes
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: Microsoft lists the same feature for Worldwide under roadmap item 500380. | Found: Record 500380: "title": "Microsoft Teams: Private channels increased limits and transition to group compliance"; "clouds": ["Worldwide (Standard Multi-Tenant)"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=500380 to sources for the Worldwide item, target and platform comparison.
-- [supported, minor] controls[0].ui / admin-path: The printed Purview route reaches the static Teams channel message retention location. | Found: If you chose Static: On the Choose locations to apply the policy page, select one or more locations: ... Teams channel message ... By default, all teams and all users are selected, but you can refine this by selecting the Choose and Exclude options. | Fix: Expand the route to Microsoft Purview portal > Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams channel message > Choose > team. The current route reaches the correct location but omits wizard page labels and stops before selecting the teams the row says it governs. | Source: https://learn.microsoft.com/purview/create-retention-policies
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist tells administrators to inventory existing Teams private channel messages retention policies, but the table has no control row covering that location. | Found: List the retention policies on the Teams private channel messages location ... [Table:] Which teams a Teams channel messages retention policy covers ... Covers private channel messages post-migration only | Fix: The Before rollout step beginning 'List the retention policies on the Teams private channel messages location' has no corresponding control row; the existing retention row explicitly covers the post-migration location only.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The retention location is reached through Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Static > Teams channel message in Microsoft Purview. | Found: If you chose Static: On the Choose locations to apply the policy page, select one or more locations: Teams channel message | Fix: Expand the path to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams channel message > Choose'. The cited page gives the omitted wizard headings/default and the Choose option for selecting teams; the printed steps are otherwise correct. | Source: https://learn.microsoft.com/purview/create-retention-policies
+- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist instructs administrators to assign channel owners, but the controls table has no row for that control. | Found: add an owner to each ownerless channel still in use with `Add-TeamUser` and `Add-TeamChannelUser`. The table instead lists retention scope, private-channel creation, migration progress and migration deferral. | Fix: Replace the owner-assignment instruction in the At rollout checklist with 'Re-run `Get-TenantPrivateChannelMigrationStatus` and review any channels reported under RequiresAdminAttention.' Owner assignment has no corresponding controls-table row; do not add a row as part of this correction.
 -->

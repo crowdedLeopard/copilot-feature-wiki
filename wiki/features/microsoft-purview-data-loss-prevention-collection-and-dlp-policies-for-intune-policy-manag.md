@@ -121,15 +121,17 @@ changes:
     note: "Correction: the collection policies row now cites the Create and deploy collection policies page, which gives the + Create policy and + Add activities steps."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-11-25"
+  date: "2026-12-01"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -107,15 +107,17 @@ changes:
     note: "Corrected the Contact admin description: it shows admin details, and Send email opens the viewer's email software with the admins' aliases prefilled; it does not send a message."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-28"
+  date: "2026-12-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
   contradicted: 0
   attempts: 0

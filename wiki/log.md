@@ -1338,3 +1338,12 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-01 lint: 1247 briefings ok, 0 errors (0 quarantined), 31 warnings, 1294 notes; 1309 checked, 0 awaiting correction, 20 held
 - 2026-12-01 index: 1246 briefings, 1 archived, 62 concepts indexed
 - 2026-12-01 digest: 2026-w49 written (592 updated briefings)
+- 2026-12-01 message-center: 808 posts read (federated credential (GitHub Actions OIDC)), 562 in scope and published, 2 new, 0 changed, 227 outside the topics, 19 withheld by the tenant screen (12 targeted-wording, 3 tenant-word, 1 tenant-domain, 1 email-address, 3 guid); 698 in the ledger, 23 with an act-by date ahead (3s)
+- 2026-12-01 ingest: 2410 roadmap items fetched, 1901 in scope, 0 new, 0 changed, 656 queued for compile (copilot-studio 5, power-platform 2, governance 13, m365-copilot 139, modern-work 497; 0 review due; 1 refresh after a Message Center post), 254 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 0 archived, 2 briefed item(s) missing from the feed (1s)
+- 2026-12-01 source watch: 222 of 3404 Microsoft pages cited by 1308 live pages re-read in 55s (3182 read earlier today), 26 read for the first time, 3 changed (6 briefings queued for a re-check), 1 unreachable
+- 2026-12-01 compile: 22 briefings written, 1 concept page written and 1 declined, 0 rejected by schema, 0 not reached, 24 attempted (copilot, claude-opus-5.5, 2,740 AI credits)
+- 2026-12-01 verify: 47 checked (7 verified, 20 verified with gaps, 13 held, 7 not reached, 2 live page(s) held on re-check (source-changed 2; blockers: absence 1, licensing 1)) on copilot gpt-6.1-sol; stopped early: the run budget of 2000 AI credits was spent (VERIFY_MAX_RUN_CREDITS); 23 page(s) held in total
+- 2026-12-01 spend: 4,711 AI credits this run (2,740 writing, 1,971 checking); 22,995 of 15,000 today over 5 runs; next run not started: today's budget of 15,000 AI credits is spent (COMPILE_DAILY_CREDITS)
+- 2026-12-01 lint: 1257 briefings ok, 0 errors (0 quarantined), 33 warnings, 1298 notes; 1318 checked, 0 awaiting correction, 23 held
+- 2026-12-01 index: 1256 briefings, 1 archived, 61 concepts indexed
+- 2026-12-01 digest: 2026-w49 written (603 updated briefings)

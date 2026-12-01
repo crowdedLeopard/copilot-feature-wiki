@@ -3,8 +3,8 @@
   "roadmapId": 580864,
   "title": "Copilot Studio: share workflows with co-owners for collaborative editing",
   "status": "verified-with-gaps",
-  "date": "2026-11-25",
-  "version": 2,
+  "date": "2026-12-01",
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
   "attempts": 0,
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 60,
-    "confirmed": 59,
+    "claims": 64,
+    "confirmed": 64,
     "unconfirmed": 0,
-    "contradicted": 1,
+    "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 4
+    "minor": 1
   },
-  "summary": "The briefing accurately reports the planned sharing capability and the documented workflow billing and capacity enforcement. Minor corrections should complete the capacity control's instructions, qualify the general agent-sharing limits, and remove checklist and control-gap statements that have no table row.",
+  "summary": "The briefing accurately distinguishes the planned sharing capability from documented workflow billing and existing governance controls. The capacity API is valid, but its note should identify the request-body fields that set allocation and tenant-capacity draw.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope",
+      "where": "What's changing; title; summary; Scope",
       "type": "record",
-      "claim": "Microsoft plans to let makers share a Copilot Studio workflow with other users as co-owners.",
+      "claim": "Makers will be able to share workflows with other users as co-owners who can view them.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Makers can share a workflow with other users as co-owners so they can view, edit, and manage it.",
@@ -37,31 +37,20 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing",
+      "where": "What's changing; summary; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "Co-owners will be able to view the workflow.",
+      "claim": "Co-owners can edit the workflow.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Makers can share a workflow with other users as co-owners so they can view, edit, and manage it.",
+      "quote": "Co-owners can edit and run the workflow.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "Co-owners will be able to edit the workflow.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Co-owners can edit and run the workflow.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
       "where": "What's changing",
       "type": "record",
-      "claim": "Co-owners will be able to manage the workflow.",
+      "claim": "Co-owners can manage the workflow.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Makers can share a workflow with other users as co-owners so they can view, edit, and manage it.",
@@ -69,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "summary; What's changing; Risk assessment; rationale: cost",
+      "n": 4,
+      "where": "What's changing; summary; Risk assessment; rationales",
       "type": "record",
-      "claim": "Co-owners will be able to run the workflow.",
+      "claim": "Co-owners can run the workflow.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Co-owners can edit and run the workflow.",
@@ -80,10 +69,21 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What's changing; Scope: Where",
+      "n": 5,
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "Makers will be able to share from the workflows page.",
+      "claim": "Makers can share from the workflows page.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Share from the workflows page or the designer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "Makers can share from the designer.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Share from the workflows page or the designer.",
@@ -92,17 +92,6 @@
     },
     {
       "n": 7,
-      "where": "What's changing; Scope: Where",
-      "type": "record",
-      "claim": "Makers will be able to share from the designer.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Share from the workflows page or the designer.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "What's changing; Risk assessment; Governance guidance; rationale: impact",
       "type": "record",
       "claim": "The roadmap asks makers to review the workflow's connections before sharing.",
@@ -113,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "What's changing; Risk assessment; Governance guidance",
       "type": "record",
       "claim": "The roadmap asks makers to review connection permissions before sharing.",
@@ -124,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing; Governance guidance: After rollout",
+      "n": 9,
+      "where": "What's changing",
       "type": "record",
-      "claim": "Reopening Share will show who the workflow is shared with.",
+      "claim": "Reopening Share shows who the workflow is shared with.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "See who the workflow is shared with when reopening Share.",
@@ -135,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -146,21 +135,21 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: targetDate; summary; What's changing; Scope; Open questions",
+      "n": 11,
+      "where": "front matter: targetDate; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap targets December CY2026, rather than committing to availability then.",
+      "claim": "The roadmap target is December CY2026, presented as a plan rather than a commitment.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"December CY2026\", \"status\": \"In development\"",
+      "quote": "\"targetDate\": \"December CY2026\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The listed release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -168,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in this roadmap record.",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant) only.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -179,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Web is the only platform listed in this roadmap record.",
+      "claim": "The record lists the Web platform only.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -190,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "The record gives no preview date.",
+      "claim": "No preview date is given.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -201,18 +190,51 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "summary; What's changing",
-      "type": "absence",
-      "claim": "Microsoft's Learn documentation does not yet describe sharing Copilot Studio workflows with co-owners.",
+      "n": 16,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Microsoft's notice MC1575196 was published on 2026-12-01.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio workflows share co-owners sharing default rollout admin switch settings Power Platform API workflow table; \"workflows-experience\" \"share\" \"co-owner\". Opened flows-overview and flow-designer; results concerned prompts, agents and Power Automate cloud flows, not this feature.",
+      "source": "Message Center post MC1575196",
+      "quote": "Published 2026-12-01; last updated 2026-12-01",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1575196 says the feature will reach general availability by December 18, 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1575196",
+      "quote": "This feature will reach general availability by December 18, 2026.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1575196 is for awareness and requires no action.",
+      "status": "supported",
+      "source": "Message Center post MC1575196",
+      "quote": "This message is for awareness, and no action is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "summary; What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet document sharing Copilot Studio workflows with co-owners.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows share co-owners sharing connections permissions original owner leaves; workflows sharing co-owners licensing requirements December 2026. Opened Workflows overview, flow designer and FAQ for workflows; no workflow co-owner sharing instructions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Workflows are an automation experience built in Copilot Studio.",
@@ -223,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The workflows described here are powered by the Microsoft Copilot harness.",
+      "claim": "Workflows are powered by the Microsoft Copilot harness.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
       "quote": "Workflows are an automation experience built in Copilot Studio and powered by the Microsoft Copilot harness.",
@@ -234,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Workflows page lets makers manage workflows.",
+      "claim": "The Workflows page is used to manage workflows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
       "quote": "Use the Workflows page to review and manage your workflows.",
@@ -245,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Workflows can be edited in a visual designer.",
@@ -256,32 +278,32 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Why it matters; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "A workflow can start on a schedule without someone manually starting each run.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
-      "quote": "When a workflow is enabled, its trigger is active, so a new run starts whenever the trigger fires: on schedule, on a connector event, or when an agent calls it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Why it matters; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "A workflow can start on a connector event.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
-      "quote": "When a workflow is enabled, its trigger is active, so a new run starts whenever the trigger fires: on schedule, on a connector event, or when an agent calls it.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 24,
       "where": "Why it matters; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "A workflow can start when an agent calls it.",
+      "claim": "A workflow trigger can start a run on a schedule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
+      "quote": "When a workflow is enabled, its trigger is active, so a new run starts whenever the trigger fires: on schedule, on a connector event, or when an agent calls it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "A workflow trigger can start a run on a connector event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
+      "quote": "When a workflow is enabled, its trigger is active, so a new run starts whenever the trigger fires: on schedule, on a connector event, or when an agent calls it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "An agent can call a workflow and trigger a run.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
       "quote": "Workflows that have the When an agent calls the workflow trigger can be added as tools in agents.",
@@ -289,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "licensing.notes; Why it matters; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Workflows consume Copilot Studio capacity for each action they execute.",
+      "n": 27,
+      "where": "front matter: licensing.model and notes; Why it matters; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Workflows use consumption billing and consume Copilot Studio capacity for each action executed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
       "quote": "Workflows consume Copilot Studio capacity for each action they execute.",
@@ -300,54 +322,54 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 28,
       "where": "front matter: defaultState; Why it matters; Scope; rationale: risk",
       "type": "default",
-      "claim": "Microsoft has not stated the sharing feature's default state or rollout mechanism.",
+      "claim": "Microsoft has not stated a default state for the new workflow-sharing capability.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio workflows share co-owners sharing default rollout admin switch settings Power Platform API workflow table. Read roadmap description, flows-overview and flow-designer; none states a sharing default or rollout mechanism.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source states that existing workflows change when co-owner sharing arrives.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio workflows share co-owners sharing default rollout admin switch settings Power Platform API workflow table. Read roadmap, flows-overview and flow-designer; none describes a change to existing workflows on arrival.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Why it matters; Risk assessment: Security & identity; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not documented whose connection a workflow co-owner's edit, test or run uses.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio workflows co-owners connection identity original owner leaves organisation. Opened authoring-connections (standard harness only), flow-designer and microsoft-365-copilot-node-workflow. A community Q&A answer is not Microsoft's documentation of this planned sharing feature.",
+      "quote": "Searched: Copilot Studio workflows sharing default enabled rollout admin switch. Read roadmap, MC1575196, Workflows overview, flow designer and FAQ for workflows; none specifies a sharing default or an enabling admin switch.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Workflows use connectors to retrieve data and perform tasks in connected services.",
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that this sharing change alters existing workflows automatically.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
-      "quote": "Connectors: Connect to various services to perform tasks and retrieve data. Connectors include Microsoft 365 services, third-party services, and custom connectors.",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows sharing default enabled rollout admin switch. Read roadmap, MC1575196, Workflows overview, flow designer and FAQ for workflows; no automatic change to existing workflows is described.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
+      "where": "Why it matters; Risk assessment: Security & identity; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft's workflow documentation does not explain whose connections co-owner edits, tests and runs use.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows share co-owners sharing connections permissions original owner leaves. Opened flow designer, Copilot node, FAQ and authoring-connections; the latter is standard-harness guidance. No official workflow co-owner connection rule found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Editing a workflow can change the services it reads and writes through connector actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer",
+      "quote": "The designer provides a canvas where you can build or edit an automation, add and remove actions, check for errors, and publish your workflow without leaving the designer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The Copilot node runs on behalf of the Microsoft 365 user selected in its Connection field.",
+      "claim": "The Copilot node runs on behalf of the Microsoft 365 account selected in Connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/microsoft-365-copilot-node-workflow",
       "quote": "In Connection, select or create a connection for the Microsoft 365 account that the node should use. The node runs on behalf of that user and uses that user's mail, files, calendar, and other Microsoft 365 content.",
@@ -355,32 +377,43 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[0].note; Risk assessment; Scope; Governance controls",
-      "type": "applicability",
-      "claim": "Managed Environments sharing limits cover canvas apps, solution-aware cloud flows and agent flows, and agents in managed environments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "In managed environments, admins can limit how broadly users can share canvas apps, flows, and agents. When selected: Users can share solution-aware cloud flows and agent flows with any number of individuals or security groups.",
-      "severity": "minor",
-      "fix": "Add to controls[0].note: 'Agent sharing limits apply only to agents that require authentication.' Cite https://learn.microsoft.com/microsoft-copilot-studio/admin-sharing-controls-limits, which states that qualification."
-    },
-    {
-      "n": 32,
-      "where": "controls[0].note; Risk assessment; Governance controls; Open questions",
+      "n": 33,
+      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls; Open questions",
       "type": "absence",
-      "claim": "The sharing-limits documentation does not explicitly confirm that the solution-aware cloud flow sharing rule applies to Copilot Studio workflows.",
+      "claim": "Applicability of the documented solution-aware cloud-flow sharing limits to Copilot Studio workflows is not confirmed.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio workflows Managed Environments sharing limits solution-aware cloud flows applicability. Opened managed-environment-sharing-limits and admin-sharing-controls-limits; read flows-overview. No passage places these workflows within the solution-aware cloud flow sharing rule.",
+      "quote": "Searched: Copilot Studio workflows managed environments solution-aware cloud flows sharing limits applicability. Opened Limit sharing, Control how agents are shared and workflow FAQ; no explicit coverage of the new workflows.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 34,
+      "where": "controls[0].governs and note; Risk assessment; Scope; Governance guidance",
+      "type": "applicability",
+      "claim": "Managed Environments sharing controls cover canvas apps, solution-aware cloud flows, agent flows and agents in managed environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
+      "quote": "In managed environments, admins can limit how broadly users can share canvas apps, flows, and agents. ... Users can share solution-aware cloud flows and agent flows with any number of individuals or security groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note",
+      "type": "applicability",
+      "claim": "Agent sharing limits apply only to agents requiring authentication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-sharing-controls-limits",
+      "quote": "Sharing limits only apply to agents that require authentication.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "Risk assessment: Change & support",
       "type": "cost",
-      "claim": "A co-owner's workflow runs consume the capacity of the workflow's environment, as the owner's runs do.",
+      "claim": "Running the same workflow as a co-owner draws on its environment's capacity rather than a separate owner-specific pool.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/guidance/workflows-credit-consumption",
       "quote": "Consider the environment where the workflow runs when you monitor consumption. Copilot Credits can come from shared tenant capacity allocated to the environment or from pay-as-you-go billing.",
@@ -388,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 37,
       "where": "controls[1].note; Risk assessment: Change & support; Cost and licensing",
       "type": "behaviour",
-      "claim": "When an environment has no Copilot Credits available, new workflow runs are blocked until credits are available.",
+      "claim": "When the environment has no Copilot Credits available, new workflow runs are blocked until credits are available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
       "quote": "When the environment has no Copilot Credits available, new workflow runs, including test runs, are blocked until credits are available.",
@@ -399,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 38,
       "where": "controls[1].note; Risk assessment: Change & support; Cost and licensing",
       "type": "behaviour",
-      "claim": "The credit-exhaustion block also applies to new workflow test runs.",
+      "claim": "The block on new workflow runs when no credits are available includes test runs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
       "quote": "When the environment has no Copilot Credits available, new workflow runs, including test runs, are blocked until credits are available.",
@@ -410,7 +443,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 39,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Already running workflows complete normally when the environment has no credits available.",
@@ -421,32 +454,21 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 40,
       "where": "Risk assessment: Change & support; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not described what happens to this feature's workflow co-owners and connections when the original maker leaves.",
+      "claim": "Microsoft has not documented what happens to these workflow co-owners and connections when the original maker leaves.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio workflows co-owners connection identity original owner leaves organisation; \"workflows-experience\" \"share\" \"co-owner\". Read workflow overview/designer and results for orphaned Power Automate flows and CMR apps; neither establishes this feature's departure behaviour.",
+      "quote": "Searched: site:learn.microsoft.com/microsoft-copilot-studio workflows owner leaves organisation ownership. Opened workflow overview, designer and FAQ; results about orphaned agents, Power Automate flows and apps do not establish this feature's departure rules.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "front matter: licensing.model, cost; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Workflow use is consumption-based and metered in Copilot Credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/guidance/workflows-credit-consumption",
-      "quote": "A workflow consumes credits in two ways: a fixed charge per action, and usage-based charges for the work that AI nodes perform.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
+      "n": 41,
       "where": "Cost and licensing: Licence",
       "type": "cost",
-      "claim": "The designer documentation says using, building, testing and evaluating agents on this harness might consume Copilot Credits.",
+      "claim": "The designer page says using, building, testing and evaluating agents built on this harness might consume Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer",
       "quote": "The harness used to build this agent uses usage-based billing. Using, building, testing, and evaluating agents might consume Copilot Credits.",
@@ -454,54 +476,43 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No separate licence requirement specific to sharing a workflow or being its co-owner has been published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio workflows co-owner license role sharing pricing credits. Read flows-overview, flow-designer and workflows-credit-consumption, plus licensing search excerpts. Product and node licensing are documented, but no separate workflow sharing or co-owner licence is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has published no charge specific to sharing a workflow or being its co-owner.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio workflows co-owner license role sharing pricing credits. Opened workflows-credit-consumption, flows-overview and flow-designer; documented charges concern actions, AI work, testing and generation, not sharing or co-owner status.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 42,
-      "where": "Cost and licensing: Not yet published",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No credit rate specific to co-owners or the act of sharing a workflow is published.",
+      "claim": "No separate licence specific to workflow sharing or co-ownership is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio workflows co-owner license role sharing pricing credits. Opened workflows-credit-consumption: it gives 0.13 credits per action and additional AI usage charges, but no sharing-specific or co-owner-specific rate.",
+      "quote": "Searched: Copilot Studio workflows co-owner license role sharing credit charge; workflows sharing co-owners licensing requirements December 2026. Opened workflow FAQ, overview, designer and credit guidance; no separate co-owner licence named.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "Cost and licensing: Meter and where it appears",
-      "type": "cost",
-      "claim": "Workflow consumption is monitored in the environment where the workflow runs.",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No charge or credit rate specific to sharing or co-ownership is published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/guidance/workflows-credit-consumption",
-      "quote": "Consider the environment where the workflow runs when you monitor consumption. Copilot Credits can come from shared tenant capacity allocated to the environment or from pay-as-you-go billing.",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows co-owner license role sharing credit charge. Opened Plan cost and credit consumption for workflows and Overview of usage-based billing; action and AI execution are metered, but no sharing-specific charge is stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
+      "where": "front matter: cost; Cost and licensing: Meter and where it appears; rationale: cost",
+      "type": "cost",
+      "claim": "Workflow execution is metered in Copilot Credits against the hosting environment's available capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/guidance/workflows-credit-consumption",
+      "quote": "Every action consumes 0.13 credits ... Consider the environment where the workflow runs when you monitor consumption. Copilot Credits can come from shared tenant capacity allocated to the environment or from pay-as-you-go billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Cost and licensing: Meter and where it appears",
       "type": "admin-path",
-      "claim": "Power Platform admin center > Licensing > Copilot Studio shows the Agent flow actions used by each workflow.",
+      "claim": "Power Platform admin center > Licensing > Copilot Studio shows Agent flow actions used by each workflow.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
       "quote": "In the Power Platform admin center > Licensing > Copilot Studio, review the Agent flow actions used by each workflow.",
@@ -509,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Cost and licensing: What carries on when credits run out; controls[1].governs",
+      "n": 46,
+      "where": "controls[1].governs; Cost and licensing; Governance guidance",
       "type": "behaviour",
-      "claim": "An environment overage setting can let it draw from unallocated prepaid tenant capacity after its allocation is exhausted.",
+      "claim": "An environment's overage setting can allow it to draw on unallocated tenant capacity after exhausting its allocation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity",
       "quote": "Select Draw from the available capacity in my tenant to let the environment use unallocated prepaid capacity from the tenant pool.",
@@ -520,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Cost and licensing: What carries on when credits run out; controls[1].governs",
+      "n": 47,
+      "where": "controls[1].governs; Cost and licensing; Governance guidance",
       "type": "behaviour",
-      "claim": "An environment overage setting can let it continue usage billed to a pay-as-you-go billing plan.",
+      "claim": "An environment's overage setting can allow continued usage billed to a pay-as-you-go billing plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity",
       "quote": "Select Bill to my pay-as-you-go billing plan to let the environment continue usage through the selected billing plan.",
@@ -531,43 +542,65 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 48,
       "where": "Cost and licensing: What carries on when credits run out",
       "type": "cost",
-      "claim": "If no overage source is enabled, an environment can consume only its allocated prepaid credits.",
+      "claim": "If no overage source is enabled, the environment can consume only its allocated prepaid credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity",
-      "quote": "If no overage source is enabled, the environment can consume only its allocated prepaid credits. Experiences that require credits can stop working after that allocation is exhausted.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Scope: Users; Open questions",
-      "type": "absence",
-      "claim": "The Dataverse role required specifically for this planned workflow co-owner capability is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio workflows co-owner license role sharing pricing credits; \"workflows-experience\" \"share\" \"co-owner\". Read workflow overview/designer and agent/cloud-flow sharing search excerpts; those neighbouring permission rules do not establish this workflow feature's required role.",
+      "quote": "If no overage source is enabled, the environment can consume only its allocated prepaid credits.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "The solution-aware cloud flow sharing control is at Manage > Environments > managed environment > Edit Managed Environments > Manage sharing > Let people share solution-aware cloud flows in the Power Platform admin center.",
+      "where": "Scope: Users; Open questions",
+      "type": "absence",
+      "claim": "The licence prerequisite for a workflow co-owner is not yet published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "Select Manage. In the Manage pane, select Environments. On the Environments page, select a managed environment. In the command bar, Edit Managed Environments. The sharing rules are located in the Manage sharing section.",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows co-owner license role sharing credit charge; requirements licensing to use Copilot Studio Microsoft Copilot harness workflows. Read licensing excerpts and workflow FAQ; no workflow co-owner prerequisite stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
+      "where": "Scope: Users; Open questions",
+      "type": "absence",
+      "claim": "The role prerequisite for a workflow co-owner is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows co-owner license role sharing credit charge. Read Share agents with other users search excerpt, workflow overview, designer and FAQ; agent collaborative-authoring roles are documented, but workflow co-owner role requirements are not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "A rollout mechanism for workflow sharing has not been stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows sharing default enabled rollout admin switch. Read roadmap, MC1575196, Workflows overview and FAQ; the notice gives a GA date but no rollout mechanism or enabling procedure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The sharing control is at Power Platform admin center > Manage > Environments > managed environment > Edit Managed Environments > Manage sharing > Let people share solution-aware cloud flows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
+      "quote": "select Manage ... select Environments ... select a managed environment ... Edit Managed Environments ... Manage sharing section ... Let people share solution-aware cloud flows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
       "where": "controls[0].api",
       "type": "command",
-      "claim": "Set-AdminPowerAppEnvironmentGovernanceConfiguration -EnvironmentName <EnvironmentId> -UpdatedGovernanceConfiguration $governanceConfiguration writes managed-environment sharing configuration.",
+      "claim": "Set-AdminPowerAppEnvironmentGovernanceConfiguration with EnvironmentName and UpdatedGovernanceConfiguration updates the documented sharing limits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
       "quote": "Set-AdminPowerAppEnvironmentGovernanceConfiguration -EnvironmentName <EnvironmentId> -UpdatedGovernanceConfiguration $governanceConfiguration",
@@ -575,32 +608,32 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 54,
       "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "The capacity control is reached through Licensing > Products > Copilot Studio > Summary > Copilot Studio > Manage Copilot Credits > environment > Copilot Credits in the Power Platform admin center.",
+      "claim": "Credit allocation is at Power Platform admin center > Licensing > Products > Copilot Studio > Summary > Copilot Studio > Manage Copilot Credits > environment > Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity",
-      "quote": "Under the Copilot Studio heading, select Manage Copilot Credits or Manage sessions. In the allocation panel, select an environment and specify the number of Copilot Credits to allocate in the Copilot Credits textbox.",
-      "severity": "minor",
-      "fix": "Keep the allocation path. Add to controls[1].note: 'In the same allocation panel, under Capacity overages, select Draw from the available capacity in my tenant and/or Bill to my pay-as-you-go billing plan to configure overage sources.' The printed path reaches allocation but omits the overage controls the row also describes."
+      "quote": "select Licensing ... under Products, select Copilot Studio ... Summary tab ... Under the Copilot Studio heading, select Manage Copilot Credits ... select an environment and specify the number of Copilot Credits to allocate in the Copilot Credits textbox.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 52,
+      "n": 55,
       "where": "controls[1].api",
       "type": "command",
-      "claim": "PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01 writes environment Copilot Credit allocations and tenant-pool enforcement.",
+      "claim": "PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01 sets environment credit allocations and tenant-capacity draw.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations",
-      "quote": "$apiBaseUrl = \"https://api.powerplatform.com\"\n$apiVersion = \"2024-10-01\"\nInvoke-RestMethod -Method Put `\n    -Uri \"$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion\"",
+      "quote": "All programmatic examples in this article use API version 2024-10-01. ... Invoke-RestMethod -Method Put ... -Uri \"$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion\"",
       "severity": "minor",
-      "fix": "Keep the call and add to controls[1].note: 'The request body identifies scope.environmentId and allocatedEntitlements.entitlementId MCSMessages, sets allocation.quantity, and sets enforcementRules with ruleType TenantPool and enabled true or false for tenant-capacity draw. The cited tutorial does not document a pay-as-you-go enforcement property.'"
+      "fix": "Keep the API call. Append to controls[1].note: 'For entitlementId MCSMessages, the request body sets allocatedEntitlements[].allocation.quantity and allocatedEntitlements[].enforcementRules with ruleType TenantPool and enabled to control tenant-capacity draw; scope.environmentId identifies the environment.' The cited tutorial documents these fields."
     },
     {
-      "n": 53,
+      "n": 56,
       "where": "controls[1].note",
       "type": "role",
-      "claim": "Managing licensing and capacity requires Power Platform Administrator, Global Administrator, or an equivalent role with that permission.",
+      "claim": "A Power Platform Administrator can manage credit allocations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations",
       "quote": "Sign in as a user with the Power Platform Administrator or Global Administrator role, or an equivalent role that can manage licensing and capacity.",
@@ -608,57 +641,24 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no setting specific to sharing these Copilot Studio workflows as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio workflows share co-owners sharing default rollout admin switch settings Power Platform API workflow table; \"Copilot Studio\" \"workflow\" \"sharing\" \"workflow table\" \"GrantAccess\". Opened sharing-limits and agent-sharing-controls; no workflow-specific setting was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Sharing rules are enforced when users try to share an app, flow or agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "Sharing rules are enforced when users try to share an app, flow, or agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Sharing rules do not remove access from users who already had access before the rules were applied.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "This restriction doesn't impact any existing users who already have access to the app, flow, or agent before the application of the sharing rules.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 57,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Sharing rules may take up to an hour to begin being enforced.",
+      "where": "controls[1].note",
+      "type": "role",
+      "claim": "A Global Administrator can manage credit allocations.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "After sharing rules are set in the Power Platform admin center, it may take up to an hour for them to start getting enforced.",
+      "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations",
+      "quote": "Sign in as a user with the Power Platform Administrator or Global Administrator role, or an equivalent role that can manage licensing and capacity.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "A published environment-group rule governing tenant-capacity draw causes individual-environment updates to be rejected with TenantPoolLockedByPolicy.",
+      "where": "controls[1].note",
+      "type": "role",
+      "claim": "An equivalent role with licensing and capacity permissions can manage credit allocations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations",
-      "quote": "If a published environment group rule governs Draw from the available capacity in my tenant, you can't override the setting for an individual environment. Updates through the Power Platform admin center, Power Platform API, or administration SDKs are rejected with the TenantPoolLockedByPolicy error.",
+      "quote": "Permission to manage licensing and capacity. ... or an equivalent role that can manage licensing and capacity.",
       "severity": null,
       "fix": null
     },
@@ -666,7 +666,51 @@
       "n": 59,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "To change tenant-capacity draw while the environment remains governed by its group, administrators must change and republish the group rule.",
+      "claim": "Applying sharing rules does not remove access from existing users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
+      "quote": "This restriction doesn't impact any existing users who already have access to the app, flow, or agent before the application of the sharing rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Sharing rules can take up to an hour to start being enforced.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
+      "quote": "After sharing rules are set in the Power Platform admin center, it may take up to an hour for them to start getting enforced.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Sharing rules are enforced when users attempt to share.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
+      "quote": "Sharing rules are enforced when users try to share an app, flow, or agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "A published environment-group rule governing tenant-capacity draw prevents overriding that setting for one environment with TenantPoolLockedByPolicy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations",
+      "quote": "Updates through the Power Platform admin center, Power Platform API, or administration SDKs are rejected with the TenantPoolLockedByPolicy error.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Changing the enforced group setting requires changing and republishing the environment-group rule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations",
       "quote": "Change and republish the rule for the environment group, or remove the environment from the group to manage the setting independently.",
@@ -674,21 +718,21 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Governance guidance: After rollout; Governance controls",
-      "type": "consistency",
-      "claim": "The checklist's Share access review and the stated workflow-specific control gap are represented in the controls table.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Ask owners of sensitive workflows to reopen Share and check who the workflow is shared with. / Learn documents no setting specific to sharing workflows ... / The table contains only managed-environment sharing limits and credit capacity.",
-      "severity": "minor",
-      "fix": "Remove the After rollout bullet asking owners to reopen Share, since that checklist control has no table row; the roadmap fact can remain in What's changing. Remove 'Learn documents no setting specific to sharing workflows at the time of writing (November 2026)' from Governance controls, since no both-null row represents that gap. Do not add rows."
+      "n": 64,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The capacity control is documented for workflow consumption, not as a control over who can share a workflow.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows sharing default enabled rollout admin switch; workflows managed environments sharing limits applicability. Opened capacity management, allocation tutorial and workflow overview; no credit-allocation sharing-permission control described.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-25T05:48:41.944Z",
+    "at": "2026-12-01T14:13:42.980Z",
     "summary": {
-      "links": 8,
+      "links": 10,
       "unreachable": 0,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 0,
@@ -699,6 +743,11 @@
     "linkChecks": [
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=580864",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1575196",
         "ok": true,
         "status": 200
       },
@@ -724,6 +773,11 @@
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-copilot-studio/admin-sharing-controls-limits",
         "ok": true,
         "status": 200
       },
@@ -804,6 +858,12 @@
       "date": "2026-11-25",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-25",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

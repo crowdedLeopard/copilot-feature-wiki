@@ -92,19 +92,23 @@ changes:
     note: "Corrected: email notifications now described as going to configured recipients within the daily limit; removed unsupported statements on unchanged data routing and no new user screen; completed two Safe Links admin paths."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-01"
+    note: "Corrected: Safe Links permissions now limited to the Email & collaboration and Exchange Online RBAC model they are documented for."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-01"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
+  claims: 50
+  confirmed: 49
   unconfirmed: 0
   contradicted: 1
-  attempts: 2
-  hash: "69a7e4004eaf32016b407c358ac4ba66"
+  attempts: 0
+  hash: "2d9843f2eadd591448f3f8cdcfa59267"
 ---
 
 ## What's changing
@@ -147,7 +151,7 @@ The alerts are only as complete as Safe Links coverage. Safe Links checks Teams 
 
 - **Who is covered:** users in an active Safe Links policy with Teams protection on, in tenants with E5/G5 or a Defender for Office 365 Plan 2 add-on. The Built-in protection preset security policy has Teams integration on.
 - **Surfaces:** Teams chats; Teams channels also trigger alerts, with some message metadata possibly missing. Microsoft Learn says Safe Links protection for Teams is supported in the Teams desktop, web and mobile (Android and iOS) apps.
-- **Roles:** creating and editing alert policies needs the Manage Alerts role; viewing them needs View-Only Manage Alerts. Creating or modifying Safe Links policies needs membership in the Organization Management or Security Administrator role groups in Email & collaboration RBAC and Organization Management in Exchange Online RBAC.
+- **Roles:** creating and editing alert policies needs the Manage Alerts role; viewing them needs View-Only Manage Alerts. Under Email & collaboration and Exchange Online RBAC, creating or modifying Safe Links policies requires Organization Management or Security Administrator in Email & collaboration RBAC and Organization Management in Exchange Online RBAC.
 - **Clouds:** the roadmap record lists Worldwide (Standard Multi-Tenant).
 - **Timing:** the Safe Links Teams setting might take up to 24 hours to take effect, and changes to an alert policy can take up to 24 hours to sync.
 
@@ -182,7 +186,7 @@ The alerts are only as complete as Safe Links coverage. Safe Links checks Teams 
 
 - The URL click alerts are built-in policies: in the portal an administrator can turn them off or on, set recipients and set a daily notification limit; the other settings can't be edited. The **Set-ProtectionAlert** reference states the cmdlet can't edit default alert policies.
 - The alerts cover clicks on links protected by Safe Links, so the Safe Links rows decide coverage.
-- Creating and editing alert policies needs the Manage Alerts role; Safe Links policies need Organization Management or Security Administrator in Email & collaboration RBAC plus Organization Management in Exchange Online RBAC.
+- Creating and editing alert policies needs the Manage Alerts role. Under Email & collaboration and Exchange Online RBAC, creating or modifying Safe Links policies requires Organization Management or Security Administrator in Email & collaboration RBAC and Organization Management in Exchange Online RBAC.
 
 ## Open questions
 
@@ -197,11 +201,10 @@ cost: Low. The URL click alert policies require E5/G5 or a Defender for Office 3
 impact: Low. Only the security team notices: new High-severity alerts appear on the Defender portal Alerts page and in any notification emails.
 -->
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope; Governance controls / role: Creating or modifying Safe Links policies requires Organization Management or Security Administrator in Email & collaboration RBAC plus Organization Management in Exchange Online RBAC, without qualification. | Found: You have the following options: ... [Microsoft Defender XDR Unified role based access control (RBAC)] ... **Authorization and settings/Security settings/Core Security settings (manage)** or **Authorization and settings/Security settings/Core Security settings (read)**. | Fix: Replace the Safe Links permissions sentence in Scope and Governance controls with: 'Under Email & collaboration and Exchange Online RBAC, creating or modifying Safe Links policies requires Organization Management or Security Administrator in Email & collaboration RBAC and Organization Management in Exchange Online RBAC.' This limits the existing requirement to the permission model Microsoft documents it for, rather than incorrectly requiring those memberships under every model. | Source: https://learn.microsoft.com/defender-office-365/safe-links-policies-configure
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls / admin-path: The Defender portal path through Threat policies, Safe Links, policy, Protection settings, Edit protection settings and URL & click protection settings reaches the Teams control section. | Found: If the value is **Off**, select **Edit protection settings** at the bottom of the **Protection settings** section. In the **URL & click protection settings** flyout that opens, select the check box in the **Teams** section | Fix: Append ' > On: Safe Links checks a list of known, malicious links when users click links in Microsoft Teams. URLs are not rewritten' to controls[0].ui.path and its rendered counterpart. The existing navigation prefix is supported by the already-cited safe-links-policies-configure page; the cited quick-configure page supports the remaining steps. | Source: https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure
-- [supported, minor] controls[2].ui; Governance controls / admin-path: The Safe Links click-through path reaches Track user clicks through Protection settings, Edit protection settings, URL & click protection settings and Click protection settings. | Found: **Track user clicks**: Leave this option selected to enable the tracking user clicks on URLs. If you select this option, the following options are available: - **Let users click through to the original URL** | Fix: Append ' > Let users click through to the original URL' to controls[2].ui.path and its rendered counterpart. The already-cited mdo-support-teams-quick-configure page supplies the Edit protection settings step that the pre-check did not find on safe-links-policies-configure. | Source: https://learn.microsoft.com/defender-office-365/safe-links-policies-configure
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Teams control is reached through the printed Defender portal Safe Links policy and Edit protection settings route. | Found: select Edit protection settings at the bottom of the Protection settings section. In the URL & click protection settings flyout that opens, select the check box in the Teams section | Fix: Finish controls[0].ui.path with the documented option: 'Email & collaboration > Policies & rules > Threat policies > Policies > Safe Links > policy > Protection settings > Edit protection settings > URL & click protection settings > Teams > On: Safe Links checks a list of known, malicious links when users click links in Microsoft Teams. URLs are not rewritten'. The existing safe-links-policies-configure source supplies the initial navigation; the cited quick-configuration page supplies the remaining steps. | Source: https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The click-through setting is reached through the printed Safe Links editing route to Click protection settings > Track user clicks. | Found: Track user clicks: Leave this option selected to enable the tracking user clicks on URLs. If you select this option, the following options are available: ... Let users click through to the original URL | Fix: Append ' > Let users click through to the original URL' to controls[2].ui.path. The existing mdo-support-teams-quick-configure source confirms the 'Protection settings > Edit protection settings > URL & click protection settings' portion that the deterministic pre-check did not find on this row's cited page. | Source: https://learn.microsoft.com/defender-office-365/safe-links-policies-configure
+- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist asks administrators to check analyst role assignments, but the controls table has no corresponding permissions control. | Found: Confirm that analysts hold a role that can view Threat management alerts, such as Security Reader or Security Administrator. ... Controls cover Teams Safe Links, built-in alert policies and click-through. | Fix: Remove the checklist bullet 'Confirm that analysts hold a role that can view Threat management alerts, such as Security Reader or Security Administrator.' Keep the verified role information in Risk assessment and Scope; do not add a control row.
 -->

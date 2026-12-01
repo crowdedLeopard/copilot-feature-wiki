@@ -1,0 +1,721 @@
+{
+  "slug": "m365-copilot-catchup-on-important-emails-in-copilot-chat",
+  "roadmapId": 494515,
+  "title": "Microsoft 365 Copilot Chat: catch up on important and actionable emails",
+  "status": "held",
+  "date": "2026-12-01",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-01",
+    "reasons": [
+      "4 blocking findings (claims 34, 47, 51, 52)"
+    ]
+  },
+  "counts": {
+    "claims": 52,
+    "confirmed": 48,
+    "unconfirmed": 1,
+    "contradicted": 3,
+    "blocker": 4,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "Hold: the access guidance overstates what app availability and licence assignment establish for this feature. Microsoft also documents sensitivity-label DLP coverage for emails, and the promise that nonusers see no change conflicts with the briefing's unstated default.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "Microsoft plans inbox catch-up that highlights important and actionable emails in response to prompts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot Chat helps you stay on top of your inbox by highlighting important and actionable emails",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap names messages from the user's manager, leadership and top collaborators, and emails containing tasks.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "such as messages from your manager, leadership, top collaborators, or emails containing tasks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "The example prompts ask what's hot in the inbox and what the important emails from last week were.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "when you use prompts like “What’s hot in my inbox?” or “What were the important emails from last week?”",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026, which has passed as of December 1, 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap lists Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "No preview date is given in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapId, products, roadmapModified",
+      "type": "record",
+      "claim": "This is item 494515 for Microsoft Copilot (Microsoft 365), modified January 15, 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 494515; \"products\": [\"Microsoft Copilot (Microsoft 365)\"]; \"modified\": \"2026-01-15T00:15:15\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated this roadmap item's default state or whether existing behaviour changes on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Chat\" \"important emails\" \"default\"; \"494515\" \"Copilot\". Read roadmap, Manage Copilot Chat, privacy, requirements and release-note excerpts; none identifies this item's rollout default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included, with the notes distinguishing eligible Copilot Chat subscriptions from licensed full work grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft Copilot requires a Microsoft Copilot licence and a qualifying prerequisite licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Users need a Microsoft Copilot license and a qualifying prerequisite license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Why it matters; Cost and licensing; controls[3].note",
+      "type": "licensing",
+      "claim": "Full work data through Work IQ and semantic indexing is available only to users with the Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "Access to full work data as part of Work IQ and semantic indexing is only available for users with the Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing: Mailbox; Scope: Users",
+      "type": "licensing",
+      "claim": "An Exchange Online mailbox is required for experiences using email, calendar, meeting or other mailbox data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "An Exchange Online mailbox is required for experiences that use email, calendar, meeting, or other mailbox data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Scope: Out of scope",
+      "type": "availability",
+      "claim": "The requirements page says Microsoft Copilot is not available in group mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot isn't available in group mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Copilot Chat is web-grounded except in selected circumstances where organizational content is supplied or accessible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "Unlike Microsoft Copilot, Copilot Chat is not grounded in organizational content like files, emails, or chats as part of the chat experience—it is grounded in data from the web only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot Chat in Outlook can access the user's emails, calendar, meetings, chats and limited files to prioritize and triage emails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "The accessible user data includes their emails, calendar, meetings, chats, and files limited to the following boundaries:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "User data used in Copilot Chat in Outlook responses is accessed through lexical indexing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "User data used by Copilot Chat in its response is accessed via lexical indexing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Microsoft Copilot's security, privacy and compliance controls and commitments extend to Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "This means that security, privacy, and compliance controls and commitments available for Microsoft Copilot also extend to Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Users sign in with a Microsoft Entra ID work or school account for enterprise protections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "To help ensure users receive enterprise protections, instruct them to sign in with their work or school account when using Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Copilot Chat prompts and responses are logged and stored in Exchange for auditing and eDiscovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "Before sending the response back to the user, both the prompt and response are logged and stored in Exchange for auditing/eDiscovery (Microsoft 365 tenant).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The June 24, 2025 release notes list task-related email catch-up through Copilot Chat on Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#june-24,-2025",
+      "quote": "**Catch up on Task related emails through Microsoft 365 Copilot Chat.** [Windows]\n  Users can use Microsoft 365 Copilot Chat to prioritize emails that require immediate attention, address urgent tasks, or contain action items or questions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "The task-related catch-up release-note entry is not linked to roadmap item 494515.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"494515\" \"Copilot\"; \"Catch up on Task related emails\" \"2025\". Read June 24, 2025 release-note search excerpts: the catch-up entry has no roadmap link or ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "No feature-specific Learn description is identified for this precise roadmap item, apart from the separately acknowledged related release note.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"494515\" \"Copilot\"; Copilot Chat important actionable emails catch up administrator disable ranking default licensing price meter. Read privacy, requirements, Manage Copilot Chat and release-note excerpts; no explicit item-specific page found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented how this catch-up feature determines importance, leadership or top collaborators.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat catch up important emails manager leadership top collaborators how ranking determined. Read privacy and June 24, 2025 release-note excerpts; neither describes this item's ranking algorithm or directory inputs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0]; summary; Risk assessment: Change & support; Governance controls",
+      "type": "absence",
+      "claim": "No feature-specific admin UI or API is documented to tune or separately switch off inbox catch-up ranking.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat important actionable emails catch up administrator disable ranking default licensing price meter. Opened Manage Copilot Chat, enhanced personalization overview and Package Management overview; no catch-up-specific setting found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a feature-specific licence, separate charge or meter for this inbox catch-up feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat important actionable emails catch up administrator disable ranking default licensing price meter. Opened requirements, licence options, pay-as-you-go overview and meters; agents are metered, but this feature is not named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing; Scope: Users; Open questions",
+      "type": "absence",
+      "claim": "The entitlement and surfaces for users without a Microsoft Copilot licence are not published specifically for this roadmap item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Chat\" \"catch up\" \"emails\" \"license\"; \"494515\" \"Copilot\". Opened requirements, privacy and licence options; Outlook mailbox access is documented generally, but this item's unlicensed eligibility is not identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "summary; Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The planned catch-up concerns the user's own inbox rather than introducing a new data source in the record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot Chat helps you stay on top of your inbox",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The record describes highlighting emails in response to prompts and describes no moving, deleting or replying to mail.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "by highlighting important and actionable emails such as messages from your manager, leadership, top collaborators, or emails containing tasks when you use prompts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Manage Copilot Chat points to Purview DLP to prevent sensitivity-labelled items from being used in response summarization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "Use DLP to prevent items with specific sensitivity labels from being used in the response summarization to prompts in Microsoft Copilot and Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Whether sensitivity-label DLP covers labelled emails in this catch-up experience remains unstated.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Restrict Microsoft 365 Copilot, Copilot Chat, and Cowork from processing sensitive files and emails. You can create a DLP policy to prevent these Copilot experiences from using files and emails that have sensitivity labels when generating responses.",
+      "severity": "blocker",
+      "fix": "Replace the caveat with: 'The linked Purview documentation says sensitivity-label DLP applies to Microsoft 365 Copilot and Copilot Chat and covers emails sent on or after January 1, 2025; calendar invites are not supported.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#coverage-of-email-and-file-content."
+    },
+    {
+      "n": 35,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The block-app route is Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Block app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, and then select Integrated Apps.\n3. Select the Available Apps list.\n4. Select an app from the Available Apps list to open the overview pane.\n5. Select Block app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "No documented automation is established for blocking the Copilot app itself through this Integrated Apps control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot integrated apps block app availability specific users groups Graph API PowerShell automation Copilot app; site:learn.microsoft.com/graph \"Copilot app\" \"block\" \"integrated\". Read block reference, package resource and overview; no Copilot app mapping.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; controls[2].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "The cited Integrated Apps controls are documented as available only to Global Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The following controls on the integrated apps portal in the Microsoft 365 Admin Center are only available to Global Admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Blocking the Copilot app blocks it tenant-wide across the Microsoft Copilot app, Outlook and the web, including licensed users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "If you block the Copilot app using the Integrated app control, you block the Copilot app tenant-wide across the Microsoft Copilot app, Outlook, and the web, including for users assigned a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The self-install availability route is Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Scroll down and select Edit Users or select the Users tab in the overview pane. ... Specific users/group in the organization can install means that only the users selected by you are able to install the app on their own from the store and use it in the client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "No documented automation is established for this Copilot app self-install availability setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com \"Copilot\" \"Specific users/group\" \"API\"; Copilot integrated apps block app availability specific users groups Graph API PowerShell automation Copilot app. Read Integrated Apps and package resource/overview; no Copilot app mapping.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].governs; Governance controls table",
+      "type": "applicability",
+      "claim": "Specific users/group limits which selected users can self-install and use the app in Outlook and the Microsoft Copilot application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Specific users/group in the organization can install means that only the users selected by you are able to install the app on their own from the store and use it in the client. Unselected users are not able to do so.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "Admin deployments continue to be honoured regardless of the self-install availability setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The availability setting of an app doesn't impact any admin deployed apps. The availability setting only allows you to control which end users can install and use these apps on their own.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2].note",
+      "type": "applicability",
+      "claim": "Microsoft suggests a licensed-only group for the self-install setting to keep the Copilot app out of the store for unlicensed users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "To prevent the Copilot app from being available in the App store for unlicensed users, select Specific users/group in the organization can install and assign a group that includes only licensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The Integrated Apps Copilot app settings apply to both Microsoft Copilot and Copilot Chat apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "On the Integrated Apps page, the CoPilot app settings apply to both Microsoft Copilot and the Copilot Chat apps. Any changes made to this app from the integrated apps portal apply to both.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[3].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "User licence assignment is at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Users > Active users page.\n2. Select the row of the user that you want to assign a license to.\n3. In the right pane, select Licenses and Apps.\n4. Expand the Licenses section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense with UserId, AddLicenses containing SkuId, and empty RemoveLicenses assigns a user licence through Microsoft Graph PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\n\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[3].note; Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft Copilot licence assignment does not determine whether this feature appears or switch it on or off.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Copilot Chat\" \"catch up\" \"emails\" \"license\"; \"494515\" \"Copilot\". Read requirements, privacy, licence options and release-note excerpts; none establishes this item's appearance or availability independently of licence assignment.",
+      "severity": "blocker",
+      "fix": "Replace controls[3].note and the final Governance controls bullet with: 'Microsoft Copilot licence assignment determines entitlement to full work data grounding; availability of this specific catch-up feature by licence is not yet published.'"
+    },
+    {
+      "n": 48,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The Package Management API has an operation to block a Copilot package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage.\n\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "The cited package block operation is beta and requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.\n\nAccess to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The package API reference does not establish that the Copilot app itself is a managed package.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"copilotPackage resource type\"; site:learn.microsoft.com/graph \"Copilot app\" \"block\" \"integrated\". Read block reference, resources/copilotpackage and Package Management overview; packages represent agents/tools, with no Copilot app mapping.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: Before rollout, second bullet",
+      "type": "applicability",
+      "claim": "The app's all-users or licensed-group availability setting decides who can ask Copilot Chat in Outlook about their inbox.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The availability setting of an app doesn't impact any admin deployed apps. The availability setting only allows you to control which end users can install and use these apps on their own.",
+      "severity": "blocker",
+      "fix": "Replace the second Before rollout bullet with: 'Review Copilot app self-install availability and existing admin deployments in Integrated Apps. Availability controls self-install access; it does not override admin deployments.'"
+    },
+    {
+      "n": 52,
+      "where": "rationale: impact; front matter: defaultState; What's changing",
+      "type": "consistency",
+      "claim": "Nothing changes for users who do not use inbox prompts, although the briefing also says Microsoft's arrival behaviour is unstated.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "defaultState: \"unknown\"; \"Microsoft has not stated what happens on arrival.\"; \"nothing changes for users who do not use those prompts.\"",
+      "severity": "blocker",
+      "fix": "Replace the impact rationale with: 'Medium. The roadmap describes a desktop inbox catch-up capability invoked through prompts; no source says existing behaviour changes for users who do not ask about their inbox.'"
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-01T14:13:44.126Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=494515",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether the Copilot app (Copilot Chat in Outlook and the Microsoft Copilot app) is blocked for the whole organisation",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Block app"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which users can self-install and use the Copilot app in Outlook and the Microsoft Copilot app",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Users",
+          "Specific users/group in the organization can install"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which users hold a Microsoft Copilot licence (full work data grounding)",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "Active users",
+          "Licenses and Apps",
+          "Licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Which users hold a Microsoft Copilot licence (full work data grounding)",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

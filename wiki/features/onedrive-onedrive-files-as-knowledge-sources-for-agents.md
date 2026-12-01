@@ -148,15 +148,17 @@ changes:
     note: "Corrected: cost rated variable (metered unlicensed use); added the preview Graph route for agent User access; fixed licence attribution and Azure role scopes; removed checklist steps with no matching control row."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 89
+  confirmed: 89
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -266,8 +268,8 @@ cost: Variable. Interactive use by authenticated Microsoft Copilot users is incl
 impact: Medium. Copilot-licensed users who build agents in SharePoint or OneDrive notice it; other users see it only through agents shared with them.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / admin-path: The agent Sharing setting is under Agents > Settings. | Found: Org-wide sharing: In Agents > Settings > Sharing, control who can share agents built in Agent Builder with the organization. | Fix: Add https://learn.microsoft.com/plugins/agent-builder-share-manage-agents to sources and cite it for 'Sharing' under Agents > Settings. | Source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
+- [supported, minor] Governance controls / admin-path: The Sharing setting is under Microsoft 365 admin center > Agents > Settings > Sharing. | Found: Org-wide sharing: In Agents > Settings > Sharing, control who can share agents built in Agent Builder with the organization. | Fix: Add https://learn.microsoft.com/plugins/agent-builder-share-manage-agents to sources and cite it for the 'Agents > Settings > Sharing' navigation in Governance controls. | Source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
 -->

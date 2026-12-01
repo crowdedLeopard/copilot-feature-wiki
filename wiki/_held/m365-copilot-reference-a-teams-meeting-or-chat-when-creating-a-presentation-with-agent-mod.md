@@ -84,18 +84,20 @@ changes:
     note: "Corrected: replaced the claim that Microsoft has not said whose permissions apply with its documented view-permission statement, and removed the unsupported claim about the deck's own sharing."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 52 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-24"
+  status: "held"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 51
+  claims: 52
+  confirmed: 49
   unconfirmed: 1
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "eceeaae92b33db161bd6e207e087ebff"
 ---
 
@@ -191,12 +193,13 @@ cost: Low. The only cost the sources show is admin time; Microsoft's overview sp
 impact: Low. Only Mac users of Copilot in PowerPoint who build decks with Agent Mode will see the option; Windows and web are separate roadmap items.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure, second bullet / behaviour: The resulting deck is a new file. | Found: Searched: 'PowerPoint Copilot new file'; read release entry, Create a new presentation with Copilot and July 22, 2025 release-note excerpts. New-file text is qualified to starting from an existing presentation; this option's entry says only that it creates a presentation. | Fix: Replace 'The resulting deck is a new file.' with 'Copilot creates a presentation using the referenced Teams content.' as stated at https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026.
+- [unsupported, major] Risk assessment: Data exposure, second bullet / behaviour: The resulting deck is a new file. | Found: Searched: '"PowerPoint" "Copilot" "new file"'; read the feature entry, Create a new presentation with Copilot, and July 22, 2025 release-note excerpts. Explicit new-file wording applies when starting from an existing presentation, not specifically this option. | Fix: Replace 'The resulting deck is a new file.' with 'Copilot creates a presentation using the referenced Teams content.' as stated at https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026.
+- [contradicted, blocker] Cost and licensing, first paragraph; front matter: licensing.notes; Scope / licensing: Users without the Copilot add-on licence can still use Copilot in Word, Excel, PowerPoint and OneNote under a Basic experience, without qualifying which Basic experience they have. | Found: Copilot Chat (Basic) license: You don't have the Microsoft 365 Copilot add-on license and don't have access to Copilot in Word, Excel, PowerPoint, and OneNote. | Fix: Replace 'Users without the add-on licence can still use Copilot in those apps under a Basic experience, with some features subject to fair use limits.' with 'Users with Microsoft 365 Copilot (Basic) can use Copilot in those apps without the add-on licence, subject to fair use limits; Copilot Chat (Basic) does not include that in-app access. Availability depends on tenant configuration and licence.' Use the same qualification wherever the notes or Scope imply that absence of the add-on alone establishes in-app access. Source: https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope; Risk assessment: Change & support; Governance guidance; rationale: impact / record: Roadmap item 555883 is the separate Web item for this capability. | Found: "id": 555883; "description": "You can now reference a Teams meeting or chat when creating a presentation with Agent Mode in PowerPoint."; "platforms": ["Web"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=555883 to sources as a roadmap source for the Web record facts.
-- [supported, minor] What's changing; Scope; Risk assessment: Change & support; Governance guidance; rationale: impact / record: Roadmap item 555884 is the separate Desktop item for this capability. | Found: "id": 555884; "description": "You can now reference a Teams meeting or chat when creating a presentation with Agent Mode in PowerPoint."; "platforms": ["Desktop"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=555884 to sources as a roadmap source for the Desktop record facts.
-- [contradicted, minor] Governance guidance: Before rollout, third bullet; Governance controls table / consistency: The checklist's deck labelling and sharing control has a corresponding controls-table row. | Found: Decide how decks built from meetings and chats should be labelled and shared ... The two rows in the table are ... one decides who holds the Copilot add-on licence, the other whether Teams meeting transcription is allowed. | Fix: The Before rollout step about deck labelling and sharing has no controls-table row. Remove that bullet to resolve the checklist/table mismatch without adding a control row.
+- [supported, minor] What's changing; Scope; Risk assessment: Change & support; Governance guidance / record: Roadmap item 555883 is the separate Web item for this capability. | Found: "id": 555883; "description": "You can now reference a Teams meeting or chat when creating a presentation with Agent Mode in PowerPoint."; "platforms": ["Web"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=555883 to sources for the Web record facts.
+- [supported, minor] What's changing; Scope; Risk assessment: Change & support; Governance guidance / record: Roadmap item 555884 is the separate Desktop item for this capability. | Found: "id": 555884; "description": "You can now reference a Teams meeting or chat when creating a presentation with Agent Mode in PowerPoint."; "platforms": ["Desktop"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=555884 to sources for the Desktop record facts.
+- [contradicted, minor] Governance guidance: Before rollout, third bullet; Governance controls table / consistency: The checklist's instruction to decide deck labelling and sharing has a corresponding controls-table row. | Found: Decide how decks built from meetings and chats should be labelled and shared ... The two rows in the table are ... one decides who holds the Copilot add-on licence, the other whether Teams meeting transcription is allowed. | Fix: Remove the Before rollout bullet 'Decide how decks built from meetings and chats should be labelled and shared, and tell users before the option reaches them.' It has no corresponding controls-table row; do not add a row.
 -->

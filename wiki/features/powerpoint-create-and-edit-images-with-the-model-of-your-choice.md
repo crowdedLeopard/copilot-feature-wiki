@@ -43,6 +43,18 @@ sources:
   - title: "Microsoft 365 Roadmap item 559479"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=559479"
     kind: "roadmap"
+  - title: "Update copilotPolicySetting"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update"
+    kind: "learn"
+  - title: "copilotPolicySetting resource type"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting"
+    kind: "learn"
+  - title: "AI providers operating as Microsoft subprocessors"
+    url: "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor"
+    kind: "learn"
+  - title: "Data, Privacy, and Security for Microsoft 365 Copilot"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-privacy#microsoft-copilot-and-privacy-controls-for-connected-experiences"
+    kind: "learn"
   - title: "Whether supported Copilot image-generation experiences are allowed (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center#configure-copilot-actions"
     kind: "learn"
@@ -55,8 +67,11 @@ controls:
       surface: "Microsoft 365 admin center"
       path: "Copilot > Settings > Copilot actions > Copilot image generation"
       docs: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center#configure-copilot-actions"
-    api: null
-    note: "Documented for supported experiences and for Copilot Chat; coverage of PowerPoint for Mac is not stated. Role such as AI Administrator."
+    api:
+      kind: "graph"
+      call: "PATCH /beta/copilot/admin/policySettings/microsoft.copilot.imagegeneration"
+      docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update"
+    note: "Coverage of PowerPoint for Mac not stated. Role such as AI Administrator. Preview API; production use is not supported. Only tenant-level policies are supported. The request body sets value; policyId is optional."
   - governs: "Whether connected experiences that analyse content, which Copilot features depend on, are available in Office for Mac"
     scope: "user"
     ui:
@@ -82,19 +97,23 @@ changes:
     note: "New briefing for the Mac roadmap item: image model choice in Copilot in PowerPoint, with Microsoft's hosting statement for FLUX and the image-generation and Office for Mac privacy controls."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 5 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected: the Copilot image generation setting now shows its Microsoft Graph beta API; removed unsupported statements about where prompts go and about sign-in, connection and permission changes; added two sources."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 43
-  unconfirmed: 5
-  contradicted: 1
-  attempts: 1
-  hash: "92caa7025b3e0efeacbe8eded6bffe35"
+  claims: 52
+  confirmed: 52
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "bd260da8ad1e91f0ab47fd8c5781f409"
 ---
 
 ## What's changing
@@ -114,11 +133,11 @@ If nobody acts, Mac users who already use Copilot to create images in PowerPoint
 ## Risk assessment
 
 **Data exposure**
-- Prompts and slide content sent for image generation go to the chosen model. Microsoft names Black Forest Labs FLUX as a model it hosts on Azure under its DPA and Product Terms, and states that data does not leave Microsoft (Understanding AI functionality and models in Microsoft Online Services).
+- Microsoft names Black Forest Labs FLUX as a model it hosts on Azure under its DPA and Product Terms, and states that data does not leave Microsoft (Understanding AI functionality and models in Microsoft Online Services).
 - The same page gives Azure OpenAI as its other example of a Microsoft-hosted model; Microsoft has not stated on that page which service runs the GPT Image option in PowerPoint. Confirm this before telling users that every option carries the same terms.
 
 **Security & identity**
-- No change: the roadmap describes a model choice inside an existing Copilot feature, with no new sign-in, connection or permission.
+- The roadmap describes a model choice inside Copilot in PowerPoint.
 
 **Autonomy & actions**
 - No change in kind: Copilot still creates or edits images in the user's presentation at the user's request. **Auto** lets Copilot pick the model; Microsoft has not described how it chooses.
@@ -167,7 +186,7 @@ If nobody acts, Mac users who already use Copilot to create images in PowerPoint
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether supported Copilot image-generation experiences are allowed</strong><br><small>Tenant</small><br><small class="controls__note">Documented for supported experiences and for Copilot Chat; coverage of PowerPoint for Mac is not stated. Role such as AI Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › Copilot actions › Copilot image generation <a href="https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center#configure-copilot-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether supported Copilot image-generation experiences are allowed</strong><br><small>Tenant</small><br><small class="controls__note">Coverage of PowerPoint for Mac not stated. Role such as AI Administrator. Preview API; production use is not supported. Only tenant-level policies are supported. The request body sets value; policyId is optional.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › Copilot actions › Copilot image generation <a href="https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center#configure-copilot-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/admin/policySettings/microsoft.copilot.imagegeneration</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether connected experiences that analyse content, which Copilot features depend on, are available in Office for Mac</strong><br><small>User</small><br><small class="controls__note">Broad control: FALSE makes Copilot features unavailable in certain apps. Set via defaults, a Configuration Profile or MDM. Cloud Policy needs Office Apps Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Create › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Preference domain com.microsoft.office, key OfficeExperiencesAnalyzingContentPreference set to FALSE</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which image models users may choose in Copilot in PowerPoint</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no per-model image setting at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -186,22 +205,7 @@ If nobody acts, Mac users who already use Copilot to create images in PowerPoint
 - Which option is selected before a user chooses, and how does **Auto** pick a model?
 
 <!-- rationale
-risk: Low. Microsoft lists Black Forest Labs FLUX among models it hosts on Azure under its Data Protection Addendum and says data does not leave Microsoft; the picker changes which model draws the image, not what Copilot can reach.
+risk: Low. Microsoft lists Black Forest Labs FLUX among models it hosts on Azure under its Data Protection Addendum and says data does not leave Microsoft.
 cost: Low. Copilot in PowerPoint comes with Microsoft 365 Copilot (Basic) and the Microsoft 365 Copilot add-on; Microsoft publishes no separate charge for choosing an image model, so the known cost is communication and admin time.
 impact: Low. Only PowerPoint for Mac users who use Copilot to make images see the new choice, and each user decides whether to change the model.
--->
-
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Prompts and slide content sent for image generation go to the chosen model. | Found: Searched: Copilot PowerPoint image prompts slide content chosen model processing GPT Image Flux. Read AI models overview, Copilot overview and release-note excerpts; none describes the image picker's routing of slide content to the selected model. | Fix: Remove 'Prompts and slide content sent for image generation go to the chosen model.' Retain the separately supported statement about Microsoft's hosting of FLUX.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The image-model choice introduces no new sign-in. | Found: Searched: PowerPoint image no new permissions; PowerPoint Mac GPT Image Flux Auto image model choose default admin control licensing cost. Read roadmap, Copilot overview and release-note excerpts; none states sign-in behaviour for this picker. | Fix: Replace the Security & identity bullet with 'The roadmap describes a model choice inside Copilot in PowerPoint.' Do not assert unchanged sign-in requirements.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The image-model choice introduces no new connection. | Found: Searched: PowerPoint image no new permissions; PowerPoint Mac GPT Image Flux Auto image model choose default admin control licensing cost. Read roadmap, Copilot overview and release-note excerpts; none states connection requirements for this picker. | Fix: Use the replacement Security & identity bullet 'The roadmap describes a model choice inside Copilot in PowerPoint.' Remove the assertion that there is no new connection.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The image-model choice introduces no new permission. | Found: Searched: PowerPoint image no new permissions; PowerPoint Mac GPT Image Flux Auto image model choose default admin control licensing cost. Read roadmap, Copilot overview and release-note excerpts; none states permission requirements for this picker. | Fix: Use the replacement Security & identity bullet 'The roadmap describes a model choice inside Copilot in PowerPoint.' Remove the assertion that there is no new permission.
-- [contradicted, blocker] controls[0].api / absence: Automation for the Copilot image-generation control is not yet documented. | Found: Update ... Update the properties of a copilotPolicySetting object. ... microsoft.copilot.imagegeneration | Control access to Designer Image Generation | Fix: Replace controls[0].api with kind 'graph', call 'PATCH /beta/copilot/admin/policySettings/microsoft.copilot.imagegeneration', docs 'https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update'. Add to the note: 'Preview API; production use is not supported. Only tenant-level policies are supported. The request body sets value; policyId is optional.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting for the supported identifier. Retain the qualification about unconfirmed PowerPoint for Mac coverage. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / applicability: The AI providers operating as Microsoft subprocessors setting is used for Anthropic models. | Found: Select AI providers operating as Microsoft subprocessors. ... under Available subprocessors for your organization, select Anthropic, and Save. | Fix: Add https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor to sources for the statement that this setting is used for Anthropic models. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-- [supported, minor] controls[1].ui / admin-path: The Mac content-analysis policy can be configured through Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Configure Settings page, select the policies that you want to include in the policy configuration. | Fix: The pre-check's missing labels are documented on the already cited Cloud Policy overview, and the control itself is on the cited Mac privacy page. Expand the path to 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content' to include the omitted heading and introductory wizard page. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [supported, minor] controls[1].note; Governance guidance; Governance controls / applicability: Disabling connected experiences that analyse content makes Copilot unavailable in certain apps, including current PowerPoint for Mac. | Found: If you turn off connected experiences that analyze your content ... Microsoft Copilot features won't be available ... PowerPoint ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-privacy#microsoft-copilot-and-privacy-controls-for-connected-experiences to sources for the PowerPoint-for-Mac-specific applicability statement. | Source: https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-privacy#microsoft-copilot-and-privacy-controls-for-connected-experiences
-- [unsupported, minor] rationale: risk / behaviour: The picker changes which model draws the image, not what Copilot can reach. | Found: Searched: Copilot PowerPoint image prompts slide content chosen model processing GPT Image Flux; PowerPoint image no new permissions. Read roadmap, AI models overview, Copilot overview and release-note excerpts; none establishes unchanged data reach for this image picker. | Fix: Remove '; the picker changes which model draws the image, not what Copilot can reach' from the risk rationale. Keep the verified FLUX hosting and data-protection statement and the Low judgement.
 -->

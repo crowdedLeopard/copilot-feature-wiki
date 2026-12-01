@@ -89,7 +89,7 @@ controls:
       kind: "powershell"
       call: "Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -ReportChatMessageToCustomizedAddressEnabled $true"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy"
-    note: "Set the mailbox with -ReportChatMessageAddresses; it must be one Exchange Online mailbox. The default is the global admin's mailbox."
+    note: "Set the mailbox with -ReportChatMessageAddresses; it must be one Exchange Online mailbox. The default is the global admin's mailbox. Older Microsoft 365 organisations retain their existing mailbox value."
 confidence: "high"
 created: "2026-12-01"
 updated: "2026-12-01"
@@ -99,19 +99,23 @@ changes:
     note: "New briefing: Teams message reporting for Defender for Office 365 Plan 1, with the Teams and Defender portal settings and the destination cmdlets."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 53 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-01"
+    note: "Corrected the default reporting mailbox: Microsoft says older Microsoft 365 organisations keep their existing mailbox value, so check the configured destination and mailbox rather than assume the global admin's."
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 60 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-01"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "bd1dc4e0fb1bd86523a9571ad5538c30"
+  claims: 60
+  confirmed: 59
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "6eb91685e90e000d961d011a0261f2c6"
 ---
 
 ## What's changing
@@ -120,7 +124,7 @@ Organisations that hold Microsoft Defender for Office 365 Plan 1 can now use end
 
 Reporting is governed by two settings that work together. In the Teams admin center, the **Report a security concern** messaging policy setting decides whether users see the option at all; Microsoft's Teams documentation says it is on by default. In the Microsoft Defender portal, **Monitor reported items in Microsoft Teams** decides whether those reports appear on the **User reported** tab of the **Submissions** page. Microsoft says this second setting is on by default for new tenants and that existing tenants need to enable it.
 
-When a user reports a message, the item goes to the destination set in the Defender portal: Microsoft, a reporting mailbox, or both. Microsoft uses **Microsoft and my reporting mailbox** as the default, and the default reporting mailbox is the global admin's Exchange Online mailbox. Senders are not notified that their message was reported.
+When a user reports a message, the item goes to the destination set in the Defender portal: Microsoft, a reporting mailbox, or both. Microsoft uses **Microsoft and my reporting mailbox** as the default, and the default reporting mailbox is the global admin's Exchange Online mailbox. Older Microsoft 365 organisations retain their existing mailbox value. Senders are not notified that their message was reported.
 
 The roadmap item is marked Launched, with a target date of February CY2026, for the Worldwide (Standard Multi-Tenant) cloud as a General Availability release.
 
@@ -128,13 +132,13 @@ The roadmap item is marked Launched, with a target date of February CY2026, for 
 
 For a Plan 1 tenant this opens a new path for organisational Teams content to leave the tenant. A report to Microsoft copies the message content, attachments and metadata, and can include up to fifteen messages before and after the reported one; Microsoft says submitted content is stored in data centres in the USA and that Microsoft personnel might read it. Organisations with data residency commitments or works council agreements on chat monitoring need to decide on the destination before users start reporting.
 
-If nobody acts, users can report messages, because the Teams setting is on by default, and the reports go to Microsoft and the global admin's mailbox. In an existing tenant the reports will not show correctly on the Submissions page until the Defender portal setting is turned on, so the security team may not see what users are flagging.
+The Teams reporting setting is on by default. Check the configured reporting destination and mailbox: Microsoft documents Microsoft and my reporting mailbox as the default destination and the global admin's Exchange Online mailbox as the default mailbox, but says the mailbox value for older Microsoft 365 organisations is unchanged. In an existing tenant the reports will not show correctly on the Submissions page until the Defender portal setting is turned on, so the security team may not see what users are flagging.
 
 ## Risk assessment
 
 **Data exposure**
 - A report to Microsoft copies message content, headers, attachments and routing metadata, and up to fifteen surrounding messages may be shared. Choose **My reporting mailbox only** if content must not go to Microsoft automatically; admins can still submit items manually from the **User reported** tab.
-- The default reporting mailbox is the global admin's Exchange Online mailbox, so reported chat content can land in a privileged personal mailbox. Set a dedicated mailbox with `-ReportChatMessageAddresses`.
+- The default reporting mailbox is the global admin's Exchange Online mailbox, so reported chat content can land in a privileged personal mailbox. Older Microsoft 365 organisations retain their existing mailbox value. Set a dedicated mailbox with `-ReportChatMessageAddresses`.
 
 **Security & identity**
 - Reporting works only for users with an online Teams mailbox, and the reporting mailbox must be in Exchange Online; on-premises mailboxes are not supported in either case.
@@ -165,7 +169,7 @@ If nobody acts, users can report messages, because the Teams setting is on by de
 
 ### Before rollout
 - Decide, with privacy and legal owners, whether reports go to Microsoft, a reporting mailbox or both, given that reported content is stored in the USA.
-- Create a dedicated Exchange Online reporting mailbox, so reports do not default to the global admin's mailbox.
+- Check the configured Exchange Online reporting mailbox and use a dedicated mailbox if reports currently go to a personal mailbox.
 - Check the **Report a security concern** setting in the Teams messaging policies that apply to each group of users.
 
 ### At rollout
@@ -188,7 +192,7 @@ If nobody acts, users can report messages, because the Teams setting is on by de
 <tr><td data-label="Control"><strong>Whether users can report Teams messages as a security concern</strong><br><small>Tenant</small><br><small class="controls__note">On by default. Global Administrator or Teams Administrator. Use Custom policies for users &amp; groups to scope it to specific users.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Settings &amp; policies › Global (Org-wide) default settings › Messaging › Messaging › Report a security concern <a href="https://learn.microsoft.com/defender-office-365/submissions-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMessagingPolicy -Identity &lt;policy name&gt; -AllowSecurityEndUserReporting $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether user reported Teams items show on the Submissions page</strong><br><small>Tenant</small><br><small class="controls__note">On by default for new tenants; existing tenants need to enable it. Organization Management or Security Administrator role groups.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Settings › Email &amp; collaboration › Teams user reported settings › Microsoft Teams › Monitor reported items in Microsoft Teams <a href="https://learn.microsoft.com/defender-office-365/submissions-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether user reported Teams items are sent to Microsoft for analysis</strong><br><small>Tenant</small><br><small class="controls__note">Default is Microsoft and my reporting mailbox. Exchange Online PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Settings › Email &amp; collaboration › Teams user reported settings › Reported item destinations › Send the reported items to <a href="https://learn.microsoft.com/defender-office-365/submissions-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -ReportChatMessageEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether user reported Teams items go to a reporting mailbox, and which one</strong><br><small>Tenant</small><br><small class="controls__note">Set the mailbox with -ReportChatMessageAddresses; it must be one Exchange Online mailbox. The default is the global admin's mailbox.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Settings › Email &amp; collaboration › Teams user reported settings › Reported item destinations › Send the reported items to <a href="https://learn.microsoft.com/defender-office-365/submissions-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -ReportChatMessageToCustomizedAddressEnabled $true</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether user reported Teams items go to a reporting mailbox, and which one</strong><br><small>Tenant</small><br><small class="controls__note">Set the mailbox with -ReportChatMessageAddresses; it must be one Exchange Online mailbox. The default is the global admin's mailbox. Older Microsoft 365 organisations retain their existing mailbox value.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Settings › Email &amp; collaboration › Teams user reported settings › Reported item destinations › Send the reported items to <a href="https://learn.microsoft.com/defender-office-365/submissions-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -ReportChatMessageToCustomizedAddressEnabled $true</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -207,8 +211,10 @@ cost: Low. Microsoft lists user-reported Teams items as a Defender for Office 36
 impact: Medium. The security team gets a new queue of Teams reports and alerts; users see a Report this message option in Teams, which the Teams admin center setting controls.
 -->
 
-<!-- verifier-findings (2026-12-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; What's changing; Risk assessment; controls[3].note; Governance guidance / default: If nobody acts, reports go to Microsoft and the global admin's mailbox, without qualification for older organisations. | Found: The default user reporting mailbox is the Exchange Online mailbox of the global admin. The value for older Microsoft 365 organizations is unchanged. | Fix: Replace the first sentence of the second paragraph of Why it matters with: 'The Teams reporting setting is on by default. Check the configured reporting destination and mailbox: Microsoft documents Microsoft and my reporting mailbox as the default destination and the global admin's Exchange Online mailbox as the default mailbox, but says the mailbox value for older Microsoft 365 organisations is unchanged.' Add 'Older Microsoft 365 organisations retain their existing mailbox value' to the default-mailbox statements in What's changing, Risk assessment and controls[3].note. Replace the dedicated-mailbox bullet in Before rollout with: 'Check the configured Exchange Online reporting mailbox and use a dedicated mailbox if reports currently go to a personal mailbox.' Source: https://learn.microsoft.com/defender-office-365/submissions-teams#what-happens-after-a-user-reports-items-from-teams. | Source: https://learn.microsoft.com/defender-office-365/submissions-teams
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The four Teams alert policies raise alerts for each report by default. | Found: Searched: Teams user reported messages "each report" "alerts" default. Opened submissions-teams and defender-xdr/alert-policies: default alert generation is documented, but not a separate alert for every report; the alert reference also documents aggregation. | Fix: Replace 'the four Teams alert policies raise alerts for each report by default' with 'the Teams reporting alert policies generate alerts by default', as documented at https://learn.microsoft.com/defender-office-365/submissions-teams.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: Reports can include up to fifteen messages before and after the reported message, shortened to fifteen surrounding messages in Risk assessment. | Found: Specifically, up to fifteen messages before and after the reported message might also be shared for analysis. | Fix: In Risk assessment, replace 'up to fifteen surrounding messages may be shared' with 'up to fifteen messages before and after the reported message might also be shared for analysis', preserving the source's wording and the distinction already made in Why it matters. | Source: https://learn.microsoft.com/defender-office-365/submissions-teams
 -->

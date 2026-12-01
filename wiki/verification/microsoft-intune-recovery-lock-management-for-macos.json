@@ -1,0 +1,896 @@
+{
+  "slug": "microsoft-intune-recovery-lock-management-for-macos",
+  "roadmapId": 501457,
+  "title": "Microsoft Intune: Recovery Lock password management for macOS",
+  "status": "held",
+  "date": "2026-12-01",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-01",
+    "reasons": [
+      "3 blocking findings (claims 43, 45, 53)"
+    ]
+  },
+  "counts": {
+    "claims": 60,
+    "confirmed": 54,
+    "unconfirmed": 2,
+    "contradicted": 4,
+    "blocker": 3,
+    "major": 2,
+    "minor": 5
+  },
+  "summary": "Hold: both policy-creation paths omit the selection that adds the settings, and the password-viewing procedure starts inside a device without explaining how to reach it. The roadmap facts and the cited Graph endpoints check out, but the claims about reading no user content and unsupported Macs remaining unprotected go beyond the documentation.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope; Open questions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap record lists the feature as In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: products and platforms; title",
+      "type": "record",
+      "claim": "The roadmap item concerns Microsoft Intune on Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Intune: Recovery Lock management for macOS\"; \"products\": [\"Microsoft Intune\"]; \"platforms\": [\"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2025-12-02T00:16:00.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-12-02T00:16:00\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes preventing users from entering recovery, reinstalling macOS and bypassing remote management.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Configuring a recovery OS password prevents users from booting company-owned devices into recovery mode, reinstalling macOS, and bypassing remote management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; summary",
+      "type": "behaviour",
+      "claim": "Adding a Recovery Lock policy makes Intune generate and set a strong, random password.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "When you add a Recovery Lock policy, Intune automatically generates a strong, random password and sets it on the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; summary; Risk assessment; rationale: impact",
+      "type": "behaviour",
+      "claim": "Users must enter the password to access recoveryOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "Users must enter the password to access the recovery partition environment on the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "Recovery Lock protects access to Startup Options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "Access to the Startup Options screen is protected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "This Intune control is admin-opt-in: a policy must be configured and assigned before it is deployed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "After you configure the policy, assign it to your macOS devices. ... If you didn't choose any users or groups, then your policy is created, but it isn't deployed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Scope; Risk assessment; Governance guidance",
+      "type": "availability",
+      "claim": "Recovery Lock requires macOS 11.5 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "macOS 11.5 or later and use Apple silicon",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; Scope; Risk assessment; Governance guidance",
+      "type": "availability",
+      "claim": "Supported devices use Apple silicon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "macOS 11.5 or later and use Apple silicon",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Scope; Risk assessment",
+      "type": "availability",
+      "claim": "Recovery Lock is unavailable on Intel Macs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "Recovery Lock isn't available for macOS devices with Intel chips.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "Devices must be enrolled in Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "Devices must be enrolled in Intune and supervised.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "summary; Scope; Risk assessment; Governance guidance",
+      "type": "availability",
+      "claim": "Devices must be supervised.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "Devices must be enrolled in Intune and supervised.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Risk assessment; Scope",
+      "type": "role",
+      "claim": "The Policy and Profile Manager built-in role is documented for configuring the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "Sign in to the Microsoft Intune admin center with an account that has the Policy and Profile Manager built-in role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[3].note; Why it matters; Risk assessment; rationale: risk",
+      "type": "role",
+      "claim": "Viewing passwords is governed by Remote tasks/View macOS recovery lock password; the Intune administrator role also has access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "Intune administrator Microsoft Entra role ... An Intune custom role with the following permissions: ... Remote tasks/View macOS recovery lock password",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment; Scope; controls[3].note",
+      "type": "role",
+      "claim": "Rotation is available to Intune administrators or a custom role with the rotate permission and managed-device visibility permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/actions/rotate-recovery-lock-passcode",
+      "quote": "Intune administrator ... Remote tasks / Rotate macOS Recovery Lock password ... Permissions that provide visibility into and access to managed devices in Intune (for example, Organization/Read, Managed devices/Read)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Intune stores the managed Recovery Lock password in its admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "When the schedule triggers, Intune updates the password on the device and securely stores it in the Intune admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Recovery Lock Password Rotation Schedule accepts 1 to 12 months.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "Recovery Lock Password Rotation Schedule: Enter the number of months before the Recovery Lock password is automatically reset, from 1 to 12 months.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Intune automatically updates the device password when the configured rotation schedule triggers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "When the schedule triggers, Intune updates the password on the device and securely stores it in the Intune admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Unenrolling a device automatically clears its Recovery Lock password.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "When you unenroll the device from Intune, the Recovery Lock password is automatically cleared from the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "When a device is unassigned from the policy, Intune attempts to clear its Recovery Lock password.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "When you unassign a device from the policy, Intune attempts to clear the Recovery Lock password.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Scope; controls[2].note",
+      "type": "date",
+      "claim": "The device-action page says rollout is gradual and full availability is expected by late April 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/actions/rotate-recovery-lock-passcode",
+      "quote": "This feature is gradually rolling out and may not yet be available in your tenant. Full availability is expected by late April 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "The rotate action requires a device policy enabling Recovery Lock.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/actions/rotate-recovery-lock-passcode",
+      "quote": "To run this action, the device must be configured with a policy setting that enables the Recovery Lock feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft warns that shorter rotation intervals can increase help-desk calls for frequent recovery-partition access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "A shorter rotation interval increases security, as it reduces risk if a password is leaked. It can also increase help desk calls if users need to access the recovery partition often.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].note; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "On-demand rotation takes effect at the device's next successful check-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/actions/rotate-recovery-lock-passcode",
+      "quote": "The new Recovery Lock passcode is applied to the device the next time the device successfully checks in with Intune.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "An offline device retains its existing passcode until it checks in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/actions/rotate-recovery-lock-passcode",
+      "quote": "If the device is offline or not checking in, the existing Recovery Lock passcode remains in effect until the device checks in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The replacement passcode appears in the admin center, while application to the device awaits check-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/actions/rotate-recovery-lock-passcode",
+      "quote": "The new passcode shows up in the admin center ... The new Recovery Lock passcode is applied to the device the next time the device successfully checks in with Intune.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Disclosing a password does not replace it; rotation replaces the current passcode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/actions/rotate-recovery-lock-passcode",
+      "quote": "When you use the Rotate Recovery Lock Passcode action, Intune creates a new passcode to replace the current one. The new passcode shows up in the admin center and is the only valid credential for accessing the device's recovery options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The feature itself reads no user content.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Recovery Lock\" \"user content\" Intune privacy. Read the Recovery Lock configuration and rotation pages and the Intune privacy search excerpt; none states this feature reads no user content.",
+      "severity": "major",
+      "fix": "Remove 'The feature itself reads no user content'; retain only 'It protects the recovery environment.'"
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Unsupported Macs necessarily retain an unprotected recovery path.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Intune Intel Mac recovery mode firmware password protection. Read the Recovery Lock prerequisites and search results. The prerequisites exclude these devices but do not establish that their recovery paths have no other protection.",
+      "severity": "major",
+      "fix": "Replace 'so a mixed estate keeps an unprotected recovery path on those devices' with 'so those devices are not covered by this Recovery Lock feature.'"
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "An Intune licence is required for a user or device benefiting directly or indirectly from Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
+      "quote": "An Intune license is required for any user or device that benefits directly or indirectly from the Microsoft Intune service, including access through a Microsoft API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The Recovery Lock prerequisites name no plan or add-on, and no feature-specific licensing requirement was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Intune Recovery Lock password licensing Plan 1 Plan 2 Suite pricing meter. Read configure-recovery-lock-macos and Intune licensing; reviewed advanced-capabilities and add-ons search excerpts. No Recovery Lock-specific entitlement was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No feature-specific consumption meter is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Intune Recovery Lock password licensing Plan 1 Plan 2 Suite pricing meter. Read Intune licensing, the Recovery Lock configuration and device-action pages, and advanced-capabilities/add-ons search excerpts; found no Recovery Lock meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included under Intune's general product licence requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/licensing",
+      "quote": "An Intune license is required for any user or device that benefits directly or indirectly from the Microsoft Intune service, including access through a Microsoft API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The cited Graph settings-create reference does not list Recovery Lock-specific setting definitions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph Recovery Lock settings settingDefinitionId rotation schedule configurationPolicies; searched the fetched settings-create reference for recovery/Recovery with no matches. The reference gives generic settingInstance and settingDefinitionId properties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[4].note; Open questions",
+      "type": "absence",
+      "claim": "Whether viewing the Recovery Lock password is audited is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Intune view Recovery Lock password audit logs viewing passcode audit event. Read monitor-audit-logs and both Recovery Lock pages. Results document viewing audits for LAPS and FileVault, not Recovery Lock.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft says Intune beta APIs are subject to more frequent change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-devices-manageddevice-rotaterecoverylockpasscode?view=graph-rest-beta",
+      "quote": "Microsoft supports Intune /beta APIs, but they are subject to more frequent change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Open questions: v1.0 operation",
+      "type": "absence",
+      "claim": "A documented v1.0 rotateRecoveryLockPasscode operation was not found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/graph/api \"rotateRecoveryLockPasscode\" \"graph-rest-1.0\". Opened the action URL with both beta and v1.0 view queries; both returned beta guidance and a graph.microsoft.com/beta example.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed creation path reaches Enable Recovery Lock Password directly after choosing the Recovery Lock Password category.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "Select the Recovery Lock Password category, select Select all these settings, and then close the settings picker.",
+      "severity": "blocker",
+      "fix": "Replace the path in both representations with 'Devices > Manage devices > Configuration > Create > New policy > macOS > Settings catalog > Create > Basics > Configuration settings > Add settings > Recovery Lock Password > Select all these settings > Enable Recovery Lock Password'. Close the settings picker after selecting the settings, as the cited page instructs."
+    },
+    {
+      "n": 44,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings adds a setting to a settings catalog policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta",
+      "quote": "POST /deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings ... settingInstance | deviceManagementConfigurationSettingInstance | Setting Instance",
+      "severity": "minor",
+      "fix": "Keep the endpoint; the pre-check's missing-path lead is not confirmed. Add to the note: 'The request body supplies settingInstance; this generic reference does not name Recovery Lock-specific setting definitions.'"
+    },
+    {
+      "n": 45,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed creation path reaches Recovery Lock Password Rotation Schedule directly after choosing the Recovery Lock Password category.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "Select the Recovery Lock Password category, select Select all these settings, and then close the settings picker.",
+      "severity": "blocker",
+      "fix": "Replace the path in both representations with 'Devices > Manage devices > Configuration > Create > New policy > macOS > Settings catalog > Create > Basics > Configuration settings > Add settings > Recovery Lock Password > Select all these settings > Recovery Lock Password Rotation Schedule'. Close the settings picker after selecting the settings, as the cited page instructs."
+    },
+    {
+      "n": 46,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings is the settings-create operation used for policy settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta",
+      "quote": "POST /deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings ... In the request body, supply a JSON representation for the deviceManagementConfigurationSetting object.",
+      "severity": "minor",
+      "fix": "Keep the endpoint and add to the note: 'The request body supplies settingInstance; this generic reference does not name the Recovery Lock rotation-schedule definition.'"
+    },
+    {
+      "n": 47,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft Intune admin center > Devices > All devices > device > Secure > Rotate Recovery Lock Passcode reaches on-demand rotation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-management/actions/rotate-recovery-lock-passcode",
+      "quote": "select Devices > All devices. ... From the devices list, select a device. ... Select Secure > Rotate Recovery Lock Passcode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/managedDevices/{managedDeviceId}/rotateRecoveryLockPasscode rotates the specified Mac's passcode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-devices-manageddevice-rotaterecoverylockpasscode?view=graph-rest-beta",
+      "quote": "Rotates the recovery lock passcode for the specified macOS device ... POST https://graph.microsoft.com/beta/deviceManagement/managedDevices/{managedDeviceId}/rotateRecoveryLockPasscode",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Tenant administration > Roles > All roles > Create > Basics > Permissions reaches the custom-role permissions page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
+      "quote": "choose Tenant administration > Roles > All roles > Create. ... On the Basics page ... On the Permissions page, choose the permissions you want to use with this role.",
+      "severity": "minor",
+      "fix": "The path stops on the right page. Extend it to 'Tenant administration > Roles > All roles > Create > Basics > Permissions > Remote tasks > View macOS recovery lock password' and state in the note that 'Rotate macOS recovery lock password' is the separate rotation permission on that page."
+    },
+    {
+      "n": 50,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/deviceManagement/roleDefinitions creates an Intune role definition with configured permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/deviceManagement/roleDefinitions ... rolePermissions ... List of Role Permissions this role is allowed to perform.",
+      "severity": "minor",
+      "fix": "Keep the endpoint and add to the note: 'The request body sets rolePermissions to define the role's permissions.'"
+    },
+    {
+      "n": 51,
+      "where": "controls[4].ui; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft Intune admin center > Tenant administration > Audit logs opens Intune audit logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
+      "quote": "Sign in to the Microsoft Intune admin center. ... Select Tenant administration > Audit logs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[4].api; Governance controls table",
+      "type": "command",
+      "claim": "GET /v1.0/deviceManagement/auditEvents lists Intune audit events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-auditing-auditevent-list?view=graph-rest-1.0",
+      "quote": "List properties and relationships of the auditEvent objects. ... GET https://graph.microsoft.com/v1.0/deviceManagement/auditEvents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance guidance: Before rollout, help-desk procedure",
+      "type": "admin-path",
+      "claim": "The password-viewing procedure starts at device > Passwords and keys > View Recovery Lock Passcode.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/intune/device-management/actions/rotate-recovery-lock-passcode",
+      "quote": "select Devices > All devices. ... From the devices list, select a device. ... To view the new passcode, select Passwords and keys > View Recovery Lock Passcode.",
+      "severity": "blocker",
+      "fix": "Replace the procedure with 'Microsoft Intune admin center > Devices > All devices > device > Passwords and keys > View Recovery Lock Passcode', so it includes the route to the device."
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: At rollout; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The Per setting status report monitors policy status and exposes an enabled Recovery Lock password under Passwords and keys.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "you can monitor its status using the Per setting status report. If Recovery Lock is enabled, you can view the password in the report at Passwords and keys > Recovery Lock Password.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls; Governance guidance; controls[3].note",
+      "type": "role",
+      "claim": "Viewing and rotating Recovery Lock passwords are separate custom-role permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
+      "quote": "Remote tasks | Rotate macOS recovery lock password | Rotate the recovery lock password for macOS devices ... Remote tasks | View macOS recovery lock password | View the recovery lock password in the Recovery Keys blade of macOS devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance guidance versus controls",
+      "type": "consistency",
+      "claim": "The checklist names password viewing, policy-status reporting and unenrollment controls that have no matching controls-table rows.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'View Recovery Lock Passcode'; 'Check the Per setting status report'; 'Unenroll rather than only unassign'. Table: enable policy, rotation schedule, rotate action, role permissions, audit logs.",
+      "severity": "minor",
+      "fix": "The 'Write the help desk procedure', 'Check the Per setting status report', and 'Unenroll rather than only unassign' checklist steps have no corresponding control rows. No additional rows are requested by this correction."
+    },
+    {
+      "n": 57,
+      "where": "controls[0].scope; controls[1].scope; Governance controls; Governance guidance",
+      "type": "applicability",
+      "claim": "Recovery Lock settings catalog policy is assignable to Microsoft Entra groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "In production, select Add groups. Select a Microsoft Entra group that includes users or devices that should receive this policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[2].note",
+      "type": "role",
+      "claim": "The rotate Graph action requires DeviceManagementManagedDevices.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-devices-manageddevice-rotaterecoverylockpasscode?view=graph-rest-beta",
+      "quote": "Delegated (work or school account) | DeviceManagementManagedDevices.ReadWrite.All ... Application | DeviceManagementManagedDevices.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[4].note; Governance guidance",
+      "type": "applicability",
+      "claim": "Remote device actions create Intune audit events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
+      "quote": "In Microsoft Intune, there are audit logs that include a record of activities that generate a change. For example, the create, update (edit), delete, assign, and remote actions all create audit events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The configuration article lists both rotate and view permissions for a custom role running device actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+      "quote": "To run the device actions ... An Intune custom role with the following permissions: ... Remote tasks/Rotate macOS recovery lock password ... Remote tasks/View macOS recovery lock password",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-01T14:14:14.778Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 5,
+      "apiCallsNotOnPage": 2,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/device-management/actions/rotate-recovery-lock-passcode",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-devices-manageddevice-rotaterecoverylockpasscode?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/fundamentals/licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=501457",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-auditing-auditevent-list?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Recovery Lock is set on assigned Macs",
+        "docs": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Manage devices",
+          "Configuration",
+          "Create",
+          "New policy",
+          "macOS",
+          "Settings catalog",
+          "Create",
+          "Basics",
+          "Configuration settings",
+          "Add settings",
+          "Recovery Lock Password",
+          "Enable Recovery Lock Password"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Recovery Lock is set on assigned Macs",
+        "docs": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/configurationPolicies",
+        "found": false
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "How often Intune rotates the Recovery Lock password automatically",
+        "docs": "https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Manage devices",
+          "Configuration",
+          "Create",
+          "New policy",
+          "macOS",
+          "Settings catalog",
+          "Create",
+          "Basics",
+          "Configuration settings",
+          "Add settings",
+          "Recovery Lock Password",
+          "Recovery Lock Password Rotation Schedule"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "How often Intune rotates the Recovery Lock password automatically",
+        "docs": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/configurationPolicies",
+        "found": false
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "On-demand rotation of one Mac's Recovery Lock passcode",
+        "docs": "https://learn.microsoft.com/intune/device-management/actions/rotate-recovery-lock-passcode",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "All devices",
+          "device",
+          "Secure",
+          "Rotate Recovery Lock Passcode"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "On-demand rotation of one Mac's Recovery Lock passcode",
+        "docs": "https://learn.microsoft.com/graph/api/intune-devices-manageddevice-rotaterecoverylockpasscode?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/managedDevices",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which administrators can view or rotate Recovery Lock passwords",
+        "docs": "https://learn.microsoft.com/intune/fundamentals/role-based-access-control/create-custom-role",
+        "reachable": true,
+        "segments": [
+          "Tenant administration",
+          "Roles",
+          "All roles",
+          "Create",
+          "Basics",
+          "Permissions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Which administrators can view or rotate Recovery Lock passwords",
+        "docs": "https://learn.microsoft.com/graph/api/intune-rbac-roledefinition-create?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/deviceManagement/roleDefinitions",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Record of remote actions taken against devices",
+        "docs": "https://learn.microsoft.com/intune/governance/monitor-audit-logs",
+        "reachable": true,
+        "segments": [
+          "Tenant administration",
+          "Audit logs"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Record of remote actions taken against devices",
+        "docs": "https://learn.microsoft.com/graph/api/intune-auditing-auditevent-list?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/deviceManagement/auditEvents",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

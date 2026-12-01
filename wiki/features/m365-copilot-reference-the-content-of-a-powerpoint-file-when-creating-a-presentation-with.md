@@ -67,15 +67,17 @@ changes:
     note: "Corrected after verification: removed the claim that behaviour beyond the release note is undocumented, and replaced the sensitivity-label absence with Microsoft Purview's documented label inheritance."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
+  claims: 50
+  confirmed: 49
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -170,8 +172,9 @@ cost: Low. No separate charge or meter is published for this feature, and the Co
 impact: Medium. Users who build decks with Copilot in PowerPoint on the web notice it; the roadmap lists this item for the web only, and Microsoft lists desktop and Mac under separate roadmap items.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The governance checklist's source-deck sharing review has a corresponding control row. | Found: Review sharing on decks that users are likely to reference, such as shared templates and board packs. / The only control in the table is the Copilot licence. | Fix: The Before rollout step 'Review sharing on decks that users are likely to reference' has no corresponding row in the controls table. Treat it as general review advice, not a documented table control; no new control row is requested.
+- [supported, minor] front matter: licensing.notes; controls[0].note; Cost and licensing; Scope; Governance guidance / licensing: The overview ties the full Copilot in PowerPoint experience to the Microsoft 365 Copilot add-on licence. | Found: You **have** the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote. | Fix: After the overview's full-experience licensing statement, add: "Microsoft's licensing-options page also lists Microsoft 365 E7 as including Microsoft Copilot." Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, which states "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on"; retain the narrower uncertainty about this feature's tier. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The source-deck sharing control that the governance checklist tells readers to review is represented in the controls table. | Found: Review sharing on decks that users are likely to reference, such as shared templates and board packs / The only control in the table is the Copilot licence | Fix: The Before rollout step 'Review sharing on decks that users are likely to reference' has no corresponding controls-table row. Remove that checklist bullet to align the checklist with the table; retain the existing permission-hygiene analysis elsewhere. Do not add a control row.
 -->
